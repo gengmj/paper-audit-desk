@@ -12,27 +12,29 @@
 
 ```json
 {"arxiv": "1807.06376", "formalisable": true, "mathlib": ["SimpleGraph", "SimpleGraph.cycleGraph", "SimpleGraph.CliqueFree"], "claim": "对 n ≥ 4，圈与完全图的 Ramsey 数 r(C_n, K_4) 的精确值", "why": "只用到图、圈、团，Mathlib 都有"}
-{"arxiv": "1705.00770", "formalisable": false, "mathlib": [], "claim": "", "why": "核心对象 LCD 码（线性互补对偶码）在 Mathlib 里没有，要先自己定义线性码的对偶和 hull"}
+{"arxiv": "1904.09237", "formalisable": true, "mathlib": ["ConvexOn", "Real", "Finset.sum"], "claim": "构造反例证伪 Adam 的收敛性证明，并给出 AMSGrad 的在线凸优化遗憾上界", "why": "核心对象是有限维凸函数、梯度序列和求和不等式，Mathlib 零件齐全"}
+{"arxiv": "1911.08265", "formalisable": false, "mathlib": [], "claim": "", "why": "主打强化学习实验系统（MuZero）在游戏基准上的表现，不含可形式化审计的严格数学定理"}
 ```
 
 - `formalisable`：`true` 或 `false`。
-- `mathlib`：写命题要用到的 **Mathlib 里真实存在的完整名字**（如 `Nat.Prime`、`ZMod`、`Finset.card`、`SimpleGraph.chromaticNumber`）。`true` 时至少写 1 个、最多 20 个。
+- `mathlib`：写命题要用到的 **Mathlib 里真实存在的完整名字**（如 `Nat.Prime`、`ZMod`、`Finset.card`、`SimpleGraph.chromaticNumber`、`Matrix`、`ConvexOn`）。`true` 时至少写 1 个、最多 20 个。
 - `claim`：一句话说要形式化的主要结论（中文）。
 - `why`：一句话说理由；`false` 时写清缺什么。
 
-## 判断标准（拿不准就写 false）
+## 判断标准（严格把关，拿不准就写 false）
 
 写 `true` 必须同时满足：
 
-1. 主要结论里的核心对象，Mathlib 已经有定义，或者只要几行辅助定义就能忠实写出（比如“图的某个参数等于什么”）。
-2. 结论是确定的数学命题：等式、不等式、存在性、分类、精确值、界。
-3. 不依赖 Mathlib 没有的大块理论，比如概形与上同调、模形式、Sobolev 空间、随机过程、量子群、具体的密码协议。
+1. 论文给出的是**严格证明的确定数学命题**：等式、不等式、存在性、分类、精确值、上下界、收敛界、遗憾界、隐私/鲁棒性界或不可能定理。
+2. 主要结论里的核心对象，Mathlib 已经有定义，或者用 5–30 行辅助定义就能自包含写出（例如线性码/LCD 码/极化码、序列/布尔函数、图参数与图谱、有限博弈/拍卖/匹配、有限状态 MDP/老虎机、数字逻辑与量子稳定子码、显式凸优化与概率不等式）。
+3. 不依赖 Mathlib 没有的大块前置理论，比如概形与上同调、模形式、朗兰兹纲领、Sobolev 空间与流体 PDE、随机微分方程、无限维流形、量子群等。
 
-以下情况写 `false`：
+以下情况**一律写 `false`**：
 
-- 核心概念 Mathlib 没有，要先自己搭一套理论（例如 LCD 码、Coxeter 弱序、图能量、各种专门的码或序列族）；
-- 结论主要是算法、复杂度类、实验或数值结果；
-- 摘要看不出具体结论是什么。
+- 实验、刷榜、新模型架构、经验规律、综述（survey）、立场报告、软件工具或数值仿真论文（哪怕主分类是 `cs.LG`、`cs.AI`、`stat.ML`、`econ.TH`、`quant-ph`）；
+- 实证经济/金融回归、物理/器件/电路实测论文；
+- 核心概念要先搭几百行前置理论才能定义；
+- 摘要看不出具体已证明的数学结论是什么。
 
 ## 会被机器核对
 

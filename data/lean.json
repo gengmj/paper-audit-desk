@@ -20803,7 +20803,18 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.1"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-12T19:31:54Z"
+   }
   }
  },
  "claims": {
@@ -79564,11 +79575,33 @@
    "label": "Theorem 2.1",
    "original": "For $\\mathbf{\\mathcal{A}}\\in\\mathbb{R}^{n_{1}\\times n_{2}\\times n_{3}}$, the t-SVD of $\\mathbf{\\mathcal{A}}$ is given by $\\mathbf{\\mathcal{A}}=\\mathbf{\\mathcal{U}}*\\mathbf{\\mathcal{S}}*\\mathbf{\\mathcal{V}}^{\\text{\\rm H}}$ (4) where $\\mathbf{\\mathcal{U}}\\in\\mathbb{R}^{n_{1}\\times n_{1}\\times n_{3}}$ and $\\mathbf{\\mathcal{V}}\\in\\mathbb{R}^{n_{2}\\times n_{2}\\times n_{3}}$ are orthogonal tensors, and $\\mathbf{\\mathcal{S}}\\in\\mathbb{R}^{n_{1}\\times n_{2}\\times n_{3}}$ is an f-diagonal tensor.",
    "plain": "对任意正整数维数 n1, n2, n3 和任意三阶实张量 A ∈ ℝ^{n1 × n2 × n3}，存在实正交张量 U ∈ ℝ^{n1 × n1 × n3}、实正交张量 V ∈ ℝ^{n2 × n2 × n3} 和实 f-对角张量 S ∈ ℝ^{n1 × n2 × n3}，使得 A = (U * S) * V^H。这里按论文定义 2.3–2.7：采用 0 起始下标 Fin n1、Fin n2、Fin n3 表示三阶张量；张量共轭转置（实张量情形下）对每个正面切片取转置并将第 2 至第 n3 个正面切片逆序排列（0 起始下 0 映到 0，正整数 k 映到 n3 - k）；t-prod（*）定义为沿第三模管向量循环卷积后按矩阵乘法求和（满足结合律）；单位张量 I 的第 1 个正面切片为单位阵、其余正面切片为零；正交张量满足 Q^H * Q = Q * Q^H = I；f-对角张量要求每个正面切片都是（可为长方形的）对角矩阵，即当 i ≠ j 时第 (i, j, k) 元为 0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2669,
+     "verdict": "ok",
+     "note": "The paper states: “For A ∈ ℝ^{n1 × n2 × n3}, the t-SVD of A is given by A = U * S * V^H where U ∈ ℝ^{n1 × n1 × n3} and V ∈ ℝ^{n2 × n2 × n3} are orthogonal tensors, and S ∈ ℝ^{n1 × n2 × n3} is an f-diagonal tensor.” The Lean statement matches this with all dimensions universally quantified and positive, both orthogonal-tensor identities required, diagonal frontal slices required, and the tensor product implemented by circular convolution; no printed result is silently corrected or omitted.",
+     "readback": "For all positive natural dimensions n1, n2, n3 and every real tensor A of size n1 × n2 × n3, there exist real tensors U of size n1 × n1 × n3, S of size n1 × n2 × n3, and V of size n2 × n2 × n3 such that U and V satisfy both orthogonal-tensor identities, every frontal slice of S is diagonal, and A = U * S * V^H, where * is the tensor-tensor product defined using circular convolution of tubes and V^H conjugately transposes each frontal slice and reverses slices 2 through n3.",
+     "at": "2026-12-12T19:31:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2669,
+    "at": "2026-12-12T19:31:54Z",
+    "module": "Audit.A2669",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -79582,7 +79615,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:31:54Z"
   }
  }
 }
