@@ -75,11 +75,34 @@
   "year": 2011,
   "field": "cs.DS",
   "topic": "alg",
-  "abstract": "We study the Travelling Salesman Problem (TSP) on the metric completion of cubic and subcubic graphs, which is known to be NP-hard. The problem is of interest because of its relation to the famous 4/3 conjecture for metric TSP, which says that the integrality gap, i.e., the worst case ratio between the optimal values of the TSP and its linear programming relaxation (the subtour elimination relaxation), is 4/3. We present the first algorithm for cubic graphs with approximation ratio 4/3. The proof uses polyhedral techniques in a surprising way, which is of independent interest. In fact we prove constructively that for any cubic graph on $n$ vertices a tour of length 4n/3-2 exists, which also implies the 4/3 conjecture, as an upper bound, for this class of graph-TSP. Recently, Mömke and Svensson presented a randomized algorithm that gives a 1.461-approximation for graph-TSP on general graphs and as a side result a 4/3-approximation algorithm for this problem on subcubic graphs, also settling the 4/3 conjecture for this class of graph-TSP. We will present a way to derandomize their algorithm which leads to a smaller running time than the obvious derandomization. All of the latter also works for multi-graphs.",
   "note": "建议审计 Theorem 2（第 7 页）：任意 n ≥ 6 的连通无桥三正则简单图，在最短路度量下都存在长度 L 满足 3L+6 ≤ 4n 的旅行商巡回，这是图度量 TSP 的经典 4/3 界，可用有限图、顶点排列和相邻顶点间最短路距离的循环和表述。",
   "user": "KEYLUNdhdh",
   "issue": 2608,
   "at": "2026-12-12T16:37:28Z",
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是确定的存在性整数界；有限简单图、巡回顶点序列及最短路距离都能用现有图论基础概念加少量辅助定义忠实表达，不依赖额外的大块理论。",
+  "claim": "对任意顶点数 n ≥ 6 的连通无桥三正则简单有限图，其最短路度量下存在总长度为 L 的旅行商巡回，使得 3L + 6 ≤ 4n。",
+  "mathlib": [
+   "SimpleGraph",
+   "SimpleGraph.Walk",
+   "SimpleGraph.Walk.length",
+   "Fintype.card",
+   "List.Nodup"
+  ],
+  "decided_at": "2026-12-12T16:44:40Z"
+ },
+ {
+  "id": "2205.11196",
+  "title": "Zero-Sum Games and Linear Programming Duality",
+  "year": 2022,
+  "field": "cs.GT",
+  "topic": "alg",
+  "abstract": "The minimax theorem for zero-sum games is easily proved from the strong duality theorem of linear programming. For the converse direction, the standard proof by Dantzig (1951) is known to be incomplete. We explain and combine classical theorems about solving linear equations with nonnegative variables to give a correct alternative proof, more directly than Adler (2013). We also extend Dantzig's game so that any max-min strategy gives either an optimal LP solution or shows that none exists.",
+  "note": "建议审计 Theorem 1 与 Proposition 10 的强对偶和严格互补结论：若实线性规划 max{cᵀx | Ax≤b, x≥0} 与 min{bᵀy | Aᵀy≥c, y≥0} 均可行，则存在目标值相等的最优解对，每对互补变量与对应松弛量恰有一个为零，这两个经典结论可用有限矩阵乘法、内积与逐坐标不等式表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 2610,
+  "at": "2026-12-12T16:46:18Z",
   "status": "pending"
  }
 ]

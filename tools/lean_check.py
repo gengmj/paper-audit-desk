@@ -90,7 +90,12 @@ def wrap(module, imports, body):
     return f'{head}\n\nset_option autoImplicit false\n\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n'
 
 
-_LAKE = threading.Lock()   # 审计台 AI 并发巡检时，同一个 lean/ 工作区一次只跑一个 lake，超时只算自己的编译时间
+# 审计台 AI 并发巡检时，同一个 lean/ 工作区最多同时跑几个 lake；排队等的时间不算进超时。
+# 2026-12-12 以前是一把锁（一次一个），慢车道 8 个 worker 的编译全部串行，第二版 20 件要 79 分钟。
+# 各件编译的模块名不同（A<n>s<k>、S<…>），依赖的 Audit 模块在开工前已经编译好，实测 Lake 同时编译不同模块不冲突。
+# CI 的机器 4 核 16 GB，一个导入 Mathlib 的 lean 进程常驻 4–7 GB（大半是共享的 mmap），默认 3 个；LEAN_JOBS 可改。
+LEAN_JOBS = max(1, int(os.environ.get('LEAN_JOBS') or 3))
+_LAKE = threading.BoundedSemaphore(LEAN_JOBS)
 
 
 def _run(args, seconds):

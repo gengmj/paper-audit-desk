@@ -1,5 +1,18 @@
 [
  {
+  "id": "1107.1052",
+  "title": "The traveling salesman problem on cubic and subcubic graphs",
+  "year": 2011,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 39,
+  "citations_checked": true,
+  "why": "对任意顶点数 n ≥ 6 的连通无桥三正则简单有限图，其最短路度量下存在总长度为 L 的旅行商巡回，使得 3L + 6 ≤ 4n。。推荐理由：建议审计 Theorem 2（第 7 页）：任意 n ≥ 6 的连通无桥三正则简单图，在最短路度量下都存在长度 L 满足 3L+6 ≤ 4n 的旅行商巡回，这是图度量 TSP 的经典 4/3 界，可用有限图、顶点排列和相邻顶点间最短路距离的循环和表述。",
+  "source": "user",
+  "added_by": "KEYLUNdhdh",
+  "added_at": "2026-12-12T16:44:40Z"
+ },
+ {
   "id": "1008.0521",
   "title": "Sensitivity versus block sensitivity of Boolean functions",
   "year": 2010,
