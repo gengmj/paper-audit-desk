@@ -21647,6 +21647,39 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A2676.claim_6"
+  },
+  "A2694": {
+   "id": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "issue": 2694,
+   "at": "2026-12-12T22:12:43Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Table 3",
+     "why": "表3同时报告三组解题、优化、认证耗时和近似最大值，没有声明取整方式或 ≈ 的容差。作者 Zenodo 3755117 的 s=4 日志中 37160 个实例均缺少可对应的 ACL2 计时项。按 total process time 严格大于 900 秒重计为 30、63、64，印版为 28、62、63。尚无法把归档日志认定为同一次计时及同一计时口径。规定相等、误差半径或改用另一轮记录都会改变整张表的含义。保留独立计数证据。"
+    },
+    {
+     "label": "Figure 5",
+     "why": "图5的六行向量已原样写入 hardest，也用于第51项。图注及第14页还称这一组是初始实验显著最难的子式。归档的是拆成33支以后的运行，缺少拆分前同批求解记录，且未规定显著差距。拿拆分后的最长分支替代原先的整支会改变比较集合和耗时，不能忠实复原这项实验判断。"
+    },
+    {
+     "label": "Figures 6, 7 and 8",
+     "why": "图6至8的横轴表示已完成的子式数，纵轴为对数秒数，求解、优化、验证分别排序。图上曲线的线宽和有限采样未给出逐点数值误差，s=4 的公开记录也缺认证时间序列。图中总数已在第51和52项保留，读图插值后比较精确相等或自行设置像素误差都会额外限定曲线。"
+    },
+    {
+     "label": "DRAT file size, step counts and reduction",
+     "why": "第17页分别写 224 GB、6.18×10^9 次添加、6.39×10^8 次使用、近九成可省，并推测合并约 20 GB。未定义 GB 的口径、三位有效数字的误差或推测的概率模型。s=6 日志可加得 235297905791 字节、6185550667 次和 639983552 次，保留这些数据作对照。把原估数等同精确整数，或把可能的合并大小改为必然上界，都会改变原意。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -81049,7 +81082,7 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 1
+   "judge_tries": 2
   },
   "A2675.claim_2": {
    "id": "A2675.claim_2",
@@ -85528,6 +85561,1383 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A2694.claim_1": {
+   "id": "A2694.claim_1",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1",
+   "original": "\\begin{thm}\\label{thm:main}\n    Neither $G_{7,3}$ nor $G_{7,4}$ nor $G_{7,6}$ contains a clique of size $2^7 = 128$.\n\\end{thm}",
+   "plain": "七维 Keller 图在 s=3、4、6 全部不存在大小 2^7 的团。用两个坐标不同与至少一个相差恰好 s 定义边。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "三组输入和分支已对照作者归档。尚未在本文件内验证消除对称的每一步及所有不可满足证明，不能据此断定主定理已经在此证明。"
+  },
+  "A2694.claim_2": {
+   "id": "A2694.claim_2",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 1",
+   "original": "\\begin{restatable}{prop}{propdisj}\n\\label{prop:disj}\n%\nFor all $x, y \\in \\mathbb R^d$, the cubes $C^d(x)$ and $C^d(y)$ are disjoint if and only if there exists a coordinate $i \\in [d]$ such that $|x_i - y_i| \\ge 1$.\n%\n\\end{restatable}",
+   "plain": "每个正维度、任意两个实角点，半开单位盒不相交当且仅当某个坐标的绝对差至少为一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_3": {
+   "id": "A2694.claim_3",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 1",
+   "original": "\\begin{restatable}[Keller's conjecture~\\cite{keller1930luckenlose}]{conj}{kellerconj}\n%\n\\label{conj:keller}\nFor all integers $d \\ge 1$, there does not exist a faceshare-free \ntiling of $\\mathbb R^d$ .\n%\n\\end{restatable}",
+   "plain": "对每个正整数维度都不存在无共享面的实数角点平铺。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按原样保留跨所有正维的猜想。图9的有限团已核实，但尚未在本文件中建立从该团到整个八维实空间平铺反例的构造。"
+  },
+  "A2694.claim_4": {
+   "id": "A2694.claim_4",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 1",
+   "original": "\\begin{restatable}[``Replacement Lemma'']{lem}{proprepl}\n\\label{prop:repl}\nLet $[0, 1)^d + T$ be a tiling. Fix $a, b \\in \\mathbb R$ and $i \\in [d]$. Define \n\\[\nT' := \\{t \\mid t \\in T \\wedge  t_i \\not\\equiv a\\!\\mod 1\\} \\cup \\{t + b e_i \\mid t \\in T \\wedge  t_i \\equiv a\\!\\mod 1\\}.\n\\]\nThen, $[0, 1)^d + T'$ is a tiling. Furthermore, if $[0, 1)^d + T$ is faceshare-free and there exists no $t \\in T$ such that $t_i \\equiv a + b\\mod 1$, then $[0, 1)^d + T'$ is faceshare free.\n\\end{restatable}",
+   "plain": "任意正维平铺、轴 i 和实 a,b，将该轴坐标模一为 a 的角点加 b e_i，其余不动。新集合仍平铺。原无共面且没有旧角点模一为 a+b 时，新集合亦无共面。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_5": {
+   "id": "A2694.claim_5",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2",
+   "original": "\\begin{restatable}[Haj\\'os~\\cite{hajos,hajos1950factorisation}]{thm}{hajos}\n\\label{thm:hajos}\nFor all $d \\ge 1$, if Keller's conjecture is true for all periodic tilings, then Keller's conjecture is true in dimension $d$.\n\\end{restatable}",
+   "plain": "每个正维度若所有二周期平铺有共享面，则所有平铺有共享面。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已有移动一类角点后的平铺保持引理，尚未完成对所有坐标的周期化并证明最终不引入共面。"
+  },
+  "A2694.claim_6": {
+   "id": "A2694.claim_6",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 2",
+   "original": "\\begin{restatable}[\\cite{szabo1986reduction}]{prop}{propszabo}\nEvery periodic tiling in dimension $d$ is $2^{d-1}$-discrete.\n\\end{restatable}",
+   "plain": "正维度 d 的任一周期平铺每个坐标模一最多有 2^(d−1) 个值。有限覆盖集表达上界，不将无限集合的 ncard 当作零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_7": {
+   "id": "A2694.claim_7",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3",
+   "original": "\\begin{restatable}[\\cite{corradiszabo}]{thm}{corradiszabo}\n\\label{thm:corradiszabo}\n%\nA faceshare-free periodic tiling exists in dimension $d$ if and only if there exists a clique of size $2^d$ in $G_{d,s}$ where $s = 2^{d-1}$. Therefore, Keller's conjecture in dimension $7$ is equivalent to the lack of a clique of size $128$ in $G_{7,64}$.\n%\n\\end{restatable}",
+   "plain": "任一 d≥1，周期无共面平铺存在等价于 s=2^(d−1) 时存在 2^d 团。另要求全部七维平铺有共面等价于 G7,64 无 128 团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已得周期平铺每轴的离散上界，缺少满团与平铺双向构造，以及一般七维平铺向二周期情形的归约。"
+  },
+  "A2694.claim_8": {
+   "id": "A2694.claim_8",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Table 1",
+   "original": "\\begin{table*}[t]\n\\caption{Summary of variable and clause counts in the CNF encoding.}\n\\label{tbl:cnf-counts}\n\\centering\n\\begin{tabular}{@{}c@{~~~~}c@{~~~~}c}\n\\toprule\nClauses & New Variable Count & Clause Count\\\\\n\\midrule\n(\\ref{eq:cnf1}) & $2^n \\cdot n \\cdot s$ & $2^n \\cdot n \\cdot (1 + \\binom{s}{2})$\\\\\n(\\ref{eq:cnf3}) & $2^{n-1}\\cdot n\\cdot s\\cdot (n-1)$ & $2^n\\cdot n\\cdot s\\cdot (n-1)$\\\\\n(\\ref{eq:cnf4}) &  & $2^{n-1}\\cdot n$\\\\\n(\\ref{eq:cnf6}) & $2^{2n-2}\\cdot n$ & $2^{2n-1} \\cdot n \\cdot s$\\\\\n(\\ref{eq:cnf7}) & & $\\binom{2^n}{2}$ \\\\\n\\midrule\nTotal & $2^{n-1}\\cdot n\\cdot (s(n+1) + 2^{n-1})$ & $2^n\\cdot n\\cdot\\left(\\frac{3}{2} + \\binom{s}{2} + n\\cdot s - s\\right) + 2^{2n-1}n s + \\binom{2^n}{2}$\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}",
+   "plain": "任意 n,s≥1，按无序对、每一位的二进制半区差异及作者实际编码计数。(1),(3),(4),(5),(6) 的新增变量分别为 X、Y、零、Z、零，各组子句数和两个总式均保留，3/2 用有理数。第37项单独保留印刷的 c 不同条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_9": {
+   "id": "A2694.claim_9",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2",
+   "original": "\\begin{lem}\\label{lemma:twocubes}\nIf there is a clique of size $128$ in $G_{7,s}$, then there is a clique of size $128$ in $G_{7,s}$ containing the vertices $(0, 0, 0, 0, 0, 0, 0)$ and $(s, 1, 0, 0, 0, 0, 0)$.\n\\end{lem}",
+   "plain": "s 属于 3、4、6 时，若有七维 128 团则另有同大小团含全零向量和 (s,1,0,0,0,0,0)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "二进制块划分已经证明，尚未完成在保留整个团时规范化指定两行的置换构造。"
+  },
+  "A2694.claim_10": {
+   "id": "A2694.claim_10",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Table 2",
+   "original": "\\begin{table*}[b]\n\\caption{Summary of variable and clause counts of the CNF encoding for $G_{7,3}$, $G_{7,4}$, and $G_{7, 6}$. These counts do not include the clauses introduced by the symmetry breaking.}\n\\label{tbl:cnf-counts2}\n\\centering\n\\begin{tabular}{c@{~~~~}c@{~~~~}c}\n\\toprule\nKeller Graph & Variable Count & Clause Count\\\\\n\\midrule\n$G_{7,3}$ & $39\\,424$ & $200\\,320$\\\\\n$G_{7,4}$ & $43\\,008$ & $265\\,728$\\\\\n$G_{7,6}$ & $50\\,176$ & $399\\,232$\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}",
+   "plain": "对称消除前 n=7，按表1计数对象，s=3、4、6 的变量/子句分别为 39424/200320、43008/265728、50176/399232。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_11": {
+   "id": "A2694.claim_11",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4",
+   "original": "\\begin{thm}\\label{thm:break}\n    If there is a clique of size $128$ in $G_{7,s}$, then there is a clique of size $128$ in $G_{7,s}$ containing the vertices $(0, 0, 0, 0, 0, 0, 0)$, $(s, 1, 0, 0, 0, 0, 0)$, and $(s, s+1, \\star_2, \\star_2, 1, 1, 1)$.\n\\end{thm}",
+   "plain": "s 属于 3、4、6 时，若有 128 团则存在规范团含 T9 的两点及 (s,s+1,a,b,1,1,1)，a,b 各自可为 0 或 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "在指定第三行之后的坐标换色已证明，尚需从任意满团推出这三行能同时满足所有固定坐标。"
+  },
+  "A2694.claim_13": {
+   "id": "A2694.claim_13",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3",
+   "original": "\\begin{prop}\\label{prop:lattice}\nLet $T \\subset \\mathbb R^d$ be a collection of cube corners. Fix $i \\in [d]$.  $[0, 1)^d + T$ is a tiling if and only if for all $x \\in \\mathbb R^d$, $T_i(x)$ is an $i$-lattice.\n\\end{prop}",
+   "plain": "任意 d≥1、角点集合和固定轴 i，平铺等价于每条平行于该轴的直线所遇立方体的 i 坐标构成某个整数格平移，每个整数位恰一个角点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_14": {
+   "id": "A2694.claim_14",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4",
+   "original": "\\begin{prop}\\label{prop:buddy}\nLet $T \\subset \\mathbb R^d$ be such that $[0, 1)^d + T$ is a cube tiling. For all $x \\in \\mathbb Z^d$ and $i \\in [d]$,\n\\[\nt(x)_i + 1 = t(x + e_i)_i.\n\\]\n\\end{prop}",
+   "plain": "对每个整点 x 和轴 i，含 x 的角点的 i 分量加一等于含 x+e_i 角点的相应分量。使用唯一覆盖关系指称角点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_15": {
+   "id": "A2694.claim_15",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5",
+   "original": "\\begin{prop}\\label{prop:faceshare}\nLet $[0, 1)^d+T$ be a tiling. If for all $x\\in \\mathbb R^d$ and all $i \\in [d]$ we have that $C^d(t(x))$ and $C^d(t(x + e_i))$ do not faceshare, then $[0, 1)^d+T$ is faceshare free.\n\\end{prop}",
+   "plain": "按印版令 x 遍历实向量。若对每个 x 和轴 i，覆盖 x 和 x+e_i 的两块都不共面，则整个平铺无共面。以半开单位盒的唯一覆盖扩展原先在整数点上的角点记号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_16": {
+   "id": "A2694.claim_16",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3",
+   "original": "\\begin{lem}\n$G_{d,s}$ has a clique of size $2^d$ if and only if there exists a faceshare-free $s$-discrete periodic tiling $[0, 1)^d+T$ in dimension $d$.\n\\end{lem}",
+   "plain": "所有 d≥1、s≥1，存在满团等价于存在无共面且 s 离散的周期平铺。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "从离散周期平铺抽取代表点并在反向把团扩成无共面平铺的两个蕴含尚未全部形式化。"
+  },
+  "A2694.claim_17": {
+   "id": "A2694.claim_17",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5",
+   "original": "\\begin{thm}[\\cite{kisielewicz2017rigid}]\nEvery periodic faceshare-free tiling in $7$ dimensions is $6$-discrete. Therefore, Keller's conjecture in dimension $7$ is equivalent to the lack of a clique of size $128$ in $G_{7,6}$.\n\\end{thm}",
+   "plain": "所有七维周期无共面平铺均六离散，同时七维 Keller 命题等价于 G7,6 无 128 团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未完成七维周期无共面平铺的六离散界以及对应七维猜想的双向归约。"
+  },
+  "A2694.claim_18": {
+   "id": "A2694.claim_18",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6",
+   "original": "\\begin{thm}[\\cite{kisielewicz2015keller}]\nEvery periodic faceshare-free tiling in $7$ dimensions is $4$-discrete. Therefore, Keller's conjecture in dimension $7$ is equivalent to the lack of a clique of size $128$ in $G_{7,4}$.\n\\end{thm}",
+   "plain": "所有七维周期无共面平铺均四离散，同时七维 Keller 命题等价于 G7,4 无 128 团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "六离散的条件本身不足以推出四离散。所引分类及四离散对应的等价关系在本文件内尚无证明。"
+  },
+  "A2694.claim_19": {
+   "id": "A2694.claim_19",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 7",
+   "original": "\\begin{thm}[Corollary 1.3 of~\\cite{kisielewicz2017towards}]\nEvery periodic faceshare-free tiling in $7$ dimensions is $3$-discrete. Therefore, Keller's conjecture in dimension $7$ is equivalent to the lack of a clique of size $128$ in $G_{7,3}$.\n\\end{thm}",
+   "plain": "所有七维周期无共面平铺均三离散，同时七维 Keller 命题等价于 G7,3 无 128 团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要对七维无共面周期平铺给出三离散界并证明与128团问题的等价，不能用图的一般单调性替代。"
+  },
+  "A2694.claim_20": {
+   "id": "A2694.claim_20",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Keller conjecture in dimension seven",
+   "original": "In this paper, we analyzed maximal cliques in the graphs $G_{7,3}$, $G_{7,4}$, and $G_{7,6}$ by combining symmetry-breaking and SAT-solving techniques. For the initial symmetry breaking we adapt some of the arguments of Perron. Additional symmetry breaking is performed on the propositional level and this part is mechanically verified. We partitioned the resulting formulas into thousands of subformulas and used a SAT solver to check that each subformula cannot be extended to a clique of size $128$. Additionally, we optimized and certified the resulting proofs of unsatisfiability. As a result, we proved Theorem~\\ref{thm:main}, which resolves Keller's conjecture in dimension 7.",
+   "plain": "全体七维实空间单位立方体平铺均存在共享整面的两块。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还缺七维普通平铺到受限周期平铺的归约与完整排除团的证明。单独的求解器输出不作为此处证明。"
+  },
+  "A2694.claim_21": {
+   "id": "A2694.claim_21",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Monotonicity in s",
+   "original": "Using this reduction Corr{\\'a}di and Szab{\\'o}~\\cite{corradiszabo} introduced the Keller graphs: the graph $G_{n,s}$ has vertices $\\{0,1,\\hdots, 2s-1\\}^n$ such that a pair are adjacent if and only if they differ by exactly $s$ in \nat least one coordinate and they differ in at least two coordinates. The size of cliques in $G_{n,s}$ is at most $2^n$~\\cite{shor} and the size of the largest clique in $G_{n,s}$ is at most the size of the largest clique in $G_{n,s+1}$.",
+   "plain": "每个 n,s≥1，G_n,s 的任意团均可在 G_n,s+1 中找到大小至少相同的团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_22": {
+   "id": "A2694.claim_22",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Propagation of a full clique to higher dimensions",
+   "original": "A clique in $G_{n,s}$ of size $2^n$ demonstrates that Keller's conjecture is false for dimensions greater than or equal to $n$. Lagarias and Shor~\\cite{lagarias1992keller} showed that Keller's conjecture is false for $n \\geq 10$ in 1992 by exhibiting \\change{a} clique of size $2^{10}$ in $G_{10,2}$. In 2002, Mackey~\\cite{mackey2002cube} found a clique of size $2^8$ in $G_{8,2}$ to show that Keller's conjecture is false for $n \\geq 8$. In 2011, Debroni, Eblen, Langston, Myrvold, Shor, and Weerapurage~\\cite{shor} showed that the largest clique in $G_{7,2}$  has size $124$.",
+   "plain": "如果任意 n,s≥1 的 Keller 图存在 2^n 团，则每个 d≥n 都存在无共面平铺。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未完成由任意满团在每个更高维构造无共面平铺的证明。直接与整格作直积会产生新共面。"
+  },
+  "A2694.claim_23": {
+   "id": "A2694.claim_23",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 1",
+   "original": "\\begin{figure}[b!]\n\\begin{minipage}{.45\\textwidth}\n\\centering\n\\begin{tikzpicture}\n \\draw (0,0) -- (0,4); \\draw (1,0) -- (1,4); \\draw (2,0) -- (2,4); \\draw (3,0) -- (3,4); \\draw (4,0) -- (4,4);\n \n\\draw[very thick,color=\\ground!70!black] (0,0.2) -- (1,0.2) (0,1.2) -- (1,1.2) (0,2.2) -- (1,2.2) (0,3.2) -- (1,3.2);\n\\draw[very thick,color=\\ground!70!black] (1,0.6) -- (2,0.6) (1,1.6) -- (2,1.6) (1,2.6) -- (2,2.6) (1,3.6) -- (2,3.6);\n\\draw[very thick,color=\\ground!70!black] (2,0.4) -- (3,0.4) (2,1.4) -- (3,1.4) (2,2.4) -- (3,2.4) (2,3.4) -- (3,3.4);\n\\draw[very thick,color=\\ground!70!black] (3,0.7) -- (4,0.7) (3,1.7) -- (4,1.7) (3,2.7) -- (4,2.7) (3,3.7) -- (4,3.7);\n\n\\end{tikzpicture}\n\\end{minipage}\n\\hfill\n\\begin{minipage}{.45\\textwidth}\n\\centering\n\n\\begin{tikzpicture}[scale=1.2]\n    \\drawbox{0}{1}{1.5}{white}\n\n    \\drawbox{1}{2}{1}{white}\n    \\drawbox{1}{1}{1}{white}\n\n    \\drawbox{1}{1.6}{2}{white}\n\n   \\drawfront{1}{1.6}{2}{\\ground!70!black}\n\n    \\drawbox{2}{2.4}{1.6}{white}\n\n    \\drawbox{2}{1.4}{1}{white}\n    \\drawtop{2}{1.4}{1}{\\ground!70!black}\n\n    \\drawbox{2}{0.4}{0.7}{white}\n    \\drawtop{2}{0.4}{0.7}{\\ground!70!black}\n\n    \\end{tikzpicture}\n\\end{minipage}\n~~~\n\\caption{Left, a tiling of the plane (2-dimensional space) with unit cubes (squares). The bold \\ground~edges\nare fully face-sharing edges. Right, a partial tiling of the 3-dimensional space with unit cubes. The only way\nto tile the entire space would result in a fully face-sharing square at the position of the \\ground~squares.}\n\\label{fig:dim2}\n\\end{figure}",
+   "plain": "图1左半，按四列竖移 0.2、0.6、0.4、0.7 延展同列相邻整面。右半按 7 个角点表示部分铺法，任何补全在 3 处蓝色正方形之一出现共面。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已对照绘图宏恢复二维列移和三维角点，尚未证明每个三维补全必在三处指定蓝面之一发生共面。"
+  },
+  "A2694.claim_24": {
+   "id": "A2694.claim_24",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 2",
+   "original": "\\begin{figure}[t]\n\\centering\n\\begin{tikzpicture}[scale=0.9,\nvertex_style/.style={circle,thick, draw},\nedge_style/.style={thick, black}]\n \n%\n \n\\node[vertex_style] (0) at (canvas polar cs: radius=0cm,angle=0){$\\!\\!00\\!\\!$};\n\\node[vertex_style] (1) at (canvas polar cs: radius=1.3cm,angle=18+72){$\\!\\!02\\!\\!$};\n\\node[vertex_style] (2) at (canvas polar cs: radius=1.3cm,angle=90+72){$\\!\\!\\textcolor{\\ground!90!black}{33}\\!\\!$};\n\\node[vertex_style] (3) at (canvas polar cs: radius=1.3cm,angle=162+72){$\\!\\!\\textcolor{\\ground!90!black}{3}0\\!\\!$};\n\\node[vertex_style] (4) at (canvas polar cs: radius=1.3cm,angle=234+72){$\\!\\!\\textcolor{\\ground!90!black}{1}0\\!\\!$};\n\\node[vertex_style] (5) at (canvas polar cs: radius=1.3cm,angle=306+72){$\\!\\!\\textcolor{\\ground!90!black}{11}\\!\\!$};\n\n\\node[vertex_style] (6) at (canvas polar cs: radius=2.6cm,angle=-18+72){$\\!\\!2\\textcolor{\\ground!90!black}{3}\\!\\!$};\n\\node[vertex_style] (7) at (canvas polar cs: radius=2.6cm,angle=-90+72){$\\!\\!\\textcolor{\\ground!90!black}{3}2\\!\\!$};\n\\node[vertex_style] (8) at (canvas polar cs: radius=2.6cm,angle=-162+72){$\\!\\!22\\!\\!$};\n\\node[vertex_style] (9) at (canvas polar cs: radius=2.6cm,angle=-234+72){$\\!\\!\\textcolor{\\ground!90!black}{1}2\\!\\!$};\n\\node[vertex_style] (10) at (canvas polar cs: radius=2.6cm,angle=-306+72){$\\!\\!2\\textcolor{\\ground!90!black}{1}\\!\\!$};\n\n\\node[vertex_style] (11) at (canvas polar cs: radius=3.9cm,angle=18+72){$\\!\\!20\\!\\!$};\n\\node[vertex_style] (12) at (canvas polar cs: radius=3.9cm,angle=90+72){$\\!\\!0\\textcolor{\\ground!90!black}{1}\\!\\!$};\n\\node[vertex_style] (13) at (canvas polar cs: radius=3.9cm,angle=162+72){$\\!\\!\\textcolor{\\ground!90!black}{13}\\!\\!$};\n\\node[vertex_style] (14) at (canvas polar cs: radius=3.9cm,angle=234+72){$\\!\\!\\textcolor{\\ground!90!black}{31}\\!\\!$};\n\\node[vertex_style] (15) at (canvas polar cs: radius=3.9cm,angle=306+72){$\\!\\!0\\textcolor{\\ground!90!black}{3}\\!\\!$};\n\n \\draw[edge_style] (11) -- (7);\n \\draw[edge_style] (11) -- (9);\n \\draw[edge_style] (12) -- (6);\n \\draw[edge_style] (12) -- (8);\n \\draw[edge_style] (13) -- (10);\n \\draw[edge_style] (13) -- (7);\n \\draw[edge_style] (14) -- (6);\n \\draw[edge_style] (14) -- (9);\n \\draw[edge_style] (15) -- (8);\n \\draw[edge_style] (15) -- (10);\n\n \\draw[edge_style] (0) -- (6);\n \\draw[edge_style] (0) -- (7);\n \\draw[edge_style] (0) -- (8);\n \\draw[edge_style] (0) -- (9);\n \\draw[edge_style] (0) -- (10);\n \n \\draw[edge_style] (1) -- (11);\n \\draw[edge_style] (2) -- (12);\n \\draw[edge_style] (3) -- (13);\n \\draw[edge_style] (4) -- (14);\n \\draw[edge_style] (5) -- (15);\n \n  \\draw[edge_style] (11) -- (12);\n  \\draw[edge_style] (12) -- (13);\n  \\draw[edge_style] (13) -- (14);\n  \\draw[edge_style] (14) -- (15);\n  \\draw[edge_style] (15) -- (11);\n  \n \\draw[edge_style] (1) -- (3);\n \\draw[edge_style] (3) -- (5);\n \\draw[edge_style] (5) -- (2);\n \\draw[edge_style] (2) -- (4);\n \\draw[edge_style] (4) -- (1);\n \n \\draw[edge_style] (1) -- (6);\n \\draw[edge_style] (1) -- (10);\n \\draw[edge_style] (2) -- (10);\n \\draw[edge_style] (2) -- (9);\n \\draw[edge_style] (3) -- (9);\n \\draw[edge_style] (3) -- (8);\n \\draw[edge_style] (4) -- (8);\n \\draw[edge_style] (4) -- (7);\n \\draw[edge_style] (5) -- (7);\n \\draw[edge_style] (5) -- (6);\n\\end{tikzpicture}\n\\caption{Illustration of $G_{2,2}$. The coordinates of the vertices are compactly represented by a sequence of the digits.}\n\\label{g22}\n\\end{figure}",
+   "plain": "图2 的 16 个两位标签和 40 条无向边完全对应 G2,2 邻接关系，两端顺序可交换。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_25": {
+   "id": "A2694.claim_25",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Independent partition and clique bound",
+   "original": "As noted in~\\cite{shor}, $\\{s w + \\la s\\ra^n : w \\in \\{0, 1\\}^n \\}$ is a partition of the vertices of $G_{n,s}$ into $2^n$ independent sets.\nConsequently, any clique in $G_{n,s}$ has at most $2^n$ vertices.",
+   "plain": "任意正 n,s，2^n 个非空独立块恰好划分全体顶点，任意团至多 2^n 点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_26": {
+   "id": "A2694.claim_26",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Four-block partition of G22",
+   "original": "For example, $V(G_{2,2})$ is partitioned as follows:\n%\n\\begin{eqnarray*}\n&&\\{2(0,0)+\\{0,1\\}^2,\\,2(0,1)+\\{0,1\\}^2,\\,2(1,0)+\\{0,1\\}^2,\n\\,2(1,1)+\\{0,1\\}^2\\} =\\\\\n&&\\{\\{(0,0), (0,1), (1,0), (1,1)\\}, \\{(0,2), (0,3), (1,2), (1,3)\\},\\\\\n&&\\phantom{\\{}\\{(2,0), (2,1), (3,0), (3,1)\\}, \\{(2,2), (2,3), (3,2), (3,3)\\}\\}.\n\\end{eqnarray*}",
+   "plain": "G2,2 逐一列出四个移位块和各四个点，分量保持原顺序。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_27": {
+   "id": "A2694.claim_27",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Full clique transversal criterion",
+   "original": "Recall that $G_{n, s}$ has a clique of size $2^n$ if and only if there exist vertices $c_i \\in s\\change{\\cdot} w(i) + \\la s \\ra^n$ for all $i \\in \\la 2^n \\ra$ such that for all $i \\neq i'$ there exist at least two $j \\in [n]$ such that $c_{i,j} \\neq c_{i',j}$ and there exists at least one $j \\in [n]$ such that $c_{i,j} = c_{i',j} \\pm s$.",
+   "plain": "对所有正 n,s，存在满团等价于从每个二进制位块选一个顶点并且两两相邻。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_28": {
+   "id": "A2694.claim_28",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Example permutation at s=3",
+   "original": "Let $S_n$ be the set of permutations of $[n]$ and let $H_s$ be the set of permutations of $\\la 2s\\ra$ generated by the swaps $(i\\ i+s)$ composed with any permutation of $\\la s\\ra$ which is identically applied to \n$s + \\la s \\ra$. \\change{For example, when $s = 3$, $(1,2,3,4,5,6)\n  \\mapsto (3,5,4,6,2,1)$ is such a permutation, where the permutation\n  $(a,b,c) \\to (c,b,a)$ is applied to both $(1,2,3)$ and $(4,5,6)$ and\n  the pairs $(1,4)$ and $(2,5)$ are swapped.} The maps $$(x_1,x_2,\\dots,x_n)\\mapsto (\\tau_1(x_{\\sigma(1)}),\\tau_2(x_{\\sigma(2)}),\\dots, \\tau_n(x_{\\sigma(n)})),$$ where $\\sigma \\in S_n$ and $\\tau_1,\\tau_2,\\dots,\\tau_n \\in H_s$ are automorphisms of $G_{n,s}$. Note that applying an automorphism to every vertex of a clique yields another clique of the same size.",
+   "plain": "原排列用一基记号 [3,5,4,6,2,1]，在 Fin 6 中各减一。先反转两个三元组，再交换原值 1 和 4、2 和 5，验证双射并保留互补对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_29": {
+   "id": "A2694.claim_29",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Graph automorphisms and clique images",
+   "original": "Let $S_n$ be the set of permutations of $[n]$ and let $H_s$ be the set of permutations of $\\la 2s\\ra$ generated by the swaps $(i\\ i+s)$ composed with any permutation of $\\la s\\ra$ which is identically applied to \n$s + \\la s \\ra$. \\change{For example, when $s = 3$, $(1,2,3,4,5,6)\n  \\mapsto (3,5,4,6,2,1)$ is such a permutation, where the permutation\n  $(a,b,c) \\to (c,b,a)$ is applied to both $(1,2,3)$ and $(4,5,6)$ and\n  the pairs $(1,4)$ and $(2,5)$ are swapped.} The maps $$(x_1,x_2,\\dots,x_n)\\mapsto (\\tau_1(x_{\\sigma(1)}),\\tau_2(x_{\\sigma(2)}),\\dots, \\tau_n(x_{\\sigma(n)})),$$ where $\\sigma \\in S_n$ and $\\tau_1,\\tau_2,\\dots,\\tau_n \\in H_s$ are automorphisms of $G_{n,s}$. Note that applying an automorphism to every vertex of a clique yields another clique of the same size.",
+   "plain": "任意正 n,s，坐标置换及每轴同低高半排列、按互补对可选交换，合成为自同构，任意团的像是同大小的团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_30": {
+   "id": "A2694.claim_30",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Soundness of clausal proofs",
+   "original": "Our proof that Keller's conjecture is true for dimension 7 is predominantly a clausal proof, including a large part of the symmetry breaking. Informally, a clausal proof system allows us to show the unsatisfiability of a CNF formula by continuously deriving more and more clauses until we obtain the empty clause.\nThereby, the addition of a derived clause to the formula and all previously derived clauses must preserve satisfiability. As the empty clause is trivially unsatisfiable, a clausal proof shows the unsatisfiability of the original formula.\nMoreover, it must be checkable in polynomial time that each derivation step does preserve satisfiability. This requirement ensures that the correctness of proofs can be efficiently verified. In practice, this is achieved by allowing only the derivation of specific clauses that fulfill some efficiently checkable criterion.\n\nFormally, clausal proof systems are based on the notion of \\emph{clause redundancy}. A clause $C$ is \\emph{redundant} with respect to a formula $F$ if adding $C$ to $F$ preserves satisfiability. \nGiven a formula $F = C_1 \\land \\dots \\land C_m$, a \\emph{clausal proof} of $F$\nis a sequence $(C_{m+1},\\omega_{m+1}), \\dots, (C_n, \\omega_n)$ of pairs where each $C_i$ is a clause, each $\\omega_i$ (called the \\emph{witness}) is a string, and $C_n$ is the empty clause~\\cite{heule17_shortproofs}. \nSuch a sequence gives rise to formulas \n$F_m, F_{m+1}, \\dots, F_n$, where $F_i = C_1 \\land \\dots \\land C_i$. \nA clausal proof is \\emph{correct} if every clause $C_i$ ($i > m$) is redundant with respect to $F_{i-1}$, and if this redundancy can be checked in polynomial time (with respect to the size of the proof) using the witness $\\omega_i$.",
+   "plain": "用 0 到 n 个步骤描述初始公式和子句扩展，若每次添加保持可满足性且末子句为空，则初始式不可满足。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_31": {
+   "id": "A2694.claim_31",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "RAT and resolution comparison",
+   "original": "An example for a clausal proof system is the resolution proof system, which only allows the derivation of resolvents (with no or empty witnesses). However, the resolution proof system does not allow to compactly express symmetry breaking.\nInstead we will construct a proof in the resolution asymmetric tautology (RAT) proof system. This proof system is also used to validate the results of the SAT competitions~\\cite{SC14}. For the details of RAT, we refer to the original paper~\\cite{heule17_shortproofs}. Here, we just note that (1)~for RAT clauses, it can be checked efficiently that their addition preserves satisfiability, and (2)~every resolvent is a RAT clause but not vice versa.",
+   "plain": "第5页主张 RAT 保可满足性可高效核查、每个归结式均为 RAT、逆向不成立。按所引 Heule 等文献定义4的子句内主元及穷举单位传播探测次数写出。互补单子句的空归结式无主元，故反驳第二分句。DRAT 允许最后空子句单独以 AT 通过，此边界不否定求解证书。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "refute_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_32": {
+   "id": "A2694.claim_32",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Face-neighbor characterization",
+   "original": "We say that disjoint cubes $C^d(x)$ and $C^d(y)$ are \\emph{facesharing} if there exists exactly one coordinate $i \\in [d]$ such that $|x_i - y_i| = 1$ and for all $j \\in [d]$ such that $j \\neq i$, $x_j = y_j$. This is equivalent to saying that $x = y \\pm e_i$, where $e_1, \\hdots, e_d$ are the standard unit basis vectors.",
+   "plain": "任意正维实角点，共整面等价于相差标准单位向量或其相反向量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_33": {
+   "id": "A2694.claim_33",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Standard lattice example",
+   "original": "Let $T \\subset \\mathbb R^d$ be a set of cube corners. $T$ is a \\emph{cube tiling} of $\\mathbb{R}^d$ if $[0,1)^d + T = \\{C^d(t) : t \\in T\\}$ is a family of pairwise disjoint cubes such that $\\bigcup_{t\\in T} C^d(t) = \\mathbb{R}^d$. Note that $T = \\mathbb Z^d$ produces the standard lattice \ncube tiling of $\\mathbb R^d$.\n\nWe say that a cube tiling is \\emph{faceshare-free} if no pair of distinct cubes in the tiling share a face. For example, $[0, 1)^d + \\mathbb Z^d$ is not faceshare-free since, e.g., $[0, 1)^d$ and $[0, 1)^d+e_1$ faceshare. Keller conjectured that all tilings have a facesharing pair of cubes. %",
+   "plain": "任一正维的整格给出二周期平铺且有共面。原点和第一标准基向量为明确见证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_34": {
+   "id": "A2694.claim_34",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Translation rule in a periodic tiling",
+   "original": "Next, we show that it suffices to look at \\emph{periodic} tilings. We say that $T \\subset \\mathbb R^d$ and its cube tiling $[0, 1)^d + T$ are \\emph{periodic} if for all $t \\in T$ and \\change{$x \\in \\mathbb \\mathbb Z^d$}, we also have $t + 2x \\in T$.  For instance, $T = \\mathbb Z^d$ is periodic. In the $t(x)$ notation (see Section~\\ref{subsec:structure}), we have that for all $x, y \\in \\mathbb Z^d$, \n\\[\nt(x + 2y) = t(x) + 2y.\n\\]",
+   "plain": "周期平铺任意整点 x,y 满足 t(x+2y)=t(x)+2y。用覆盖关系保留全部整点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_35": {
+   "id": "A2694.claim_35",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "One-hot clauses (1)",
+   "original": "Our CNF will encode the coordinates of the $c_i$. For each $i \\in \\la 2^n\\ra$, $j \\in [n]$, $k \\in \\la s \\ra$, we define Boolean variables $x_{i, j, k}$ which are true if and only if $c_{i,j} = s\\change{\\cdot}w(i)_j + k$. We therefore need to encode that exactly one of $x_{i, j, 0}$, $x_{i, j, 1}$, $\\hdots$, $x_{i, j, s-1}$ is true. We use the following clauses\n\\begin{eqnarray}\n\\forall i \\in \\la 2^n\\ra, \\forall j \\in [n], && (x_{i, j, 0} \\vee x_{i, j, 1} \\vee \\cdots \\vee x_{i, j, s-1}) \\wedge\\nonumber%\n\\bigwedge_{k < k' \\in \\la s \\ra} (\\overline{x}_{i, j, k} \\vee \\overline{x}_{i, j, k'}).\\label{eq:cnf1}\\\\\n\\end{eqnarray}\n\n%",
+   "plain": "每个 i,j 的全正析取和任意 k<k′ 的负二元子句共同等价于恰好一个真值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_36": {
+   "id": "A2694.claim_36",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "One-coordinate pairs and the Y-encoding (2)–(4)",
+   "original": "Next we enforce that every pair of vertices $c_i$ and $c_{i'}$ in the clique\ndiffer in at least two coordinates. For most pairs of vertices, no clauses are required because $w(i)$ and $w(i')$ differ in at least two positions. Hence, a constraint is only required for two vertices if $w(i)$ and $w(i')$ differ in exactly one coordinate. \n\n\nLet $\\oplus$ be the binary XOR operator and $e_j$ be the indicator vector of the $j$th coordinate.\nIf $w(i) \\oplus w(i') = e_j$, then in order to ensure that\n$c_{i}$ and $c_{i'}$ differ in at least two coordinates we need to make sure that there is some coordinate $j' \\neq j$ for which $c_{i,j'} \\neq c_{i',j'}$\n\\begin{equation}\n    \\forall i \\neq i' \\in \\la 2^n\\ra \\text{ s.t. $w(i) \\oplus w(i') = e_j$},\\!\\!\\!\\!\\!\\!\\!\n    \\bigvee_{j' \\in [n]\\setminus \\{j\\}, k \\in \\la s \\ra}\n    \\!\\!\\!\\!\\!\\!\\!(x_{i,j',k} \\neq x_{i',j',k}).\\label{eq:cnf2}\n\\end{equation}\n\nWe use the Plaisted-Greenbaum~\\cite{Plaisted:86} encoding to convert the above constraint into CNF. We refer to the auxiliary variables \nintroduced by the encoding as\n$y_{i,i',j',k}$, which if true imply $x_{i,j',k} \\neq x_{i',j',k}$, or written as an implication\n\\begin{equation*}\ny_{i,i',j',k} \\rightarrow (x_{i,j',k} \\neq x_{i',j',k})\n\\end{equation*}\nThe following two clauses express this implication\n\\begin{equation}\n(\\overline y_{i,i',j',k} \\lor x_{i,j',k} \\lor x_{i',j',k})\n\\land (\\overline y_{i,i',j',k} \\lor \\overline x_{i,j',k} \\lor \\overline x_{i',j',k})\\label{eq:cnf3}\n\\end{equation}\n\nNotice that the implication is only in one direction as\nPlaisted-Greenbaum takes the polarity of constraints\ninto account. The clauses that represent the other direction,\ni.e., $(y_{i,i',j',k} \\lor x_{i,j',k} \\lor \\overline x_{i',j',k})$ and \n$(y_{i,i',j',k} \\lor \\overline x_{i,j',k} \\lor x_{i',j',k})$ are redundant \n(and more specifically, they are blocked~\\cite{Kullmann99}).\n\nUsing the auxiliary variables, we can express the constraint (\\ref{eq:cnf2})\nusing clauses of length $s\\cdot(n-1)$\n\\begin{equation}\n    \\forall i \\neq i' \\in \\la 2^n \\ra \\text{ s.t. $w(i) \\oplus w(i') = e_j$},\\!\\!\\!\\!\\!\\!\\!\n    \\bigvee_{j' \\in [n]\\setminus \\{j\\}, k \\in \\la s \\ra}\n    \\!\\!\\!\\!\\!\\!\\! y_{i,i',j',k}.\\label{eq:cnf4}\n\\end{equation}",
+   "plain": "二位以上坐标不同等价于单一半位差边上存在另一位的独热编码不同。逐子句写出 (3) 以及存在 y 和 (4)，给出逆向两子句不改变可扩展性，长度 s(n−1)。逐文字写出正 y 对两条逆向子句的阻塞性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_37": {
+   "id": "A2694.claim_37",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Complementary coordinate and the Z-encoding (5)–(6)",
+   "original": "The last part of the encoding consists of clauses to ensure that \neach pair of vertices in the clique have at least one coordinate \nin which they differ by exactly $s$.\nObserve that \n$c_{i,j} = c_{i',j} \\pm s$ implies that $c_{i,j} \\neq c_{i',j}$ and  $x_{i,j,k} = x_{i',j,k}$ for all $k \\in \\la s \\ra$.\nWe use auxiliary variables $z_{i, i', j}$, whose truth implies $c_{i,j} = c_{i',j} \\pm s$, or written as\nan implication\n%\n%\n%\n\\begin{eqnarray*}\n  &&\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\! \\forall i \\neq i' \\in \\langle 2^n\\rangle, \\forall j \\in [n]\\text{ s.t. }c_{i,j}\\neq c_{i',j},\\nonumber\\\\\n  &&\\!\\!\\!\\!\\!\\!\\!\\!\n   z_{i, i', j} \\rightarrow \\big((x_{i,j,0} = x_{i',j,0})\n   \\land \\dots \\land (x_{i,j,s-1} = x_{i',j,s-1})\\big).\\label{eq:cnf5}\n\\end{eqnarray*}\n\nNotice that the implication is again in one direction only. Below we enforce that some\n$z_{i, i', j}$ variables must be true, but there are no constraints that enforce\n$z_{i, i', j}$ variables to be false. \n%\n\nThis can be written as a CNF using the following clauses:\n\\begin{equation}\n\\bigwedge_{k \\in \\la s \\ra}\n\\big((\\overline z_{i, i', j} \\lor {x}_{i,j,k} \\lor \\overline {x}_{i',j,k}) \\land\n     (\\overline z_{i, i', j} \\lor \\overline{x}_{i,j,k} \\lor {x}_{i',j,k})\\big)\n\\label{eq:cnf6}\n\\end{equation}\n%\n%\n%\n\nFinally, to make sure that $c_{i,j} = c_{i',j} \\pm s$ for some $j \\in [n]$, we specify\n\\begin{equation}\n    \\forall i \\neq i'\\in \\langle 2^n\\rangle,\\ \\ \\ \\ \\bigvee_{j : c_{i,j} \\neq c_{i',j}} {z}_{i, i', j}.\\label{eq:cnf7}\n\\end{equation}",
+   "plain": "相差恰好 s 蕴含取值不同且全部独热位相同。(5) 等价单向蕴含，按 c 不等索引加入 (6) 等价存在互补位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_38": {
+   "id": "A2694.claim_38",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Whole CNF encodes full cliques",
+   "original": "Recall that $G_{n, s}$ has a clique of size $2^n$ if and only if there exist vertices $c_i \\in s\\change{\\cdot} w(i) + \\la s \\ra^n$ for all $i \\in \\la 2^n \\ra$ such that for all $i \\neq i'$ there exist at least two $j \\in [n]$ such that $c_{i,j} \\neq c_{i',j}$ and there exists at least one $j \\in [n]$ such that $c_{i,j} = c_{i',j} \\pm s$.\n\n%\n%\n%\n\n%\n%\n\nOur CNF will encode the coordinates of the $c_i$. For each $i \\in \\la 2^n\\ra$, $j \\in [n]$, $k \\in \\la s \\ra$, we define Boolean variables $x_{i, j, k}$ which are true if and only if $c_{i,j} = s\\change{\\cdot}w(i)_j + k$. We therefore need to encode that exactly one of $x_{i, j, 0}$, $x_{i, j, 1}$, $\\hdots$, $x_{i, j, s-1}$ is true. We use the following clauses",
+   "plain": "任意正 n,s，满团存在性与存在符合坐标解释的 X、Y、Z 且满足 (1),(3),(4),(5),(6) 等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_39": {
+   "id": "A2694.claim_39",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Quadratic dependence at fixed n",
+   "original": "The variables and clauses, including precise formulas for their counts, are summarized in Table~\\ref{tbl:cnf-counts}. The sizes of the CNF encodings (before the addition of symmetry breaking clauses) of $G_{7,3}$, $G_{7,4}$, and $G_{7,6}$ are listed in Table~\\ref{tbl:cnf-counts2}.  Notice that for fixed $n$, the dependence on $s$ is quadratic, which is better than the $s^{2n}$ dependence one would get in the naive encoding of $G_{n,s}$ as a graph. This compact encoding, when combined with symmetry breaking,  is a core reason why we were able to prove Theorem~\\ref{thm:main}.",
+   "plain": "固定正 n 时变量和子句总量之和精确等于正二次首项的多项式。朴素邻接矩阵的有序点对数精确等于一个正系数乘 s^(2n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_40": {
+   "id": "A2694.claim_40",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Orbit reduction of assignment extensions",
+   "original": "Our approach can be described in general terms as identifying groups of coordinates whose assignments exhibit interesting symmetries and calculating the equivalence classes of these assignments. Given a class of symmetric assignments, it holds that one of these assignments can be extended to a clique of size 128 if and only if every assignment in that class can be extended as well. It is then enough to pick a canonical representative for each class, add clauses forbidding every assignment that is not canonical, and finally determine the satisfiability of the formula under the canonical representative of every class of assignments: if no canonical assignment can be extended to a satisfying assignment for the formula, then the formula is unsatisfiable. In order to forbid assignments that are not canonical, we use an approach similar to the one described in~\\cite{heule15_symmetry_breaking_drat}.",
+   "plain": "测试的 s 下任意赋值分类若类内各投影可通过保持初始约束的置换相互转移，那么可扩展性类内相同，各类代表均不可扩展则无可行解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_41": {
+   "id": "A2694.claim_41",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Forced coordinates after setting c3",
+   "original": "The reasoning in the proof of Theorem~\\ref{thm:break} leads to the following forced settings, once we assign $c_3 = (s,s+1,\\star_s,\\star_s,1,1,1)$ and apply unit propagation:\n \n \\begin{itemize}\n \\item[] $(c_{19,1},c_{19,2},c_{19,5})=(s,s+1,s+1)$,\n \\item[] $(c_{35,1},c_{35,2},c_{35,6})=(s,s+1,s+1)$,\n \\item[] $(c_{67,1},c_{67,2},c_{67,7})=(s,s+1,s+1)$.\n \\end{itemize}",
+   "plain": "对 s=3、4、6，从初始19项用独热互斥、Z 单子句及颜色复制传播，19、35、67 三行的前两位均为 s、s+1，其第5、6、7位分别为 s+1。并直接验证任意符合初值的满团必须满足这九项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_42": {
+   "id": "A2694.claim_42",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Three exclusions and inclusion-exclusion count",
+   "original": "Notice, however, that since the only positions in which $c_{19}$ and $c_{35}$ can differ by exactly $s$ are positions 5 and 6, and since $c_{19,5}$ and $c_{35,6}$ are already set to $s+1$, at least one of $c_{19,6}$ and $c_{35,5}$ has to be set to 1. Similarly, it is not possible for both $c_{35,7}$ and $c_{67,6}$ to not be 1 and for both $c_{67,5}$ and $c_{19,7}$ to not be 1. By the inclusion-exclusion principle, this reasoning alone discards $3(s-1)^2s^4-3(s-1)^4s^2+(s-1)^6$ cases. All of these cases can be blocked by adding the binary clauses\n$(x_{19,6,1}\\lor x_{35,5,1}) \\land \n (x_{35,7,1}\\lor x_{67,6,1}) \\land \n (x_{67,5,1}\\lor x_{19,7,1})$.\nThese three clauses are RAT clauses~\\cite{heule12_inprocessing_rules} with respect to the formula $\\Phi_{7,s}$.\n\nFurthermore, among the remaining $(2s-1)^3$ cases, several assignment pairs are symmetric. For example, the following two assignments are symmetric because one can be obtained from the other by swapping columns and rows:",
+   "plain": "有前述强制设置时三个对角对各至少一个 1。另保留 s≥3 时全部 s^6、剩余 (2s−1)^3 及容斥剔除数的公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_43": {
+   "id": "A2694.claim_43",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "RAT status of three binary clauses",
+   "original": "Notice, however, that since the only positions in which $c_{19}$ and $c_{35}$ can differ by exactly $s$ are positions 5 and 6, and since $c_{19,5}$ and $c_{35,6}$ are already set to $s+1$, at least one of $c_{19,6}$ and $c_{35,5}$ has to be set to 1. Similarly, it is not possible for both $c_{35,7}$ and $c_{67,6}$ to not be 1 and for both $c_{67,5}$ and $c_{19,7}$ to not be 1. By the inclusion-exclusion principle, this reasoning alone discards $3(s-1)^2s^4-3(s-1)^4s^2+(s-1)^6$ cases. All of these cases can be blocked by adding the binary clauses\n$(x_{19,6,1}\\lor x_{35,5,1}) \\land \n (x_{35,7,1}\\lor x_{67,6,1}) \\land \n (x_{67,5,1}\\lor x_{19,7,1})$.\nThese three clauses are RAT clauses~\\cite{heule12_inprocessing_rules} with respect to the formula $\\Phi_{7,s}$.",
+   "plain": "对三种 s，把第6节已设的19个单位子句并入作者生成的 Φ7,s。按印版三对变量各给出一个二元子句，要求每个子句有主元且与含互补文字的每个子句形成的检查都发生传播冲突。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "在原始 CNF 加19条初始单位子句的版本逐对子句反设，九次传播均冲突。尚未在本文件内证明每个枢轴所需的全部传播检查。"
+  },
+  "A2694.claim_44": {
+   "id": "A2694.claim_44",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Symmetric 3-by-3 example",
+   "original": "Furthermore, among the remaining $(2s-1)^3$ cases, several assignment pairs are symmetric. For example, the following two assignments are symmetric because one can be obtained from the other by swapping columns and rows:\n\n\\begin{center}\n\\begin{tabular}{l|ccc}\n&5&6&7\\\\\n\\hline\n$c_{19}$&$s+1$&1&2\\\\\n%\n$c_{35}$&2&$s+1$&2\\\\\n%\n$c_{67}$&1&1&$s+1$\n\\end{tabular}\n\\hspace{2cm}\n\\begin{tabular}{l|ccc}\n&5&6&7\\\\\n\\hline\n$c_{19}$&$s+1$&1&1\\\\\n%\n$c_{35}$&2&$s+1$&1\\\\\n%\n$c_{67}$&2&2&$s+1$\n\\end{tabular}\n\\end{center}",
+   "plain": "图示两个三阶矩阵含相同 s+1 对角，存在同步行列置换相互转换。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_45": {
+   "id": "A2694.claim_45",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 3 and canonical cases",
+   "original": "\\begin{figure*}\n\\centering\n\n\\begin{tabular}{c@{~~~~}c@{~~~~}c@{~~~~}c@{~~~~}c}\n$(0,1,1,0,0,1)$&\n$(0,1,1,0,1,1)$&\n$(0,1,1,0,2,1)$&\n$(0,1,1,1,0,0)$&\n$(0,1,1,1,0,2)$\\\\\n$(0,1,1,1,1,0)$&\n$(0,1,1,1,1,1)$&\n$(0,1,1,1,1,2)$&\n$(0,1,1,1,2,0)$&\n$(0,1,1,1,2,1)$\\\\\n$(0,1,1,1,2,2)$&\n$(0,1,1,2,1,1)$&\n$(0,1,1,2,2,1)$&\n$(1,1,0,0,1,1)$&\n$(1,1,0,0,2,1)$\\\\\n$(1,1,0,2,1,1)$&\n$(1,1,0,2,2,1)$&\n$(1,1,1,1,1,1)$&\n$(1,1,1,1,1,2)$&\n$(1,1,1,1,2,2)$\\\\\n$(1,1,1,2,2,1)$&\n$(1,1,2,0,2,1)$&\n$(1,1,2,1,2,1)$&\n$(1,1,2,1,2,2)$&\n$(2,1,1,2,2,1)$\\\\\n$(1,1,2,0,3,1)$&\n$(1,1,2,1,3,1)$&\n$(1,1,2,1,3,2)$&\n\\end{tabular}\n\\caption{The \\changeprime{28} canonical cases for \\changeprime{$s\\ge 4$}.\n  \\changeprime{The first 25 are the canonical cases for $s=3$} Each vector corresponds to the values of the coordinates $(c_{19,6},c_{19,7},c_{35,5},c_{35,7},c_{67,5},c_{67,6})$.\n\\change{Note that $c_{19,7} = 1$ in all canonical cases.}}\n\\label{tbl:s3-new}\n\\end{figure*}\n\nThis additional symmetry breaking reduces the number of cases for the\nlast three coordinates of the vertices $c_{19}$, $c_{\\change{35}}$,\nand $c_{67}$ from the trivial $s^6$ to 25 cases for $s=3$ and 28 cases\nfor $s\\geq 4$. Figure~\\ref{tbl:s3-new} shows the \\changeprime{28}\ncanonical cases for \\changeprime{$s\\ge 4$}.",
+   "plain": "图3按原顺序取前25个或全部28个向量。对每个 s≥3 用六种同步行列置换及逐列固定0、1的相等模式编码轨道。证明代表合法、第二项为1、键互异且穷尽，并证明任意更大字母表压到四个符号保持合法性及轨道键。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_46": {
+   "id": "A2694.claim_46",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Row-column swap and c19,7",
+   "original": "\\change{From the previous section, we know that either $c_{19,7} = 1$\n  or $c_{67,5} = 1$. Via the row/column swap symmetries for the last\n  three coordinates of $c_{19},c_{35},$ and $c_{67}$, we can always\n  impose without loss of generality that $c_{19,7} = 1$. The particular permutation we use is\n      $(c_{19,6},c_{19,7},c_{35,5},c_{35,7},c_{67,5},c_{67,6}) \\mapsto\n      (c_{67,6},c_{67,5},c_{35,7},c_{35,5},c_{19,7},c_{19,6})$.",
+   "plain": "任六元组合法时按原行列交换翻转六项，所得矩阵可由行列作用实现，仍合法且原或新第二项等于一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_47": {
+   "id": "A2694.claim_47",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Reduction of free coordinates of c3",
+   "original": "In addition, as long\n  as we do not impose any symmetry-breaking conditions on the third\n  and fourth coordinates of $c_{19},c_{35},c_{67}$, we can say WLOG\n  that} the third and fourth coordinates of $c_{3}$ take values in\n$\\la 2 \\ra$ instead of $\\la s \\ra$.",
+   "plain": "未固定特殊三行第三、四列时，任意初始满团可换为只在第三、四列变化的满团，且第 3 行这两项都小于二。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_48": {
+   "id": "A2694.claim_48",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 4",
+   "original": "\\begin{figure}[b]\n\\centering\n$\\begin{array}{ccr@{}c@{\\,,\\,}c@{\\,,\\,}c@{\\,,\\,}c@{\\,,\\,}c@{\\,,\\,}c@{\\,,\\,}c@{}l}\nc_{0}  &=& (&\\bm{ 0}&{\\bf 0}&{\\bf 0}&{\\bf 0}&{\\bf 0}&{\\bf 0}&{\\bf 0}&)\\\\\nc_{1}  &=& (&\\bm{ s}&{\\bf 1}&{\\bf 0}&{\\bf 0}&{\\bf 0}&{\\bf 0}&{\\bf 0}&)\\\\\nc_{3}  &=& (&\\bm{ s}&\\bm{ s+1}&\\star_2&\\star_2&{\\bf 1}&{\\bf 1}&{\\bf 1}&)\\\\\nc_{19} &=& (&s&s+1&\\star_3&\\star_3&s+1&\\star_3&1&)\\\\\nc_{35} &=& (&s&s+1&\\star_4&\\star_4&\\star_3&s+1&\\star_3&)\\\\\nc_{67} &=& (&s&s+1&\\star_5&\\star_5&\\star_4&\\star_4&s+1&)\n\\end{array}$\n\\caption{Part of the symmetry breaking on the key vertices. The bold coordinates show the (unverified) initial symmetry breaking. The bold $s$ and $s+1$ coordinates in $c_1$ and $c_3$ are also implied by unit propagation.\nThe additional symmetry breaking is validated by checking a DRAT\nproof expressing the symmetry breaking clauses.}\n\\end{figure}",
+   "plain": "图4 的初始 19 个固定坐标加新强制项和每个星号的独立上界，若有初始解则有满足本图限制的解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已推出九个强制值，并证明了第三行两位换色。其余三行星号的不同上界还需同一变换同时成立。"
+  },
+  "A2694.claim_49": {
+   "id": "A2694.claim_49",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Orbit counts for columns 3 and 4 and case totals",
+   "original": "We break the computation into further cases by enumerating over choices for the third and fourth coordinates of vertices $c_{3}$, $c_{19}$, $c_{\\change{35}}$, \nand $c_{67}$.\nUp to this point, our description of the partial clique is invariant under the permutations of $\\la s-1 \\ra$ in the third and fourth coordinates as well as swapping the third and fourth coordinates. With respect to these automorphisms, for $s=3$ there are only $861$ equivalence classes for how to fill in the $\\star_s$ cases for these four vertices. For $s=4$ there are $1326$ such equivalence classes, and for $s=6$ there are $1378$ such equivalence classes. This gives a total of $25 \\times 861 = 21\\,525$ cases to check for $s = 3$, $28 \\times 1326 = 37\\,128$ cases to check for $s = 4$, and $28 \\times 1378 = 38\\,584$ cases to check for $s=6$.",
+   "plain": "列内以一个固定符号的出现位置和六对相等性完整编码重命名轨道，再按无序两列计数。s=3、4、6 的轨道数分别为861、1326、1378，乘对应图3情形数得到21525、37128、38584。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_51": {
+   "id": "A2694.claim_51",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Hardest case orbit count and replacement",
+   "original": "In initial experiments we observed for each $s\\in\\{3,4,6\\}$ that out of the \nmany thousands of subformulas (cases), one subformula was significantly harder to solve compared to the other subformulas. Figure~\\ref{fig:cubes} shows the coordinates of the key vertices of this subformula for $s\\in\\{3,4,6\\}$. Notice that the third and fourth coordinates are all $0$ for all the key vertices. We therefore applied additional symmetry breaking in case all of these coordinates are $0$. Under this case, the third and the fourth coordinates of vertex $c_2$ can be restricted to $(0,0)$, $(0,1)$, and $(1,1)$, and the last three coordinates of $c_2$ can only take values in $\\la 3 \\ra$. Furthermore, any assignment $(a, b, c)$ to the last three coordinates of $c_2$ is symmetric to the same assignment ``shifted right'', i.e.\\ $(c, a, b)$, by swapping columns and rows appropriately. These symmetries define equivalence classes of assignments that can also be broken at the CNF level. Under the case shown in Figure~\\ref{fig:cubes}, there are only 33 non-isomorphic assignments remaining\nfor vertex $c_2$ for $s \\geq 3$. We replace the hard case for each $s\\in\\{3,4,6\\}$ by the corresponding 33 cases, thereby\nincreasing the total number of cases mentioned above by 32.",
+   "plain": "最难情形中第 2 行的第三四位可限于 00、01、11，末三位取 0 至 2，循环右移保可扩展性。三种前缀与尾部旋转的轨总数 33，替换原分支后三组计数各增加 32。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "计数与作者归档中替换的分支数吻合，尚未证明右移对每个可扩展赋值均有效，也未完成尾部旋转的轨道唯一性证明。"
+  },
+  "A2694.claim_52": {
+   "id": "A2694.claim_52",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "DNF coverage and verification of unsatisfiability",
+   "original": "Each of the cases was solved using a SAT solver, which produced a proof of unsatisfiability that was validated using a formally-verified checker (details are described in the following section). To ensure that the combined cases cover the entire search space, we constructed for each $s\\in \\{3,4,6\\}$ a tautological formula in disjunctive normal form (DNF). The building blocks of a DNF are\nconjuctions of literals known as cube. We will use $\\alpha$ as a symbol for cubes as they can also be considered variable assignments. For each cube $\\alpha$ in the DNF, we prove that the formula after symmetry breaking under $\\alpha$ is unsatisfiable. Additionally, we mechanically check that the three DNFs are indeed tautologies.",
+   "plain": "按作者公开的原始文件还原三份 DNF 树及消除对称后的 CNF，子式数为21557、37160、38616。对每个布尔赋值存在符合的分支，对每条路径把全部文字作为单位子句加入相应公式后均不可满足。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "从归档无损还原三份分支树和额外子句，已证明这种树覆盖每个赋值。每个叶子加到对应公式后均不可满足的证明仍缺，日志核验不计作证明。"
+  },
+  "A2694.claim_55": {
+   "id": "A2694.claim_55",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Satisfiability of the four dimension-eight instances",
+   "original": "To check the accuracy of the CNF encoding, we verified that the generated formulas for $G_{8,2}$, $G_{8,3}$, $G_{8,4}$ and $G_{8,6}$ are satisfiable --- thereby confirming that Keller's conjecture is false for dimension 8. These instances, by themselves, have too many degrees of freedom for the solver to finish. Instead, we added to the CNF the unit clauses consistent with the original clique found in the paper of Mackey~\\cite{mackey2002cube} (as suitably embedded for the larger graphs). Specification of the vertices was per the method in Section~\\ref{sec:encoding} and~\\ref{sec:sym}. These experiments ran on Stanford's Sherlock cluster and took less than a second to confirm satisfiability.",
+   "plain": "对所有列出的 s=2、3、4、6，八维 CNF 均可满足且八维 Keller 命题不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已有图9的八维有限团，尚未在文件内把打包数字转换为四组编码的赋值并推出几何反例。"
+  },
+  "A2694.claim_56": {
+   "id": "A2694.claim_56",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Minimal counterexample parameters",
+   "original": "Figure~\\ref{fig:clique256} shows an illustration of a clique of size 256 in $G_{8,2}$.\nThis is the smallest counterexample for Keller's conjecture, both in the dimension ($n=8$)\nas in the number of coordinates ($s=2$).",
+   "plain": "八维 s=2 有满团且八维反例存在。任何正维几何反例至少八维，任何满团的参数 n≥8 且 s≥2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "八维图例可独立验证，但七维的不可满足性以及所有低维的排除和几何最小性均需额外证明。"
+  },
+  "A2694.claim_57": {
+   "id": "A2694.claim_57",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 9",
+   "original": "Figure~\\ref{fig:clique256} shows an illustration of a clique of size 256 in $G_{8,2}$.\nThis is the smallest counterexample for Keller's conjecture, both in the dimension ($n=8$)\nas in the number of coordinates ($s=2$). \nThe illustration uses a \n\\ifCOLOR\nblack, dark blue, white, or light blue dot\n\\else\nblack circle, black square, white circle, or white square\n\\fi\nto represent a coordinate set to 0, 1, 2, or 3, respectively.\nNotice that for each pair of vertices it holds that they have a complementary \n\\ifCOLOR\n(black vs white or dark blue vs light blue) dot\n\\else\n(black vs white) circle or square \n\\fi\nand at least one other different coordinate \n\\ifCOLOR\n(a different color).\n\\else\n(black/white or circle/square or both).\n\\fi",
+   "plain": "按图 9 逐点读出 256 个互异八元组，每点各项属于 0..3，每对至少一位互补且至少两位不同，构成 G8,2 团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_58": {
+   "id": "A2694.claim_58",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Integer points and cube indices",
+   "original": "Let $T \\subset \\mathbb R^d$ be any set of cube corners such that $[0, 1)^d + T$ is a cube tiling. By the definition of cube tiling, we know that for any $x \\in \\mathbb Z^d$, there exists a unique $t \\in T$ such that $x \\in C^d(t)$. \n\nLikewise, for any $t \\in T$, there exists a unique $x \\in \\mathbb Z^d$ such that $x \\in C^d(t)$. This is the point $x := (\\lceil t_1\\rceil, \\lceil t_2 \\rceil, \\hdots, \\lceil t_n\\rceil)$, where $\\lceil r \\rceil$ represents the least integer that $r$ does not exceed. Thus, we can refer to each cube by the integral point it contains. For all $x \\in \\mathbb Z^d$, we let $t(x) \\in T$ be the unique corner such that $x \\in C^d(t(x))$.",
+   "plain": "平铺中每个整点唯一被覆盖，每个立方体恰含一个整点且其坐标是相应角点的最小整数上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_59": {
+   "id": "A2694.claim_59",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Staggered rows and column example",
+   "original": "\\change{To illustrate this definition, consider the tiling $T =\n  \\{(a+ 0.5 b,b) + [0,1)^2 : a,b \\in \\mathbb Z\\}.$ That is a tiling of\n  cubes in $\\mathbb R^2$ where the cubes line up in horizontal rows, but\n  each row is shifted by $0.5$ from the next row. For all $x \\in\n  \\mathbb R^2$, $T_1(x)$ is one of these rows of cubes. However,\n  $T_2(x)$ is a ``zig-zag'' column of cubes, where each successive\n  cube moves back/forth by $1/2$ across the vertical line through $x$.}",
+   "plain": "角点 (a+b/2,b) 构成平铺。水平截取一整行，垂直截取逐行唯一，相邻横坐标差绝对值为 1/2。二周期性质单列在第61项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_60": {
+   "id": "A2694.claim_60",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Replacement of alternating rows",
+   "original": "\\change{To partially illustrate the lemma, recall the tiling $T =\n  \\{(a+ 0.5 b,b) + [0,1)^2 : a,b \\in \\mathbb Z\\}.$ By the replacement\n  lemma, if we shift every other row so that it is offset by $1/3$\n  instead of $1/2$,\n  then no \\emph{new} facesharing is introduced.}",
+   "plain": "对奇数行将 1/2 偏移改为 1/3，结果仍铺满，若两块新共面则原来就共面。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_61": {
+   "id": "A2694.claim_61",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Periodicity of staggered rows",
+   "original": "cube tiling $[0, 1)^d + T$ are \\emph{periodic} if for all $t \\in T$\nand \\change{$x \\in \\mathbb \\mathbb Z^d$}, we also have $t + 2x \\in\nT$. For instance, $T = \\mathbb Z^d$ is periodic, \\change{as well as\n  the tiling $T = \\{(a+ 0.5 b,b) + [0,1)^2 : a,b \\in \\mathbb Z\\}.$\n  mentioned earlier.} In the $t(x)$ notation (see",
+   "plain": "交错行铺法在所有 2 倍整向量平移下封闭，标准整格另在 T33。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2694.claim_62": {
+   "id": "A2694.claim_62",
+   "form": "A2694",
+   "paper": "1910.03740",
+   "user": "wanghaoyu-hue",
+   "label": "Footnote 4",
+   "original": "We say that a periodic tiling is \\emph{$s$-discrete} if every coordinate has at most $s$ distinct values modulo $1$ in the tiling. A key observation is that $s$ is bounded by the a function of the dimension.\\footnote{This is a (ultimately equivalent) variant of a definition of Kisielewicz and {\\L}ysakowska~\\cite{kisielewicz2017rigid,kisielewicz2015keller,kisielewicz2017towards}. They defined for $x \\in  \\mathbb{R}^d$ and $i \\in [d]$, $L(T,x,i)$ to be the set of all $i^{\\text{th}}$ coordinates $t_i$ of vectors $t \\in T$ such that \n$([0,1)^d + t) \\cap ([0,1]^d + x) \\neq \\emptyset$ and $t_i \\leq x_i$. A tiling is $s$-discrete if and only if $L(T, x, i) \\le s$ for all $x$ and $i$.}",
+   "plain": "正维度的周期平铺每轴至多 s 个模一类，等价于任何 x 的局部集合 L(T,x,i) 基数至多 s，左边立方体半开，右边对照盒闭，另有 t_i≤x_i。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2694,
+    "at": "2026-12-12T22:12:43Z",
+    "module": "Audit.A2694",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
