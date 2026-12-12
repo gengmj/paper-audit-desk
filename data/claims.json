@@ -4520,13 +4520,6 @@
   "issue": 2700,
   "version": "v3"
  },
- "1205.3300": {
-  "user": "ff66ccff",
-  "status": "claimed",
-  "at": "2026-12-12T23:11:18Z",
-  "issue": 2701,
-  "version": "v3"
- },
  "1507.02137": {
   "status": "done",
   "auditors": [

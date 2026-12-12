@@ -21892,6 +21892,31 @@
     "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2703": {
+   "id": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "issue": 2703,
+   "at": "2026-12-12T23:43:44Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Corollary 2",
+     "why": "Corollary 2 的五项等价中: (1) 全生成函数 F_S(x,y,t) 的 Lipshitz 多元 D-finite (185 行脚注: 全部偏导在 Q(x,y,t) 上张成有限维) 在 Mathlib 中没有对应谓词与理论 (MvPowerSeries 只有 pderiv 原语, 无分数域有限维性判定与 Lipshitz 专门化保持定理); (4) 与 moreover 句的 |G_S| 需要 G_S 作为保持 chi 的 Q(x,y) 有理自同构群 (200-206 行仅给出引用式定义) 及其有限性与阶, Mathlib 无二元有理函数域自同构群的现成对象; (5) 的 axial symmetry 全文未定义 (仅 228 与 267 行使用, 定义在引用的 Bousquet-Melou-Mishna 2010 中); (3) 的 K, rho 量词在条目内未写明, 且 74 个无奇异步集是按对称类计数的外部枚举 (附录只列 51 个无限群例, 74 名单在引用的 BoMi10 表 4, 本文未给出). 任一处自创定义都不能保证与印刷版等价, 故整条 Corollary 2 入 skipped."
+    },
+    {
+     "label": "Theorem 1, third sentence (full generating function not D-finite)",
+     "why": "F_S(x,y,t) 在 Q[[x,y,t]] 中的多元 Lipshitz D-finite (185 行脚注: 对 Q(x,y,t) 全部偏导数张成的向量空间有限维) 在 Mathlib 中没有对应谓词与理论: 只有 MvPowerSeries.pderiv 原语, 无分数域上的 holonomic 有限维判定接口, 也无 (0,0) 专门化保持 D-finite 的 Lipshitz 定理 (本文 361 行引用). 用只对 t 的微分方程代替会改变含义, 故该句单列 skipped; Theorem 1 的前两句 (生成函数与序列) 已在 claim_1 中照印转写."
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -90287,6 +90312,288 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2703.claim_1": {
+   "id": "A2703.claim_1",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Let $\\mathfrak{S} \\subseteq \\{0,± 1 }^2$ be any of the 51 nonsingular step sets in $\\mathbb{N}^2$ with infinite group~$G_{\\mathfrak{S}}$. Then the generating function $F_{\\mathfrak{S}}(0,0,t)$ of ${\\mathfrak{S}}$-excursions is not D-finite. Equivalently, the excursion sequence $(e^{\\mathfrak{S}}_n)_{n\\geq 0}$ does not satisfy any nontrivial linear recurrence with polynomial coefficients. In particular, the full generating function $F_{\\mathfrak{S}}(x,y,t)$ is not D-finite. (The third sentence is in skipped; see below.)",
+   "plain": "list51B 逐个列出附录 Table 1 的 51 个步集: 步图宏的 8 个比特按宏定义顺序 (依次为 (-1,-1),(0,-1),(1,-1),(-1,0),(1,0),(-1,1),(0,1),(1,1)) 解码; 已用 Python 动态规划复核 51 行首 9 项游历数与 Table 1 完全一致. DFiniteSeriesB 按脚注的一元定义: 存在不全为零的多项式系数线性微分方程 (PowerSeries 求导迭代); DFiniteSeqB 按 Theorem 1 第二句: 不存在不全为零的多项式系数线性递推. 本条转写前两句; 第三句全生成函数句见 skipped.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在证明链的三处接口, Mathlib 均无现成理论: (1) Theorem 4 在 51 例上的专门化, 其中周期支须逐例确认周期为 2 (附录星号 8 例), 而 Theorem 4 的全称印刷版为假 (见 claim_3), 不能直接引用; (2) Theorem 3 的 G 函数算术 (Chudnovsky-Andre 全局幂零 + Katz 有理指数), Mathlib 无 G 函数与全局幂零概念; (3) 51 例的 minimal polynomial 与不可约/非 cyclotomic 判定 (附录 Table 2 只给 mu_rho, mu_c, 论文以 Maple 的 irreduc 与 iscyclotomic 完成, Mathlib 无 Q[x] 不可约判定链与 Phi_N 系数界). 反例试过: Python 复算 51 例游历数与 Table 1 一致, 未发现任何一例生成函数实际 D-finite; 陈述预期为真, 但目前证不出."
+  },
+  "A2703.claim_2": {
+   "id": "A2703.claim_2",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Theorem 3",
+   "original": "Let $(a_n)_{n \\geq 0}$ be an integer-valued sequence whose $n$-th term $a_n$ behaves asymptotically like $K \\cdot \\rho^n \\cdot n^\\alpha$, for some real constant $K>0$. If the \\emph{growth constant}~$\\rho$ is transcendental, or if the \\emph{singular exponent}~$\\alpha$ is irrational, then the generating function $A(t) = \\sum_{n \\geq 0} a_n t^n$ is not D-finite.",
+   "plain": "渐近等价按比值趋于 1 转写 (asympEquivB); rho 为超越数读作 rho 不是 Q 代数数 (非 IsAlgebraic Q rho); alpha 为实数, n^alpha 为实幂. 印刷版未写 rho 的范围, 本条按增长常数取 rho>0 (原文上下文 384-386 行的 exponentially bounded 序列亦在此范围内), 并在此点明该读法. D-finite 按一元定义 (DFiniteSeriesB).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在证明的算术链: 论文自述 Birkhoff-Trjitzinsky 只推出 rho 与 alpha 为代数数, 无理指数推出非 D-finite 的关键一步须用 Chudnovsky-Andre 的全局幂零与 Katz 的正则奇点有理指数 (430-449 行), Mathlib 无 G 函数、全局幂零、Katz 定理, 也无 D-finite 系数渐近的转移定理. 反例试过: 有理指数的整数 D-finite 序列确实可呈同一渐近形 (如二项式型), 未找到 alpha 无理或 rho 超越的整数序列反例; 陈述在取定的读法下预期为真."
+  },
+  "A2703.claim_3": {
+   "id": "A2703.claim_3",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Theorem 4 (Denisov & Wachtel)",
+   "original": "Let $\\mathfrak{S} \\subseteq \\{0,± 1 }^2$ be the step set of a walk in the quarter plane~$\\mathbb{N}^2$, which is not contained in a half-plane. Let $e_n = e^{\\mathfrak{S}}_n$ denote the number of ${\\mathfrak{S}}$-excursions of length $n$ using only steps in~$\\mathfrak{S}$, and let $\\chi = \\chi_{\\mathfrak{S}}$ denote the characteristic polynomial $\\sum_{(i,j)\\in \\mathfrak{S}}x^{i}y^{j}$. Then, the system $\\frac{\\partial \\chi}{\\partial x} = \\frac{\\partial \\chi}{\\partial y} = 0$ has a unique solution $(x_0,y_0) \\in \\mathbb{R}_{> 0}^2$. Next, define $\\rho := \\chi(x_0,y_0)$, $c := \\frac{\\frac{\\partial^2 \\chi}{\\partial x \\partial y}}{\\sqrt{\\frac{\\partial^2 \\chi}{\\partial x^2} \\cdot \\frac{\\partial^2 \\chi}{\\partial y^2}}}(x_0, y_0)$, $\\alpha := -1 - \\pi/\\arccos(-c)$. Then, there exists a constant~$K>0$, which depends only on~$\\mathfrak{S}$, such that: if the walk is aperiodic, $e_n \\sim K \\cdot \\rho^n \\cdot n^\\alpha$; if the walk is periodic (then of period $2$), $e_{2n} \\sim K \\cdot \\rho^{2n} \\cdot (2n)^\\alpha$, $e_{2n+1} = 0$.",
+   "plain": "照印刷版全量转写: chi 与各阶导数写成单项式求和 (chiB, chiXB 等, 即逐项导数公式); 半平面按过原点的闭半平面读 (任意平移半平面总能包含有限步集, 故只能作此读); aperiodic 按紧前 462-463 行的定义转写: 对每个终点 (i,j), 不存在 d>1 整除所有使 f(i,j,n) 非零的 n (即该集合的 gcd 为 1, 集合为空或只含 0 时 gcd 非 1, 与转写一致); rho,c,alpha 由任一正临界点给出 (印刷版先断言其唯一, Lean 对一切临界点量化与此等价); 周期支含 e_{2n+1}=0 与渐近式两项. 本条附反例: 步集 {(1,0),(0,1),(-1,-1)} 满足小步且不在任何过原点半平面内, 每步坐标和 mod 3 增 1 故 e_n 非零即 3 整除 n, 按印刷定义不 aperiodic (原点处 gcd=3), 而 e_3=2 非零, 与周期支在 n=1 处的 e_{2n+1}=0 矛盾; 故印刷版周期则周期 2 在全称量词下为假 (这是周期 3 的 Kreweras 型步集; 598 行作者只在 74 个无奇异模型中检查过周期例, 定理陈述并未如此限定).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_4": {
+   "id": "A2703.claim_4",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 4: drift formulas",
+   "original": "$\\mathbb{E}[Y_1(k)]=\\frac{x_0}{\\chi(x_0,y_0)}\\frac{\\partial\\chi}{\\partial x}(x_0,y_0)$, $\\mathbb{E}[Y_2(k)]=\\frac{y_0}{\\chi(x_0,y_0)}\\frac{\\partial\\chi}{\\partial y}(x_0,y_0)$ (lines 507-510, with each step $(i,j)$ given probability $x_0^iy_0^j/\\chi(x_0,y_0)$).",
+   "plain": "重加权步 (i,j) 的概率为 x^i y^j / chi(x,y); 一阶矩即本条两等式, 对任意步集 S 与 x,y 非零、chi 非零成立, 逐项用 x*x^(i-1)=x^i. 未加临界点假设; 在临界点处两式给出期望 0, 与 504-510 行一致.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_5": {
+   "id": "A2703.claim_5",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 4: second moments at a critical point",
+   "original": "$\\Cov(Y)=\\frac{1}{\\chi(x_0,y_0)}\\begin{pmatrix}x_0^2\\frac{\\partial^2\\chi}{\\partial x^2}(x_0,y_0)&x_0y_0\\frac{\\partial^2\\chi}{\\partial x\\partial y}(x_0,y_0)\\\\ x_0y_0\\frac{\\partial^2\\chi}{\\partial x\\partial y}(x_0,y_0)&y_0^2\\frac{\\partial^2\\chi}{\\partial y^2}(x_0,y_0)\\end{pmatrix}$ at a point where the first derivatives vanish; and $\\mathbb{E}[W_1W_2]=c$ after the rescaling of lines 532-535.",
+   "plain": "在临界点 chi_x=chi_y=0 处, 一阶矩为 0 (claim_4), 二阶矩化简为 x^2 chi_xx/chi, xy chi_xy/chi, y^2 chi_yy/chi 三式; 本条只写归一化前的二阶矩 (526-530 行的 Cov 公式), W 的归一化在 claim_6.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_6": {
+   "id": "A2703.claim_6",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 4: correlation coefficient formula",
+   "original": "$\\mathbb{E}[W_1W_2]=\\frac{\\frac{\\partial^2\\chi}{\\partial x\\partial y}}{\\sqrt{\\frac{\\partial^2\\chi}{\\partial x^2}\\frac{\\partial^2\\chi}{\\partial y^2}}}(x_0,y_0)=c$ (lines 533-535, after $(W_1,W_2)=(Y_1/\\sqrt{\\mathbb{E}[Y_1^2]},Y_2/\\sqrt{\\mathbb{E}[Y_2^2]})$).",
+   "plain": "归一化后的相关系数 = E[IJ]/sqrt(E[I^2] E[J^2]); 代入 claim_5 的三式并约去 x*y/chi 得 chi_xy/sqrt(chi_xx chi_yy), 与 c 的定义一致. 假设 chi, chi_xx, chi_yy 为正, 使 sqrt 内的量为正而非 Lean 垃圾值; Cauchy-Schwarz 给出 c 在 [-1,1] 的断言未单独成条.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_7": {
+   "id": "A2703.claim_7",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Example 23: characteristic polynomial",
+   "original": "Example 23: $\\mathfrak{S}=\\{(-1,0),(0,1),(1,0),(1,-1),(0,-1)}$, with $\\chi:=\\frac1x+\\frac1y+x+y+\\frac{x}y$ (lines 689-696).",
+   "plain": "S23B 即 Example 23 的步集; chiB 的求和逐项展开即得印刷表达式, 对一切实数 x,y 成立 (x,y 为 0 时负幂项在 Lean 中为 0, 与 1/x, 1/y 的约定一致).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_8": {
+   "id": "A2703.claim_8",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Example: derivative numerators, equation (system-example)",
+   "original": "$\\chi_x:=x^2+x^2y-y$, $\\chi_y:=y^2-x-1$ (lines 701-703; these are the Maple numerators of the derivatives).",
+   "plain": "Maple numer 对消分母后: 对 chi 的 x 导数分母为 x^2*y, 对 y 导数分母为 y^2; 故 x^2*y*chi_x = x^2+x^2*y-y 且 y^2*chi_y = y^2-x-1, 对 x,y 非零逐项展开成立.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_9": {
+   "id": "A2703.claim_9",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Example Step 4: polynomial R",
+   "original": "To conclude, we compute $R(x)=x^3\\mu_c\\left(\\frac{x^2+1}{2x}\\right)=x^6+2x^5+6x^4+5x^3+6x^2+2x+1$, where $\\mu_c=8t^3+8t^2+6t+1$ (lines 731-732 and 740-741).",
+   "plain": "把 mu_c(t)=8t^3+8t^2+6t+1 代入 t=(x^2+1)/(2x) 再乘 x^3, 与印刷的 R(x) 逐项相等 (x 非零). 本条只转写该恒等式; 741-747 行的 R 不可约与非 cyclotomic 的 Maple 判定未成条.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_10": {
+   "id": "A2703.claim_10",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Theorem 4 counterexample step: e_3 for {(1,0),(0,1),(-1,-1)}",
+   "original": "$e_n=e^{\\mathfrak{S}}_n$ denote the number of $\\mathfrak{S}$-excursions of length $n$ (Theorem 4), and in the periodic case $e_{2n+1}=0$.",
+   "plain": "对步集 {(1,0),(0,1),(-1,-1)}, 长度 3 且全程留在象限、终点回原点的游历恰有两条: (1,0)(0,1)(-1,-1) 与 (0,1)(1,0)(-1,-1), 故 e_3=2, 由 walkCountB 递归的内核 decidable 验证. 本条是证伪 claim_3 的有限一步, 不是独立的论文结论.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2703.claim_11": {
+   "id": "A2703.claim_11",
+   "form": "A2703",
+   "paper": "1205.3300",
+   "user": "ff66ccff",
+   "label": "Theorem 4 counterexample step: period 3 invariant",
+   "original": "the walk is said to be aperiodic when the gcd of $\\{n\\in\\mathbb{N}\\mid f_{\\mathfrak S}(i,j,n)\\neq0$ is~1 for all $(i,j)$. Otherwise, it is periodic (lines 462-463); Theorem 4 then asserts period 2 and $e_{2n+1}=0$.",
+   "plain": "步集 {(1,0),(0,1),(-1,-1)} 的每一步坐标和 mod 3 增 1 ((1,0),(0,1) 增 1, (-1,-1) 增 -2 与 1 同余), 故任一起终点的非零 walkCount 满足终点坐标和减起点坐标和与长度 n 在 mod 3 下同余 (辅助归纳); 特例原点游历的 e_n 非零即 3 整除 n. 与 claim_10 合用得到 claim_3 的反例: 该步集不 aperiodic 但 e_3 非零.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2703,
+    "at": "2026-12-12T23:43:44Z",
+    "module": "Audit.A2703",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
