@@ -1654,14 +1654,11 @@
   "at": "2026-12-10T03:59:51Z"
  },
  "1012.5329": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T04:59:44Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:00:45Z",
+  "issue": 2619,
+  "lead_for": [
    {
     "label": "Example Gversusg-v: reg 3 in char 2, reg 2 in char 3 (ring as printed)",
     "severity": "笔误"
