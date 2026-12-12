@@ -6,7 +6,7 @@
   "field": "cs.CC",
   "topic": "alg",
   "citations": 0,
-  "citations_checked": false,
+  "citations_checked": true,
   "why": "对每个正整数 r，令 n=r(r+1)/2，存在 n 阶整数矩阵 A，使所有 i,j 满足 AᵢⱼAⱼᵢ=δᵢⱼ，且将 A 视为有理数矩阵后的秩恰为 r。。推荐理由：建议审计第 3 节 Claim 6 与 Claim 8 的联合结论：对每个正整数 r，令 n=r(r+1)/2，存在 n 阶整数矩阵 A，使 A 与其转置的逐项乘积为单位矩阵且 A 在有理数域上的秩恰为 r，这一通信复杂度中的 fooling set 构造可用逐项等式与 Matrix.rank 表述。",
   "source": "user",
   "added_by": "KEYLUNdhdh",

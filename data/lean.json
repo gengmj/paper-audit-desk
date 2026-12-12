@@ -19556,6 +19556,43 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2601": {
+   "id": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "issue": 2601,
+   "at": "2026-12-12T16:31:19Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Definition 2.3 (FSZ constructions)",
+     "why": "R_n的定义需要P_{B,den(r)}（Ψ_B中素因子p-1的LCM）、A1/A2的有理数幂与n为P倍数的守卫、以及F_B上的有限乘积与部分分式展开a_{i,k}整套基础设施；本包只以aOne/aTwo辅助定义支撑Proposition 4.2(2)，R_n本身未建成可引用的Mathlib定义，故不单独作claim。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "A1的渐近等式需要Bateman逆totient计数渐近（Proposition 2.2(1)，Mathlib无该定理）与分组分部求和，并使用φ(m)≳m/loglogm下界（Montgomery-Vaughan Thm 2.9，Mathlib无）；A2的界同样需要b≤(e^γ+o(1))B·loglogB（同一下界）与素数和估计。两部分都缺关键Mathlib定理，放入skipped。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "依赖未建的R_n与shifted函数hat-R_n基础设施：证明使用Stirling公式的弱形式与Gamma平移比Γ(x+τ)/Γ(x)~x^τ（原文Shift_R_Expression2与Gamma_shift_ratio），Mathlib无Γ函数在k/n一致范围的渐近打包引理， hat-R_n的三段估计无法无发明地闭合，放入skipped。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "消去程序需要Lemma 4.1两条极限、Lemma 3.3整性、Ψ_B上的广义Vandermonde整数权存在性与Hurwitz zeta求和恒等式∑_k ζ(i,k/b)=b^iζ(i)的完整链条；其中hat-r_{n,b}=(b+o(1))r_{n,1}依赖未建的R_n基础设施，放入skipped（只写抽象序列会丢失与Ψ_B、ρ_i的联系）。"
+    },
+    {
+     "label": "Section 1 quoted Ball-Rivoal bound",
+     "why": "第1节引用的维数下界是外部结果（Ball-Rivoal 2001）而非本文结论，本文的方法不证明该维数命题，不记为本文claim。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -74084,6 +74121,290 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2601.claim_1": {
+   "id": "A2601.claim_1",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Theorem 1.1",
+   "original": "For any small $\\varepsilon>0$, for all odd integer $s$ sufficiently large with respect to $\\varepsilon$, there are at least $(c_0-\\varepsilon)\\frac{s^{1/2}}{\\log^{1/2}s}$ many irrational numbers among $\\{\\zeta(3),\\zeta(5),\\zeta(7),\\cdots,\\zeta(s)\\}$, where $c_0=\\sqrt{\\frac{4\\zeta(2)\\zeta(3)}{\\zeta(6)}\\left(1-\\log\\frac{\\sqrt{4e^{2}+1}-1}{2}\\right)}$.",
+   "plain": "zeta(k) 取实数级数 tsum_m (m+1)^{-k}（内联写法；命题中只用 k=2,3,6 与奇数 k>=3，均收敛，避开 Mathlib riemannZeta 在 1 处的 junk 赋值）。采用的读法：small epsilon 与 sufficiently large 写为 对任意 eps>0 存在 N 使所有 odd s>=N 成立（eps>=c0 时右端非正，不等式平凡，故不另加 eps<c0）；at least many 按指标计数，即集合 {i : 3<=i<=s, i odd, zeta(i) irrational} 的 Nat.card 转实数（不用值集合的像以免碰撞塌缩）。log 为自然对数、sqrt 为 Real.sqrt；s>=N 且 odd 在证明中取 N>=3 后 log s>0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "主定理的证明即全文：需Lemma 2.5线性形、Lemma 3.3算术整性、Lemma 4.1分析极限与Proposition 5.1消去程序的完整链条；其中Lemma 4.1的Stirling估计与Proposition 5.1的Vandermonde消去未在Mathlib中形式化，反例搜索无（常数c0与渐近量级与数值一致）。"
+  },
+  "A2601.claim_2": {
+   "id": "A2601.claim_2",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 2.2(1)",
+   "original": "$|\\mathcal\\Psi_B|=\\left(\\frac{\\zeta(2)\\zeta(3)}{\\zeta(6)}+o_{B\\to+\\infty}(1)\\right)B$, where $\\mathcal\\Psi_B=\\{b\\in\\mathbb{N}\\mid\\varphi(b)\\leqslant B\\}$.",
+   "plain": "o(1) 不写裸符号，等价写为比值 (Nat.card Psi_B : Real)/B 随 B 趋于无穷时 Tendsto 到 zeta2*zeta3/zeta6。Psi_B 为 Definition 2.1 的集合（辅助定义 psiSet），varphi 为 Nat.totient，zeta 同 claim_1 的实数级数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "Bateman逆totient计数渐近：Mathlib无#{b:φ(b)≤B}~(ζ(2)ζ(3)/ζ(6))B的定理（Bateman 1972），也无相应的summatory totient渐近；反例无，量级与已知结果一致。"
+  },
+  "A2601.claim_3": {
+   "id": "A2601.claim_3",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 2.2(2)",
+   "original": "For all $b\\in\\mathcal\\Psi_B$, $\\{\\frac1b,\\frac2b,\\cdots,\\frac bb\\}\\subset\\mathcal F_B$, where $\\mathcal F_B=\\{\\frac ab\\in\\mathbb{Q}\\mid b\\in\\mathcal\\Psi_B,1\\leqslant a\\leqslant b,\\gcd(a,b)=1\\}$.",
+   "plain": "对 b>=1（totient 条件隐含）与 1<=k<=b，k/b 作为有理数属于 F_B（辅助定义 fSet；约分后表示属于 F_B 是命题内容本身）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2601.claim_4": {
+   "id": "A2601.claim_4",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 2.2(3)",
+   "original": "When $B$ is larger than some absolute constant, $|\\mathcal F_B|\\leqslant B^2$.",
+   "plain": "大于某绝对常数写为存在 B0 使一切 B>=B0 成立；|F_B| 为 Nat.card 转实数，B^2 为实数平方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要Proposition 2.2(1)的精确常数(1/2)ζ(2)ζ(3)/ζ(6)≈0.97<1（原文靠|F_B|=(1/2·ζ(2)ζ(3)/ζ(6)+o(1))B^2），粗略计数只能得O(B^2 loglogB)；缺Mathlib中的逆totient渐近定理，反例无。"
+  },
+  "A2601.claim_5": {
+   "id": "A2601.claim_5",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 4.2(1)",
+   "original": "(1) There exists a unique $x_0\\in(0,+\\infty)$ such that $f(x_0)=1$, $f>1$ on $(0,x_0)$, $f<1$ on $(x_0,+\\infty)$, and $x_0<\\frac{r(r+1)|\\mathcal F_B|}{s+1-(2r+1)|\\mathcal F_B|}$, where $f(X)=\\left(\\frac{X+2r+1}{X}\\right)^{|\\mathcal F_B|}\\left(\\frac{X+r}{X+r+1}\\right)^{s+1}$ for fixed $r\\in\\mathbb{Q}_+$.",
+   "plain": "参数化读法：|F_B| 抽象为正自然数参数 m（m>=1：在论文恒设下 F_B 非空；m=0 时原界右端为 0 与 x0>0 矛盾），r 为正有理数，s 为自然数；命题里显式补假设 0 < (s+1)-(2r+1)m（实数意义），该假设在论文中由恒设 s>=10(2r+1)B^2 与 Proposition 2.2(3) 给出，分母非正时原结论不可能。f 内联写出（在 X=0 处有除法 junk），故函数值条件均带 x>0 守卫。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2601.claim_6": {
+   "id": "A2601.claim_6",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 6.1",
+   "original": "When $b_1,\\ldots,b_D$ are $D$ distinct positive integers, $\\prod_{i=1}^D b_i^{\\varphi(b_i)}\\geqslant\\exp\\left(\\left(\\frac12\\frac{\\zeta(6)}{\\zeta(2)\\zeta(3)}+o_{D\\to+\\infty}(1)\\right)D^2\\log D\\right)$.",
+   "plain": "采用的读法：下界内 +o(1) 写为等价的 epsilon 形：对任意 eps>0 存在 D0 使一切 D>=D0 与一切单射正整数族 b (Fin D 到 N) 成立，两边转实数（右边为各因子 (b_i:Real)^{totient b_i} 之积）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明同Lemma 2.4：需Psi_x渐近与对φ(b)logφ(b)的分部求和下界，Mathlib缺Bateman定理与φ(m)≳m/loglogm下界；无反例，D^2logD量级正确。"
+  },
+  "A2601.claim_7": {
+   "id": "A2601.claim_7",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Lemma 2.5",
+   "original": "For all $\\theta \\in \\mathcal{F}_B$, we have $r_{n,\\theta} = \\rho_{0,\\theta} + \\sum_{3 \\leqslant i \\leqslant s, i\\ odd} \\rho_i \\zeta(i,\\theta)$, where $\\rho_i = \\sum_{k=0}^{n} a_{i,k}$ does not depend on $\\theta$, and $\\rho_{0,\\theta} = -\\sum_{k=0}^{n}\\sum_{\\ell=0}^{k}\\sum_{i=1}^{s} \\frac{a_{i,k}}{(\\ell+\\theta)^i}$.",
+   "plain": "参数化读法：R与a_{i,k}抽象为满足原文部分分式展开R_n(t)=∑_{i=1}^s∑_{k=0}^n a_{i,k}/(t+k)^i、对称性(-1)^i a_{i,k}=-a_{i,n-k}（原文第2节性质(2)）及deg≤-2等价条件∑_k a_{1,k}=0（展开在∞处t^{-1}系数为0）的任意对象；θ∈F_B⊂(0,1]读为0<θ≤1。ρ_i与ρ_{0,θ}按原文定义内联，ζ(i,θ)为Hurwitz级数∑_{ℓ≥0}(ℓ+θ)^{-i}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2601.claim_8": {
+   "id": "A2601.claim_8",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 3.1",
+   "original": "Let $L \\in \\mathbb{N} \\cup \\{0\\}$. Suppose $x_1,\\ldots,x_L$ be any $L$ consecutive terms in an integer arithmetic progression with common difference $b \\in \\mathbb{N}$, then for any prime $q \\nmid b$, $v_q(x_1\\cdots x_L) \\geq \\sum_{i=1}^{\\infty} \\left\\lfloor \\frac{L}{q^i} \\right\\rfloor$. In the degenerate case of $L=0$, we view $x_1\\cdots x_L = 1$.",
+   "plain": "v_q(乘积)≥∑_{i≥1}floor(L/q^i)等价写为整除q^{∑'}∣∏_{j<L}(x0+jb)（乘积为0时原文v_q按+∞约定不等式成立，整除式亦自动成立）；x_j为公差b∈ℕ的算术级数连续项，q为素数且q∤b。∑'i, L/q^{i+1}即∑_{i≥1}floor(L/q^i)（有限支撑）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2601.claim_9": {
+   "id": "A2601.claim_9",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 3.2",
+   "original": "For any nonnegative integers $\\ell$ and $k$, $d_{n}^{\\ell} \\cdot [t^{\\ell}](\\widetilde{F}_{b,a}(t-k)) \\in \\mathbb{Z}$, where $F_{b,a}$ is defined in (3.1), $\\widetilde{F}_{b,a}(t)=(t-rn)F_{1,1}(t)$ if $a/b=1$ and $F_{b,a}(t)$ otherwise, and $d_n=\\mathrm{LCM}\\{1,\\ldots,n\\}$.",
+   "plain": "参数化读法：r为正有理数，D=den(r)，n为D的倍数，w=rn∈ℤ，M=(2r+1)n，E=(2r+1)·den(r)，e_p=(2r+1)n/(p-1)（p|b）均按原文(3.1)与P_{B,den(r)}的整除条件量化；F̃在a=b时含额外因子(t-rn)（由gcd(a,b)=1知a/b=1蕴含a=b=1）。附加假设为原文证明中的v_q不等式：对每个素数q、每个ℓ'与基数M-ℓ'的子集J，E·v_q((n/D)!)≤v_q((∏_{p|b}p^{e_p})·b^{ℓ'}·d_n^{ℓ'}·∏_{j∈J}|C'_j|)，即原文由Proposition 3.1计数与Legendre公式得到的(v_q)式，其中C'_j=-bw-bk+a+bj。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2601.claim_10": {
+   "id": "A2601.claim_10",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Lemma 3.3(1)",
+   "original": "$d_n^{s+1-i} \\rho_i \\in \\mathbb{Z}$ for all odd integers $i$ with $3 \\leqslant i \\leqslant s$.",
+   "plain": "参数化读法：S代表F_B，cf(θ,ℓ,k)代表[t^ℓ]F̃_{b,a}(t-k)（θ=a/b）；假设cf的d_n-整性（Proposition 3.2）与a_{i,k}的系数公式（原文Lemma 3.3证明中由R_n=FFF与部分分式展开比较得到的展开，元组满足∑ℓ=s+1-i）。ρ_i=∑_k a_{i,k}按Lemma 2.5。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2601.claim_11": {
+   "id": "A2601.claim_11",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Lemma 3.3(2)",
+   "original": "$d_{n+1}^{s+1} \\rho_{0,\\theta} \\in \\mathbb{Z}$ for all $\\theta \\in \\mathcal{F}_B$.",
+   "plain": "参数化读法：a_{i,k}为Lemma 2.5的部分分式系数，ρ_{0,θ}按Lemma 2.5定义；附加假设为原文Lemma 3.3证明中的Sprang观察：对一切0≤ℓ≤k≤n，∑_{i=1}^s d_{n+1}^{s+1}a_{i,k}/(ℓ+θ)^i∈ℤ（源于R_n在θ-ℓ处零点，原文证明末段引FSZ Lemma 2）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2601.claim_12": {
+   "id": "A2601.claim_12",
+   "form": "A2601",
+   "paper": "1911.08458",
+   "user": "ff66ccff",
+   "label": "Proposition 4.2(2)",
+   "original": "If we fix $r \\in \\mathbb{Q}_{+}$ and assume in addition that $B = cs^{1/2}/\\log^{1/2} s$ for some positive constant $c$, when $s \\rightarrow +\\infty$, $\\lim_{s \\rightarrow +\\infty, B=cs^{1/2}/\\log^{1/2}s} g(x_0)^{\\frac{1}{s+1}} = \\exp\\left( \\frac{\\zeta(2)\\zeta(3)}{4\\zeta(6)}(2r+1)c^2 \\right) \\frac{r^r}{(r+1)^{r+1}}$.",
+   "plain": "参数化读法：B_s=cs^{1/2}/log^{1/2}s，m_s=|F_{B_s}|（经psiFinset截断定义等于原文有限集，截断界由totient上界b≤φ(b)2^{φ(b)+1}保证）；x0为满足Proposition 4.2(1)全部结论（唯一正根、符号模式与界，事件化为∀ᶠs）的任意函数；附加假设为Lemma 2.4/Proposition 2.2型的渐近：logA1(B_s)/((2r+1)B_s^2 logB_s)→(1/2)ζ(2)ζ(3)/ζ(6)、logA2(B_s)≤10(2r+1)B_s^2(loglogB_s)^2（事件化）、m_s/B_s^2→(1/2)ζ(2)ζ(3)/ζ(6)。ζ(k)为实数级数∑'(m+1)^{-k}，有理幂为实数rpow。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2601,
+    "at": "2026-12-12T16:31:19Z",
+    "module": "Audit.A2601",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
