@@ -2554,14 +2554,12 @@
   ]
  },
  "1008.1946": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T08:25:03Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:21:36Z",
+  "issue": 2643,
+  "version": "v3",
+  "lead_for": [
    {
     "label": "Theorem 3.1（同一有限 n 断言亦见 Theorem 4.1）",
     "severity": "轻微"
