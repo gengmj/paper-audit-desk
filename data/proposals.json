@@ -119,11 +119,23 @@
   "year": 2014,
   "field": "math.MG",
   "topic": "other",
-  "abstract": "The famous Doignon-Bell-Scarf Theorem is a Helly-type result about the existence of integer solutions on systems of linear inequalities. The purpose of this paper is to present the following quantitative generalization: Given an integer $k$, we prove that there exists a constant $c(n,k)$, depending only on the dimension $n$ and $k$, such that if a polyhedron ${x: Ax \\leq b}$ contains exactly k integer solutions, then there exists a subset of the rows, of cardinality no more than $c(n,k)$, defining a polyhedron that contains exactly the same $k$ integer points. In this case $c(n,0) = 2^n$ is the original case of Doignon-Bell-Scarf for infeasible systems of inequalities. We work on both upper and lower bounds for the constant $c(n,k)$ and discuss some consequences, including a Clarkson-style algorithm to find the $l$-th best solution of an integer program with respect to the ordering induced by the objective function.",
   "note": "建议审计 Theorem 1 及紧随其后的显式上界：若 n 维有限线性不等式组 Ax≤b 恰有 k 个整数解，令 t=⌈2(k+1)/3⌉，则至多保留 t·2ⁿ−2t+2 行就能保持整数解集合完全相同，这是经典整数可行性证书的定量推广，可用有限行集和整数向量上的谓词等价表述。",
   "user": "KEYLUNdhdh",
   "issue": 2612,
   "at": "2026-12-12T16:50:00Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "有限行集、整数线性不等式及整数解集合可用现成的 Finset、Nat.card 和集合谓词直接表达，子组存在性及基数上界也是确定命题，无需额外搭建理论。",
+  "claim": "对任意 n,k，若有限整数线性不等式组 Ax≤b 在 ℤⁿ 中恰有 k 个整数解，令 t=⌈2(k+1)/3⌉，则存在至多 t·2ⁿ−2t+2 行的子组，其整数解集合与原方程组完全相同。",
+  "mathlib": [
+   "Finset.filter",
+   "Finset.card_le_card",
+   "Finset.sum",
+   "Set.Ici",
+   "Nat.card",
+   "Nat.ceil",
+   "Nat.pow"
+  ],
+  "decided_at": "2026-12-12T16:50:46Z"
  }
 ]
