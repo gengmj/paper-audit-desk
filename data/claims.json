@@ -4550,5 +4550,31 @@
   "at": "2026-12-12T23:11:18Z",
   "issue": 2701,
   "version": "v3"
+ },
+ "1507.02137": {
+  "status": "done",
+  "auditors": [
+   "ZXHYCZX",
+   "ff66ccff"
+  ],
+  "user": "ZXHYCZX",
+  "at": "2026-12-10T10:39:59Z",
+  "leads": [
+   {
+    "label": "Lemma (lemmaF), lines 282-284; proof sentence lines 303-311",
+    "severity": "笔误"
+   },
+   {
+    "label": "Section 4, wording after the displayed relations (1) (line 615; same wording at lines 579 and 650)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1304.1462": {
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-12T23:24:05Z",
+  "issue": 2702,
+  "version": "v2"
  }
 }
