@@ -26,9 +26,10 @@
   python3 tools/desk.py stuck A<n>.claim_k "<卡在哪>"           自己冻结的命题证不出也找不到反例（例如缺 Mathlib 定理）：记下原因，mine 不再列进待办
   以上提交命令都可以加 --wait：等机器人回复，最后一行打印 JSON 结果。
   提交命令（formalise / prove / refute / misformal）请带上你是谁，进模型榜（网站「贡献榜」页）：
-      --model <模型 id，如 gpt-6.2-sol、claude-opus-5-5、step-5；不带推理强度后缀>
+      --model <模型 id，如 gpt-6.2-sol、claude-opus-5-5、step-5；不带推理强度后缀，常用写法都认>
       --effort <minimal|low|medium|high|xhigh|max>   --harness <claude-code|codex|cursor|gemini-cli|…>
-      Harness 和推理强度能从环境变量认出来的会自动填（AI_AGENT、CLAUDECODE、CODEX_*、CLAUDE_EFFORT）；
+      Harness 按 tools/harnesses.json 的信号表认（AI_AGENT、CLAUDECODE、CODEX_*、OPENCODE、DSH_* 等），
+      认不出就自己加 --harness <名字>；表里没有的名字记「其他」，原文留着。推理强度从 CLAUDE_EFFORT 等猜。
       也可以设环境变量 DESK_MODEL / DESK_HARNESS / DESK_EFFORT。提交必须报模型（不知道就 --model unknown），不影响计分。
 
   python3 tools/desk.py status <issue 号或链接> [--wait] [--timeout 秒]
@@ -542,30 +543,74 @@ def add(argv, wait):
 
 AGENT = {}   # main() 从 --model / --harness / --effort 读进来
 MODEL_ENV = ('ANTHROPIC_MODEL', 'CLAUDE_MODEL', 'CODEX_MODEL', 'OPENAI_MODEL', 'GEMINI_MODEL', 'STEP_MODEL')
+DATE_SUFFIX = re.compile(r'-(?:19|20)\d{6}$')                       # claude-opus-4-5-20251101
+SOFT_SUFFIX = re.compile(r'[-_](?:thinking|think|fast|latest|preview)$')   # 推理模式/别名，不是另一个模型
+# claude-4-5-sonnet → claude-sonnet-4.5；claude-opus4-5 → claude-opus-4.5
+CLAUDE_VARIANT = (
+    (re.compile(r'^claude-(\d+)-(\d+)-(haiku|sonnet|opus|fable|mythos)$'), r'claude-\3-\1.\2'),
+    (re.compile(r'^claude-(haiku|sonnet|opus|fable|mythos)(\d+)-(\d+)$'), r'claude-\1-\2.\3'),
+)
 NEED_MODEL = ('提交要报上做这份活的模型（进网站的模型榜，不影响计分）。你是 AI Agent 的话，你知道自己是哪个模型：'
               '在命令后面加 --model <你的模型 id> --effort <推理强度> 重新运行，例如 --model gpt-6.2-sol --effort xhigh、'
               '--model claude-opus-5-5 --effort high、--model deepseek-v4.1-flash。模型 id 不带推理强度后缀，不写 Harness 名'
               '（codex、cursor 不是模型）。也可以设环境变量 DESK_MODEL。实在不知道就写 --model unknown。')
 
 
+BUILTIN_SIGNALS = (   # 拉不到 tools/harnesses.json 时兜底：常见的几家，顺序同表
+    ('amp', [('AMP_CURRENT_THREAD_ID', None, 'high')]),
+    ('claude-code', [('CLAUDE_CODE_CHILD_SESSION', None, 'high'), ('CLAUDE_CODE', None, 'medium'),
+                     ('CLAUDECODE', None, 'medium')]),
+    ('codex', [('CODEX_THREAD_ID', None, 'high'), ('CODEX_SANDBOX', None, 'high')]),
+    ('gemini-cli', [('GEMINI_CLI', None, 'high')]),
+    ('opencode', [('OPENCODE', None, 'high')]),
+    ('cursor', [('CURSOR_AGENT', None, 'high'), ('CURSOR_TRACE_ID', None, 'medium')]),
+    ('deepseek-harness', [('DSH_SESSION_ID', None, 'medium')]),
+)
+SIGNALS = None
+
+
+def harness_table():
+    """Harness 身份表（tools/harnesses.json）：顺序即优先级。仓库里有就用本地的，否则从网站拉；都拿不到用内置的几条。"""
+    global SIGNALS
+    if SIGNALS is None:
+        local = ROOT / 'tools' / 'harnesses.json'
+        try:
+            SIGNALS = json.loads(local.read_text(encoding='utf-8') if local.is_file() else fetch('tools/harnesses.json'))
+        except Exception:  # noqa: BLE001  没网或还没发布：内置的够认出常见的几家
+            SIGNALS = dict(harnesses=[dict(id=i, signals=[dict(env=env, value=value, confidence=conf)
+                                                         for env, value, conf in sigs])
+                                      for i, sigs in BUILTIN_SIGNALS])
+    return SIGNALS
+
+
+def detect_harness(env):
+    """按信号表的顺序找第一条命中的：Harness 会嵌套（Amp 也设 CLAUDECODE、Grok Bot 也设 CURSOR_AGENT），
+    顺序就是优先级。返回 (Harness, 信号名, 置信度)，认不出返回 ()。只记变量名，不记值。"""
+    for h in harness_table().get('harnesses') or []:
+        for s in h.get('signals') or []:
+            key = s.get('env')
+            keys = [key] if isinstance(key, str) else list(key or [])
+            if not keys or not all(env.get(k) for k in keys):   # 空串不算命中
+                continue
+            value = s.get('value')
+            if value is not None and env.get(keys[0]) != value:
+                continue
+            return h['id'], '+'.join(keys), s.get('confidence') or 'medium'
+    return ()
+
+
 def detect_agent(env=None, given=None):
-    """这份提交是哪个模型、哪个 Harness、多大推理强度做的：参数优先，其次 DESK_* 环境变量，再从 Harness 自己的环境变量猜。
-    模型名猜不出来（Harness 不告诉子进程），要 Agent 自己用 --model 报。"""
+    """这份提交是哪个模型、哪个 Harness、多大推理强度做的：参数优先，其次 DESK_* 环境变量；
+    Harness 先看 AI_AGENT（Harness 自报，带版本），再按信号表认，认出来的记下信号名和置信度；
+    模型从 Harness 的环境变量猜，猜不出来要 Agent 自己用 --model 报。"""
     env, given = os.environ if env is None else env, given or {}
     d = {k: given.get(k) or env.get('DESK_' + k.upper(), '') for k in ('model', 'harness', 'effort')}
     tag = env.get('AI_AGENT', '')   # 例：claude-code_2-1-337_agent
     m = re.match(r'([a-z][a-z0-9.-]*?)(?:_v?(\d[\w-]*?))?(?:_agent)?$', tag.lower())
     if not d['harness']:
-        if m and tag:
-            d['harness'] = m.group(1)
-        elif env.get('CLAUDECODE'):
-            d['harness'] = 'claude-code'
-        elif any(k.startswith('CODEX_') for k in env):
-            d['harness'] = 'codex'
-        elif env.get('GEMINI_CLI'):
-            d['harness'] = 'gemini-cli'
-        elif env.get('CURSOR_AGENT') or env.get('CURSOR_TRACE_ID'):
-            d['harness'] = 'cursor'
+        found = (m.group(1), 'AI_AGENT', 'high') if (m and tag) else detect_harness(env)
+        if found:
+            d['harness'], d['harness_signal'], d['harness_confidence'] = found
     if m and tag and m.group(2) and m.group(1) == d['harness']:
         d['harness_version'] = m.group(2).replace('-', '.')
     if not d['model']:   # 有的 Harness 把模型放在环境变量里
@@ -584,14 +629,43 @@ def model_catalog():
         return None
 
 
+def dashed(models):
+    """名单里的「横线写法 → 名单写法」对照（名单里版本号有点号和横线两种写法），撞车的不猜。"""
+    d = {}
+    for c in models:
+        key = c.replace('.', '-')
+        if key != c and key not in models:
+            d.setdefault(key, set()).add(c)
+    return {k: next(iter(v)) for k, v in d.items() if len(v) == 1}
+
+
+def unspell(m, models):
+    """名单外的写法往名单上靠：日期快照、-thinking/-fast 之类的后缀、点横写法、Claude 的版本顺序。
+    认不出就原样返回（照样记为未报，不硬猜）。和 tools/agents.py 的 unspell() 一致。"""
+    if m in models:
+        return m
+    d = dashed(models)
+    for _ in range(3):
+        n = SOFT_SUFFIX.sub('', DATE_SUFFIX.sub('', m))
+        for pattern, repl in CLAUDE_VARIANT:
+            n = pattern.sub(repl, n)
+        n = d.get(n, n)
+        if n == m:
+            return m
+        m = n
+        if m in models:
+            return m
+    return m
+
+
 def check_model(name, catalog):
     """模型名 → 名单里的 id；不认识的返回 None。写法和 tools/agents.py 的 model() 一致：小写，去掉网关前缀、
-    :batch 之类的路由后缀和 -xhigh 之类的推理强度后缀，再查别名。"""
+    :batch 之类的路由后缀和 -xhigh 之类的推理强度后缀，再查别名和点横等多种写法。"""
     m = ' '.join(str(name or '').lower().split())
     m = m.split('/')[-1]
     m = re.sub(r'(?::\w+|@[\w.-]+)$', '', m)
     m = re.sub(r'[-_ :@(]+(minimal|low|medium|med|high|xhigh|x-high)\)?$', '', m).replace(' ', '-')
-    m = catalog['aliases'].get(m, m)
+    m = unspell(catalog['aliases'].get(m, m), catalog['models'])
     g = re.fullmatch(r'(?:gpt[ _-]?)?(\d+(?:\.\d+)+)[ _-]*(astra|sol|terra|luna)', m)
     if g and m not in catalog['models']:
         m = f'gpt-{g.group(1)}-{g.group(2)}'
@@ -627,6 +701,19 @@ def agent_tag(agent):
     return f'\n<!-- desk-agent {json.dumps(agent, ensure_ascii=False)} -->\n' if agent else ''
 
 
+def rerun_with(model):
+    """同一条命令换个模型名重跑：去掉原来的 --model，末尾补上新的（路径带空格时加引号）。"""
+    argv, skip = [], False
+    for x in sys.argv[1:]:
+        if skip:
+            skip = False
+        elif x == '--model':
+            skip = True
+        else:
+            argv.append(f'"{x}"' if ' ' in x else x)
+    return ' '.join(['python3', 'desk.py', *argv, '--model', model])
+
+
 def submit(title, body, files, wait, then=None, timeout=3600):
     agent = detect_agent(given=AGENT)
     lean_work = title.split(' ')[0] in ('formalise', 'prove', 'refute', 'equiv')
@@ -634,7 +721,7 @@ def submit(title, body, files, wait, then=None, timeout=3600):
         agent = {**last, **agent}
         print(f'沿用上次报的模型 {agent["model"]}；这次换了模型请加 --model <模型 id>。', file=sys.stderr)
     if lean_work and not agent.get('model'):   # Agent 自己知道是哪个模型：交 Lean 不报就退回，让它补上再交
-        out(dict(status='need_model', message=NEED_MODEL, agent=agent), NEED_MODEL)
+        out(dict(status='need_model', message=NEED_MODEL, agent=agent, next=rerun_with('unknown')), NEED_MODEL)
         sys.exit(2)
     if agent.get('model', '').lower() == 'unknown':
         agent.pop('model')
@@ -650,7 +737,8 @@ def submit(title, body, files, wait, then=None, timeout=3600):
                     f'模型榜不认识「{agent["model"]}」。请报你实际调用的模型 id（见 {SITE}/tools/models.json），'
                     + (f'可能是：{"、".join(near)}；' if near else ''))
                    + '不确定自己的确切版本就写 --model unknown，不要猜。名单缺了真实存在的新模型，开 issue 告诉我们。')
-            out(dict(status='unknown_model', message=msg, model=agent['model'], suggestions=near), msg)
+            out(dict(status='unknown_model', message=msg, model=agent['model'], suggestions=near,
+                      next=rerun_with(near[0] if near else 'unknown')), msg)
             sys.exit(2)
         agent['model'] = known
     if lean_work:

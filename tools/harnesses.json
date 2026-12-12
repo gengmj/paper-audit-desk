@@ -1,0 +1,349 @@
+{
+ "_说明": "Harness 身份表：id、显示名、别名、探测信号。signals 的顺序就是优先级——Harness 会嵌套（Amp 也设 CLAUDECODE、Grok Bot 也设 CURSOR_AGENT），外层的写在前面。signal 的 env 可以是一个变量名或一组（都要有）；value 是必须等于的值。置信度 high/medium/low 只用来在榜单上区分「确定」和「环境里恰好有这个变量」。",
+ "_来源": "信号表移植自 agent-detector（https://github.com/patrick91/agent-detector，MIT）；Harness 名单参考 best-of-Agent-Harnesses（CC-BY-SA-4.0）。改这张表时跑 python3 tools/sync_harnesses.py 对照上游。",
+ "harnesses": [
+  {
+   "id": "amp",
+   "name": "Amp",
+   "signals": [
+    {
+     "env": "AMP_CURRENT_THREAD_ID",
+     "confidence": "high"
+    },
+    {
+     "env": "AGENT",
+     "value": "amp",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "grok",
+   "name": "Grok",
+   "signals": [
+    {
+     "env": "GROK_SESSION_ID",
+     "confidence": "high"
+    },
+    {
+     "env": "GROK_AGENT",
+     "confidence": "medium"
+    },
+    {
+     "env": [
+      "CURSOR_AGENT",
+      "SAND_BOX_BOOT_ID",
+      "SAND_BOX_STORE_ID"
+     ],
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "aliases": [
+    "claude",
+    "claudecode",
+    "claude-desktop"
+   ],
+   "signals": [
+    {
+     "env": "CLAUDE_CODE_IS_COWORK",
+     "confidence": "high"
+    },
+    {
+     "env": "CLAUDE_CODE_CHILD_SESSION",
+     "confidence": "high"
+    },
+    {
+     "env": "CLAUDE_CODE",
+     "confidence": "medium"
+    },
+    {
+     "env": "CLAUDECODE",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "aliases": [
+    "codex-cli",
+    "openai-codex"
+   ],
+   "signals": [
+    {
+     "env": "CODEX_THREAD_ID",
+     "confidence": "high"
+    },
+    {
+     "env": "CODEX_CI",
+     "confidence": "high"
+    },
+    {
+     "env": "CODEX_SANDBOX",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor",
+   "aliases": [
+    "cursor-agent"
+   ],
+   "signals": [
+    {
+     "env": "CURSOR_AGENT",
+     "confidence": "high"
+    },
+    {
+     "env": "CURSOR_EXTENSION_HOST_ROLE",
+     "value": "agent-exec",
+     "confidence": "medium"
+    },
+    {
+     "env": "CURSOR_TRACE_ID",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "aliases": [
+    "gemini"
+   ],
+   "signals": [
+    {
+     "env": "GEMINI_CLI",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "signals": [
+    {
+     "env": "OPENCODE",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "antigravity",
+   "name": "Antigravity",
+   "signals": [
+    {
+     "env": "ANTIGRAVITY_AGENT",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "augment",
+   "name": "Augment",
+   "signals": [
+    {
+     "env": "AUGMENT_AGENT",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "goose",
+   "name": "Goose",
+   "signals": [
+    {
+     "env": "GOOSE_PROVIDER",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "signals": [
+    {
+     "env": "TERM_PROGRAM",
+     "value": "kiro",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "aliases": [
+    "copilot"
+   ],
+   "signals": [
+    {
+     "env": "COPILOT_CLI",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "deepseek-harness",
+   "name": "DeepSeek Harness",
+   "aliases": [
+    "dsh",
+    "deepseek"
+   ],
+   "signals": [
+    {
+     "env": "DSH_SESSION_ID",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "replit",
+   "name": "Replit",
+   "signals": [
+    {
+     "env": "REPL_ID",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "signals": []
+  },
+  {
+   "id": "roo-code",
+   "name": "Roo Code",
+   "signals": []
+  },
+  {
+   "id": "kilo-code",
+   "name": "Kilo Code",
+   "signals": []
+  },
+  {
+   "id": "continue",
+   "name": "Continue",
+   "signals": []
+  },
+  {
+   "id": "aider",
+   "name": "Aider",
+   "signals": []
+  },
+  {
+   "id": "windsurf",
+   "name": "Windsurf",
+   "signals": []
+  },
+  {
+   "id": "crush",
+   "name": "Crush",
+   "signals": []
+  },
+  {
+   "id": "pi",
+   "name": "Pi",
+   "signals": []
+  },
+  {
+   "id": "hermes",
+   "name": "Hermes",
+   "aliases": [
+    "hermes-agent"
+   ],
+   "signals": []
+  },
+  {
+   "id": "stepcode",
+   "name": "StepCode",
+   "aliases": [
+    "step",
+    "step-code"
+   ],
+   "signals": []
+  },
+  {
+   "id": "trae",
+   "name": "Trae",
+   "signals": []
+  },
+  {
+   "id": "codebuddy",
+   "name": "CodeBuddy",
+   "signals": []
+  },
+  {
+   "id": "qoder",
+   "name": "Qoder",
+   "signals": []
+  },
+  {
+   "id": "lingma",
+   "name": "Lingma",
+   "signals": []
+  },
+  {
+   "id": "comate",
+   "name": "Comate",
+   "signals": []
+  },
+  {
+   "id": "kimi-code",
+   "name": "Kimi Code",
+   "aliases": [
+    "kimi-cli",
+    "kimi"
+   ],
+   "signals": []
+  },
+  {
+   "id": "qwen-code",
+   "name": "Qwen Code",
+   "aliases": [
+    "qwen",
+    "qwen-cli"
+   ],
+   "signals": []
+  },
+  {
+   "id": "minimax-code",
+   "name": "MiniMax Code",
+   "aliases": [
+    "minimax"
+   ],
+   "signals": []
+  },
+  {
+   "id": "zcode",
+   "name": "ZCode",
+   "signals": []
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "aliases": [
+    "chatgpt-app"
+   ],
+   "signals": []
+  },
+  {
+   "id": "claude-app",
+   "name": "Claude 应用",
+   "aliases": [
+    "claude.ai"
+   ],
+   "signals": []
+  },
+  {
+   "id": "other",
+   "name": "其他",
+   "signals": []
+  }
+ ]
+}
