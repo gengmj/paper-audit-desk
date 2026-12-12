@@ -21680,6 +21680,63 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2693": {
+   "id": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "issue": 2693,
+   "at": "2026-12-12T22:13:28Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem A",
+     "why": "印刷版给出 R^n (n=10,12) 单位立方平铺: 中心在 (1/2)Z^n、周期格 2Z^n、任意两立方无完整公共面片。Mathlib 没有立方平铺、完整面片、平铺周期格的概念, 论文也没有给出闭立方平铺所需的边界重叠约定等 Lean 可用定义, 不自创定义无法忠实写成命题; 论文证明经 Corrádi-Szabó clique 判据与块构造 (clique 部分见 claim_1 至 claim_8), clique 到平铺一步依赖本文未证明的被引判据。"
+    },
+    {
+     "label": "Corradi-Szabo criterion",
+     "why": "判据左端 Szabo-type counterexample tiling 的存在性需要上述缺失的平铺概念 (中心在 (1/2)Z^n、周期格 2Z^n 的单位立方平铺); 本文只叙述 (a)(b) 与内部不交、无完整面片的对应并引用 [1,8], Mathlib 中没有可用的平铺理论来陈述和证明该等价。"
+    },
+    {
+     "label": "Szabo reduction (Introduction)",
+     "why": "引言称 Keller 猜想在 R^n 为假则在某 R^m (m>=n) 有中心在 (1/2)Z^m、周期格包含 2Z^m 的反例平铺, 这是引用 [8] 的结果且依赖缺失的平铺概念, 本文未证明。"
+    },
+    {
+     "label": "Abstract / stacking claim for all n>=10",
+     "why": "摘要断言所有 n>=10 均有无完整公共面片的单位立方平铺, 依据是 R^n 反例可 stacking 到 R^{n+1}; 需要平铺概念, 且 suitable translations 的具体取法文中未写明, 无法照印刷版形式化。"
+    },
+    {
+     "label": "Maximal clique size of G_n equals 2^n via perfect C4",
+     "why": "文中断言 G_n 最大 clique 大小等于直积图 C4⊗...⊗C4 的独立数 α(C4)^n=2^n, 理由是 C4 为 perfect 图且 α(C4)=2; Mathlib 没有 perfect graph theorem 的可用形式, 也没有该直积图补图的 clique-独立集对应, 本文仅断言无证明。"
+    },
+    {
+     "label": "Automorphism group order 8^n n!",
+     "why": "文中断言 G_n 与 G*_n 的自同构群由坐标重标 (0123),(13) 与坐标置换生成、阶为 8^n n!; 需要对这两个具体图证明生成元作用的忠实性并计数生成子群, Mathlib 没有这种具体图自同构群计数, 本文仅断言无证明。"
+    },
+    {
+     "label": "Discussion: K_n definitions and K10<=8, K12<=10",
+     "why": "K_n 按平铺中两立方公共面片的最大维数定义, 依赖缺失的平铺与面片概念; K10<=8 与 K12<=10 由 Theorem A 的平铺推出, 没有平铺概念无法陈述。"
+    },
+    {
+     "label": "Discussion: K10<=7 from a different tiling",
+     "why": "文中只说 found a different 10-dimensional cube tiling 而未给出构造, 且依赖平铺概念, 没有可照印刷版形式化的内容。"
+    },
+    {
+     "label": "Discussion: n-K_n tends to infinity",
+     "why": "依赖 K_n 与平铺概念, 且文中注明 details will appear elsewhere, 未给出证明或构造。"
+    },
+    {
+     "label": "Introduction cited historical results",
+     "why": "Perron 对 n<=6 证明 Keller 猜想、Hajós 证明 Minkowski 猜想与因子分解等价、Corrádi-Szabó 排除 m<=5 的 Szabó 型反例均为引用他人结果 (涉及平铺与群因子分解概念), 本文未证明, 不作为本文结论形式化。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -86938,6 +86995,217 @@
      "effort": "unknown"
     }
    }
+  },
+  "A2693.claim_1": {
+   "id": "A2693.claim_1",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "Claim (block substitution)",
+   "original": "Assign to each of 0, 0prime, 1, 2, 3 sets S0, S0prime, S1, S2, S3 of vectors in {0,1,2,3}^k satisfying: (i) Each of S0, S0prime, S1, S2, S3 is a clique in G*_k. (ii) No two of the sets have a common vector. (iii) S0 union S2, S0prime union S2, and S1 union S3 are each a clique in G_k. Form S of all vectors in {0,1,2,3}^{3k} by taking any vector (m1,m2,m3) in T (Table 1) and substituting blocks independently. Claim: $\\scr S$ is a clique in $G^*_{3k}$. Proof in paper: if m=m then some block differs and (i) forces an edge; if m differs from m then m and m differ by 2 in some coordinate (0prime and 2 considered to differ by 2), which carries over by (iii), and they also differ in another coordinate (0 treated as distinct from 0prime), which carries over by (ii).",
+   "plain": "条件(a)按坐标取 ZMod 4 表示 0,1,2,3, |mi-mi|=2 等价于 ZMod 4 中差为 2; 条件(b)读作在至少两个坐标值不同。替换向量用索引 Fin 3 x Fin k 表示三块拼接, 符号 Fin 5 表示 0,0prime,1,2,3, 值映射 0,0,1,2,3。假设正是印刷版 (i)(ii)(iii), 结论是替换集每两不同向量满足 (a)(b), 即 clique 定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2693,
+    "at": "2026-12-12T22:13:28Z",
+    "module": "Audit.A2693",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2693.claim_2": {
+   "id": "A2693.claim_2",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem A: counting formula for |S|",
+   "original": "If one can choose $|S_0|=|S_0prime|=a$, $|S_1|=b$, $|S_2|=c$, and $|S_3|=d$ with $a+c=2^k$, $b+d=2^k$, then $|\\scr S|=a^3+3abc+3acd+c^3=2^{3k}$ will be a clique in $G^*_{3k}$.",
+   "plain": "只取等号链第一部分: 替换集大小等于对 Table 1 八个模式的块大小乘积求和。块两两不交时不同模式的纤维不交, 纤维大小为三块大小之积, 按 Table 1 模式类型汇总得 a^3+3abc+3acd+c^3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2693,
+    "at": "2026-12-12T22:13:28Z",
+    "module": "Audit.A2693",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2693.claim_3": {
+   "id": "A2693.claim_3",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem A: counting identity equals 2^(3k)",
+   "original": "If one can choose $|S_0|=|S_0prime|=a$, $|S_1|=b$, $|S_2|=c$, and $|S_3|=d$ with $a+c=2^k$, $b+d=2^k$, then $|\\scr S|=a^3+3abc+3acd+c^3=2^{3k}$.",
+   "plain": "纯算术恒等式: a+c=b+d=2^k 时 a^3+3abc+3acd+c^3=(a+c)^3=2^(3k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2693,
+    "at": "2026-12-12T22:13:28Z",
+    "module": "Audit.A2693",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2693.claim_4": {
+   "id": "A2693.claim_4",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "Table 2 conditions (i), (ii), (iii)",
+   "original": "We achieve this with k=4, a=b=12, c=d=4, with the sets S0, S0prime, S1, S2, S3 given in Table 2. The conditions (i), (ii), (iii) can be verified directly for S0, S0prime, S1, S2, S3 by hand calculation. (i) each is a clique in G*_4; (ii) no two have a common vector; (iii) S0 union S2, S0prime union S2, S1 union S3 are each a clique in G_4. Table 2 columns in order S0, S0prime, S2, S1, S1prime, S3: S0=0000; 0012; 0213; 0230; 0332; 1020; 2100; 2112; 2220; 2301; 2322; 3132; S0prime=0303; 1011; 1113; 1130; 1323; 1331; 2211; 3001; 3022; 3103; 3223; 3231; S2=0211; 1132; 2303; 3020; S1=1000; 1012; 1213; 1230; 1332; 2020; 3100; 3112; 3220; 3301; 3322; 0132; S1prime=1303; 2011; 2113; 2130; 2323; 2331; 3211; 0001; 0022; 0103; 0223; 0231; S3=1211; 2132; 3303; 0020.",
+   "plain": "Table 2 五个块集合 (长 4, 坐标 0..3) 逐字照录; (i)(ii)(iii) 是有限集合上的可判定断言, 用内核 decide 验证。S1prime 列在 Table 2 中但只用于 10 维构造, 不在本条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2693,
+    "at": "2026-12-12T22:13:28Z",
+    "module": "Audit.A2693",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2693.claim_5": {
+   "id": "A2693.claim_5",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "Table 1: clique in G_3 omitting three starred edges",
+   "original": "It starts with the set T of vectors given in Table 1, which (ignoring the primes on some zeros) is a clique of size 8 in G_3. It is very nearly a clique for G*_3, in that it omits only three edges, namely, 201--20prime3, 120--320prime, 012--0prime32. Table 1 rows (symbols 0, 0prime, 1, 2, 3): 000; 201; 120; 012; 20'3; 320'; 0'32; 222",
+   "plain": "忽略 prime 后八个值向量 (0prime 值 0) 两两满足 (a), 且满足 (a) 但不满足 (a)(b) 的对恰为印刷列出的三对 (含顺序对共六个)。这同时锁定 (b) 的读法: 若 (b) 解作两坐标差 2, 则 201--222 等对也会被省略, 与印刷清单矛盾; 故 (b) 是至少两坐标值不同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2693,
+    "at": "2026-12-12T22:13:28Z",
+    "module": "Audit.A2693",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2693.claim_6": {
+   "id": "A2693.claim_6",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "10-dimensional construction: pattern set omits four starred edges",
+   "original": "The 10-dimensional construction is based on the fact that the set $\\tilde{\\scr T}=S_0\\cup S_2$ from Table 2 is a clique of size $2^4$ in $G_4$, which is very nearly a $2^4$-clique for $G^*_4$. In $G^*_4$ it omits only the four edges 0213--0211, 3132--1132, 2301--2303, 1020--3020.",
+   "plain": "S0 union S2 的 16 个 Table 2 向量两两满足 (a), 大小 16, 且满足 (a) 但不满足 (a)(b) 的对恰为印刷列出的四对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2693,
+    "at": "2026-12-12T22:13:28Z",
+    "module": "Audit.A2693",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2693.claim_7": {
+   "id": "A2693.claim_7",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "12-dimensional construction conclusion (clique form)",
+   "original": "If one can choose $|S_0|=|S_0prime|=a$, $|S_1|=b$, $|S_2|=c$, and $|S_3|=d$ with $a+c=2^k$, $b+d=2^k$, then $|\\scr S|=a^3+3abc+3acd+c^3=2^{3k}$ will be a clique in $G^*_{3k}$, thus giving a counterexample. We achieve this with $k=4$, $a=b=12$, $c=d=4$, with the sets given in Table 2.",
+   "plain": "把 claim_1 (k=4)、claim_2 (a=b=12,c=d=4) 与 claim_4 实例化: Table 1 模式与 Table 2 块的替换集是 G*_12 的 4096-clique。印刷版的平铺结论经被跳过的 Corrádi-Szabó 判据得到, 本条只断言 clique 形式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2693,
+    "at": "2026-12-12T22:13:28Z",
+    "module": "Audit.A2693",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2693.claim_8": {
+   "id": "A2693.claim_8",
+   "form": "A2693",
+   "paper": "math/9210222",
+   "user": "ff66ccff",
+   "label": "10-dimensional construction conclusion (clique form)",
+   "original": "Apply the block substitution construction to the second and third columns only on $\\tilde{\\scr T}$ to obtain a set $\\tilde{\\scr S}$ of $2^{10}$ 10-vectors. This is a clique in $G^*_{10}$, as required. The sets satisfy: (i) Each of S0, S0prime, S1, S1prime, S2, S3 is a clique in G*_4. (ii) No two have a common vector. (iii) S0 union S2, S0prime union S2, S1 union S3, and S1prime union S3 are each a clique in G_4.",
+   "plain": "10 维替换集: 模式取 16 个 (S0 的 12 个无 prime 模式与 S2 的 prime 矩阵 4 行), 只展开第 2、3 列为 Table 2 块 (Fin 6 符号含 1prime), 第 1、4 列保留单点值, 得到 Fin 10 向量集合; 断言它是 G*_10 的 1024-clique。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在把 claim_1 的均匀三块替换论证 (每块长 k, 索引 Fin 3 x Fin k) 适配到混合块长 (1,4,4,1) 与 Fin 6 模式字母表: 首尾单点坐标的符号不同未必值不同 (0 与 0prime 同值), 逐对边论证须按坐标类别分情况且 prime 只出现在被展开列上这一性质要单独处理, 本稿未完成该适配。反例搜索: 已用 Python 按印刷 Table 2 块与 16 个模式构造全部 1024 个 10 维向量, 穷举全部 523776 对验证条件 (a)(b) 均成立且集合大小为 1024, 未发现反例; 对 1024 元集合直接内核 decide 逐对验证规模过大故未采用。"
   }
  }
 }
