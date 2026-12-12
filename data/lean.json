@@ -19652,6 +19652,39 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A2602": {
+   "id": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "issue": 2602,
+   "at": "2026-12-12T16:38:12Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark after Theorem th-moscc (binary (2,4,11) example)",
+     "why": "原文仅断言 th-moscc 可构造 binary (2,4,11)-MOCSS 而未给出所用二元 (2,L1)、(2,L2)-CCC（L1+L2=11）的显式序列见证；Lean 需自建二元 CCC 见证族并逐移位验证，Mathlib 无 CCC/二元序列验证库可引用，故点名跳过（非笼统范围排除）。"
+    },
+    {
+     "label": "Tables ta-zccs, ta-mocss (comparison)",
+     "why": "两表为文献参数汇总与长度对照数据，非本文编号定理/引理结论；逐项核对须引各文献原文，本文内无可形式化的编号命题，故列明跳过以示清点。"
+    },
+    {
+     "label": "Remark after Theorem th-zccs (v=0)",
+     "why": "v=0 特例的证明等价于 th-zccs 本体在 v=0 的块构造（跨族 τ=0 均匀和）叠加 th-css 配对（claim_6 open 同缺口）；Mathlib 无 ZCCS 块拼接相关分解引理，且本文对 v=0 未给出独立证明链。命题可写但缺关键引理无法审计，点名跳过。"
+    },
+    {
+     "label": "Remark after Lemma le-mocss",
+     "why": "弱化断言（P,Q 仅偶移位互正交即可）依赖 Lemma le-mocss 的 φ-分块相关分解（claim_14 open 同缺口），原文仅断言可弱化未给证明链；Mathlib 无分块/拼接相关分解引理，点名跳过（与 v=0 Remark 同理由）。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -74799,6 +74832,432 @@
      "effort": "max"
     }
    }
+  },
+  "A2602.claim_1": {
+   "id": "A2602.claim_1",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Eq. (RabRba)",
+   "original": "$R_{\\mathbf{b},\\mathbf{a}}(-\\tau)=R_{\\mathbf{a},\\mathbf{b}}^{*}(\\tau)$ （§2 式 eq-RabRba，(.)^* 为复共轭）",
+   "plain": "对任意 q、长度 L、序列 a,b 与整数移位 τ，corr 定义在 -τ 处的 b,a 相关等于 τ 处 a,b 相关的复共轭；corr 按 §2 定义逐字实现（τ≥0 与 τ<0 两支、超出范围空和为0），全量词无额外正性假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_2": {
+   "id": "A2602.claim_2",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Lemma (Suehiro-1988)",
+   "original": "For a $(M,N,L)$-MOCSS, the upper bound of family size satisfies $M\\leq N$. When the equal sign holds, MOCSS is called a CCC.",
+   "plain": "补 §2 序列长度/组大小正约定：0<N、0<L（印刷版 (M,N,L)-MOCSS 中 N、L 为正参数）。补约定后命题为真界 M≤N，但证明见 open：原文仅引 Suehiro-1988 未给证明链。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在 Suehiro 界本身的证明：已知证明需把 MOCSS 各集的对应多项式/矩阵论证为 ℂ 上线性无关集（维数界 N），原文未展开、Mathlib 无 MOCSS 多项式对应与秩界引理。已试：L=1 时由交叉项 τ=0 约束直接得 M≤N（平凡情形），一般 L 未闭环；正参数下小参数枚举（q=2，L≤3，N≤2）未见反例。"
+  },
+  "A2602.claim_3": {
+   "id": "A2602.claim_3",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Lemma (Feng-2013)",
+   "original": "For any $(M,N,L,Z)$-ZCCS, there exists an inequality $M\\leq N\\lfloor L/Z\\rfloor$ （式 eq-bound-zccs）. When the equal sign holds, the ZCCS is said to be optimal.",
+   "plain": "照印刷版：M≤N·⌊L/Z⌋，仅保留 §2 正参数约定 0<N、0<L 与 1≤Z（避 Z=0，无印刷依据的 Z≤L 不加）。印刷版无 Z≤L 时命题为假：一集一序、L=1、Z=2 的平凡 ZCCS 字面满足定义（零区移位皆空和）但 1≤1·⌊1/2⌋=0 不成立，故 refute（审核指出此点）；印刷版默认 Z≤L 属未写明约定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_4": {
+   "id": "A2602.claim_4",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Example (§2 EBF)",
+   "original": "Let $m=2$ and $q=3$. The associated sequences for $x_1,x_2,x_1x_2+1$ are $(0,1,2,0,1,2,0,1,2)$, $(0,0,0,1,1,1,2,2,2)$, $(1,1,1,1,2,0,1,0,2)$ respectively.",
+   "plain": "对 i<9 逐位核对：digitZ 3 0 i、digitZ 3 1 i 及乘积加1 与印刷三序列逐项一致（x 按 x=Σx_k q^{k-1} 展开）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_5": {
+   "id": "A2602.claim_5",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Lemma le-css",
+   "original": "Let $f(\\mathbf{x})=\\alpha\\sum_{k=1}^{m-1}x_{\\pi(k)}x_{\\pi(k+1)}+\\sum_k c_kx_k^2+\\sum_k d_kx_k+d_0$, $g=f+x_{\\pi(1)}$, $h=f+2x_{\\pi(1)}$, $\\alpha\\in\\mathbb{Z}_3^*$, $\\pi$ 为 {1..m} 的置换，m 正整数。Then {f,g,h} form a ternary CSS of length $3^m$.",
+   "plain": "三元特例：m≥1、α 单位元、π 为 m 元置换，{f,f+x_{π(1)},f+2x_{π(1)}} 按 §2 CSS 定义（一切 τ≠0 相关为0）。标 open：归结于 th-css 的 Case2 配对，见下。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在 Theorem th-css Case2 的配对论证（tex:204-216）：移位 τ 引起的进位分解须与在 π(v-1) 位替换的 q 组指数配对求和为0；文件已有 digit/tail 引理但分组计数 Σξ 均匀性未闭环。已试 m≤2 有界枚举与 digit 引理路线，未得一般 m 证明；亦未找到反例。"
+  },
+  "A2602.claim_6": {
+   "id": "A2602.claim_6",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Theorem th-css",
+   "original": "Let $f(\\mathbf{x})=\\alpha\\sum_{k=1}^{m-1}x_{\\pi(k)}x_{\\pi(k+1)}+\\sum_{l=1}^{q-1}\\sum_{k=1}^m c_{l,k}x_k^l+c_0$, $\\alpha\\in\\mathbb{Z}_q^*$ 且与 q 互素，$\\pi$ 为 {1..m} 的置换，m 正整数。Then $\\mathbf{F}=\\{\\mathbf{f}_n\\}_{n=0}^{q-1}$ form a $q$-ary CSS of length $q^m$, where $f_n=f+nx_{\\pi(1)}$.",
+   "plain": "一般 q：q≥2、m≥1、α 单位元、π 置换，F={f_n} n=0..q-1 按 §2 CSS 定义。印刷 α∈Z_q^* 且互素与 IsUnit 等价（ZMod 中单位元）。标 open 同 claim_5（其一般形式）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点同 claim_5 且更一般：Case1（tex:196-202）几何级数因子 Σ_n ξ^{n(i-j)} 与 Case2 分组求和须对一般 q,m,π,τ（含 τ<0 支，原文证明只写 0≤τ 的 AACF 求和 tex:192）统一处理；digit 引理已备但进位-配对双重求和未闭环。反例试过 q=5,m=2 印刷参数（即 claim_8 已证为真）与小参数枚举，未见反例。"
+  },
+  "A2602.claim_7": {
+   "id": "A2602.claim_7",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Example after Theorem th-css (listed=generated)",
+   "original": "Let $q=5,m=2,\\alpha=1,\\pi(1)=2,\\pi(2)=1,c_0=0,(c_{1,1},c_{1,2})=(1,3),(c_{2,1},c_{2,2})=(2,4),(c_{3,1},c_{3,2})=(1,1),(c_{4,1},c_{4,2})=(0,3)$. Then ... $\\mathbf{f}_1=(0,4,3,3,0,1,1,1,2,0,\\ldots)$, $\\mathbf{f}_2,\\ldots,\\mathbf{f}_5$（全文）。",
+   "plain": "按例中自身标号读法：印刷列表第 k 条 f_k（k=1..5）应等于定理公式生成的 n=k 序列（f_n=f+n·x_{π(1)}）。核对首条 i=5：列表值1，公式生成值2（decide 确认不等），且 i≥15 处与各 n 生成均不一致，故 refute。疑似例中序列计算错误；列表族本身为 CSS 见 claim_8（已冻结 proved）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_8": {
+   "id": "A2602.claim_8",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Example after Theorem th-css (CSS)",
+   "original": "It is easy to verify that sequence set $\\mathbf{F}=\\{\\mathbf{f}_n\\}_{n=1}^{5}$ is a $(5,25)$-CSS.",
+   "plain": "五条印刷序列（逐字转录 listedRows）构成的族按 §2 CSS 定义对一切 τ≠0 相关为0。已 prove（计数均匀性 + ξ^5 几何和）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_9": {
+   "id": "A2602.claim_9",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Theorem th-zccs",
+   "original": "Let $q\\geq2$, $m\\geq2$ and $v\\leq m$ be a nonnegative integer, $\\pi$ be a partition of $\\{1,2,\\cdots,m-v\\}$. ... $\\mathcal{S}=\\{\\mathbf{S}^0,\\ldots,\\mathbf{S}^{q^{v+1}-1}\\}$ is a $(q^{v+1},q,q^m,q^{m-v})$-ZCCS, where $s_n^p=f+nx_{\\pi(1)}+\\beta(p_1x_{\\pi(m-v)}+\\sum_{k=1}^v p_{k+1}x_{m-v+k})$, $\\beta\\in\\mathbb{Z}_q^*$ 且与 q 互素。",
+   "plain": "照印刷版：q≥2、m≥2、v≤m，π 印刷作 partition，但证明中 π(k)、π(k+1) 的用法为 {1..m-v} 的置换，Lean 按置换读法（IsPermRange）并在 plain 明示；α,β 单位元。边界 v=m 时印刷公式的 x_{π(1)}、x_{π(m-v)} 在空指标集下无定义，Lean zccsSeq 在 m-v=0 时的取值为编码选择（截断减法），本条不附证伪、不在此边界断言真假，见 open。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在 th-zccs 本体证明：依赖 claim_6（th-css 配对，未证）与 Eqs.(21)-(23) 块分解后的跨族因子化（原文 tex:270-282 展开排版错乱缺等号链，τ=0 支 tex:286-292 均匀和未展开）；另边界 v=m 时印刷公式 π(1) 无定义，须先定编码读法。已试 v<m 情形用 claim_10 块分解核对与小参数枚举（q=3,m=3,v=1 例见 claim_13/20 已证一致），一般证明未闭环、v<m 未见反例。"
+  },
+  "A2602.claim_10": {
+   "id": "A2602.claim_10",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Eqs. (21)-(23) in proof of Theorem th-zccs",
+   "original": "$\\mathbf{s}_n^p=\\mathbf{s}_{n,0}^p|(\\mathbf{s}_{n,0}^p\\oplus d_1)|\\cdots|(\\mathbf{s}_{n,0}^p\\oplus d_{q^v-1})$ （Eqs.21-23 块分解）",
+   "plain": "Eqs.(21)-(23)：假设补 th-zccs 语境（2≤q、2≤m、v≤m、α,β 单位元、π 把前 m-v 位映回自身）。对 r、t 两族分别有块分解：长度 q^{m-v} 的任一块等于首块逐位加块常数。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_11": {
+   "id": "A2602.claim_11",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Remark after Theorem th-zccs (optimality)",
+   "original": "The ZCCSs from Theorem th-zccs are optimal since $M=q^{v+1}=q\\cdot(q^m/q^{m-v})=N\\lfloor L/Z\\rfloor$.",
+   "plain": "Remark：q^{v+1}=q·(q^m/q^{m-v})，假设恢复 th-zccs 语境 2≤q、2≤m（并保留 v≤m）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_13": {
+   "id": "A2602.claim_13",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Example ex-zccs (Table 1)",
+   "original": "Taking $q=3,m=3,v=1,\\pi(1)=1,\\pi(2)=2,\\alpha=2,\\beta=1,c_0=0,(c_{1,1},c_{1,2},c_{1,3})=(1,2,1),(c_{2,1},c_{2,2},c_{2,3})=(0,1,2)$. ... $\\mathcal{S}$ is a ternary $(9,3,27,9)$-ZCCS （Table 1 全表）。",
+   "plain": "Table 1 全部 27 条印刷序列逐字等于 th-zccs 公式在印刷参数下生成的序列（p 的 q 进数字按最低位在前，与表对照）。已 prove（decide 全表核对）。表本身是否为 ZCCS 由 claim_9 保证，未在此断言。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_14": {
+   "id": "A2602.claim_14",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Lemma le-mocss",
+   "original": "Let $\\mathbf{P},\\mathbf{Q}$ be two mutually orthogonal $(N,L_1)$-ESCSSs, i.e. $R_{\\mathbf{P},\\mathbf{Q}}(\\tau)=0$ for all $\\tau$, and $\\mathcal{C}$ be a $(M,L_2)$-CCC, $M$ even. ... $\\mathbf{s}_j^{k,t}=\\phi(\\mathbf{p}_t,\\mathbf{c}_j^{2k},\\mathbf{c}_j^{2k+1})$（k<M/2）或 $\\phi(\\mathbf{q}_t,\\mathbf{c}_j^{2k-M},\\mathbf{c}_j^{2k-M+1})$。Then $\\mathcal{S}$ is a $(M,MN,L_1L_2)$-MOCSS. $\\phi(\\mathbf{d},\\mathbf{a},\\mathbf{b})=(\\mathbf{a}\\oplus d_0)|(\\mathbf{b}\\oplus d_1)|\\cdots$",
+   "plain": "φ 按印刷逐块交替 a⊕d_0,b⊕d_1,...；P,Q 为 ESCSS 且全移位互相关为0，C 为 (M,L2)-CCC，M 偶。结论参数照印刷。标 open。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在 φ 拼接的分块相关分解：须按块长 L1 对移位 τ 作商余分解、分别用 ESCSS（偶块）与 P/Q 全移位正交及 C 的 CCC 相关拼出零区，原文为引用 Shen-Yang-2021 未给证明链（tex:403-435），Mathlib 无现成分块相关引理。已试用 corr 的区间求和拆分，未闭环；未找到反例。"
+  },
+  "A2602.claim_15": {
+   "id": "A2602.claim_15",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Theorem th-escss",
+   "original": "Let $\\mathcal{S}$ be a $(M,L)$-CCC, $M$ nonnegative even. $\\mathbf{A}^m$ 为相邻行交织 $\\mathcal{I}(\\mathbf{s}_{2k}^m,\\mathbf{s}_{2k+1}^m)$ 的 $M/2\\times 2L$ 矩阵。Then, any two $\\mathbf{A}^{m_1},\\mathbf{A}^{m_2}$ ($m_1\\ne m_2$), $R_{\\mathbf{A}^{m_1},\\mathbf{A}^{m_2}}(\\tau)=0$ for all even $\\tau$.",
+   "plain": "偶移位 τ=2u 时交织相关恰等于原 CCC 相应行相关 R_{S^{m1},S^{m2}}(u)=0，量词与偶性照印刷。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_16": {
+   "id": "A2602.claim_16",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Theorem th-moscc",
+   "original": "Let $\\mathcal{A}$ be a $(M,L_1)$-CCC and $\\mathcal{B}$ be a $(M,L_2)$-CCC. $\\mathbf{C}^m=[\\mathbf{A}^m|\\mathbf{B}^m;\\ \\mathbf{A}^m|-\\mathbf{B}^m]$ $2M\\times(L_1+L_2)$。Then $\\mathcal{C}$ be a $(M,2M,L_1+L_2)$-MOCSS.",
+   "plain": "补正长度约定 0<L1、0<L2 后仍 refute：取 M=1、L1=L2=1、A=B=常零 (1,1)-CCC（正长度、字面满足 CCC 定义），拼接 C^0 两行均为长2零序列，τ=1 自相关=2≠0，非 MOCSS。故印刷版定理即使在正长度下亦假（平凡参数 M=1 未排除），原文证明 tex:511 的 CSS 断言在此例不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_18": {
+   "id": "A2602.claim_18",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Remark after Theorem th-escss",
+   "original": "According to Shen-Yang-2020, each $\\mathbf{A}^m$ in Theorem th-escss is a $(M/2,2L)$-ESCSS.",
+   "plain": "同 claim_15 设置下每个 A^m 按 §2 ESCSS 定义（偶移位 2u≠0 相关为0）成立；由 CCC 自相关直接得。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_20": {
+   "id": "A2602.claim_20",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Example ex-zccs (ZCCS)",
+   "original": "it is easy to verify that $\\mathcal{S}=\\{\\mathbf{S}^0,\\ldots,\\mathbf{S}^8\\}$ is a ternary $(9,3,27,9)$-ZCCS.",
+   "plain": "Table 1 印刷的27条序列构成的族按 §2 Definition 逐字验证：τ=0 自相关 81、零区 |τ|<9 自/互相关为0。已 prove（q=3 均匀计数）。与 claim_13（表=公式生成）并列：表生成正确且表本身确为 ZCCS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2602,
+    "at": "2026-12-12T16:38:12Z",
+    "module": "Audit.A2602",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2602.claim_19": {
+   "id": "A2602.claim_19",
+   "form": "A2602",
+   "paper": "2105.10147",
+   "user": "ff66ccff",
+   "label": "Theorem th-ccc",
+   "original": "Let $\\mathcal{A}$ be a family of set derived from Theorem th-escss and $\\mathcal{B}$ be a $(M_2,L_2)$-CCC, where $M_1,M_2$ are two even numbers, $\\mathbf{A}^{m_1}$ is an $(M_1/2,2L_1)$-ESCSS. Suppose $\\mathbf{P}=\\mathbf{A}^{2k}$, $\\mathbf{Q}=\\mathbf{A}^{2k+1}$ and $\\mathcal{C}=\\mathcal{B}$, we can get $M_1/2$ $(M_2,M_1M_2/2,2L_1L_2)$-MOCSSs through Lemma le-mocss. Then $\\mathcal{S}=\\bigcup_i\\mathcal{S}^i$ form a $(M_1M_2/2,2L_1L_2)$-CCC.",
+   "plain": "A （S1）由 th-escss 交织得到（cccUnionSeq 内以 escssSeq 编码），B 为 (M2,L2)-CCC，M1、M2 偶；并集族按 (k,s) 与行 (t,j) 以 M2 为块打包（对应原文 ∪_i S^i 的 M1*M2/2 个集、每集 M1*M2/2 行、长 2*L1*L2），结论为 (M1*M2/2,2L1L2)-CCC。第1轮曾误将本条移入 skipped 被覆盖清点退回，现恢复为 claim（open）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：须先有 Lemma le-mocss 的 φ 分块分解（claim_14 open，原文引用未展开），且 P=A^{2k},Q=A^{2k+1} 仅满足偶移位正交（claim_15），须用弱化版分块论证；并集跨族正交（不同 k 的 S^i 之间）亦无现成引理。已用 Python 在 q=2、M1=M2=2、L1,L2≤2 共576组小参数搜索，未见反例（结论恒成立、仅正交假设为偶移位版）；一般参数证明未闭环。原文证明仅引 Shen-Yang-2021 定理6（tex:486）。"
   }
  }
 }
