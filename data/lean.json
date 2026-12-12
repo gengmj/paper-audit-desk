@@ -19465,6 +19465,22 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A2599": {
+   "id": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "issue": 2599,
+   "at": "2026-12-12T16:26:31Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -73459,6 +73475,510 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A2599.claim_1": {
+   "id": "A2599.claim_1",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Theorem 1",
+   "original": "Let $A,a\\in \\mathbb{K}$ $\\left( \\mathbb{K}=\\mathbb{C},\\mathbb{R}\\right) $ and $x,y\\in H.$ If\\begin{equation} \\operatorname{Re}\\left\\langle Ay-x,x-ay\\right\\rangle \\geq 0, \\end{equation}or, equivalently,\\begin{equation} \\left\\Vert x-\\frac{a+A}{2}\\cdot y\\right\\Vert \\leq \\frac{1}{2}\\left\\vert A-a\\right\\vert \\left\\Vert y\\right\\Vert , \\end{equation}holds, then one has the inequality\\begin{equation} 0\\leq \\left\\Vert x\\right\\Vert ^{2}\\left\\Vert y\\right\\Vert ^{2}-\\left\\vert \\left\\langle x,y\\right\\rangle \\right\\vert ^{2}\\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\left\\Vert y\\right\\Vert ^{4}. \\end{equation}The constant $\\frac{1}{4}$ is sharp in (\\ref{2.2}).",
+   "plain": "对任一实或复内积空间和所有标量及向量，实部非负的条件与中点球条件等价。满足条件时 Gram 行列式在零与原文上界之间，并且 1/4 在各标量域的全部内积空间上均为最优统一常数。内积按论文的第一变量线性约定书写。上界证明沿用原文实部展开和标量估计的结构，并对展开式直接验算；对印刷公式 (2.4)、(2.5)、(2.7) 另外逐式核对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_2": {
+   "id": "A2599.claim_2",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Equation (2.4)",
+   "original": "I_{1}-I_{2}=\\left\\Vert x\\right\\Vert ^{2}\\left\\Vert y\\right\\Vert ^{2}-\\left\\vert \\left\\langle x,y\\right\\rangle \\right\\vert ^{2};",
+   "plain": "任意标量及向量满足所印 I₁ 减 I₂ 等于 Gram 行列式的等式。I₁ 的第一因子依初次定义保留内积的模，I₂ 按同段定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_3": {
+   "id": "A2599.claim_3",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Inequality (2.5)",
+   "original": "\\left\\Vert x\\right\\Vert ^{2}\\left\\Vert y\\right\\Vert ^{2}-\\left\\vert \\left\\langle x,y\\right\\rangle \\right\\vert ^{2}\\leq \\operatorname{Re}\\left[ \\left( A\\left\\Vert y\\right\\Vert ^{2}-\\left\\vert \\left\\langle x,y\\right\\rangle \\right\\vert \\right) \\left( \\overline{\\left\\langle x,y\\right\\rangle }-\\overline{a}\\left\\Vert y\\right\\Vert ^{2}\\right) \\right] .",
+   "plain": "假设 (2.1)，Gram 行列式不超过式 (2.5) 右侧实部。第一因子中保留印刷版的模。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_4": {
+   "id": "A2599.claim_4",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Inequality (2.6)",
+   "original": "\\operatorname{Re}\\left[ u\\overline{v}\\right] \\leq \\frac{1}{4}\\left\\vert u+v\\right\\vert ^{2},",
+   "plain": "任意实或复标量 u、v 的 u 乘 v 的共轭的实部，不超过其和的模的平方的四分之一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_5": {
+   "id": "A2599.claim_5",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Inequality (2.7)",
+   "original": "\\operatorname{Re}\\left[ \\left( A\\left\\Vert y\\right\\Vert ^{2}-\\left\\vert \\left\\langle x,y\\right\\rangle \\right\\vert \\right) \\left( \\overline{\\left\\langle x,y\\right\\rangle }-\\overline{a}\\left\\Vert y\\right\\Vert ^{2}\\right) \\right] ^{2}\\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\left\\Vert y\\right\\Vert ^{4}.",
+   "plain": "在证明所处的 (2.1) 假设下，式 (2.7) 左边实部取平方，第一因子保留印刷版内积的模。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_6": {
+   "id": "A2599.claim_6",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Proposition 1",
+   "original": "Let $f,g,h\\in F\\left( T\\right) $ be such that $fgh\\in L,$ $f^{2}h\\in L,$ $g^{2}h\\in L.$ If $m,M$ are real numbers such that\\begin{equation} mg\\leq f\\leq Mg\\text{ on }F\\left( T\\right) , \\end{equation}then for any isotonic linear functional $A:L\\rightarrow \\mathbb{R}$ with $A\\left( h\\right) >0$ we have the inequality\\begin{equation} 0\\leq A\\left( hf^{2}\\right) A\\left( hg^{2}\\right) -\\left[ A\\left( hfg\\right) \\right] ^{2}\\leq \\frac{1}{4}\\left( M-m\\right) ^{2}A^{2}\\left( hg^{2}\\right) . \\end{equation}The constant $\\frac{1}{4}$ in (\\ref{3.3}) is sharp.",
+   "plain": "沿用本节在 (3.1) 前给定的 h 逐点非负约定和正的 A(h)。对任意函数线性子空间及保序实线性泛函，三个乘积须在定义域。点态双侧界推出 (3.3)；1/4 是所有这些数据的最优统一常数。将环境函数代数取为全体实函数不会改变全称断言，因为全部实际运算均为逐点运算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_7": {
+   "id": "A2599.claim_7",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Corollary 1",
+   "original": "Let $f,g\\in F\\left( T\\right) $ such that $fg,$ $f^{2},g^{2}\\in F\\left( T\\right) .$ If $m,M$ are real numbers such that (\\ref{3.21}) holds, then\\begin{equation} 0\\leq A\\left( f^{2}\\right) A\\left( g^{2}\\right) -A^{2}\\left( fg\\right) \\leq \\frac{1}{4}\\left( M-m\\right) ^{2}A^{2}\\left( g^{2}\\right) . \\end{equation}The constant $\\frac{1}{4}$ is sharp in (\\ref{3.4}).",
+   "plain": "取无权情形。泛函仍为本节的保序线性泛函。三个输入必须在 A 的定义域以使 A(f²)、A(g²)、A(fg) 有定义。双侧点态界推出 (3.4)，并且 1/4 最优。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_8": {
+   "id": "A2599.claim_8",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Remark 1",
+   "original": "The condition (\\ref{3.21}) may be replaced with the weaker assumption\\begin{equation} \\left( Mg-f,f-mg\\right) _{A,h}\\geq 0. \\end{equation}",
+   "plain": "在命题 1 的设定中，以归一化双线性式的非负条件代替点态夹逼。分子用线性展开表达，分母为正的 A(h)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_9": {
+   "id": "A2599.claim_9",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Proposition 2",
+   "original": "Let $A,a\\in \\mathbb{K}$ $\\left( \\mathbb{K}=\\mathbb{C},\\mathbb{R}\\right) $ and $f,g\\in L_{\\rho }^{2}\\left( \\Omega ,\\mathbb{K}\\right) .$ If \\begin{equation} \\int_{\\Omega }\\operatorname{Re}\\left[ \\left( Ag\\left( s\\right) -f\\left( s\\right) \\right) \\left( \\overline{f\\left( s\\right) }-\\overline{a}\\text{ }\\overline{g}\\left( s\\right) \\right) \\right] \\rho \\left( s\\right) d\\mu \\left( s\\right) \\geq 0 \\end{equation}or, equivalently,\\begin{equation*} \\int_{\\Omega }\\rho \\left( s\\right) \\left\\vert f\\left( s\\right) -\\frac{a+A}{2}g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\int_{\\Omega }\\rho \\left( s\\right) \\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) , \\end{equation*}then one has the inequality\\begin{align} 0& \\leq \\int_{\\Omega }\\rho \\left( s\\right) \\left\\vert f\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\int_{\\Omega }\\rho \\left( s\\right) \\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) -\\left\\vert \\int_{\\Omega }\\rho \\left( s\\right) f\\left( s\\right) \\overline{g\\left( s\\right) }d\\mu \\left( s\\right) \\right\\vert ^{2} \\\\ & \\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\left( \\int_{\\Omega }\\rho \\left( s\\right) \\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\right) ^{2}. \\notag \\end{align}",
+   "plain": "对任意测度空间及可测有限非负权，取加权平方可积的实或复函数。正实部条件与加权中点平方界等价，且该条件推出 (4.2)。以密度为权的测度积分表示原文带权积分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_10": {
+   "id": "A2599.claim_10",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Remark 2",
+   "original": "A sufficient condition for (\\ref{4.1}) to hold is \\begin{equation} \\operatorname{Re}\\left[ \\left( Ag\\left( s\\right) -f\\left( s\\right) \\right) \\left( \\overline{f\\left( s\\right) }-\\overline{a}\\text{ }\\overline{g}\\left( s\\right) \\right) \\right] \\geq 0\\text{ \\ for \\ }\\mu -\\text{a.e. }s\\in \\Omega . \\end{equation}",
+   "plain": "原测度下几乎处处的点态实部非负，推出对非负密度加权的积分非负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_11": {
+   "id": "A2599.claim_11",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Corollary 2",
+   "original": "Let $a,A\\in \\mathbb{K}$ $\\left( \\mathbb{K}=\\mathbb{C},\\mathbb{R}\\right) $ and $f,g\\in L_{\\rho }^{2}\\left( \\Omega ,\\mathbb{K}\\right) .$ If\\begin{equation} \\int_{\\Omega }\\operatorname{Re}\\left[ \\left( Ag\\left( s\\right) -f\\left( s\\right) \\right) \\left( \\overline{f\\left( s\\right) }-\\overline{a}\\text{ }\\overline{g}\\left( s\\right) \\right) \\right] d\\mu \\left( s\\right) \\geq 0, \\end{equation}or, equivalently\\begin{equation*} \\int_{\\Omega }\\left\\vert f\\left( s\\right) -\\frac{a+A}{2}g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\int_{\\Omega }\\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) , \\end{equation*}then one has the inequality\\begin{eqnarray} 0 &\\leq &\\int_{\\Omega }\\left\\vert f\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\int_{\\Omega }\\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) -\\left\\vert \\int_{\\Omega }f\\left( s\\right) \\overline{g\\left( s\\right) }d\\mu \\left( s\\right) \\right\\vert ^{2} \\\\ &\\leq &\\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\left( \\int_{\\Omega }\\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\right) ^{2}. \\notag \\end{eqnarray}",
+   "plain": "按标题前一句 rho 等于 1，函数按原测度平方可积。(4.4) 与其后中点平方界等价，并推出 (4.5)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_12": {
+   "id": "A2599.claim_12",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Remark 3",
+   "original": "If $\\mathbb{K}=\\mathbb{R},$ then a sufficient condition for either (\\ref{4.1}) or (\\ref{4.4}) \\ to hold is \\begin{equation} ag\\left( s\\right) \\leq f\\left( s\\right) \\leq Ag\\left( s\\right) \\text{ \\ for \\ }\\mu -\\text{a.e. }s\\in \\Omega , \\end{equation}where, in this case, $a,A\\in \\mathbb{R}$ with $A>a.$",
+   "plain": "对实值函数，a<A 且几乎处处逐点夹逼时，在相应平方可积条件下分别推出加权条件 (4.1) 和无权条件 (4.4)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_13": {
+   "id": "A2599.claim_13",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Proposition 3",
+   "original": "Let $a,A\\in \\mathbb{K}$ and $\\overline{x},\\overline{y}\\in \\ell _{w}^{2}\\left( \\mathbb{K}\\right) .$ If\\begin{equation} \\sum_{i=0}^{\\infty }w_{i}\\operatorname{Re}\\left[ \\left( Ay_{i}-x_{i}\\right) \\left( \\overline{x_{i}}-\\overline{a}\\text{ }\\overline{y_{i}}\\right) \\right] \\geq 0, \\end{equation}then one has the inequality\\begin{equation} 0\\leq \\sum_{i=0}^{\\infty }w_{i}\\left\\vert x_{i}\\right\\vert ^{2}\\sum_{i=0}^{\\infty }w_{i}\\left\\vert y_{i}\\right\\vert ^{2}-\\left\\vert \\sum_{i=0}^{\\infty }w_{i}x_{i}\\overline{y_{i}}\\right\\vert ^{2}\\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\left( \\sum_{i=0}^{\\infty }w_{i}\\left\\vert y_{i}\\right\\vert ^{2}\\right) ^{2}. \\end{equation}The constant $\\frac{1}{4}$ is sharp.",
+   "plain": "任意非负实权列及加权平方可和的实或复序列，原文的带权实部和非负条件推出 (5.3)，并且 1/4 最优。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_14": {
+   "id": "A2599.claim_14",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Remark 4",
+   "original": "A sufficient condition for (\\ref{5.2}) to hold is\\begin{equation} \\operatorname{Re}\\left[ \\left( Ay_{i}-x_{i}\\right) \\left( \\overline{x_{i}}-\\overline{a}\\overline{y_{i}}\\right) \\right] \\geq 0\\text{ \\ for all }i\\in \\mathbb{N}. \\end{equation}",
+   "plain": "在命题 3 的设定中，逐项实部非负足以推出带非负权的实部和非负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_15": {
+   "id": "A2599.claim_15",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Corollary 3",
+   "original": "Let $a,A\\in \\mathbb{K}$ $\\left( \\mathbb{K}=\\mathbb{C},\\mathbb{R}\\right) $ and $\\overline{x},\\overline{y}\\in \\ell ^{2}\\left( \\mathbb{K}\\right) .$ If\\begin{equation} \\sum_{i=0}^{\\infty }\\operatorname{Re}\\left[ \\left( Ay_{i}-x_{i}\\right) \\left( \\overline{x_{i}}-\\overline{a}\\overline{y_{i}}\\right) \\right] \\geq 0, \\end{equation}then one has the inequality\\begin{equation} 0\\leq \\sum_{i=0}^{\\infty }\\left\\vert x_{i}\\right\\vert ^{2}\\sum_{i=0}^{\\infty }\\left\\vert y_{i}\\right\\vert ^{2}-\\left\\vert \\sum_{i=0}^{\\infty }x_{i}\\overline{y_{i}}\\right\\vert ^{2}\\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\left( \\sum_{i=0}^{\\infty }\\left\\vert y_{i}\\right\\vert ^{2}\\right) ^{2}. \\end{equation}",
+   "plain": "对任意无权平方可和的实或复序列，(5.5) 的实部和非负推出 (5.6)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_16": {
+   "id": "A2599.claim_16",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Remark 5",
+   "original": "If $\\mathbb{K}=\\mathbb{R}$, then a sufficient condition for either (\\ref{5.2}) or (\\ref{5.5}) to hold is\\begin{equation} ay_{i}\\leq x_{i}\\leq Ay_{i}\\text{ \\ for each \\ }i\\in \\mathbb{N}, \\end{equation}with $A>a.$",
+   "plain": "对实值序列，a<A 且逐项夹逼时，在相应平方可和条件下分别推出带权和无权的实部和非负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_17": {
+   "id": "A2599.claim_17",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Equation (3.1), properties (s), (ss), (sss)",
+   "original": "This functional satisfies the following properties: \\begin{enumerate} \\item[(s)] $\\left( f,f\\right) _{A,h}\\geq 0$ for all $f\\in L;$ \\item[(ss)] $\\left( \\alpha f+\\beta g,k\\right) _{A,h}=\\alpha \\left( f,k\\right) _{A,h}+\\beta \\left( g,k\\right) _{A,h}$ for all $f,g,k\\in L$ and $\\alpha ,\\beta \\in \\mathbb{R}$; \\item[(sss)] $\\left( f,g\\right) _{A,h}=\\left( g,f\\right) _{A,h}$ for all $f,g\\in L.$ \\end{enumerate}",
+   "plain": "在 (3.1) 的函数域、乘积闭合和非负权条件下，归一化双线性式的对角值非负、第一变量线性且对称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2599.claim_18": {
+   "id": "A2599.claim_18",
+   "form": "A2599",
+   "paper": "math/0305373",
+   "user": "smilejack046-design",
+   "label": "Inequality (2.9)",
+   "original": "\\left\\Vert \\frac{A+a}{2}y+\\frac{A-a}{2}m\\right\\Vert ^{2}-\\left\\vert \\left\\langle \\frac{A+a}{2}y+\\frac{A-a}{2}m,y\\right\\rangle \\right\\vert ^{2}\\leq C\\left\\vert A-a\\right\\vert ^{2},",
+   "plain": "按最优常数证明的设定，若正数 C 在所给内积空间满足 (2.8) 的全称上界，那么将原文指定的两个正交单位向量及标量构造代入，得到 (2.9)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "smilejack046-design",
+    "issue": 2599,
+    "at": "2026-12-12T16:26:31Z",
+    "module": "Audit.A2599",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
