@@ -18931,6 +18931,76 @@
     "harness_version": "unknown",
     "effort": "max"
    },
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma (Suehiro-1988)",
+     "Lemma (Feng-2013)",
+     "Lemma le-css",
+     "Theorem th-css",
+     "Lemma le-mocss",
+     "Theorem th-escss",
+     "Theorem th-ccc",
+     "Theorem th-moscc",
+     "Theorem th-zccs"
+    ],
+    "missing": [
+     "Theorem th-ccc"
+    ],
+    "main": "Theorem th-zccs",
+    "at": "2026-12-12T16:05:05Z"
+   }
+  },
+  "A2596": {
+   "id": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "issue": 2596,
+   "at": "2026-12-12T16:10:16Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 2.1",
+     "why": "第 (iii) 项 N(12)≥5 需要 5 个 12 阶互正交 Latin squares 的显式组，论文只引 [Theorems 3.25, 3.28, 3.44, JACD] 未给矩阵；第 (i)(ii) 项需互正交 Latin squares 最大集函数 N(n) 与有限域构造，Mathlib 无 MOLS 定义与该构造，本轮不建。"
+    },
+    {
+     "label": "Proposition 4.4",
+     "why": "SDP 矩阵 Y_k^n、S_k^n 含 sqrt((1-u^2)(1-v^2)) 在边界处的 junk 值，变量置换作用原文只说 in an obvious way 未明写，解值若读作 sSup 将改变无界情形含义；Mathlib 有 PosSemidef 但无 SDP 对偶与最优值理论。"
+    },
+    {
+     "label": "Remark 4.5",
+     "why": "紧随 Proposition 4.4 解释 x_i 为三元点计数，依赖 4.4 的未定义 SDP 对象（见上条），无法独立照印形式化。"
+    },
+    {
+     "label": "Remark 4.6",
+     "why": "等式 Ub_LP(n)=Ub_SDP(n)（n=10..23）的 SDP 侧数值（如 n=11 的 6.4272）来自 MATLAB/CVX 在 p_LP=p_SDP=5 下的计算，依赖 Proposition 4.4 的 SDP 对象，Lean 内不可复现；联合等式无法照印。"
+    },
+    {
+     "label": "Remark 5.2(3)",
+     "why": "文献指针：n=k（unbiased Hadamard）情形参见 [HK]，不是关于给定 W1、W2 的数学断言。"
+    },
+    {
+     "label": "Remark 6.7",
+     "why": "历史叙述『改进了此前已知最大尺寸』，其数学内容即 Proposition 6.6 的 15>4（已单列 claim_20）；改进关系本身非独立命题。"
+    },
+    {
+     "label": "Remark 6.8",
+     "why": "计算可行性评论（16 阶全分类下逐类求互 unbiased 集似 infeasible），非数学命题，无法照印形式化。"
+    },
+    {
+     "label": "Remark 6.10",
+     "why": "计算可行性评论（17、18 阶逐类求解似 infeasible），非数学命题，无法照印形式化。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
    "package": true
   }
  },
@@ -70590,8 +70660,17 @@
    "label": "Eq. (RabRba)",
    "original": "$R_{\\mathbf{b},\\mathbf{a}}(-\\tau)=R_{\\mathbf{a},\\mathbf{b}}^{*}(\\tau)$ （§2 式 eq-RabRba，(.)^* 为复共轭）",
    "plain": "对任意 q、长度 L、序列 a,b 与整数移位 τ，corr 定义在 -τ 处的 b,a 相关等于 τ 处 a,b 相关的复共轭；corr 按 §2 定义逐字实现（τ≥0 与 τ<0 两支、超出范围空和为0），全量词无额外正性假设。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70608,7 +70687,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_2": {
    "id": "A2593.claim_2",
@@ -70618,12 +70698,22 @@
    "label": "Lemma (Suehiro-1988)",
    "original": "For a $(M,N,L)$-MOCSS, the upper bound of family size satisfies $M\\leq N$. When the equal sign holds, MOCSS is called a CCC.",
    "plain": "补 §2 序列长度/组大小正约定：0<N、0<L（印刷版 (M,N,L)-MOCSS 中 N、L 为正参数）。补约定后命题为真界 M≤N，但证明见 open：原文仅引 Suehiro-1988 未给证明链。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡在 Suehiro 界本身的证明：已知证明需把 MOCSS 各集的对应多项式/矩阵论证为 ℂ 上线性无关集（维数界 N），原文未展开、Mathlib 无 MOCSS 多项式对应与秩界引理。已试：L=1 时由交叉项 τ=0 约束直接得 M≤N（平凡情形），一般 L 未闭环；正参数下小参数枚举（q=2，L≤3，N≤2）未见反例。"
+   "open": "卡在 Suehiro 界本身的证明：已知证明需把 MOCSS 各集的对应多项式/矩阵论证为 ℂ 上线性无关集（维数界 N），原文未展开、Mathlib 无 MOCSS 多项式对应与秩界引理。已试：L=1 时由交叉项 τ=0 约束直接得 M≤N（平凡情形），一般 L 未闭环；正参数下小参数枚举（q=2，L≤3，N≤2）未见反例。",
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_3": {
    "id": "A2593.claim_3",
@@ -70633,12 +70723,22 @@
    "label": "Lemma (Feng-2013)",
    "original": "For any $(M,N,L,Z)$-ZCCS, there exists an inequality $M\\leq N\\lfloor L/Z\\rfloor$ （式 eq-bound-zccs）. When the equal sign holds, the ZCCS is said to be optimal.",
    "plain": "补 §2 非平凡参数约定：0<N、0<L、1≤Z≤L（Z=0 时 ⌊L/Z⌋ 无定义、N=0 时族为空积膨）。补约定后命题为真界，但证明见 open：原文仅引 Feng-2013。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）；这条本身也有问题：The paper says, “For any \\((M,N,L,Z)\\)-ZCCS, there exists an inequality given as \\(M\\leq N\\left\\lfloor L/Z\\right\\rfloor\\).” Lean silently adds the unstated hypothesis \\(Z\\leq L\\). This changes the theorem: a one-sequence, length-one, q-ary ZCCS with Z=2 satisfies the printed definition but violates ",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡在 Feng 界本身的证明：已知证明用零区移位下相关向量在 ℂ^{N·⌊L/Z⌋} 中的线性无关性，原文未展开、Mathlib 无 ZCCS 相关向量组的秩界引理。已试 Z=L 的 MOCSS 特例归约（仍需 Suehiro 型论证）与小参数枚举，未见正参数反例，一般证明未闭环。"
+   "open": "卡在 Feng 界本身的证明：已知证明用零区移位下相关向量在 ℂ^{N·⌊L/Z⌋} 中的线性无关性，原文未展开、Mathlib 无 ZCCS 相关向量组的秩界引理。已试 Z=L 的 MOCSS 特例归约（仍需 Suehiro 型论证）与小参数枚举，未见正参数反例，一般证明未闭环。",
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_4": {
    "id": "A2593.claim_4",
@@ -70648,8 +70748,17 @@
    "label": "Example (§2 EBF)",
    "original": "Let $m=2$ and $q=3$. The associated sequences for $x_1,x_2,x_1x_2+1$ are $(0,1,2,0,1,2,0,1,2)$, $(0,0,0,1,1,1,2,2,2)$, $(1,1,1,1,2,0,1,0,2)$ respectively.",
    "plain": "对 i<9 逐位核对：digitZ 3 0 i、digitZ 3 1 i 及乘积加1 与印刷三序列逐项一致（x 按 x=Σx_k q^{k-1} 展开）。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70666,7 +70775,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_5": {
    "id": "A2593.claim_5",
@@ -70676,12 +70786,22 @@
    "label": "Lemma le-css",
    "original": "Let $f(\\mathbf{x})=\\alpha\\sum_{k=1}^{m-1}x_{\\pi(k)}x_{\\pi(k+1)}+\\sum_k c_kx_k^2+\\sum_k d_kx_k+d_0$, $g=f+x_{\\pi(1)}$, $h=f+2x_{\\pi(1)}$, $\\alpha\\in\\mathbb{Z}_3^*$, $\\pi$ 为 {1..m} 的置换，m 正整数。Then {f,g,h} form a ternary CSS of length $3^m$.",
    "plain": "三元特例：m≥1、α 单位元、π 为 m 元置换，{f,f+x_{π(1)},f+2x_{π(1)}} 按 §2 CSS 定义（一切 τ≠0 相关为0）。标 open：归结于 th-css 的 Case2 配对，见下。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡在 Theorem th-css Case2 的配对论证（tex:204-216）：移位 τ 引起的进位分解须与在 π(v-1) 位替换的 q 组指数配对求和为0；文件已有 digit/tail 引理但分组计数 Σξ 均匀性未闭环。已试 m≤2 有界枚举与 digit 引理路线，未得一般 m 证明；亦未找到反例。"
+   "open": "卡在 Theorem th-css Case2 的配对论证（tex:204-216）：移位 τ 引起的进位分解须与在 π(v-1) 位替换的 q 组指数配对求和为0；文件已有 digit/tail 引理但分组计数 Σξ 均匀性未闭环。已试 m≤2 有界枚举与 digit 引理路线，未得一般 m 证明；亦未找到反例。",
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_6": {
    "id": "A2593.claim_6",
@@ -70691,12 +70811,22 @@
    "label": "Theorem th-css",
    "original": "Let $f(\\mathbf{x})=\\alpha\\sum_{k=1}^{m-1}x_{\\pi(k)}x_{\\pi(k+1)}+\\sum_{l=1}^{q-1}\\sum_{k=1}^m c_{l,k}x_k^l+c_0$, $\\alpha\\in\\mathbb{Z}_q^*$ 且与 q 互素，$\\pi$ 为 {1..m} 的置换，m 正整数。Then $\\mathbf{F}=\\{\\mathbf{f}_n\\}_{n=0}^{q-1}$ form a $q$-ary CSS of length $q^m$, where $f_n=f+nx_{\\pi(1)}$.",
    "plain": "一般 q：q≥2、m≥1、α 单位元、π 置换，F={f_n} n=0..q-1 按 §2 CSS 定义。印刷 α∈Z_q^* 且互素与 IsUnit 等价（ZMod 中单位元）。标 open 同 claim_5（其一般形式）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点同 claim_5 且更一般：Case1（tex:196-202）几何级数因子 Σ_n ξ^{n(i-j)} 与 Case2 分组求和须对一般 q,m,π,τ（含 τ<0 支，原文证明只写 0≤τ 的 AACF 求和 tex:192）统一处理；digit 引理已备但进位-配对双重求和未闭环。反例试过 q=5,m=2 印刷参数（即 claim_8 已证为真）与小参数枚举，未见反例。"
+   "open": "卡点同 claim_5 且更一般：Case1（tex:196-202）几何级数因子 Σ_n ξ^{n(i-j)} 与 Case2 分组求和须对一般 q,m,π,τ（含 τ<0 支，原文证明只写 0≤τ 的 AACF 求和 tex:192）统一处理；digit 引理已备但进位-配对双重求和未闭环。反例试过 q=5,m=2 印刷参数（即 claim_8 已证为真）与小参数枚举，未见反例。",
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_7": {
    "id": "A2593.claim_7",
@@ -70706,8 +70836,17 @@
    "label": "Example after Theorem th-css (listed=generated)",
    "original": "Let $q=5,m=2,\\alpha=1,\\pi(1)=2,\\pi(2)=1,c_0=0,(c_{1,1},c_{1,2})=(1,3),(c_{2,1},c_{2,2})=(2,4),(c_{3,1},c_{3,2})=(1,1),(c_{4,1},c_{4,2})=(0,3)$. Then ... $\\mathbf{f}_1=(0,4,3,3,0,1,1,1,2,0,\\ldots)$, $\\mathbf{f}_2,\\ldots,\\mathbf{f}_5$（全文）。",
    "plain": "按例中自身标号读法：印刷列表第 k 条 f_k（k=1..5）应等于定理公式生成的 n=k 序列（f_n=f+n·x_{π(1)}）。核对首条 i=5：列表值1，公式生成值2（decide 确认不等），且 i≥15 处与各 n 生成均不一致，故 refute。疑似例中序列计算错误；列表族本身为 CSS 见 claim_8（已冻结 proved）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70724,7 +70863,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_8": {
    "id": "A2593.claim_8",
@@ -70734,8 +70874,17 @@
    "label": "Example after Theorem th-css (CSS)",
    "original": "It is easy to verify that sequence set $\\mathbf{F}=\\{\\mathbf{f}_n\\}_{n=1}^{5}$ is a $(5,25)$-CSS.",
    "plain": "五条印刷序列（逐字转录 listedRows）构成的族按 §2 CSS 定义对一切 τ≠0 相关为0。已 prove（计数均匀性 + ξ^5 几何和）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70752,7 +70901,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_9": {
    "id": "A2593.claim_9",
@@ -70762,8 +70912,17 @@
    "label": "Theorem th-zccs",
    "original": "Let $q\\geq2$, $m\\geq2$ and $v\\leq m$ be a nonnegative integer, $\\pi$ be a partition of $\\{1,2,\\cdots,m-v\\}$. ... $\\mathcal{S}=\\{\\mathbf{S}^0,\\ldots,\\mathbf{S}^{q^{v+1}-1}\\}$ is a $(q^{v+1},q,q^m,q^{m-v})$-ZCCS, where $s_n^p=f+nx_{\\pi(1)}+\\beta(p_1x_{\\pi(m-v)}+\\sum_{k=1}^v p_{k+1}x_{m-v+k})$, $\\beta\\in\\mathbb{Z}_q^*$ 且与 q 互素。",
    "plain": "照印刷版恢复 v≤m（含边界 v=m），π 按证明用法读为 {1..m-v} 置换，α,β 单位元。第 0 轮曾擅加 v+1≤m 被判收紧假设，现改回。边界 v=m 时印刷公式中 π(1)、π(m-v) 无定义（空集置换），Lean 编码取 π≡5 的实例：q=3、m=2、v=2、α=β=1、c=0，此时 S^0 与 S^1 在 τ=0 的互相关=27≠0（全部项指数为0反例），故 refute——印刷版主定理在边界处不成立/未定义。非边界范围（v<m）未在此断言。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）；这条本身也有问题：The printed theorem says “\\(\\pi\\) be a partition of \\(\\{1,2,\\cdots,m-v\\}\\)” and assumes only “\\(v\\leq m\\),” while Lean replaces this with a permutation and permits v=m. At v=m the printed formula still refers to \\(x_{\\pi(1)}\\) and \\(x_{\\pi(m-v)}\\) although the index set is empty, whereas Lean access",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70780,7 +70939,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_10": {
    "id": "A2593.claim_10",
@@ -70790,8 +70950,17 @@
    "label": "Eqs. (21)-(23) in proof of Theorem th-zccs",
    "original": "$\\mathbf{s}_n^p=\\mathbf{s}_{n,0}^p|(\\mathbf{s}_{n,0}^p\\oplus d_1)|\\cdots|(\\mathbf{s}_{n,0}^p\\oplus d_{q^v-1})$ （Eqs.21-23 块分解）",
    "plain": "Eqs.(21)-(23) 的块分解全覆盖版：对任意两族参数 r、t（对应原文 s_n^r 与 s_n^t），每族在长度 q^{m-v} 的块内等于首块逐位加块常数（尾位数字恒定），Eq.(21) 为单族情形、Eqs.(22)-(23) 为 r/t 两族情形，一并包含。已 prove（两族各由 aux_zccsSeq_shift 给出）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）；这条本身也有问题：Equation (21) prints “\\(\\mathbf{s}_n^p=\\mathbf{s}_{n,0}^p|(\\mathbf{s}_{n,0}^p\\oplus d_1)|\\cdots|(\\mathbf{s}_{n,0}^p\\oplus d_{q^v-1})\\),” and (22)–(23) give the analogous decompositions for r and t. Lean captures this block-translate property, but drops the surrounding theorem’s unit hypotheses, m/v ",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70808,7 +70977,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_11": {
    "id": "A2593.claim_11",
@@ -70818,8 +70988,17 @@
    "label": "Remark after Theorem th-zccs (optimality)",
    "original": "The ZCCSs from Theorem th-zccs are optimal since $M=q^{v+1}=q\\cdot(q^m/q^{m-v})=N\\lfloor L/Z\\rfloor$.",
    "plain": "Remark：q^{v+1}=q·(q^m/q^{m-v})，假设恢复 th-zccs 语境 2≤q、2≤m（并保留 v≤m）。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70836,7 +71015,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_13": {
    "id": "A2593.claim_13",
@@ -70846,8 +71026,17 @@
    "label": "Example ex-zccs (Table 1)",
    "original": "Taking $q=3,m=3,v=1,\\pi(1)=1,\\pi(2)=2,\\alpha=2,\\beta=1,c_0=0,(c_{1,1},c_{1,2},c_{1,3})=(1,2,1),(c_{2,1},c_{2,2},c_{2,3})=(0,1,2)$. ... $\\mathcal{S}$ is a ternary $(9,3,27,9)$-ZCCS （Table 1 全表）。",
    "plain": "Table 1 全部 27 条印刷序列逐字等于 th-zccs 公式在印刷参数下生成的序列（p 的 q 进数字按最低位在前，与表对照）。已 prove（decide 全表核对）。表本身是否为 ZCCS 由 claim_9 保证，未在此断言。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70864,7 +71053,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_14": {
    "id": "A2593.claim_14",
@@ -70874,12 +71064,22 @@
    "label": "Lemma le-mocss",
    "original": "Let $\\mathbf{P},\\mathbf{Q}$ be two mutually orthogonal $(N,L_1)$-ESCSSs, i.e. $R_{\\mathbf{P},\\mathbf{Q}}(\\tau)=0$ for all $\\tau$, and $\\mathcal{C}$ be a $(M,L_2)$-CCC, $M$ even. ... $\\mathbf{s}_j^{k,t}=\\phi(\\mathbf{p}_t,\\mathbf{c}_j^{2k},\\mathbf{c}_j^{2k+1})$（k<M/2）或 $\\phi(\\mathbf{q}_t,\\mathbf{c}_j^{2k-M},\\mathbf{c}_j^{2k-M+1})$。Then $\\mathcal{S}$ is a $(M,MN,L_1L_2)$-MOCSS. $\\phi(\\mathbf{d},\\mathbf{a},\\mathbf{b})=(\\mathbf{a}\\oplus d_0)|(\\mathbf{b}\\oplus d_1)|\\cdots$",
    "plain": "φ 按印刷逐块交替 a⊕d_0,b⊕d_1,...；P,Q 为 ESCSS 且全移位互相关为0，C 为 (M,L2)-CCC，M 偶。结论参数照印刷。标 open。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡在 φ 拼接的分块相关分解：须按块长 L1 对移位 τ 作商余分解、分别用 ESCSS（偶块）与 P/Q 全移位正交及 C 的 CCC 相关拼出零区，原文为引用 Shen-Yang-2021 未给证明链（tex:403-435），Mathlib 无现成分块相关引理。已试用 corr 的区间求和拆分，未闭环；未找到反例。"
+   "open": "卡在 φ 拼接的分块相关分解：须按块长 L1 对移位 τ 作商余分解、分别用 ESCSS（偶块）与 P/Q 全移位正交及 C 的 CCC 相关拼出零区，原文为引用 Shen-Yang-2021 未给证明链（tex:403-435），Mathlib 无现成分块相关引理。已试用 corr 的区间求和拆分，未闭环；未找到反例。",
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_15": {
    "id": "A2593.claim_15",
@@ -70889,8 +71089,17 @@
    "label": "Theorem th-escss",
    "original": "Let $\\mathcal{S}$ be a $(M,L)$-CCC, $M$ nonnegative even. $\\mathbf{A}^m$ 为相邻行交织 $\\mathcal{I}(\\mathbf{s}_{2k}^m,\\mathbf{s}_{2k+1}^m)$ 的 $M/2\\times 2L$ 矩阵。Then, any two $\\mathbf{A}^{m_1},\\mathbf{A}^{m_2}$ ($m_1\\ne m_2$), $R_{\\mathbf{A}^{m_1},\\mathbf{A}^{m_2}}(\\tau)=0$ for all even $\\tau$.",
    "plain": "偶移位 τ=2u 时交织相关恰等于原 CCC 相应行相关 R_{S^{m1},S^{m2}}(u)=0，量词与偶性照印刷。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70907,7 +71116,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_16": {
    "id": "A2593.claim_16",
@@ -70917,8 +71127,17 @@
    "label": "Theorem th-moscc",
    "original": "Let $\\mathcal{A}$ be a $(M,L_1)$-CCC and $\\mathcal{B}$ be a $(M,L_2)$-CCC. $\\mathbf{C}^m=[\\mathbf{A}^m|\\mathbf{B}^m;\\ \\mathbf{A}^m|-\\mathbf{B}^m]$ $2M\\times(L_1+L_2)$。Then $\\mathcal{C}$ be a $(M,2M,L_1+L_2)$-MOCSS.",
    "plain": "补正长度约定 0<L1、0<L2 后仍 refute：取 M=1、L1=L2=1、A=B=常零 (1,1)-CCC（正长度、字面满足 CCC 定义），拼接 C^0 两行均为长2零序列，τ=1 自相关=2≠0，非 MOCSS。故印刷版定理即使在正长度下亦假（平凡参数 M=1 未排除），原文证明 tex:511 的 CSS 断言在此例不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70935,7 +71154,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_17": {
    "id": "A2593.claim_17",
@@ -70945,12 +71165,22 @@
    "label": "Remark after Lemma le-mocss",
    "original": "The condition of Lemma le-mocss can be weakened, that is, $\\mathbf{P},\\mathbf{Q}$ are two ESCSSs and $R_{\\mathbf{P},\\mathbf{Q}}(\\tau)=0$ for all even $\\tau$.",
    "plain": "同 claim_14 但互相关假设弱化为偶移位才为0，结论不变。标 open（依赖 claim_14 的分块论证且需验证弱化不破坏奇块项）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "同 claim_14 卡点，另需确认原文 Remark（tex:437-439）声称的弱化是否成立：分块分解中奇数块移位项须由 ESCSS 偶性单独抵消，Mathlib 无现成引理，未写出证明链；已试小参数 (M=2,N=1) 枚举核对，未见反例。"
+   "open": "同 claim_14 卡点，另需确认原文 Remark（tex:437-439）声称的弱化是否成立：分块分解中奇数块移位项须由 ESCSS 偶性单独抵消，Mathlib 无现成引理，未写出证明链；已试小参数 (M=2,N=1) 枚举核对，未见反例。",
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_18": {
    "id": "A2593.claim_18",
@@ -70960,8 +71190,17 @@
    "label": "Remark after Theorem th-escss",
    "original": "According to Shen-Yang-2020, each $\\mathbf{A}^m$ in Theorem th-escss is a $(M/2,2L)$-ESCSS.",
    "plain": "同 claim_15 设置下每个 A^m 按 §2 ESCSS 定义（偶移位 2u≠0 相关为0）成立；由 CCC 自相关直接得。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -70978,7 +71217,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:05:05Z"
   },
   "A2593.claim_20": {
    "id": "A2593.claim_20",
@@ -70988,8 +71228,17 @@
    "label": "Example ex-zccs (ZCCS)",
    "original": "it is easy to verify that $\\mathcal{S}=\\{\\mathbf{S}^0,\\ldots,\\mathbf{S}^8\\}$ is a ternary $(9,3,27,9)$-ZCCS.",
    "plain": "Table 1 印刷的27条序列构成的族按 §2 Definition 逐字验证：τ=0 自相关 81、零区 |τ|<9 自/互相关为0。已 prove（q=3 均匀计数）。与 claim_13（表=公式生成）并列：表生成正确且表本身确为 ZCCS。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem th-ccc）",
+     "readback": "",
+     "at": "2026-12-12T16:05:05Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -71006,7 +71255,576 @@
      "harness_version": "unknown",
      "effort": "max"
     }
+   },
+   "notified": "2026-12-12T16:05:05Z"
+  },
+  "A2596.claim_1": {
+   "id": "A2596.claim_1",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 2.2",
+   "original": "Assume there exists a weighing matrix of order $n$ and weight $k$ and a set of $f$ mutually suitable Latin squares of side $n$. Then, there exists a set of $f+1$ mutually unbiased weighing matrices of order $n^2$ and weight $k^2$.",
+   "plain": "照印刷版并补原文隐含正性域 0<n、0<k（第一版审核意见指出旧版无此守卫时退化情形 n=0 为假）；分块矩阵索引为 Fin n × Fin n（阶 n²，与 Lemma 3.2 的块索引读法一致）。n≥2 时取 f 个分块矩阵加 Remark 3.5 的 W' 共 f+1 个：互异性由列外积单射性与 W' 块的对称性证明，两两无偏由分块无偏引理与 Remark 3.5(b)。n=1 时 k=1、f≤1，显式 1 阶矩阵（Fin 1×Fin 1 索引）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
    }
+  },
+  "A2596.claim_2": {
+   "id": "A2596.claim_2",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Lemma 3.1",
+   "original": "Let $W$ be a weighing matrix of order $n$ and weight $k$ with $i$-th column $w_i$. Define $C_i=w_i w_i^T$. Then: (i) $C_i$ is symmetric; (ii) $C_i C_j=O$ for $i\\neq j$; (iii) $C_i^2=k C_i$; (iv) $\\sum_{i=1}^n C_i=k I_n$.",
+   "plain": "C_i 按列外积（colBlock，t=n 情形）实现；对称即转置相等；C_i^2 写为 C_i*C_i。(iv) 直接由 WW^T=kI；(ii)(iii) 需列正交 W^T W=kI：k=0 时由行范数得 W=0 单独处理，k>0 时在有理数上由 WW^T=kI 经左逆=右逆得到。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_3": {
+   "id": "A2596.claim_3",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Lemma 3.2",
+   "original": "Let $W,C_i$ be as in Lemma 3.1, and $L=(l(i,j))$ a Latin square of side $t$, where $t\\ge n$. Set $C_i=O$ for $n+1\\le i\\le t$ if $t>n$. Then $\\widetilde{W}=(C_{l(i,j)})_{i,j=1}^t$ is a weighing matrix of order $tn$ and weight $k^2$.",
+   "plain": "分块矩阵索引为 Fin t × Fin n（阶 tn），符号大于 n 时块为零矩阵（照原文置 O）。Latin 按行列双射。已 prove（逐项求和：同行块用行置换求和得 kI，异行块因列符号互异为零）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_4": {
+   "id": "A2596.claim_4",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Theorem 3.3",
+   "original": "Assume there exists a weighing matrix of order $n$ and weight $k$, and a set of $f$ mutually suitable Latin squares of side $t$, where $t\\ge n$. Then there exists a set of $f$ mutually unbiased weighing matrices of order $tn$ and weight $k^2$.",
+   "plain": "照印刷版并补正性域 0<n、0<k（第一版审核意见）；分块索引 Fin t × Fin n（阶 tn）。n≥2 时分块矩阵在 suitable 集上单射：块等式给出 cap 等式，行内两个小于 n 的符号位置与 suitable 唯一性矛盾。n=1 时分块矩阵可能碰撞（符号 0 模式相同），改用行 0 置换矩阵，其在 suitable 集上单射（t≥2）；t=1 时 f≤1。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_5": {
+   "id": "A2596.claim_5",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Example 3.4",
+   "original": "Let $W=\\begin{pmatrix}0&1&1&1\\\\-1&0&1&-1\\\\-1&-1&0&1\\\\-1&1&-1&0\\end{pmatrix}$ be a weighing matrix of order 4 and weight 3. Let $L_1,L_2$ be the printed suitable Latin squares of side 5 (cyclic tables). Then the matrices $C_i$ ($i=1,\\dots,5$) are as printed (with $C_5=O$), and the resulting $\\widetilde{W}_1,\\widetilde{W}_2$ are given by the printed block forms.",
+   "plain": "逐项核对：W 为印刷矩阵；L1(i,j)=i+j、L2(i,j)=i+2j (mod 5) 与印刷表逐项一致，行列双射与 suitable 由 Fin 5 检查；C_i（i≤4 列外积）与印刷五矩阵逐项相等、i=5 为零矩阵；分块矩阵为同一构造（索引 Fin 5 × Fin 4），weighing 与无偏由 Lemma 3.2 及分块无偏引理得出。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_6": {
+   "id": "A2596.claim_6",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Remark 3.5(a)",
+   "original": "We consider the case $t=n$. Define a $(1,-1,0)$-matrix $W'$ to be $(w_j w_i^T)_{i,j=1}^n$. Then $W'$ is a weighing matrix of weight $k$.",
+   "plain": "照印刷版「weight k」（未写平方）。字面反例：Example 3.4 的 W（4 阶 weight 3）代入，W'W'^T 的 (1,1) 对角元 =9≠3，weight 3 不成立；而紧随其后的计算给出 k^2 I。本条按铁律照印证伪印刷版，与计算矛盾处请定性；实际重量 k^2 的结论在 claim_7 中。已 refute。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_7": {
+   "id": "A2596.claim_7",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Remark 3.5(b)",
+   "original": "Now we show that $W',\\widetilde{W}_m$ are unbiased for any $m\\in\\{1,2,\\ldots,f\\}$, where $\\widetilde{W}_1,\\ldots,\\widetilde{W}_f$ are the mutually unbiased weighing matrices constructed in Theorem 3.3 ($t=n$ case). Thus, Proposition 2.2 is obtained.",
+   "plain": "t=n 情形：W' 与分块矩阵均为 weight k^2 weighing 矩阵（无偏须同重量，此处按紧随计算的实际重量 k^2 读，与 claim_6 印刷「weight k」对照）；块乘积 = k·w_a w_i^T（a 为 Latin 行中符号 i 的唯一列）给出无偏 witnessing 矩阵 U，其 weighing 性逐项求和证明。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_8": {
+   "id": "A2596.claim_8",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Corollary 3.6",
+   "original": "Assume a weighing matrix of order $n$ and weight $n-1$ exists. Let $q$ be a prime power with $q\\ge n$. Then a set of $q-1$ mutually unbiased weighing matrices of order $nq$ and weight $(n-1)^2$ exists.",
+   "plain": "照印刷版并补 0<n 守卫（第一版审核意见：自然数减法在 n=0 处截断改变印刷版；n≥1 时 (n-1:ℕ) 与整数减法一致）。字面反例 n=1 仍成立：weight (n-1)=0 由 [0] 满足，q=5 为 prime power；结论要求 4 个互异 weight 0 矩阵，不可能（只能零矩阵）。原文语境 n≥2 时结论为真，本条指出印刷版在 n=1 的退化。已 refute。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_9": {
+   "id": "A2596.claim_9",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Lemma 4.1",
+   "original": "Let $f,n,k$ be positive integers with $f\\ge2$. The existences of: (i) a set of $f$ mutually unbiased weighing matrices of order $n$ and weight $k$; (ii) a subset $X\\subset S^{n-1}$ with $A(X)=\\{\\pm 1/\\sqrt{k},0\\}$ and a partition $\\{X_0,\\ldots,X_f\\}$ of $X$ into orthonormal bases, are equivalent.",
+   "plain": "照印刷版（含 f≥2 与正整数）。字面反例 f=2、n=1、k=1：(i) 由 {[1],[-1]} 满足；(ii) 要求 0∈A(X)，但 S^0 中单位向量仅 ±1，两两内积只能为 -1，0 不可能。A(X) 按定义式 innerR 集实现；orthonormal basis 按 card=n、两两正交、单位向量实现。已 refute。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_10": {
+   "id": "A2596.claim_10",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Lemma 4.2",
+   "original": "Let $p_{LP}$ be the parameter. Let $X$ be a spherical $s$-distance set in $\\mathbb{R}^n$ with $A(X)=\\{d_1,\\ldots,d_s\\}$. Then $|X|\\le\\max\\{1+\\sum a_j \\mid \\sum_i a_i G^n_k(d_i)\\ge -1\\ (k=1,\\ldots,p_{LP}),\\ a_i\\ge0\\}$.",
+   "plain": "照印刷版并补 1≤pL 守卫（参数为正的隐含域）；约束按印刷版 k=1..pL 编码（gegen 下标 kk.val+1）；|X| 预设 X 有限，故取 Finset。字面反例：pL=1、X={e1,e2}、s=1、d1=0：唯一约束为 G_1^n(0)=0，可行集使目标 1+a 无界，印刷版 max 无实数值，Lean sSup 按约定取 0，而 |X|=2>0。此即印刷版未设可行集有界/最大值存在的缺陷本身。已 refute。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_11": {
+   "id": "A2596.claim_11",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 4.3",
+   "original": "Assume a set of $f$ mutually unbiased weighing matrices of order $n$ and weight $k$ exists. Then $f\\le\\frac{(n-1)(n+4)}6$. If $3k-(n+2)>0$, then $f\\le\\frac{k(n-1)}{3k-(n+2)}$.",
+   "plain": "照印刷版：一般 k，界在 ℚ 中陈述。字面反例 n=1、k=1、f=2，集 {[1],[-1]} 两两 unbiased，第一界右端为 0，2≤0 为假。出处 [Corollary 10, BKR] 应有额外假设（如 n≥2），印刷版未写。已 refute。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_12": {
+   "id": "A2596.claim_12",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 5.1",
+   "original": "Let $W_1,W_2$ be unbiased weighing matrices of order $n$ and weight $k$. Assume $k\\equiv0\\pmod 3$. Then, every row of $W_2$ is presented as a $C_3(W_1)^\\perp$ codeword.",
+   "plain": "C_3(W) 为 ZMod 3 上由行生成的子模 span，dualOf 为其标准点积正交补（子模 carrier 定义）。无偏按整数形：存在 m 使 k=m·m 且 W1W2^T=mU。k≡0(3) 且为平方数⇒3|m⇒行内积在 ZMod 3 为 0，再由 span 归纳到全部码字。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_13": {
+   "id": "A2596.claim_13",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Remark 5.2(1)-(2)",
+   "original": "(1) It follows from the proof of Proposition 5.1 that $C_3(W_2)\\subset C_3(W_1)^\\perp$. (2) Since $W_1W_1^T\\equiv W_2W_2^T\\equiv O\\pmod 3$, $C_3(W_1),C_3(W_2)$ are self-orthogonal. (3) For the case $n=k$ a similar observation is given in [HK].",
+   "plain": "(1) 即 Proposition 5.1 生成元版本经 span_le 到子模包含；(2) 行内积 =(kI) 在 ZMod 3 为 0（3|k），同样 span_le。第 (3) 项为文献指针，单列 skipped。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_14": {
+   "id": "A2596.claim_14",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Remark 5.3",
+   "original": "The result may be generalized to codes over $\\mathbb{F}_p$ ($p$ prime, $p\\ge5$): let $W_1,W_2$ be unbiased of order $n$ weight $k$ with $k\\equiv0\\pmod p$; then every row of $W_2$ is a codeword of the dual code over $\\mathbb{F}_p$ generated by rows of $W_1$.",
+   "plain": "与 Proposition 5.1 同证，p 改为任意素数（保留印刷的 p≥5 条件）：p|k=m·m⇒p|m，行内积在 ZMod p 为 0，span 归纳。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_15": {
+   "id": "A2596.claim_15",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.1",
+   "original": "No weighing matrix of order $n$ and weight $9$ has an unbiased mate for $n=10,12,14$.",
+   "plain": "Pair9 用整数形无偏（3U）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：n=10、12 可由一阶矩计数+奇偶性在 Lean 内证明（proofs/A1648_claim3_prove.lean 已有一般引理），但 n=14 一阶矩无矛盾（总量 350≥126，且显式整数矩阵满足全部一阶矩与奇偶约束，见 A1648_claim1_n14_notes.md），二阶矩计数同样不排除。论文实际证明依赖 14 阶 weight 9 分类（7 个等价类，Table 1 引 [HM]）加 Magma+C+Cliquer 团枚举，Mathlib 无此分类与枚举，无法在 Lean 内核复现。已试计数/奇偶/二阶矩路线并被可行性见证排除。open。"
+  },
+  "A2596.claim_16": {
+   "id": "A2596.claim_16",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.2",
+   "original": "A pair of unbiased weighing matrices of order $13$ and weight $9$ exists. If $n\\le 9$ and $n=11$, then there exists no weighing matrix for order $n$ and weight $9$.",
+   "plain": "13 阶一对由显式矩阵逐项 decide 验证（两矩阵与乘积 witnessing 矩阵 WW^T=9I、积=3U）；1≤n≤9 或 n=11 不存在由行范数计数（n=9 时 mod 2 行内积论证）得出，移植自旧 proofs/A1648_claim2_prove.lean。补 1≤n 守卫：0 阶空矩阵平凡满足定义，论文语境阶为正整数（旧版审核已认可）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_17": {
+   "id": "A2596.claim_17",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Corollary 6.3",
+   "original": "The smallest order for which there exists a pair of unbiased weighing matrices of weight 9 is 13.",
+   "plain": "13 阶存在性同 claim_16；一切 1≤n<13 不存在：n≤9、11 无 weighing 矩阵，n=10、12 由一阶矩+α 类计数证明，移植自旧 proofs/A1648_claim3_prove.lean。1≤n 守卫同上。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:10:16Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2596.claim_18": {
+   "id": "A2596.claim_18",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.4",
+   "original": "The maximum size of mutually unbiased weighing matrices of order 13 and weight 9 is 3.",
+   "plain": "最大数展开为 HasSet9 13 3 ∧ ¬HasSet9 13 4（有更大集则子集给出 card=4 的集）；MutUnb9 已补「每元为 IsW9」（旧版 claim_4 因缺此条 retired，本版重新形式化）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：存在性需提取 Table Tab:13M 的三个 13 阶矩阵并 decide 验证（表格以 2 代 -1 且篇幅大，本轮未提取）；不存在性须对全部 8 个 13 阶等价类做 Γ_9 团枚举（Magma+Cliquer，论文 Sec 5 方法），Lean 内无法复现。Proposition 4.3 仅给出 f≤9（不足以定 3），且其一般印刷版已被 claim_11 证伪不能援引。已试用 claim_16 的显式矩阵对，未能验证三元集。open。"
+  },
+  "A2596.claim_19": {
+   "id": "A2596.claim_19",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.5",
+   "original": "The maximum size among sets of mutually unbiased weighing matrices of order 15 and weight 9 is 7.",
+   "plain": "展开为 HasSet9 15 7 ∧ ¬HasSet9 15 8；成员须为 IsW9（同 claim_18 的修正）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：存在性需 Table Tab:15-12 七个矩阵的提取与验证；不存在性须对 37 个 15 阶类做团枚举并结合 SDP 上界表（Table UB），Lean 无此枚举与 SDP 基础设施。已试 Proposition 4.3 特化路线，因一般版已被 claim_11 证伪而不可用。open。"
+  },
+  "A2596.claim_20": {
+   "id": "A2596.claim_20",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.6",
+   "original": "The maximum size among sets of mutually unbiased weighing matrices of order 16 and weight 9 is 15.",
+   "plain": "展开为 HasSet9 16 15 ∧ ¬HasSet9 16 16；成员须为 IsW9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：上界 ¬HasSet9 16 16 数学上由 Proposition 4.3 第二界（3k-(n+2)=9>0 时 f≤9·15/9=15）得出，但需在 Lean 内形式化 Lemma 4.1 的球面等价与 LP 界证明链，而二者印刷版均已被 claim_9、claim_11 证伪（缺假设），不能直接援引；存在性需 Tables Tab:16/Tab:16-2 十五矩阵提取。open。"
+  },
+  "A2596.claim_21": {
+   "id": "A2596.claim_21",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.9",
+   "original": "$W_{max}(17,9)\\in\\{5,\\dots,18\\}$ and $W_{max}(18,9)\\in\\{4,\\dots,21\\}$.",
+   "plain": "区间展开为 HasSet9 n a ∧ ¬HasSet9 n (b+1)（子集论证同 claim_18）；成员须为 IsW9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：下界需 17/18 阶显式矩阵（Tables Tab:17/Tab:18，未提取），上界需 Proposition 4.3 界的 Lean 证明链（障碍同 claim_20）。已试区间展开与子集等价性，两端构造均缺。open。"
+  },
+  "A2596.claim_22": {
+   "id": "A2596.claim_22",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.11",
+   "original": "$W_{\\max}(19,9)\\in\\{6,\\dots,27\\}$.",
+   "plain": "区间展开为 HasSet9 19 6 ∧ ¬HasSet9 19 28；成员须为 IsW9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：19 阶分类未知，论文由三元极大自正交码搜得 6 矩阵（Table Tab:19）并援引 Proposition 4.3 上界 27；Lean 无码分类搜索与界证明链。open。"
+  },
+  "A2596.claim_23": {
+   "id": "A2596.claim_23",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.12",
+   "original": "$W_{\\max}(20,9)\\in\\{4,5,\\ldots,34\\}$.",
+   "plain": "区间展开为 HasSet9 20 4 ∧ ¬HasSet9 20 35；成员须为 IsW9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：下界 4 元集由 Corollary 3.6（n=4、q=5）得到，但 Corollary 3.6 印刷版已被 claim_8 证伪；其 n=4 特例需 GF(5) 上 4 个 suitable Latin squares 的 Lean 构造（未建）。上界 34 同 claim_20 障碍。已试直接引用 Corollary 3.6 的 n≥2 特例形式，因印刷版无此假设而不可援引。open。"
+  },
+  "A2596.claim_24": {
+   "id": "A2596.claim_24",
+   "form": "A2596",
+   "paper": "2501.15444",
+   "user": "ff66ccff",
+   "label": "Proposition 6.13",
+   "original": "$W_{\\max}(21,9)\\in\\{3,\\dots,45\\}$, $W_{\\max}(22,9)\\in\\{2,\\dots,63\\}$, $W_{\\max}(23,9)\\in\\{9,\\dots,99\\}$, $W_{\\max}(24,9)\\in\\{6,\\dots,96\\}$.",
+   "plain": "四个阶各展开为 HasSet9 n a ∧ ¬HasSet9 n (b+1)；成员须为 IsW9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "open：21–24 阶分类未知，下界由论文 Sec 5 码方法搜得（Tables Tab:21–24 显式矩阵未提取），上界为 LP/SDP 计算值（Table UB，含 Prop 4.4 的 SDP 对象，见 skipped），Lean 内不可复现。open。"
   }
  }
 }

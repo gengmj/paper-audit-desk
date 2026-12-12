@@ -740,23 +740,6 @@
    }
   ]
  },
- "2111.11021": {
-  "user": "ZXHYCZX",
-  "status": "claimed",
-  "at": "2026-12-11T15:59:39Z",
-  "issue": 2365,
-  "version": "v5",
-  "lead_for": [
-   {
-    "label": "Eq.(1b1) and zeta_5 example values s_{zeta_5,p}(7,5), p=0..5",
-    "severity": "笔误"
-   },
-   {
-    "label": "Examples subsection: mu=6 specialization display of Theorem th-mp",
-    "severity": "笔误"
-   }
-  ]
- },
  "2004.08743": {
   "status": "done",
   "auditors": [
@@ -4543,5 +4526,24 @@
   "at": "2026-12-12T15:45:47Z",
   "issue": 2594,
   "version": "v2"
+ },
+ "2111.11021": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-09T14:31:42Z",
+  "leads": [
+   {
+    "label": "Eq.(1b1) and zeta_5 example values s_{zeta_5,p}(7,5), p=0..5",
+    "severity": "笔误"
+   },
+   {
+    "label": "Examples subsection: mu=6 specialization display of Theorem th-mp",
+    "severity": "笔误"
+   }
+  ]
  }
 }
