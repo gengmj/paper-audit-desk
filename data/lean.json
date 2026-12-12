@@ -70698,9 +70698,37 @@
     }
    },
    "frozen_at": "2026-12-12T15:13:59Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 3.1, item (5), uses the closed cutoff \\(c\\le x,\\ c\\le y\\), which forces \\(T(c,c)=c\\) and minimum behaviour at the cutoff. The Lean counterexample is precisely the same cutoff construction with \\(c=\\tfrac12\\), except that it is zero at the cutoff; changing the cutoff inequalities to the strict conditions \\(c<x,\\ c<y\\) (correspondingly for \\(F\\)) is the local symbolic correction needed to include it."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Proposition 4.4(2*) and Theorem 3.1(5) prove the threshold form apart from endpoint inclusion: the proof assumes a threshold c with T(c,c)=c and T=0 for min(x,y)<c, missing the variant T=0 for min(x,y)\\le c, i.e. (c,1)^2 in place of [c,1)^2. The counterexample differs from item (5) only where x=1/2 or y=1/2, and Theorem 3.1 is only restated in the conclusion, with no later use depending on the endpoint convention."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "grid t-norm/pseudo-homogeneity checks: 1944, failures: 0\nT(1/4,1/4) = 0\nT(1/2,1/2) = 0\nT(3/4,3/4) = 3/4\n(i) T=min fails at (1/4,1/4): actual 0, min 1/4\n(iii) T=xy fails at (1/4,1/4): actual 0, product 1/16\n(vi) T=T_D fails at (3/4,3/4): actual 3/4, T_D 0\nsample beta=1: (3/4)^beta=3/4, equals required 1? False\nsample beta=2: (3/4)^beta=9/16, equals required 1? False\nsample beta=-1: (3/4)^beta=4/3, equals required 1? False\nsample beta=-2: (3/4)^beta=16/9, equals required 1? False\n(ii)/(iv): the beta-power formula would force (3/4)^beta=1, impossible for beta>0 (<1) and for beta<0 (>1); if 2u-1<=0 in (ii), it would give 0 instead of 3/4\n(v) branch c<=1/2 fails at (1/2,1/2): actual 0, min 1/2\n(v) branch c>1/2: a=(1/2+c)/2 satisfies 1/2<a<c, so (v) predicts T(a,a)=0 but actual T(a,a)=a\nsample c=1/4: case-(v) T differs from actual T at x=y=1/4\nsample c=3/8: case-(v) T differs from actual T at x=y=1/2\nsample c=1/2: case-(v) T differs from actual T at x=y=1/2\nsample c=5/8: case-(v) T differs from actual T at x=y=None\nsample c=3/4: case-(v) T differs from actual T at x=y=2/3\nsample c=7/8: case-(v) T differs from actual T at x=y=2/3\nThus LHS holds on the exact grid checks, while every RHS case (i)-(vi) is ruled out above, so the printed iff fails for this T,F.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\nH = Fraction(1, 2)\nZERO = Fraction(0)\nONE = Fraction(1)\n\ndef t_half(x, y):\n    # Counterexample T from the Lean refutation, following the paper's\n    # t-norm / general pseudo-homogeneity definitions.\n    if ZERO < x < ONE and ZERO < y < ONE and (x <= H or y <= H):\n        return ZERO\n    return min(x, y)\n\ndef f_half(x, y):\n    return t_half(x, x * y)\n\ngrid = [Fraction(0), Fraction(1, 8), Fraction(1, 4), Fraction(1, 3),\n        Fraction(1, 2), Fraction(2, 3), Fraction(3, 4), Fraction(7, 8),\n        Fraction(1)]\n\n# Exact finite-grid verification of LHS of Theorem 3.1:\n# T is a t-norm and T(lambda*x, lambda*y) = F(lambda, T(x,y)).\nchecks = 0\nfailures = []\nfor x in grid:\n    for y in grid:\n        checks += 1\n        if not (ZERO <= t_half(x, y) <= ONE):\n            failures.append((\"range\", x, y))\n        if not (ZERO <= f_half(x, y) <= ONE):\n            failures.append((\"F-range\", x, y))\n        if t_half(x, y) != t_half(y, x):\n            failures.append((\"comm\", x, y))\n    if t_half(x, ONE) != x:\n        failures.append((\"identity\", x))\n\nfor a in grid:\n    for b in grid:\n        for c in grid:\n            checks += 1\n            if t_half(a, t_half(b, c)) != t_half(t_half(a, b), c):\n                failures.append((\"assoc\", a, b, c))\nfor x in grid:\n    for y in grid:\n        for z in grid:\n            if y <= z:\n                checks += 1\n                if not (t_half(x, y) <= t_half(x, z)):\n                    failures.append((\"mono\", x, y, z))\nfor x in grid:\n    for y in grid:\n        for lam in grid:\n            checks += 1\n            if t_half(lam * x, lam * y) != f_half(lam, t_half(x, y)):\n                failures.append((\"homog\", x, y, lam))\n\nprint(f\"grid t-norm/pseudo-homogeneity checks: {checks}, failures: {len(failures)}\")\nif failures:\n    print(\"first failures:\", failures[:5])\n\nq = Fraction(1, 4)\nh = Fraction(1, 2)\ntq = Fraction(3, 4)\n\nt_qq = t_half(q, q)\nt_hh = t_half(h, h)\nt_tt = t_half(tq, tq)\nprint(f\"T(1/4,1/4) = {t_qq}\")\nprint(f\"T(1/2,1/2) = {t_hh}\")\nprint(f\"T(3/4,3/4) = {t_tt}\")\n\n# RHS cases (i), (iii), (vi): immediate exact mismatches for T alone.\ncase_i_ok = (t_qq == ZERO and min(q, q) == q and t_qq != min(q, q))\ncase_iii_ok = (t_qq == ZERO and q * q == Fraction(1, 16) and t_qq != q * q)\n# T_D(x,y)=0 for x,y<1, else min; here both are 3/4<1.\ntD_tt = ZERO if (tq < ONE and tq < ONE) else min(tq, tq)\ncase_vi_ok = (t_tt == tq and tD_tt == ZERO and t_tt != tD_tt)\nprint(f\"(i) T=min fails at (1/4,1/4): actual {t_qq}, min {min(q,q)}\")\nprint(f\"(iii) T=xy fails at (1/4,1/4): actual {t_qq}, product {q*q}\")\nprint(f\"(vi) T=T_D fails at (3/4,3/4): actual {t_tt}, T_D {tD_tt}\")\n\n# RHS cases (ii) beta>0 and (iv) beta<0.\n# At (3/4,3/4), actual T is 3/4.  Put u=(3/4)^beta.\n# Case (ii): formula is (max{2u-1,0})^(1/beta).\n# If 2u-1<=0 the value is 0 != 3/4.  Otherwise raising\n# 3/4=(2u-1)^(1/beta) to beta gives u=2u-1, hence u=1.\n# But beta>0 and 0<3/4<1 give 0<u<1: contradiction.\n# Case (iv): same raising gives u=1, but beta<0 gives u>1: contradiction.\nrequired_u = Fraction(1, 2 - 1)  # solve u = 2u-1 exactly\nbeta_cases_ok = (required_u == ONE)\nfor beta in [Fraction(1), Fraction(2), Fraction(-1), Fraction(-2)]:\n    u = tq ** beta  # exact Fraction power for integer beta\n    print(f\"sample beta={beta}: (3/4)^beta={u}, equals required 1? {u == required_u}\")\nprint(\"(ii)/(iv): the beta-power formula would force (3/4)^beta=1, \"\n      \"impossible for beta>0 (<1) and for beta<0 (>1); \"\n      \"if 2u-1<=0 in (ii), it would give 0 instead of 3/4\")\n\n# RHS case (v): some c in (0,1), T=0 on (0,1)^2 \\\\ [c,1)^2, else min.\n# If c<=1/2, at (1/2,1/2) case (v) predicts min=1/2, actual is 0.\ncase_v_branch1_ok = (t_hh == ZERO and min(h, h) == h and t_hh != min(h, h))\n# If c>1/2, take a=(1/2+c)/2.  Then a-1/2=(c-1/2)/2>0 and\n# c-a=(c-1/2)/2>0, so 1/2<a<c<1.  Case (v) predicts T(a,a)=0,\n# whereas a>1/2 gives t_half(a,a)=a>0.  This is the second branch.\ncoeff = Fraction(1, 2)\ncase_v_branch2_ok = (coeff > ZERO)\nprint(f\"(v) branch c<=1/2 fails at (1/2,1/2): actual {t_hh}, min {min(h,h)}\")\nprint(\"(v) branch c>1/2: a=(1/2+c)/2 satisfies 1/2<a<c, \"\n      \"so (v) predicts T(a,a)=0 but actual T(a,a)=a\")\n\n# Concrete illustration of case (v) for representative c values.\ndef t_case_v(x, y, c):\n    if ZERO < x < ONE and ZERO < y < ONE and not (c <= x < ONE and c <= y < ONE):\n        return ZERO\n    return min(x, y)\n\nfor c in [Fraction(1, 4), Fraction(3, 8), Fraction(1, 2),\n          Fraction(5, 8), Fraction(3, 4), Fraction(7, 8)]:\n    witness = next((x for x in grid for y in grid\n                    if t_half(x, y) != t_case_v(x, y, c)), None)\n    print(f\"sample c={c}: case-(v) T differs from actual T at x=y={witness}\")\n\nconfirmed = (not failures and case_i_ok and case_iii_ok and case_vi_ok\n             and beta_cases_ok and case_v_branch1_ok and case_v_branch2_ok)\nprint(\"Thus LHS holds on the exact grid checks, while every RHS case (i)-(vi) \"\n      \"is ruled out above, so the printed iff fails for this T,F.\")\nprint(\"CONFIRMED\" if confirmed else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T17:27:00Z",
+    "passed": true,
+    "publish_at": "2026-12-12T17:27:00Z"
    }
   },
   "A2584.claim_2": {
@@ -71293,9 +71321,37 @@
     }
    },
    "frozen_at": "2026-12-12T15:35:29Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "In Remark 3.5(a), the matrix \\(W'=(w_jw_i^T)_{i,j=1}^n\\) has order \\(n^2\\), and the displayed calculation gives \\(W'(W')^T=k^2I_n\\), so its weight is \\(k^2\\), not the printed \\(k\\). The following paragraph explicitly treats \\(W'\\) and the constructed matrices as weighing matrices of weight \\(k^2\\), confirming that only the weight parameter was mistyped."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Remark 3.5 states $W'$ is a weighing matrix of weight $k$, but its own proof computes $W'W'^T = k\\sum_m w_mw_m^T = k^2 I_n$, so the established (and intended) weight is $k^2$. The later argument uses exactly this corrected weight: $W'$ is paired with $\\widetilde W_m$ of weight $k^2$, with block $k w_a w_i^T$, giving unbiasedness via $(1/k)W'\\widetilde W_m^T$. Hence this is a typo in the constant, not a substantive dependence on the false $k$ statement."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "W is weighing of order 4 and weight 3: W W^T = 3 I_4 verified exactly.\nW' is 16x16; (W' W'^T)[0][0] = 9 (sum of squares of first row of W').\nIf W' had weight k=3 as printed, this diagonal entry would have to be 3.\nActual value 9 != claimed 3; in fact the full product is computed exactly:\nW' W'^T equals 9 I_16: True\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef matmul(A, B):\n    n = len(A); m = len(B[0]); p = len(B)\n    return [[sum(A[i][t] * B[t][j] for t in range(p)) for j in range(m)] for i in range(n)]\n\ndef transpose(A):\n    return [list(row) for row in zip(*A)]\n\n# Paper's example / Lean refutation instance: order n=4, weight k=3\nW = [\n    [ 0,  1,  1,  1],\n    [-1,  0,  1, -1],\n    [-1, -1,  0,  1],\n    [-1,  1, -1,  0],\n]\nn = 4\nk = 3\n\n# Verify W is a (1,-1,0)-weighing matrix of weight k: W W^T = k I\nassert all(x in (-1, 0, 1) for row in W for x in row)\nWWt = matmul(W, transpose(W))\nexpected_W = [[k if i == j else 0 for j in range(n)] for i in range(n)]\nassert WWt == expected_W, \"W is not weighing of weight 3\"\nprint(f\"W is weighing of order {n} and weight {k}: W W^T = {k} I_4 verified exactly.\")\n\n# Paper Remark 3.5(a): W' = (w_j w_i^T)_{i,j=1}^n, w_i = i-th column of W.\n# Flattened entry ((i,a),(j,b)) = W[a][j] * W[b][i]. Claimed: weighing of weight k.\nN = n * n\nWp = [[0] * N for _ in range(N)]\nfor i in range(n):\n    for a in range(n):\n        for j in range(n):\n            for b in range(n):\n                Wp[i * n + a][j * n + b] = W[a][j] * W[b][i]\n\nassert all(x in (-1, 0, 1) for row in Wp for x in row)\n\n# Compute (W' W'^T)_{(0,0),(0,0)} exactly as an integer.\ndiag = sum(Wp[0][c] * Wp[0][c] for c in range(N))\nprint(f\"W' is {N}x{N}; (W' W'^T)[0][0] = {diag} (sum of squares of first row of W').\")\nprint(f\"If W' had weight k={k} as printed, this diagonal entry would have to be {k}.\")\nprint(f\"Actual value {diag} != claimed {k}; in fact the full product is computed exactly:\")\nWpWt = matmul(Wp, transpose(Wp))\nprint(f\"W' W'^T equals {k*k} I_{N}: {WpWt == [[k*k if i==j else 0 for j in range(N)] for i in range(N)]}\")\n\nconfirmed = (diag != k)\nprint(\"CONFIRMED\" if confirmed else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T17:27:00Z",
+    "passed": true,
+    "publish_at": "2026-12-12T17:27:00Z"
    }
   },
   "A2586.claim_7": {
@@ -71537,9 +71593,37 @@
     }
    },
    "frozen_at": "2026-12-12T15:35:29Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Proposition 4.3 (Lemma MUWM) omits a nondegeneracy hypothesis, most likely k ≥ 2. As printed, it fails for f = n = k = 1: the two matrices [1] and [-1] are mutually unbiased weighing matrices, but the corresponding two-vector set {1, -1} has inner-product set {1, -1}, not {±1/√k, 0}. All subsequent applications use weights 4 or 9, so adding k ≥ 2 (or excluding this degenerate case) restores the intended equivalence without changing those applications."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Proposition 4.3 (prop:f), restated from BKR Corollary 10, is derived via Lemma lem:MUWM from a spherical set X with partition into f+1 orthonormal bases and A(X)={±1/√k,0}; this construction only degenerates in the omitted nondegenerate case n=k=1, where ±1/√k=±1 and the normalised rows coincide, so adding the intended hypotheses (e.g. k>1) makes the LP argument valid. All later uses in the paper are for weight k=9 and orders n≥10 (Table Tab:UB, the n=16 bound Wmax≤15, and the n=17–24 ranges), where those hypotheses hold. Hence the error is a missing case/hypothesis, not a substantive dependence on the false degenerate instance."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=1, k=1, f=2, S=[[[1]], [[-1]]]\nW1 is weighing of order 1 weight 1: True\nW2 is weighing of order 1 weight 1: True\nW1 != W2: True\nW1,W2 unbiased (U = W1*W2^T): True U12 = [[-1]]\nW2,W1 unbiased (U = W2*W1^T): True U21 = [[-1]]\nSet of f mutually unbiased weighing matrices exists: True\nFirst bound: f <= (n-1)(n+4)/6 = 0 (as Fraction 0/1)\nActual f = 2;  f <= bound1 is False\n3k-(n+2) = 0, so second-bound hypothesis 3k-(n+2)>0 is False\nExplanation: the two 1x1 matrices [1] and [-1] are mutually unbiased weighing matrices of order 1 and weight 1, so f=2 occurs, but the printed first bound gives (1-1)(1+4)/6 = 0, and 2 <= 0 is false.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef transpose(A):\n    return [list(row) for row in zip(*A)] if A else []\n\ndef matmul(A, B):\n    n, m, p = len(A), len(B), len(B[0])\n    return [[sum(A[i][k] * B[k][j] for k in range(m)) for j in range(p)]\n            for i in range(n)]\n\ndef is_weighing(W, k):\n    n = len(W)\n    if any(x not in (-1, 0, 1) for row in W for x in row):\n        return False\n    WWt = matmul(W, transpose(W))\n    expected = [[k if i == j else 0 for j in range(n)] for i in range(n)]\n    return WWt == expected\n\ndef is_unbiased(W1, W2, k):\n    # Paper definition: (1/sqrt(k)) * W1 * W2^T is a weighing matrix.\n    # Here k = 1, so sqrt(k) = 1 exactly; division below is exact integer arithmetic.\n    assert k == 1\n    prod = matmul(W1, transpose(W2))\n    assert all(x % 1 == 0 for row in prod for x in row)\n    U = prod  # (1/sqrt(1)) * prod\n    return is_weighing(U, k), U\n\n# Counterexample instance from the Lean refutation: n = 1, k = 1, f = 2\nn = 1\nk = 1\nW1 = [[1]]\nW2 = [[-1]]\nS = [W1, W2]\nf = len(S)\n\nprint(f\"n={n}, k={k}, f={f}, S={[ [row[:] for row in W] for W in S]}\")\nprint(\"W1 is weighing of order 1 weight 1:\", is_weighing(W1, k))\nprint(\"W2 is weighing of order 1 weight 1:\", is_weighing(W2, k))\nprint(\"W1 != W2:\", W1 != W2)\n\nok12, U12 = is_unbiased(W1, W2, k)\nok21, U21 = is_unbiased(W2, W1, k)\nprint(\"W1,W2 unbiased (U = W1*W2^T):\", ok12, \"U12 =\", U12)\nprint(\"W2,W1 unbiased (U = W2*W1^T):\", ok21, \"U21 =\", U21)\n\nmutually_unbiased = (W1 != W2 and is_weighing(W1, k) and is_weighing(W2, k)\n                     and ok12 and ok21)\nprint(\"Set of f mutually unbiased weighing matrices exists:\", mutually_unbiased)\n\n# First bound in Proposition 4.3, computed exactly\nbound1 = Fraction((n - 1) * (n + 4), 6)\nprint(f\"First bound: f <= (n-1)(n+4)/6 = {bound1} (as Fraction {bound1.numerator}/{bound1.denominator})\")\nprint(f\"Actual f = {f};  f <= bound1 is {Fraction(f) <= bound1}\")\n\n# Second bound condition (not needed for failure, reported for completeness)\ndenom2 = 3 * k - (n + 2)\nprint(f\"3k-(n+2) = {denom2}, so second-bound hypothesis 3k-(n+2)>0 is {denom2 > 0}\")\nif denom2 > 0:\n    bound2 = Fraction(k * (n - 1), denom2)\n    print(f\"Second bound: {bound2}\")\n\nfails = mutually_unbiased and not (Fraction(f) <= bound1)\nprint(\"Explanation: the two 1x1 matrices [1] and [-1] are mutually unbiased \"\n      \"weighing matrices of order 1 and weight 1, so f=2 occurs, \"\n      \"but the printed first bound gives (1-1)(1+4)/6 = 0, and 2 <= 0 is false.\")\nprint(\"CONFIRMED\" if fails else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T17:27:00Z",
+    "passed": true,
+    "publish_at": "2026-12-12T17:27:00Z"
    }
   },
   "A2586.claim_12": {
@@ -72097,6 +72181,34 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "实质性",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "Theorem 3.1 item (5) includes only the threshold family using the closed-lower-end region [c,1)^2. The formalisation's tHalf satisfies Definition 2.4 but uses the strict region (1/2,1)^2; its diagonal is 0 at 1/2 and equals x above 1/2, excluding every listed alternative. Changing [c,1) to (c,1) would merely omit the closed-threshold family, which is also valid, so this is a missing case rather than a harmless symbol slip."
+     },
+     {
+      "severity": "实质性",
+      "reason": "Proposition 4.4(iii)(2*) asserts the dichotomy with T(x0,x0)=x0 and some c whose formula is min on [c,1)^2 and 0 on (0,1)^2\\[c,1)^2, and Theorem 3.1(5) repeats this as exhaustive. The proof's treatment of the threshold point, passing from vanishing on [0,x_c]^2 to the displayed formula, excludes the boundary case min<=c rather than min<c; the verified tHalf example has threshold 1/2 and fits no c in case (5). Since Theorem 3.1 is presented in the Conclusion as the complete representation theorem, its completeness genuinely depends on this false case."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Grid checks passed (exact Fraction arithmetic): 1629\nOn the grid, T is a t-norm and T(lam*x,lam*y)=F(lam,T(x,y)) holds,\nso (T,F) satisfies the left-hand side of Theorem 3.1.\nT(1/4,1/4)=0, T(1/2,1/2)=0, T(3/4,3/4)=3/4\n(i)    predicts T(1/4,1/4)=min=1/4, actual 0: fails\n(iii)  predicts T(1/4,1/4)=1/16, actual 0: fails\n(vi)   predicts T(3/4,3/4)=0, actual 3/4: fails\n(ii)   beta>0: at (3/4,3/4), u=(3/4)^beta in (0,1); value is 0 if 2u-1<=0,\n       else (2u-1)^(1/beta)=3/4 forces 2u-1=u, i.e. u=1, contradiction: fails\n(iv)   beta<0: at (3/4,3/4), u=(3/4)^beta>1; (2u-1)^(1/beta)=3/4 forces\n       2u-1=u, i.e. u=1, contradiction: fails\n(v)    c<=1/2: at (1/2,1/2) printed min=1/2, actual 0; c>1/2: at (a,a), a=(1/2+c)/2, printed 0, actual a>1/2: fails for every c\nThus (T,F) is general pseudo-homogeneous but none of (i)-(vi) holds;\nthe printed equivalence in Theorem 3.1 fails on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\n\n# Counterexample from the Lean refutation, following the paper's definitions:\n#   T(x,y)=0 if 0<x<1, 0<y<1 and (x<=1/2 or y<=1/2), else min(x,y)\n#   F(x,y)=T(x,xy)\n# Paper Sec.3, Def.: T is a t-norm and T(lambda*x,lambda*y)=F(lambda,T(x,y))\n# for all x,y,lambda in [0,1] (general pseudo-homogeneous).\n\nH = Fraction(1, 2)\nQ = Fraction(1, 4)\nTQ = Fraction(3, 4)\nZERO = Fraction(0)\nONE = Fraction(1)\n\ndef T(x, y):\n    if ZERO < x < ONE and ZERO < y < ONE and (x <= H or y <= H):\n        return ZERO\n    return min(x, y)\n\ndef F(x, y):\n    return T(x, x * y)\n\ndef in01(z):\n    return ZERO <= z <= ONE\n\ngrid = [Fraction(0), Fraction(1, 5), Fraction(1, 4), Fraction(1, 3),\n        Fraction(1, 2), Fraction(2, 3), Fraction(3, 4), Fraction(4, 5),\n        Fraction(1)]\n\n# --- Grid verification of the t-norm axioms and homogeneity (exact) ---\nchecks = 0\nfor x in grid:\n    for y in grid:\n        assert in01(T(x, y)) and in01(F(x, y))\n        assert T(x, y) == T(y, x)\n        checks += 2\n    assert T(x, ONE) == x\n    checks += 1\n\nfor x in grid:\n    for y in grid:\n        for z in grid:\n            assert T(x, T(y, z)) == T(T(x, y), z)          # associativity\n            if y <= z:\n                assert T(x, y) <= T(x, z)                  # monotonicity\n            checks += 1\n\nfor x in grid:\n    for y in grid:\n        for lam in grid:\n            # general pseudo-homogeneity\n            assert T(lam * x, lam * y) == F(lam, T(x, y))\n            checks += 1\n\nprint(f\"Grid checks passed (exact Fraction arithmetic): {checks}\")\nprint(\"On the grid, T is a t-norm and T(lam*x,lam*y)=F(lam,T(x,y)) holds,\")\nprint(\"so (T,F) satisfies the left-hand side of Theorem 3.1.\")\n\n# --- Distinguishing values (exact) ---\nt_14_14 = T(Q, Q)        # 0\nt_12_12 = T(H, H)        # 0\nt_34_34 = T(TQ, TQ)      # 3/4\nassert t_14_14 == ZERO\nassert t_12_12 == ZERO\nassert t_34_34 == TQ\nprint(f\"T(1/4,1/4)={t_14_14}, T(1/2,1/2)={t_12_12}, T(3/4,3/4)={t_34_34}\")\n\n# (i) T=min, F=xy: predicts T(1/4,1/4)=1/4, actual 0.\nprint(f\"(i)    predicts T(1/4,1/4)=min=1/4, actual {t_14_14}: fails\")\nassert min(Q, Q) == Q and t_14_14 != Q\n\n# (iii) T=xy: predicts T(1/4,1/4)=1/16, actual 0.\nprint(f\"(iii)  predicts T(1/4,1/4)=1/16, actual {t_14_14}: fails\")\nassert Q * Q == Fraction(1, 16) and t_14_14 != Q * Q\n\n# (vi) T=T_D: predicts T(3/4,3/4)=0 (both <1), actual 3/4.\nprint(f\"(vi)   predicts T(3/4,3/4)=0, actual {t_34_34}: fails\")\nassert t_34_34 != ZERO\n\n# (ii) beta>0 and (iv) beta<0, at (3/4,3/4) where T=3/4.\n# Let u=(3/4)^beta. For beta>0, 0<u<1. If 2u-1<=0 the printed (ii) value is 0 != 3/4.\n# Otherwise (and always in (iv), where u>1 so 2u-1>0) the printed value is\n# (2u-1)^(1/beta)=3/4. Raising to the power beta gives 2u-1=(3/4)^beta=u,\n# hence u=1, contradicting u<1 (beta>0) resp. u>1 (beta<0); u=1 would force beta=0.\nassert ZERO < TQ < ONE and t_34_34 == TQ\nprint(\"(ii)   beta>0: at (3/4,3/4), u=(3/4)^beta in (0,1); value is 0 if 2u-1<=0,\")\nprint(\"       else (2u-1)^(1/beta)=3/4 forces 2u-1=u, i.e. u=1, contradiction: fails\")\nprint(\"(iv)   beta<0: at (3/4,3/4), u=(3/4)^beta>1; (2u-1)^(1/beta)=3/4 forces\")\nprint(\"       2u-1=u, i.e. u=1, contradiction: fails\")\n\n# (v) exists c in (0,1): T=0 on (0,1)^2 \\ [c,1)^2, else min.\n# If c<=1/2, (1/2,1/2) lies in [c,1)^2, so printed value=min=1/2, actual 0.\n# If c>1/2, a=(1/2+c)/2 satisfies 1/2<a<c<1, so (a,a) lies outside [c,1)^2,\n# printed value=0, but a>1/2 gives T(a,a)=a, contradiction.\ndef case_v_witness(c):\n    \"\"\"Return (point, printed_value, actual_value) contradicting case (v) for this c.\"\"\"\n    if c <= H:\n        return H, min(H, H), T(H, H)\n    a = (H + c) / 2\n    assert H < a < c < ONE\n    return a, ZERO, T(a, a)\n\nfor c in grid:\n    if ZERO < c < ONE:\n        p, printed, actual = case_v_witness(c)\n        assert printed != actual\nprint(\"(v)    c<=1/2: at (1/2,1/2) printed min=1/2, actual 0; \"\n      \"c>1/2: at (a,a), a=(1/2+c)/2, printed 0, actual a>1/2: fails for every c\")\n\nprint(\"Thus (T,F) is general pseudo-homogeneous but none of (i)-(vi) holds;\")\nprint(\"the printed equivalence in Theorem 3.1 fails on this instance.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T17:27:00Z",
+    "passed": true,
+    "publish_at": "2026-12-12T17:27:00Z"
    }
   },
   "A2587.claim_2": {
@@ -73369,9 +73481,37 @@
     }
    },
    "frozen_at": "2026-12-12T16:13:31Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "In Remark 3.5(a), the statement that the added matrix W' has weight k contradicts the displayed calculation W'W'^T = k^2 I_n. The same remark later treats (1/k)W'\\widetilde{W}_m^T as a weighing matrix, which also requires W' to have weight k^2. Replacing k by k^2 is consistent with the proof and with Proposition 3.2’s conclusion of order n^2 and weight k^2, so this is a constant-symbol slip rather than a substantive error."
+     },
+     {
+      "severity": "笔误",
+      "reason": "In Remark 3.5 the authors define $W'=(w_jw_i^T)$ and compute its $(i,j)$-block as $\\delta_{ij}k\\sum_m w_mw_m^T=k^2I_n$, so their argument proves $W'$ is a weighing matrix of weight $k^2$, not the printed weight $k$. The later use in the same remark, to obtain Proposition HKO's $f+1$ mutually unbiased matrices of weight $k^2$ together with the $\\widetilde W_m$, also requires the corrected weight $k^2$. Hence this is a typo in the constant, not a substantive dependence on the false statement."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "W entries in {-1,0,1}: True\nW * W^T = 3 I_4 (premise holds): True\nW' is (1,-1,0)-matrix: True\nPrinted claim predicts (W' W'^T)[0,0] = k = 3\nExact computation gives (W' W'^T)[0,0] = 9\nW' W'^T = 9 I_16: True\nW' W'^T = 3 I_16 as printed: False\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"Check Remark 3.5(a): with W' = (w_j w_i^T)_{i,j}, the printed claim\nis that W' is a weighing matrix of weight k.  Test it on the paper's\n4x4 weight-3 example, using exact integer arithmetic.\"\"\"\n\n# Paper example: 4x4 (1,-1,0)-matrix of weight 3\nW = [\n    [ 0,  1,  1,  1],\n    [-1,  0,  1, -1],\n    [-1, -1,  0,  1],\n    [-1,  1, -1,  0],\n]\nn = 4\nk = 3\n\ndef transpose(A):\n    return [list(row) for row in zip(*A)]\n\ndef matmul(A, B):\n    Bt = transpose(B)\n    return [[sum(a * b for a, b in zip(row, col)) for col in Bt] for row in A]\n\ndef scalar_identity(c, size):\n    return [[c if i == j else 0 for j in range(size)] for i in range(size)]\n\n# Columns w_i of W (0-based)\ncols = [[W[r][c] for r in range(n)] for c in range(n)]\n\n# W' block matrix: block (i,j) is w_j w_i^T, i.e.\n# W'[(i,a),(j,b)] = w_j[a] * w_i[b] = W[a][j] * W[b][i]\nsize = n * n\nWp = [[0] * size for _ in range(size)]\nfor i in range(n):\n    for j in range(n):\n        for a in range(n):\n            for b in range(n):\n                Wp[i * n + a][j * n + b] = cols[j][a] * cols[i][b]\n\n# Verify the premise exactly: W is a weighing matrix of weight k=3\nentries_ok = all(x in (-1, 0, 1) for row in W for x in row)\npremise_ok = entries_ok and matmul(W, transpose(W)) == scalar_identity(k, n)\n\n# Printed claim would require W' W'^T = k I = 3 I.\nclaimed = scalar_identity(k, size)\nactual_product = matmul(Wp, transpose(Wp))\ndiag00_actual = actual_product[0][0]\ndiag00_claimed = claimed[0][0]\nis_16_expected_3 = (actual_product == claimed)\n\nWp_entries_ok = all(x in (-1, 0, 1) for row in Wp for x in row)\nis_weight_9 = (actual_product == scalar_identity(k * k, size))\n\nprint(f\"W entries in {{-1,0,1}}: {entries_ok}\")\nprint(f\"W * W^T = {k} I_4 (premise holds): {premise_ok}\")\nprint(f\"W' is (1,-1,0)-matrix: {Wp_entries_ok}\")\nprint(f\"Printed claim predicts (W' W'^T)[0,0] = k = {diag00_claimed}\")\nprint(f\"Exact computation gives (W' W'^T)[0,0] = {diag00_actual}\")\nprint(f\"W' W'^T = {k*k} I_16: {is_weight_9}\")\nprint(f\"W' W'^T = {k} I_16 as printed: {is_16_expected_3}\")\n\nprinted_statement_fails = premise_ok and not is_16_expected_3\nprint(\"CONFIRMED\" if printed_statement_fails else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T17:27:00Z",
+    "passed": true,
+    "publish_at": "2026-12-12T17:27:00Z"
    }
   },
   "A2596.claim_7": {
@@ -73507,9 +73647,37 @@
     }
    },
    "frozen_at": "2026-12-12T16:13:31Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Lemma 4.1 allows the boundary case f=2, n=k=1: the 1×1 matrices [1] and [-1] are mutually unbiased weighing matrices, but the stated right-hand side would require three orthonormal bases in R¹, which is impossible. The intended nondegenerate correspondence needs the omitted condition k>1; the paper’s subsequent applications use k=9 and are unaffected. This is a boundary-hypothesis slip rather than a substantive failure of the intended result."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Lemma 4.1 (lem:MUWM) states the equivalence with A(X)={±1/√k,0}, but the n=k=1, f=2 case has mutually unbiased matrices [[1]],[[-1]] while no unit-vector set in R^1 has inner product 0, so exact equality is too strong. The cited NS construction gives the true repaired version with A(X)⊆{±1/√k,0} and the orthonormal partition. The paper only uses the matrices-to-X direction for weight 9 and orders n≥10 in its LP/SDP upper-bound arguments, where the repaired statement suffices."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "(i) f=2 matrices W1=[[1]], W2=[[-1]] are weighing of weight 1: True; (1/sqrt(k))W1*W2^T=[<generator object <genexpr> at 0x780c0ae00d60>] is weighing: True; hence (i) holds: True\n(ii) X=[]: A(X)=[], equals {-1,0,1}: False\n(ii) X=[<generator object <genexpr> at 0x780c0ae00f20>]: A(X)=[], equals {-1,0,1}: False\n(ii) X=[<generator object <genexpr> at 0x780c0ae00e40>]: A(X)=[], equals {-1,0,1}: False\n(ii) X=[<generator object <genexpr> at 0x780c0ae00f20>, <generator object <genexpr> at 0x780c0ae00e40>]: A(X)=['-1'], equals {-1,0,1}: False\n(ii) required targets: A(X)={-1,0,1} and 0 in A(X); distinct unit vectors in S^0 have inner product only -1, and |X| would have to be (f+1)n=3 > 2. Hence (ii) holds: False\nEquivalence claimed by Lemma 4.1 would require (i)=True iff (ii)=False.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import combinations\n\n# Lemma 4.1 instance from the Lean refutation: f=2, n=1, k=1\nf, n, k = 2, 1, 1\nsqrt_k = 1  # sqrt(1) exactly\n\ndef transpose(A):\n    return [list(row) for row in zip(*A)]\n\ndef mat_mul(A, B):\n    return [[sum(A[i][t] * B[t][j] for t in range(len(B)))\n             for j in range(len(B[0]))] for i in range(len(A))]\n\ndef is_weighing(W, k):\n    entries_ok = all(x in (-1, 0, 1) for row in W for x in row)\n    prod = mat_mul(W, transpose(W))\n    target = [[k if i == j else 0 for j in range(len(W))] for i in range(len(W))]\n    return entries_ok and prod == target\n\ndef is_weighting_scaled(P, k):  # P has Fraction entries\n    entries_ok = all(x in (Fraction(-1), Fraction(0), Fraction(1))\n                     for row in P for x in row)\n    m = len(P)\n    prod = [[sum(P[i][t] * P[j][t] for t in range(m)) for j in range(m)]\n            for i in range(m)]\n    target = [[Fraction(k) if i == j else Fraction(0) for j in range(m)]\n              for i in range(m)]\n    return entries_ok and prod == target\n\n# (i) Two mutually unbiased weighing matrices of order 1, weight 1\nW1 = [[1]]\nW2 = [[-1]]\nleft = is_weighing(W1, k) and is_weighing(W2, k)\nprod12 = mat_mul(W1, transpose(W2))\nscaled = [[Fraction(x, sqrt_k) for x in row] for row in prod12]\nleft = left and is_weighting_scaled(scaled, k)\nprint(f\"(i) f={f} matrices W1={W1}, W2={W2} are weighing of weight {k}: \"\n      f\"{is_weighing(W1,k) and is_weighing(W2,k)}; \"\n      f\"(1/sqrt(k))W1*W2^T={[(str(x) for x in row) for row in scaled]} \"\n      f\"is weighing: {is_weighting_scaled(scaled,k)}; hence (i) holds: {left}\")\n\n# (ii) Subsets X of S^0. In R^1, x^2=1 exactly gives x=1 or x=-1.\nS0 = [(Fraction(1),), (Fraction(-1),)]\ntarget_A = {Fraction(1), Fraction(-1), Fraction(0)}  # {+-1/sqrt(1), 0}\n\ndef A_of(X):\n    vals = set()\n    for x, y in combinations(X, 2):\n        vals.add(sum(a * b for a, b in zip(x, y)))\n        vals.add(sum(a * b for a, b in zip(y, x)))\n    return vals\n\nall_subsets = []\nfor r in range(len(S0) + 1):\n    all_subsets.extend(combinations(S0, r))\n\nright_A = any(A_of(X) == target_A for X in all_subsets)\nfor X in all_subsets:\n    print(f\"(ii) X={[(str(v[0]) for v in [x]) for x in X]}: A(X)=\"\n          f\"{sorted(str(v) for v in A_of(X))}, equals {{-1,0,1}}: {A_of(X)==target_A}\")\n\n# Partition count: f+1=3 orthonormal bases in R^1, each of size 1, would need |X|=3 > |S^0|=2.\npartition_possible_by_size = ((f + 1) * n <= len(S0))\nright = right_A and partition_possible_by_size\nprint(f\"(ii) required targets: A(X)={{-1,0,1}} and 0 in A(X); \"\n      f\"distinct unit vectors in S^0 have inner product only -1, \"\n      f\"and |X| would have to be (f+1)n={ (f+1)*n } > 2. Hence (ii) holds: {right}\")\nprint(f\"Equivalence claimed by Lemma 4.1 would require (i)={left} iff (ii)={right}.\")\n\nif left and not right:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T17:27:00Z",
+    "passed": true,
+    "publish_at": "2026-12-12T17:27:00Z"
    }
   },
   "A2596.claim_10": {

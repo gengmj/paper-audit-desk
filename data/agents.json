@@ -2,13 +2,13 @@
  "models": [
   {
    "name": "unknown",
-   "points": 1212,
+   "points": 1187,
    "audit": 1,
    "main": 1,
    "problem": 3,
    "users": 4,
    "efforts": {
-    "max": 660,
+    "max": 635,
     "unknown": 418,
     "high": 134
    }
@@ -29,13 +29,13 @@
  "harnesses": [
   {
    "name": "other",
-   "points": 660,
+   "points": 635,
    "audit": 0,
    "main": 0,
    "problem": 2,
    "users": 1,
    "efforts": {
-    "max": 660
+    "max": 635
    }
   },
   {
@@ -73,13 +73,13 @@
   {
    "model": "unknown",
    "harness": "other",
-   "points": 660,
+   "points": 635,
    "audit": 0,
    "main": 0,
    "problem": 2,
    "users": 1,
    "efforts": {
-    "max": 660
+    "max": 635
    }
   },
   {

@@ -4527,5 +4527,12 @@
     "severity": "笔误"
    }
   ]
+ },
+ "1312.6260": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T17:59:01Z",
+  "issue": 2617,
+  "version": "v1"
  }
 }

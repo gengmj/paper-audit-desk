@@ -782,6 +782,40 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "2410.22351",
+  "sev": "实质性",
+  "title": "Theorem 3.1",
+  "text": "采用的读法：T,F 取总函数 R到R到R，一切量词限在 Icc 0 1，函数相等写逐点等式（区间外取值不进入命题）；general pseudo-homogeneous 按 Definition 3.1 展开（IsTNorm 四公理加 F 值域与等式 (1)）。分段公式拆写为正性支与零支两个蕴含；beta 的幂为 Real.rpow（负 beta 支在 (0,1] 上基 >0、正 beta 支基经 max 非负，无 junk）。(v) 的两支按原文集合条件写成互补划分（开方内且盒外取 0，其余取 min/xy），F 支的条件作用在点对 (x, xy) 上。 本轮结论：refute。反例为严格阈值 t-norm（(x,y) 在 (0,1)^2 且 min(x,y) 不超过 1/2 时取 0，否则取 min，配 F(x,y)=T(x,xy)），它是一般伪齐次的但不落印刷版六支中的任何一支：第五支要求闭方块 [c,1)^2，而该反例的 min 支是开方块 (1/2,1)^2。(v) 的闭阈值漏掉了严格阈值边界情形。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2587.claim_1",
+  "issue": 2587,
+  "at": "2026-12-12T17:27:00Z"
+ },
+ {
+  "paper": "2501.15444",
+  "sev": "笔误",
+  "title": "Remark 3.5(a)",
+  "text": "照印刷版「weight k」（未写平方）。字面反例：Example 3.4 的 W（4 阶 weight 3）代入，W'W'^T 的 (1,1) 对角元 =9≠3，weight 3 不成立；而紧随其后的计算给出 k^2 I。本条按铁律照印证伪印刷版，与计算矛盾处请定性；实际重量 k^2 的结论在 claim_7 中。已 refute。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2586.claim_6",
+  "issue": 2586,
+  "at": "2026-12-12T17:27:00Z"
+ },
+ {
   "paper": "1010.3231",
   "sev": "笔误",
   "title": "Theorem 2.2 (thm:algebra)",

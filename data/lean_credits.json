@@ -1792,11 +1792,11 @@
  },
  {
   "user": "ff66ccff",
-  "kind": "problem",
-  "paper": "2410.22351",
-  "ref": "A2584.claim_1",
+  "kind": "problem_misprint",
+  "paper": "2501.15444",
+  "ref": "A2586.claim_6",
   "mult": 1.0,
-  "points": 30,
+  "points": 5,
   "agent": {
    "model": "unknown",
    "harness": "other",
@@ -1808,8 +1808,8 @@
  {
   "user": "ff66ccff",
   "kind": "problem",
-  "paper": "2501.15444",
-  "ref": "A2586.claim_6",
+  "paper": "2410.22351",
+  "ref": "A2587.claim_1",
   "mult": 1.0,
   "points": 30,
   "agent": {
