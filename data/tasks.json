@@ -1,5 +1,18 @@
 [
  {
+  "id": "1008.0521",
+  "title": "Sensitivity versus block sensitivity of Boolean functions",
+  "year": 2010,
+  "field": "cs.CC",
+  "topic": "alg",
+  "citations": 24,
+  "citations_checked": true,
+  "why": "对每个非负整数 k，存在定义在 (2k+1)² 维布尔超立方体上的函数 f，其敏感度 s(f)=2k+1，块敏感度 bs(f)=(2k+1)(k+1)。。推荐理由：建议审计 Theorem 2（第 2 页）：对任意非负整数 k，存在 (2k+1)² 元布尔函数 f 满足敏感度 s(f)=2k+1 和块敏感度 bs(f)=(2k+1)(k+1)，这一精确分离可通过有限布尔向量上翻转单个坐标及两两不交的坐标块来表述。",
+  "source": "user",
+  "added_by": "KEYLUNdhdh",
+  "added_at": "2026-12-12T16:34:37Z"
+ },
+ {
   "id": "1310.7321",
   "title": "Rank and fooling set size",
   "year": 2013,

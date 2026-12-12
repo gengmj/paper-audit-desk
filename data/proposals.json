@@ -49,11 +49,37 @@
   "year": 2010,
   "field": "cs.CC",
   "topic": "alg",
-  "abstract": "Determining the maximal separation between sensitivity and block sensitivity of Boolean functions is of interest for computational complexity theory. We construct a sequence of Boolean functions with bs(f) = 1/2 s(f)^2 + 1/2 s(f). The best known separation previously was bs(f) = 1/2 s(f)^2 due to Rubinstein. We also report results of computer search for functions with at most 12 variables.",
   "note": "建议审计 Theorem 2（第 2 页）：对任意非负整数 k，存在 (2k+1)² 元布尔函数 f 满足敏感度 s(f)=2k+1 和块敏感度 bs(f)=(2k+1)(k+1)，这一精确分离可通过有限布尔向量上翻转单个坐标及两两不交的坐标块来表述。",
   "user": "KEYLUNdhdh",
   "issue": 2605,
   "at": "2026-12-12T16:29:22Z",
+  "status": "accepted",
+  "tries": 1,
+  "why": "函数可用 Fin n → Bool 表示，翻转坐标和坐标块可用有限集合及 Function.update 定义；敏感度与块敏感度只需基于这些有限对象添加辅助定义，主要结论是明确的存在性命题，不依赖额外的大块理论。",
+  "claim": "对每个非负整数 k，存在定义在 (2k+1)² 维布尔超立方体上的函数 f，其敏感度 s(f)=2k+1，块敏感度 bs(f)=(2k+1)(k+1)。",
+  "mathlib": [
+   "Fin",
+   "Bool",
+   "Function.update",
+   "Finset",
+   "Finset.univ",
+   "Finset.powerset",
+   "Finset.card",
+   "Finset.filter"
+  ],
+  "decided_at": "2026-12-12T16:34:36Z"
+ },
+ {
+  "id": "1107.1052",
+  "title": "The traveling salesman problem on cubic and subcubic graphs",
+  "year": 2011,
+  "field": "cs.DS",
+  "topic": "alg",
+  "abstract": "We study the Travelling Salesman Problem (TSP) on the metric completion of cubic and subcubic graphs, which is known to be NP-hard. The problem is of interest because of its relation to the famous 4/3 conjecture for metric TSP, which says that the integrality gap, i.e., the worst case ratio between the optimal values of the TSP and its linear programming relaxation (the subtour elimination relaxation), is 4/3. We present the first algorithm for cubic graphs with approximation ratio 4/3. The proof uses polyhedral techniques in a surprising way, which is of independent interest. In fact we prove constructively that for any cubic graph on $n$ vertices a tour of length 4n/3-2 exists, which also implies the 4/3 conjecture, as an upper bound, for this class of graph-TSP. Recently, Mömke and Svensson presented a randomized algorithm that gives a 1.461-approximation for graph-TSP on general graphs and as a side result a 4/3-approximation algorithm for this problem on subcubic graphs, also settling the 4/3 conjecture for this class of graph-TSP. We will present a way to derandomize their algorithm which leads to a smaller running time than the obvious derandomization. All of the latter also works for multi-graphs.",
+  "note": "建议审计 Theorem 2（第 7 页）：任意 n ≥ 6 的连通无桥三正则简单图，在最短路度量下都存在长度 L 满足 3L+6 ≤ 4n 的旅行商巡回，这是图度量 TSP 的经典 4/3 界，可用有限图、顶点排列和相邻顶点间最短路距离的循环和表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 2608,
+  "at": "2026-12-12T16:37:28Z",
   "status": "pending"
  }
 ]
