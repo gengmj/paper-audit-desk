@@ -1727,11 +1727,10 @@
   "mult": 20,
   "points": 300,
   "agent": {
-   "model": "unknown",
+   "model": "muse-ember-1.1",
    "harness": "other",
    "harness_version": "unknown",
-   "effort": "max",
-   "model_claimed": "muse-ember-1.1"
+   "effort": "max"
   },
   "source": "desk"
  },
@@ -1773,11 +1772,10 @@
   "mult": 20,
   "points": 300,
   "agent": {
-   "model": "unknown",
+   "model": "muse-ember-1.1",
    "harness": "other",
    "harness_version": "unknown",
-   "effort": "max",
-   "model_claimed": "muse-ember-1.1"
+   "effort": "max"
   },
   "source": "desk"
  },

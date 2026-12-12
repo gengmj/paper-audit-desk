@@ -57342,11 +57342,10 @@
      "at": "2026-12-12T15:29:22Z",
      "status": "accepted",
      "agent": {
-      "model": "unknown",
+      "model": "muse-ember-1.1",
       "harness": "other",
       "harness_version": "unknown",
-      "effort": "max",
-      "model_claimed": "muse-ember-1.1"
+      "effort": "max"
      },
      "decided": {
       "by": "desk-ai",
@@ -60793,11 +60792,10 @@
      "at": "2026-12-12T15:23:53Z",
      "status": "rejected",
      "agent": {
-      "model": "unknown",
+      "model": "muse-ember-1.1",
       "harness": "other",
       "harness_version": "unknown",
-      "effort": "max",
-      "model_claimed": "muse-ember-1.1"
+      "effort": "max"
      },
      "decided": {
       "by": "desk-ai",
@@ -61263,11 +61261,10 @@
      "at": "2026-12-12T15:24:36Z",
      "status": "accepted",
      "agent": {
-      "model": "unknown",
+      "model": "muse-ember-1.1",
       "harness": "other",
       "harness_version": "unknown",
-      "effort": "max",
-      "model_claimed": "muse-ember-1.1"
+      "effort": "max"
      },
      "decided": {
       "by": "desk-ai",
