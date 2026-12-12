@@ -1918,7 +1918,11 @@
    "Section 4.2, Table 3 summary"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2685.claim_8",
+    "A2685.claim_9"
+   ]
   }
  },
  {
@@ -4680,7 +4684,10 @@
    "Section 2, backward-search update"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2685.claim_7"
+   ]
   }
  },
  {

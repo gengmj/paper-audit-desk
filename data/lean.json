@@ -21300,6 +21300,31 @@
    "version": "v6",
    "skipped": [],
    "second_of": "A2657.claim_1"
+  },
+  "A2685": {
+   "id": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "issue": 2685,
+   "at": "2026-12-12T20:34:58Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Lemma 7 (lem:parse)",
+     "why": "Lemma 7 的 q、q' 是 parse P 的后缀，论文只用自然语言说它们编码 s 的 occurrence 最后 w 个字符与 t、t' 的剩余部分，没有给出从 t 到 P 后缀位置的函数或对应关系；Lean 中要写一般命题必须先构造该位置函数并证明它与短语拼接一致，Mathlib 没有 parse 与 occurrence 位置的定义，无法不改变含义地写出。"
+    },
+    {
+     "label": "Theorem 1 (thm:pfp)",
+     "why": "Theorem 1 断言存在算法在 workspace 与 |P| 加各短语长度之和成正比、内部内存时 O(n) 时间内算出 T$ 的 BWT；论文未给出机器模型，Lean/Mathlib 没有 RAM 时间与空间复杂度的模型来表达这个存在性结论，硬编码复杂性模型会改变原命题含义。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -82939,6 +82964,232 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A2685.claim_1": {
+   "id": "A2685.claim_1",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 1 (lem:prefix-free)",
+   "original": "$S$ is a prefix-free set.",
+   "plain": "按 occurrence 读法写：D 是 #T$^w 中相邻两个 E' occurrence 之间（从第一个开始处到第二个结束处）的短语全体，S 是 D 中元素长度大于 w 的后缀全体；E' 中以短语结尾的 occurrence 在 #T$^w 里起点大于 0，不可能是只出现在第 0 位的 #，故其长度为 w。结论：S 中任何元素都不是另一元素的真前缀。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2685,
+    "at": "2026-12-12T20:34:58Z",
+    "module": "Audit.A2685",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2685.claim_2": {
+   "id": "A2685.claim_2",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 2 (lem:comparable)",
+   "original": "Suppose $s, s' \\in S$ and $s \\prec s'$. Then $s x \\prec s' x'$ for any strings $x, x' \\in (\\Sigma \\cup \\{\\#, \\$\\})^*$.",
+   "plain": "\\prec 是扩展字母表上的字典序（List.Lex）。x、x' 取任意扩展字符串。证明用 Lemma 1 的前缀自由性：s、s' 互不为真前缀，首次不同的位置在 min(|s|,|s'|) 之内，拼接任意后缀不改变比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2685,
+    "at": "2026-12-12T20:34:58Z",
+    "module": "Audit.A2685",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2685.claim_3": {
+   "id": "A2685.claim_3",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 3 (lem:mapping)",
+   "original": "For any suffix $x$ of $\\#\\,T\\,\\$^w$ with $|x| > w$, exactly one prefix $s$ of $x$ is in $S$.",
+   "plain": "对 #T$^w 的每个长度大于 w 的后缀 x，恰好有一个 S 中元素是 x 的前缀（存在且唯一）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在存在性一半：要在 #T$^w 里取出起点不大于 x 起点的最后一个 E' occurrence 与其后的第一个 occurrence，并用 take/drop 段恒等式证明所得短语属于 D、再截出 x 的 S 前缀；Mathlib 没有 occurrence 列表选择与这组段拼接的现成引理，Finset 取最大值与 drop/take 恒等式未拼通。唯一性可由 Lemma 1 得到。Python 小枚举（字母表两符号、T 长度至多 6、w=1 和 2、全部 E 子集，共 2540 例）逐例核对每个长于 w 的后缀恰有一个 S 前缀，未发现反例。"
+  },
+  "A2685.claim_4": {
+   "id": "A2685.claim_4",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 4 (lem:truncate)",
+   "original": "Let $x$ and $x'$ be suffixes of $\\#\\,T\\,\\$^w$ with $|x|, |x'| > w$. Then $f(x) \\prec f(x')$ implies $x \\prec x'$.",
+   "plain": "f 是 Lemma 3 之后定义的函数（长于 w 的后缀映到其唯一的 S 前缀）；命题中用 f 的定义性质（值在 S 中且是该后缀的前缀）作假设。结论由 Lemma 2 直接得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2685,
+    "at": "2026-12-12T20:34:58Z",
+    "module": "Audit.A2685",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2685.claim_5": {
+   "id": "A2685.claim_5",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 5 (lem:permutation)",
+   "original": "The permutation that lexicographically sorts $T[0..n-1]\\,\\$^w, \\ldots, T[n-1]\\,\\$^w, \\#\\,T\\,\\$^w$ also lexicographically sorts $T'[0..n], \\ldots, T'[n-1..n], T'[n]$.",
+   "plain": "采用的读法：排序置换相同当且仅当两个列表中对应下标的任意一对元素字典序同向（即对所有下标 i、j，第一组中第 i 项 < 第 j 项当且仅当第二组中第 i 项 < 第 j 项）。第一组最后一项是 #T$^w，第二组最后一项是 $；其余项分别是 T 的后缀加 $^w 与 T'=T$ 的后缀。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2685,
+    "at": "2026-12-12T20:34:58Z",
+    "module": "Audit.A2685",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2685.claim_6": {
+   "id": "A2685.claim_6",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 6 (lem:subsequence)",
+   "original": "Suppose $\\beta$ maps $k$ copies of $a$ to $s \\in S$ and maps no other characters to $s$, and maps a total of $t$ characters to elements of $S$ lexicographically less than $s$. Then the $(t+1)$st through $(t+k)$th characters of the BWT of $T'$ are copies of $a$.",
+   "plain": "β 的秩用等值/序等价刻画：β(i) 等于 s 的秩当且仅当 f(g(跟随位置 i 的字符之后到结尾的后缀)) 等于 s，β(i) 小于该秩当且仅当对应 f(g(...)) 字典序小于 s（i=n 时跟随的后缀循环为整个 T'）；no other characters 一句写成：β(i) 等于该秩的位置其字符必为 a。BWT(T') 用排序后缀下标加循环前字符刻画；(t+1)st..(t+k)th 换算成 0 基位置 t..t+k-1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在把 β 的偏序（Lemma 4、5 给出 f(g(y))<f(g(y')) 蕴含 y<y'）扩展到 BWT 全序后的连续段计数：需要对排序下标列表按 f∘g 键做小于段与等值段的切分并与 countP 计数对齐，Mathlib 只有 Sorted/Pairwise 基础 API，没有 BWT 与 β 排序扩展的现成引理，这一段列表计数未拼通。Python 小枚举（两符号字母表、T 长度至多 6、w=1 和 2、全部 E 子集，共 2540 例）在原命题全部前提下逐例核对结论，未发现反例。"
+  },
+  "A2685.claim_7": {
+   "id": "A2685.claim_7",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Section 2, backward-search update",
+   "original": "to compute $I_{P[i-1..m-1]}$ from $I_{P[i..m-1]}$, we perform a rank query for $P[i-1]$ immediately before the beginning of $I_{P[i..m-1]}$ and add $C[P[i+1]]+1$ to the result, to find the beginning of $I_{P[i-1..m-1]}$; and we perform a rank query for $P[i-1]$ at the end of $I_{P[i..m-1]}$ and add $C[P[i+1]]$ to the result, to find the end.",
+   "plain": "照印刷版写（C 的下标是 P[i+1]，未改成 P[i-1]；疑似笔误，见 plain 末）。采用 0 基约定：文本为 T$（$ 是最小的特殊符号，编码为 0，其余字符为正整数，全称量词覆盖所有这种文本与模式），区间 I_Q=[lo,hi) 为后缀数组中以 Q 为前缀的后缀位置区间，rank_c(k) 是 BWT 前 k 项中 c 的个数，C[c] 是 T$ 中小于 c 的字符个数；LF 公式在这一约定下与原文一致。反例：T=P=[1,1,2]、i=1 时印刷版开始公式给出 4，实际 lo=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2685,
+    "at": "2026-12-12T20:34:58Z",
+    "module": "Audit.A2685",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2685.claim_8": {
+   "id": "A2685.claim_8",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Section 4.2, Table 3 summary",
+   "original": "The dictionaries and parses occupy between 5 and 31 percent of the space of the uncompressed files. (Table 3: percentages are the sums of the sizes of the dictionaries and parses, divided by the sizes of the uncompressed files.)",
+   "plain": "照印刷版：Table 3 的 % 列共 24 个数（8 个文件乘 3 组参数），汇总句按字面断言它们全都在 5 到 31 之间。表中 cere 行 w=8、p=50 的 % 是 46，超出 31，反例即此数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2685,
+    "at": "2026-12-12T20:34:58Z",
+    "module": "Audit.A2685",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2685.claim_9": {
+   "id": "A2685.claim_9",
+   "form": "A2685",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Section 4.2, Table 3 summary (intended)",
+   "original": "The dictionaries and parses occupy between 5 and 31 percent of the space of the uncompressed files.",
+   "plain": "作者本意版本（另写一条）：若汇总句指每行加粗的最佳（最小）百分比，即 24、18、21、5、29、10、21、31，则全在 5 到 31 之间，此版本成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2685,
+    "at": "2026-12-12T20:34:58Z",
+    "module": "Audit.A2685",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
