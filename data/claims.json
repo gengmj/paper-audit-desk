@@ -2841,14 +2841,12 @@
   "at": "2026-12-10T07:44:56Z"
  },
  "1405.2531": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T08:31:52Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:05:07Z",
+  "issue": 2624,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Definition 2.8",
     "severity": "笔误"
