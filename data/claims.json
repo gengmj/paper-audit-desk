@@ -707,14 +707,12 @@
   "at": "2026-12-09T13:46:42Z"
  },
  "1704.08711": {
-  "status": "done",
-  "auditors": [
-   "qyssz",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-09T14:41:30Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T19:20:33Z",
+  "issue": 2673,
+  "version": "v4",
+  "lead_for": [
    {
     "label": "Appendix A (Discussion of Question A.2)",
     "severity": "笔误"

@@ -20620,7 +20620,34 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 1",
+     "Theorem 3",
+     "Theorem 4",
+     "Lemma 7",
+     "Lemma 8",
+     "Corollary 9",
+     "Corollary 10",
+     "Corollary 11",
+     "Corollary 12",
+     "Corollary 13",
+     "Corollary 14"
+    ],
+    "missing": [
+     "Corollary 9",
+     "Corollary 10",
+     "Corollary 12",
+     "Corollary 13",
+     "Corollary 14"
+    ],
+    "main": "Theorem 3",
+    "at": "2026-12-12T19:19:35Z"
+   }
   }
  },
  "claims": {
@@ -78721,8 +78748,17 @@
    "label": "Lemma 1",
    "original": "Let $\\P$ be a set of $m$ points in $\\FF^2$ and $\\L$ a set of $n$ lines in $\\FF^2$. Then $\\I(\\P,\\L)\\leq \\min\\left\\{m^{1/2}n+m, mn^{1/2}+n\\right\\}$.",
    "plain": "对任意域 F、F^2 中任意有限点集 P（基数 m）与有限直线集 L（基数 n），点线关联数 I(P, L) = |{(q, l) in P x L : q in l}| 不超过 min{m^(1/2)*n + m, m*n^(1/2) + n}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2665,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Corollary 9、Corollary 10、Corollary 12、Corollary 13、Corollary 14）",
+     "readback": "",
+     "at": "2026-12-12T19:19:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -78739,7 +78775,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:19:35Z"
   },
   "A2665.claim_2": {
    "id": "A2665.claim_2",
@@ -78749,8 +78786,17 @@
    "label": "Lemma 7",
    "original": "Let $X$ and $Y$ be finite sets, and let $\\varphi:X\\to Z$ be a function, where $Y\\subset Z$. Then $|\\{(x,y)\\in X\\times Y: \\varphi(x)=y\\}| \\leq |Y|^{1/2} \\cdot |\\{(x,x')\\in X\\times X: \\varphi(x) = \\varphi(x')\\}|^{1/2}$.",
    "plain": "对任意有限集 X、有限集 Y（Y 为集合 Z 的子集）及映射 phi : X -> Z，满足 phi(x) = y 的对 (x, y) in X x Y 的个数不超过 |Y|^(1/2) 乘以满足 phi(x) = phi(x') 的对 (x, x') in X x X 个数的平方根。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2665,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Corollary 9、Corollary 10、Corollary 12、Corollary 13、Corollary 14）",
+     "readback": "",
+     "at": "2026-12-12T19:19:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -78767,7 +78813,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:19:35Z"
   },
   "A2665.claim_3": {
    "id": "A2665.claim_3",
@@ -78777,8 +78824,17 @@
    "label": "Lemma 8",
    "original": "The following holds for any constants $c_2>c_1>0$. Let $\\P$ be a set of $m$ points and $\\L$ a set of $n$ lines, such that between $c_1 K$ and $c_2 K$ lines of $\\L$ pass through each point in $\\P$. Assume $K\\geq 4n/(c_1m)$, $K\\geq 8/c_1$ and $K^3\\geq 2^6n^2/(c_1^3m)$. Then there are distinct points $p_1,q_1\\in\\P$ and a set $G \\subseteq \\P\\backslash\\overline{p_1q_1}$ of cardinality $|G|\\geq c_1^4 K^4m/(2^9n^2)$, such that $G$ is covered by at most $c_2K$ lines from $\\L$ through $p_1$, and by at most $c_2K$ lines from $\\L$ through $q_1$.",
    "plain": "对任意域 F 和任意实常数 c_2 > c_1 > 0、实数 K，设 P 是 F^2 中 m 个点的非空有限集（因假设中以 m 作分母，隐含 m > 0，且由每点至少过 c_1*K >= 8 条直线自动推出 n > 0），L 是 n 条直线的有限集，P 中每个点都恰被 L 中介于 c_1*K 与 c_2*K 之间的直线穿过；假设 K >= 4n/(c_1*m)、K >= 8/c_1、K^3 >= 2^6*n^2/(c_1^3*m)。则存在相异两点 p_1, q_1 in P 与子集 G subseteq P \\ line(p_1, q_1)，满足 |G| >= c_1^4*K^4*m/(2^9*n^2)，且 G 可被 L 中不超过 c_2*K 条过 p_1 的直线覆盖，同时也可被 L 中不超过 c_2*K 条过 q_1 的直线覆盖。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2665,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Corollary 9、Corollary 10、Corollary 12、Corollary 13、Corollary 14）",
+     "readback": "",
+     "at": "2026-12-12T19:19:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -78795,7 +78851,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:19:35Z"
   },
   "A2665.claim_4": {
    "id": "A2665.claim_4",
@@ -78805,8 +78862,17 @@
    "label": "Corollary 11",
    "original": "Let $A,B,C\\subset \\FF$ be finite sets, none of which equals $\\{0\\}$. If $\\FF$ has positive characteristic $p$, assume $|A||B||C|\\less p^2$. Then $|A+BC| \\more (|A||B||C|)^{1/2}$ and $|A(B+C)| \\more (|A||B||C|)^{1/2}$.",
    "plain": "照印刷版形式化：按第 1.1 节渐近记号，对任意正特征界常数 C_0 > 0，存在绝对常数 c > 0，使得对任意域 F 及任意均不等于 {0} 的有限子集 A, B, C subseteq F（若 F 具正特征 p，则假设 |A||B||C| <= C_0 * p^2），均有 |A + B*C| >= c*(|A||B||C|)^(1/2) 且 |A*(B + C)| >= c*(|A||B||C|)^(1/2)。按印刷版该结论为假：当 B = {1}, C = {-1} 时，虽然 B, C 均不等于 {0}，但 B + C = {0}，导致在特征 0 域 Q 上取 A = {1,...,N} 时 A*(B+C) = {0} 基数恒为 1，无法被 c*N^(1/2) 下界控制（证明第 755-760 行仅排除 0 in A 并声称余下计算与第一部分对称，遗漏了 B + C = {0} 的退化情形）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2665,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Corollary 9、Corollary 10、Corollary 12、Corollary 13、Corollary 14）",
+     "readback": "",
+     "at": "2026-12-12T19:19:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -78823,7 +78889,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:19:35Z"
   },
   "A2665.claim_5": {
    "id": "A2665.claim_5",
@@ -78833,12 +78900,22 @@
    "label": "Theorem 3",
    "original": "Let $\\P$ be a set of $m$ points in $\\FF^2$ and $\\L$ a set of $n$ lines in $\\FF^2$, with $m^{7/8} < n < m^{8/7}$. If $\\FF$ has positive characteristic $p$, assume $m^{-2}n^{13}\\less p^{15}$. Then $\\I(\\P,\\L)\\less m^{11/15}n^{11/15}$.",
    "plain": "论文主定理之一：对任意正特征界常数 C_0 > 0，存在绝对常数 C > 0，使得对任意域 F 及 F^2 中任意 m 个点的有限集 P 与 n 条直线的有限集 L，若 m^(7/8) < n < m^(8/7)（且当 F 具正特征 p 时满足 m^(-2)*n^13 <= C_0*p^15），则点线关联数 I(P, L) <= C * m^(11/15) * n^(11/15)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2665,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Corollary 9、Corollary 10、Corollary 12、Corollary 13、Corollary 14）",
+     "readback": "",
+     "at": "2026-12-12T19:19:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明依赖定理 4（笛卡尔积上的点线关联界）并进而归约至 Rudnev 的三维点面关联定理（定理 6）；定理 6 的证明依赖 Guth-Katz / Kollar 在射影空间 P^3 中关于 d 次代数曲面、直纹面与 Bezout 定理的代数几何理论，Mathlib v4.36.0 尚未具备这些工具。已在小素域 F_p、特征 0 网格及 Elekes 构造上检验边界，未发现反例。"
+   "open": "证明依赖定理 4（笛卡尔积上的点线关联界）并进而归约至 Rudnev 的三维点面关联定理（定理 6）；定理 6 的证明依赖 Guth-Katz / Kollar 在射影空间 P^3 中关于 d 次代数曲面、直纹面与 Bezout 定理的代数几何理论，Mathlib v4.36.0 尚未具备这些工具。已在小素域 F_p、特征 0 网格及 Elekes 构造上检验边界，未发现反例。",
+   "notified": "2026-12-12T19:19:35Z"
   },
   "A2665.claim_6": {
    "id": "A2665.claim_6",
@@ -78848,12 +78925,22 @@
    "label": "Theorem 4",
    "original": "Let $A, B\\subset \\FF$ be sets with $|A|=a$, $|B|=b$, $a\\leq b$ and $ab^2\\leq n^3$. Let $\\L$ be a finite set of lines of size $n$. If $\\FF$ has positive characteristic $p$, assume $a n \\less p^2$. Then $\\I(A\\times B,\\L) \\less a^{3/4}b^{1/2}n^{3/4} + n$.",
    "plain": "论文主定理之一：对任意正特征界常数 C_0 > 0，存在绝对常数 C > 0，使得对任意域 F、有限集 A, B subseteq F（基数 a <= b）及 F^2 中 n 条直线的有限集 L，若 a*b^2 <= n^3（且当 F 具正特征 p 时满足 a*n <= C_0*p^2），则 I(A x B, L) <= C * (a^(3/4)*b^(1/2)*n^(3/4) + n)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2665,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Corollary 9、Corollary 10、Corollary 12、Corollary 13、Corollary 14）",
+     "readback": "",
+     "at": "2026-12-12T19:19:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "论文第 2 节通过仿射对偶与引理 7 将该定理归约至 Rudnev 的三维点面关联定理（定理 6）；而定理 6 依赖 Guth-Katz 多项式方法与 Kollar 关于 P^3 中代数曲面包含直线的代数几何定理（Mathlib v4.36.0 缺少三维射影簇次数、直纹面与 Bezout 定理），因此无法从零形式化证明。已在 Elekes 紧性构造（例 5）及小有限域笛卡尔积上核验，未发现反例。"
+   "open": "论文第 2 节通过仿射对偶与引理 7 将该定理归约至 Rudnev 的三维点面关联定理（定理 6）；而定理 6 依赖 Guth-Katz 多项式方法与 Kollar 关于 P^3 中代数曲面包含直线的代数几何定理（Mathlib v4.36.0 缺少三维射影簇次数、直纹面与 Bezout 定理），因此无法从零形式化证明。已在 Elekes 紧性构造（例 5）及小有限域笛卡尔积上核验，未发现反例。",
+   "notified": "2026-12-12T19:19:35Z"
   }
  }
 }
