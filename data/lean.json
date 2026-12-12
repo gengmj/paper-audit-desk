@@ -21324,6 +21324,63 @@
     "harness_version": "unknown",
     "effort": "max"
    },
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2686": {
+   "id": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "issue": 2686,
+   "at": "2026-12-12T20:40:40Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Proposition 2 (thm:basegraph)",
+     "why": "命题关于图 H_q（Hermitian unital 的 secants 图）本身的正规性与极大团族 C：Mathlib 没有 PG(2,q^2) 中 Hermitian unital、secant 与 tangent 的定义，(i)-(iv) 四条都以 H_q 与 C 为对象，无法忠实写成 Lean 命题。(i) 中两个数值公式 q^2(q^2-q+1)=q^4-q^3+q^2 与 (q+1)(q^2-1)=q^3+q^2-q-1 已逐项核对为恒等式。"
+    },
+    {
+     "label": "Lemma 1 (thm:cliques)",
+     "why": "结论以 H_q、团族 T_X 及其导出的 S/M/L 分划（Proposition (thm:basegraph) 的对象）为前提，边数 e(S)、e(M) 由此定义；Mathlib 无 Hermitian unital 与 secant 图 H_q 的定义，分划无法照原文写出。证明中的纯代数断言已分别由 claim_13、claim_14 核验。"
+    },
+    {
+     "label": "Lemma 2 (lem:edgecount)",
+     "why": "结论 v(L)≤2|X| 与 v(S∪M)≥(q-1)|X|-q^3-1 同样以 H_q 团族分划 S/M/L 为对象，Mathlib 缺该定义；证明中 Jensen 一步已由 claim_16 以一般有限集形式核验。另注意正文为 U⊆T 定义 e(U) 时印为 Σ_{T∈S} C(|V(T)|,2)，求和下标应为 U，此为印刷笔误（后文只用 e(S)、e(M)，不影响结论）。"
+    },
+    {
+     "label": "Lemma 3 (thm:concentration)",
+     "why": "结论 P(Z_X ≤ 2^40 q^3) < n^{-m} 中的随机变量建立在随机图 H_q^* 上（对 H_q 每条极大团独立随机二分得到的乘积概率模型），Mathlib 无 H_q 的极大团族与该概率空间的定义，Z_X、期望与概率无法照原文写出。另：证明实际给出的是 ≤ n^{-m} 而非严格小于 <，陈述与证明的严格性不一致，此处照陈述记录。"
+    },
+    {
+     "label": "Introduction displays (rsn), (rsnupper), the r(4,t) display and Kim bound",
+     "why": "引言式 (rsn)（Ajtai-Komlós-Szemerédi 与 Bohman-Keevash 的已知界）、式 (rsnupper)（Li-Rousseau-Zang 的上界）、其后的 r(4,t) 最优界展示以及 Kim 的 r(3,t) 界，都是转述他人已发表结果的背景陈述，不是本文证明的结论，不列入本文审计结论。"
+    },
+    {
+     "label": "Remarks after Proposition (thm:basegraph): maximality for q≥3; spectrum and common neighbours",
+     "why": "第一条断言团族 C 在 q≥3 时恰为全部最大团，第二条断言 H_q 的共同邻居数 2q^2-2 与 (q+1)^2 及邻接矩阵的非平凡特征值；两者都以 H_q 与 C、谱为对象，Mathlib 无 Hermitian unital 及其图的定义与谱接口，无法照原文写出。"
+    },
+    {
+     "label": "Remark after Theorem (thm:pseudo): improvement of Conlon bound for J_q",
+     "why": "该 Remark 断言对广义四边形点线关联图 J_q 用同样方法可把误差项从 O(q log q)|X| 改进为 O(q)|X|；Mathlib 没有广义四边形点线图 J_q 的定义，且原文只说可以改进、没有给出证明。"
+    },
+    {
+     "label": "Concluding remarks, spectral bullet inequality 2e(X) ≥ |X|^2/(2q) - (q+1)|X|",
+     "why": "该断言的对象是 H_q 的谱（单边 expander mixing 引理一侧的估计），对所有 X⊆V(H_q) 成立；Mathlib 无 H_q 与其邻接谱的定义，无法照原文写出。"
+    },
+    {
+     "label": "Concluding remarks, extremal bullet z(n,m,F_4) = O(m^{3/5} n^{4/5})",
+     "why": "断言二部极值函数 z(n,m,F_4) 的上界并称 B_q 与之同阶；该对象需要二部子图极值理论（Mathlib 无），且原文记号在本节互换（点部记作大小 m、secant 部记作大小 n，与第二节 B_q 的 L/H 记号相反，两处对 O'Nan 配置在两部的顶点数的说法也不一致）；原文亦只说可由计数得到，未给证明。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
    "package": true
   }
  },
@@ -23384,7 +23441,7 @@
     "tries": 3,
     "errors": []
    },
-   "judge_tries": 1
+   "judge_tries": 3
   },
   "A1640.claim_9": {
    "id": "A1640.claim_9",
@@ -79649,7 +79706,7 @@
    "ai_second": {
     "tries": 1
    },
-   "judge_tries": 1
+   "judge_tries": 3
   },
   "A2660.claim_6": {
    "id": "A2660.claim_6",
@@ -83183,6 +83240,432 @@
     "at": "2026-12-12T20:34:58Z",
     "module": "Audit.A2685",
     "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_1": {
+   "id": "A2686.claim_1",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Theorem 1 (thm:main)",
+   "original": "As t → ∞, r(4,t) = Ω(t^3/log^4 t).",
+   "plain": "Omega 读法：存在常数 c>0 与阈值 T0（取不小于3），对一切 t≥T0 与一切 n<c·t^3/log^4 t，存在 n 点图无 K4 且独立数小于 t；这与 r(4,t)≥c·t^3/log^4 t 等价（r(4,t) 为最小的使任意 n 点图必含 K4 或 t 点独立集的 n）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在整条构造链：需要 Hermitian unital 的 secant 图 H_q（Mathlib 无此定义）、Theorem (thm:pseudo) 的随机二分构造与 Hoeffding-Azuma 集中、container 计数三步串联；其中的 Bertrand 与采样算术已由 claim_8、claim_9、claim_15、claim_18 逐项验算，主定理本身在不重建有限几何与概率集中不等式的情况下写不出 Lean 证明，且未找到反例。"
+  },
+  "A2686.claim_2": {
+   "id": "A2686.claim_2",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Theorem 2 (thm:main2)",
+   "original": "For each k ≥ 3, as t → ∞, r_k(4;t) = Ω(t^{2k-1}/(log t)^{6(k-1)}).",
+   "plain": "r_k(4;t) 照原文定义（前 k-1 色无单色 K4、末色无单色 K_t 的 k 染色存在性等价于下界）。原文证明中 E(G(k)) 的并集指标印为 i=1..k，但正文只取了 k-1 个随机置换，按定理陈述本身编码，指标不一致记在此处。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "依赖 claim_1 主定理与随机 blowup 的期望估计（独立集计数的五步放缩）；二项式与阶乘界已由 claim_10、claim_11、claim_12 验算，blowup 计数与期望公式需要多色染色图的概率空间，未建立，故无法给出证明。"
+  },
+  "A2686.claim_3": {
+   "id": "A2686.claim_3",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proposition 1 (thm:no-onan)",
+   "original": "The Hermitian unital does not contain O'Nan configurations.",
+   "plain": "按原文证明的坐标读法：取生成元 a、b、c 使 d=a+b、e=a+c、f=a+b+c，六个生成元均满足 sigma(x,x)=0 且 a、b、c 线性无关，则导出 False；sigma(x,y)=Σ x_i·y_i^{p^k}，原文有限域 F_{q^2} 上 q=p^k。Lean 对任意特征 p 的有限域与任意 k 陈述（证明只用 Frobenius 的加法性与双射性），原文的 F_{q^2} 是其特例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_4": {
+   "id": "A2686.claim_4",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Theorem 3 (thm:pseudo)",
+   "original": "For each prime power q ≥ 2^40, there exists a K_4-free graph G_q^* with q^2(q^2-q+1) vertices such that for every set X of at least m = 2^24 q^2 vertices of G_q^*, e(G_q^*[X]) ≥ |X|^2/(256q).",
+   "plain": "e(·) 为诱导子图边数，K4-free 与边下界照印；顶点数为 q^2(q^2-q+1)。原文指出 G_q^* 可取为随机图 H_q^* 的一个实例，本条只编码存在性断言本身。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "存在性证明依赖 Lemma (thm:concentration) 与 Hoeffding-Azuma 在随机图 H_q^* 上的应用，而该随机模型作用在 H_q 的极大团族上（已在 skipped 中说明 Mathlib 无该定义与概率空间），无法在不先建 Hermitian unital 图论的情况下取出满足下界的图实例。"
+  },
+  "A2686.claim_5": {
+   "id": "A2686.claim_5",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proposition (prop:ha, Hoeffding-Azuma Inequality)",
+   "original": "Let λ ≥ 0 and c_1,...,c_k > 0 be reals, and Z=(Z_0,...,Z_k) be a martingale with Z_0=E(Z) and |Z_i-Z_{i-1}|≤c_i for all i≤k. Then P(Z-Z_0≤-λ) ≤ exp(-2λ^2/Σ_{i=1}^k c_i^2).",
+   "plain": "鞅取 Mathlib 的 MeasureTheory.Martingale 定义（强适应且条件期望恒等）；原文 Z_0=E(Z) 读作 Z_0 恒定、各 Z_i 可积；c 下标的差一读法为 Σ_{i<k} c_{i+1}^2 对应原文 Σ_{i=1}^k c_i^2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "Mathlib 有鞅、滤与条件期望的定义，但没有 Azuma-Hoeffding 不等式；证明需指数超鞅迭代与 Hoeffding 引理，均为缺失步骤。此为标准不等式，未找到反例；Bernoulli 简单随机游走可直接验算界成立。"
+  },
+  "A2686.claim_6": {
+   "id": "A2686.claim_6",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proposition (thm:containerforgraphs)",
+   "original": "Let G be a graph on n vertices, r,R ∈ N, α ∈ [0,1] satisfy exp(-αr)n ≤ R and, for every X ⊆ V(G) with |X| ≥ R, 2e(X) ≥ α|X|^2. Then the number of independent sets of size t ≥ r in G is at most {n choose r}{R choose t-r}.",
+   "plain": "size t ≥ r 读作对每个固定 t≥r 计 t 元独立集个数并给同一上界（与公式 finalcount 一致）；独立集计数用 Nat.card 的子类型，与原文的个数一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原文只给了 Kleitman-Winston 编码提纲（逐个选顶点删邻居、r 步后剩至多 R 个顶点、指纹映射计数），完整的确定性算法定义、指纹的单射性与 C(n,r)·C(R,t-r) 的计数在 Mathlib 中均未建立，卡在这三步的形式化。"
+  },
+  "A2686.claim_7": {
+   "id": "A2686.claim_7",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Conjecture 1",
+   "original": "As t → ∞, r(4,t) = Θ(t^3/log^2 t).",
+   "plain": "Theta 读法为上下界同时成立：下界由满足条件的图存在性编码，上界由超过 c2·t^3/log^2 t 的任意图必含 K4 或独立集编码（大 t 时常数可吸收取最小时的加一误差）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "作者在 Concluding remarks 首条明示此为公开猜想：相信 r(4,t) 阶为 t^3/log^2 t，但本文的技术条件 (graphcondition1) 阻碍把 Proposition (thm:containerforgraphs) 用到所需的参数；论文内既无证明也无反例，故无法在 Lean 中给出证明或反例。"
+  },
+  "A2686.claim_8": {
+   "id": "A2686.claim_8",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem (thm:main), Bertrand step",
+   "original": "there is a prime q between any positive integer and its double by Bertrand's Postulate",
+   "plain": "读作对任意正整数 N 存在素数 q 使 N<q≤2N（Mathlib 的 Nat.bertrand）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_9": {
+   "id": "A2686.claim_9",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem (thm:main), vertex count step",
+   "original": "since n = q^2(q^2-q+1) ≥ q^4/2 + q",
+   "plain": "在有理数上读（原文 q 为不小于 2 的素数幂，n 为 q^2(q^2-q+1)）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_10": {
+   "id": "A2686.claim_10",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem (thm:main), binomial bound",
+   "original": "using the bound {x choose y} ≤ (4x/y)^y for integers x ≥ y ≥ 1",
+   "plain": "照印：对一切整数 x≥y≥1，二项式系数不超过 (4x/y)^y。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_11": {
+   "id": "A2686.claim_11",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem (thm:main2), binomial lower bound",
+   "original": "{rT choose t} ≥ (rT/t)^t",
+   "plain": "该处用到的一般界：对任意整数 N≥t≥1，(N/t)^t ≤ C(N,t)；原文在估计中以 rT 与 t 代入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_12": {
+   "id": "A2686.claim_12",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem (thm:main2), factorial bound",
+   "original": "t! ≥ (t/e)^t",
+   "plain": "对任意自然数 t，阶乘不小于 (t/e)^t。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_13": {
+   "id": "A2686.claim_13",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma (thm:cliques), Case 1 calculation",
+   "original": "A calculation using m = 2^24 q^2 shows that this is at least m^2/64q for all q ≥ 2, where this is ((q-1)m-q^3-1)((q-1)m-q^3-1-(q^3+1))/8.",
+   "plain": "照印刷版表达式逐字编码（m=2^24 q^2）。注意：由上文 v(S)(v(S)-|S|)/2 的推导，第二因子按推导应再减一个 (q^3+1)，印刷版只减了一次，所得到的下界比推导值更强；该更强的数值不等式本身已在 Lean 中按印刷版证出，仍成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_14": {
+   "id": "A2686.claim_14",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma (thm:cliques), Case 2 count",
+   "original": "|M|·sqrt(2m) ≥ v(M) ≥ (1/2)[(q-1)m-(q^3+1)] ≥ (q-1)m/sqrt(8). In particular, as q ≥ 2, |M| ≥ q·sqrt(m)/8.",
+   "plain": "编码为：设 m=2^24 q^2、q≥2，若 |M|·sqrt(2m) ≥ ((q-1)m-(q^3+1))/2，则 |M| ≥ q·sqrt(m)/8；原文中间步 (q-1)m/sqrt(8) 已并入推导核对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_15": {
+   "id": "A2686.claim_15",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem (thm:main), container condition check",
+   "original": "Then exp(-αr)n = e^{-4 log q} n ≤ q^{-4}n, with α=1/256q and r=1024q log q.",
+   "plain": "在实数上编码（q>0）；核心恒等式 αr=4 log q，其中 α=1/(256q)、r=1024q log q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_16": {
+   "id": "A2686.claim_16",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma (lem:edgecount), Jensen step",
+   "original": "Σ_{x∈X} {d(x) choose 2} ≤ {|L| choose 2}. Applying Jensen's inequality, noting that the average degree is d̄=v(L)/k, we obtain |L|^2 ≥ v(L)(v(L)/k - 1).",
+   "plain": "编码为有限集上的一般计数不等式：设 d 为任一自然数函数、v=Σd(x)、k=|X|>0，若 Σ C(d(x),2) ≤ C(L,2)，则 L^2 ≥ v(v/k-1)（实数读法，Jensen 一步另以 Cauchy 不等式给出等价推导）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_17": {
+   "id": "A2686.claim_17",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma (thm:concentration), Case 1 parameter",
+   "original": "λ = (1/4)e(S) ≥ m^2/256q = 2^40 q^3",
+   "plain": "代入 m=2^24 q^2 后 m^2/(64q) 的四分之一恰为 2^40 q^3 的恒等式部分（e(S)≥m^2/64q 为前提）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2686.claim_18": {
+   "id": "A2686.claim_18",
+   "form": "A2686",
+   "paper": "2306.04007",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem (thm:main), sampling bound",
+   "original": "Using q^{4r} ≤ e^{t/2} ≤ 2^t",
+   "plain": "该处 r=1024q log q、t=2^30 q log^2 q，照该处印出的表达式在实数上编码（正文另一处 t 写为上取整形式，此处按无上取整的印出式）；q 的实数幂按 rpow 读。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2686,
+    "at": "2026-12-12T20:40:40Z",
+    "module": "Audit.A2686",
+    "name": "prove_claim_18",
     "agent": {
      "model": "unknown",
      "harness": "deepseek-harness",
