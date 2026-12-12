@@ -18616,7 +18616,7 @@
    ],
    "agent": {
     "model": "unknown",
-    "harness": "other",
+    "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
    },
@@ -18676,7 +18676,7 @@
    ],
    "agent": {
     "model": "unknown",
-    "harness": "other",
+    "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
    },
@@ -18730,7 +18730,7 @@
    ],
    "agent": {
     "model": "unknown",
-    "harness": "other",
+    "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
    },
@@ -18799,7 +18799,7 @@
    ],
    "agent": {
     "model": "unknown",
-    "harness": "other",
+    "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
    },
@@ -18874,7 +18874,7 @@
    ],
    "agent": {
     "model": "unknown",
-    "harness": "other",
+    "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
    },
@@ -19712,6 +19712,21 @@
    "package": true,
    "ai_review": {
     "tries": 1
+   },
+   "ai_cover": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Theorem 3",
+     "Theorem 4",
+     "Theorem 5"
+    ],
+    "missing": [],
+    "main": "Theorem 2",
+    "at": "2026-12-12T18:37:00Z"
    }
   },
   "A2611": {
@@ -20174,6 +20189,136 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A2596.claim_17"
+  },
+  "A2602s7": {
+   "id": "A2602s7",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2602,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2602.claim_7"
+  },
+  "A2584s5": {
+   "id": "A2584s5",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "issue": 2584,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2584.claim_5"
+  },
+  "A2584s6": {
+   "id": "A2584s6",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "issue": 2584,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2584.claim_6"
+  },
+  "A2602s4": {
+   "id": "A2602s4",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2602,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2602.claim_4"
+  },
+  "A2602s8": {
+   "id": "A2602s8",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2602,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2602.claim_8"
+  },
+  "A2602s11": {
+   "id": "A2602s11",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2602,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2602.claim_11"
+  },
+  "A2602s13": {
+   "id": "A2602s13",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2602,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2602.claim_13"
+  },
+  "A2602s20": {
+   "id": "A2602s20",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2602,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2602.claim_20"
+  },
+  "A2601s3": {
+   "id": "A2601s3",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "issue": 2601,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2601.claim_3"
+  },
+  "A2601s5": {
+   "id": "A2601s5",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "issue": 2601,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2601.claim_5"
+  },
+  "A2601s7": {
+   "id": "A2601s7",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "issue": 2601,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2601.claim_7"
+  },
+  "A2601s8": {
+   "id": "A2601s8",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "issue": 2601,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2601.claim_8"
+  },
+  "A2601s9": {
+   "id": "A2601s9",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "issue": 2601,
+   "at": "2026-12-12T18:37:00Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2601.claim_9"
   }
  },
  "claims": {
@@ -57343,7 +57488,7 @@
      "status": "accepted",
      "agent": {
       "model": "muse-ember-1.1",
-      "harness": "other",
+      "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
      },
@@ -60793,7 +60938,7 @@
      "status": "rejected",
      "agent": {
       "model": "muse-ember-1.1",
-      "harness": "other",
+      "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
      },
@@ -61262,7 +61407,7 @@
      "status": "accepted",
      "agent": {
       "model": "muse-ember-1.1",
-      "harness": "other",
+      "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
      },
@@ -64716,6 +64861,13 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2568s1.lean:25:101: unsolved goals",
+     "error: build failed"
+    ]
    }
   },
   "A2568.claim_13": {
@@ -65014,6 +65166,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2568s15.lean:18:2: unsolved goals",
+     "error: Sub/S2568s15.lean:29:46: Application type mismatch: The argument",
+     "error: Sub/S2568s15.lean:30:18: Application type mismatch: The argument"
+    ]
    }
   },
   "A2568.claim_7": {
@@ -65384,6 +65544,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2568s22.lean:22:57: unsolved goals",
+     "error: Sub/S2568s22.lean:27:38: Unknown constant `MvPolynomial.eval_one`",
+     "error: Sub/S2568s22.lean:31:38: Unknown constant `MvPolynomial.eval_one`"
+    ]
    }
   },
   "A2568.claim_23": {
@@ -69399,7 +69567,7 @@
     "name": "prove_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69413,7 +69581,7 @@
     "name": "prove_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69451,7 +69619,7 @@
     "name": "refute_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69489,7 +69657,7 @@
     "name": "refute_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69526,7 +69694,7 @@
     "name": "prove_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69540,7 +69708,7 @@
     "name": "prove_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69602,13 +69770,9 @@
    "open": "卡点同 claim_5 且更一般：Case1（tex:196-202）几何级数因子 Σ_n ξ^{n(i-j)} 与 Case2 分组求和须对一般 q,m,π,τ（含 τ<0 支，原文证明只写 0≤τ 的 AACF 求和 tex:192）统一处理；digit 引理已备但进位-配对双重求和未闭环。反例试过 q=5,m=2 印刷参数（即 claim_8 已证为真）与小参数枚举，未见反例。",
    "frozen_at": "2026-12-12T15:06:03Z",
    "ai_hunt": {
-    "tries": 1,
-    "holds": false,
-    "errors": [
-     "error: Sub/S2582h6.lean:26:14: Application type mismatch: The argument",
-     "error: Sub/S2582h6.lean:27:6: failed to synthesize instance of type class",
-     "error: Sub/S2582h6.lean:27:59: unsolved goals"
-    ]
+    "tries": 2,
+    "holds": true,
+    "errors": []
    }
   },
   "A2582.claim_7": {
@@ -69642,7 +69806,7 @@
     "name": "refute_claim_7",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69679,7 +69843,7 @@
     "name": "prove_claim_8",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69693,7 +69857,7 @@
     "name": "prove_claim_8",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69756,7 +69920,7 @@
     "name": "prove_claim_10",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69794,7 +69958,7 @@
     "name": "prove_claim_11",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69861,7 +70025,7 @@
     "name": "prove_claim_13",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69875,7 +70039,7 @@
     "name": "prove_claim_13",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69942,7 +70106,7 @@
     "name": "prove_claim_15",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69956,7 +70120,7 @@
     "name": "prove_claim_15",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -69994,7 +70158,7 @@
     "name": "refute_claim_16",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70026,12 +70190,12 @@
    "open": "同 claim_14 卡点，另需确认原文 Remark（tex:437-439）声称的弱化是否成立：分块分解中奇数块移位项须由 ESCSS 偶性单独抵消，Mathlib 无现成引理，未写出证明链；已试小参数 (M=2,N=1) 枚举核对，未见反例。",
    "frozen_at": "2026-12-12T15:06:03Z",
    "ai_hunt": {
-    "tries": 1,
+    "tries": 2,
     "holds": false,
     "errors": [
-     "error: Sub/S2582h17.lean:28:4: unsolved goals",
-     "error: Sub/S2582h17.lean:36:5: unsolved goals",
-     "error: build failed"
+     "error: Sub/S2582h17.lean:12:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "error: Sub/S2582h17.lean:31:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "error: Sub/S2582h17.lean:41:4: unsolved goals"
     ]
    }
   },
@@ -70065,7 +70229,7 @@
     "name": "prove_claim_18",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70079,7 +70243,7 @@
     "name": "prove_claim_18",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70146,7 +70310,7 @@
     "name": "prove_claim_20",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70160,7 +70324,7 @@
     "name": "prove_claim_20",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70198,7 +70362,7 @@
     "name": "prove_claim_21",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70236,7 +70400,7 @@
     "name": "refute_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70273,7 +70437,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70287,7 +70451,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70324,7 +70488,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70338,7 +70502,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70375,7 +70539,7 @@
     "name": "prove_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70389,7 +70553,7 @@
     "name": "prove_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70426,7 +70590,7 @@
     "name": "prove_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70440,7 +70604,7 @@
     "name": "prove_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70477,7 +70641,7 @@
     "name": "prove_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70491,7 +70655,7 @@
     "name": "prove_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70528,7 +70692,7 @@
     "name": "prove_claim_7",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70542,7 +70706,7 @@
     "name": "prove_claim_7",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70580,7 +70744,7 @@
     "name": "refute_claim_8",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70617,7 +70781,7 @@
     "name": "prove_claim_9",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70631,7 +70795,7 @@
     "name": "prove_claim_9",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70675,7 +70839,7 @@
     "name": "refute_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70689,7 +70853,7 @@
     "name": "refute_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70758,7 +70922,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70772,7 +70936,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70809,7 +70973,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70823,7 +70987,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70861,7 +71025,7 @@
     "name": "prove_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70887,7 +71051,14 @@
      "at": "2026-12-12T15:13:59Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2584s5.claim_1",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s5"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -70898,7 +71069,7 @@
     "name": "refute_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70912,13 +71083,16 @@
     "name": "refute_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
    },
    "frozen_at": "2026-12-12T15:13:59Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2584.claim_6": {
    "id": "A2584.claim_6",
@@ -70939,7 +71113,14 @@
      "at": "2026-12-12T15:13:59Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2584s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -70950,7 +71131,7 @@
     "name": "refute_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -70964,13 +71145,16 @@
     "name": "refute_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
    },
    "frozen_at": "2026-12-12T15:13:59Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2584.claim_7": {
    "id": "A2584.claim_7",
@@ -71063,7 +71247,7 @@
     "name": "refute_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71100,7 +71284,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71114,7 +71298,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71151,7 +71335,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71165,7 +71349,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71203,7 +71387,7 @@
     "name": "refute_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71240,7 +71424,7 @@
     "name": "prove_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71254,7 +71438,7 @@
     "name": "prove_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71298,7 +71482,7 @@
     "name": "refute_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71312,7 +71496,7 @@
     "name": "refute_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71381,7 +71565,7 @@
     "name": "prove_claim_7",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71395,7 +71579,7 @@
     "name": "prove_claim_7",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71433,7 +71617,7 @@
     "name": "refute_claim_8",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71459,7 +71643,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s9.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s9"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -71470,7 +71661,7 @@
     "name": "refute_claim_9",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71484,7 +71675,7 @@
     "name": "refute_claim_9",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71493,6 +71684,10 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2586.claim_10": {
@@ -71526,7 +71721,7 @@
     "name": "refute_claim_10",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71570,7 +71765,7 @@
     "name": "refute_claim_11",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71584,7 +71779,7 @@
     "name": "refute_claim_11",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71653,7 +71848,7 @@
     "name": "prove_claim_12",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71667,7 +71862,7 @@
     "name": "prove_claim_12",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71704,7 +71899,7 @@
     "name": "prove_claim_13",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71718,7 +71913,7 @@
     "name": "prove_claim_13",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71755,7 +71950,7 @@
     "name": "prove_claim_14",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71769,7 +71964,7 @@
     "name": "prove_claim_14",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71836,7 +72031,7 @@
     "name": "prove_claim_16",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71850,7 +72045,7 @@
     "name": "prove_claim_16",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71887,7 +72082,7 @@
     "name": "prove_claim_17",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -71901,7 +72096,7 @@
     "name": "prove_claim_17",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72155,7 +72350,7 @@
     "name": "refute_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72169,7 +72364,7 @@
     "name": "refute_claim_1",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72238,7 +72433,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72252,7 +72447,7 @@
     "name": "prove_claim_2",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72289,7 +72484,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72303,7 +72498,7 @@
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72340,7 +72535,7 @@
     "name": "prove_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72354,7 +72549,7 @@
     "name": "prove_claim_4",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72380,7 +72575,14 @@
      "at": "2026-12-12T15:39:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2587s5.claim_1",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s5"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -72391,7 +72593,7 @@
     "name": "refute_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72405,7 +72607,7 @@
     "name": "refute_claim_5",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72414,6 +72616,10 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2587.claim_6": {
@@ -72435,7 +72641,14 @@
      "at": "2026-12-12T15:39:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2587s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -72446,7 +72659,7 @@
     "name": "refute_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72460,7 +72673,7 @@
     "name": "refute_claim_6",
     "agent": {
      "model": "unknown",
-     "harness": "other",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
@@ -72469,6 +72682,10 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2587.claim_7": {
@@ -73768,6 +73985,13 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2596s11.lean:23:179: unsolved goals",
+     "error: build failed"
+    ]
    }
   },
   "A2596.claim_12": {
@@ -74116,13 +74340,9 @@
    "open": "open：存在性需提取 Table Tab:13M 的三个 13 阶矩阵并 decide 验证（表格以 2 代 -1 且篇幅大，本轮未提取）；不存在性须对全部 8 个 13 阶等价类做 Γ_9 团枚举（Magma+Cliquer，论文 Sec 5 方法），Lean 内无法复现。Proposition 4.3 仅给出 f≤9（不足以定 3），且其一般印刷版已被 claim_11 证伪不能援引。已试用 claim_16 的显式矩阵对，未能验证三元集。open。",
    "frozen_at": "2026-12-12T16:13:31Z",
    "ai_hunt": {
-    "tries": 1,
-    "holds": false,
-    "errors": [
-     "error: Sub/S2596h18.lean:30:4: Type mismatch: After simplification, term",
-     "error: Sub/S2596h18.lean:71:8: Tactic `assumption` failed",
-     "error: Sub/S2596h18.lean:72:19: Application type mismatch: The argument"
-    ]
+    "tries": 2,
+    "holds": true,
+    "errors": []
    }
   },
   "A2596.claim_19": {
@@ -74300,13 +74520,9 @@
    "open": "open：21–24 阶分类未知，下界由论文 Sec 5 码方法搜得（Tables Tab:21–24 显式矩阵未提取），上界为 LP/SDP 计算值（Table UB，含 Prop 4.4 的 SDP 对象，见 skipped），Lean 内不可复现。open。",
    "frozen_at": "2026-12-12T16:13:31Z",
    "ai_hunt": {
-    "tries": 1,
-    "holds": false,
-    "errors": [
-     "error: Sub/S2596h24.lean:11:2: Type mismatch",
-     "error: Sub/S2596h24.lean:14:2: failed to synthesize",
-     "error: Sub/S2596h24.lean:41:22: Application type mismatch: The argument"
-    ]
+    "tries": 2,
+    "holds": true,
+    "errors": []
    }
   },
   "A2568s1.claim_1": {
@@ -75522,7 +75738,12 @@
    "reports": [],
    "result": null,
    "open": "主定理的证明即全文：需Lemma 2.5线性形、Lemma 3.3算术整性、Lemma 4.1分析极限与Proposition 5.1消去程序的完整链条；其中Lemma 4.1的Stirling估计与Proposition 5.1的Vandermonde消去未在Mathlib中形式化，反例搜索无（常数c0与渐近量级与数值一致）。",
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2601.claim_2": {
    "id": "A2601.claim_2",
@@ -75547,7 +75768,12 @@
    "reports": [],
    "result": null,
    "open": "Bateman逆totient计数渐近：Mathlib无#{b:φ(b)≤B}~(ζ(2)ζ(3)/ζ(6))B的定理（Bateman 1972），也无相应的summatory totient渐近；反例无，量级与已知结果一致。",
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2601.claim_3": {
    "id": "A2601.claim_3",
@@ -75568,7 +75794,14 @@
      "at": "2026-12-12T16:39:31Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2601s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2601,
+     "module": "Sub.S2601s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -75598,7 +75831,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2601.claim_4": {
    "id": "A2601.claim_4",
@@ -75623,7 +75859,12 @@
    "reports": [],
    "result": null,
    "open": "需要Proposition 2.2(1)的精确常数(1/2)ζ(2)ζ(3)/ζ(6)≈0.97<1（原文靠|F_B|=(1/2·ζ(2)ζ(3)/ζ(6)+o(1))B^2），粗略计数只能得O(B^2 loglogB)；缺Mathlib中的逆totient渐近定理，反例无。",
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2601.claim_5": {
    "id": "A2601.claim_5",
@@ -75674,7 +75915,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2601.claim_6": {
    "id": "A2601.claim_6",
@@ -75699,7 +75943,12 @@
    "reports": [],
    "result": null,
    "open": "证明同Lemma 2.4：需Psi_x渐近与对φ(b)logφ(b)的分部求和下界，Mathlib缺Bateman定理与φ(m)≳m/loglogm下界；无反例，D^2logD量级正确。",
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2601.claim_7": {
    "id": "A2601.claim_7",
@@ -75720,7 +75969,14 @@
      "at": "2026-12-12T16:39:31Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2601s7.claim_1",
+     "user": "desk-ai",
+     "issue": 2601,
+     "module": "Sub.S2601s7"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -75750,7 +76006,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2601.claim_8": {
    "id": "A2601.claim_8",
@@ -75771,7 +76030,14 @@
      "at": "2026-12-12T16:39:31Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2601s8.claim_1",
+     "user": "desk-ai",
+     "issue": 2601,
+     "module": "Sub.S2601s8"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -75801,7 +76067,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2601.claim_9": {
    "id": "A2601.claim_9",
@@ -75852,7 +76121,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:39:31Z"
+   "frozen_at": "2026-12-12T16:39:31Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2601.claim_10": {
    "id": "A2601.claim_10",
@@ -76127,7 +76399,14 @@
      "at": "2026-12-12T16:44:40Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2602s4.claim_1",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s4"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -76157,7 +76436,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:44:40Z"
+   "frozen_at": "2026-12-12T16:44:40Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2602.claim_5": {
    "id": "A2602.claim_5",
@@ -76182,7 +76464,12 @@
    "reports": [],
    "result": null,
    "open": "卡在 Theorem th-css Case2 的配对论证（tex:204-216）：移位 τ 引起的进位分解须与在 π(v-1) 位替换的 q 组指数配对求和为0；文件已有 digit/tail 引理但分组计数 Σξ 均匀性未闭环。已试 m≤2 有界枚举与 digit 引理路线，未得一般 m 证明；亦未找到反例。",
-   "frozen_at": "2026-12-12T16:44:40Z"
+   "frozen_at": "2026-12-12T16:44:40Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2602.claim_6": {
    "id": "A2602.claim_6",
@@ -76207,7 +76494,14 @@
    "reports": [],
    "result": null,
    "open": "卡点同 claim_5 且更一般：Case1（tex:196-202）几何级数因子 Σ_n ξ^{n(i-j)} 与 Case2 分组求和须对一般 q,m,π,τ（含 τ<0 支，原文证明只写 0≤τ 的 AACF 求和 tex:192）统一处理；digit 引理已备但进位-配对双重求和未闭环。反例试过 q=5,m=2 印刷参数（即 claim_8 已证为真）与小参数枚举，未见反例。",
-   "frozen_at": "2026-12-12T16:44:40Z"
+   "frozen_at": "2026-12-12T16:44:40Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "set_option 只允许 maxHeartbeats / maxRecDepth / synthInstance.* 加 in"
+    ]
+   }
   },
   "A2602.claim_7": {
    "id": "A2602.claim_7",
@@ -76228,7 +76522,14 @@
      "at": "2026-12-12T16:44:40Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2602s7.claim_1",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s7"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -76259,7 +76560,10 @@
     }
    },
    "frozen_at": "2026-12-12T16:44:40Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2602.claim_8": {
    "id": "A2602.claim_8",
@@ -76310,7 +76614,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:44:40Z"
+   "frozen_at": "2026-12-12T16:44:40Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2602.claim_9": {
    "id": "A2602.claim_9",
@@ -76424,7 +76731,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:44:40Z"
+   "frozen_at": "2026-12-12T16:44:40Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2602.claim_13": {
    "id": "A2602.claim_13",
@@ -76445,7 +76755,14 @@
      "at": "2026-12-12T16:44:40Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2602s13.claim_1",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s13"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -76475,7 +76792,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:44:40Z"
+   "frozen_at": "2026-12-12T16:44:40Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2602.claim_14": {
    "id": "A2602.claim_14",
@@ -76635,7 +76955,14 @@
      "at": "2026-12-12T16:44:40Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2602s20.claim_1",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s20"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -76665,7 +76992,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T16:44:40Z"
+   "frozen_at": "2026-12-12T16:44:40Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2602.claim_19": {
    "id": "A2602.claim_19",
@@ -76981,7 +77311,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2587.claim_5",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s5"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -76995,7 +77332,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2587.claim_6",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s6"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -77030,7 +77374,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_9",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s9"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -77244,6 +77595,251 @@
    "user": "desk-ai",
    "label": "Corollary 6.3",
    "original": "The smallest order for which there exists a pair of unbiased weighing matrices of weight $9$ is $13$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2602s7.claim_1": {
+   "id": "A2602s7.claim_1",
+   "form": "A2602s7",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example after Theorem th-css (listed=generated)",
+   "original": "Let $q=5$, $m=2$, $\\alpha=1$, $\\pi(1)=2$, $\\pi(2)=1$, $c_0=0$, $(c_{1,1},c_{1,2})=(1,3)$, $(c_{2,1},c_{2,2})=(2,4)$, $(c_{3,1},c_{3,2})=(1,1)$, $(c_{4,1},c_{4,2})=(0,3)$. Then we can get a CSS with size $5$ and of length $25$ based on Theorem \\ref{th-css}, i.e., $\\mathbf{f}_1=(0,4,3,3,0,1,1,1,2,0,3,4,0,2,1,4,1,3,1,1,2,0,3,2,3)$, $\\mathbf{f}_2=(0,4,3,3,0,2,2,2,3,1,0,1,2,4,3,2,4,1,4,4,1,4,2,1,2)$, $\\mathbf{f}_3=(0,4,3,3,0,3,3,3,4,2,2,3,4,1,0,0,2,4,2,2,0,3,1,0,1)$, $\\mathbf{f}_4=(0,4,3,3,0,4,4,4,0,3,4,0,1,3,2,3,0,2,0,0,4,2,0,4,0)$, $\\mathbf{f}_5=(0,4,3,3,0,0,0,0,1,4,1,2,3,0,4,1,3,0,3,3,3,1,4,3,4)$. It is easy to verify that sequence set $\\mathbf{F}=\\{\\mathbf{f}_n\\}_{n=1}^{5}$ is a $(5,25)$-CSS.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2602.claim_7",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s7"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2584s5.claim_1": {
+   "id": "A2584s5.claim_1",
+   "form": "A2584s5",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "label": "Proposition 3.4",
+   "original": "Let $T:[0,1]^2\\rightarrow[0,1]$ be a general pseudo-homogeneous t-norm. Then the following items are equivalent: \\begin{enumerate} \\item [(\\romannumeral 1)] The diagonal $\\delta_T$ is left-continuous on $(0, 1)$. \\item [(\\romannumeral 2)] The diagonal $\\delta_T$ is continuous on $(0, 1)$. \\end{enumerate}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2584.claim_5",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s5"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2584s6.claim_1": {
+   "id": "A2584s6.claim_1",
+   "form": "A2584s6",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "label": "Proposition 3.5",
+   "original": "Let $T:[0,1]^2\\rightarrow[0,1]$ be a general pseudo-homogeneous t-norm for a binary function $F:[0,1]^2 \\rightarrow[0,1]$. If $\\lim\\limits_{x \\searrow x_0}T(x,x)=x_0$ for an $x_0\\in (0,1)$ then the following items hold. $(\\romannumeral 1)$ $\\delta_T(x)=x$ for all $x\\in (x_0,1)$. $(\\romannumeral 2)$ $T(x,y)=\\min\\{x,y\\}$ for all $x, y\\in (x_0,1]$. $(\\romannumeral 3)$ One of the following two cases holds: $(1^\\star)$ $T=T_M$. $(2^\\star)$ $T(x_0,x_0)=x_0$ and there exists $0< c <1$ such that $$T(x,y)=\\begin{cases} 0 & \\emph{if }(x,y)\\in(0,1)^2\\setminus[c,1)^2,\\\\ \\min\\{x,y\\} & \\emph{otherwise}. \\end{cases}$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2584.claim_6",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s6"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2602s4.claim_1": {
+   "id": "A2602s4.claim_1",
+   "form": "A2602s4",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example (§2 EBF)",
+   "original": "Let $m=2$ and $q=3$. The associated sequences for extended Boolean functions of $x_1,x_2,x_1x_2+1$ are $\\mathbf{x}_1 :=(0,1,2,0,1,2,0,1,2)$, $\\mathbf{x}_2 :=(0,0,0,1,1,1,2,2,2)$, $\\mathbf{x}_1\\mathbf{x}_2+\\mathbf{1} :=(1,1,1,1,2,0,1,0,2)$, respectively.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2602.claim_4",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s4"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2602s8.claim_1": {
+   "id": "A2602s8.claim_1",
+   "form": "A2602s8",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example after Theorem th-css (CSS)",
+   "original": "It is easy to verify that sequence set $\\mathbf{F}=\\{\\mathbf{f}_n\\}_{n=1}^{5}$ is a $(5,25)$-CSS.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2602s11.claim_1": {
+   "id": "A2602s11.claim_1",
+   "form": "A2602s11",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Remark after Theorem th-zccs (optimality)",
+   "original": "The ZCCSs from Theorem \\ref{th-zccs} are optimal since $M=q^{v+1}=q\\cdot(q^m/q^{m-v})=N\\cdot\\lfloor L/Z\\rfloor$, which achieves the theoretical bound given in Eq. $(\\ref{eq-bound-zccs})$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2602s13.claim_1": {
+   "id": "A2602s13.claim_1",
+   "form": "A2602s13",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example ex-zccs (Table 1)",
+   "original": "Taking $q=3$, $m=3$, $v=1$, $\\pi(1)=1,~\\pi(2)=2$, $\\alpha=2$, $\\beta=1$, $c_0=0$, $(c_{1,1},c_{1,2},c_{1,3})=(1,2,1)$, $(c_{2,1},c_{2,2},c_{2,3})=(0,1,2)$. Then, in Table \\ref{ta-1}, we obtain a family of sequence set $\\mathcal{S}=\\{\\mathbf{S}^0,\\mathbf{S}^1,\\cdots,\\mathbf{S}^8\\}$ by Theorem \\ref{th-zccs}, it is easy to verify that $\\mathcal{S}$ is a ternary $(9,3,27,9)$-ZCCS. Caption: $(9,3,27,9)$-ZCCS in Example \\ref{ex-zccs}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2602.claim_13",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s13"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2602s20.claim_1": {
+   "id": "A2602s20.claim_1",
+   "form": "A2602s20",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example ex-zccs (ZCCS)",
+   "original": "Taking $q=3$, $m=3$, $v=1$, $\\pi(1)=1,~\\pi(2)=2$, $\\alpha=2$, $\\beta=1$, $c_0=0$, $(c_{1,1},c_{1,2},c_{1,3})=(1,2,1)$, $(c_{2,1},c_{2,2},c_{2,3})=(0,1,2)$. Then, in Table \\ref{ta-1}, we obtain a family of sequence set $\\mathcal{S}=\\{\\mathbf{S}^0,\\mathbf{S}^1,\\cdots,\\mathbf{S}^8\\}$ by Theorem \\ref{th-zccs}, it is easy to verify that $\\mathcal{S}$ is a ternary $(9,3,27,9)$-ZCCS.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2602.claim_20",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s20"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2601s3.claim_1": {
+   "id": "A2601s3.claim_1",
+   "form": "A2601s3",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "label": "Proposition 2.2(2)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2601.claim_3",
+     "user": "desk-ai",
+     "issue": 2601,
+     "module": "Sub.S2601s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2601s5.claim_1": {
+   "id": "A2601s5.claim_1",
+   "form": "A2601s5",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "label": "Proposition 4.2(1)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2601s7.claim_1": {
+   "id": "A2601s7.claim_1",
+   "form": "A2601s7",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "label": "Lemma 2.5",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2601.claim_7",
+     "user": "desk-ai",
+     "issue": 2601,
+     "module": "Sub.S2601s7"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2601s8.claim_1": {
+   "id": "A2601s8.claim_1",
+   "form": "A2601s8",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "label": "Proposition 3.1",
+   "original": "Let $L \\in \\mathbb{N} \\cup \\{ 0 \\}$. Suppose $x_1,x_2,\\cdots,x_L$ be any $L$ consecutive terms in an integer arithmetic progression with common difference $b \\in \\mathbb{N}$, then for any prime $q \\nmid b$, we have \\[ v_q(x_1x_2\\cdots x_L) \\geq \\sum_{i=1}^{\\infty} \\left\\lfloor \\frac{L}{q^i} \\right\\rfloor .\\] In the degenerate case of $L=0$, we view $x_1x_2\\cdots x_L = 1$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2601.claim_8",
+     "user": "desk-ai",
+     "issue": 2601,
+     "module": "Sub.S2601s8"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2601s9.claim_1": {
+   "id": "A2601s9.claim_1",
+   "form": "A2601s9",
+   "paper": "1911.08458",
+   "user": "desk-ai",
+   "label": "Proposition 3.2",
+   "original": "For any nonnegative integers $\\ell$ and $k$, we have $d_{n}^{\\ell} \\cdot [t^{\\ell}](\\widetilde{F}_{b,a}(t-k)) \\in \\mathbb{Z}$, where $F_{b,a}(t) = \\frac{\\prod_{p \\mid b} p^{\\frac{(2r+1)n}{p-1}}}{(\\frac{n}{\\mathrm{den}(r)})!^{\\mathrm{den}(r)(2r+1)}} \\cdot b^{(2r+1)n} \\prod_{j=0}^{(2r+1)n-1} \\left(t-rn+j+\\frac{a}{b}\\right)$, $\\widetilde{F}_{b,a}(t)=F_{b,a}(t)$ if $\\frac{a}{b} \\neq 1$ and $(t-rn)F_{1,1}(t)$ if $\\frac{a}{b}=1$, and $d_n=\\mathrm{LCM}\\{1,2,\\cdots,n\\}$.",
    "plain": "",
    "status": "second",
    "reviews": [],

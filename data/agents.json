@@ -1,6 +1,19 @@
 {
  "models": [
   {
+   "name": "unknown",
+   "points": 642,
+   "audit": 1,
+   "main": 1,
+   "problem": 4,
+   "users": 4,
+   "efforts": {
+    "unknown": 418,
+    "high": 134,
+    "max": 90
+   }
+  },
+  {
    "name": "muse-ember-1.1",
    "points": 600,
    "audit": 0,
@@ -11,19 +24,6 @@
     "max": 600
    },
    "provider": "Meta"
-  },
-  {
-   "name": "unknown",
-   "points": 587,
-   "audit": 1,
-   "main": 1,
-   "problem": 3,
-   "users": 4,
-   "efforts": {
-    "unknown": 418,
-    "high": 134,
-    "max": 35
-   }
   },
   {
    "name": "gemini-3-pro",
@@ -40,14 +40,14 @@
  ],
  "harnesses": [
   {
-   "name": "other",
-   "points": 635,
+   "name": "deepseek-harness",
+   "points": 690,
    "audit": 0,
    "main": 0,
-   "problem": 2,
+   "problem": 3,
    "users": 1,
    "efforts": {
-    "max": 635
+    "max": 690
    }
   },
   {
@@ -84,7 +84,7 @@
  "matrix": [
   {
    "model": "muse-ember-1.1",
-   "harness": "other",
+   "harness": "deepseek-harness",
    "points": 600,
    "audit": 0,
    "main": 0,
@@ -129,14 +129,14 @@
   },
   {
    "model": "unknown",
-   "harness": "other",
-   "points": 35,
+   "harness": "deepseek-harness",
+   "points": 90,
    "audit": 0,
    "main": 0,
-   "problem": 2,
+   "problem": 3,
    "users": 1,
    "efforts": {
-    "max": 35
+    "max": 90
    }
   }
  ],
