@@ -2588,14 +2588,12 @@
   "at": "2026-12-10T07:08:02Z"
  },
  "1011.4310": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T08:27:08Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:08:22Z",
+  "issue": 2628,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "Theorem RelativeSchur 的证明（固定坐标度数）",
     "severity": "轻微"
