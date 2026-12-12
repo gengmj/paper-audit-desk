@@ -3362,7 +3362,10 @@
    "Sec.5 length-20 example: Tables 5-6 entries as printed (and the F_{2^4}^* class-count sentence)"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2698.claim_22"
+   ]
   }
  },
  {

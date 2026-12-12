@@ -21807,9 +21807,50 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2698": {
+   "id": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "issue": 2698,
+   "at": "2026-12-12T23:26:30Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Definition 3.1 (n-isometry)",
+     "why": "定义本身已作为 IsomN 谓词（商环代数同构加 Hamming 距离保持）编码于 claim_1-5 与 claim_13 中，不单独作 claim。"
+    },
+    {
+     "label": "Remark 2.2 (irr-trinomial)",
+     "why": "Blake 的 X^{2^t}+1 三项式不可约分解及 H_i 递归集（元素 ((h+-1)/2)^{(q+1)/4} 在 F_q 中的幂运算与集合递归）在 Mathlib 中无对应定义与定理（原文系引用 [Blake] Theorem 1），无法在不引用未证外部结论下忠实形式化。"
+    },
+    {
+     "label": "Remark 2.3 (irr-binomial)",
+     "why": "Serret 一般二项式 X^n-a 不可约判据（含偶数 n 与条件 (ii) 若 4|n 则 4|(q-1)）在 Mathlib 中只有奇数 n 版本（irreducible_X_pow_sub_C_iff_forall_prime_of_odd）与奇素数幂版本，偶数情形在 Mathlib 的 KummerExtension 中标记为 TODO，无法完整形式化并证明该 iff 陈述。(ii.b) 用到的奇 ell 与 t-j=1 情形已由 claim_16 用 Mathlib 定理覆盖。"
+    },
+    {
+     "label": "Theorem 4.1 (ii.a)",
+     "why": "(ii.a) 三项式分解式 X^{2^tp^s}-lambda=(-lambda)*prod_{h in H_t}(a^{2^{t-b+1}}X^{2^{t-b+1}}-2a^{2^{t-b}}hX^{2^{t-b}}+(-1)^c)^{p^s} 及其因子不可约性依赖 Remark 2.2 的 Blake 分解与 H_t 递归集，Mathlib 无 Blake 定理，不作 claim。"
+    },
+    {
+     "label": "Remark 4.2 (generator), case (ii.a)",
+     "why": "Remark generator 的 (ii.a) 生成元三项式形式同依赖 Blake 分解（H_t 与 (irr-2-decomposition)），不作 claim；其情形 (i) 见 claim_9、情形 (ii.b) 见 claim_18。"
+    },
+    {
+     "label": "Section 5 Examples 5.1-5.2 and Table 4 of Example 5.3",
+     "why": "逐行列出全部生成多项式与 size 的 GAP 枚举表（F_{2^4} 长度 6 表 1-2、F_{5^2} 长度 175 表 3、长度 20 表 4，共数十行），行本身不是编号结论命题；其中错误行（长度 20 例的表 5-6 错误行与 F_{2^4}^* 类数句）已由 claim_22、claim_23 照印刷版证伪，其余各行经 Python 复算（verify.py 的指数算术核对）无误，不另作 claim。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -87832,6 +87873,572 @@
     "at": "2026-12-12T23:11:50Z",
     "module": "Audit.A2697",
     "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_1": {
+   "id": "A2698.claim_1",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 3.2 (n-isometry), as printed",
+   "original": "For any $\\lambda,\\mu\\in F_q^*$, the following three statements are equivalent: (i) $\\lambda\\cong_n\\mu$; (ii) $\\langle\\lambda,\\xi^n\\rangle=\\langle\\mu,\\xi^n\\rangle$; (iii) there is a positive integer $k<n$ with $\\gcd(k,n)=1$ and $a\\in F_q^*$ such that $a^n\\lambda=\\mu^k$ and the map $\\varphi_a:f(X)\\mapsto f(aX)$ is an isometry. In particular, the number of $n$-isometry classes of $F_q^*$ is equal to the number of positive divisors of $\\gcd(n,q-1)$.",
+   "plain": "照印刷版写（(iii) 要求正整数 k<n，未改）。证伪：n=1 时不存在 1<=k<1，(iii) 为假；而 (i)(ii) 对任意域中任意 lambda=mu（如 ZMod 2 上 lambda=mu=1）成立，故三者等价不成立。类数结论在 claim_5 单独列出。Xi 为生成 F_q^* 的本原 (q-1) 次根，IsomN 为原文 Definition 的 n-等距谓词。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_2": {
+   "id": "A2698.claim_2",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 3.2 (n-isometry), (ii) implies (iii) intended",
+   "original": "(ii) $\\langle\\lambda,\\xi^n\\rangle=\\langle\\mu,\\xi^n\\rangle$ implies (iii) with $k$ coprime to $n$, $a^n\\lambda=\\mu^k$ and $\\varphi_a$ an isometry.",
+   "plain": "本意版 (iii')：k 只要求 0<k 且 gcd(k,n)=1（去掉 k<n 的印刷限制，见 claim_1）。证明：循环群中用离散对数由 (ii) 得 k'（gcd(k',d)=1，d=gcd(n,q-1)，k'b=a (mod d)），再由 ZMod 单位提升提升到模 n 的 k，最后构造 f 到 f(aX) 的商环同构并证明其保 Hamming 权（系数乘 a^i 不变零式）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_3": {
+   "id": "A2698.claim_3",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 3.2 (n-isometry), (iii) implies (i) intended",
+   "original": "(iii) implies (i) $\\lambda\\cong_n\\mu$.",
+   "plain": "本意版 (iii') 蕴含 (i)：由 a,k 经 Bezout 取 J（0<=J<n，Jk=1+nt）与标量 s=a^J*mu^{-t}（满足 s^n*lambda^J=mu），构造 X 到 sX^J 型的商环同构并证明保 Hamming 权（单项式指数 J*i mod n 互异用了 gcd(J,n)=1）；n=1 时单独处理（两个商代数同构于 F）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_4": {
+   "id": "A2698.claim_4",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 3.2 (n-isometry), (i) implies (ii)",
+   "original": "(i) $\\lambda\\cong_n\\mu$ implies (ii) $\\langle\\lambda,\\xi^n\\rangle=\\langle\\mu,\\xi^n\\rangle$.",
+   "plain": "等距蕴含子群相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在原文第一步的提升：保 Hamming 距离的 phi 把 X 映到重量 1 元 bX^j，再由 phi(X^i)=b^i X^{ji} 的线性无关性推出指数 ji mod n 互异从而 gcd(j,n)=1。Lean 中商环代表元的唯一性与 Hamming 权已建立（repOf/hamW），但单项式线性无关到指数互异一段未拼通。Python 有限域暴算（verify2.py：F4 的 n<=4、F9 的 n<=3、F8 的 n<=3 共 375 例）逐例核对 (i)(ii)(iii') 三者一致，未发现反例。"
+  },
+  "A2698.claim_5": {
+   "id": "A2698.claim_5",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 3.2 (n-isometry), class count",
+   "original": "the number of $n$-isometry classes of $F_q^*$ is equal to the number of positive divisors of $\\gcd(n,q-1)$.",
+   "plain": "n-等距类（按 IsomN 等价关系）的个数等于 gcd(n,q-1) 的正约数个数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 claim_4 的 (i)=>(ii) 把计数化为循环群的包含子群计数（商群 F_q^*/<xi^d> 的子群个数），该方向未拼通故计数未拼通。Python 暴算（verify2.py 同上 375 例）显示 (i) 与 (ii) 一致，类数与约数个数相符，未发现反例。"
+  },
+  "A2698.claim_6": {
+   "id": "A2698.claim_6",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 3.4 (thm-cyclic), existence direction",
+   "original": "The $\\lambda$-constacyclic codes of length $n$ are isometric to the cyclic codes of length $n$ if and only if $a^n\\lambda=1$ for an element $a\\in F_q^*$; further, in that case the map $\\varphi_a:f(X)\\mapsto f(aX)$ is an isometry.",
+   "plain": "存在方向：若有 a 使 a^n*lambda=1，则 f 到 f(aX) 的商环同构保距，从而 lambda 与 1 n-等距。反方向在 claim_7 单独列出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_7": {
+   "id": "A2698.claim_7",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 3.4 (thm-cyclic), converse direction",
+   "original": "If the $\\lambda$-constacyclic codes of length $n$ are isometric to the cyclic codes, then $a^n\\lambda=1$ for some $a\\in F_q^*$.",
+   "plain": "反方向：lambda 与 1 等距则 lambda 是 n 次幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 claim_4 的 (i)=>(ii)（由等距得 lambda 属于 <xi^n>，从而 lambda=w^n，取 a=w^{-1}），该方向未拼通。Python 暴算（verify2.py 同上）无反例。"
+  },
+  "A2698.claim_8": {
+   "id": "A2698.claim_8",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 3.4 (thm-cyclic), factorization identity",
+   "original": "$X^n-\\lambda = \\lambda\\cdot M_{\\eta^{r_1}}(aX)^{p^s}\\cdots M_{\\eta^{r_\\rho}}(aX)^{p^s}$ is an irreducible factorization, where $n=n'p^s$, $p\\nmid n'$, and the $M_{\\eta^i}$ are defined in (irr-decomposition).",
+   "plain": "给定 (irr-decomposition) 的分解假设 X^{n'}-1=prod_{g in M} g 后，恒等式 X^{n'p^s}-lambda=lambda*prod_{g in M}(g(aX))^{p^s} 由 (aX)^{n'p^s} 的 Frobenius 展开与 a^{n'p^s}*lambda=1 得到。分解本身见 claim_21；不可约性由生成元条 claim_9 的假设给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_9": {
+   "id": "A2698.claim_9",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 3.4 (thm-cyclic), generator form",
+   "original": "any $\\lambda$-constacyclic code $C$ has a polynomial generator as $\\prod_{i=1}^{\\rho} M_{\\eta^{r_i}}(aX)^{e_i}$, $0\\le e_i\\le p^s$.",
+   "plain": "在 claim_8 的分解假设下、且各 M 单模不可约时：任一单模生成多项式 g 整除 X^{n'p^s}-lambda 蕴含 g=C(c)*prod_{g in M}(g(aX))^{e_g}（0<=e_g<=p^s，c 为非零标量；生成多项式在原文中只定到相差一个单位，故保留标量 c）。由 F[X] 的 normalizedFactors 唯一分解得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_10": {
+   "id": "A2698.claim_10",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 3.5 (cor3-1)",
+   "original": "If $n$ is a positive integer coprime to $q-1$, then there is only one $n$-isometry class in $F_q^*$; in particular, for any $\\lambda\\in F_q^*$ the $\\lambda$-constacyclic codes of length $n$ are isometric to the cyclic codes, i.e. $a^n\\lambda=1$ for an $a\\in F_q^*$.",
+   "plain": "gcd(n,q-1)=1 时 a 到 a^n 在 F^* 上满射（Bezout），故每个 lambda 有 a^n*lambda=1 且与循环码等距；任意两个 lambda 经 1 传递等距，只有一类。原文引用的 (cyclic-isometry) 等式见 claim_6、claim_8、claim_9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_11": {
+   "id": "A2698.claim_11",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 3.7 (cor4-2)",
+   "original": "For any $\\lambda\\in F_q^*$ the $\\lambda$-constacyclic codes of length $p^s$ are isometric to the cyclic codes of length $p^s$; in particular, there is an $a\\in F_q^*$ such that $a^{p^s}\\lambda=1$ and $X^{p^s}-\\lambda=\\lambda(aX-1)^{p^s}$ is an irreducible factorization in $F_q[X]$; in particular, any $\\lambda$-constacyclic code $C$ of length $p^s$ has a polynomial generator $(X-a^{-1})^i$ with $0\\le i\\le p^s$.",
+   "plain": "长度 p^s 时 gcd(p^s,q-1)=1 同上得 a；由特征 p 的 Frobenius 展开 X^{p^s}-lambda=(X-a^{-1})^{p^s}（因 lambda*a^{p^s}=1）；该一次因子幂的单模约式必为 (X-a^{-1})^i。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_12": {
+   "id": "A2698.claim_12",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Remark 3.6 (rem1), negacyclic case",
+   "original": "Taking $\\lambda=-1$, Corollary 3.7 implies that negacyclic codes of length $p^s$ are isometric to cyclic codes of length $p^s$.",
+   "plain": "取 lambda=-1 时由 claim_11 得到 -1 与 1 在长度 p^s 下 n-等距。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_13": {
+   "id": "A2698.claim_13",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 4.1 (thm4-1), isometry class index",
+   "original": "for any $\\lambda\\in F_q^*$ there is an index $j$ with $0\\le j\\le v$ such that $\\lambda\\cong_{\\ell^tp^s}\\zeta^{\\ell^j}$ (with $v=\\min\\{t,u\\}$, $\\ell^u\\Vert(q-1)$, $\\zeta=\\xi^{(q-1)/\\ell^u}$), and exactly one such $j$.",
+   "plain": "每个 lambda 恰好与 zeta 的某个 le 次幂 zeta^{le^j}（0<=j<=v）在长度 le^t p^s 下等距。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "群层面（(ii) 关系）由商群 F_q^*/<xi^{le^v}> 的循环子群对应可得存在唯一性，但 IsomN 版本依赖 claim_4 的 (i)=>(ii)（把类与群子群对应），未拼通。Python 暴算（verify2.py 同上）显示小情形 (i) 与 (ii) 一致，未发现反例。"
+  },
+  "A2698.claim_14": {
+   "id": "A2698.claim_14",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 4.1 (thm4-1) (i), case j=v",
+   "original": "(i) $j=v$, then $\\lambda\\cong_{\\ell^tp^s}1$, $a^{\\ell^tp^s}\\lambda=1$ for an $a\\in F_q^*$ and $X^{\\ell^tp^s}-\\lambda=\\lambda\\cdot\\prod_{i=1}^{\\rho}M_{\\eta^{r_i}}(aX)^{p^s}$ with the $M$'s defined in (lp-irr-decomp).",
+   "plain": "以群条件 <lambda,xi^n>=<zeta^{le^v},xi^n>（n=le^t p^s）为 j=v 情形：zeta^{le^v} 属于 <xi^n>=<xi^{le^v}>（此处 gcd(n,q-1)=le^v），故 lambda 属于 <xi^n>，得 a^n*lambda=1；因子恒等式由 claim_8 的缩放论证（给定 (lp-irr-decomp) 分解假设 X^{le^t}-1=prod_{g in M} g）得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_15": {
+   "id": "A2698.claim_15",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 4.1 (thm4-1) (ii.b), factorization identity",
+   "original": "(ii) $0\\le j\\le v-1$, then $a^{\\ell^tp^s}\\lambda=\\zeta^{k\\ell^j}$ for $a\\in F_q^*$ and $k$ coprime to $\\ell^tp^s$; (ii.b) otherwise $X^{\\ell^tp^s}-\\lambda=\\prod_{i=0}^{\\ell^j-1}(X^{\\ell^{t-j}}-a^{-\\ell^{t-j}}\\zeta^{i\\ell^{u-j}+kp^{m-s'}})^{p^s}$ with all factors irreducible.",
+   "plain": "恒等式部分（不含不可约性，见 claim_16/17）：先证 X^{le^t p^s}-zeta^{k le^j} 的乘积形式（以 zeta^{le^{u-j}} 为 le^j 次本原根用 X^{le^j}-1 的根乘积，代入 X^{le^{t-j}} 后取 p^s 次幂；用到 zeta^{k p^{m-s'}p^s}=zeta^k，因 le^u | p^m-1 | p^{m-s'+s}-1），再代 X 到 aX 并消去标量 a^{le^t p^s}。Python 复算（verify3.py）5 组参数下恒等式成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_16": {
+   "id": "A2698.claim_16",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 4.1 (thm4-1) (ii.b), irreducibility for odd ell or t-j=1",
+   "original": "the factors $X^{\\ell^{t-j}}-a^{-\\ell^{t-j}}\\zeta^{i\\ell^{u-j}+kp^{m-s'}}$ in (ii.b) are irreducible over $F_q$.",
+   "plain": "限制情形（ell 为奇素数，或 t-j=1）：由 Mathlib 的 Kummer 二项式定理（irreducible_X_pow_sub_C_of_prime_pow_of_ne_two / 素数情形 _of_prime）加预备事实 beta 不是 ell 次幂。该事实由对 beta^{le^{u-1}} 的阶论证得到：若 beta=b^le，则 (zeta^{le^{u-1}})^e 是 le^u 次幂，从而某个单位元的阶恰为 le^{u+1} 并整除 q-1，与 u 的极大性矛盾（用到 e=i*le^{u-j}+k p^{m-s'} 与 le 互素：le 不整除 k（k 与 le^t p^s 互素）且 le 不整除 p）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_17": {
+   "id": "A2698.claim_17",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 4.1 (thm4-1) (ii.b), irreducibility in general",
+   "original": "the factors $X^{\\ell^{t-j}}-a^{-\\ell^{t-j}}\\zeta^{i\\ell^{u-j}+kp^{m-s'}}$ in (ii.b) are irreducible over $F_q$.",
+   "plain": "完整情形的不可约性（不限 ell 为奇或 t-j=1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "ell 为奇情形已由 claim_16 用 Mathlib Kummer 定理覆盖；ell=2 且 t-j>=2 时需 Serret 二项式判据的偶数指数情形，Mathlib KummerExtension 中明确标为 TODO（generalize to even n / p=2），该情形未拼通。Python 对小参数复算了 Serret 条件 (i)(ii)（verify3.py 同组参数），未发现反例。"
+  },
+  "A2698.claim_18": {
+   "id": "A2698.claim_18",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Theorem 4.1 (thm4-1) (ii.b), generator form",
+   "original": "in case (ii.b), otherwise, $g(X)=\\prod_{i=0}^{\\ell^j-1}(X^{\\ell^{t-j}}-a^{-\\ell^{t-j}}\\zeta^{i\\ell^{u-j}+kp^{m-s'}})^{e_i}$ (Remark generator).",
+   "plain": "在因子不可约假设（claim_16/17 的结论）下：由 claim_15 的恒等式与 F[X] 唯一分解，各因子互不相同（beta_i 的指数模 le^u 互异：i*le^{u-j} 模 le^u 决定 i 模 le^j），故任一单模生成多项式为各因子之幂的乘积，指数不超过 p^s。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_19": {
+   "id": "A2698.claim_19",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 4.3 (t=v=1 case)",
+   "original": "Either $\\lambda\\in\\langle\\xi^\\ell\\rangle$, $a^{\\ell p^s}\\lambda=1$ and $C=\\langle\\prod_{i=0}^{\\ell-1}(X-a^{-1}\\zeta^{i\\ell^{u-1}})^{e_i}\\rangle$, $0\\le e_i\\le p^s$; or $\\lambda\\notin\\langle\\xi^\\ell\\rangle$, $a^{\\ell p^s}\\lambda=\\zeta^k$ with $k$ coprime to $\\ell p^s$ and $C=\\langle(X^\\ell-a^{-\\ell}\\zeta^{kp^{m-s'}})^e\\rangle$, $0\\le e\\le p^s$.",
+   "plain": "情形一 lambda 属于 <xi^le>=<xi^{le p^s}>（gcd(le p^s,q-1)=le）时得 a 且一次因子互异（zeta^{le^{u-1}} 为 le 次本原根的各次幂），生成元为其幂积；情形二 lambda 不属于时两个相关子群都等于全群（商阶为素数 le，两边严格包含 <xi^n>），由 claim_2 得 a,k，再由 claim_15（j=0）与 claim_16（t-j=1）得单因子幂形式。原文情形一的 a in F_q 按 a^{le p^s}lambda=1 强制 a 不为零读作 F_q^*。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_20": {
+   "id": "A2698.claim_20",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Corollary 4.4 (ell=2 case)",
+   "original": "Either $\\lambda\\in\\langle\\xi^2\\rangle$, $a^{2p^s}\\lambda=1$ and $C=\\langle(X-a^{-1})^{e_0}(X+a^{-1})^{e_1}\\rangle$; or $\\lambda\\notin\\langle\\xi^2\\rangle$, $a^{2p^s}\\lambda=\\zeta^k$ and $C=\\langle(X^2-a^{-2}\\zeta^{kp^{m-s'}})^e\\rangle$.",
+   "plain": "claim_19 在 ell=2 时的特化：zeta^{2^{u-1}} 是 2 阶元即 -1（平方为 1 且不等于 1，由阶 2^u），故一次因子为 X-a^{-1} 与 X+a^{-1}。原文 a in F_q 同理由 a^{2p^s}lambda=1 强制非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_21": {
+   "id": "A2698.claim_21",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Remark 2.1 (irr-cyclic), irreducible decomposition of X^n-1",
+   "original": "$X^n-1=(X^{n'}-1)^{p^s}=M_{\\eta^{r_1}}(X)^{p^s}\\cdots M_{\\eta^{r_\\rho}}(X)^{p^s}$ is the irreducible decomposition of $X^n-1$ in $F_q[X]$, where $n=n'p^s$, $p\\nmid n'$, $M_{\\eta^{r_i}}(X)=\\prod_{j\\in C_{r_i}}(X-\\eta^j)$ for $q$-cyclotomic cosets $C_r$ modulo $n'$, all being irreducible in $F_q[X]$.",
+   "plain": "按极小多项式编码：E 为 F 的扩张，eta 为 E 中本原 n' 次根，R 为 ZMod n' 上 q-分圆陪集（j 到 r*q^j）的不交全覆盖代表元族；结论为各 minpoly F (eta^{r.val}) 在 F[X] 上不可约且乘积给出 X^{n'p^s}-1 的分解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 minpoly 的根集等于 Frobenius 轨道即 q-分圆陪集这一对应：需在 Lean 中拼装有限域扩张的 Galois 群由 Frobenius 生成、minpoly 在扩张中分裂且根集为轨道这一整套理论（Mathlib 有 minpoly 与有限域 Galois 理论，但该对应未拼通）；E[X] 中的乘积恒等式部分可由陪集划分得到，下降到 F_q[X] 与不可约性未完成。"
+  },
+  "A2698.claim_22": {
+   "id": "A2698.claim_22",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Section 5, length-20 example: Tables 5-6 entries as printed",
+   "original": "Consider all constacyclic codes of length $20=2^2\\cdot5$ over $F_{5^2}$. The polynomial generators of constacyclic codes are given in Table 4-6. (Table 5, row $\\lambda=\\xi^5$: $\\langle(X^4-\\xi^5)^j\\rangle$; Table 6, rows $\\lambda=\\xi^{18},\\xi^{22}$: $\\langle(X^2-\\xi^{18})^{j_0}(X^2+\\xi^{18})^{j_1}\\rangle$, $\\langle(X^2-\\xi^{11})^{j_0}(X^2+\\xi^{11})^{j_1}\\rangle$.)",
+   "plain": "照印刷版：断言 Table 5 中 lambda=xi^5、xi^13 两行与 Table 6 全部六行所列生成多项式均整除 X^{20}-lambda。证伪取第一行：(X^4-xi^5) 若整除 X^20-xi^5 又整除 (X^4)^5-(xi^5)^5=X^20-xi（因 xi 为 24 阶元，(xi^5)^5=xi^25=xi），则整除常数 xi^5-xi，其次数 4 大于 0 矛盾。Python 复算（verify.py）另发现 Table 5 的 lambda=xi^13 行（常数应为 xi^17 而非 xi^14）与 Table 6 的 lambda=xi^18、xi^22 两行有误，其余各行及 Table 4 无误——本条证伪取第一行即可。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "refute_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2698.claim_23": {
+   "id": "A2698.claim_23",
+   "form": "A2698",
+   "paper": "1301.0369",
+   "user": "ff66ccff",
+   "label": "Section 5, length-20 example: class-count sentence as printed",
+   "original": "By Theorem 4.1, the number of the $20$-isometry classes of $F_{2^4}^*$ is $3$.",
+   "plain": "照印刷版：断言 F_{2^4}^*（16 元域乘法群）在长度 20 下有恰好 3 个等距类。证伪：任一 lambda 都与 1 或与生成元 xi 等距（由 (ii)=>(iii')=>(i) 与子群阶数分类：包含 <xi^5> 的中间子群阶只能为 3 或 15），故类数至多 2，与恰好 3 类（两两不等距的三代表元全覆盖）矛盾。此句域应为 F_{5^2}（其类数为 3）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2698,
+    "at": "2026-12-12T23:26:30Z",
+    "module": "Audit.A2698",
+    "name": "refute_claim_23",
     "agent": {
      "model": "unknown",
      "harness": "deepseek-harness",
