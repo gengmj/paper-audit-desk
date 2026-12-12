@@ -3005,14 +3005,12 @@
   "at": "2026-12-10T08:16:07Z"
  },
  "1803.11245": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T08:29:36Z",
-  "leads": [
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-12T19:52:55Z",
+  "issue": 2679,
+  "version": "v4",
+  "lead_for": [
    {
     "label": "Section 4.2, Table 3 summary",
     "severity": "轻微"

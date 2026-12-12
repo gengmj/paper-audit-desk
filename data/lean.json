@@ -21060,6 +21060,22 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2678": {
+   "id": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "issue": 2678,
+   "at": "2026-12-12T19:52:22Z",
+   "version": "v4",
+   "skipped": [],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -80507,6 +80523,858 @@
      "effort": "xhigh"
     }
    }
+  },
+  "A2678.claim_8": {
+   "id": "A2678.claim_8",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 2, Conjecture 1.2, ksintro.tex L29–43, conj:weaver",
+   "original": "\\begin{conjecture}[$KS_{2}$]\\label{conj:weaver}\nThere exist universal constants $\\eta   \\geq 2$ and $\\theta  > 0$ so that the following holds.\nLet $w_{1}, \\dots , w_{m} \\in \\Complex{d}$ satisfy $\\norm{w_{i}} \\leq 1$ for all $i$\n  and suppose\n\\begin{equation}\\label{eqn:weaverCond}\n  \\sum_{i=1}^m \\abs{\\langle u, w_{i} \\rangle}^{2} = \\eta \n\\end{equation}\nfor every unit vector $u \\in \\Complex{d}$. \nThen there exists a partition $S_{1}, S_{2}$ of $\\setof{1, \\dots , m}$\n  so that\n\\begin{equation}\\label{eqn:weaverNeed}\n  \\sum_{i \\in S_{j}} \\abs{\\langle u, w_{i} \\rangle}^{2} \\leq  \\eta  - \\theta  ,\n\\end{equation}\nfor every unit vector $u \\in \\Complex{d}$ and each $j \\in \\setof{1,2}$.\n\\end{conjecture}",
+   "plain": "存在普适 η≥2、θ>0 使任意满足等距条件的有界复框架有一个二分，同时控制每组对所有单位向量的平方内积和 frame 取共轭内积的模方；Fin 2 分两组",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "一维重复基可分，一般情形尚缺推论1.5以及缩放后的算子界。"
+  },
+  "A2678.claim_9": {
+   "id": "A2678.claim_9",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 2, Conjecture 1.3, ksintro.tex L48–52, conj:paving",
+   "original": "\\begin{conjecture}[Anderson Paving]\\label{conj:paving} For every $\\epsilon>0$ there is an\n$r\\in\\mathbb{N}$ such that for every $n\\times n$ self-adjoint complex matrix $T$ with zero\ndiagonal, there are diagonal projections $P_1,\\ldots,P_r$ with $\\sum_{i=1}^r P_i=I$ such that\n$$ \\|P_iTP_i\\|\\le \\epsilon\\|T\\|\\qquad\\textrm{for $i=1,\\ldots,r$}.$$\n\\end{conjecture}",
+   "plain": "对每个正 ε 有统一自然数 r，所有维数的自伴零对角阵均可铺砌 坐标着色给对角投影，对任意非负算子范数上界施加压缩不等式等价于取最小上界",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。"
+  },
+  "A2678.claim_6": {
+   "id": "A2678.claim_6",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 3, Theorem 1.4, ksintro.tex L67–81, thm:general",
+   "original": "\\begin{theorem}\\label{thm:general}\nIf $\\epsilon > 0$ and\n  $v_1, \\dots, v_m$ are independent random vectors in $\\C^d$ with finite support such that \n\\begin{equation}\\label{eqn:mainSum}\n\\sum_{i=1}^m \\expec{}{v_{i} v_{i}^{*}} = I_d,\n\\end{equation}\nand\n\\begin{equation}\\label{eqn:mainTrace}\n\\expec{}{ \\norm{v_{i}}^{2}} \\leq \\epsilon, \\text{for all $i$,}\n\\end{equation}\nthen \n\\[\n\\prob{}{ \\norm{\\sum_{i=1}^m v_i v_i^{*}} \\leq (1 + \\sqrt{\\epsilon})^2 } > 0\n\\]\n\\end{theorem}",
+   "plain": "任意有限支撑独立复向量，若期望外积和为 I 且各个期望平方范数至多正 ε，则存在支撑元组使外积和的算子范数至多 (1+√ε)²。 复标量加权外积，坐标 normSq 求和",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。"
+  },
+  "A2678.claim_5": {
+   "id": "A2678.claim_5",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 3, Corollary 1.5, ksintro.tex L92–103, cor:partition",
+   "original": "\\begin{corollary}\\label{cor:partition}\nLet $r$ be a positive integer and let $u_1, \\dots, u_m \\in \\C^d$ be vectors such that \n$$\\sum_{i=1}^m u_iu_i^*=I,$$\nand\n$\\norm{u_i}^2 \\leq \\delta$ for all $i$.\nThen there exists a partition $\\{ S_1, \\dots S_r \\}$ of $[m]$ such that \n\\begin{equation}\\label{eqn:weaverStrong}\n\\norm{ \\sum_{i \\in S_j} {u_i} {u_i}^{*}} \\leq\n\\left(\\frac{1}{\\sqrt{r}}+\\sqrt{\\delta}\\right)^{2}\\qquad\\textrm{for\n$j=1,\\ldots,r$}.\n\\end{equation}\n\\end{corollary}",
+   "plain": "对正维紧框架，任取正整数 r 和统一平方范数界 δ，存在 r 色分组，使每组外积之和的算子范数不超过 (1/√r+√δ)²。 outerM 按复共轭，纤维互斥并覆盖全体",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。"
+  },
+  "A2678.claim_10": {
+   "id": "A2678.claim_10",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 5, Lemma 3.2, kspreliminaries.tex L55–66, lem:interlacing",
+   "original": "\\begin{lemma}\\label{lem:interlacing}\nLet $f_{1}, \\dotsc , f_{k}$ be polynomials of the same degree that are real-rooted and have positive leading coefficients.\nDefine\n\\[\n  f_{\\emptyset} = \\sum_{i=1}^{k} f_{i}.\n\\]\nIf $f_{1}, \\dotsc , f_{k}$ have a common interlacing,\n  then\n\n  there exists an $i$ so that the largest root of $f_{i}$ is at most the largest root of\n  $f_{\\emptyset}$.\n\\end{lemma}",
+   "plain": "非空同次正首项实根多项式族有共同交错时某成员最大根不超过和的最大根 factored 是全复平面因式分解，common 为单一有序根列逐项夹在相邻根之间。从各多项式中选择最大根最小者，利用公共交错和介值定理得到和多项式的实根，再在紧区间取最大根。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_11": {
+   "id": "A2678.claim_11",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 6, Theorem 3.4, kspreliminaries.tex L101–108, thm:interlacing",
+   "original": "\\begin{theorem}\\label{thm:interlacing}\nLet $S_{1}, \\dots , S_{m}$\n  be finite sets and let\n $\\setof{f_{s_{1}, \\dots , s_{m}} }$ be an interlacing family of polynomials.\nThen, there exists some $s_{1},\\dots , s_{m} \\in S_{1} \\times \\dots \\times S_{m}$\n  so that the largest root of\n  $f_{s_{1}, \\dots , s_{m}}$ is at most the largest root of $f_{\\emptyset}$.\n\\end{theorem}",
+   "plain": "对任意有限非空各层选择集和交错族，存在一条叶路径，其最大根不超过总和最大根 任意有限选择集可编号；固定前缀求后缀总和，s 遍历全部路径表示每一前缀。按前缀长度递减归纳。对子树应用 3.2，按下个坐标分解父结点总和，再用最大根比较的传递性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_12": {
+   "id": "A2678.claim_12",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 6, Lemma 3.5, kspreliminaries.tex L135–140, lem:Fisk",
+   "original": "\\begin{lemma}\\label{lem:Fisk}\nLet $f_1,\\ldots, f_k$ be (univariate) polynomials of the same degree with\npositive leading coefficients. Then $f_1,\\ldots, f_k$ have a common interlacing if\nand only if $\\sum_{i=1}^k\\lambda_i f_i$ is real rooted for all convex\ncombinations $\\lambda_i\\ge 0, \\sum_{i=1}^k\\lambda_i=1$.\n\\end{lemma}",
+   "plain": "同正次数实多项式正首项时共同交错当且仅当所有凸组合均实根 有序带重数全分解，组合首项为正故保留次数",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺从所有线段组合的实根性构造同时交错列的逆向定理。"
+  },
+  "A2678.claim_1": {
+   "id": "A2678.claim_1",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 7, Proposition 3.6, kspreliminaries.tex L154–161, pro:BBdet [v4 §3.2 nonvanishing definition, distinct from 2015 edition]",
+   "original": "\\begin{proposition}\\label{pro:BBdet}\nIf $A_{1}, \\dots , A_{m}$\n  are positive semidefinite Hermitian matrices, then the polynomial\n\\[\n  \\mydet{\\sum_{i} z_{i} A_{i}}\n\\]\nis real stable.\n\\end{proposition}",
+   "plain": "对任意复 Hermitian 半正定矩阵族，行列式多项式具有实系数，并在所有变量虚部严格为正时非零。使用第 7 页 v4 定义。一阶零矩阵产生恒零多项式。正式版容许恒零，另行验证该例符合新版约定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_13": {
+   "id": "A2678.claim_13",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 7, Theorem 3.7, kspreliminaries.tex L173–181, thm:marden",
+   "original": "\\begin{theorem}\\label{thm:marden}\nIf all the zeros of a degree $d$ polynomial $q (z)$ lie in a (closed) circular region $A$,\n  then for $\\lambda \\in \\Complex{}$, all the zeros of\n\\[\n  q (z) - \\lambda q' (z)\n\\]\nlie in the convex region swept out by translating $A$ in the magnitude and direction\n  of the vector $d \\lambda$.\n\\end{theorem}",
+   "plain": "非零复多项式的所有零点在闭圆域时，对每个复参数变换后零点在沿次数倍参数平移扫过的凸域 取平移并集的凸包；闭外域的凸包为全平面，需核对原引文对该情形的约定。带重数枚举所有根。由对数导数与倒距离平方权重给出平移后根的凸组合，利用 Cauchy–Schwarz 将平移参数控制在闭区间。原根和非常数情形分开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_14": {
+   "id": "A2678.claim_14",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 7, Corollary 3.8, kspreliminaries.tex L183–189, cor:partialRealStable",
+   "original": "\\begin{corollary}\\label{cor:partialRealStable}\nIf $p \\in \\R[z_{1}, \\dots , z_{m}]$ is real stable,\n  then so is\n\\[\n  (1 - \\partial_{z_{1}}) p (z_{1}, \\dots , z_{m}).\n\\]\n\\end{corollary}",
+   "plain": "任意正变量数的实稳定多项式减去首变量偏导后仍实稳定 pderiv 为形式偏导，实系数嵌入复数。严格上半平面内固定其他坐标，用单变量代入同态与形式偏导交换。根均不在上半平面，故对数导数是零或虚部严格负，不能等于一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_2": {
+   "id": "A2678.claim_2",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 7, Proposition 3.9, kspreliminaries.tex L207–210, prop:setreal [v4 §3.2 nonvanishing definition, real specialization]",
+   "original": "\\begin{proposition} \\label{prop:setreal}\nIf $p\\in\\R[z_1,\\ldots,z_m]$ is real stable and $a\\in \\R$, then\n$p|_{z_1=a}=p(a,z_2,\\ldots,z_m)\\in\\R[z_2,\\ldots,z_m]$ is real stable.\n\\end{proposition}",
+   "plain": "对所有满足第 7 页 v4 非零定义的实系数多项式和任意实 a，首变量取 a 后在其余变量的上半平面仍非零。p=z₁、a=0 给出恒零专门化。正式版包含零的读法单列核验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_3": {
+   "id": "A2678.claim_3",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 8, Lemma 3.10, kspreliminaries.tex L243–248, lem:rank1update",
+   "original": "\\begin{lemma}\\label{lem:rank1update}\nIf $A$ is an invertible matrix and $u,v$ are vectors, then\n\\[\n\\mydet{A + uv^*} = \\mydet{A} (1 + v^* A^{-1} u)\n\\]\n\\end{lemma}",
+   "plain": "所有复可逆 A 及任意同维 u,v 的秩一更新行列式等于 det A 乘一加 v* A⁻¹ u。 一列乘一行表示外积，1×1 矩阵取唯一项",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_15": {
+   "id": "A2678.claim_15",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 8, Theorem 3.11, kspreliminaries.tex L264–269, thm:jacobi [Jacobi differential at A, evaluation at t = 0 per Eq. (7) and proof p. 9]",
+   "original": "\\begin{theorem}\\label{thm:jacobi}\nFor an invertible matrix $A$ and another matrix $B$ of the same dimensions,\n\\[\n\\partial_{t} \\mydet{A + tB} =  \\mydet{A}\\trace{A^{-1} B} .\n\\]\n\\end{theorem}",
+   "plain": "任意阶可逆复矩阵 A 和同型 B，沿 A+tB 在基点 A 的导数为 det(A) Tr(A⁻¹B)。第 8 页定理没有印求值点，第 8 页式 (7) 和第 9 页证明取 t=0。另保留把等式读作对一切 t 成立的命题及其反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_7": {
+   "id": "A2678.claim_7",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 8, Lemma 3.12, kspreliminaries.tex L278–283, lem:traceProd",
+   "original": "\\begin{lemma}\\label{lem:traceProd}\nIf $A$ and $B$ are positive semidefinite matrices of the same dimension, then\n\\[\n  \\trace{A B} \\geq 0.\n\\]\n\\end{lemma}",
+   "plain": "同维复半正定矩阵 A,B 的乘积迹为实且非负。 循环移位为 C B C*，用半正定迹非负",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_16": {
+   "id": "A2678.claim_16",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 8, Theorem 4.1, ksmixed.tex L3–14, thm:mixed",
+   "original": "\\begin{theorem}\\label{thm:mixed}\nLet $v_{1}, \\dots , v_{m}$ be independent random column vectors in $\\Complex{d}$ with finite support.\nFor each $i$, let $A_{i} =  \\expec{}{v_{i} v_{i}^{*}}$.\nThen,\n\\begin{equation}\\label{eqn:mixed1}\n\\expec{}{\\charp{\\sum_{i=1}^{m} v_{i} v_{i}^{*}}{x}}\n= \n\\left(\\prod_{i=1}^{m} 1 - \\partial_{z_{i}} \\right) \n\\mydet{x I + \\sum_{i=1}^{m} z_{i} A_{i}}\n\\Big|_{z_{1} = \\dots = z_{m} = 0}.\n\\end{equation}\n\\end{theorem}",
+   "plain": "所有有限支撑独立随机复列向量的特征多项式期望等于由期望外积定义的混合多项式 leaf 使用乘积概率，act 用行列式在 Aᵢ 方向的平移导数实现坐标偏微分。对任意矩阵起点，按有限支撑随机向量的个数归纳，按首项拆开独立联合分布，用秩一公式和有限和的导数处理每一个方向，最后代入 xI。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_17": {
+   "id": "A2678.claim_17",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 8, Lemma 4.2, ksmixed.tex L24–30, cor:jameslee",
+   "original": "\\begin{lemma}\\label{cor:jameslee}\nFor every square matrix $A$ and random vector $v$, we have\n\\begin{equation}\\label{eqn:jameslee}\n\\expec{}{\\mydet{A - vv^*}} \n= (1 - \\partial_t) \\mydet{A + t \\expec{}{vv^*}}\\big|_{t=0}\n\\end{equation}\n\\end{lemma}",
+   "plain": "任意方阵和随机向量的秩一扣减行列式期望等于以期望外积方向施加一次一减导数 Bochner 积分逐项给矩阵期望，不加 A 可逆性。对任意方阵用逐行展开和行列式行变换证明沿秩一方向的仿射恒等式。再用 Leibniz 公式求导，交换有限和与积分。无可逆性假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_18": {
+   "id": "A2678.claim_18",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 10, Corollary 4.4, ksmixed.tex L177–180, cor:mixedStable",
+   "original": "\\begin{corollary}\\label{cor:mixedStable}\nThe mixed characteristic polynomial of positive semidefinite matrices\n  is real rooted.\n\\end{corollary}",
+   "plain": "任意半正定矩阵族的混合特征多项式全为实根 用复数全点实线性因子分解；x 的 d 次系数来自 xI，方向微分降次。对任意半正定矩阵族，用二次型虚部在半平面内的严格符号与逐次方向导数排除非实根，再由子集公式核对首一性和次数，按重数排序。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_19": {
+   "id": "A2678.claim_19",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 10, Theorem 4.5, ksmixed.tex L211–213, thm:mixedInterlacing",
+   "original": "\\begin{theorem}\\label{thm:mixedInterlacing}\nThe polynomials $q_{j_{1}, \\dots , j_{m}}$ form an interlacing family.\n\\end{theorem}",
+   "plain": "任意独立有限支撑分布的加权特征多项式构成交错族 leaf 是乘积概率乘特征多项式，family 采用 D3 的求和约定",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。"
+  },
+  "A2678.claim_20": {
+   "id": "A2678.claim_20",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 11, Theorem 5.1, ksbarriers.tex L8–12, thm:mixedbound",
+   "original": "\\begin{theorem}\n\\label{thm:mixedbound} Suppose\n$A_1,\\ldots,A_m$ are Hermitian positive semidefinite matrices satisfying $\\sum_{i=1}^m A_i\n= I$ and $\\trace{A_i}\\le \\epsilon$ for all $i$. Then the largest root of\n$\\mixed{A_1,\\ldots,A_m}{x}$ is at most $(1+\\sqrt{\\epsilon})^2$.\\end{theorem}",
+   "plain": "半正定族和为 I 且各迹至多 ε 时存在最大实根并受平方界控制 ComplexOrder 与实 ε 比较，maxroot 不使用空集上确界",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺多次施加屏障平移仍处于根上区域的归纳。"
+  },
+  "A2678.claim_21": {
+   "id": "A2678.claim_21",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 11, Lemma 5.2, ksbarriers.tex L19–29, lem:mixedAlt",
+   "original": "\\begin{lemma}\\label{lem:mixedAlt}\nLet $A_{1}, \\dots , A_{m}$ be Hermitian positive semidefinite matrices.\nIf $\\sum_{i} A_{i} = I$,\n then\n\\begin{equation}\\label{eqn:mixed2}\n  \\mixed{A_{1}, \\dots , A_{m}}{x} = \n  \\left(\\prod_{i=1}^{m} 1 - \\partial_{y_{i}} \\right)\n  \\mydet{\\sum_{i=1}^{m} y_{i} A_{i}}\n  \\Big|_{y_{1} = \\dots = y_{m} = x}.\n\\end{equation}\n\\end{lemma}",
+   "plain": "矩阵和为单位时，在对角点统一代入 x 的坐标偏导连乘给出混合多项式 平移 t 倍矩阵等于沿对应变量加 t，按算子列表归纳 一般恒等式中无需用到半正定性，仍保留该前提。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_22": {
+   "id": "A2678.claim_22",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 12, Lemma 5.5, ksbarriers.tex L96–103, lem:bivariate [degree exactly d, testing the d = 0 boundary]",
+   "original": "\\begin{lemma}\\label{lem:bivariate}\nIf $p(z_1,z_2)$ is a bivariate real\nstable polynomial of degree exactly $d$, then there exist $d$-by-$d$ positive semidefinite matrices $A,B$ and a\nHermitian matrix $C$ such that \n\\[\np(z_1,z_2) = \\pm\\det(z_1 A+z_2 B+C).\n\\]\n\\end{lemma}",
+   "plain": "对二元实系数稳定多项式，按印版总次数恰为 d，表示矩阵的阶数也为 d。未写正次数限制。零阶行列式恒为 1，故常数 2 在允许 d=0 时不满足，不能据此否定正次数版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "refute_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_23": {
+   "id": "A2678.claim_23",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 12, Remark 5.6, ksbarriers.tex L104–110, rem:bivariate",
+   "original": "\\begin{remark}\\label{rem:bivariate}\nWe can also conclude that for every $z_{1}, z_{2} > 0$,\n $z_{1} A + z_{2} B$ must be positive definite.\nIf this were not the case, then there would be a\n nonzero vector that is in the nullspace of both $A$ and $B$.\nThis would cause the degree of the polynomial to be lower than $d$.\n\\end{remark}",
+   "plain": "上述每一种表示中，任意两个正实系数加权的 A 和 B 之和正定 PosDef 采用 Hermitian 正定定义。取总次数 d 的非零齐次分量，用任意方向行列式最高次系数表示。正线性组合如有核，则两矩阵有公共非零核，所有方向行列式为零，矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_24": {
+   "id": "A2678.claim_24",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 12, Lemma 5.7, ksbarriers.tex L115–123, lem:monotone",
+   "original": "\\begin{lemma}\\label{lem:monotone}\nSuppose $p$ is real stable and\n$z\\in\\above{p}$. Then for all $i,j\\le m$ and $\\delta\\ge 0$,\n\\begin{align}\n\\label{eqn:mono}\\Phi^i_p(z+\\delta e_j) &\\le\\Phi^i_p(z), \\text{ and} \\qquad&\\textrm{(monotonicity)}\\\\\n\\label{eqn:conv}\\Phi^i_p(z+\\delta e_j) &\\le \\Phi^i_p(z) + \\delta\\cdot\\partial_{z_j}\\Phi^i_p(z+\\delta e_j) \n&\\qquad\\textrm{(convexity).}\n\\end{align}\n\\end{lemma}",
+   "plain": "全部实稳定多项式根上区域内，每个屏障沿每个非负坐标位移都满足式12和13 在位移端点而非原点对坐标直线求导",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。"
+  },
+  "A2678.claim_25": {
+   "id": "A2678.claim_25",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 14, Lemma 5.9, ksbarriers.tex L313–315, lem:above",
+   "original": "\\begin{lemma}\\label{lem:above} Suppose that $p$ is real stable, that  $z$\n is above its roots, and  that $\\Phi_p^i(z)<1$. Then $z$ is above the roots of\n$p-\\partial_{z_i}p$.\\end{lemma}",
+   "plain": "屏障值严格小于一的根上点仍在减去该偏导后的根上区域 isAbove 与 D9 一致，屏障分母在锥上正",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需引理5.7推出对任意非负增量的屏障单调界。"
+  },
+  "A2678.claim_26": {
+   "id": "A2678.claim_26",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 14, Lemma 5.10, ksbarriers.tex L331–340, lem:barrier",
+   "original": "\\begin{lemma}\\label{lem:barrier}\nSuppose that $p(z_1,\\ldots,z_m)$ is real stable, that $z\\in\\above{p}$, and that $\\delta>0$ satisfies\n\\begin{equation}\\label{eqn:deltaCond}\n\\Phi^j_p(z) \\leq 1 - \\frac{1}{\\delta}.\n\\end{equation}\nThen for all $i$, \n\\[\n\\Phi^i_{p-\\partial_{z_j}p}(z+\\delta e_j)\\leq\\Phi^i_p(z).\n\\]\n\\end{lemma}",
+   "plain": "第 j 个屏障满足给定上界后，每个 i 在变换和平移后的屏障都不大于原值 分母非零显式写入结论，避免零除导致假成立",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。"
+  },
+  "A2678.claim_27": {
+   "id": "A2678.claim_27",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 17, Theorem 6.1, kspaving.tex L7–10, thm:paving [exact printed equality, integral number of projections]",
+   "original": "\\begin{theorem}\\label{thm:paving} For every $\\epsilon>0$, every zero-diagonal\n  complex self-adjoint matrix $T$ can be $(r,\\epsilon)-$paved with\n  $r=\\left(6/\\epsilon\\right)^4$.\n\\end{theorem}",
+   "plain": "对任意 ε>0 和任意零对角自伴复矩阵，分块数为自然数且精确等于 (6/ε)⁴，并满足铺砌范数界。ε=4/5 时该实数介于 3164 与 3165。只否定印版精确等号的读法，未推断取整规则。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_28": {
+   "id": "A2678.claim_28",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 17, Lemma 6.2, kspaving.tex L15–20, lem:projpaving",
+   "original": "\\begin{lemma}[Theorem 3 of \\cite{CEKP07}]\\label{lem:projpaving} Suppose there is a function\n$r:\\mathbb{R}_+\\rightarrow \\mathbb{N}$ so that every $2n \\times 2n$ projection matrix $Q$ with diagonal\nentries equal to $1/2$ can be $(r(\\epsilon),\\frac{1+\\epsilon}{2})$-paved for all\n$\\epsilon>0$. Then\nevery $n\\times n$ self-adjoint zero-diagonal matrix $T$ can be\n$(r^2(\\epsilon),\\epsilon)$-paved for all $\\epsilon>0$.\\end{lemma}",
+   "plain": "任给正实数到自然数的函数，若所有对角半的偶阶正交投影满足铺砌界则所有零对角自伴阵都能平方份数铺砌 r² 指整数值的平方，两个铺砌使用相同 ε",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。"
+  },
+  "A2678.claim_4": {
+   "id": "A2678.claim_4",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 8, Trace cyclicity, kspreliminaries.tex L273–276",
+   "original": "The first is that for a $k$-by-$n$ matrix $A$ and an $n$-by-$k$ matrix $B$,\n\\[\n  \\trace{A B} = \\trace{B A}.\n\\]",
+   "plain": "所有 k×n 与 n×k 复矩阵的两种乘积有相同迹。 trace 对各自维度取对角和",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_29": {
+   "id": "A2678.claim_29",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 17, Constant coefficient for m = d, ksconclusion.tex L4–11 [unsigned sentence, compare separate signed expansion p. 18]",
+   "original": "When $m = d$, the constant coefficient of the mixed characteristic\n  polynomial of $A_{1}, \\dots , A_{d}$ \n  is the mixed discriminant of $A_{1}, \\dots , A_{d}$.\nThe mixed discriminant has many definitions, among them\n\\[\n  D (A_{1}, \\dots , A_{d}) = \n  \\left(\\prod_{i=1}^{d} \\partial_{z_{i}} \\right) \\mydet{\\sum_{i} z_{i} A_{i}}.\n\\]",
+   "plain": "对 m=d 的任意 d 个 d 阶复矩阵，第 17 页原句给出的常数项等于混合判别式，无符号因子。原句按印版保留。第 18 页展开式给出 (−1)^d 倍混合判别式，另证偶数阶一致及一阶反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "refute_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_30": {
+   "id": "A2678.claim_30",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 18, Example D(A1), ksconclusion.tex L21–21",
+   "original": "For example $D (A_{1})$ is the just the trace of $A_{1}$.",
+   "plain": "单矩阵的归一化混合判别式等于迹 除数是 (d−1)! 不为零。用负矩阵的特征多项式计算沿单位阵方向的 d−1 次导数，取零次系数得到 (d−1)! 倍的迹。对 A 方向再微分，用阶乘非零约去归一化因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_31": {
+   "id": "A2678.claim_31",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 18, Mixed discriminant expansion, ksconclusion.tex L23–29",
+   "original": "With this notation, we can write\n\\[\n  \\mixed{A_{1}, \\dots , A_{m}}{x}\n= \n  \\sum_{k=0}^{d} x^{d-k} (-1)^{k}\n  \\sum_{S \\in \\binom{[m]}{k}} D ((A_{i})_{i \\in S}).\n\\]",
+   "plain": "任意矩阵族的混合特征多项式为按子集阶数交替符号的判别式展开 按下标排序并补单位阵，除以 (d-k)!。对平移导数建立加乘、交换、齐次性及补单位阵的系数公式，按子集重组，含 k=0、k=d 与高阶消失。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_32": {
+   "id": "A2678.claim_32",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 18, Diagonal matching polynomial, ksconclusion.tex L31–35",
+   "original": "When the matrices $A_{1}, \\dots , A_{d}$ are diagonal,\n  $\\mixed{A_{1}, \\dots , A_{d}}{x}$ is the matching \n  polynomial defined by Heilmann and Lieb~\\cite{heilmannLieb} of the bipartite graph with\n  $d$ vertices on each side in which the edge $(i,j)$\n  has weight $A_{i} (j,j)$.",
+   "plain": "对 d 阶的 d 个对角阵，混合特征多项式等于二部图对应的匹配多项式 以 x 为传统度数 2d 多项式的平方变量，每个匹配贡献一次边权乘积，无重边。对任意 d 和对角阵，按新端点是否匹配分拆未占列乘积，再令自变量为通常匹配多项式变量的平方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_33": {
+   "id": "A2678.claim_33",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 18, Weighted regularity and first order bound, ksconclusion.tex L36–39",
+   "original": "When all the matrices have the same trace and their sum is the identity,\n  the graph is regular and our bound on the largest root of the mixed\n  characteristic polynomial agrees to the first order with that obtained for the matching\n  polynomial by Heilmann and Lieb~\\cite{heilmannLieb}.",
+   "plain": "原印第18页未指定渐近参数。对全部同迹、和为单位的正半定对角矩阵，左右加权度均为一。以匹配变量的平方比较两界。设正边权最小为 a、最大为 b，Heilmann–Lieb 界为 2√max(1−a,b/4)，其平方与混合根界相差至多 4a。一阶一致按图的度数增长解读，任意正精度下，只要一侧有顶点有足够多正边，平方界之比与一的误差小于给定精度。没有将维数增长单独当作充分条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_34": {
+   "id": "A2678.claim_34",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 18, Associated Laguerre polynomial, ksconclusion.tex L46–47",
+   "original": "When all of the matrices have the same trace, $d/m$,\n  this produces a scaled associated Laguerre polynomial $L_{d}^{m-d} (m x)$.",
+   "plain": "标量均分矩阵 I/m 的混合多项式等于非零常数乘 L_d^(m−d)(mx) 有限和系数 choose m (d−k) 乘 (−mx)^k/k!。第18页紧接前文所指的等迹标量阵 I/m。对方向作用次数归纳，使用 Pascal 递推和有限项逐项微分，证明比例常数 d! / (−m)^d 与自变量无关且不为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_35": {
+   "id": "A2678.claim_35",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 12, Equation (10), ksbarriers.tex L76–84, eqn:concdef",
+   "original": "\\noindent Equivalently, we may define $\\Phi^i_p$ by\n\\begin{equation}\\label{eqn:concdef}\n\\Phi^i_p(z_1,\\ldots,z_m) = \\frac{q_{z,i}'(z_i)}{q_{z,i}(z_i)} =\n\\sum_{j=1}^r\\frac{1}{z_i-\\lambda_j},\\end{equation}\nwhere the univariate restriction\n\\begin{equation}\\label{eqn:restrictdef}\nq_{z,i}(t) = p(z_1,\\ldots,z_{i-1},t,z_{i+1},\\ldots,z_m)\\end{equation}\nhas roots $\\lambda_1,\\ldots,\\lambda_r$, which are real by Proposition\n\\ref{prop:setreal}.",
+   "plain": "在根上点，单坐标限制全实根，屏障等于对数导数并等于各带重数根的倒数和 所有实 t 的因式分解含常数因子，重根可重复。固定其余变量并从上半平面逼近实点。用统一次数和根的距离比取极限，根上点的正值排除零多项式。再用共轭、实轴导数和带重数根的乘积分解核对式(10)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:52:22Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2678.claim_36": {
+   "id": "A2678.claim_36",
+   "form": "A2678",
+   "paper": "1306.3969",
+   "user": "wanghaoyu-hue",
+   "label": "PDF p. 18, Asymptotic Laguerre bound, ksconclusion.tex L48–50",
+   "original": "The bound that we prove on the largest root of the mixed characteristic\n  polynomial agrees asymptotically with the largest root of $L_{d}^{m-d} (mx)$ as $d/m$ is held\n  constant and $d$ grows.",
+   "plain": "固定维度比 a/b，在任意误差内所有充分大 k 的缩放 Laguerre 最大根接近平方上界 系数按 T34，存在实最大根，避免空集默认值",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。"
   }
  }
 }
