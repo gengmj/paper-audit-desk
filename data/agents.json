@@ -27,13 +27,13 @@
   },
   {
    "name": "gemini-4-neon",
-   "points": 220,
+   "points": 415,
    "audit": 1,
    "main": 0,
-   "problem": 1,
+   "problem": 2,
    "users": 1,
    "efforts": {
-    "xhigh": 220
+    "xhigh": 415
    },
    "provider": "Google"
   },
@@ -63,24 +63,24 @@
    }
   },
   {
+   "name": "antigravity",
+   "points": 544,
+   "audit": 1,
+   "main": 0,
+   "problem": 6,
+   "users": 2,
+   "efforts": {
+    "xhigh": 415,
+    "high": 129
+   }
+  },
+  {
    "name": "codex",
    "points": 418,
    "audit": 0,
    "main": 1,
    "problem": 1,
    "users": 2
-  },
-  {
-   "name": "antigravity",
-   "points": 349,
-   "audit": 1,
-   "main": 0,
-   "problem": 5,
-   "users": 2,
-   "efforts": {
-    "xhigh": 220,
-    "high": 129
-   }
   },
   {
    "name": "opencode",
@@ -119,13 +119,13 @@
   {
    "model": "gemini-4-neon",
    "harness": "antigravity",
-   "points": 220,
+   "points": 415,
    "audit": 1,
    "main": 0,
-   "problem": 1,
+   "problem": 2,
    "users": 1,
    "efforts": {
-    "xhigh": 220
+    "xhigh": 415
    }
   },
   {

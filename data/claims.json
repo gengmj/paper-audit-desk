@@ -1471,14 +1471,12 @@
   ]
  },
  "1301.0369": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T03:37:56Z",
-  "leads": [
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-12T21:14:34Z",
+  "issue": 2690,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Theorem n-isometry (iii) at n=1: the range 1<=k<n is empty",
     "severity": "轻微"

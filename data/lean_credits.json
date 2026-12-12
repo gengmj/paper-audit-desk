@@ -1862,5 +1862,20 @@
    "effort": "xhigh"
   },
   "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "1408.5794",
+  "ref": "A2675.claim_4",
+  "mult": 6.5,
+  "points": 195,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
  }
 ]

@@ -20827,7 +20827,8 @@
     "tries": 1
    },
    "ai_cover": {
-    "tries": 1
+    "tries": 2,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2669": {
@@ -21403,9 +21404,129 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2675s1": {
+   "id": "A2675s1",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "issue": 2675,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2675.claim_1"
+  },
+  "A2675s4": {
+   "id": "A2675s4",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "issue": 2675,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2675.claim_4"
+  },
+  "A2678s10": {
+   "id": "A2678s10",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_10"
+  },
+  "A2678s13": {
+   "id": "A2678s13",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_13"
+  },
+  "A2678s14": {
+   "id": "A2678s14",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_14"
+  },
+  "A2678s3": {
+   "id": "A2678s3",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_3"
+  },
+  "A2678s15": {
+   "id": "A2678s15",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_15"
+  },
+  "A2678s16": {
+   "id": "A2678s16",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_16"
+  },
+  "A2678s17": {
+   "id": "A2678s17",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_17"
+  },
+  "A2678s21": {
+   "id": "A2678s21",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_21"
+  },
+  "A2678s4": {
+   "id": "A2678s4",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_4"
+  },
+  "A2678s30": {
+   "id": "A2678s30",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2678,
+   "at": "2026-12-12T21:09:22Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2678.claim_30"
   }
  },
  "claims": {
@@ -23502,9 +23623,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S1640s9.lean:203:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "error: Sub/S1640s9.lean:222:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "error: Sub/S1640s9.lean:226:25: Unknown constant `List.length_eq_one.mp`"
     ]
    }
   },
@@ -66088,7 +66211,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -66397,7 +66520,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -66778,7 +66901,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -67149,9 +67272,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2568s29.lean:32:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "Full error:",
+     "error: Sub/S2568s29.lean:38:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
     ]
    }
   },
@@ -79552,6 +79677,13 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2660s2.lean:163:6: Type mismatch: After simplification, term",
+     "error: build failed"
+    ]
    }
   },
   "A2660.claim_3": {
@@ -80783,7 +80915,10 @@
     }
    },
    "frozen_at": "2026-12-12T19:59:01Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2675.claim_2": {
    "id": "A2675.claim_2",
@@ -80893,7 +81028,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2675s4.claim_1",
+     "user": "desk-ai",
+     "issue": 2675,
+     "module": "Sub.S2675s4"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -80924,7 +81066,11 @@
     }
    },
    "frozen_at": "2026-12-12T19:59:01Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   },
+   "judge_tries": 1
   },
   "A2675.claim_5": {
    "id": "A2675.claim_5",
@@ -81038,7 +81184,14 @@
    "reports": [],
    "result": null,
    "open": "证明依赖 Theorem 1（四维非退化曲线解耦不等式）、Bourgain-Demeter 平面曲线 L^6 解耦定理 [B-D1] 与波包分解插值，Mathlib v4.36.0 均尚未形式化；已核验对角线项给出下界 Ω(N^6)，与上界 N^{6+ε} 一致，无反例。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2675.claim_8": {
    "id": "A2675.claim_8",
@@ -81063,7 +81216,14 @@
    "reports": [],
    "result": null,
    "open": "由变量替换 y_3 = x_3/(δ N^2), y_4 = x_4/(Δ N) 可直接从 Theorem 2 推出（雅可比行列式恰好为 δ Δ N^3），故证明的唯一瓶颈是 Theorem 2 及底层 Bourgain-Demeter 解耦理论在 Mathlib v4.36.0 中缺失；在 δ=1/N^2, Δ=1/N 处即退化为 Theorem 2，主弧贡献匹配下界，无反例。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2675.claim_9": {
    "id": "A2675.claim_9",
@@ -81088,7 +81248,14 @@
    "reports": [],
    "result": null,
    "open": "证明依赖黎曼 ζ 函数近似函数方程 [T](4.12.4)、Huxley 共振曲线与双大筛法 [H1] Theorem 3、指数对 (1/9, 13/18) 以及由 Corollary 3 推出的 Theorem 4，这些解析数论基础设施在 Mathlib v4.36.0 中均缺失；已核验临界线经典已知界与 Lindelöf 猜想（指数 0+ε），13/84 ≈ 0.15476 成立，无反例。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2676.claim_1": {
    "id": "A2676.claim_1",
@@ -81393,7 +81560,14 @@
    "reports": [],
    "result": null,
    "open": "一维重复基可分，一般情形尚缺推论1.5以及缩放后的算子界。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_9": {
    "id": "A2678.claim_9",
@@ -81418,7 +81592,14 @@
    "reports": [],
    "result": null,
    "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_6": {
    "id": "A2678.claim_6",
@@ -81443,7 +81624,14 @@
    "reports": [],
    "result": null,
    "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_5": {
    "id": "A2678.claim_5",
@@ -81468,7 +81656,14 @@
    "reports": [],
    "result": null,
    "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_10": {
    "id": "A2678.claim_10",
@@ -81519,7 +81714,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_11": {
    "id": "A2678.claim_11",
@@ -81570,7 +81768,13 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_12": {
    "id": "A2678.claim_12",
@@ -81595,7 +81799,14 @@
    "reports": [],
    "result": null,
    "open": "缺从所有线段组合的实根性构造同时交错列的逆向定理。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_1": {
    "id": "A2678.claim_1",
@@ -81654,7 +81865,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2678s13.claim_1",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s13"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81684,7 +81902,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_14": {
    "id": "A2678.claim_14",
@@ -81705,7 +81926,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2678s14.claim_1",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s14"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81735,7 +81963,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_2": {
    "id": "A2678.claim_2",
@@ -81794,7 +82025,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2678s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81824,7 +82062,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_15": {
    "id": "A2678.claim_15",
@@ -81845,7 +82086,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2678s15.claim_1",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s15"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81875,7 +82123,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_7": {
    "id": "A2678.claim_7",
@@ -81926,7 +82177,13 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_16": {
    "id": "A2678.claim_16",
@@ -81977,7 +82234,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_17": {
    "id": "A2678.claim_17",
@@ -82028,7 +82288,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_18": {
    "id": "A2678.claim_18",
@@ -82079,7 +82342,13 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_19": {
    "id": "A2678.claim_19",
@@ -82104,7 +82373,14 @@
    "reports": [],
    "result": null,
    "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_20": {
    "id": "A2678.claim_20",
@@ -82129,7 +82405,14 @@
    "reports": [],
    "result": null,
    "open": "缺多次施加屏障平移仍处于根上区域的归纳。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_21": {
    "id": "A2678.claim_21",
@@ -82180,7 +82463,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_22": {
    "id": "A2678.claim_22",
@@ -82269,7 +82555,13 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_24": {
    "id": "A2678.claim_24",
@@ -82294,7 +82586,14 @@
    "reports": [],
    "result": null,
    "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_25": {
    "id": "A2678.claim_25",
@@ -82319,7 +82618,14 @@
    "reports": [],
    "result": null,
    "open": "需引理5.7推出对任意非负增量的屏障单调界。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_26": {
    "id": "A2678.claim_26",
@@ -82344,7 +82650,14 @@
    "reports": [],
    "result": null,
    "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_27": {
    "id": "A2678.claim_27",
@@ -82407,7 +82720,14 @@
    "reports": [],
    "result": null,
    "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_4": {
    "id": "A2678.claim_4",
@@ -82428,7 +82748,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2678s4.claim_1",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s4"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -82458,7 +82785,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_29": {
    "id": "A2678.claim_29",
@@ -82547,7 +82877,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2678.claim_31": {
    "id": "A2678.claim_31",
@@ -82598,7 +82931,13 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2678.claim_32": {
    "id": "A2678.claim_32",
@@ -82827,7 +83166,14 @@
    "reports": [],
    "result": null,
    "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2660s2.claim_1": {
    "id": "A2660s2.claim_1",
@@ -84547,6 +84893,216 @@
      "effort": "unknown"
     }
    }
+  },
+  "A2675s1.claim_1": {
+   "id": "A2675s1.claim_1",
+   "form": "A2675s1",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "label": "Equation (1.16)",
+   "original": "Let $\\Phi =(\\phi_1, \\ldots, \\phi_d): [0,1] \\to\\Gamma\\subset \\mathbb R^d$ be a smooth parametrization of a non-degenerate curve in $\\mathbb R^d$, more specifically we assume the Wronskian determinant $\\det [\\phi_j^{(s)} (t_s)_{1\\leq j, s\\leq d}]\\not= 0 \\text { for all $t_1, \\ldots, t_d\\in [0,1]$}.$ Let us assume moreover that $d$ is even. Returning to (1.1), it follows from the mean value theorem that $$ |\\det [\\phi_i' (t_j)_{1\\leq i, j\\leq d}]| \\sim\\prod_{i\\not=j} |t_i-t_j|.\\eqno{(1.16)} $$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2675s4.claim_1": {
+   "id": "A2675s4.claim_1",
+   "form": "A2675s4",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "label": "Equation (2.11)",
+   "original": "with $\\Phi$ satisfying (1.1), (2.2), (2.3), i.e. $$\\phi_1(t) =t, \\phi_2(t) =t^2, |\\phi_3''|>c \\text { and } \\Big|\\left|\\begin{matrix} \\phi_3'''(s)&\\phi_4'''(s)\\\\ \\phi_3''''(t) & \\phi_4'''' (t)\\end{matrix}\\right|\\Big| >c \\text { for } s, t\\in [0, 1].\\eqno{(2.11)}$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2675.claim_4",
+     "user": "desk-ai",
+     "issue": 2675,
+     "module": "Sub.S2675s4"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2678s10.claim_1": {
+   "id": "A2678s10.claim_1",
+   "form": "A2678s10",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 5, Lemma 3.2, kspreliminaries.tex L55–66, lem:interlacing",
+   "original": "We say that a univariate polynomial is real rooted if all of its coefficients and roots are real. We say that a real rooted polynomial $g(x) = \\alpha_{0} \\prod_{i=1}^{n-1} (x - \\alpha_{i})$ interlaces a real rooted polynomial $f(x) = \\beta_{0} \\prod_{i=1}^{n} (x - \\beta_{i})$ if $\\beta_{1} \\leq \\alpha_{1} \\leq \\beta_{2} \\leq \\alpha_{2} \\leq \\dotsb \\leq \\alpha_{n-1} \\leq \\beta_{n}$. We say that polynomials $f_{1}, \\dotsc, f_{k}$ have a common interlacing if there is a polynomial $g$ so that $g$ interlaces $f_i$ for each $i$. Let $f_{1}, \\dotsc, f_{k}$ be polynomials of the same degree that are real-rooted and have positive leading coefficients. Define $f_{\\emptyset} = \\sum_{i=1}^{k} f_{i}$. If $f_{1}, \\dotsc, f_{k}$ have a common interlacing, then there exists an $i$ so that the largest root of $f_{i}$ is at most the largest root of $f_{\\emptyset}$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2678s13.claim_1": {
+   "id": "A2678s13.claim_1",
+   "form": "A2678s13",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Theorem 3.7, kspreliminaries.tex L173–181, thm:marden",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2678.claim_13",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s13"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2678s14.claim_1": {
+   "id": "A2678s14.claim_1",
+   "form": "A2678s14",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Corollary 3.8, kspreliminaries.tex L183–189, cor:partialRealStable",
+   "original": "If $p \\in \\mathbb{R}[z_{1}, \\dots , z_{m}]$ is real stable, then so is $(1 - \\partial_{z_{1}}) p (z_{1}, \\dots , z_{m})$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2678.claim_14",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s14"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2678s3.claim_1": {
+   "id": "A2678s3.claim_1",
+   "form": "A2678s3",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Lemma 3.10, kspreliminaries.tex L243–248, lem:rank1update",
+   "original": "\\begin{lemma}\\label{lem:rank1update} If $A$ is an invertible matrix and $u,v$ are vectors, then \\[ \\mydet{A + uv^*} = \\mydet{A} (1 + v^* A^{-1} u) \\] \\end{lemma}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2678.claim_3",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2678s15.claim_1": {
+   "id": "A2678s15.claim_1",
+   "form": "A2678s15",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Theorem 3.11, kspreliminaries.tex L264–269, thm:jacobi [Jacobi differential at A, evaluation at t = 0 per Eq. (7) and proof p. 9]",
+   "original": "\\begin{theorem}\\label{thm:jacobi} For an invertible matrix $A$ and another matrix $B$ of the same dimensions, \\[ \\partial_{t} \\mydet{A + tB} =  \\mydet{A}\\trace{A^{-1} B} . \\] \\end{theorem}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2678.claim_15",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s15"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2678s16.claim_1": {
+   "id": "A2678s16.claim_1",
+   "form": "A2678s16",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Theorem 4.1, ksmixed.tex L3–14, thm:mixed",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2678s17.claim_1": {
+   "id": "A2678s17.claim_1",
+   "form": "A2678s17",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Lemma 4.2, ksmixed.tex L24–30, cor:jameslee",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2678s21.claim_1": {
+   "id": "A2678s21.claim_1",
+   "form": "A2678s21",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 11, Lemma 5.2, ksbarriers.tex L19–29, lem:mixedAlt",
+   "original": "\\begin{lemma}\\label{lem:mixedAlt}\nLet $A_{1}, \\dots , A_{m}$ be Hermitian positive semidefinite matrices.\nIf $\\sum_{i} A_{i} = I$,\n then\n\\begin{equation}\\label{eqn:mixed2}\n  \\mixed{A_{1}, \\dots , A_{m}}{x} = \n  \\left(\\prod_{i=1}^{m} 1 - \\partial_{y_{i}} \\right)\n  \\mydet{\\sum_{i=1}^{m} y_{i} A_{i}}\n  \\Big|_{y_{1} = \\dots = y_{m} = x}.\n\\end{equation}\n\\end{lemma}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2678s4.claim_1": {
+   "id": "A2678s4.claim_1",
+   "form": "A2678s4",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Trace cyclicity, kspreliminaries.tex L273–276",
+   "original": "The first is that for a $k$-by-$n$ matrix $A$ and an $n$-by-$k$ matrix $B$, \\[ \\trace{A B} = \\trace{B A}. \\]",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2678.claim_4",
+     "user": "desk-ai",
+     "issue": 2678,
+     "module": "Sub.S2678s4"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2678s30.claim_1": {
+   "id": "A2678s30.claim_1",
+   "form": "A2678s30",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 18, Example D(A1), ksconclusion.tex L21–21",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
