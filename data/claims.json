@@ -3458,23 +3458,6 @@
    }
   ]
  },
- "1107.1219": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:08:46Z",
-  "issue": 2629,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Concluding Remarks restatement with binom{n}{k}, lines 973-980 (cf. Theorem rel)",
-    "severity": "笔误"
-   },
-   {
-    "label": "Storage F^T(2,n) threshold 2n/5, lines 954-956",
-    "severity": "笔误"
-   }
-  ]
- },
  "1209.3214": {
   "status": "done",
   "auditors": [

@@ -20489,6 +20489,71 @@
     "main": "Theorem 2.1",
     "at": "2026-12-12T18:54:51Z"
    }
+  },
+  "A2660": {
+   "id": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "issue": 2660,
+   "at": "2026-12-12T19:08:31Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.3",
+     "why": "Theorem 1.3（l in {3,4}, d >= 1, s = (m+d)/(l+d) 时 f_0^s(l,m) 的渐近式）直接依赖 Samuels 1966/1968 年针对 l <= 4 的概率不等式（Lemma 2.1，论文仅引用未证），Mathlib v4.36.0 缺少该外部长文结果，且本项目已有 2 条 open 命题达到 floor(8/3)=2 上限，无法无条件在 Lean 中证明。"
+    },
+    {
+     "label": "Lemma 2.1",
+     "why": "Lemma 2.1 直接引用外部文献 Samuels (1966, 1968) 关于 l <= 4 个独立非负随机变量和小偏差概率下界的定理，本文未给证明；其原证明横跨两篇论文并包含针对 3、4 个变量分布优化的大量分情形分析，Mathlib v4.36.0 缺少相应工具，无法在本包中自洽证明。"
+    },
+    {
+     "label": "Corollary 2.1",
+     "why": "Corollary 2.1 是 Theorem 2.1 与外部引理 Lemma 2.1（Samuels 定理 l=3,4）的直接推论，缺少 Lemma 2.1 无法无条件证明；此外印刷版省去了 x > 0 且将最大边数 f_0^{xm}(l,m)-1 与 f_0^{xm}(l,m) 渐近混写。"
+    },
+    {
+     "label": "Remark 2.1",
+     "why": "Remark 2.1 将 Mathematica 数值验证（l=3, 0<x<=0.277 与 l=4, 0<x<=0.217 时 Proposition 2.1 成立）与对 Corollary 2.1 的推广合为一条注记；后者同样依赖未在 Mathlib v4.36.0 中形式化的 Samuels 外部定理 Lemma 2.1。"
+    },
+    {
+     "label": "Remark 3.1",
+     "why": "Remark 3.1 是启发式注记（Our proofs indicate that...），其假设使用了未指明渐近量依赖关系的记号 (1+o(1))(1-x)^l，且不是严格陈述的定理。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "Lemma 4.1（Strong Absorbing Lemma）直接引用自 Han-Person-Schacht (2009) Lemma 10，本文未给证明；Mathlib v4.36.0 缺少超图吸收集（absorbing method）与随机超图集中不等式基础设施，无法在 Lean 中证明。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "Lemma 4.2 直接引用自 Frankl-Rodl (1985) Theorem 1.1（及 Alon-Spencer 第 4.7 章），本文未给证明；Mathlib v4.36.0 缺少 Rodl nibble / Pippenger-Spencer 超图近完美覆盖定理，无法在 Lean 中证明。"
+    },
+    {
+     "label": "Claim 4.1",
+     "why": "Claim 4.1 陈述对固定充分大 n 的单个子超图 H'' 使用非形式渐近记号 deg_{H''}(v) ~ n^{0.2}（未显式量化相对误差），且其证明依赖 Janson 不等式（Alon-Spencer Theorem 8.7.2）与两轮随机化，Mathlib v4.36.0 缺少 Janson 不等式与相关随机超图工具。"
+    },
+    {
+     "label": "Corollary 4.1",
+     "why": "Corollary 4.1 依赖上文证明语境中的特定超图 H' 与参数 epsilon、c、gamma，实质上是 Claim 4.1 与外部 Frankl-Rodl 引理（Lemma 4.2）的复合推论，Mathlib v4.36.0 缺少 Lemma 4.2 与 Claim 4.1 的证明基础。"
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "Lemma 4.3 引自 Alon-Spencer / Janson-Luczak-Rucinski Theorem 2.8 (2.9) 的 Chernoff 小偏差界，但印刷版遗漏了 X_i 独立与 alpha >= 0 的假设，且第二式 (7) 使用了无显式常数与无前导因子 2 的渐近记号 e^{-Omega(lambda^2/(np))}，在不曲解原文的前提下无法给出无歧义的忠实形式化。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "Lemma 4.4 引自 Alon-Spencer / Janson-Luczak-Rucinski Theorem 2.8 (2.11) 的 Chernoff 大偏差界，但印刷版陈述遗漏了 Bernoulli 随机变量 X_i 相互独立的标准条件，在逐字印刷版（无独立性则不成立）与所引文献本意（含独立性）之间存在根本歧义。"
+    },
+    {
+     "label": "Section 6, Concluding Remarks (lines 973-980)",
+     "why": "历史线索：Concluding Remarks 第一条非正式重述 Theorem 1.1 时将 C(n-d, k-d) 笔误写为 C(n, k)（if f_d(k,n) ~ c* C(n,k), then m_d(k,n) ~ max{c*, 1/2} C(n,k)）。对 Theorem 1.1 的范围 1 <= d <= k-1 及 c* > 0，恒有 f_d(k,n) <= C(n-d, k-d) = o(C(n,k))，前提 f_d(k,n) ~ c* C(n,k) 恒假而使蕴含空洞成立（违反可满足性检查；而在 d=0 时前提仅在 c*=1 满足且结论亦真）。因此该笔误无法在不曲解渐近等价符号 ~（如强行允许 c*=0）的前提下写成非空洞的假命题；Theorem 1.1 的正确陈述已作为 claim_7 形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -78235,6 +78300,204 @@
     }
    },
    "frozen_at": "2026-12-12T18:54:51Z"
+  },
+  "A2660.claim_1": {
+   "id": "A2660.claim_1",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Proposition 1.1",
+   "original": "For all $k\\ge3$, $1\\le d\\le k-1$, and $n\\ge k$, $f_d(k,n)\\le f_0^{n/k}(k-d,n-d)$.",
+   "plain": "对任意整数 k >= 3、1 <= d <= k - 1 和 n >= k，保证 n 顶点 k-一致超图存在完美分数匹配（大小至少 n/k）的最小 d-度阈值 f_d(k,n) 不超过保证 (n-d) 顶点 (k-d)-一致超图存在大小至少 n/k 的分数匹配的最小边数阈值 f_0^{n/k}(k-d, n-d)。采用论文 Definition 1.1 与第 185-187 行约定，f_d(k,n) 即 f_d^{n/k}(k,n)（无需 k 整除 n）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:08:31Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2660.claim_2": {
+   "id": "A2660.claim_2",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Theorem 1.2",
+   "original": "For every $k\\ge3$ and $k-4\\le d\\le k-1$, we have $f_{d}(k,n)\\sim \\left\\{1-\\left(\\frac{k-1}k\\right)^{k-d}\\right\\}\\binom{n-d}{k-d}$.",
+   "plain": "按印刷版原样形式化：对任意自然数 k >= 3 与自然数 d（Definition 1.1 中 f_d(k,n) 的定义域为 0 <= d <= k - 1）满足 k - 4 <= d <= k - 1，当 n -> infinity 时有 f_d(k,n) ~ (1 - ((k-1)/k)^(k-d)) * C(n-d, k-d)。印刷版遗漏了 d >= 1 的条件（前文 Conjecture 1.2 有 1 <= d <= k - 1，但 Theorem 1.2 陈述中仅写 k - 4 <= d <= k - 1），导致在 k = 4, d = 0（及 k = 3, d = 0）处 f_0(k,n) ~ C(n,k) 而右端系数严格小于 1，命题按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:08:31Z",
+    "module": "Audit.A2660",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2660.claim_3": {
+   "id": "A2660.claim_3",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Proposition 2.1",
+   "original": "For every integer $l \\geq 2$ and every real number $x$ satisfying $0 < x \\leq \\frac{1}{l+1}$, if $\\mu_1=\\mu_2= \\ldots =\\mu_l=x$ then $\\min_{t=0,\\dots,l-1} Q_t(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=Q_0(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=(1-x)^l$.",
+   "plain": "对任意整数 l >= 2 和实数 0 < x <= 1/(l+1)，当 mu_1 = ... = mu_l = x 时，Samuels 猜想中的量 Q_t(mu_1,...,mu_l) 在 t = 0,...,l-1 上的最小值在 t = 0 处取到，且等于 (1 - x)^l。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:08:31Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2660.claim_4": {
+   "id": "A2660.claim_4",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "For any $l \\geq 3$ and $0< x \\leq \\frac{1}{l+1}$, if Conjecture 2.1 holds for $l$ and $\\mu_1=\\mu_2 = \\ldots =\\mu_l=x$ then $f_0^{xm}(l,m) \\sim \\left\\{1-(1-x)^l\\right\\} {m \\choose l}$.",
+   "plain": "对任意整数 l >= 3 和实数 0 < x <= 1/(l+1)，若 Samuels 的 Conjecture 2.1 对参数 l 和等期望 mu_1 = ... = mu_l = x 成立（即所有 l 个独立非负可积随机变量和小于 1 的概率下确界等于 min_{0 <= t < l} Q_t），则当 m -> infinity 时，f_0^{xm}(l,m) ~ (1 - (1 - x)^l) * C(m, l)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:08:31Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2660.claim_5": {
+   "id": "A2660.claim_5",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Section 5, lines 954-956",
+   "original": "$F^T(2,n)\\sim f_0^T(2,n) \\sim m_0^T(2,n)\\sim\\max \\left\\{\\binom{2T}{2} ,\\binom{n}{2}-\\binom{n-T}{2}\\right\\}$. An easy calculation shows that the above maximum equals the first term if $\\frac{2}{5}n \\le T \\leq \\frac{1}{2} n$.",
+   "plain": "按印刷版原样形式化（历史线索）：按第 5 节约定 T 为正整数、n >= 2 为整数，当 (2/5)n <= T <= (1/2)n 时，max(C(2T, 2), C(n, 2) - C(n - T, 2)) = C(2T, 2)。这是笔误：精确比较给出 5T - 1 >= 2n 即 T >= (2n + 1)/5；在每个 n = 5k, T = 2k（k >= 1）处均有 C(2T, 2) = 8k^2 - 2k < 8k^2 - k = C(n, 2) - C(n - T, 2)，如反例 n = 5, T = 2 时 6 < 7。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:08:31Z",
+    "module": "Audit.A2660",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2660.claim_6": {
+   "id": "A2660.claim_6",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Section 5, lines 954-956 (intended)",
+   "original": "An easy calculation shows that the above maximum equals the first term if $\\frac{2n+1}{5} \\le T \\leq \\frac{1}{2} n$ (corrected threshold for $\\max \\{\\binom{2T}{2}, \\binom{n}{2}-\\binom{n-T}{2}\\} = \\binom{2T}{2}$).",
+   "plain": "Section 5 第 954-956 行的作者本意修正版：对任意整数 n >= 2 和正整数 T，若 (2n + 1)/5 <= T <= n/2，则 max(C(2T, 2), C(n, 2) - C(n - T, 2)) = C(2T, 2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:08:31Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2660.claim_7": {
+   "id": "A2660.claim_7",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "For every $1\\le d\\le k-1$ if there exists $c^*>0$ such that $f_d(k,n)\\sim c^*\\binom{n-d}{k-d}$ then $m_d(k,n)\\sim\\max \\left \\{c^*,\\tfrac12 \\right\\}\\binom{n-d}{k-d}$.",
+   "plain": "对任意 1 <= d <= k - 1，若存在常数 c^* > 0 使得当 n -> infinity 时 f_d(k,n) ~ c^* * C(n-d, k-d)，则当 n = k*q -> infinity（按论文第 186-187 行约定，写 m_d(k,n) 时默认 k 整除 n）时，有 m_d(k,n) ~ max(c^*, 1/2) * C(n-d, k-d)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖外部长文结果 Strong Absorbing Lemma（Lemma 4.1，引自 Han-Person-Schacht 2009）与 Frankl-Rodl 近完美匹配定理（Lemma 4.2，引自 Frankl-Rodl 1985），以及 Claim 4.1 中使用 Janson 不等式的两轮随机化构造，这些超图吸收与 nibble 机器在 Mathlib v4.36.0 中均缺失；已核验下界构造 H_0 与 H_1(n/k) 以及 k=2, d=1 等小情形，未见反例。"
+  },
+  "A2660.claim_8": {
+   "id": "A2660.claim_8",
+   "form": "A2660",
+   "paper": "1107.1219",
+   "user": "lizaixi01",
+   "label": "Corollary 1.1",
+   "original": "We have $m_1(4,n)\\sim \\tfrac{37}{64}\\binom{n-1}3$, $m_2(5,n)\\sim \\tfrac12\\binom{n-2}3$, $m_1(5,n)\\sim \\tfrac{369}{625}\\binom{n-1}4$, $m_2(6,n)\\sim \\tfrac{671}{1296}\\binom{n-2}4$, $m_3(7,n)\\sim \\tfrac12\\binom{n-3}4$.",
+   "plain": "对五组具体参数 (d,k) = (1,4), (2,5), (1,5), (2,6), (3,7)，当 n = k*q -> infinity（k 整除 n）时，完美匹配最小 d-度阈值 m_d(k,n) 分别渐近等于 (37/64)C(n-1,3)、(1/2)C(n-2,3)、(369/625)C(n-1,4)、(671/1296)C(n-2,4) 与 (1/2)C(n-3,4)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由 Theorem 1.1 与 Theorem 1.2（d >= 1 情形）推出，从而同时依赖外部结果 Samuels 定理（Lemma 2.1，l = 3, 4）、Strong Absorbing Lemma（Lemma 4.1）与 Frankl-Rodl 定理（Lemma 4.2），Mathlib v4.36.0 缺少这些前置定理；已逐项验算五个常数 1-(3/4)^3=37/64、max(1-(4/5)^3,1/2)=1/2、1-(4/5)^4=369/625、1-(5/6)^4=671/1296、max(1-(6/7)^4,1/2)=1/2 均无误。"
   }
  }
 }
