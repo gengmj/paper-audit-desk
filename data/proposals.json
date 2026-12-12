@@ -26,11 +26,34 @@
   "year": 2013,
   "field": "cs.CC",
   "topic": "alg",
-  "abstract": "Say that A is a Hadamard factorization of the identity I_n of size n if the entrywise product of A and the transpose of A is I_n. It can be easily seen that the rank of any Hadamard factorization of the identity must be at least sqrt{n}. Dietzfelbinger et al. raised the question if this bound can be achieved, and showed a boolean Hadamard factorization of the identity of rank n^{0.792}. More recently, Klauck and Wolf gave a construction of Hadamard factorizations of the identity of rank n^{0.613}. Over finite fields, Friesen and Theis resolved the question, showing for a prime p and r=p^t+1 a Hadamard factorization of the identity A of size r(r-1)+1 and rank r over F_p. Here we resolve the question for fields of zero characteristic, up to a constant factor, giving a construction of Hadamard factorizations of the identity of rank r and size (r+1)r/2. The matrices in our construction are blockwise Toeplitz, and have entries whose magnitudes are binomial coefficients.",
   "note": "建议审计第 3 节 Claim 6 与 Claim 8 的联合结论：对每个正整数 r，令 n=r(r+1)/2，存在 n 阶整数矩阵 A，使 A 与其转置的逐项乘积为单位矩阵且 A 在有理数域上的秩恰为 r，这一通信复杂度中的 fooling set 构造可用逐项等式与 Matrix.rank 表述。",
   "user": "KEYLUNdhdh",
   "issue": 2604,
   "at": "2026-12-12T16:24:37Z",
+  "status": "accepted",
+  "tries": 1,
+  "why": "Hadamard 条件可直接写成有限矩阵的逐项等式，矩阵转置与域上秩也有 Mathlib 定义，无需另建核心理论；具体构造证明虽非平凡，但不影响命题的忠实形式化。",
+  "claim": "对每个正整数 r，令 n=r(r+1)/2，存在 n 阶整数矩阵 A，使所有 i,j 满足 AᵢⱼAⱼᵢ=δᵢⱼ，且将 A 视为有理数矩阵后的秩恰为 r。",
+  "mathlib": [
+   "Matrix",
+   "Matrix.rank",
+   "Matrix.one",
+   "Matrix.transpose",
+   "Rat"
+  ],
+  "decided_at": "2026-12-12T16:27:46Z"
+ },
+ {
+  "id": "1008.0521",
+  "title": "Sensitivity versus block sensitivity of Boolean functions",
+  "year": 2010,
+  "field": "cs.CC",
+  "topic": "alg",
+  "abstract": "Determining the maximal separation between sensitivity and block sensitivity of Boolean functions is of interest for computational complexity theory. We construct a sequence of Boolean functions with bs(f) = 1/2 s(f)^2 + 1/2 s(f). The best known separation previously was bs(f) = 1/2 s(f)^2 due to Rubinstein. We also report results of computer search for functions with at most 12 variables.",
+  "note": "建议审计 Theorem 2（第 2 页）：对任意非负整数 k，存在 (2k+1)² 元布尔函数 f 满足敏感度 s(f)=2k+1 和块敏感度 bs(f)=(2k+1)(k+1)，这一精确分离可通过有限布尔向量上翻转单个坐标及两两不交的坐标块来表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 2605,
+  "at": "2026-12-12T16:29:22Z",
   "status": "pending"
  }
 ]

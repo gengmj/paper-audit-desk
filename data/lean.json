@@ -19351,7 +19351,82 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.2",
+     "Lemma 2.1",
+     "Proposition 2.2",
+     "Proposition 2.3",
+     "Lemma 2.4",
+     "Proposition 2.5",
+     "Lemma 2.6",
+     "Proposition 2.7",
+     "Proposition 2.8",
+     "Lemma 2.9",
+     "Theorem 2.10",
+     "Theorem 2.11",
+     "Lemma 2.12",
+     "Lemma 3.1",
+     "Proposition 3.2",
+     "Corollary 3.3",
+     "Lemma 3.4",
+     "Lemma 3.5",
+     "Corollary 3.6",
+     "Theorem 4.1",
+     "Corollary 4.4",
+     "Theorem 4.5",
+     "Proposition 4.7",
+     "Lemma 4.8",
+     "Lemma 4.9",
+     "Lemma 4.10",
+     "Lemma 4.11",
+     "Lemma 4.12",
+     "Lemma 4.13",
+     "Lemma 4.14",
+     "Lemma 4.15",
+     "Lemma 4.16",
+     "Lemma 4.17",
+     "Lemma 4.18",
+     "Lemma 4.19",
+     "Lemma 4.20",
+     "Proposition 4.22",
+     "Lemma 5.1",
+     "Proposition 5.2"
+    ],
+    "missing": [
+     "Proposition 2.2",
+     "Lemma 2.4",
+     "Proposition 2.5",
+     "Lemma 2.6",
+     "Proposition 2.7",
+     "Theorem 2.11",
+     "Lemma 2.12",
+     "Lemma 3.1",
+     "Theorem 4.1",
+     "Corollary 4.4",
+     "Theorem 4.5",
+     "Proposition 4.7",
+     "Lemma 4.8",
+     "Lemma 4.9",
+     "Lemma 4.10",
+     "Lemma 4.11",
+     "Lemma 4.13",
+     "Lemma 4.14",
+     "Lemma 4.18",
+     "Lemma 4.19",
+     "Lemma 4.20",
+     "Proposition 4.22",
+     "Lemma 5.1",
+     "Proposition 5.2"
+    ],
+    "main": "Theorem 1.1",
+    "at": "2026-12-12T16:27:46Z"
+   }
   },
   "A2600": {
    "id": "A2600",
@@ -73387,8 +73462,17 @@
    "label": "Lemma 2.1",
    "original": "For any set P subset R^2 with N points, |d(P)| >= (N^4 - 2N^3)/|Q(P)|.",
    "plain": "对平面中任意 N 点集 P，非零距离集合 d(P) 的基数至少为 (N^4-2N^3)/|Q(P)|，其中 Q(P) 是满足 d(p1,p2)=d(p3,p4)≠0 的距离四元组集合。用有限集 Cauchy-Schwarz 计数：令 a_r 为距离为 r 的有序对不同点数，则 sum_r a_r = N(N-1)，sum_r a_r^2 = |Q(P)|，由 (sum a_r)^2 <= |d(P)| * sum a_r^2 得结论。已按论文证明给出内核可检查的证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2598,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Proposition 2.2、Lemma 2.4、Proposition 2.5、Lemma 2.6、Proposition 2.7、Theorem 2.11、Lemma 2.12、Lemma 3.1、Theorem 4.1、Corollary 4.4）",
+     "readback": "",
+     "at": "2026-12-12T16:27:46Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -73405,7 +73489,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T16:27:46Z"
   },
   "A2598.claim_2": {
    "id": "A2598.claim_2",
@@ -73415,8 +73500,17 @@
    "label": "Proposition 2.3",
    "original": "Let (p1,p2,p3,p4) be a distance quadruple in Q(P). Then there is a unique g in G so that g(p1)=p3 and g(p2)=p4.",
    "plain": "给定距离四元组（四点属于 P，‖p1-p2‖=‖p3-p4‖≠0），存在唯一的保向刚体运动 g 使 g(p1)=p3、g(p2)=p4。把平面取为复数域 C，保向刚体运动取为 z ↦ a*z+b 且 ‖a‖=1（平面保向等距变换的标准模型）。取 a=(p4-p3)/(p2-p1)、b=p3-a*p1 即得存在性与唯一性，均为初等复代数，已给出内核可检查的证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2598,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Proposition 2.2、Lemma 2.4、Proposition 2.5、Lemma 2.6、Proposition 2.7、Theorem 2.11、Lemma 2.12、Lemma 3.1、Theorem 4.1、Corollary 4.4）",
+     "readback": "",
+     "at": "2026-12-12T16:27:46Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -73433,7 +73527,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T16:27:46Z"
   },
   "A2598.claim_3": {
    "id": "A2598.claim_3",
@@ -73443,12 +73538,22 @@
    "label": "Theorem 1.1",
    "original": "A set of N points in the plane determines >~ N/log N distinct distances.",
    "plain": "平面中 N 个点确定的不同距离数至少为 c*N/log N，其中存在万有常数 c>0（≳ 按原文的定义）。这是本文主定理。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2598,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Proposition 2.2、Lemma 2.4、Proposition 2.5、Lemma 2.6、Proposition 2.7、Theorem 2.11、Lemma 2.12、Lemma 3.1、Theorem 4.1、Corollary 4.4）",
+     "readback": "",
+     "at": "2026-12-12T16:27:46Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明依赖多项式胞腔分解(Theorem 4.1)、flecnode 多项式与直纹面分类(第3节)以及 Szemerédi–Trotter 定理(Theorem 1.4)，Mathlib 均无相应定义与定理；本次会话内无法写出内核可检查的证明，该定理为真故也未找到反例，卡在缺少上述全部几何工具。"
+   "open": "证明依赖多项式胞腔分解(Theorem 4.1)、flecnode 多项式与直纹面分类(第3节)以及 Szemerédi–Trotter 定理(Theorem 1.4)，Mathlib 均无相应定义与定理；本次会话内无法写出内核可检查的证明，该定理为真故也未找到反例，卡在缺少上述全部几何工具。",
+   "notified": "2026-12-12T16:27:46Z"
   },
   "A2600.claim_1": {
    "id": "A2600.claim_1",
