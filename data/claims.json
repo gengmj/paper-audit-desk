@@ -3351,14 +3351,11 @@
   "at": "2026-12-10T09:13:18Z"
  },
  "1107.5971": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "qyssz"
-  ],
-  "user": "ff66ccff",
-  "at": "2026-12-10T10:15:28Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:11:10Z",
+  "issue": 2632,
+  "lead_for": [
    {
     "label": "Example 4.7 (6-Point Space Quadrilaterals in l^2_infty)",
     "severity": "笔误"
