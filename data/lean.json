@@ -21807,7 +21807,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -21849,6 +21849,43 @@
     "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
+   },
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2699": {
+   "id": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "issue": 2699,
+   "at": "2026-12-12T23:30:14Z",
+   "version": "v6",
+   "skipped": [
+    {
+     "label": "Theorem 3.12",
+     "why": "第23页定理3.12依赖前面的好权定义。原版和期刊第624页均在两个极限尾部写 dμ 而未指定积分或函数空间的收敛方式。正文使用全部整数多项式，却未规定负次迭代。Fra15 第1至2页的标量积分使用可逆保测变换。强加可逆性会删除原本允许的系统，读作函数极限则改变值域，无法同时忠实保留两处。原印右侧无权，未改作零。"
+    },
+    {
+     "label": "Remark 3.20",
+     "why": "第26页注3.20引用 Host–Kra 2009 的定义2.3、2.6和推论2.18。其对象是双边有界列，局部量用满足 P(2) 的长区间列。本文的弱混合却对正整数上的一般 Følner 窗口定义。即使将负指标处补零，仍需选择只在区间上比较，或把四点相关和上确界扩到非区间窗口。两者的全称量词和严格蕴含的见证范围不同，文献有不止一种取法。"
+    },
+    {
+     "label": "Remark 3.23",
+     "why": "第26页注3.23的最小化写 Φ，第3.22定理只保证选到子列 Ψ 上的一组分解，所引注3.11的两种唯一性以 Ψ 比较。期刊第627页也没有把最小化、唯一性分配给任意合格分解或某组特别选取的见证。例3.27的尖峰同时紧且弱混合，取原列为子列，零紧分量并非最小，但换成函数本身即达到零距离。两种量词改变结论，未把较强读法的反例报作原文证伪。"
+    },
+    {
+     "label": "Theorem 5.13",
+     "why": "第50页定理5.13与期刊第647页同时用 Ess(Φ)、Bes(G,Ψ) 和 Ψ 下的平均及聚点，没给两序列的关系。定理5.3在应用时要求 Ψ 是子列，类比的定理4.11只用一列。若二者独立，在整数群分别取趋向负、正两侧的长区间，Ψ 的聚点集中在含正半轴的超滤，Φ 的本质超滤却都排除它。要求同列或子列会改变这个结论，不能擅自加上。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
    },
    "package": true
   }
@@ -88444,6 +88481,1766 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A2699.claim_1": {
+   "id": "A2699.claim_1",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 1.1",
+   "original": "\\begin{conjecture}[\\Erdos{} sumset conjecture]\n\\label{conjecture_erdossumset}\nIf $A\\subset\\N$ has positive upper density, i.e.\n\\[\n\\limsup_{N\\to\\infty} \\frac{|A\\cap \\{1,\\ldots,N\\}|}{N} > 0,\n\\]\nthen $A$ contains $B + C $, where $B$ and $C$ are infinite subsets of $\\N$.\n\\end{conjecture}",
+   "plain": "若正整数子集在首段 [1,N] 上的上密度严格为正，则有两个无限子集 B、C 的全体两两和落在原集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "首段正上密度到无限和集的无条件推导仍缺少本篇第2.6定理的构造。"
+  },
+  "A2699.claim_2": {
+   "id": "A2699.claim_2",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.2",
+   "original": "\\begin{theorem}\n\\label{thm_erdosNatural}\nFor every $A \\subset \\N$ that satisfies $\\upperdens_\\Phi(A)>0$ for some \\Folner{} sequence $\\Phi$ one can find infinite sets $B,C \\subset \\N$ with $B+C \\subset A$.\n\\end{theorem}",
+   "plain": "若至少一个非空有限正整数集构成的 Følner 序列使上密度为正，就有两个无限集合之和落在原集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺任意窗口上由正上密度选出满足第2.2定理的非主超滤及正的迭代极限。"
+  },
+  "A2699.claim_3": {
+   "id": "A2699.claim_3",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.3",
+   "original": "\\begin{theorem}\n\\label{thm_erdos_sumset_amenable}\nLet $G$ be a countable group, let $\\Phi$ be a two-sided \\Folner{} sequence on $G$ and let $A \\subset G$ be such that $\\upperdens_\\Phi(A) > 0$.\nThen there are infinite sets $B,C \\subset G$ with $BC= \\{ bc : b \\in B, c \\in C \\} \\subset A$.\n\\end{theorem}",
+   "plain": "任意可数群、双侧 Følner 序列和上密度为正的子集 A，均有无限 B、C 且 BC 包含于 A，保持乘积顺序。 核验范围为下述情形。单元素群，窗口恒为全集，A 为全集。双侧平移差为空，密度为一，群内无无限子集。只涉及把有限群包含在可数群中的读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_4": {
+   "id": "A2699.claim_4",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.1",
+   "original": "\\begin{lemma}[cf.\\ \\cref{lem:ultrafilterErdosGroups}]\n\\label{lem:ultrafilterErdos}\nFix $A \\subset \\N$.\nThere are non-principal ultrafilters $\\ultra{p}$ and $\\ultra{q}$ with the property that $A \\in \\ultra{p} +\\ultra{q}$ and $A \\in \\ultra{q} + \\ultra{p}$ if and only if there are infinite sets $B,C \\subset \\N$ with $B+C \\subset A$.\n\\end{lemma}",
+   "plain": "对任意 A，存在两个非主超滤使 A 同时属于 p+q 及 q+p，等价于 A 含两个无限集的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_5": {
+   "id": "A2699.claim_5",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2.2",
+   "original": "\\begin{theorem}\n\\label{prop_withultrafilters}\nLet $A\\subset\\N$.\nIf there exist a \\Folner{} sequence $\\Phi$ in $\\N$ and a non-principal ultrafilter $\\ultra{p}\\in\\beta\\N$ such that\n$\\dens_\\Phi\\big((A-n)\\cap(A-\\ultra{p})\\big)$ exists for all $n\\in\\N$ and\n\\begin{equation}\n\\label{eq_prop_withultrafilters}\n\\lim_{n\\to\\ultra{p}}\\dens_\\Phi\\big((A-n)\\cap(A-\\ultra{p})\\big)>0\n\\end{equation}\nthen there exist infinite sets $B,C\\subset\\N$ such that $A\\supset B+C$.\n\\end{theorem}",
+   "plain": "若对某一 Følner 序列和非主 p，各个 (A−n) 与 (A−p) 之交都有密度，且沿 p 的这些密度之极限严格为正，则 A 含无限集和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_6": {
+   "id": "A2699.claim_6",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.3",
+   "original": "\\begin{lemma}\n[{cf.\\ \\cite[Theorem 1.1]{Bergelson85}}]\\label{thm_bergelson}\nLet $(X,\\mathcal{B},\\mu)$ be a probability space and let $n \\mapsto B_n$ be a sequence in $\\mathcal{B}$.\nAssume that there exists $\\epsilon>0$ such that $\\mu(B_n)\\geq\\epsilon$ for all $n\\in\\N$.\nThen there exists an injective map $\\sigma \\colon \\N \\to \\N$ such that\n\\begin{equation}\\label{eq_thm_bergelson}\n\\mu\\left(B_{\\sigma(1)}\\cap\\cdots\\cap B_{\\sigma(n)}\\right)>0\n\\end{equation}\nfor every $n \\in \\N$.\n\\end{lemma}",
+   "plain": "概率空间中任一可测集合序列若有统一正测度下界，就有单射索引使首任意多项的交都有正测度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_7": {
+   "id": "A2699.claim_7",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 2.4",
+   "original": "\\begin{corollary}\n\\label{cor_bergelsonlemma}\nLet $\\Phi$ be a \\Folner{} sequence on $\\N$ and, for each $n\\in\\N$, let $A_n\\subset\\N$.\nAssume $\\dens_\\Phi(A_n)$ exists for all $n \\in \\N$ and that there exists $\\epsilon>0$ such that $\\dens_\\Phi(A_n)\\geq\\epsilon$ for all $n\\in\\N$.\nThen there exists an injective sequence $\\sigma\\colon\\N\\to\\N$ such that\n\\[\n\\upperdens_\\Phi\\left(A_{\\sigma(1)}\\cap\\cdots\\cap A_{\\sigma(n)}\\right)>0\n\\]\nfor every $n \\in \\N$.\n\\end{corollary}",
+   "plain": "每个 A_n 的密度都存在并具有共同正下界时，有单射索引使每个首段交的上密度严格为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_8": {
+   "id": "A2699.claim_8",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 2.5",
+   "original": "\\begin{proposition}\n\\label{prop_depoint}\nLet $A\\subset\\N$.\nIf there exist a \\Folner{} sequence $\\Phi$ in $\\N$, a set $L\\subset\\N$ and $\\epsilon>0$ such that $\\dens_\\Phi\\big((A-m)\\cap L\\big)$ exists for every $m\\in\\N$, and for every finite subset $F\\subset L$\n\\begin{equation}\n\\label{eq_prop_depoint}\n\\bigcap_{\\ell\\in F}(A-\\ell)\\ \\cap\\ \\Big\\{m\\in\\N:\\dens_\\Phi\\big((A-m)\\cap L\\big)>\\epsilon\\Big\\}\\text{ is infinite}\n\\end{equation}\nthen there exist infinite sets $B,C$ such that $A\\supset B+C$.\n\\end{proposition}",
+   "plain": "固定 F、L 与 ε>0。若每个 (A−m)∩L 的密度存在，且任意有限 E⊆L 都有无穷多个 m 满足所有 m+e∈A 和该密度大于 ε，则 A 含两个无限集之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_9": {
+   "id": "A2699.claim_9",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2.6",
+   "original": "\\begin{theorem}\n\\label{thm_functionalErdosNatural}\nLet $A\\subset\\N$ and let $\\Phi$ be a \\Folner{} sequence on $\\N$ with $\\dens_\\Phi(A)$ existing.\nFor every $\\epsilon>0$ there exists a \\Folner{} subsequence $\\Psi$ of $\\Phi$ and a non-principal ultrafilter $\\ultra{p} \\in \\beta \\N$ such that $\\dens_{\\Psi}( (A-m) \\cap (A - \\ultra{p}) )$ exists for all $m\\in \\N$ and\n\\begin{equation}\n\\label{eqn_functionalErdosNatural}\n\\lim_{m \\to \\ultra{p}} \\dens_{\\Psi} \\big( (A-m) \\cap (A - \\ultra{p}) \\big)\n\\geq\n\\dens_{\\Psi}(A)^2 - \\epsilon\n\\end{equation}\nholds.\n\\end{theorem}",
+   "plain": "F 密度 d 存在时，对每个正误差有 Følner 子列及非主 p，使全部交的子列密度存在且沿 p 的极限至少为 d² 减误差。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未从指示函数的分解构造同时满足所有交集密度和平方下界的一个子列。"
+  },
+  "A2699.claim_10": {
+   "id": "A2699.claim_10",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2.7",
+   "original": "\\begin{theorem}\n\\label{thm_hilbertErdosNatural}\nLet $f$ be a non-negative bounded function on $\\N$ and let $\\Phi$ be a \\Folner{} sequence on $\\N$ such that $\\bilin{1}{f}_\\Phi$ exists.\nFor every $\\epsilon > 0$ there exists a subsequence $\\Psi$ of $\\Phi$ and a non-principal ultrafilter $\\ultra{p} \\in \\beta \\N$ such that $\\bilin{\\rmult^m f}{\\rmult^\\ultra{p} f}_\\Psi$ exists for all $m \\in \\N$ and\n\\begin{equation}\n\\label{eqn_hilbertErdosNatural}\n\\lim_{m \\to \\ultra{p}} \\bilin{ \\rmult^m f }{ \\rmult^\\ultra{p} f }_\\Psi\n\\geq\n\\bilin{1}{f}_\\Psi^2  - \\epsilon\n\\end{equation}\nholds.\n\\end{theorem}",
+   "plain": "有界非负 f 的均值存在时，对每个正误差存在子列和非主 p，使每个平移与超滤平移的内积存在，沿 p 的极限至少为该子列均值平方减误差。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还未在同一个超滤上完成有界非负函数的平移内积存在性及外极限下界。"
+  },
+  "A2699.claim_11": {
+   "id": "A2699.claim_11",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3.1",
+   "original": "\\begin{proposition}\n\\label{prop_weak-completeness}\nLet $j \\mapsto f_j$ be a sequence in $\\lp{2}(\\N,\\Phi)$ that is Cauchy with respect to $\\nbar \\cdot \\nbar_\\Phi$.\nThen there exists a subsequence $\\Psi$ of $\\Phi$ and $f\\in \\lp{2}(\\N,\\Psi)$ such that $\\nbar f - f_j \\nbar_{\\Psi} \\to 0$ as $j \\to \\infty$.\nMoreover, if all the $f_j$ take values in an interval $[a,b]$, then so does $f$.\n\\end{proposition}",
+   "plain": "对有限半范数函数的每个柯西列，存在窗口子列和沿它的有限半范数极限函数，保持任一全列共用的实闭区间值域。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_12": {
+   "id": "A2699.claim_12",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 3.2",
+   "original": "\\begin{remark}\nIf the \\Folner{} sequence $\\Phi$ satisfies $\\Phi_N\\subset \\Phi_{N+1}$ for all $N\\in\\N$, then one can adapt the proof of \\cite[II\\,\\S2]{MR0013443} to show that $\\lp{2}(\\N,\\Phi)$ is complete with respect to $\\nbar\\cdot\\nbar_\\Phi$, meaning that any sequence of functions in $\\lp{2}(\\N,\\Phi)$ that is Cauchy with respect to $\\nbar\\cdot\\nbar_\\Phi$ has a limit in $\\lp{2}(\\N,\\Phi)$.\nIn particular, in this case it is not necessary to pass to a subsequence of $\\Phi$.\nWe do not pursue this here for two reasons: on the one hand, the proof of \\cref{prop_weak-completeness} is much shorter. On the other hand, we find it necessary to pass to subsequences of \\Folner{} sequences frequently for many reasons, so we see no reason not to do so here as well.\n\\end{remark}",
+   "plain": "若每一窗口包含于后一窗口，每个柯西列在原窗口序列的半范数中就有有限半范数极限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_13": {
+   "id": "A2699.claim_13",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.3",
+   "original": "\\begin{lemma}[Bessel's inequality]\\label{lemma_bessel}\nLet $u_1,u_2,\\dots$ be a sequence in $\\lp{2}(\\N,\\Phi)$ such that $\\nbar u_j \\nbar_\\Phi = 1$ for all $j \\in \\N$ and $\\bilin{ u_j }{ u_k}_\\Phi$ exists and is $0$ for all $j \\ne k$.\nIf $u \\in \\lp{2}(\\N,\\Phi)$ is such that $\\bilin{u}{u_j}_\\Phi$ exists for all $j \\in \\N$, then\n\\[\n\\sum_{j=1}^\\infty \\big|\\bilin{u}{u_j}_\\Phi \\big|^2\n\\leq\n\\nbar u \\nbar_\\Phi^2\n\\]\nholds.\n\\end{lemma}",
+   "plain": "各 u_j 半范数为一且不同项两两内积存在并为零时，对任一具有全部所需内积的 u，内积模方之和不超过 u 的半范数平方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_14": {
+   "id": "A2699.claim_14",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.6",
+   "original": "\\begin{theorem}\n\\label{thm_besicSplitting}\nFor every \\Folner{} sequence $\\Phi$ on $\\N$ and any $f\\in\\lp{2}(\\N,\\Phi)$ there is a subsequence $\\Psi$ of $\\Phi$ and functions $f_\\bes\\in\\bes(\\N,\\Psi)$ and $f_\\anti  \\in\\bes(\\N,\\Psi)^\\perp$ such that $f= f_\\bes+f_\\anti$.\nMoreover, $f_\\bes$ minimizes the distance between $f$ and $\\bes(\\N,\\Psi)$ in the sense that\n\\[\n\\nbar f - f_\\bes \\nbar_\\Psi = \\inf\\{\\nbar f - g \\nbar_\\Psi: g\\in \\bes(\\N,\\Psi)\\}\n\\]\nand if $f$ takes values in an interval $[a,b]$, then so does $f_\\bes$.\n\\end{theorem}",
+   "plain": "任意有限半范数 f 在某子列上分为 Bes 与频率正交部分，前者是所有 Bes 候选中的半范数最佳逼近并继承实闭区间值域。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还缺把 Bes 投影族性质与共同子列上的正交最小化和区间保持拼合的证明。"
+  },
+  "A2699.claim_15": {
+   "id": "A2699.claim_15",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.7",
+   "original": "\\begin{lemma}\n\\label{lemma_exponentialfolnervanish}\nLet $\\theta\\in(0,1)$ and let $\\Phi$ be a \\Folner{} sequence. Then\n\\begin{equation}\n\\label{eqn_exponentialfolnervanish}\n\\lim_{N\\to\\infty}\\frac1{|\\Phi_N|}\\sum_{n\\in\\Phi_N}e^{2\\pi in\\theta}=0.\n\\end{equation}\nIn particular $\\bilin{a}{b}_\\Phi$ exists for all trigonometric polynomials $a$ and $b$.\n\\end{lemma}",
+   "plain": "任意 0<θ<1 和 Følner 序列，正号复指数的均值趋零，同时任意两三角多项式的内积存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_16": {
+   "id": "A2699.claim_16",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.8",
+   "original": "\\begin{theorem}\n\\label{thm_besicProjectionFamily}\nThe assignment $\\Phi \\mapsto \\bes(\\N,\\Phi)$ is a projection family.\n\\end{theorem}",
+   "plain": "Φ 映至 Bes(Φ) 满足六项投影族条件，包括实值函数逐点取最大、半范数闭和最终子列单调。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已完成三角多项式内积部分。还缺逼近后逐点取最大、闭性及各子列条件的联合证明。"
+  },
+  "A2699.claim_17": {
+   "id": "A2699.claim_17",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.9",
+   "original": "\\begin{theorem}\n\\label{thm_general_dichotomy}\nLet $U$ be a projection family and let $\\Phi$ be a \\Folner{} sequence.\nFor every $f \\in \\lp{2}(\\N,\\Phi)$ there exists a subsequence $\\Psi$ of $\\Phi$ and there is $f_U\\in U(\\Psi)$ such that:\n\\begin{enumerate}\n  \\item $f - f_U\\in U(\\Psi)^\\perp$,\n  \\item $f_U$ minimizes the distance between $f$ and $U(\\Psi)$ in the sense that $\\nbar f - f_U \\nbar_\\Psi = \\inf \\{\\nbar f - g \\nbar_\\Psi: g\\in U(\\Psi)\\}$,\n  \\item if $f$ takes values in an interval $[a,b]$ then $f_U$ takes values in $[a,b]$.\n\\end{enumerate}\n\\end{theorem}",
+   "plain": "任一投影族和任一有限半范数 f，在某子列上存在族中分量，使余项正交、距离最小且该分量保持原值域闭区间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未构造对每个投影族都适用的子列投影见证并证明实值域保持。"
+  },
+  "A2699.claim_18": {
+   "id": "A2699.claim_18",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.10",
+   "original": "\\begin{lemma}\n\\label{lem_spectrumn-is-coutable}\nLet $U$ be a projection family and let $\\Phi$ be a \\Folner{} sequence.\nFor every $f\\in\\lp{2}(\\N,\\Phi)$ there exists a subsequence $\\Psi$ of $\\Phi$ such that the inner product $\\bilin{f}{u}_{\\Psi}$ exists whenever $u\\in U(\\Psi)$.\n\\end{lemma}",
+   "plain": "对每个投影族和 f，有同一子列使 f 与该子列上族中每个函数的内积均存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "逐对抽取已有证明，但任意子列上投影族可变，尚缺一个同时适用的子列。"
+  },
+  "A2699.claim_19": {
+   "id": "A2699.claim_19",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 3.11",
+   "original": "\\begin{remark}\n\\label{rem_values_in_interval}\nUnder the assumptions of \\cref{thm_general_dichotomy}, the function $f_U\\in U(\\Psi)$ is unique in the following two senses:\n\\begin{enumerate}\t\n[label=(\\alph{enumi}),ref=(\\alph{enumi}),leftmargin=1cm]\n\\item\n\\label{itm_vii1}\nIf $f_{U}'\\in U(\\Psi)$ is such that $f-f_U'\\in U(\\Psi)^\\perp$ then $\\nbar f_U-f_U'\\nbar_\\Psi=0$.\n\\item\n\\label{itm_vii2}\nIf $f_U'\\in U(\\Psi)$ also minimizes the distance between $f$ and $U(\\Psi)$ (i.e.\\ $\\nbar f - f_U' \\nbar_\\Psi = \\inf \\{\\nbar f - g \\nbar_\\Psi: g\\in U(\\Psi)\\}$), then $\\nbar f_U-f_U'\\nbar_\\Psi=0$.\n\\end{enumerate}\nIn the second half of the proof of \\cref{thm_general_dichotomy} we show that a function $f_U'\\in U(\\Psi)$ that minimizes the distance between $f$ and $U(\\Psi)$ must satisfy $f-f_U'\\in U(\\Psi)^\\perp$; therefore\npart \\ref{itm_vii2} follows from part \\ref{itm_vii1}.\n\nTo verify part \\ref{itm_vii1}, note that $f-f_U,f-f_U'\\in U(\\Psi)^\\perp$ implies that $f_U-f_U'\\in U(\\Psi)^\\perp$, while $f_U,f_U'\\in U(\\Psi)$ implies that $f_U-f_U'$, and therefore $\\|f_U-f_U'\\|^2={\\bilin{f_U-f_U'}{f_U-f_U'}}=0$.\n\\end{remark}",
+   "plain": "在定理3.9所得同一子列上，任一余项正交的候选及任一最佳逼近候选各自与给出的分量之差半范数为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_21": {
+   "id": "A2699.claim_21",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.15",
+   "original": "\\begin{theorem}[The Jacobs-de Leeuw-Glicksberg splitting]\n\\label{thm_JdLG_for_N}\nLet $\\umult$ be an isometry on a Hilbert space $\\Hilb$.\nThen $\\Hilb_\\comp$ and $\\Hilb_\\wm$ are orthogonal spaces and $\\Hilb=\\Hilb_{\\compact}\\oplus \\Hilb_{\\wm}$.\nIn particular, for any $x\\in\\Hilb$ there exist $x_\\compact\\in\\Hilb_\\compact$ and $x_\\wm\\in\\Hilb_\\wm$ such that $x=x_\\comp + x_\\wm$.\n\\end{theorem}",
+   "plain": "每个复 Hilbert 空间线性等距算子下，紧向量与弱混合向量互相正交，每个向量均恰有一对这种分解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核实两类向量构成闭不变子空间，尚缺互相正交和整个空间上唯一分解的联合证明。"
+  },
+  "A2699.claim_22": {
+   "id": "A2699.claim_22",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.18",
+   "original": "\\begin{lemma}\n\\label{lem:waltersDensity}\nIf $f \\in \\lp{2}(\\N,\\Phi)$ is weak mixing along $\\Phi$ then\n\\[\n\\lim_{N \\to \\infty} \\frac{1}{|\\Psi_N|} \\sum_{n \\in \\Psi_N} \\left| \\bilin{\\rmult^n f}{h}_\\Psi \\right| = 0\n\\]\nfor all subsequences $\\Psi$ of $\\Phi$ and all $h \\in \\lp{2}(\\N,\\Psi)$ such that $\\bilin{\\rmult^n f}{h}_\\Psi$ exists for all $n \\in \\N$.\n\\end{lemma}",
+   "plain": "弱混合函数沿任一子列，对所有在该子列上有限半范数且各平移内积都存在的 h，其平移内积绝对值的子列均值趋零。 核验范围为下述情形。以 L=k+3 取长度 L³ 的窗口，右端不含的紧邻点为 2^(L³)，该点放高度 L²，窗口末 L 个位置的检验函数高度 L。每一固定正平移对有界检验的平均趋零，对此无界检验的内积却恒为一。第11页内积定义只要求极限存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_23": {
+   "id": "A2699.claim_23",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.19",
+   "original": "\\begin{lemma}\nLet $\\Phi$ be a \\Folner{} sequence and let $f,h\\in\\lp{2}(\\N,\\Phi)$ be compact and weak mixing along $\\Phi$, respectively.\nThen $\\bilin fh_\\Phi=0$.\n\\end{lemma}",
+   "plain": "若 f 紧且 h 弱混合，二者的复内积存在且等于零。 核验范围为下述情形。按例3.27取 f=h。所有固定正平移在充分靠后的窗口恒零，故同时紧和弱混合。但未平移的自身内积为一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_25": {
+   "id": "A2699.claim_25",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Example 3.21",
+   "original": "\\begin{example}\n\\label{example_1}\nWe will now construct a bounded function $f\\colon\\N\\to\\C$ and a \\Folner{} sequence $\\Phi$ such that $f$ is simultaneously compact along $\\Phi$ and a member of $\\bes(\\N,\\Phi)^\\perp$.\nLet $k \\mapsto N_k$ be an increasing sequence of natural numbers with $N_{k-1}/N_k \\to 0$ as $k\\to\\infty$.\n Assume $f$ has already been defined on the interval $[1,N_k)$. Then we define $f$ on the interval $[N_k,N_{k+1})$ by\n\\[\nf(n)\\coloneqq\n\\begin{cases}\n(-1)^n,&\\text{if }n\\in \\left[ N_k,\\big\\lfloor\\tfrac{N_{k+1}}{2}\\big\\rfloor\\right)\n\\\\\n\\\\\n-(-1)^{n},&\\text{if }n\\in \\left[\\big\\lfloor\\tfrac{N_{k+1}}{2} \\big\\rfloor,N_{k+1}\\right)\n\\end{cases}\n\\]\nfor all $N_k \\le n < N_{k+1}$.\nAlso, let $\\Phi$ denote the \\Folner{} sequence given by $\\Phi_k\\coloneqq [1,N_k]$ for all $k\\in\\N$.\nIt is then easy to verify that $\\nbar T^2 f-f\\nbar_{\\Phi}=0$ and hence $f$ is compact with respect to $\\Phi$.\nHowever, using \\cref{lemma_exponentialfolnervanish} when $\\theta \\ne \\frac{1}{2}$ and direct calculation when $\\theta = \\frac{1}{2}$, one can show that $\\bilin{f}{e_\\theta}_\\Phi=0$ for all $\\theta\\in\\T$, where $e_\\theta(n)\\coloneqq e^{2\\pi i n\\theta}$, which implies that $f\\in\\bes(\\N,\\Phi)^\\perp$.\n\\end{example}",
+   "plain": "任意严格递增且相邻比趋零的 N_k，分块交替符号以 floor(N_{k+1}/2) 分割。在 [1,N_k] 窗口上，函数有界、二步平移差半范数零、紧且与每个频率正交。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺交替符号分块对所有实频率的统一论证和截断点附近的边界估计。"
+  },
+  "A2699.claim_26": {
+   "id": "A2699.claim_26",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.22",
+   "original": "\\begin{theorem}\n\\label{thm_jdlgSplitting}\nFor every $f\\in\\lp{2}(\\N,\\Phi)$ there is a subsequence $\\Psi$ of $\\Phi$ and functions $f_\\comp,f_\\wm \\in\\lp{2}(\\N,\\Psi)$ with $f_\\comp$ compact along $\\Psi$, $f_\\wm$ weak mixing along $\\Psi$, and $f = f_\\comp + f_\\wm$.\nMoreover, if $f$ is real-valued with $a\\leq f \\leq b$ for some $a\\leq b$ then $f_\\comp$ is real-valued and satisfies $a\\leq f_\\comp \\leq b$.\n\\end{theorem}",
+   "plain": "任意有限半范数 f 在某子列上是紧函数与弱混合函数之和，两者半范数有限，紧分量继承 f 的实闭区间值域。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "无界函数的逐点拼合与有界函数的动力系统分解尚未组合成同一子列上的两项分解。"
+  },
+  "A2699.claim_28": {
+   "id": "A2699.claim_28",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.24",
+   "original": "\\begin{lemma}\n\\label{lem_compact_functions}\nLet $(X,\\mu,T)$ be a measure preserving system.\nFor the isometry $\\umult f = f \\circ T$ of the Hilbert space $\\lp{2}(X,\\mu)$ the constant functions are compact, $|\\phi|$ is compact whenever $\\phi$ is, and both $\\min \\{ \\phi,\\psi \\}$ and $\\max \\{ \\phi,\\psi \\}$ are compact whenever $\\phi,\\psi$ are compact and real-valued.\n\\end{lemma}",
+   "plain": "空间为紧拓扑空间，可测结构为 Borel σ 代数，配概率测度，T 可测且保该测度。没有额外要求 T 可逆、连续或空间可度量。对每个上述保测系统，L² 上按 T 复合的等距算子使常数函数为紧向量，保持紧函数取模的紧性。任意两个几乎处处实值的紧函数逐点取最小、最大后也紧。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_29": {
+   "id": "A2699.claim_29",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 3.25",
+   "original": "\\begin{corollary}\n\\label{cor_compact_part_positive_bounded}\nUnder the hypothesis of \\cref{lem_compact_functions} if $a \\le \\phi \\le b$ for some $a\\leq b $ then $a \\le \\phi_\\comp \\le b$.\n\\end{corollary}",
+   "plain": "空间为紧拓扑空间，可测结构为 Borel σ 代数，配概率测度，T 可测且保该测度。没有额外要求 T 可逆、连续或空间可度量。对每个上述保测系统，若平方可积函数几乎处处实值并落在实闭区间 [a,b]，则其到紧向量子空间的正交投影也几乎处处实值且落在同一区间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_30": {
+   "id": "A2699.claim_30",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.26",
+   "original": "\\begin{lemma}%[Metrizable correspondence principle]\n\\label{lemma_metric-correcpondence}\nLet $J$ be a finite or countably infinite set and let $\\{a_i:i\\in J\\}$ be a collection of bounded functions from $\\N$ to $\\C$. Then there exists a compact metric space $X$, a continuous map $\\smult\\colon X\\to X$, functions $F_i\\in \\cont(X)$ for each $i\\in J$, and a point $x\\in X$ with a dense orbit under $\\smult$ such that\n\\begin{equation}\n\\label{eqn_metric_correspondence_for_N}\na_i(n)=  F_i(\\smult^n x)\\qquad\\forall n\\in\\N,~\\forall i\\in J.\n\\end{equation}\n\\end{lemma}",
+   "plain": "任意有限或可数无限索引族中每个正整数函数各自有界时，存在共同的紧度量空间、连续自映射、稠密轨道点及各连续观测函数，逐项逐时恢复所有原数值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_31": {
+   "id": "A2699.claim_31",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Example 3.27",
+   "original": "\\begin{example}\n\\label{eg:noBoundedApprox}\nPut $\\Phi_N = [2^N,2^N + N)$ and\n\\[\nf = \\sum_{N \\in \\N} 1_{\\{2^N\\}} \\sqrt{N}\n\\]\nwhich is in $\\lp{2}(\\N,\\Phi)$ because\n\\[\n\\frac{1}{|\\Phi_N|} \\sum_{n \\in \\Phi_N} |f(n)|^2\n=\n\\frac{1}{N} |\\sqrt{N}|^2\n=\n1\n\\]\nbut is not approximable in $\\lp{2}(\\N,\\Phi)$ by bounded functions because the sequence $k \\mapsto f 1_{\\{ f \\le k\\}}$ converges to zero in $\\lp{2}(\\N,\\Phi)$.\n\\end{example}",
+   "plain": "取 [2^N,2^N+N) 及仅在 2^N 处取 √N 的函数。各窗口均方为一，函数具有有限半范数，但不能由有界函数任意逼近，阈值截断列半范数趋零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_32": {
+   "id": "A2699.claim_32",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.1",
+   "original": "\\begin{theorem}\n\\label{thm_choosingUltra}\nFix $\\epsilon > 0$ and a \\Folner{} sequence $\\Phi$ on $\\N$.\nGiven $f_\\bes\\in\\bes(\\N,\\Phi)$ bounded and non-negative, $f_\\anti\\in\\bes(\\N,\\Phi)^\\perp$ bounded and real-valued, and $f_\\comp\\in\\lp{2}(\\N,\\Phi)$ bounded, non-negative and compact along $\\Phi$, one can find a subsequence $\\Psi$ of $\\Phi$ and an ultrafilter $\\ultra{p} \\in \\beta \\N$ such that:\n\\begin{enumerate}\t\n[label=\\textbf{\\textup{U\\arabic{enumi}.}},ref=\\textbf{U\\arabic{enumi}},leftmargin=1cm]\n\\item\n\\label{req_essential}\n$\\upperdens_\\Psi(E) > 0$ for all $E \\in \\ultra{p}$;\n\\item\n\\label{req_compact}\n$\\{ n \\in \\N : \\nbar \\rmult^n f_\\comp - f_\\comp \\nbar_\\Psi < \\tfrac{\\epsilon}{3} \\} \\in \\ultra{p}$;\n\\item\n\\label{req_besicovitch}\n$\\nbar \\rmult^\\ultra{p} f_\\bes - f_\\bes \\nbar_\\Psi < \\tfrac{\\epsilon}{3}$;\n\\item\n\\label{req_beig}\n$\\bilin{f_\\comp}{\\rmult^\\ultra{p} f_\\anti}_\\Psi$ is non-negative.\n\\end{enumerate}\n\\end{theorem}",
+   "plain": "三种规定的有界函数和任意正误差下，同一子列和超滤使任一成员上密度正、紧项回归集属于该超滤、Bes 项超滤移位差小于 ε/3，且紧项与正交项的超滤移位内积非负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺同时满足四个要求的一个超滤，特别是正交项的超滤移位和紧项内积非负。"
+  },
+  "A2699.claim_33": {
+   "id": "A2699.claim_33",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.4",
+   "original": "\\begin{lemma}\\label{lemma_support}\nLet $\\Phi$ be a \\Folner{} sequence on $\\N$.\nThen $\\Phi$ almost every $\\ultra{p}$ belongs to $\\ess(\\Phi)$.\n\\end{lemma}",
+   "plain": "每个 Φ 下本质超滤之集为 Borel 集，对每个经验测度弱星聚点均有满测度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_34": {
+   "id": "A2699.claim_34",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.6",
+   "original": "\\begin{lemma}\n\\label{lem_bohr_intersect}\nIf $A$ and $B$ are Bohr$_0$ sets then so is $A \\cap B$.\n\\end{lemma}",
+   "plain": "任意两个 Bohr₀ 集的交仍为 Bohr₀ 集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_35": {
+   "id": "A2699.claim_35",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.7",
+   "original": "\\begin{lemma}\n\\label{lem_bohr_semigroup}\nLet $a : \\N \\to G$ be a homomorphism from $\\N$ to a compact abelian topological group $G$.\nThen the closure of the image of $a$ is a subgroup of $G$.\t\n\\end{lemma}",
+   "plain": "从正整数到紧 Hausdorff 阿贝尔群任意同态的像的闭包为子群。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_36": {
+   "id": "A2699.claim_36",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.8",
+   "original": "\\begin{lemma}\n\\label{lem_bohr_sets_have_positive_density}\nIf $B\\subset \\N$ is a non-empty Bohr set then for every \\Folner{} sequence $\\Phi$  its indicator function $1_B$ is in $\\bes(\\N,\\Phi)$ and $\\dens_\\Phi(B) > 0$.\n\\end{lemma}",
+   "plain": "任意非空 Bohr 集 B 在每个 Følner 序列上，示性函数属于 Bes 且通常密度存在并严格为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原印只要求环境群的开集边界为零测。改用像闭包后需要独立处理截面边界，尚无完整核验证据。"
+  },
+  "A2699.claim_37": {
+   "id": "A2699.claim_37",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.9",
+   "original": "\\begin{lemma}\n\\label{cor_compact_returns_Bohralternative}\nFor every function $f\\in\\lp{2}(\\N,\\Phi)$ that is compact along $\\Phi$ and every $\\epsilon>0$, the set $\\{ n \\in \\N : \\nbar \\rmult^n f - f \\nbar_\\Phi < \\epsilon \\}$ contains a Bohr$_0$ set $B_\\comp$.\n\\end{lemma}",
+   "plain": "每个紧函数、任意 ε>0 的严格 ε 回归集合含某个 Bohr₀ 集。 核验范围为下述情形。仍取例3.27。在原窗口上半范数为一，每个固定正平移的半范数为零。严格小于一的回归集为空，每个 Bohr₀ 集却非空。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_38": {
+   "id": "A2699.claim_38",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.10",
+   "original": "\\begin{theorem}\n\\label{thm_Besicovitchpshift}\nLet $\\Phi$ be a \\Folner{} sequence on $\\N$ and let $f\\in\\bes(\\N,\\Phi)$.\nFor every $\\epsilon>0$ there exists a Bohr$_0$ set $B$ and a subsequence $\\Psi$ of $\\Phi$ such that for $\\Psi$ almost every ultrafilter $\\ultra{p}\\in\\cl(B)$ we have $\\|\\rmult^\\ultra{p} f-f\\|_\\Psi<\\epsilon$.\n\\end{theorem}",
+   "plain": "每个 Bes 函数和任意正误差均有 Bohr₀ 集及子列，使在该集闭包上的子列几乎每个超滤平移该函数后与原函数相差的半范数严格小于误差。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "定义先对有界函数给出超滤平移，此处保留全部 Bes 函数。几乎处处存在性和误差界还未证明。"
+  },
+  "A2699.claim_39": {
+   "id": "A2699.claim_39",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.11",
+   "original": "\\begin{theorem}\n\\label{thm_beig}\nSuppose $f$ is a real-valued bounded function that belongs to $\\bes(\\N,\\Psi)^\\perp$. Then for every non-empty Bohr set $B \\subset \\N$ and every bounded function $h \\colon \\N \\to \\R$ the set\n\\begin{equation}\n\\label{eqn_set_of_good_ultrafilters_in_N}\n\\left\\{ \\ultra{p} \\in \\cl(B) : \\limsup_{N \\to \\infty} \\frac{1}{|\\Psi_N|} \\sum_{m \\in \\Psi_N} h(m) \\, (\\rmult^\\ultra{p} f)(m) \\ge 0 \\right\\}\n\\end{equation}\nis Borel measurable and has positive measure with respect to every $\\mu \\in \\M{\\Psi}$.\n\\end{theorem}",
+   "plain": "实值有界且与 Bes 正交的 f，任意非空 Bohr 集及实值有界 h，满足 h 乘该超滤移位的均值上极限非负的闭包内超滤集 Borel 可测，对所有指定经验聚点有正测度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还需同时核实非负上极限集合的 Borel 性及对每一个经验聚点测度的正性。"
+  },
+  "A2699.claim_40": {
+   "id": "A2699.claim_40",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.12",
+   "original": "\\begin{lemma}\n\\label{lem_ultraBohrIsBohr}\nLet $\\Phi$ be a \\Folner{} sequence on $\\N$.\nIf $a $ is a trigonometric polynomial and $\\ultra{p} \\in \\beta \\N$ then $\\rmult^\\ultra{p} a$ is a trigonometric polynomial and $\\|\\rmult^\\ultra{p} a\\|_\\Phi=\\|a\\|_\\Phi$.\n\\end{lemma}",
+   "plain": "任意三角多项式和超滤，其超滤平移存在、仍是三角多项式，并保持给定 Φ 下的半范数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_41": {
+   "id": "A2699.claim_41",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.14",
+   "original": "\\begin{theorem}[see {\\cite[Theorem 1.2]{MR1865397}}]\n\\label{thm_pointwiseergodictheorem}\nLet $(X,\\nu,T)$ be a measure preserving system and let $\\Phi$ be a tempered \\Folner{} sequence.\nThen for every $f\\in \\lp{1}(X,\\nu)$ the limit\n\\[\n\\lim_{N\\to\\infty} \\frac{1}{|\\Phi_N|} \\sum_{n \\in \\Phi_N}f(T^n x)% = \\tilde f(x)\n\\]\nexists for $\\nu$ almost every $x \\in X$ and defines a $T$ invariant function in $\\lp{1}(X,\\mu)$.\n\\end{theorem}",
+   "plain": "空间为紧拓扑空间，可测结构为 Borel σ 代数，配概率测度，T 可测且保该测度。没有额外要求 T 可逆、连续或空间可度量。对每条温和 Følner 序列和每个上述保测系统，任一可积函数的正迭代窗口平均几乎处处收敛，所得极限为可积且几乎处处 T 不变的函数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已验证温和子列存在。对给定温和序列的几乎处处遍历极限及其不变性仍未证明。"
+  },
+  "A2699.claim_42": {
+   "id": "A2699.claim_42",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.15",
+   "original": "\\begin{theorem}\n\\label{thm_pointwise}\nLet $\\Phi$ be a \\Folner{} sequence on $\\N$ and let $h\\in\\bes(\\N,\\Phi)$ be bounded.\nThen there is a subsequence $\\Psi$ of $\\Phi$ with $\\|\\rmult^\\ultra{p} h\\|_\\Psi=\\|h\\|_{\\Psi}$ for $\\Psi$ almost every $\\ultra{p}$.\n\\end{theorem}",
+   "plain": "每个有界 Bes 函数均有子列，对这条子列几乎所有超滤，其平移后半范数存在并等于未移位者。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "多项式情形已有证明。任意有界 Bes 函数的逼近误差要沿同一子列对几乎所有超滤控制。"
+  },
+  "A2699.claim_43": {
+   "id": "A2699.claim_43",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.1",
+   "original": "\\begin{lemma}\n\\label{lem:ultrafilterErdosGroups}\nFix $A \\subset G$.\nThere are non-principal ultrafilters $\\ultra{p}$ and $\\ultra{q}$ with the property that $A \\in \\ultra{p} \\ltimes \\ultra{q}$ and $A \\in \\ultra{p} \\rtimes \\ultra{q}$ if and only if there are infinite sets $B,C \\subset G$ with $BC \\subset A$.\n\\end{lemma}",
+   "plain": "任意可数群及其子集 A，存在非主 p、q 使 A 同时属于左、右两种超滤积，等价于 A 包含两个无限集的有序积 BC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_44": {
+   "id": "A2699.claim_44",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.2",
+   "original": "\\begin{theorem}\n\\label{thm_erdos_ultrafilters_group}\nLet $G$ be a countable, amenable group and fix $A \\subset G$.\nIf there exist a two-sided \\Folner{} sequence $\\Phi$ on $G$ and a non-principal ultrafilter $\\ultra{p} \\in \\beta G$ such that $\\dens_\\Phi\\big( Ag^{-1} \\cap A \\ultra{p}^{-1} )$ exists for all $g \\in G$ and\n\\begin{equation}\n\\label{eqn_erdos_ultrafilters_group}\n\\lim_{g \\to \\ultra{p}} \\dens_\\Phi\\big( Ag^{-1} \\cap A\\ultra{p}^{-1} ) > 0\n\\end{equation}\nthen there exist infinite sets $B,C$ such that $A\\supset BC$.\n\\end{theorem}",
+   "plain": "若有双侧 Følner 序列、非主 p，使各右平移与超滤平移交的密度都存在且沿 p 的密度极限为正，则 A 含无限集积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_45": {
+   "id": "A2699.claim_45",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.3",
+   "original": "\\begin{theorem}\n\\label{thm_hilbertErdosGroup}\nLet $G$ be a countable amenable group and fix $A \\subset G$.\nLet $\\Phi$ be a two-sided \\Folner{} sequence on $G$ such that $\\dens_\\Phi(A)$ exists.\nFor every $\\epsilon > 0$ there exists a subsequence $\\Psi$ of $\\Phi$ and a non-principal ultrafilter $\\ultra{p} \\in \\beta G$ such that $\\bilin{\\rmult^g 1_A}{\\rmult^\\ultra{p} 1_A}_\\Psi$ exists for all $g \\in G$ and\n\\begin{equation}\n\\label{eqn_hilbertErdosGroup}\n\\lim_{g \\to \\ultra{p}} \\bilin{ \\rmult^g 1_A }{ \\rmult^\\ultra{p} 1_A }_\\Psi\n\\geq\n\\bilin{1}{1_A}_\\Psi^2  - \\epsilon\n\\end{equation}\nholds.\n\\end{theorem}",
+   "plain": "双侧序列下密度存在时，任意正误差均有子列及非主超滤，使右平移示性函数与超滤平移的内积处处存在且沿超滤的极限不小于密度平方减误差。 核验范围为下述情形。单元素群，窗口恒为全集，A 为全集。不存在非主超滤。若限定为可数无限群则本反例不适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_45",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_46": {
+   "id": "A2699.claim_46",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.6",
+   "original": "\\begin{theorem}\n\\label{thm_besSplittingGroup}\nFor every two-sided \\Folner{} sequence $\\Phi$ on $G$ and any $f \\in \\lp{2}(G,\\Phi)$ there is a subsequence $\\Psi$ of $\\Phi$ and a function $f_\\bes$ in $\\lp{2}(G,\\Psi)$ which is Besicovitch almost periodic along $\\Psi$, and such that $f - f_\\bes\\in\\bes(G,\\Psi)^\\perp$.\nMoreover, if $f$ takes values in an interval $[a,b]\\subset\\R$ then so does $f_\\bes$.\n\\end{theorem}",
+   "plain": "任意双侧序列、有限半范数函数在某子列上有 Bes 分量，余项与所有矩阵系数按印版无共轭的平均为零，保持实闭区间值域。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未在任意可数群的酉矩阵系数闭包上完成子列分解并保证实闭区间值域。"
+  },
+  "A2699.claim_47": {
+   "id": "A2699.claim_47",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.9",
+   "original": "\\begin{theorem}\n\\label{thm_jdlgSplittingGroup}\nFor every two-sided \\Folner{} sequence $\\Phi$ on $G$ and any $f \\in \\lp{2}(G,\\Phi)$ there is a subsequence $\\Psi$ of $\\Phi$ and functions $f_\\comp,f_\\wm \\in \\lp{2}(G,\\Psi)$ with $f_\\comp$ compact along $\\Psi$, $f_\\wm$ weak mixing along $\\Psi$, and $f = f_\\comp + f_\\wm$.\nMoreover, if $f$ is real-valued and $a \\le f \\le b$ for some $a \\le b$ then $f_\\comp$ is also real valued and satisfies $a \\le f_\\comp \\le b$.\n\\end{theorem}",
+   "plain": "每个群上有限半范数函数沿某子列分为紧函数和弱混合函数，紧者保持给定实闭区间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "群上弱混合需对所有双侧序列给出零密度，尚缺与紧项分解同时成立的见证。"
+  },
+  "A2699.claim_48": {
+   "id": "A2699.claim_48",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.11",
+   "original": "\\begin{lemma}\nFor every $f \\in \\lp{2}(G,\\Phi)$ that is compact along $\\Phi$ and every $\\epsilon > 0$ the set $\\{ g \\in G : \\nbar \\rmult^g f - f \\nbar_\\Phi < \\epsilon \\}$ contains a Bohr$_0$ set.\n\\end{lemma}",
+   "plain": "任意紧函数和任意正误差都存在 Bohr₀ 集，其全部平移与原函数相差的半范数严格小于误差。 核验范围为下述情形。整数群中，以区间 [−2k−1,−k) 添一个孤立点 2^(k+1) 作为双侧窗口。尖峰高度为 √(k+2)。每个非零固定平移最终在窗口恒零，轨道只有两种半范数等价类。小于一的回归只有单位元，但每个 Bohr₀ 集有非单位元。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_48",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_49": {
+   "id": "A2699.claim_49",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.12",
+   "original": "\\begin{theorem}\nIf $h \\colon G \\to \\C$ is bounded and Besicovitch along $\\Phi$ then there is a subsequence $\\Psi$ of $\\Phi$ such that $\\nbar \\rmult^\\ultra{p} h \\nbar_\\Psi = \\nbar h \\nbar_\\Psi$ for $\\Psi$ almost all $\\ultra{p}$.\n\\end{theorem}",
+   "plain": "任意有界群上 Bes 函数均有子列，使沿子列几乎每个超滤的右移函数半范数等于原函数半范数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "一般群的酉表示矩阵系数和有界 Bes 逼近之间的超滤移位传递尚未验证。"
+  },
+  "A2699.claim_51": {
+   "id": "A2699.claim_51",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Interval Følner example",
+   "original": "For example, any sequence $N \\mapsto\\{a_N+1,a_N+2,\\dots,b_N\\}$ of intervals in $\\N$ with length $b_N-a_N$ tending to infinity is a \\Folner{} sequence.",
+   "plain": "任一非空区间序列 [a_j+1,b_j] 的长度趋于无穷时满足平移对称差比例趋零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_52": {
+   "id": "A2699.claim_52",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Stone–Čech basic sets, principal embedding and compactness",
+   "original": "The set of all ultrafilters on $\\N$ is denoted by $\\beta \\N$.\nGiven $A \\subset \\N$ and using the above embedding of $\\N$ in $\\beta \\N$, write $\\cl(A) \\coloneqq \\{ \\ultra{p} \\in \\beta \\N : A \\in \\ultra{p} \\}$ for the \\define{closure} of $A$ in $\\beta \\N$.\nThe family $\\{ \\cl(A) : A \\subset \\N \\}$ forms a base for a topology on $\\beta \\N$ with respect to which $\\beta \\N$ is a compact Hausdorff space.\nWe note that $\\cl(A) \\cap \\cl(B) = \\cl(A \\cap B)$ for all $A,B \\subset \\N$.\nThe map $n \\mapsto \\ultra{p}_n$ embeds $\\N$ densely in $\\beta\\N$.",
+   "plain": "正整数超滤上由成员集合生成的拓扑具有这组基，紧且 Hausdorff。首两集合的闭包交恰为交的闭包，主超滤映射为稠密离散嵌入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_53": {
+   "id": "A2699.claim_53",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Ultrafilter extension and neighborhood characterization",
+   "original": "Endowed with this topology, $\\beta\\N$ can be identified with the Stone--\\Cech{} compactification of $\\N$, which means that it has the following universal property:\nfor any function $f \\colon \\N \\to K$ into a compact Hausdorff space $K$ there is a unique continuous function $\\beta f \\colon \\beta\\N \\to K$ such that $(\\beta f)(\\ultra{p}_n)=f(n)$ for all $n \\in \\N$.\nWhen no confusion may arise we denote $\\ultra{p}_n$ simply by $n$.\n\nGiven a function $f\\colon\\N\\to K$ with $K$ a compact Hausdorff space and given an ultrafilter $\\ultra{p}\\in\\beta\\N$, one can characterize $(\\beta f)(\\ultra{p})$ as the unique point $x$ in $K$ such that, for any neighborhood $U$ of $x$, the set $\\{n\\in\\N : f(n) \\in U\\}$ belongs to $\\ultra{p}$.\nFor this reason we use the notation\n\\[\n\\lim_{n\\to\\ultra{p}}f(n)\\coloneqq (\\beta f)(\\ultra{p}).\n\\]",
+   "plain": "映到任意紧 Hausdorff 空间的每个函数均有唯一连续延拓，且对每一超滤，延拓值恰是所有邻域逆像属于该超滤的唯一点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_54": {
+   "id": "A2699.claim_54",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Addition and iterated limits",
+   "original": "Given a set $A\\subset\\N$ we define\n\\[\nA-\\ultra{p}\\coloneqq\\{n\\in\\N:A-n\\in\\ultra{p}\\}\n\\]\nfor all ultrafilters $\\ultra{p}$ on $\\N$.\nAddition on $\\N$ can be extended to a binary operation $+$ on $\\beta \\N$ by\n\\[\n\\ultra{p} + \\ultra{q} = \\{ A \\subset \\N : A - \\ultra{q} \\in \\ultra{p} \\}=\\lim_{n\\to\\ultra{p}}\\lim_{m\\to\\ultra{q}}n+m\n\\]\nfor all $\\ultra{p},\\ultra{q}$ in $\\beta \\N$.",
+   "plain": "存在延拓正整数加法的超滤二元运算，以成员资格刻画运算结果，且该结果恰为先沿 q 后沿 p 的二重极限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_55": {
+   "id": "A2699.claim_55",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Noncommutativity of addition",
+   "original": "We remark that despite being represented with the symbol $+$, this operation is \\emph{not} commutative.",
+   "plain": "有超滤 p、q 及集合 A，A 属于 p+q 而不属于 q+p。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_56": {
+   "id": "A2699.claim_56",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Principal shift and indicator shift",
+   "original": "Observe that $\\rmult^\\ultra{p_m} f=\\rmult^m f$ for all principal ultrafilters $\\ultra{p}_m$. Also, the indicator function of the set $A-\\ultra{p}$ is the function $\\rmult^\\ultra{p}1_A$, where $1_A$ is the indicator function of $A$.",
+   "plain": "有界函数沿主超滤的右移恰是普通右移，任意集合按超滤平移后的示性函数等于其示性函数的超滤右移。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_57": {
+   "id": "A2699.claim_57",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Minkowski (15) and seminorm",
+   "original": "Minkowski's inequality\n\\begin{equation}\n\\label{eqn:mink}\n\\left( \\sum_{n \\in \\Phi_N} |f(n) + h(n)|^2 \\right)^\\frac{1}{2}\n\\le\n\\left( \\sum_{n \\in \\Phi_N} |f(n)|^2 \\right)^\\frac{1}{2}\n+\n\\left( \\sum_{n \\in \\Phi_N} |h(n)|^2\\right)^\\frac{1}{2}\n\\end{equation}\nimplies that $\\nbar f+h \\nbar_\\Phi\\leq \\|f\\|_\\Phi + \\|h\\|_\\Phi$, and hence $\\nbar \\cdot \\nbar_\\Phi$ is indeed a seminorm on the set of functions $f : \\N \\to \\C$ for which $\\nbar f \\nbar$ is finite.",
+   "plain": "各窗口的 ℓ² 范数及上极限半范数满足三角不等式，有限半范数函数形成向量子空间，零函数半范数零并有绝对齐次性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_58": {
+   "id": "A2699.claim_58",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Seminorm fact 1",
+   "original": "If $\\Psi$ eventually agrees with a subsequence of $\\Phi$ then $\\nbar f \\nbar_\\Psi \\le \\nbar f \\nbar_\\Phi$ for all $f : \\N \\to \\C$;",
+   "plain": "若 Ψ 最终逐项等于 Φ 的某一子列，任意复值函数在 Ψ 的半范数不大于在 Φ 的半范数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_59": {
+   "id": "A2699.claim_59",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Seminorm fact 2",
+   "original": "(Cauchy-Schwarz)\n$|\\bilin{f}{h}_\\Phi| \\le \\nbar f \\nbar_\\Phi \\nbar h \\nbar_\\Phi$ whenever $\\bilin{f}{h}_\\Phi$ exists and both $\\nbar f \\nbar_\\Phi$, $\\nbar h \\nbar_\\Phi$ are finite.",
+   "plain": "若两个半范数有限且内积存在，内积模不超过半范数乘积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_60": {
+   "id": "A2699.claim_60",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Seminorm fact 3",
+   "original": "If $\\nbar f \\nbar_\\Phi$ is finite then there is a subsequence $\\Psi$ of $\\Phi$ such that $\\nbar f \\nbar_\\Xi = \\nbar f \\nbar _\\Phi$ for every subsequence $\\Xi$ of $\\Psi$.",
+   "plain": "每个有限半范数函数均有某子列，使任一进一步子列上的半范数都等于原半范数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_61": {
+   "id": "A2699.claim_61",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Seminorm fact 4",
+   "original": "If $\\nbar f \\nbar_\\Phi$ and $\\nbar h \\nbar_\\Phi$ are both finite then there is a subsequence $\\Psi$ of $\\Phi$ such that $\\bilin{f}{h}_\\Psi$ exists.",
+   "plain": "两个半范数有限的函数总有一个共同子列使其内积存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_62": {
+   "id": "A2699.claim_62",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Besicovitch orthogonality",
+   "original": "One can show directly from the definitions that $\\bilin{f}{h}_\\Phi = 0$ whenever $f\\in\\bes(\\N,\\Phi)$ and $h\\in\\bes(\\N,\\Phi)^\\perp$.",
+   "plain": "任一 Bes 函数与任一频率正交函数的内积存在且为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_63": {
+   "id": "A2699.claim_63",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Projection family of nilsequences",
+   "original": "Denote by $U(\\Phi)$ the family of all Besicovitch nilsequences with respect to $\\Phi$.\nSince the \\Cesaro{} average of a basic nilsequence along any \\Folner{} sequence exists (cf.\\ \\cite{MR2122919}) one can easily adapt the proof of \\cref{thm_besicProjectionFamily} to show that the assignment $\\Phi\\mapsto U(\\Phi)$ is a projection family.",
+   "plain": "任何基本幂零序列沿任一 Følner 序列的平均收敛，且每个窗口序列对应的 Besicovitch 幂零序列族为投影族。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺基本幂零序列对任意窗口的平均收敛和整个逼近族的投影性质。"
+  },
+  "A2699.claim_64": {
+   "id": "A2699.claim_64",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Closed invariant Hilbert subspaces",
+   "original": "The set of all compact elements in $\\Hilb$, denoted $\\Hilb_\\comp$, is a closed and $\\umult$ invariant subspace of $\\Hilb$, as is the set $\\Hilb_{\\wm}$ of weak mixing elements.",
+   "plain": "每个 Hilbert 空间线性等距作用下，紧向量集与弱混合向量集各为闭线性子空间且在该作用下不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_65": {
+   "id": "A2699.claim_65",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Trigonometric polynomials and compact subspace",
+   "original": "Observe that any trigonometric polynomial is compact along any $\\Phi$.\nSince compact functions form a closed subset of $\\lp{2}(\\N,\\Phi)$, every $f\\in\\bes(\\N,\\Phi)$ is compact along $\\Phi$.\nWe remark that one can show the set of functions compact along $\\Phi$ is in fact a subspace of $\\lp{2}(\\N,\\Phi)$.",
+   "plain": "所有三角多项式以及所有 Bes 函数都是紧函数，紧函数形成有限半范数函数空间的闭线性子空间。 核验范围为下述情形。窗口取恰在 2^(k+3) 前的 k+3 个整数。例3.27的尖峰函数在窗口上为零，但不同的正移位最终有分离的峰，距离至少一。反驳的是紧函数闭性，不涉及三角多项式自身的紧性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_65",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_66": {
+   "id": "A2699.claim_66",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Weak mixing implies Besicovitch orthogonality",
+   "original": "Any Besicovitch almost periodic function is compact and therefore, if $h$ is weak mixing along $\\Phi$, then $\\bilin{h}{f}_\\Phi=0$ for all $f\\in\\bes(\\N,\\Phi)$ and hence $h\\in\\bes(\\N,\\Phi)^\\perp$.",
+   "plain": "每个弱混合函数与每个 Bes 函数内积为零，且该弱混合函数与每个频率正交。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "弱混合定义经固定平移测试有界函数，尚未证明原序列对每一频率的零相关。"
+  },
+  "A2699.claim_67": {
+   "id": "A2699.claim_67",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "U1 and essentiality",
+   "original": "Observe that property \\ref{req_essential} in \\cref{thm_choosingUltra} means exactly that $\\ultra{p}$ is a $\\Psi$ essential ultrafilter.",
+   "plain": "任意序列下每个超滤满足 U1 的全体成员上密度为正条件，当且仅当该超滤是此序列下的本质超滤。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_67",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_68": {
+   "id": "A2699.claim_68",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Pointwise ergodic failure and subsequence",
+   "original": "There are \\Folner{} sequences for which the pointwise ergodic theorem does not hold \\cite{MR0360999}.\nHowever, every \\Folner{} sequence has a subsequence along which the pointwise ergodic theorem holds.",
+   "plain": "空间为紧拓扑空间，可测结构为 Borel σ 代数，配概率测度，T 可测且保该测度。没有额外要求 T 可逆、连续或空间可度量。有一条 Følner 序列无法对全部上述保测系统及可积函数满足逐点遍历结论。同时每条 Følner 序列都有一条让每个上述保测系统及每个可积函数满足逐点遍历结论的子列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证明存在温和子列，但仍需逐点遍历定理及其在一般窗口上失效的实例。"
+  },
+  "A2699.claim_69": {
+   "id": "A2699.claim_69",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Tempered subsequence",
+   "original": "According to \\cite[Proposition 1.4]{MR1865397}, every \\Folner{} sequence has a tempered subsequence.",
+   "plain": "每个正整数 Følner 序列都有一个温和子列，温和性要求统一正常数控制每个前段差集并的基数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_69",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_70": {
+   "id": "A2699.claim_70",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Stone–Čech statements for groups",
+   "original": "Denote by $\\beta G$ the set of all ultrafilters on $G$.\nThe sets $\\cl(A) = \\{ \\ultra{p} \\in \\beta G : A \\in \\ultra{p} \\}$ form a base for a topology on $\\beta G$ that is compact and Hausdorff.\nMoreover, with this topology $\\beta G$ becomes universal for maps $f$ from $G$ to compact, Hausdorff spaces $K$ in the sense that any such map extends to a continuous map $\\beta f \\colon \\beta G \\to K$ with $(\\beta f)(\\ultra{p}_g) = f(g)$ for all $g \\in G$.\nWe usually write\n\\[\n\\lim_{g \\to \\ultra{p}} f(g) \\coloneqq (\\beta f)(\\ultra{p})\n\\]\nfor convenience.",
+   "plain": "任意可数群的超滤集合有上述紧 Hausdorff 成员基拓扑，每个值于紧 Hausdorff 空间的映射有连续延拓，以超滤极限给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_70",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_71": {
+   "id": "A2699.claim_71",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Group principal right shift",
+   "original": "Write $A g^{-1} = \\{ h \\in G : hg \\in A \\}$ and $g^{-1} A = \\{ h \\in G : gh \\in A \\}$ whenever $g \\in G$ and $A \\subset G$.\nWrite also $A \\ultra{p}^{-1} = \\{ g \\in G : g^{-1} A \\in \\ultra{p} \\}$ for all $A \\subset G$ and all $\\ultra{p} \\in \\beta G$.\nWith these definitions we have $A g^{-1} = A \\ultra{p}_g^{-1}$ for all $g \\in G$.",
+   "plain": "群中每个集合 A 及 g 的右平移 A g⁻¹ 等于按 g 对应主超滤的右平移。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_72": {
+   "id": "A2699.claim_72",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Associativity of both ultrafilter products",
+   "original": "Multiplication on $G$ extends to $\\beta G$ in two ways.\nFor all $\\ultra{p},\\ultra{q}$ in $\\beta G$ both of\n\\begin{align*}\n\\ultra{p} \\ltimes \\ultra{q} &= \\{ A \\subset G : \\{ g \\in G : g^{-1} A \\in \\ultra{q} \\} \\in  \\ultra{p} \\} \\\\\n\\ultra{p} \\rtimes \\ultra{q} &= \\{ A \\subset G : \\{ g \\in G : A g^{-1} \\in \\ultra{p} \\} \\in \\ultra{q} \\}\n\\end{align*}\ndefine associative binary operations on $\\beta G$.",
+   "plain": "由左右两种嵌套成员资格分别确定两个超滤乘法，均延拓原群乘积并各自满足结合律。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_72",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_73": {
+   "id": "A2699.claim_73",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Group versions of Lemmas 4.4 and 4.8",
+   "original": "Definitions~\\ref{def_essential_ultrafilter} and \\ref{def_almost_everywhere} as well as Lemmas \\ref{lemma_support} and \\ref{lem_bohr_sets_have_positive_density} make sense in arbitrary countable groups.",
+   "plain": "依第49页说明其在第5.3定理证明中的用途，将引理4.4及4.8的群上对应式一同列为待证。在任意可数群与双侧 Følner 序列下，几乎所有超滤为本质超滤，任一非空 Bohr 集的示性函数属于相应 Bes 且通常密度存在并为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "第49页按两条引理可用于群的读法。已给出一般支撑论证，Bohr 集常密度和矩阵系数逼近仍未证明。"
+  },
+  "A2699.claim_74": {
+   "id": "A2699.claim_74",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Negative answer to Question 6.1 and Leth example",
+   "original": "It was pointed out to us by Steven Leth that there exists a set of positive upper density that does not contain any set of the form $B+B+t$ for $t\\in\\N$ and infinite $B\\subset\\N$. In particular, the answer to \\cref{q_no} is negative. An example of such a set is $A=\\bigcup_{n=1}^\\infty \\left[4^n, \\tfrac{3 }{2} 4^n \\right]$.",
+   "plain": "集合 ⋃_{k≥1}[4^k,3·4^k/2] 在正整数首段上密度为正，且不存在正整数 t 和无限 B 使所有 b+c+t 均落入其中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_74",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_75": {
+   "id": "A2699.claim_75",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Question 6.2 implies Conjecture 1.1",
+   "original": "Note that an affirmative answer to \\cref{q_yes} implies \\cref{conjecture_erdossumset}.",
+   "plain": "若每个上密度正集合含平移的无限集互异元素两两和，则每个上密度正集合含两个无限集的全部和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_76": {
+   "id": "A2699.claim_76",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Failure of definiteness in §3.1",
+   "original": "However $\\lp{2}(\\N,\\Phi)$ is not a Hilbert space.\nIndeed, $\\nbar \\cdot \\nbar_\\Phi$ is not a norm:",
+   "plain": "对每一条正整数上的 Følner 序列 Φ，存在复值函数 f，半范数有限且为零，但 f 逐点意义下不等于零函数。因而此半范数不成范数，该函数空间按所给结构也不可能是 Hilbert 空间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_76",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_77": {
+   "id": "A2699.claim_77",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Possible failure of the inner product in §3.1",
+   "original": "the limit defining the inner product $\\bilin{f}{h}_\\Phi$ need not exist for all $f,h\\in \\lp{2}(\\N,\\Phi)$",
+   "plain": "存在正整数上的 Følner 序列 Φ 与两个半范数有限的函数 f、h，使 f 乘 h 共轭的窗口均值不趋于任何复数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "prove_claim_77",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2699.claim_78": {
+   "id": "A2699.claim_78",
+   "form": "A2699",
+   "paper": "1803.00498",
+   "user": "wanghaoyu-hue",
+   "label": "Possible failure of completeness in §3.1",
+   "original": "the space $\\lp{2}(\\N,\\Phi)$ need not be complete with respect to $\\nbar \\cdot \\|_\\Phi$.",
+   "plain": "存在某条正整数上的 Følner 序列 Φ 和一列半范数有限的函数。任意 ε>0 时，充分靠后的任意两项之差的半范数都不超过 ε，但在原 Φ 上没有任何半范数有限的函数可作半范数极限。 核验范围为下述情形。按第13页给定半范数，任意窗口列上均完备。抽取误差按几何级数下降的子列。每个差项在前段有限多个窗口的并以及有限首段上截为零，保证所有窗口上的统一误差界。逐点最终稳定，有限改动的半范数为零，原柯西列也收敛。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2699,
+    "at": "2026-12-12T23:30:14Z",
+    "module": "Audit.A2699",
+    "name": "refute_claim_78",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }

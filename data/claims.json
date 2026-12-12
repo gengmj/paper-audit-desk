@@ -4513,13 +4513,6 @@
   "user": "zhangsan706",
   "at": "2026-12-10T08:29:36Z"
  },
- "1803.00498": {
-  "user": "wanghaoyu-hue",
-  "status": "claimed",
-  "at": "2026-12-12T21:54:57Z",
-  "issue": 2695,
-  "version": "v6"
- },
  "2101.04698": {
   "user": "wanghaoyu-hue",
   "status": "claimed",
@@ -4559,5 +4552,20 @@
   "at": "2026-12-12T23:24:05Z",
   "issue": 2702,
   "version": "v2"
+ },
+ "1301.0369": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T03:37:56Z",
+  "leads": [
+   {
+    "label": "Theorem n-isometry (iii) at n=1: the range 1<=k<n is empty",
+    "severity": "轻微"
+   }
+  ]
  }
 }
