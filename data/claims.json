@@ -4558,5 +4558,12 @@
   ],
   "user": "zhangsan706",
   "at": "2026-12-10T05:02:03Z"
+ },
+ "1907.04593": {
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-12T20:04:05Z",
+  "issue": 2684,
+  "version": "v3"
  }
 }

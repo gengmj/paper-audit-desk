@@ -21026,7 +21026,23 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Corollary 3",
+     "Theorem 4",
+     "Theorem 5",
+     "Theorem 6"
+    ],
+    "missing": [],
+    "main": "Theorem 2",
+    "at": "2026-12-12T19:59:01Z"
+   }
   },
   "A2676": {
    "id": "A2676",
@@ -21059,7 +21075,27 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 1",
+     "Observation 1",
+     "Lemma 2",
+     "Theorem 1",
+     "Lemma 3",
+     "Lemma 4",
+     "Lemma 5",
+     "Lemma 6",
+     "Theorem 2",
+     "Theorem 3"
+    ],
+    "missing": [],
+    "main": "Theorem 2",
+    "at": "2026-12-12T19:59:01Z"
+   }
   },
   "A2678": {
    "id": "A2678",
@@ -21075,7 +21111,34 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.4",
+     "Corollary 1.5",
+     "Theorem 3.4",
+     "Corollary 3.8",
+     "Lemma 3.10",
+     "Theorem 3.11",
+     "Lemma 3.12",
+     "Theorem 4.1",
+     "Lemma 4.2",
+     "Corollary 4.4",
+     "Theorem 4.5",
+     "Theorem 5.1",
+     "Lemma 5.2",
+     "Lemma 5.7",
+     "Lemma 5.9",
+     "Lemma 5.10",
+     "Theorem 6.1"
+    ],
+    "missing": [],
+    "main": "Theorem 1.4",
+    "at": "2026-12-12T19:59:01Z"
+   }
   }
  },
  "claims": {
@@ -31241,7 +31304,7 @@
    "label": "Theorem 3.5, PDF pp. 4–5, prior verification range",
    "original": "The binomial x(x^(q+1)+a) permutes F_(q²) iff q≠1 mod 3 and a^(2(q−1))−a^(q−1)+1=0.",
    "plain": "完整复跑旧报告的 q=2,3,5,7,11 时的全部 203 个非零 a。",
-   "status": "frozen",
+   "status": "retired",
    "reviews": [
     {
      "user": "gengmj",
@@ -31258,12 +31321,16 @@
      "user": "ff66ccff",
      "issue": 2681,
      "at": "2026-12-12T19:55:47Z",
-     "status": "open",
+     "status": "accepted",
      "agent": {
       "model": "muse-ember-1.1",
       "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
+     },
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-12T20:01:40Z"
      }
     }
    ],
@@ -31273,6 +31340,14 @@
     "tries": 3,
     "holds": true,
     "errors": []
+   },
+   "ai_misformal": {
+    "tries": 1
+   },
+   "retired": {
+    "by": "desk-ai",
+    "at": "2026-12-12T20:01:40Z",
+    "note": "The paper states: \"Let $f(x)=x(x^{q+1}+a) \\in \\mathbb{F}_{q^{2}}[x]$. Then $f(x)$ is a permutation binomial over $\\mathbb{F}_{q^{2}}$ if and only if $q \\not \\equiv 1(\\bmod3)$ and $a^{2(q-1)}-a^{q-1}+1=0$.\" This is universal over prime powers q and elements a of F_{q^2}, but the Lean claim quantifies"
    }
   },
   "A1820.claim_1": {
@@ -36404,7 +36479,7 @@
    "label": "PDF p. 13, §5, uniqueness of a minimum-length conjugate",
    "original": "For any g∈A_Γ, there exists a unique cyclically reduced element conjugate to g.",
    "plain": "取两点无边图对应的自由群。Lean 核验不同的 ab 与 ba 互为共轭，且指数和为 2，故任何共轭元长度均至少为 2；两个见证都达到下界。",
-   "status": "frozen",
+   "status": "retired",
    "reviews": [
     {
      "user": "zhangsan706",
@@ -36421,12 +36496,16 @@
      "user": "ff66ccff",
      "issue": 2682,
      "at": "2026-12-12T19:56:57Z",
-     "status": "open",
+     "status": "accepted",
      "agent": {
       "model": "muse-ember-1.1",
       "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
+     },
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-12T20:01:40Z"
      }
     }
    ],
@@ -36436,6 +36515,14 @@
     "tries": 1,
     "holds": true,
     "errors": []
+   },
+   "ai_misformal": {
+    "tries": 1
+   },
+   "retired": {
+    "by": "desk-ai",
+    "at": "2026-12-12T20:01:40Z",
+    "note": "The paper states: 'For any $g \\in \\AG$, there exists a unique cyclically reduced element conjugate to $g$', where $\\AG$ is the right-angled Artin group of an arbitrary finite simplicial graph $\\Gamma$ and an element is cyclically reduced 'if it is of minimal length in its conjugacy class' in $\\AG$. "
    }
   },
   "A1996.claim_1": {
@@ -50591,7 +50678,7 @@
    "label": "Corollary 19",
    "original": "Let $k=2,\\ m \\geq 5$. Then $\\mathcal{C}_{g_{(m,2)}}$ in Theorem 18 is a minimal code with parameters $[3^{m}-1,m+1,\\sum_{j=1}^{2}2^{j}\\binom{m}{j}]$. Furthermore, $w_{\\min}/w_{\\max} < 2/3$.",
    "plain": "对任意 m ≥ 5，三元码 C_{g_{(m,2)}} 是极小线性码，最小重量为 2m + 4 C(m, 2)，且满足 3 w_min < 2 w_max。",
-   "status": "frozen",
+   "status": "retired",
    "reviews": [
     {
      "user": "desk-ai",
@@ -50608,12 +50695,16 @@
      "user": "ff66ccff",
      "issue": 2683,
      "at": "2026-12-12T19:58:09Z",
-     "status": "open",
+     "status": "accepted",
      "agent": {
       "model": "muse-ember-1.1",
       "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
+     },
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-12T20:01:40Z"
      }
     }
    ],
@@ -50624,6 +50715,14 @@
     "tries": 2,
     "holds": true,
     "errors": []
+   },
+   "ai_misformal": {
+    "tries": 1
+   },
+   "retired": {
+    "by": "desk-ai",
+    "at": "2026-12-12T20:01:40Z",
+    "note": "Paper: \"Then $\\C_{g_{(m,2)}}$ in Theorem \\ref{mainth} is a minimal code with parameters $$\\left[3^{m}-1,m+1,\\sum_{j=1}^{2}2^{j}\\binom{m}{j}\\right].$$ Furthermore, $w_{\\min}/w_{\\max} < 2/3$.\" The Lean asserts minimality and one-sided weight bounds but never asserts dimension m+1, never asserts a code"
    }
   },
   "A2498.claim_21": {
@@ -80246,11 +80345,33 @@
    "label": "Equation (1.16)",
    "original": "Returning to (1.1), it follows from the mean value theorem that $|\\det[\\phi_i'(t_j)_{1\\leq i, j\\leq d}]| \\sim \\prod_{i\\not=j} |t_i-t_j|$. (1.16)",
    "plain": "设 d 为正偶数，Φ = (φ_1, ..., φ_d) 为光滑曲线且对任意 t_1, ..., t_d ∈ [0, 1] 满足非退化朗斯基条件 (1.1)：det[φ_j^{(s)}(t_s)] ≠ 0。按原文印刷版 (1.16)，存在正常数 c_1, c_2 使对所有 t_1, ..., t_d ∈ [0, 1] 有 c_1 ∏_{i≠j} |t_i - t_j| ≤ |det[φ_i'(t_j)]| ≤ c_2 ∏_{i≠j} |t_i - t_j|。此处右侧按印刷版写成有序对 i ≠ j 的乘积（即 ∏_{i<j} |t_i - t_j| 的平方），疑似笔误，对 d = 2, Φ(t) = (t, t^2) 即可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "ok",
+     "note": "The paper states: “|det [φ_i'(t_j)]| ∼ ∏_{i\\not=j}|t_i-t_j|.” The Lean preserves the literal ordered-pair product i≠j; although this is the evident misprint and is refuted in the file, it has not been silently corrected.",
+     "readback": "For every positive even dimension d and smooth curve with everywhere nonzero Wronskian determinant on [0,1]^d, there are positive constants c₁,c₂ such that the absolute first-derivative determinant is bounded above and below by those constants times the product of |tᵢ-tⱼ| over all ordered pairs i≠j.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2675",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -80264,7 +80385,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "severity": "实质性"
   },
   "A2675.claim_2": {
    "id": "A2675.claim_2",
@@ -80274,8 +80397,17 @@
    "label": "Equation (1.16) (intended)",
    "original": "Returning to (1.1), it follows from the mean value theorem that $|\\det[\\phi_i'(t_j)_{1\\leq i, j\\leq d}]| \\sim \\prod_{i<j} |t_i-t_j|$. (1.16) (intended)",
    "plain": "方程 (1.16) 的作者本意版本：将右侧的有序对乘积 ∏_{i≠j} |t_i - t_j| 改为无序对乘积 ∏_{i<j} |t_i - t_j|。在 Section 1 的假设（d 为正偶数、Φ 光滑且满足非退化条件 (1.1)）下，存在正常数 c_1, c_2 使对所有 t_1, ..., t_d ∈ [0, 1] 有 c_1 ∏_{i<j} |t_i - t_j| ≤ |det[φ_i'(t_j)]| ≤ c_2 ∏_{i<j} |t_i - t_j|。可通过迭代罗尔中值定理严格证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "problem",
+     "note": "The printed sentence is: “|det [φ_i'(t_j)]| ∼ ∏_{i\\not=j}|t_i-t_j|.” This claim changes the printed product over i≠j into the intended product over i<j; that correction is mathematically appropriate but is not the proposition as printed.",
+     "readback": "Under the same smoothness and nonvanishing-Wronskian hypotheses, the first-derivative determinant is comparable to the product of |tᵢ-tⱼ| only over pairs i<j, with positive constants independent of the evaluation points.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -80292,7 +80424,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2675.claim_3": {
    "id": "A2675.claim_3",
@@ -80302,11 +80435,33 @@
    "label": "Equation (1.17)",
    "original": "By (1.16) and since $\\phi''(t)=\\lim_{s\\to 0} \\frac 1s(\\phi'(t+s)-\\phi'(t))$, it follows that for $t_1<\\cdots< t_{d/2}\\in [0,1]$ $O(1)$-separated, $|\\phi'(t_1)\\wedge \\phi''(t_1)\\wedge \\phi'(t_2)\\wedge \\phi''(t_2)\\wedge\\cdots\\wedge \\phi'(t_{d/2})\\wedge\\phi''(t_{d/2})|>c$ (1.17) holds.",
    "plain": "设 d = 2m (m ≥ 1) 为正偶数，Φ 光滑且满足非退化条件 (1.1)。对任意分离度参数 δ > 0，存在常数 c > 0 使对所有满足 t_j - t_i ≥ δ (i < j) 的 t_1, ..., t_m ∈ [0, 1]，由列向量 φ'(t_1), φ''(t_1), ..., φ'(t_m), φ''(t_m) 组成的 2m × 2m 行列式的绝对值（即外积的模长）严格大于 c。由 (1.16) 本意版本取极限可证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "ok",
+     "note": "The paper states: “for t₁<⋯<t_{d/2}∈[0,1] O(1)-separated” the displayed wedge expression satisfies “>c.” The Lean implements O(1)-separation by a uniform positive δ and uses the stated alternating order of first and second derivatives.",
+     "readback": "For d=2m with m>0, every smooth curve satisfying the Wronskian condition has the property that, for each δ>0, all δ-separated increasing tuples in [0,1] have alternating wedge determinant of φ′ and φ″ bounded below by a positive constant.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2675",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -80320,7 +80475,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2675.claim_4": {
    "id": "A2675.claim_4",
@@ -80330,11 +80486,33 @@
    "label": "Equation (2.11)",
    "original": "with $\\Phi$ satisfying (1.1), (2.2), (2.3), i.e. $\\phi_1(t) =t, \\phi_2(t) =t^2, |\\phi_3''|>c$ and $|\\det\\begin{pmatrix} \\phi_3'''(s) & \\phi_4'''(s) \\\\ \\phi_3''''(t) & \\phi_4''''(t) \\end{pmatrix}| > c$ for $s, t\\in [0, 1]$. (2.11)",
    "plain": "Section 2 中对 d = 4 光滑曲线 Φ = (φ_1, φ_2, φ_3, φ_4) 满足条件 (1.1)、(2.2)（φ_1(t) = t, φ_2(t) = t^2）和 (2.3)（存在 c > 0 使 |φ_3'''(t)| > c）的等价改写 (2.11)。印刷版 (2.11) 将 |φ_3'''| > c 误写为 |φ_3''| > c（漏掉一撇），这是明显笔误：对 Φ(t) = (t, t^2, t^3, t^4)，它满足 (1.1)、(2.2)、(2.3)，但 φ_3''(0) = 0，故不存在 c > 0 满足 (2.11)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "ok",
+     "note": "Equation (2.11) prints “|φ₃'''|>c” together with the determinant condition. The Lean retains that third-derivative hypothesis and exposes the discrepancy with the surrounding second-derivative formulation as a false equivalence; it does not silently repair the printed equation.",
+     "readback": "For smooth four-component curves, the printed hypotheses—nonzero Wronskian, φ₁=t, φ₂=t², and a uniform positive lower bound for |φ₃‴|—are asserted to be equivalent to the same first two components together with a uniform lower bound for |φ₃″| and for the displayed determinant of third and fourth derivatives.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2675",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -80348,7 +80526,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "severity": "实质性"
   },
   "A2675.claim_5": {
    "id": "A2675.claim_5",
@@ -80358,8 +80538,17 @@
    "label": "Equation (2.11) (intended)",
    "original": "with $\\Phi$ satisfying (1.1), (2.2), (2.3), i.e. $\\phi_1(t) =t, \\phi_2(t) =t^2, |\\phi_3'''|>c$ and $|\\det\\begin{pmatrix} \\phi_3'''(s) & \\phi_4'''(s) \\\\ \\phi_3''''(t) & \\phi_4''''(t) \\end{pmatrix}| > c$ for $s, t\\in [0, 1]$. (2.11) (intended)",
    "plain": "方程 (2.11) 的作者本意版本：将印刷版中的 |φ_3''| > c 修正为 |φ_3'''| > c。此时对任意 d = 4 光滑曲线 Φ，条件 (1.1)+(2.2)+(2.3) 与存在 c > 0 满足 φ_1(t)=t, φ_2(t)=t^2, |φ_3'''(t)|>c 且 2×2 行列式 |det[[φ_3'''(s), φ_4'''(s)], [φ_3''''(t), φ_4''''(t)]]| > c（∀ s, t ∈ [0, 1]）完全等价。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "problem",
+     "note": "The surrounding printed text says “|φ₃''|>c,” but Equation (2.11) itself prints “|φ₃'''|>c.” This claim implements the intended second-derivative correction rather than the equation exactly as printed.",
+     "readback": "For smooth four-component curves, the Wronskian condition and φ₁=t, φ₂=t² are equivalent to uniform positive lower bounds for |φ₃″| and for the determinant formed from the third derivatives at one point and fourth derivatives at another.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -80376,7 +80565,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2675.claim_6": {
    "id": "A2675.claim_6",
@@ -80386,11 +80576,33 @@
    "label": "Equation (2.25)",
    "original": "For the remaining terms, write $I_s=[N_s, N_s+M_0]$, $N_s>100 M_0$, and make a further partition of $I_s$ in consecutive intervals $I_{s,1},\\ldots, I_{s, K}$ of size $M_1=M_0/K$. $\\int |\\sum_{n\\in I_s}|^{12} \\leq 4^{12} \\sum_{s_1\\leq K} \\int |\\sum_{n\\in I_{s, s_1}}|^{12} + K^{18} \\sum_{s_1, s_2\\leq K, |s_1-s_2|\\geq 2} \\int |\\sum_{n\\in I_{s, s_1}}|^6 |\\sum_{n\\in I_{s, s_2}}|^6$. (2.25)",
    "plain": "Section 2 证明 Theorem 2 所用的 Bourgain-Guth 双线性化简估计 (2.25)：将区间 I_s = [N_s, N_s + M_0] ∩ [1, N]（其中 N_s > 100 M_0 > 0, N_s + M_0 ≤ N）划分为 K 个连续子区间 I_{s,1}, ..., I_{s,K}（前 K-1 段左闭右开、末段闭区间以无重叠覆盖全部整点），则指数和 12 次均值积分不超过 4^{12} 倍各子区间 12 次均值之和加上 K^{18} 倍间隔至少为 2 的子区间对的 6 次乘积均值之和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "ok",
+     "note": "The paper introduces I_s=[N_s,N_s+M₀] with “N_s>100M₀” and partitions it into K consecutive intervals of size M₀/K, then prints the bounds with constants 4¹², K¹⁸, and |s₁-s₂|≥2. The Lean matches these constants, separation condition, and integration domains.",
+     "readback": "For N,K≥1 and an interval [Ns,Ns+M₀] with M₀>0, 100M₀<Ns, and Ns+M₀≤N, the twelfth-power integral over the whole interval is bounded by 4¹² times the sum of the twelfth-power integrals over K consecutive subintervals, plus K¹⁸ times the corresponding mixed sixth-power integrals for subinterval indices at distance at least two.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2675",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -80404,7 +80616,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2675.claim_7": {
    "id": "A2675.claim_7",
@@ -80414,12 +80627,22 @@
    "label": "Theorem 2",
    "original": "Theorem 2. $\\int_0^1\\int_0^1\\int_{-1}^1\\int_{-1}^1 |\\sum_{n\\leq N} e(nx_1+n^2x_2+N^{1/2}n^{3/2}x_3+N^{1/2}n^{1/2}x_4)|^{12} dx_1 dx_2 dx_3 dx_4 \\ll N^{6+\\varepsilon}$. (2.12)",
    "plain": "论文主定理之一 Theorem 2（Huxley A_6 均值估计）：对任意 ε > 0，存在常数 C > 0，使对所有正整数 N ≥ 1，指数和 ∑_{1≤n≤N} e(n x_1 + n^2 x_2 + N^{1/2} n^{3/2} x_3 + N^{1/2} n^{1/2} x_4) 在 [0,1]^2 × [-1,1]^2 上的 12 次积分不超过 C N^{6+ε}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "ok",
+     "note": "The introduction identifies the main mean-value result as “A₆ ≪ N^{6+ε} (see Theorem 2 below),” and Theorem 2 prints the same integral and bound. The Lean expresses the implied-constant notation by a positive C depending on ε and valid for all N≥1.",
+     "readback": "For every ε>0 there is a positive constant C such that, for every natural N≥1, the stated four-dimensional twelfth-power integral for the phase nx₁+n²x₂+√N n^{3/2}x₃+√N n^{1/2}x₄ is at most C N^{6+ε}.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明依赖 Theorem 1（四维非退化曲线解耦不等式）、Bourgain-Demeter 平面曲线 L^6 解耦定理 [B-D1] 与波包分解插值，Mathlib v4.36.0 均尚未形式化；已核验对角线项给出下界 Ω(N^6)，与上界 N^{6+ε} 一致，无反例。"
+   "open": "证明依赖 Theorem 1（四维非退化曲线解耦不等式）、Bourgain-Demeter 平面曲线 L^6 解耦定理 [B-D1] 与波包分解插值，Mathlib v4.36.0 均尚未形式化；已核验对角线项给出下界 Ω(N^6)，与上界 N^{6+ε} 一致，无反例。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2675.claim_8": {
    "id": "A2675.claim_8",
@@ -80429,12 +80652,22 @@
    "label": "Corollary 3",
    "original": "Corollary 3. Let $1/N^2 \\leq \\delta \\leq 1$, $1/N \\leq \\Delta \\leq 1$. Then $A_6(N, \\delta, \\Delta) = \\int_0^1\\int_0^1\\int_{-1}^1\\int_{-1}^1 |\\sum_{n\\leq N} e(nx_1+n^2x_2+\\frac{1}{\\delta}(\\frac{n}{N})^{3/2}x_3+\\frac{1}{\\Delta}(\\frac{n}{N})^{1/2}x_4)|^{12} dx \\ll \\delta\\Delta N^{9+\\varepsilon}$. (2.28)",
    "plain": "Corollary 3（第一间隔问题最优均值界）：对任意 ε > 0，存在常数 C > 0，使对所有正整数 N ≥ 1 及满足 1/N^2 ≤ δ ≤ 1, 1/N ≤ Δ ≤ 1 的实数 δ, Δ，均值积分 A_6(N, δ, Δ) 不超过 C δ Δ N^{9+ε}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "ok",
+     "note": "Corollary 3 states: “Let 1/N²≤δ≤1, 1/N≤Δ≤1,” followed by A₆(N,δ,Δ) and the bound “≪ δΔN^{9+ε}.” The Lean preserves the parameter ranges, the two rescaled fractional-power terms, and all four integration limits.",
+     "readback": "For every ε>0 there is a positive constant C such that, for all N≥1 and all δ,Δ satisfying N^{-2}≤δ≤1 and N^{-1}≤Δ≤1, the stated rescaled A₆ integral is bounded by CδΔN^{9+ε}.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "由变量替换 y_3 = x_3/(δ N^2), y_4 = x_4/(Δ N) 可直接从 Theorem 2 推出（雅可比行列式恰好为 δ Δ N^3），故证明的唯一瓶颈是 Theorem 2 及底层 Bourgain-Demeter 解耦理论在 Mathlib v4.36.0 中缺失；在 δ=1/N^2, Δ=1/N 处即退化为 Theorem 2，主弧贡献匹配下界，无反例。"
+   "open": "由变量替换 y_3 = x_3/(δ N^2), y_4 = x_4/(Δ N) 可直接从 Theorem 2 推出（雅可比行列式恰好为 δ Δ N^3），故证明的唯一瓶颈是 Theorem 2 及底层 Bourgain-Demeter 解耦理论在 Mathlib v4.36.0 中缺失；在 δ=1/N^2, Δ=1/N 处即退化为 Theorem 2，主弧贡献匹配下界，无反例。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2675.claim_9": {
    "id": "A2675.claim_9",
@@ -80444,12 +80677,22 @@
    "label": "Theorem 5",
    "original": "Theorem 5. $|\\zeta(\\frac{1}{2}+it)| \\ll |t|^{\\frac{13}{84}+\\varepsilon}$. (0.5)",
    "plain": "Theorem 5（临界线上黎曼 ζ 函数新上界）：对任意 ε > 0，存在常数 C > 0 与 T_0 ≥ 1，使对所有满足 |t| ≥ T_0 的实数 t，有 |ζ(1/2 + it)| ≤ C |t|^{13/84 + ε}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2675,
+     "verdict": "ok",
+     "note": "Theorem 5 prints: “|ζ(1/2+it)| ≪ |t|^{13/84+ε}.” The Lean gives the standard eventual-bound meaning of this notation, with C depending on ε and a finite positive threshold for |t|.",
+     "readback": "For every ε>0 there are a positive constant C and a real threshold T₀≥1 such that the complex modulus of ζ(1/2+it) is at most C|t|^{13/84+ε} for every real t with |t|≥T₀.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明依赖黎曼 ζ 函数近似函数方程 [T](4.12.4)、Huxley 共振曲线与双大筛法 [H1] Theorem 3、指数对 (1/9, 13/18) 以及由 Corollary 3 推出的 Theorem 4，这些解析数论基础设施在 Mathlib v4.36.0 中均缺失；已核验临界线经典已知界与 Lindelöf 猜想（指数 0+ε），13/84 ≈ 0.15476 成立，无反例。"
+   "open": "证明依赖黎曼 ζ 函数近似函数方程 [T](4.12.4)、Huxley 共振曲线与双大筛法 [H1] Theorem 3、指数对 (1/9, 13/18) 以及由 Corollary 3 推出的 Theorem 4，这些解析数论基础设施在 Mathlib v4.36.0 中均缺失；已核验临界线经典已知界与 Lindelöf 猜想（指数 0+ε），13/84 ≈ 0.15476 成立，无反例。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2676.claim_1": {
    "id": "A2676.claim_1",
@@ -80459,11 +80702,33 @@
    "label": "Lemma 1",
    "original": "A graph $G=(V,E)$ with degeneracy $d$ has at most $d(n-\\frac{d+1}{2})$ edges.",
    "plain": "任意 n 个顶点、退化度（degeneracy，即每个非空子图都含度数不超过 d 的顶点的最小非负整数 d）为 d 的简单无向图 G，其边数不超过 d * (n - (d + 1) / 2)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2676,
+     "verdict": "ok",
+     "note": "The paper states: “A graph G=(V,E) with degeneracy d has at most d(n-(d+1)/2) edges.” The Lean statement uses the exact minimum-degeneracy convention and preserves the printed bound, including its treatment of the empty graph.",
+     "readback": "For every finite simple graph G on n vertices whose exact degeneracy is d, the real-valued number of edges of G is at most d times (n minus (d+1)/2).",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2676,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2676",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -80477,7 +80742,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2676.claim_2": {
    "id": "A2676.claim_2",
@@ -80487,8 +80753,17 @@
    "label": "Observation 1",
    "original": "When processing a clique $R$ in the ordered variant of Bron--Kerbosch, the common neighbors of $R$ can be partitioned into the set $P$ of vertices that come after the last vertex of $R$, and the set $X$ of remaining neighbors, as shown in Figure 2.",
    "plain": "在按固定顶点顺序（Fin n 的标准顺序）执行的无枢轴有序 Bron-Kerbosch 算法中，对于从初始调用 (V, ∅, ∅) 可达的任意非空团 R 的递归调用 (P, R, X)，R 的公共邻域被划分为不相交的两部分：P 恰为排在 R 最大顶点之后的公共邻点，X 恰为其余公共邻点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2676,
+     "verdict": "problem",
+     "note": "The paper first says, “we fix an order v_1, v_2, …, v_n on the vertices of V,” and then states that P consists of common neighbors that “come after the last vertex of R.” The Lean encoding instead hard-codes the natural order on Fin n and has no parameter for an arbitrary fixed vertex order, so it formalizes only that canonical-order instance rather than the printed observation for the chosen ordering.",
+     "readback": "For every graph and every state reachable by the encoded ordered Bron–Kerbosch recursion with nonempty R, P and X are disjoint common neighbors of R, with P containing precisely the common vertices greater than the maximum element of R and X containing the remaining common vertices.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -80505,7 +80780,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2676.claim_3": {
    "id": "A2676.claim_3",
@@ -80515,11 +80791,33 @@
    "label": "Lemma 2",
    "original": "The Bron--Kerbosch algorithm using the Tomita et al. pivoting strategy generates all and only maximal cliques containing all vertices in $R$, some vertices in $P$, and no vertices in $X$, without duplication.",
    "plain": "对任意有限简单图 G、任意满足 Tomita 等人枢轴规则（选取 u ∈ P ∪ X 使 |P ∩ Γ(u)| 最大）的枢轴函数和任意遍历顺序，当 (P, R, X) 满足 R 为团、P 与 R 与 X 两两不相交且 P ∪ X = Γ(R) 时，带枢轴的 Bron-Kerbosch 算法无重复地生成且仅生成所有满足 R ⊆ C ⊆ R ∪ P 且 C ∩ X = ∅ 的极大团 C（其中「some vertices in P」按算法语义包含 0 个顶点即 C = R 的情形）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2676,
+     "verdict": "ok",
+     "note": "The paper states: “The Bron–Kerbosch algorithm using the Tomita et al. pivoting strategy generates all and only maximal cliques containing all vertices in R, some vertices in P, and no vertices in X, without duplication.” The pivot condition, candidate restriction P minus the pivot neighborhood, recursive updates, and duplicate-free output specification match that result.",
+     "readback": "For any Tomita-maximizing pivot rule and any valid fixed vertex ordering, the encoded pivoting Bron–Kerbosch recursion outputs a duplicate-free list whose members are exactly the maximal cliques containing R, contained in R union P, and disjoint from X, under the stated clique, disjointness, and common-neighborhood invariants.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2676,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2676",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -80533,7 +80831,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2676.claim_4": {
    "id": "A2676.claim_4",
@@ -80543,8 +80842,17 @@
    "label": "Theorem 1",
    "original": "Algorithm BronKerboschDegeneracy generates all and only maximal cliques without duplication.",
    "plain": "对任意非空有限简单图 G（n > 0）、其退化度 d 及任意退化序、任意 Tomita 枢轴函数和内层遍历顺序，算法 BronKerboschDegeneracy 无重复地生成且仅生成 G 的全部极大团（注：论文约定图非空且极大团有最早顶点，故取 n > 0 排除零顶点的空图边界）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2676,
+     "verdict": "problem",
+     "note": "The paper states: “Algorithm BronKerboschDegeneracy generates all and only maximal cliques without duplication,” without imposing n > 0. The Lean proposition adds the hypothesis 0 < n; this excludes the empty graph, where the printed algorithm has no outer iteration although the empty clique is maximal, so the added restriction silently repairs an unstated edge-case assumption rather than formalizing the theorem exactly as printed.",
+     "readback": "For every positive n, graph with a supplied exact degeneracy-d ordering, Tomita-maximizing pivot rule, and valid ordering, the encoded degeneracy algorithm outputs each maximal clique exactly once.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -80561,7 +80869,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2676.claim_5": {
    "id": "A2676.claim_5",
@@ -80571,11 +80880,33 @@
    "label": "Lemma 5",
    "original": "Let $T$ be a function which satisfies the following recurrence relation: $T(p) \\leq \\max_k\\{kT(p-k)\\} + dp^2$ if $p>0$, $e$ if $p=0$. Where $p$ and $k$ are integers, such that $p\\geq k$, and $d,e$ are constants greater than zero. Then, $T(p) \\leq \\max_k\\{kT(p-k)\\} + dp^2 = O(3^{p/3})$.",
    "plain": "对任意正实常数 d, e > 0 及任意函数 T : ℕ → ℝ，若 T(0) ≤ e 且对所有正整数 p > 0 有 T(p) ≤ max_{1 ≤ k ≤ p} (k * T(p - k)) + d * p^2（按递推关系及 Tomita 等人定理 3 的语义取正整数 1 ≤ k ≤ p），则存在常数 C > 0 使得对所有 p > 0 有 T(p) ≤ max_{1 ≤ k ≤ p} (k * T(p - k)) + d * p^2 ≤ C * 3^(p/3)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2676,
+     "verdict": "ok",
+     "note": "The printed lemma assumes “T(p) ≤ max_k{kT(p-k)} + dp^2 if p>0” and “e if p=0,” with d,e positive, and concludes that this expression is O(3^(p/3)). The Lean finite supremum over k=1,…,p represents the finite maximum, the base hypothesis is T(0) ≤ e as printed, and the existential C gives the intended asymptotic bound.",
+     "readback": "For all positive real constants d and e, every function T with T(0) at most e and the stated finite-max recurrence bound for positive p has a positive constant C bounding the recurrence right-hand side by C times 3^(p/3) for every positive p.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2676,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2676",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -80589,7 +80920,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2676.claim_6": {
    "id": "A2676.claim_6",
@@ -80599,11 +80931,33 @@
    "label": "Theorem 3",
    "original": "Let $d$ be a multiple of 3 and $n\\ge d+3$. Then the largest possible number of maximal cliques in an $n$-vertex graph with degeneracy $d$ is $(n-d)3^{d/3}$.",
    "plain": "设 d 为 3 的倍数且 n ≥ d + 3，则所有 n 顶点、退化度恰为 d 的简单无向图的极大团个数均不超过 (n - d) * 3^(d/3)，且存在 n 顶点、退化度恰为 d 的简单无向图其极大团个数恰等于 (n - d) * 3^(d/3)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2676,
+     "verdict": "ok",
+     "note": "The paper states: “Let d be a multiple of 3 and n≥d+3. Then the largest possible number of maximal cliques in an n-vertex graph with degeneracy d is (n-d)3^(d/3).” The two Lean conjuncts express exactly the upper bound for every such graph and attainment by the complete multipartite Turán-type construction.",
+     "readback": "Whenever d is divisible by 3 and d+3 is at most n, every n-vertex graph of exact degeneracy d has at most (n-d) times 3^(d/3) maximal cliques, and some n-vertex graph of exact degeneracy d attains exactly that number.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2676,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2676",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -80617,7 +80971,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_8": {
    "id": "A2678.claim_8",
@@ -80627,12 +80982,22 @@
    "label": "PDF p. 2, Conjecture 1.2, ksintro.tex L29–43, conj:weaver",
    "original": "\\begin{conjecture}[$KS_{2}$]\\label{conj:weaver}\nThere exist universal constants $\\eta   \\geq 2$ and $\\theta  > 0$ so that the following holds.\nLet $w_{1}, \\dots , w_{m} \\in \\Complex{d}$ satisfy $\\norm{w_{i}} \\leq 1$ for all $i$\n  and suppose\n\\begin{equation}\\label{eqn:weaverCond}\n  \\sum_{i=1}^m \\abs{\\langle u, w_{i} \\rangle}^{2} = \\eta \n\\end{equation}\nfor every unit vector $u \\in \\Complex{d}$. \nThen there exists a partition $S_{1}, S_{2}$ of $\\setof{1, \\dots , m}$\n  so that\n\\begin{equation}\\label{eqn:weaverNeed}\n  \\sum_{i \\in S_{j}} \\abs{\\langle u, w_{i} \\rangle}^{2} \\leq  \\eta  - \\theta  ,\n\\end{equation}\nfor every unit vector $u \\in \\Complex{d}$ and each $j \\in \\setof{1,2}$.\n\\end{conjecture}",
    "plain": "存在普适 η≥2、θ>0 使任意满足等距条件的有界复框架有一个二分，同时控制每组对所有单位向量的平方内积和 frame 取共轭内积的模方；Fin 2 分两组",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The conjecture asks for “universal constants eta >= 2 and theta > 0” and a two-part partition satisfying the bound eta-theta for every unit vector. The Lean quantifiers, frame condition, and non-strict final bounds agree.",
+     "readback": "There are universal real constants eta at least two and theta positive such that every finite vector family of norm at most one whose frame operator is eta times the identity can be split into two color classes, each having frame function at most eta minus theta on every unit vector.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "一维重复基可分，一般情形尚缺推论1.5以及缩放后的算子界。"
+   "open": "一维重复基可分，一般情形尚缺推论1.5以及缩放后的算子界。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_9": {
    "id": "A2678.claim_9",
@@ -80642,12 +81007,22 @@
    "label": "PDF p. 2, Conjecture 1.3, ksintro.tex L48–52, conj:paving",
    "original": "\\begin{conjecture}[Anderson Paving]\\label{conj:paving} For every $\\epsilon>0$ there is an\n$r\\in\\mathbb{N}$ such that for every $n\\times n$ self-adjoint complex matrix $T$ with zero\ndiagonal, there are diagonal projections $P_1,\\ldots,P_r$ with $\\sum_{i=1}^r P_i=I$ such that\n$$ \\|P_iTP_i\\|\\le \\epsilon\\|T\\|\\qquad\\textrm{for $i=1,\\ldots,r$}.$$\n\\end{conjecture}",
    "plain": "对每个正 ε 有统一自然数 r，所有维数的自伴零对角阵均可铺砌 坐标着色给对角投影，对任意非负算子范数上界施加压缩不等式等价于取最小上界",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The conjecture requires diagonal projections P_i summing to I and “norm{P_i T P_i} <= epsilon norm{T}.” The Lean coordinate coloring represents these projections, and its scaled-bound formulation is equivalent, including the zero-operator case.",
+     "readback": "For every positive epsilon there is a natural number r such that every finite complex Hermitian zero-diagonal matrix admits an r-coloring of its coordinates for which each compressed block has operator norm at most epsilon times the original operator norm.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。"
+   "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_6": {
    "id": "A2678.claim_6",
@@ -80657,12 +81032,22 @@
    "label": "PDF p. 3, Theorem 1.4, ksintro.tex L67–81, thm:general",
    "original": "\\begin{theorem}\\label{thm:general}\nIf $\\epsilon > 0$ and\n  $v_1, \\dots, v_m$ are independent random vectors in $\\C^d$ with finite support such that \n\\begin{equation}\\label{eqn:mainSum}\n\\sum_{i=1}^m \\expec{}{v_{i} v_{i}^{*}} = I_d,\n\\end{equation}\nand\n\\begin{equation}\\label{eqn:mainTrace}\n\\expec{}{ \\norm{v_{i}}^{2}} \\leq \\epsilon, \\text{for all $i$,}\n\\end{equation}\nthen \n\\[\n\\prob{}{ \\norm{\\sum_{i=1}^m v_i v_i^{*}} \\leq (1 + \\sqrt{\\epsilon})^2 } > 0\n\\]\n\\end{theorem}",
    "plain": "任意有限支撑独立复向量，若期望外积和为 I 且各个期望平方范数至多正 ε，则存在支撑元组使外积和的算子范数至多 (1+√ε)²。 复标量加权外积，坐标 normSq 求和",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The theorem assumes “sum_i E[v_i v_i*] = I_d” and “E[norm{v_i}^2] <= epsilon,” and concludes that the stated norm event has positive probability. The Lean weighted-support formulation expresses exactly the resulting positive-probability choice.",
+     "readback": "For finitely supported independent random vectors represented by finite weighted support families, if their covariance matrices sum to the identity and each expected squared norm is at most epsilon, then some choice of one support vector from each family has rank-one sum of operator norm at most (1+sqrt(epsilon))^2.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。"
+   "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_5": {
    "id": "A2678.claim_5",
@@ -80672,12 +81057,22 @@
    "label": "PDF p. 3, Corollary 1.5, ksintro.tex L92–103, cor:partition",
    "original": "\\begin{corollary}\\label{cor:partition}\nLet $r$ be a positive integer and let $u_1, \\dots, u_m \\in \\C^d$ be vectors such that \n$$\\sum_{i=1}^m u_iu_i^*=I,$$\nand\n$\\norm{u_i}^2 \\leq \\delta$ for all $i$.\nThen there exists a partition $\\{ S_1, \\dots S_r \\}$ of $[m]$ such that \n\\begin{equation}\\label{eqn:weaverStrong}\n\\norm{ \\sum_{i \\in S_j} {u_i} {u_i}^{*}} \\leq\n\\left(\\frac{1}{\\sqrt{r}}+\\sqrt{\\delta}\\right)^{2}\\qquad\\textrm{for\n$j=1,\\ldots,r$}.\n\\end{equation}\n\\end{corollary}",
    "plain": "对正维紧框架，任取正整数 r 和统一平方范数界 δ，存在 r 色分组，使每组外积之和的算子范数不超过 (1/√r+√δ)²。 outerM 按复共轭，纤维互斥并覆盖全体",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The corollary assumes “sum_i u_i u_i* = I” and “norm{u_i}^2 <= delta,” and concludes the displayed bound for a partition into r parts. The coloring, operator-norm formulation, and strict positivity requirements on d, m, and r match.",
+     "readback": "For positive dimensions d, m, and r, any vectors whose rank-one matrices sum to the identity and whose squared norms are at most delta admit an r-coloring such that every color class has rank-one sum of operator norm at most (1/sqrt(r)+sqrt(delta))^2.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。"
+   "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_10": {
    "id": "A2678.claim_10",
@@ -80687,11 +81082,33 @@
    "label": "PDF p. 5, Lemma 3.2, kspreliminaries.tex L55–66, lem:interlacing",
    "original": "\\begin{lemma}\\label{lem:interlacing}\nLet $f_{1}, \\dotsc , f_{k}$ be polynomials of the same degree that are real-rooted and have positive leading coefficients.\nDefine\n\\[\n  f_{\\emptyset} = \\sum_{i=1}^{k} f_{i}.\n\\]\nIf $f_{1}, \\dotsc , f_{k}$ have a common interlacing,\n  then\n\n  there exists an $i$ so that the largest root of $f_{i}$ is at most the largest root of\n  $f_{\\emptyset}$.\n\\end{lemma}",
    "plain": "非空同次正首项实根多项式族有共同交错时某成员最大根不超过和的最大根 factored 是全复平面因式分解，common 为单一有序根列逐项夹在相邻根之间。从各多项式中选择最大根最小者，利用公共交错和介值定理得到和多项式的实根，再在紧区间取最大根。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper says that “there exists an i so that the largest root of f_i is at most the largest root of f_empty,” where f_empty is the sum. The Lean common-interlacing and maximum-root definitions encode the same degree, positivity, and non-strict comparison.",
+     "readback": "Any nonempty family of real-rooted degree n+1 polynomials with positive leading coefficients and a common interlacing contains a member whose largest root is no larger than the largest root of their sum.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80705,7 +81122,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_11": {
    "id": "A2678.claim_11",
@@ -80715,11 +81133,33 @@
    "label": "PDF p. 6, Theorem 3.4, kspreliminaries.tex L101–108, thm:interlacing",
    "original": "\\begin{theorem}\\label{thm:interlacing}\nLet $S_{1}, \\dots , S_{m}$\n  be finite sets and let\n $\\setof{f_{s_{1}, \\dots , s_{m}} }$ be an interlacing family of polynomials.\nThen, there exists some $s_{1},\\dots , s_{m} \\in S_{1} \\times \\dots \\times S_{m}$\n  so that the largest root of\n  $f_{s_{1}, \\dots , s_{m}}$ is at most the largest root of $f_{\\emptyset}$.\n\\end{theorem}",
    "plain": "对任意有限非空各层选择集和交错族，存在一条叶路径，其最大根不超过总和最大根 任意有限选择集可编号；固定前缀求后缀总和，s 遍历全部路径表示每一前缀。按前缀长度递减归纳。对子树应用 3.2，按下个坐标分解父结点总和，再用最大根比较的传递性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The theorem concludes that “there exists some s_1,...,s_m” whose polynomial has largest root at most that of f_empty. The Lean family predicate checks common interlacing for every partial assignment, with the same positive-support-size and real-root hypotheses.",
+     "readback": "Every finite interlacing family of real-rooted degree n polynomials with positive leading coefficients has a member whose largest root is at most the largest root of the sum of the whole family.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80733,7 +81173,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_12": {
    "id": "A2678.claim_12",
@@ -80743,12 +81184,22 @@
    "label": "PDF p. 6, Lemma 3.5, kspreliminaries.tex L135–140, lem:Fisk",
    "original": "\\begin{lemma}\\label{lem:Fisk}\nLet $f_1,\\ldots, f_k$ be (univariate) polynomials of the same degree with\npositive leading coefficients. Then $f_1,\\ldots, f_k$ have a common interlacing if\nand only if $\\sum_{i=1}^k\\lambda_i f_i$ is real rooted for all convex\ncombinations $\\lambda_i\\ge 0, \\sum_{i=1}^k\\lambda_i=1$.\n\\end{lemma}",
    "plain": "同正次数实多项式正首项时共同交错当且仅当所有凸组合均实根 有序带重数全分解，组合首项为正故保留次数",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states the equivalence with “sum_i lambda_i f_i is real rooted for all convex combinations lambda_i >= 0, sum_i lambda_i = 1.” The Lean statement uses exactly these coefficient restrictions and represents real rootedness by the factored predicate.",
+     "readback": "A nonempty finite family of real polynomials of common degree n+1 and positive leading coefficient has a common interlacing exactly when every convex combination is real rooted.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "缺从所有线段组合的实根性构造同时交错列的逆向定理。"
+   "open": "缺从所有线段组合的实根性构造同时交错列的逆向定理。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_1": {
    "id": "A2678.claim_1",
@@ -80758,8 +81209,17 @@
    "label": "PDF p. 7, Proposition 3.6, kspreliminaries.tex L154–161, pro:BBdet [v4 §3.2 nonvanishing definition, distinct from 2015 edition]",
    "original": "\\begin{proposition}\\label{pro:BBdet}\nIf $A_{1}, \\dots , A_{m}$\n  are positive semidefinite Hermitian matrices, then the polynomial\n\\[\n  \\mydet{\\sum_{i} z_{i} A_{i}}\n\\]\nis real stable.\n\\end{proposition}",
    "plain": "对任意复 Hermitian 半正定矩阵族，行列式多项式具有实系数，并在所有变量虚部严格为正时非零。使用第 7 页 v4 定义。一阶零矩阵产生恒零多项式。正式版容许恒零，另行验证该例符合新版约定。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "problem",
+     "note": "The paper says: “If A_1, ..., A_m are positive semidefinite Hermitian matrices, then the polynomial det(sum_i z_i A_i) is real stable.” The Lean statement preserves this exactly, but the hypotheses are satisfiable with the zero matrix, for which the determinant polynomial is identically zero and therefore is not stable under the paper’s nonvanishing definition.",
+     "readback": "For every number of variables and matrix size, the determinant of the complex linear combination of positive semidefinite Hermitian matrices is represented by a real multivariate polynomial and is nonzero whenever every variable has strictly positive imaginary part.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -80776,7 +81236,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_13": {
    "id": "A2678.claim_13",
@@ -80786,11 +81247,33 @@
    "label": "PDF p. 7, Theorem 3.7, kspreliminaries.tex L173–181, thm:marden",
    "original": "\\begin{theorem}\\label{thm:marden}\nIf all the zeros of a degree $d$ polynomial $q (z)$ lie in a (closed) circular region $A$,\n  then for $\\lambda \\in \\Complex{}$, all the zeros of\n\\[\n  q (z) - \\lambda q' (z)\n\\]\nlie in the convex region swept out by translating $A$ in the magnitude and direction\n  of the vector $d \\lambda$.\n\\end{theorem}",
    "plain": "非零复多项式的所有零点在闭圆域时，对每个复参数变换后零点在沿次数倍参数平移扫过的凸域 取平移并集的凸包；闭外域的凸包为全平面，需核对原引文对该情形的约定。带重数枚举所有根。由对数导数与倒距离平方权重给出平移后根的凸组合，利用 Cauchy–Schwarz 将平移参数控制在闭区间。原根和非常数情形分开。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "Marden’s theorem says that the zeros lie “in the convex region swept out by translating A in the magnitude and direction of the vector d lambda.” The Lean closed-circular-region alternatives and convex-hull translation parameter t in [0,1] match that statement.",
+     "readback": "For a nonzero complex polynomial whose roots lie in a closed circular region, every root of q minus lambda q prime lies in the convex hull of the region translated by all vectors between zero and the degree times lambda.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80804,7 +81287,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_14": {
    "id": "A2678.claim_14",
@@ -80814,11 +81298,33 @@
    "label": "PDF p. 7, Corollary 3.8, kspreliminaries.tex L183–189, cor:partialRealStable",
    "original": "\\begin{corollary}\\label{cor:partialRealStable}\nIf $p \\in \\R[z_{1}, \\dots , z_{m}]$ is real stable,\n  then so is\n\\[\n  (1 - \\partial_{z_{1}}) p (z_{1}, \\dots , z_{m}).\n\\]\n\\end{corollary}",
    "plain": "任意正变量数的实稳定多项式减去首变量偏导后仍实稳定 pderiv 为形式偏导，实系数嵌入复数。严格上半平面内固定其他坐标，用单变量代入同态与形式偏导交换。根均不在上半平面，故对数导数是零或虚部严格负，不能等于一。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states: “If p in R[z_1,...,z_m] is real stable, then so is (1-partial_{z_1})p.” The Lean proposition uses the first coordinate, strict upper half-space, and real coefficients exactly as printed.",
+     "readback": "Applying one minus the first partial derivative to any real stable polynomial in at least one variable preserves real stability.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80832,7 +81338,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_2": {
    "id": "A2678.claim_2",
@@ -80842,8 +81349,17 @@
    "label": "PDF p. 7, Proposition 3.9, kspreliminaries.tex L207–210, prop:setreal [v4 §3.2 nonvanishing definition, real specialization]",
    "original": "\\begin{proposition} \\label{prop:setreal}\nIf $p\\in\\R[z_1,\\ldots,z_m]$ is real stable and $a\\in \\R$, then\n$p|_{z_1=a}=p(a,z_2,\\ldots,z_m)\\in\\R[z_2,\\ldots,z_m]$ is real stable.\n\\end{proposition}",
    "plain": "对所有满足第 7 页 v4 非零定义的实系数多项式和任意实 a，首变量取 a 后在其余变量的上半平面仍非零。p=z₁、a=0 给出恒零专门化。正式版包含零的读法单列核验。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "problem",
+     "note": "The paper states: “If p in R[z_1,...,z_m] is real stable and a in R, then p|_{z_1=a} ... is real stable.” The Lean statement follows the printed text, but specializing the stable polynomial z_1 at a = 0 gives the zero polynomial, so the printed assertion fails without an additional nonvanishing hypothesis on the restriction.",
+     "readback": "For every real multivariate polynomial stable on the strict upper half-space and every real specialization of its first variable, the specialized polynomial remains stable in the remaining variables.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -80860,7 +81376,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_3": {
    "id": "A2678.claim_3",
@@ -80870,11 +81387,33 @@
    "label": "PDF p. 8, Lemma 3.10, kspreliminaries.tex L243–248, lem:rank1update",
    "original": "\\begin{lemma}\\label{lem:rank1update}\nIf $A$ is an invertible matrix and $u,v$ are vectors, then\n\\[\n\\mydet{A + uv^*} = \\mydet{A} (1 + v^* A^{-1} u)\n\\]\n\\end{lemma}",
    "plain": "所有复可逆 A 及任意同维 u,v 的秩一更新行列式等于 det A 乘一加 v* A⁻¹ u。 一列乘一行表示外积，1×1 矩阵取唯一项",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states: “If A is an invertible matrix and u,v are vectors, then det(A+uv*) = det(A)(1+v*A^{-1}u).” The Lean statement uses the equivalent unit-determinant hypothesis and matches the rank-one update and its sign.",
+     "readback": "For every square complex matrix with unit determinant and all complex vectors u and v, the determinant after adding the rank-one matrix u v* equals det(A) times one plus v* A^{-1} u.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80888,7 +81427,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_15": {
    "id": "A2678.claim_15",
@@ -80898,11 +81438,33 @@
    "label": "PDF p. 8, Theorem 3.11, kspreliminaries.tex L264–269, thm:jacobi [Jacobi differential at A, evaluation at t = 0 per Eq. (7) and proof p. 9]",
    "original": "\\begin{theorem}\\label{thm:jacobi}\nFor an invertible matrix $A$ and another matrix $B$ of the same dimensions,\n\\[\n\\partial_{t} \\mydet{A + tB} =  \\mydet{A}\\trace{A^{-1} B} .\n\\]\n\\end{theorem}",
    "plain": "任意阶可逆复矩阵 A 和同型 B，沿 A+tB 在基点 A 的导数为 det(A) Tr(A⁻¹B)。第 8 页定理没有印求值点，第 8 页式 (7) 和第 9 页证明取 t=0。另保留把等式读作对一切 t 成立的命题及其反例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The printed Jacobi formula is “partial_t det(A+tB) = det(A)trace{A^{-1}B}.” Evaluation at t = 0 is the appropriate reading of the formula at A, and the Lean derivative point is exactly zero rather than an unjustified unrestricted parameter.",
+     "readback": "At t equal to zero, the derivative of det(A+tB) for invertible A is det(A) times trace(A inverse times B).",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80916,7 +81478,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_7": {
    "id": "A2678.claim_7",
@@ -80926,11 +81489,33 @@
    "label": "PDF p. 8, Lemma 3.12, kspreliminaries.tex L278–283, lem:traceProd",
    "original": "\\begin{lemma}\\label{lem:traceProd}\nIf $A$ and $B$ are positive semidefinite matrices of the same dimension, then\n\\[\n  \\trace{A B} \\geq 0.\n\\]\n\\end{lemma}",
    "plain": "同维复半正定矩阵 A,B 的乘积迹为实且非负。 循环移位为 C B C*，用半正定迹非负",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states: “If A and B are positive semidefinite matrices of the same dimension, then trace{AB} >= 0.” Writing A as C* C is an equivalent way to supply positive semidefiniteness, and the conclusion has the same non-strict sign.",
+     "readback": "If A has the form C* C and B is positive semidefinite, then the complex trace of AB is nonnegative.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80944,7 +81529,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_16": {
    "id": "A2678.claim_16",
@@ -80954,11 +81540,33 @@
    "label": "PDF p. 8, Theorem 4.1, ksmixed.tex L3–14, thm:mixed",
    "original": "\\begin{theorem}\\label{thm:mixed}\nLet $v_{1}, \\dots , v_{m}$ be independent random column vectors in $\\Complex{d}$ with finite support.\nFor each $i$, let $A_{i} =  \\expec{}{v_{i} v_{i}^{*}}$.\nThen,\n\\begin{equation}\\label{eqn:mixed1}\n\\expec{}{\\charp{\\sum_{i=1}^{m} v_{i} v_{i}^{*}}{x}}\n= \n\\left(\\prod_{i=1}^{m} 1 - \\partial_{z_{i}} \\right) \n\\mydet{x I + \\sum_{i=1}^{m} z_{i} A_{i}}\n\\Big|_{z_{1} = \\dots = z_{m} = 0}.\n\\end{equation}\n\\end{theorem}",
    "plain": "所有有限支撑独立随机复列向量的特征多项式期望等于由期望外积定义的混合多项式 leaf 使用乘积概率，act 用行列式在 Aᵢ 方向的平移导数实现坐标偏微分。对任意矩阵起点，按有限支撑随机向量的个数归纳，按首项拆开独立联合分布，用秩一公式和有限和的导数处理每一个方向，最后代入 xI。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The theorem identifies the expected characteristic polynomial with the iterated operators applied to “det{xI+sum_i z_i A_i}” at z_i = 0. The Lean leaf sum and mixed-polynomial definitions express this identity with the same positive probability weights summing to one.",
+     "readback": "For finite weighted support families, the sum over all support choices of the product of their probabilities times the characteristic polynomial of the corresponding rank-one sum equals the mixed characteristic polynomial of the covariance matrices.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -80972,7 +81580,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_17": {
    "id": "A2678.claim_17",
@@ -80982,11 +81591,33 @@
    "label": "PDF p. 8, Lemma 4.2, ksmixed.tex L24–30, cor:jameslee",
    "original": "\\begin{lemma}\\label{cor:jameslee}\nFor every square matrix $A$ and random vector $v$, we have\n\\begin{equation}\\label{eqn:jameslee}\n\\expec{}{\\mydet{A - vv^*}} \n= (1 - \\partial_t) \\mydet{A + t \\expec{}{vv^*}}\\big|_{t=0}\n\\end{equation}\n\\end{lemma}",
    "plain": "任意方阵和随机向量的秩一扣减行列式期望等于以期望外积方向施加一次一减导数 Bochner 积分逐项给矩阵期望，不加 A 可逆性。对任意方阵用逐行展开和行列式行变换证明沿秩一方向的仿射恒等式。再用 Leibniz 公式求导，交换有限和与积分。无可逆性假设。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The lemma states: “E[det(A-vv*)] = (1-partial_t)det(A+tE[vv*])|_{t=0}.” The Lean act operator is precisely the right-hand side, and the measure-theoretic hypotheses ensure the required integrals exist.",
+     "readback": "For a random rank-one positive matrix on a probability space, the expectation of det(A-vv*) equals det(A) minus the directional determinant derivative at A in the direction of the expected rank-one matrix.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81000,7 +81631,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_18": {
    "id": "A2678.claim_18",
@@ -81010,11 +81642,33 @@
    "label": "PDF p. 10, Corollary 4.4, ksmixed.tex L177–180, cor:mixedStable",
    "original": "\\begin{corollary}\\label{cor:mixedStable}\nThe mixed characteristic polynomial of positive semidefinite matrices\n  is real rooted.\n\\end{corollary}",
    "plain": "任意半正定矩阵族的混合特征多项式全为实根 用复数全点实线性因子分解；x 的 d 次系数来自 xI，方向微分降次。对任意半正定矩阵族，用二次型虚部在半平面内的严格符号与逐次方向导数排除非实根，再由子集公式核对首一性和次数，按重数排序。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states: “The mixed characteristic polynomial of positive semidefinite matrices is real rooted.” The factored predicate additionally records sorted real roots and a positive real scale, which is equivalent here because the mixed polynomial is monic.",
+     "readback": "The mixed characteristic polynomial of any finite family of positive semidefinite Hermitian matrices has only real roots and real coefficients.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81028,7 +81682,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_19": {
    "id": "A2678.claim_19",
@@ -81038,12 +81693,22 @@
    "label": "PDF p. 10, Theorem 4.5, ksmixed.tex L211–213, thm:mixedInterlacing",
    "original": "\\begin{theorem}\\label{thm:mixedInterlacing}\nThe polynomials $q_{j_{1}, \\dots , j_{m}}$ form an interlacing family.\n\\end{theorem}",
    "plain": "任意独立有限支撑分布的加权特征多项式构成交错族 leaf 是乘积概率乘特征多项式，family 采用 D3 的求和约定",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The theorem says: “The polynomials q_{j_1,...,j_m} form an interlacing family,” where each q is the product of support probabilities times a characteristic polynomial. The injectivity hypotheses encode that the listed vectors form the support, and the dimension gives the required common degree n+1.",
+     "readback": "For finite weighted vector supports of dimension n+1 with distinct support vectors in each family, the probability-weighted characteristic polynomials of all support choices form an interlacing family.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。"
+   "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_20": {
    "id": "A2678.claim_20",
@@ -81053,12 +81718,22 @@
    "label": "PDF p. 11, Theorem 5.1, ksbarriers.tex L8–12, thm:mixedbound",
    "original": "\\begin{theorem}\n\\label{thm:mixedbound} Suppose\n$A_1,\\ldots,A_m$ are Hermitian positive semidefinite matrices satisfying $\\sum_{i=1}^m A_i\n= I$ and $\\trace{A_i}\\le \\epsilon$ for all $i$. Then the largest root of\n$\\mixed{A_1,\\ldots,A_m}{x}$ is at most $(1+\\sqrt{\\epsilon})^2$.\\end{theorem}",
    "plain": "半正定族和为 I 且各迹至多 ε 时存在最大实根并受平方界控制 ComplexOrder 与实 ε 比较，maxroot 不使用空集上确界",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The theorem assumes “sum_i A_i = I and trace{A_i} <= epsilon” and concludes that the largest root “is at most (1+sqrt(epsilon))^2.” The Lean statement preserves the non-strict trace and root bounds.",
+     "readback": "For positive-dimensional positive semidefinite matrices summing to the identity and having traces at most epsilon, the mixed characteristic polynomial has a largest real root bounded above by (1+sqrt(epsilon))^2.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "缺多次施加屏障平移仍处于根上区域的归纳。"
+   "open": "缺多次施加屏障平移仍处于根上区域的归纳。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_21": {
    "id": "A2678.claim_21",
@@ -81068,11 +81743,33 @@
    "label": "PDF p. 11, Lemma 5.2, ksbarriers.tex L19–29, lem:mixedAlt",
    "original": "\\begin{lemma}\\label{lem:mixedAlt}\nLet $A_{1}, \\dots , A_{m}$ be Hermitian positive semidefinite matrices.\nIf $\\sum_{i} A_{i} = I$,\n then\n\\begin{equation}\\label{eqn:mixed2}\n  \\mixed{A_{1}, \\dots , A_{m}}{x} = \n  \\left(\\prod_{i=1}^{m} 1 - \\partial_{y_{i}} \\right)\n  \\mydet{\\sum_{i=1}^{m} y_{i} A_{i}}\n  \\Big|_{y_{1} = \\dots = y_{m} = x}.\n\\end{equation}\n\\end{lemma}",
    "plain": "矩阵和为单位时，在对角点统一代入 x 的坐标偏导连乘给出混合多项式 平移 t 倍矩阵等于沿对应变量加 t，按算子列表归纳 一般恒等式中无需用到半正定性，仍保留该前提。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The lemma gives “mixed(A_1,...,A_m)(x) = (prod_i 1-partial_{y_i})det(sum_i y_i A_i)|_{y_1=...=y_m=x}.” The Lean fold of variable-wise difference operators and diagonal evaluation match this formula.",
+     "readback": "For positive semidefinite matrices summing to the identity, the mixed characteristic polynomial equals the result of applying one minus each coordinate partial derivative to the determinant pencil and then evaluating every variable at x.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81086,7 +81783,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_22": {
    "id": "A2678.claim_22",
@@ -81096,8 +81794,17 @@
    "label": "PDF p. 12, Lemma 5.5, ksbarriers.tex L96–103, lem:bivariate [degree exactly d, testing the d = 0 boundary]",
    "original": "\\begin{lemma}\\label{lem:bivariate}\nIf $p(z_1,z_2)$ is a bivariate real\nstable polynomial of degree exactly $d$, then there exist $d$-by-$d$ positive semidefinite matrices $A,B$ and a\nHermitian matrix $C$ such that \n\\[\np(z_1,z_2) = \\pm\\det(z_1 A+z_2 B+C).\n\\]\n\\end{lemma}",
    "plain": "对二元实系数稳定多项式，按印版总次数恰为 d，表示矩阵的阶数也为 d。未写正次数限制。零阶行列式恒为 1，故常数 2 在允许 d=0 时不满足，不能据此否定正次数版本。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "problem",
+     "note": "The paper says: “If p(z_1,z_2) is a bivariate real stable polynomial of degree exactly d, then there exist d-by-d positive semidefinite matrices A,B and a Hermitian matrix C” giving the signed determinant. The Lean statement retains the unrestricted d = 0 boundary, where the stable constant polynomial 2 has degree zero but cannot equal either sign of the empty determinant, which is 1.",
+     "readback": "Every bivariate real stable polynomial of total degree exactly d is a signed determinant of a d-by-d matrix pencil with positive semidefinite homogeneous coefficients and Hermitian constant coefficient.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -81114,7 +81821,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_23": {
    "id": "A2678.claim_23",
@@ -81124,11 +81832,33 @@
    "label": "PDF p. 12, Remark 5.6, ksbarriers.tex L104–110, rem:bivariate",
    "original": "\\begin{remark}\\label{rem:bivariate}\nWe can also conclude that for every $z_{1}, z_{2} > 0$,\n $z_{1} A + z_{2} B$ must be positive definite.\nIf this were not the case, then there would be a\n nonzero vector that is in the nullspace of both $A$ and $B$.\nThis would cause the degree of the polynomial to be lower than $d$.\n\\end{remark}",
    "plain": "上述每一种表示中，任意两个正实系数加权的 A 和 B 之和正定 PosDef 采用 Hermitian 正定定义。取总次数 d 的非零齐次分量，用任意方向行列式最高次系数表示。正线性组合如有核，则两矩阵有公共非零核，所有方向行列式为零，矛盾。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The remark states: “for every z_1,z_2 > 0, z_1 A+z_2 B must be positive definite.” The Lean statement uses strictly positive real coefficients and the same exact-degree pencil representation.",
+     "readback": "For every signed d-by-d pencil representation of a degree-d bivariate real stable polynomial and all positive real s and t, the matrix sA+tB is positive definite.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81142,7 +81872,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_24": {
    "id": "A2678.claim_24",
@@ -81152,12 +81883,22 @@
    "label": "PDF p. 12, Lemma 5.7, ksbarriers.tex L115–123, lem:monotone",
    "original": "\\begin{lemma}\\label{lem:monotone}\nSuppose $p$ is real stable and\n$z\\in\\above{p}$. Then for all $i,j\\le m$ and $\\delta\\ge 0$,\n\\begin{align}\n\\label{eqn:mono}\\Phi^i_p(z+\\delta e_j) &\\le\\Phi^i_p(z), \\text{ and} \\qquad&\\textrm{(monotonicity)}\\\\\n\\label{eqn:conv}\\Phi^i_p(z+\\delta e_j) &\\le \\Phi^i_p(z) + \\delta\\cdot\\partial_{z_j}\\Phi^i_p(z+\\delta e_j) \n&\\qquad\\textrm{(convexity).}\n\\end{align}\n\\end{lemma}",
    "plain": "全部实稳定多项式根上区域内，每个屏障沿每个非负坐标位移都满足式12和13 在位移端点而非原点对坐标直线求导",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The lemma asserts both “Phi^i_p(z+delta e_j) <= Phi^i_p(z)” and the convexity bound with “delta >= 0.” The Lean statement includes both inequalities, all coordinate directions, and the same above-roots hypothesis.",
+     "readback": "Above the roots of a real stable polynomial, each directional barrier is nonincreasing and convex in every coordinate, including the displayed derivative bound for every nonnegative shift.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。"
+   "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_25": {
    "id": "A2678.claim_25",
@@ -81167,12 +81908,22 @@
    "label": "PDF p. 14, Lemma 5.9, ksbarriers.tex L313–315, lem:above",
    "original": "\\begin{lemma}\\label{lem:above} Suppose that $p$ is real stable, that  $z$\n is above its roots, and  that $\\Phi_p^i(z)<1$. Then $z$ is above the roots of\n$p-\\partial_{z_i}p$.\\end{lemma}",
    "plain": "屏障值严格小于一的根上点仍在减去该偏导后的根上区域 isAbove 与 D9 一致，屏障分母在锥上正",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states: “Suppose that p is real stable, that z is above its roots, and that Phi^i_p(z)<1. Then z is above the roots of p-partial_{z_i}p.” The Lean strict inequality and unchanged base point match.",
+     "readback": "If a real stable polynomial is positive above a point and its directional barrier there is strictly less than one, then that point remains above the roots after applying one minus the same directional derivative.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "需引理5.7推出对任意非负增量的屏障单调界。"
+   "open": "需引理5.7推出对任意非负增量的屏障单调界。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_26": {
    "id": "A2678.claim_26",
@@ -81182,12 +81933,22 @@
    "label": "PDF p. 14, Lemma 5.10, ksbarriers.tex L331–340, lem:barrier",
    "original": "\\begin{lemma}\\label{lem:barrier}\nSuppose that $p(z_1,\\ldots,z_m)$ is real stable, that $z\\in\\above{p}$, and that $\\delta>0$ satisfies\n\\begin{equation}\\label{eqn:deltaCond}\n\\Phi^j_p(z) \\leq 1 - \\frac{1}{\\delta}.\n\\end{equation}\nThen for all $i$, \n\\[\n\\Phi^i_{p-\\partial_{z_j}p}(z+\\delta e_j)\\leq\\Phi^i_p(z).\n\\]\n\\end{lemma}",
    "plain": "第 j 个屏障满足给定上界后，每个 i 在变换和平移后的屏障都不大于原值 分母非零显式写入结论，避免零除导致假成立",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The lemma assumes “delta>0” and “Phi^j_p(z) <= 1-1/delta,” and concludes the barrier inequality for all i at z+delta e_j. The additional nonzero conjunct is a consequence of the above-roots property and makes the quotient well-defined; it does not alter the stated inequality.",
+     "readback": "Under the stated barrier bound and a positive shift delta, every directional barrier of p minus its j-th partial derivative at the shifted point is at most the original barrier, and the denominator there is nonzero.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。"
+   "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_27": {
    "id": "A2678.claim_27",
@@ -81197,8 +81958,17 @@
    "label": "PDF p. 17, Theorem 6.1, kspaving.tex L7–10, thm:paving [exact printed equality, integral number of projections]",
    "original": "\\begin{theorem}\\label{thm:paving} For every $\\epsilon>0$, every zero-diagonal\n  complex self-adjoint matrix $T$ can be $(r,\\epsilon)-$paved with\n  $r=\\left(6/\\epsilon\\right)^4$.\n\\end{theorem}",
    "plain": "对任意 ε>0 和任意零对角自伴复矩阵，分块数为自然数且精确等于 (6/ε)⁴，并满足铺砌范数界。ε=4/5 时该实数介于 3164 与 3165。只否定印版精确等号的读法，未推断取整规则。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "problem",
+     "note": "The printed theorem says that T “can be (r,epsilon)-paved with r=(6/epsilon)^4,” with r a number of projections. The Lean statement faithfully retains this exact equality, but it is false as written: for epsilon = 4/5 the required value is 3164.0625, which is not a natural number.",
+     "readback": "For every positive epsilon and every finite complex Hermitian zero-diagonal matrix, there is a paving whose number of coordinate projections is a natural number exactly equal to the real number (6/epsilon)^4.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -81215,7 +81985,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_28": {
    "id": "A2678.claim_28",
@@ -81225,12 +81996,22 @@
    "label": "PDF p. 17, Lemma 6.2, kspaving.tex L15–20, lem:projpaving",
    "original": "\\begin{lemma}[Theorem 3 of \\cite{CEKP07}]\\label{lem:projpaving} Suppose there is a function\n$r:\\mathbb{R}_+\\rightarrow \\mathbb{N}$ so that every $2n \\times 2n$ projection matrix $Q$ with diagonal\nentries equal to $1/2$ can be $(r(\\epsilon),\\frac{1+\\epsilon}{2})$-paved for all\n$\\epsilon>0$. Then\nevery $n\\times n$ self-adjoint zero-diagonal matrix $T$ can be\n$(r^2(\\epsilon),\\epsilon)$-paved for all $\\epsilon>0$.\\end{lemma}",
    "plain": "任给正实数到自然数的函数，若所有对角半的偶阶正交投影满足铺砌界则所有零对角自伴阵都能平方份数铺砌 r² 指整数值的平方，两个铺砌使用相同 ε",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The lemma concludes that every such T “can be (r^2(epsilon),epsilon)-paved,” under the projection-paving hypothesis. The Lean subtype for positive epsilon, even-dimensional projection hypotheses, and squared number of projections match the printed reduction.",
+     "readback": "If projection matrices of even dimension with diagonal one half can be paved using r(epsilon) projections at scale (1+epsilon)/2 for a function of positive epsilon, then every Hermitian zero-diagonal matrix can be paved using the square of that function at scale epsilon.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。"
+   "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_4": {
    "id": "A2678.claim_4",
@@ -81240,11 +82021,33 @@
    "label": "PDF p. 8, Trace cyclicity, kspreliminaries.tex L273–276",
    "original": "The first is that for a $k$-by-$n$ matrix $A$ and an $n$-by-$k$ matrix $B$,\n\\[\n  \\trace{A B} = \\trace{B A}.\n\\]",
    "plain": "所有 k×n 与 n×k 复矩阵的两种乘积有相同迹。 trace 对各自维度取对角和",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states: “trace{AB} = trace{BA}” for a k-by-n matrix A and an n-by-k matrix B. The Lean proposition has exactly these dimensions and the same equality.",
+     "readback": "For rectangular complex matrices A and B of compatible sizes, the traces of AB and BA are equal.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81258,7 +82061,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_29": {
    "id": "A2678.claim_29",
@@ -81268,8 +82072,17 @@
    "label": "PDF p. 17, Constant coefficient for m = d, ksconclusion.tex L4–11 [unsigned sentence, compare separate signed expansion p. 18]",
    "original": "When $m = d$, the constant coefficient of the mixed characteristic\n  polynomial of $A_{1}, \\dots , A_{d}$ \n  is the mixed discriminant of $A_{1}, \\dots , A_{d}$.\nThe mixed discriminant has many definitions, among them\n\\[\n  D (A_{1}, \\dots , A_{d}) = \n  \\left(\\prod_{i=1}^{d} \\partial_{z_{i}} \\right) \\mydet{\\sum_{i} z_{i} A_{i}}.\n\\]",
    "plain": "对 m=d 的任意 d 个 d 阶复矩阵，第 17 页原句给出的常数项等于混合判别式，无符号因子。原句按印版保留。第 18 页展开式给出 (−1)^d 倍混合判别式，另证偶数阶一致及一阶反例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "problem",
+     "note": "The conclusion says: “When m=d, the constant coefficient of the mixed characteristic polynomial ... is the mixed discriminant,” and the Lean statement follows that unsigned sentence. It is false in odd dimension: the paper’s own later expansion gives the signed coefficient (-1)^d D, and the Lean file itself proves that signed identity.",
+     "readback": "For a family of d square matrices, the value of the mixed characteristic polynomial at zero equals the mixed discriminant computed by differentiating the determinant pencil once in each of d directions and dividing by zero factorial.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -81286,7 +82099,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_30": {
    "id": "A2678.claim_30",
@@ -81296,11 +82110,33 @@
    "label": "PDF p. 18, Example D(A1), ksconclusion.tex L21–21",
    "original": "For example $D (A_{1})$ is the just the trace of $A_{1}$.",
    "plain": "单矩阵的归一化混合判别式等于迹 除数是 (d−1)! 不为零。用负矩阵的特征多项式计算沿单位阵方向的 d−1 次导数，取零次系数得到 (d−1)! 倍的迹。对 A 方向再微分，用阶乘非零约去归一化因子。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper states: “For example D(A_1) is the just the trace of A_1.” The Lean statement includes positive dimension, which is the meaningful matrix setting of this example and avoids the empty-dimensional determinant convention.",
+     "readback": "In positive dimension, the mixed discriminant of one matrix is its trace.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81314,7 +82150,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_31": {
    "id": "A2678.claim_31",
@@ -81324,11 +82161,33 @@
    "label": "PDF p. 18, Mixed discriminant expansion, ksconclusion.tex L23–29",
    "original": "With this notation, we can write\n\\[\n  \\mixed{A_{1}, \\dots , A_{m}}{x}\n= \n  \\sum_{k=0}^{d} x^{d-k} (-1)^{k}\n  \\sum_{S \\in \\binom{[m]}{k}} D ((A_{i})_{i \\in S}).\n\\]",
    "plain": "任意矩阵族的混合特征多项式为按子集阶数交替符号的判别式展开 按下标排序并补单位阵，除以 (d-k)!。对平移导数建立加乘、交换、齐次性及补单位阵的系数公式，按子集重组，含 k=0、k=d 与高阶消失。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The printed expansion is “sum_{k=0}^d x^{d-k}(-1)^k sum_{S in binom([m],k)} D((A_i)_{i in S}).” The Lean powers, signs, subset indexing, and identity-padding definition of md reproduce it exactly.",
+     "readback": "The mixed characteristic polynomial equals the sum over k from zero through d of x^(d-k)(-1)^k times the sum of the padded mixed discriminants over all k-element subsets of the matrix family.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81342,7 +82201,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_32": {
    "id": "A2678.claim_32",
@@ -81352,11 +82212,33 @@
    "label": "PDF p. 18, Diagonal matching polynomial, ksconclusion.tex L31–35",
    "original": "When the matrices $A_{1}, \\dots , A_{d}$ are diagonal,\n  $\\mixed{A_{1}, \\dots , A_{d}}{x}$ is the matching \n  polynomial defined by Heilmann and Lieb~\\cite{heilmannLieb} of the bipartite graph with\n  $d$ vertices on each side in which the edge $(i,j)$\n  has weight $A_{i} (j,j)$.",
    "plain": "对 d 阶的 d 个对角阵，混合特征多项式等于二部图对应的匹配多项式 以 x 为传统度数 2d 多项式的平方变量，每个匹配贡献一次边权乘积，无重边。对任意 d 和对角阵，按新端点是否匹配分拆未占列乘积，再令自变量为通常匹配多项式变量的平方。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper identifies the polynomial with the bipartite matching polynomial in which “the edge (i,j) has weight A_i(j,j).” The Lean matching predicate enforces distinct endpoints on both sides, and its sign, power of x, and product of weights match.",
+     "readback": "When all matrices in a family of d are diagonal, the mixed characteristic polynomial equals the signed matching sum with edge weights A_i(j,j).",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81370,7 +82252,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_33": {
    "id": "A2678.claim_33",
@@ -81380,11 +82263,33 @@
    "label": "PDF p. 18, Weighted regularity and first order bound, ksconclusion.tex L36–39",
    "original": "When all the matrices have the same trace and their sum is the identity,\n  the graph is regular and our bound on the largest root of the mixed\n  characteristic polynomial agrees to the first order with that obtained for the matching\n  polynomial by Heilmann and Lieb~\\cite{heilmannLieb}.",
    "plain": "原印第18页未指定渐近参数。对全部同迹、和为单位的正半定对角矩阵，左右加权度均为一。以匹配变量的平方比较两界。设正边权最小为 a、最大为 b，Heilmann–Lieb 界为 2√max(1−a,b/4)，其平方与混合根界相差至多 4a。一阶一致按图的度数增长解读，任意正精度下，只要一侧有顶点有足够多正边，平方界之比与一的误差小于给定精度。没有将维数增长单独当作充分条件。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The conclusion says that when the matrices have the same trace and sum to the identity, “our bound on the largest root ... agrees to the first order with that obtained for the matching polynomial by Heilmann and Lieb.” The Lean extrema, Heilmann-Lieb expression, and growing-degree relative-error condition formalize that first-order agreement; the added row and column sum hypotheses follow from the printed assumptions.",
+     "readback": "For positive-dimensional diagonal positive semidefinite families with equal traces and sum equal to the identity, the trace-based mixed-polynomial bound agrees with the Heilmann-Lieb weighted matching bound to arbitrarily small relative error once the positive-weight degree grows beyond a dimension-dependent threshold.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81398,7 +82303,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_34": {
    "id": "A2678.claim_34",
@@ -81408,11 +82314,33 @@
    "label": "PDF p. 18, Associated Laguerre polynomial, ksconclusion.tex L46–47",
    "original": "When all of the matrices have the same trace, $d/m$,\n  this produces a scaled associated Laguerre polynomial $L_{d}^{m-d} (m x)$.",
    "plain": "标量均分矩阵 I/m 的混合多项式等于非零常数乘 L_d^(m−d)(mx) 有限和系数 choose m (d−k) 乘 (−mx)^k/k!。第18页紧接前文所指的等迹标量阵 I/m。对方向作用次数归纳，使用 Pascal 递推和有限项逐项微分，证明比例常数 d! / (−m)^d 与自变量无关且不为零。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper says that the equal-trace extremal family “produces a scaled associated Laguerre polynomial L_d^{m-d}(mx).” The Lean finite sum is the standard coefficient formula for that polynomial, and the family (1/m)I is precisely the equal-trace identity-sum family.",
+     "readback": "For positive d and m, the mixed characteristic polynomial of m identical matrices equal to the identity divided by m is a nonzero complex scalar multiple of the associated Laguerre polynomial L_d^{m-d}(mx).",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81426,7 +82354,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_35": {
    "id": "A2678.claim_35",
@@ -81436,11 +82365,33 @@
    "label": "PDF p. 12, Equation (10), ksbarriers.tex L76–84, eqn:concdef",
    "original": "\\noindent Equivalently, we may define $\\Phi^i_p$ by\n\\begin{equation}\\label{eqn:concdef}\n\\Phi^i_p(z_1,\\ldots,z_m) = \\frac{q_{z,i}'(z_i)}{q_{z,i}(z_i)} =\n\\sum_{j=1}^r\\frac{1}{z_i-\\lambda_j},\\end{equation}\nwhere the univariate restriction\n\\begin{equation}\\label{eqn:restrictdef}\nq_{z,i}(t) = p(z_1,\\ldots,z_{i-1},t,z_{i+1},\\ldots,z_m)\\end{equation}\nhas roots $\\lambda_1,\\ldots,\\lambda_r$, which are real by Proposition\n\\ref{prop:setreal}.",
    "plain": "在根上点，单坐标限制全实根，屏障等于对数导数并等于各带重数根的倒数和 所有实 t 的因式分解含常数因子，重根可重复。固定其余变量并从上半平面逼近实点。用统一次数和根的距离比取极限，根上点的正值排除零多项式。再用共轭、实轴导数和带重数根的乘积分解核对式(10)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "Equation (10) defines the barrier as “q'_{z,i}(z_i)/q_{z,i}(z_i) = sum_{j=1}^r 1/(z_i-lambda_j),” with real roots. The Lean statement adds the explicit nonzero factorization and distinctness from z_i, both consequences of real stability and being above the roots.",
+     "readback": "For a real stable polynomial above a real point, each univariate coordinate restriction has a nonzero real leading coefficient and only real roots distinct from the base coordinate, and its logarithmic derivative equals both the barrier and the sum of reciprocal root differences.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2678,
+    "at": "2026-12-12T19:59:01Z",
+    "module": "Audit.A2678",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -81454,7 +82405,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:59:01Z"
   },
   "A2678.claim_36": {
    "id": "A2678.claim_36",
@@ -81464,12 +82416,22 @@
    "label": "PDF p. 18, Asymptotic Laguerre bound, ksconclusion.tex L48–50",
    "original": "The bound that we prove on the largest root of the mixed characteristic\n  polynomial agrees asymptotically with the largest root of $L_{d}^{m-d} (mx)$ as $d/m$ is held\n  constant and $d$ grows.",
    "plain": "固定维度比 a/b，在任意误差内所有充分大 k 的缩放 Laguerre 最大根接近平方上界 系数按 T34，存在实最大根，避免空集默认值",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2678,
+     "verdict": "ok",
+     "note": "The paper says the bounds agree asymptotically with the largest root of L_d^{m-d}(mx) “as d/m is held constant and d grows.” The Lean specialization d = ka, m = kb and its strict epsilon-neighborhood express exactly that limiting comparison.",
+     "readback": "For fixed positive integers a and b, as k grows, the largest root of the associated Laguerre polynomial with d = ka and m = kb approaches (1+sqrt(a/b))^2 within any prescribed positive error.",
+     "at": "2026-12-12T19:59:01Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。"
+   "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
+   "frozen_at": "2026-12-12T19:59:01Z"
   }
  }
 }
