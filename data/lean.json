@@ -19352,6 +19352,119 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2600": {
+   "id": "A2600",
+   "paper": "2204.02670",
+   "user": "KEYLUNdhdh",
+   "issue": 2600,
+   "at": "2026-12-12T16:25:58Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 3.4",
+     "why": "该条是文献 Chee 等的 Singleton 型上界，非本文新结论；且形式化需先建立 symbol-pair 码的基数与距离公理化 API，Mathlib 无此结构。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "该条为文献 Chee 等的已知上界证明，非本文结论链；需要 Mathlib 中 symbol-pair 码最小距离的现成定义与基数上界引理。"
+    },
+    {
+     "label": "Lemma 3.5",
+     "why": "该条引用 Kai 等的结果，需 F_p 中本原四次单位根的存在性与 n=4p 循环码的具体生成元，Mathlib 缺少相应单位根与 repeated-root 码接口。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "该条引用 Chen 等的 constacyclic 码距离关系，需 constacyclic 码和 Hamming/符号对距离换算的 Mathlib 定义，本轮未建。"
+    },
+    {
+     "label": "Lemma 3.6",
+     "why": "该条引用 Chen 等的 n=3p 循环码结果，需 F_p 中本原三次单位根的存在性与形式化接口，超出本轮构建范围。"
+    },
+    {
+     "label": "Lemma 3.7",
+     "why": "该条引用 Dinh 等按 (r1,r2,r3) 分类的 MDS 判定，依赖前序引理的完整参数枚举，未在本轮形式化。"
+    },
+    {
+     "label": "Lemma 3.8",
+     "why": "该条引用 Zhao 等的 lp 长 MDS 码结果，需本原 l 次单位根的 Mathlib 接口与 lp 循环码生成元。"
+    },
+    {
+     "label": "Lemma 3.9",
+     "why": "该条引用 Dinh 等的 (x-1)^i(x+1)^j 码判定，需 i,j 参数范围的形式化及符号对距离计算引理。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "该条引用 Castagnoli 的 repeated-root 码距离公式，涉及多项式幂分解 m_i(x)^{e_i} 与 Mathlib 中缺失的重复根码距离 API。"
+    },
+    {
+     "label": "Theorem 3.1",
+     "why": "该定理依赖 Table 1 的全部参数行与 Lemma 3.1 的距离公式，需逐一枚举 (r1,r2,r3) 并证明下界，本轮未覆盖。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "该命题需对 (2,1,1)、(1,2,1)、(1,1,2) 三组参数分别证明一般 p 的符号对距离下界，依赖 Lemma 3.6 与分类讨论。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "该命题需对 (1,0,3)、(0,3,1)、(0,1,3) 三组参数分别证明一般 p 的符号对距离下界，依赖 Lemma 3.6 与分类讨论。"
+    },
+    {
+     "label": "Proposition 3.4",
+     "why": "该命题需对 (2,0,2)、(0,2,2) 两组参数分别证明一般 p 的符号对距离下界，依赖前序引理与分类讨论。"
+    },
+    {
+     "label": "Corollary 3.6",
+     "why": "该推论针对 C_a（两根生成元）需要形式化其生成多项式与 MDS 判定，Mathlib 缺少对应 symbol-pair 码结构。"
+    },
+    {
+     "label": "Proposition 3.9",
+     "why": "码等价需形式化 F_p[x]/(x^n-1) 上的坐标缩放 x↦x/ω^i 与置换等价，Mathlib 无相应码等价接口。"
+    },
+    {
+     "label": "Theorem (3p MDS)",
+     "why": "该定理需对 r1≤5 且 r2-r3∈{0,1} 的全部参数分支证明 MDS，依赖前序命题的完整分类，本轮未覆盖。"
+    },
+    {
+     "label": "Proposition (C_{rrr})",
+     "why": "该命题含多个子项（C_{0r20}、C_{210}、C_{r1r20} 等），需对一般 p 做符号对距离上界计算与 Apéry 型枚举，本轮未覆盖。"
+    },
+    {
+     "label": "Proposition (C_{r11})",
+     "why": "该命题需对 3≤r1≤p-1 的一般参数给出 d_p=7 的上下界证明，依赖论文逐情形构造，Mathlib 无现成接口。"
+    },
+    {
+     "label": "Proposition (C_{3rr})",
+     "why": "该命题需对 3≤r2+r3≤6 的一般参数给出 d_p=8 的证明，依赖前序分类与符号对距离计算。"
+    },
+    {
+     "label": "Proposition (C_{rr1})",
+     "why": "该命题需对 4≤r1≤p-1、2≤r2≤p-1 的一般参数给出 d_p=9 的证明，依赖前序分类与符号对距离计算。"
+    },
+    {
+     "label": "Proposition (C_{rr2})",
+     "why": "该命题含两组参数条件，需对一般 p 给出 d_p=10 的证明，依赖前序分类与符号对距离计算。"
+    },
+    {
+     "label": "Corollary (no d_p=11 MDS/AMDS)",
+     "why": "该推论需排除 d_p=11 的全部参数，依赖 Theorem 3.1 与 Table 4 的完整分类，本轮未覆盖。"
+    },
+    {
+     "label": "Theorem 3.9",
+     "why": "该定理针对 l 为奇数的 C_1 需形式化 lp 长循环码与本原 l 次单位根，AMDS 判定亦缺 Mathlib 接口。"
+    },
+    {
+     "label": "Theorem 3.10",
+     "why": "该定理针对 C_2 需形式化 4p 长生成元 (x-1)^3(x+1)^2(x^2+1) 的 AMDS 判定，超出本轮范围。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -73320,6 +73433,34 @@
    "reports": [],
    "result": null,
    "open": "证明依赖多项式胞腔分解(Theorem 4.1)、flecnode 多项式与直纹面分类(第3节)以及 Szemerédi–Trotter 定理(Theorem 1.4)，Mathlib 均无相应定义与定理；本次会话内无法写出内核可检查的证明，该定理为真故也未找到反例，卡在缺少上述全部几何工具。"
+  },
+  "A2600.claim_1": {
+   "id": "A2600.claim_1",
+   "form": "A2600",
+   "paper": "2204.02670",
+   "user": "KEYLUNdhdh",
+   "label": "Proposition C_{421}",
+   "original": "${\\mathcal{C}_{421}} $ is an MDS ${\\left( {3p,\\;9} \\right)_p}$ symbol-pair code.",
+   "plain": "对任意奇素数 p≡1 (mod 3)，取 F_p 中本原三次单位根 ω，令 C_421 为 F_p[x]/(x^{3p}-1) 中由 (x-1)^4(x-ω)^2(x-ω^2) 生成的循环码。命题断言 C_421 是 MDS 的 (3p,9)_p 符号对码，即所有非零码字的符号对重量至少为 9，且存在符号对重量恰为 9 的非零码字。这里符号对重量按 cyclic 相邻坐标对 (c_i,c_{i+1}) 非零计数（含首尾对 (c_{3p-1},c_0)）。取 p=7、ω=2（2^3=1 且 2≠1，是本原三次单位根），反例码字为 c = 1+3x+6x^2+6x^3+4x^10+x^11 ∈ F_7[x]/(x^21-1)，其非零坐标为 0,1,2,3,10,11，符号对重量为 8 < 9，且 c = q·g，q = 3+2x+x^2+2x^3+x^4，g = (x-1)^4(x-2)^2(x-4) 整除 x^21-1，故 c 确在 C_421 中，命题的“重量均 ≥9”被证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "KEYLUNdhdh",
+    "issue": 2600,
+    "at": "2026-12-12T16:25:58Z",
+    "module": "Audit.A2600",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }

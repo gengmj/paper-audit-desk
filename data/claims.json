@@ -7,23 +7,6 @@
   "user": "zhangsan706",
   "at": "2026-12-08T11:24:58Z"
  },
- "2204.02670": {
-  "user": "KEYLUNdhdh",
-  "status": "claimed",
-  "at": "2026-12-12T08:43:09Z",
-  "issue": 2522,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Proposition C_{421} / Table 4 / Theorem 3.1 (main theorem)",
-    "severity": "实质性"
-   },
-   {
-    "label": "Proposition C_{r11} proof codeword",
-    "severity": "笔误"
-   }
-  ]
- },
  "2511.03398": {
   "status": "done",
   "auditors": [
