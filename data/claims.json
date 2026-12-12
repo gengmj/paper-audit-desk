@@ -3275,14 +3275,11 @@
   "at": "2026-12-10T08:52:11Z"
  },
  "1302.6445": {
-  "status": "done",
-  "auditors": [
-   "jty1379",
-   "qyssz"
-  ],
-  "user": "jty1379",
-  "at": "2026-12-10T11:23:23Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:02:28Z",
+  "issue": 2621,
+  "lead_for": [
    {
     "label": "Section 3.3, Example onevertex (Closed Form of f_2^{(3)}(z))",
     "severity": "轻微"
