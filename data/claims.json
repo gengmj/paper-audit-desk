@@ -342,14 +342,12 @@
   ]
  },
  "1806.08855": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-09T10:39:34Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:27:49Z",
+  "issue": 2651,
+  "version": "v3",
+  "lead_for": [
    {
     "label": "Appendix item B numerical consistency",
     "severity": "轻微"
