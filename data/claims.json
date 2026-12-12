@@ -1348,14 +1348,12 @@
   "at": "2026-12-10T03:45:35Z"
  },
  "1108.3887": {
-  "status": "done",
-  "auditors": [
-   "ZXHYCZX",
-   "ff66ccff"
-  ],
-  "user": "ZXHYCZX",
-  "at": "2026-12-10T03:08:07Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:06:56Z",
+  "issue": 2626,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Examples after Theorem thm-quadra (lines 995-1003)",
     "severity": "轻微"
