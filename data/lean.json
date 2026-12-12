@@ -20728,7 +20728,10 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   }
   },
   "A2670": {
    "id": "A2670",
@@ -79084,11 +79087,33 @@
    "label": "Lemma A3",
    "original": "Suppose that $X$ and $Y$ are random variables which are $\\mathcal G-$ and $\\mathcal H-$ measurable, respectively, and that $E|X|^p<\\infty$, $E|Y|^q<\\infty,$ where $p,\\ q>1,\\ p^{-1}+q^{-1}<1$. Then $|EXY-EXEY|\\le 8\\|X\\|_p\\|Y\\|_q\\Big\\{\\sup\\limits_{A\\in \\mathcal G,B\\in \\mathcal H}|P(AB)-P(A)P(B)|\\Big\\}^{1-p^{-1}-q^{-1}}.$",
    "plain": "对任意概率空间 (Ω, m₀, P)、其任意两个子 σ-代数 G ≤ m₀ 与 H ≤ m₀、分别关于 G 和 H 可测的实值随机变量 X 和 Y，以及满足 p > 1、q > 1 且 p⁻¹ + q⁻¹ < 1 的实数 p, q，若 |X|^p 与 |Y|^q 关于 P 可积（即 E|X|^p < ∞ 且 E|Y|^q < ∞），则 |E[XY] - E[X]E[Y]| ≤ 8 (E|X|^p)^(1/p) (E|Y|^q)^(1/q) (sup_{A ∈ G, B ∈ H} |P(A ∩ B) - P(A)P(B)|)^(1 - p⁻¹ - q⁻¹)。按统计论文惯例，随机变量取实值，P(AB) 记事件交集 P(A ∩ B)，‖X‖_p = (E|X|^p)^(1/p)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2668,
+     "verdict": "ok",
+     "note": "The paper states: “Suppose that X and Y are random variables which are G- and H-measurable, respectively, and that E|X|^p<∞, E|Y|^q<∞, where p, q>1, p^{-1}+q^{-1}<1.” The Lean proposition preserves these hypotheses and the printed bound |EXY-EXEY| ≤ 8‖X‖ₚ‖Y‖ₑ{sup_{A∈G,B∈H}|P(AB)-P(A)P(B)|}^{1-p⁻¹-q⁻¹}, including the constant 8 and the strict inequality on the exponent sum; P(AB) is read as P(A∩B), and the mixing supremum is nonempty and bounded.",
+     "readback": "On any probability space, let X be measurable with respect to a sub-σ-algebra G and Y with respect to a sub-σ-algebra H; for real p,q>1 with p⁻¹+q⁻¹<1 and finite p- and q-th absolute moments, the absolute covariance of X and Y is at most 8 times the product of their Lp and Lq norms and the mixing supremum over G-measurable A and H-measurable B raised to the power 1-p⁻¹-q⁻¹.",
+     "at": "2026-12-12T19:25:00Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2668,
+    "at": "2026-12-12T19:25:00Z",
+    "module": "Audit.A2668",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -79102,7 +79127,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:25:00Z"
   },
   "A2670.claim_1": {
    "id": "A2670.claim_1",
