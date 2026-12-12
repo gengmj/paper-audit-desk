@@ -3649,7 +3649,11 @@
    "Equation (1.16), determinant product over i != j"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2675.claim_1",
+    "A2675.claim_2"
+   ]
   }
  },
  {
@@ -3669,7 +3673,11 @@
    "Equation (2.11), Section 2 derivative-condition restatement"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2675.claim_4",
+    "A2675.claim_5"
+   ]
   }
  },
  {

@@ -21,17 +21,17 @@
  },
  {
   "user": "ff66ccff",
-  "points": 691,
+  "points": 716,
   "clue_points": 412,
-  "lean_points": 691,
+  "lean_points": 716,
   "early_points": 0,
   "reviewed": 94,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "problem": 2,
+   "problem": 3,
    "correct": 3,
-   "problem_misprint": 2
+   "problem_misprint": 1
   },
   "sev": {
    "实质性": 10,
@@ -121,16 +121,15 @@
  },
  {
   "user": "wzhyhxn",
-  "points": 35,
+  "points": 60,
   "clue_points": 0,
-  "lean_points": 35,
+  "lean_points": 60,
   "early_points": 0,
   "reviewed": 0,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "problem": 1,
-   "problem_misprint": 1
+   "problem": 2
   },
   "sev": {
    "实质性": 0,

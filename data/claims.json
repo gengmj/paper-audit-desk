@@ -1981,23 +1981,6 @@
    }
   ]
  },
- "1408.5794": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:18:30Z",
-  "issue": 2640,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Equation (1.16), determinant product over i != j",
-    "severity": "笔误"
-   },
-   {
-    "label": "Equation (2.11), Section 2 derivative-condition restatement",
-    "severity": "笔误"
-   }
-  ]
- },
  "2202.11885": {
   "status": "done",
   "auditors": [

@@ -153,23 +153,6 @@
   "at": "2026-12-19T08:29:20Z"
  },
  {
-  "paper": "2503.19621",
-  "sev": "笔误",
-  "title": "Lemma 2.2, equation (2.3), PDF p. 4",
-  "text": "基为逐坐标不超过 S 的有序 k 子集；左侧是基的指示向量的实凸包。右侧按印版保留非负性、总和与前 s_j 项的不等式。Lean 用零起点下标。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A1731.claim_1",
-  "issue": 1731,
-  "at": "2026-12-19T07:18:19Z"
- },
- {
   "paper": "1106.2987",
   "sev": "笔误",
   "title": "Section 5, p. 10, first displayed equality after Fig. 2",
@@ -796,23 +779,6 @@
   "source": "desk",
   "ref": "A2584.claim_5",
   "issue": 2584,
-  "at": "2026-12-12T18:47:28Z"
- },
- {
-  "paper": "2501.15444",
-  "sev": "笔误",
-  "title": "Lemma 4.1",
-  "text": "照印刷版（含 f≥2 与正整数）。字面反例 f=2、n=1、k=1：(i) 由 {[1],[-1]} 满足；(ii) 要求 0∈A(X)，但 S^0 中单位向量仅 ±1，两两内积只能为 -1，0 不可能。A(X) 按定义式 innerR 集实现；orthonormal basis 按 card=n、两两正交、单位向量实现。已 refute。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A2586.claim_9",
-  "issue": 2586,
   "at": "2026-12-12T18:47:28Z"
  },
  {
