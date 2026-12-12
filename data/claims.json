@@ -3484,14 +3484,12 @@
   ]
  },
  "1107.1219": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "qyssz"
-  ],
-  "user": "qyssz",
-  "at": "2026-12-10T11:40:55Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:08:46Z",
+  "issue": 2629,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "Concluding Remarks restatement with binom{n}{k}, lines 973-980 (cf. Theorem rel)",
     "severity": "笔误"
