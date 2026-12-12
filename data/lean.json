@@ -20784,6 +20784,25 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   }
+  },
+  "A2669": {
+   "id": "A2669",
+   "paper": "1909.06982",
+   "user": "lizaixi01",
+   "issue": 2669,
+   "at": "2026-12-12T19:29:01Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
    "package": true
   }
  },
@@ -79138,11 +79157,33 @@
    "label": "Section III.C Step 1 (X-subproblem equivalence)",
    "original": "Extracting all terms containing $\\mathcal{X}$ from the augmented Lagrangian function (\\ref{alm2}), we need to solve: $\\min_{\\mathbf{U}_{i}^{T}\\mathbf{U}_{i}=\\textbf{I}, \\mathcal{X}=\\mathcal{C}\\times_1 \\mathbf{U}_1\\times_2\\mathbf{U}_2\\times_3 \\mathbf{U}_3} \\langle \\Gamma_1^{(k)}, \\mathcal{Y}-\\mathcal{X}-\\mathcal{S}^{(k)}-\\mathcal{N}^{(k)} \\rangle + \\langle \\Gamma_2^{(k)}, \\mathcal{X}-\\mathcal{Z}^{(k)}\\rangle + \\frac{\\mu}{2}(\\|\\mathcal{Y}-\\mathcal{X}-\\mathcal{S}^{(k)}-\\mathcal{N}^{(k)}\\|^2_F + \\|\\mathcal{X}-\\mathcal{Z}^{(k)}\\|^2_F)$, which can be easily transformed into the following equivalent problem: $\\min_{\\mathbf{U}_{i}^{T}\\mathbf{U}_{i}=\\textbf{I}} \\mu\\|\\mathcal{C}\\times_1 \\mathbf{U}_1\\times_2\\mathbf{U}_2\\times_3\\mathbf{U}_3 - \\frac{1}{2}(\\mathcal{Y}-\\mathcal{S}^{(k)}-\\mathcal{N}^{(k)} + \\mathcal{Z}^{(k)} + (\\Gamma_1^{(k)}-\\Gamma_2^{(k)})/\\mu)\\|^2_F$.",
    "plain": "对任意维数 I₁, I₂, I₃ 及 Tucker 秩 r₁ ≤ I₁, r₂ ≤ I₂, r₃ ≤ I₃，任意惩罚参数 μ > 0，以及任意三阶实张量 Y, S, N, Z, Γ₁, Γ₂，在列正交约束 U_iᵀ U_i = I (i = 1, 2, 3) 下，核心张量 C 与因子矩阵 (U₁, U₂, U₃) 极小化从增广拉格朗日函数 (5) 提取出的 X-子问题目标函数，当且仅当它极小化配方后的 Tucker 逼近目标函数 μ ‖C ×₁ U₁ ×₂ U₂ ×₃ U₃ - (1/2)(Y - S - N + Z + (Γ₁ - Γ₂)/μ)‖_F²。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "ok",
+     "note": "The paper says the X-subproblem “can be easily transformed into the following equivalent problem,” namely minimization of μ‖C×₁U₁×₂U₂×₃U₃−½(Y−S^(k)−N^(k)+Z^(k)+(Γ₁^(k)−Γ₂^(k))/μ)‖²_F. The Lean statement preserves this center, the orthonormality constraints, and the comparison over all competing Tucker decompositions; the positive factor relating the two objectives does not change their minimizers.",
+     "readback": "For arbitrary finite tensor dimensions and Tucker ranks bounded by those dimensions, positive penalty μ, tensors and core, and column-orthonormal factor matrices, the given Tucker decomposition minimizes the extracted X-subproblem objective if and only if it minimizes μ times the squared Frobenius distance to the printed completed-square center, among all competing orthonormal Tucker decompositions.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2670,
+    "at": "2026-12-12T19:28:20Z",
+    "module": "Audit.A2670",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -79156,7 +79197,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_2": {
    "id": "A2670.claim_2",
@@ -79166,11 +79208,33 @@
    "label": "Section III.C Step 2 (Z-subproblem optimality linear system)",
    "original": "$\\mathcal{Z}^{(k+1)} = \\argmin_{\\mathcal{Z}} \\langle \\Gamma_2^{(k)}, \\mathcal{X}^{(k+1)}-\\mathcal{Z} \\rangle + \\langle \\Gamma_3^{(k)}, D_w(\\mathcal{Z})-\\mathcal{F}^{(k)} \\rangle + \\frac{\\mu}{2}(\\|\\mathcal{X}^{(k+1)}-\\mathcal{Z}\\|^2_F + \\|D_w(\\mathcal{Z})-\\mathcal{F}^{(k)}\\|^2_F)$. Thus, optimizing this problem can be treated as solving the following linear system: $(\\mu\\mathbf{I}+\\mu D^*_w D_w)\\mathcal{Z} = \\mu \\mathcal{X}^{(k+1)} + \\mu D^*_w(\\mathcal{F}^{(k)}) + \\Gamma_2^{(k)} - D^*_w(\\Gamma_3^{(k)})$, where $D^*_w$ indicates the adjoint operator of $D_w$.",
    "plain": "对任意维数 I₁, I₂, I₃，任意 μ > 0，任意线性算子 D_w : ℝ^{I₁×I₂×I₃} → ℝ^{3×I₁×I₂×I₃} 及其伴随算子 D_w^*，以及任意 X, Γ₂, F, Γ₃，张量 Z 是 Z-子问题二次目标函数的全局极小点，当且仅当 Z 满足正规方程 μ Z + μ D_w^*(D_w(Z)) = μ X + μ D_w^*(F) + Γ₂ - D_w^*(Γ₃)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "ok",
+     "note": "The printed sentence is: “Thus, optimizing this problem can be treated as solving the following linear system:” followed by “(μI+μD*_wD_w)Z = μX^(k+1)+μD*_w(F^(k))+Γ₂^(k)−D*_w(Γ₃^(k)).” The Lean formulation abstracts over D_w and its adjoint rather than selecting unstated boundary conventions, and correctly expresses global optimality as equivalent to this linear system.",
+     "readback": "For every positive μ and every real linear difference operator with the stated adjoint, a tensor Z globally minimizes the extracted Z-subproblem objective if and only if it solves μZ+μD_w*D_wZ=μX+μD_w*F+Γ₂−D_w*Γ₃.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2670,
+    "at": "2026-12-12T19:28:20Z",
+    "module": "Audit.A2670",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -79184,7 +79248,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_3": {
    "id": "A2670.claim_3",
@@ -79194,8 +79259,17 @@
    "label": "Section III.C Step 3, Eq. (8) (F-subproblem closed-form update via printed soft-thresholding operator)",
    "original": "$\\mathcal{F}^{(k+1)} = \\argmin_{\\mathcal{F}} \\tau\\|\\mathcal{F}\\|_1 + \\langle \\Gamma_3^{(k)}, D_w(\\mathcal{Z}^{(k+1)})-\\mathcal{F} \\rangle + \\frac{\\mu}{2}\\|D_w(\\mathcal{Z}^{(k+1)})-\\mathcal{F}\\|^2_F$. By introducing the so-called soft-thresholding operator: $\\mathcal{R}_\\Delta(x) = x - \\Delta$ if $x > \\Delta$, $x + \\Delta$ if $x < \\Delta$, $0$ otherwise, where $x \\in \\mathbb{R}$ and $\\Delta > 0$, then we can update $\\mathcal{F}^{k+1}$ as $\\mathcal{F}^{k+1} = \\mathcal{R}_{\\frac{\\tau}{\\mu}}(D_w(\\mathcal{Z}^{(k+1)}) + \\frac{\\Gamma_3^{(k)}}{\\mu})$.",
    "plain": "按印刷版软阈值算子定义（当 x > Δ 时取 x - Δ，当 x < Δ 时取 x + Δ，其余取 0；第二分支漏写了负号，应为 x < -Δ），对任意正维数 I₁, I₂, I₃、τ > 0、μ > 0、非负权重 w₁, w₂, w₃ 及张量 Z, Γ₃（取第 3.C 节第 2 步块循环结构对应的三维周期一阶差分算子 D_w），式 (8) 给出的 F* = R_{τ/μ}(D_w(Z) + Γ₃/μ) 是 F-子问题的全局极小点。因印刷版第二分支写为 x < Δ 而非 x < -Δ，该命题不成立（例如 Z = 0, Γ₃ = 0, τ = μ = 1 时 F* 各分量为 1 而非最优解 0；此反例对任意边界条件的线性差分算子均成立）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "problem",
+     "note": "Equation (8) uses the soft-thresholding operator printed earlier as “x+Δ, & if x<Δ,” and the Lean statement faithfully retains that erroneous second branch. Consequently the assertion is false: already when D_wZ=0 and Γ₃=0, the printed operator returns Δ rather than the true minimizer zero, as the file's refutation demonstrates. Additionally, the paper does not specify cyclic boundary conditions, whereas the Lean D_w uses prevIdx and therefore silently chooses a periodic convention.",
+     "readback": "For positive dimensions, positive τ and μ, nonnegative directional weights, and arbitrary Z and Γ₃, the tensor obtained by applying the printed threshold—x−Δ for x>Δ, x+Δ for x<Δ, and zero otherwise—to D_wZ+Γ₃/μ is asserted to minimize the F-subproblem objective for every competitor F, using cyclic backward differences in D_w.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -79212,7 +79286,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_4": {
    "id": "A2670.claim_4",
@@ -79222,8 +79297,17 @@
    "label": "Section III.C Step 3, Eq. (8) (intended)",
    "original": "$\\mathcal{F}^{(k+1)} = \\argmin_{\\mathcal{F}} \\tau\\|\\mathcal{F}\\|_1 + \\langle \\Gamma_3^{(k)}, D_w(\\mathcal{Z}^{(k+1)})-\\mathcal{F} \\rangle + \\frac{\\mu}{2}\\|D_w(\\mathcal{Z}^{(k+1)})-\\mathcal{F}\\|^2_F$, updated by $\\mathcal{F}^{k+1} = \\mathcal{R}_{\\frac{\\tau}{\\mu}}(D_w(\\mathcal{Z}^{(k+1)}) + \\frac{\\Gamma_3^{(k)}}{\\mu})$ with intended soft-thresholding condition $x < -\\Delta$.",
    "plain": "将软阈值算子 R_Δ 第二分支修正为作者本意 x < -Δ 后，对任意正维数 I₁, I₂, I₃、τ > 0、μ > 0、非负权重 w₁, w₂, w₃ 及任意 Z, Γ₃，式 (8) 给出的 F* = R_{τ/μ}(D_w(Z) + Γ₃/μ) 确为 F-子问题的全局极小点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "problem",
+     "note": "The paper prints the second soft-thresholding branch as “x+Δ, & if x<Δ,” not x<−Δ. This claim replaces that branch by x<−Δ and therefore states the mathematically intended, true minimization result rather than the result as printed. It also chooses cyclic differences although the paper leaves the boundary convention unspecified.",
+     "readback": "With positive dimensions, positive τ and μ, nonnegative weights, arbitrary Z and Γ₃, and cyclic differences, the intended soft-thresholding update with threshold τ/μ and negative branch x<−τ/μ globally minimizes the F-subproblem objective over all block tensors F.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -79240,7 +79324,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_5": {
    "id": "A2670.claim_5",
@@ -79250,11 +79335,33 @@
    "label": "Section III.C Step 4 (S-subproblem completing-the-square equivalence)",
    "original": "$\\mathcal{S}^{(k+1)} = \\argmin_{\\mathcal{S}} \\lambda\\|\\mathcal{S}\\|_1 + \\langle \\Gamma_1^{(k)}, \\mathcal{Y}-\\mathcal{X}^{(k+1)}-\\mathcal{S}-\\mathcal{N}^{(k)} \\rangle + \\frac{\\mu}{2}\\|\\mathcal{Y}-\\mathcal{X}^{(k+1)}-\\mathcal{S}-\\mathcal{N}^{(k)}\\|_F^2 = \\argmin_{\\mathcal{S}} \\lambda\\|\\mathcal{S}\\|_1 + \\frac{\\mu}{2}\\|\\mathcal{S} - (\\mathcal{Y}-\\mathcal{X}^{(k+1)}-\\mathcal{N}^{(k)} + \\frac{\\Gamma_1^{(k)}}{\\mu})\\|_F^2$.",
    "plain": "对任意维数 I₁, I₂, I₃，任意 λ ∈ ℝ，任意 μ > 0，以及任意三阶张量 Y, X, N, Γ₁, S，张量 S 极小化从增广拉格朗日函数 (5) 提取出的 S-子问题目标函数，当且仅当它极小化配方后的近端目标函数 λ ‖S‖₁ + (μ/2) ‖S - (Y - X - N + Γ₁/μ)‖_F²。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "ok",
+     "note": "In Step 4 the paper states that the S-subproblem equals “argmin_S λ‖S‖₁+(μ/2)‖S−(Y−X^(k+1)−N^(k)+Γ₁^(k)/μ)‖²_F.” The Lean equivalence has exactly this center and preserves the equivalence of the two global-minimizer conditions; it does not rely on the later Eq. (9), whose M₁^(k) notation is skipped.",
+     "readback": "For every positive μ, arbitrary real λ, and arbitrary tensors Y, X, N, Γ₁ and candidate S, S globally minimizes the extracted S-subproblem objective if and only if it globally minimizes the completed-square objective with center Y−X−N+Γ₁/μ.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2670,
+    "at": "2026-12-12T19:28:20Z",
+    "module": "Audit.A2670",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -79268,7 +79375,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_6": {
    "id": "A2670.claim_6",
@@ -79278,11 +79386,33 @@
    "label": "Section III.C Step 5 (N-subproblem completing-the-square equivalence and unique minimizer)",
    "original": "$\\mathcal{N}^{(k+1)} = \\argmin_{\\mathcal{N}} \\beta\\|\\mathcal{N}\\|^2_F + \\langle \\Gamma_1^{(k)}, \\mathcal{Y}-\\mathcal{X}^{(k+1)}-\\mathcal{S}^{(k+1)}-\\mathcal{N}\\rangle + \\frac{\\mu}{2}\\|\\mathcal{Y}-\\mathcal{X}^{(k+1)}-\\mathcal{S}^{(k+1)}-\\mathcal{N}\\|^2_F = \\argmin_{\\mathcal{N}} (\\beta+\\frac{\\mu}{2})\\|\\mathcal{N} - \\frac{\\mu(\\mathcal{Y}-\\mathcal{X}^{(k+1)}-\\mathcal{S}^{(k+1)})+\\Gamma_1^{(k)}}{\\mu+2\\beta}\\|^2_F$.",
    "plain": "对任意维数 I₁, I₂, I₃，任意 β ≥ 0、μ > 0 及任意三阶张量 Y, X, S, Γ₁, N，张量 N 极小化原 N-子问题目标函数，当且仅当它极小化配方后的二次目标函数 (β + μ/2) ‖N - (μ(Y - X - S) + Γ₁)/(μ + 2β)‖_F²，且这等价于 N 取唯一闭式解 (μ(Y - X - S) + Γ₁)/(μ + 2β)（注：论文紧随其后的式 (10) 将乘子 Γ₁^{(k)} 误印为未定义的 M₁^{(k)}，此处按配方等式中的 Γ₁^{(k)} 形式化）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "ok",
+     "note": "The Step 5 completing-square display gives “(β+μ/2)‖N−[μ(Y−X^(k+1)−S^(k+1))+Γ₁^(k)]/(μ+2β)‖²_F,” from which uniqueness follows because β+μ/2>0. The Lean statement formalizes this printed derivation with Γ₁^(k), not the separate Eq. (11) display containing the undefined M₁^(k).",
+     "readback": "For nonnegative β and positive μ, a candidate N minimizes the extracted N-subproblem objective if and only if it minimizes the positive quadratic centered at Nstar=(μ(Y−X−S)+Γ₁)/(μ+2β), and this happens exactly when N=Nstar; hence Nstar is the unique global minimizer.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2670,
+    "at": "2026-12-12T19:28:20Z",
+    "module": "Audit.A2670",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -79296,7 +79426,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_7": {
    "id": "A2670.claim_7",
@@ -79306,11 +79437,33 @@
    "label": "Section III.D (Approximate model X-subproblem equivalence)",
    "original": "For the LRTDTV approximate model (\\ref{app_model}), solving the $\\mathcal{X}$ subproblem leads to $\\min_{\\mathbf{U}_{i}^{T}\\mathbf{U}_{i}=\\mathbf{I}} \\mu\\|\\mathcal{C}\\times_1 \\mathbf{U}_1\\times_2\\mathbf{U}_2\\times_3\\mathbf{U}_3 - \\frac{1}{2}(\\mathcal{Y}-\\mathcal{S}^{(k)}+\\mathcal{Z}^{(k)} + (\\Gamma_1^{(k)}-\\Gamma_2^{(k)})/\\mu)\\|^2_F$.",
    "plain": "对不含高斯噪声项 N 的近似模型 (12)，对任意维数 I₁, I₂, I₃、秩 r₁ ≤ I₁, r₂ ≤ I₂, r₃ ≤ I₃、μ > 0 及三阶张量 Y, S, Z, Γ₁, Γ₂，在列正交约束 U_iᵀ U_i = I 下，(C, U₁, U₂, U₃) 极小化增广拉格朗日函数中的 X-子问题，当且仅当它极小化配方后的 Tucker 逼近目标函数 μ ‖C ×₁ U₁ ×₂ U₂ ×₃ U₃ - (1/2)(Y - S + Z + (Γ₁ - Γ₂)/μ)‖_F²。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "ok",
+     "note": "In Section III.D the paper says: “We need to consider the following optimization problem:” and prints minimization of μ‖C×₁U₁×₂U₂×₃U₃−½(Y−S^(k)+Z^(k)+(Γ₁^(k)−Γ₂^(k))/μ)‖²_F. The Lean statement omits the Gaussian-noise variable N exactly as the approximate model does and preserves the printed center and orthonormal Tucker constraint.",
+     "readback": "For arbitrary finite tensor dimensions, admissible Tucker ranks, positive μ, arbitrary Y, S, Z, Γ₁ and Γ₂, and orthonormal factor matrices, the current Tucker decomposition minimizes the approximate model's extracted X objective if and only if it minimizes μ times the squared Frobenius distance to ½(Y−S+Z+(Γ₁−Γ₂)/μ) among all orthonormal Tucker decompositions.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2670,
+    "at": "2026-12-12T19:28:20Z",
+    "module": "Audit.A2670",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -79324,7 +79477,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_8": {
    "id": "A2670.claim_8",
@@ -79334,8 +79488,17 @@
    "label": "Section III.D, Eq. (16) (Approximate model S-subproblem closed-form update via printed soft-thresholding operator)",
    "original": "Solving $\\mathcal{S}$ subproblem for the LRTDTV approximate model (\\ref{app_model}): $\\mathcal{S}^{k+1} = \\mathcal{R}_{\\frac{\\lambda}{\\mu}}(\\mathcal{Y}-\\mathcal{X}^{(k+1)}+\\frac{\\Gamma_1^{(k)}}{\\mu})$.",
    "plain": "在近似模型 (12) 中，使用第 3.C 节印刷版软阈值算子 R_Δ（第二分支印作 x < Δ 而非 x < -Δ），对任意正维数 I₁, I₂, I₃、λ > 0、μ > 0 及任意三阶张量 Y, X, Γ₁，式 (16) 给出的 S* = R_{λ/μ}(Y - X + Γ₁/μ) 是近似模型 S-子问题 λ ‖S‖₁ + ⟨Γ₁, Y - X - S⟩ + (μ/2) ‖Y - X - S‖_F² 的全局极小点。因印刷版 R_Δ 的条件笔误，该命题不成立（例如 Y = X = Γ₁ = 0, λ = μ = 1 时 S* 各分量为 1，目标值大于取 S = 0 时的 0）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "problem",
+     "note": "Equation (16) is “S^(k+1)=R_(λ/μ)(Y−X^(k+1)+Γ₁^(k)/μ),” with R defined earlier using the printed branch “x+Δ, & if x<Δ.” The Lean statement preserves that formula, but the resulting optimality assertion is false: taking Y−X+Γ₁/μ=0 makes the printed update equal λ/μ rather than the minimizer zero.",
+     "readback": "For positive dimensions, positive λ and μ, and arbitrary Y, X and Γ₁, applying the printed threshold—x−Δ for x>Δ, x+Δ for x<Δ, and zero otherwise—with Δ=λ/μ to Y−X+Γ₁/μ is asserted to globally minimize the approximate S-subproblem objective over every tensor S.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -79352,7 +79515,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:28:20Z"
   },
   "A2670.claim_9": {
    "id": "A2670.claim_9",
@@ -79362,8 +79526,17 @@
    "label": "Section III.D, Eq. (16) (intended)",
    "original": "Solving $\\mathcal{S}$ subproblem for the LRTDTV approximate model (\\ref{app_model}): $\\mathcal{S}^{k+1} = \\mathcal{R}_{\\frac{\\lambda}{\\mu}}(\\mathcal{Y}-\\mathcal{X}^{(k+1)}+\\frac{\\Gamma_1^{(k)}}{\\mu})$ with intended soft-thresholding condition $x < -\\Delta$.",
    "plain": "将软阈值算子 R_Δ 第二分支修正为作者本意 x < -Δ 后，对任意正维数 I₁, I₂, I₃、λ > 0、μ > 0 及任意三阶张量 Y, X, Γ₁，式 (16) 给出的 S* = R_{λ/μ}(Y - X + Γ₁/μ) 确为近似模型 S-子问题的全局极小点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2670,
+     "verdict": "problem",
+     "note": "Equation (16) refers to the soft-thresholding operator printed with the branch “x+Δ, & if x<Δ.” This claim instead uses the intended condition x<−Δ, so it proves a corrected mathematical statement rather than faithfully translating the printed formula.",
+     "readback": "For positive dimensions, positive λ and μ, and arbitrary Y, X and Γ₁, the intended soft-thresholding update with threshold λ/μ and negative branch x<−λ/μ globally minimizes the approximate S-subproblem objective over every tensor S.",
+     "at": "2026-12-12T19:28:20Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -79374,6 +79547,35 @@
     "at": "2026-12-12T19:23:59Z",
     "module": "Audit.A2670",
     "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
+   "notified": "2026-12-12T19:28:20Z"
+  },
+  "A2669.claim_1": {
+   "id": "A2669.claim_1",
+   "form": "A2669",
+   "paper": "1909.06982",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "For $\\mathbf{\\mathcal{A}}\\in\\mathbb{R}^{n_{1}\\times n_{2}\\times n_{3}}$, the t-SVD of $\\mathbf{\\mathcal{A}}$ is given by $\\mathbf{\\mathcal{A}}=\\mathbf{\\mathcal{U}}*\\mathbf{\\mathcal{S}}*\\mathbf{\\mathcal{V}}^{\\text{\\rm H}}$ (4) where $\\mathbf{\\mathcal{U}}\\in\\mathbb{R}^{n_{1}\\times n_{1}\\times n_{3}}$ and $\\mathbf{\\mathcal{V}}\\in\\mathbb{R}^{n_{2}\\times n_{2}\\times n_{3}}$ are orthogonal tensors, and $\\mathbf{\\mathcal{S}}\\in\\mathbb{R}^{n_{1}\\times n_{2}\\times n_{3}}$ is an f-diagonal tensor.",
+   "plain": "对任意正整数维数 n1, n2, n3 和任意三阶实张量 A ∈ ℝ^{n1 × n2 × n3}，存在实正交张量 U ∈ ℝ^{n1 × n1 × n3}、实正交张量 V ∈ ℝ^{n2 × n2 × n3} 和实 f-对角张量 S ∈ ℝ^{n1 × n2 × n3}，使得 A = (U * S) * V^H。这里按论文定义 2.3–2.7：采用 0 起始下标 Fin n1、Fin n2、Fin n3 表示三阶张量；张量共轭转置（实张量情形下）对每个正面切片取转置并将第 2 至第 n3 个正面切片逆序排列（0 起始下 0 映到 0，正整数 k 映到 n3 - k）；t-prod（*）定义为沿第三模管向量循环卷积后按矩阵乘法求和（满足结合律）；单位张量 I 的第 1 个正面切片为单位阵、其余正面切片为零；正交张量满足 Q^H * Q = Q * Q^H = I；f-对角张量要求每个正面切片都是（可为长方形的）对角矩阵，即当 i ≠ j 时第 (i, j, k) 元为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2669,
+    "at": "2026-12-12T19:29:01Z",
+    "module": "Audit.A2669",
+    "name": "prove_claim_1",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
