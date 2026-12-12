@@ -50603,7 +50603,20 @@
     }
    ],
    "equiv": [],
-   "reports": [],
+   "reports": [
+    {
+     "user": "ff66ccff",
+     "issue": 2683,
+     "at": "2026-12-12T19:58:09Z",
+     "status": "open",
+     "agent": {
+      "model": "muse-ember-1.1",
+      "harness": "deepseek-harness",
+      "harness_version": "unknown",
+      "effort": "max"
+     }
+    }
+   ],
    "result": null,
    "open": "为 Theorem 18 取 k = 2 的直接推论，无反例；因依赖 Theorem 18 暂标为 open。",
    "frozen_at": "2026-12-12T08:43:54Z",
