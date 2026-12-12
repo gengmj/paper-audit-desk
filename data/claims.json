@@ -1990,14 +1990,12 @@
   ]
  },
  "1408.5794": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T05:02:03Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:18:30Z",
+  "issue": 2640,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "Equation (1.16), determinant product over i != j",
     "severity": "笔误"
