@@ -21326,7 +21326,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -21380,6 +21380,26 @@
     "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
+   },
+   "package": true,
+   "ai_review": {
+    "tries": 2,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2687": {
+   "id": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "issue": 2687,
+   "at": "2026-12-12T20:53:12Z",
+   "version": "v3",
+   "skipped": [],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
    },
    "package": true
   }
@@ -83671,6 +83691,856 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A2687.claim_1": {
+   "id": "A2687.claim_1",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1",
+   "original": "\\begin{thm}\\label{thm:MainThm}\nLet $\\psi:\\N\\rightarrow \\R_{\\ge 0}$ be a function such that\n\\[\n\\sum_{q=1}^\\infty \\frac{\\psi(q)\\phi(q)}{q}=\\infty.\n\\]\nLet $\\CA$ be the set of $\\alpha\\in[0,1]$ for which the inequality\n\\eq{\n\t\\label{eq:rational approximations again}\n\\bigg|\\alpha-\\frac{a}{q}\\bigg| \\le \\frac{\\psi(q)}{q}\n}\nhas infinitely many coprime solutions $a$ and $q$. \nThen $\\CA$ has Lebesgue measure 1. \n\\end{thm}",
+   "plain": "对正整数上的任意非负 ψ，带权级数发散时，[0,1] 内有无穷多既约整数对满足闭不等式的点集测度为 1。主证明移植自 HongJin HE 的 erdos-lean，作者及修改记录见附录。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_2": {
+   "id": "A2687.claim_2",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2",
+   "original": "\\begin{thm}\\label{thm:catlin}\n\tLet $\\psi:\\N\\rightarrow \\R_{\\ge 0}$ and let $\\CK$ denote the set of $\\alpha\\in[0,1]$ for which the inequality \\eqref{eq:rational approximations again} has infinitely many solutions $(a,q)\\in\\Z^2$ with $0\\le a\\le q$. Define $\\psi^*:\\N\\rightarrow\\R_{\\ge 0}$ by\n\t\\[\n\t\\psi^*(q):=\\phi(q)\\sup\\{\\psi(n)/n \\,:\\, n\\in\\N,\\ q|n\\} .\n\t\\]\n\tThen the following hold:\n\t\\begin{enumerate}[topsep=2pt, itemsep=2pt]\n\t\t\\item If $\\sum_{q=1}^\\infty \\psi^*(q)<\\infty$, then $\\lambda(\\CK)=0$.\n\t\t\\item If $\\sum_{q=1}^\\infty \\psi^*(q)=\\infty$, then $\\lambda(\\CK)=1$.\n\t\\end{enumerate}\n\\end{thm}",
+   "plain": "对每个正整数 q 按原印实数上确界定义非负 ψ*。不要求既约，保留 0≤a≤q。依级数敛散分别给出零测、满测。无界时的实数值域问题留在 open。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "印版把上确界写为实数。取 ψ(n)=n² 在 q=1 已无有限上界，已单独核对这一值域冲突，本文未把定义问题当作对扩展实数版本的证伪。"
+  },
+  "A2687.claim_3": {
+   "id": "A2687.claim_3",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 3",
+   "original": "\\begin{cor}\nLet $\\psi:\\N\\rightarrow [0,1/2]$. Write $\\CA$ for the set of $\\alpha\\in[0,1]$ such that \\eqref{eq:rational approximations again} has infinitely many coprime solutions $a$ and $q$, and set\n\\[\ns=\\inf\\Bigl\\{\\beta\\in\\mathbb{R}_{\\ge 0}:\\,\\sum_{q=1}^\\infty \\phi(q)(\\psi(q)/q)^\\beta<\\infty\\Bigl\\}.\n\\]\nThen the Hausdorff dimension $\\dim_{\\CH}(\\CA)$ of $\\CA$ satisfies\n\\[\n\\dim_{\\CH}(\\CA)=\\min(s,1).\n\\]\n\\end{cor}",
+   "plain": "对所有取值在 [0,1/2] 的 ψ，既约近似点集的 Hausdorff 维数等于 β≥0 时对应级数的收敛指数下确界与 1 的较小值。使用 Mathlib 的 dimH。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未形式化从 Lebesgue 满测到 Hausdorff 维数下界的质量传递原理。零函数与端点检验不足以推出临界指数等式。"
+  },
+  "A2687.claim_4": {
+   "id": "A2687.claim_4",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.1",
+   "original": "\\begin{lem}[Gallagher's 0-1 law]\\label{lem:Gallagher}\nConsider a function $\\psi:\\N\\to\\R_{\\ge0}$ and let $\\CA$ be as in \\eqref{eq:A-dfn}. Then either $\\lambda(\\CA)=0$ or $\\lambda(\\CA)=1$. \n\\end{lem}",
+   "plain": "对每个非负 ψ，取 1≤a≤q 的既约闭区间事件关于正整数分母的上极限，其 Lebesgue 测度为 0 或 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_5": {
+   "id": "A2687.claim_5",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.2",
+   "original": "\\begin{lem}[The Duffin-Schaeffer Conjecture when $\\psi$ only takes large values]\\label{lem:Large}\nLet $\\psi:\\N\\rightarrow\\R_{\\ge 0}$ be a function, and let $\\CA$ be as in \\eqref{eq:A-dfn}. Assume, further, that:\n\\begin{enumerate}\n\\item For every $q\\in\\mathbb{Z}$, either $\\psi(q)=0$ or $\\psi(q)\\ge 1/2$;\n\\item $\\sum_{q=1}^\\infty \\psi(q)\\phi(q)/q=\\infty$.\n\\end{enumerate}\nThen $\\lambda(\\CA)=1$.\n\\end{lem}",
+   "plain": "保留印版 q∈ℤ，以存在延拓 Ψ 且正整数上 Ψ=ψ 表达整数范围的逐点二择一条件。再假设带权级数发散，结论测度 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_6": {
+   "id": "A2687.claim_6",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.3",
+   "original": "\\begin{lem}[Bound for $\\lambda(\\CA_q\\cap\\CA_r)$]\\label{lem:Pollington}\nConsider a function $\\psi:\\N\\to[0,1/2]$ and let $\\CA_q$ be as in \\eqref{eq:A_q-dfn}. In addition, given $q,r\\in\\N$, set\n\\[\nM(q,r):=\\max\\{r\\psi(q),q\\psi(r)\\}.\n\\]\nIf $q\\neq r$, then we have\n\\[\n\\frac{\\lambda(\\CA_q\\cap \\CA_r)}\n{\\lambda(\\CA_q)\\lambda(\\CA_r)}\n\t\\ll \\un_{M(q,r)\\ge \\gcd(q,r)} \n\t\\prod_{\\substack{p|qr/\\gcd(q,r)^2 \\\\ p>M(q,r)/\\gcd(q,r)}} \\left(1+\\frac{1}{p}\\right) .\n\\]\n\\end{lem}",
+   "plain": "绝对常数统一控制不同正整数 q、r 的交集测度比。M≥gcd 的指示与 p>M/gcd 均保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺少印版闭区间、分母一及 M 小于最大公因数分支的完整交叠估计。已检查半径为零的边界，未据总除法作反例。"
+  },
+  "A2687.claim_7": {
+   "id": "A2687.claim_7",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.4",
+   "original": "\\begin{prop}[Second moment bound]\\label{prop:GCD}\nLet $\\psi$ and $M(q,r)$ be as in as in Lemma \\ref{lem:Pollington}, and consider $Y\\ge X\\ge1$ such that\n\\[\n1\\le \\sum_{X\\le q\\le Y} \\frac{\\psi(q)\\phi(q)}{q} \\le2 .\n\\]\nFor each $t\\ge1$, set\n\\eq{\\label{eq:E_t}\n\\CE_t \n\t= \\big\\{(v,w)\\in (\\Z\\cap[X,Y])^2 :  \\gcd(v,w)\\ge  t^{-1}\\cdot M(v,w) ,\\ L_t(v,w)  \\ge 10 \\big\\}.\n}\nThen \n\\[\n\\sum_{(v,w)\\in \\CE_t}  \\frac{\\phi(v)\\psi(v)}{v}\\cdot \\frac{\\phi(w)\\psi(w)}{w} \\ll \\frac{1}{t} .\n\\]\n\\end{prop}",
+   "plain": "所有实数 Y≥X≥1 及 t≥1 取整数交集。权重和闭区间 [1,2]，E_t 两个阈值均含等号。存在同一绝对常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_8": {
+   "id": "A2687.claim_8",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 6.3",
+   "original": "\\begin{prop}[Edge set bound]\\label{prop:Graph}\n\tLet $\\psi:\\N\\rightarrow\\R_{\\ge 0}$, $t\\ge1$ and $\\mu$ be the measure $\\mu(v)=\\psi(v)\\phi(v)/v$. Let $\\CV\\subseteq\\N$ satisfy $0<\\mu(\\CV)\\ll 1$. Let  $G=(\\mu,\\CV,\\CV,\\CE,\\emptyset,f_\\emptyset,g_\\emptyset)$ be a bipartite GCD graph with measure $\\mu$, vertex sets $\\CV$, trivial set of primes, and edge set $\\CE\\subseteq\\CE_t$, where $\\CE_t$ is defined as in Proposition \\ref{prop:GCD}. Then\n\t\\[\n\t\\mu(\\CE)\\ll 1/t.\n\t\\]\n\\end{prop}",
+   "plain": "任意常数 B>0 代表质量上界，常数 C 对全部输入统一。两部顶点相同，P 为空，边逐一满足 E_t 的条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_9": {
+   "id": "A2687.claim_9",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6.7",
+   "original": "\\begin{lem}[Basic properties of GCD graphs]\\label{lem:Trivial} \n\tLet $G_1,G_2,G_3$ be GCD graphs.\n\t\\begin{enumerate} \t\n\t\t\t\t\\item The property of being a GCD subgraph is transitive: If $G_1\\preceq G_2$ and $G_2\\preceq G_3$, then $G_1\\preceq G_3$\n\t\t\t\t\\item If $G_1\\preceq G_2$, then $\\CR(G_1)\\subseteq \\CR(G_2)$.\n\t\t\t\t\\item If  $G_1=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ is non-trivial, then $\\mu(\\CV),\\mu(\\CW)>0$.\n\t\t\t\t\\item Let $G_1$ have edge density $\\delta$. Then the following are equivalent:\n\t\t\t\t\\begin{enumerate}\n\t\t\t\t\t\\item $G_1$ is non-trivial. \n\t\t\t\t\t\\item $\\delta>0$.\n\t\t\t\t\t\\item $q(G_1)>0$.\n\t\t\t\t\\end{enumerate}\n\t\\end{enumerate}\n\\end{lem}",
+   "plain": "子图关系可传递且剩余素数集单调。非平凡图的两侧质量为正，非平凡、密度正、质量指标正等价。G.P 与不整除任意顶点的尾集 U 合成完整素数集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_10": {
+   "id": "A2687.claim_10",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 7.1",
+   "original": "\\begin{prop}[Existence of a good GCD subgraph]\\label{prop:BoundOnEdges}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\emptyset,f_\\emptyset,g_\\emptyset)$ be a GCD graph with trivial set of primes and edge density $\\delta>0$. Assume further that\n\\[\n\\CE\\subseteq\\{(v,w)\\in\\N^2 :  L_t(v,w) \\ge10\\}\n\\]\nfor some $t$ satisfying \n\\[\nt\\ge10\\delta^{-1/50}\\quad\\text{and}\\quad t> 10^{2000}.\n\\]\nThen there is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP',f',g')$ of $G$ with edge density $\\delta'>0$ such that:\n\\begin{enumerate}[label=(\\alph*)]\n\\item  $\\CR(G')=\\emptyset$;\\label{prop:Parta}\n\\item For all $v\\in\\CV'$, we have $\\mu(\\Gamma_{G'}(v))\\ge(9\\delta'/10)\\mu(\\CW')$;\\label{prop:Partb}\n\\item For all $w\\in\\CW'$, we have $\\mu(\\Gamma_{G'}(w))\\ge(9\\delta'/10)\\mu(\\CV')$;\\label{prop:Partc}\n\\item One of the following holds: \\label{prop:Partd}\n\\begin{enumerate}[label=(\\roman*)]\n\\item \\label{prop:Case1}$q(G')\\gg \\delta t^{50} q(G)$;\n\\item \\label{prop:Case2}$q(G')\\gg q(G)$, and if $(v,w)\\in\\CE'$ and we write them as $v=v'\\prod_{p\\in\\CP'}p^{f'(p)}$ and $w=w'\\prod_{p\\in\\CP'}p^{g'(p)}$, then $L_t(v',w')\\ge 4$.\n\\end{enumerate}\n\\end{enumerate}\n\\end{prop}",
+   "plain": "保留两个 t 阈值及其开闭，剩余素数集为空，双向度下界同时成立，质量两分支共享一个正下界常数。商由 v、w 的原式分解定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_11": {
+   "id": "A2687.claim_11",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7.2",
+   "original": "\\begin{lem}[Bounds on multiplicative functions]\\label{lem:Tenenbaum}\n\tLet $k\\in\\N$ and write $\\tau_k$ for the $k$-th divisor function. If $f$ is a multiplicative function such that $0\\le f\\le \\tau_k$, then\n\t\\[\n\t\\sum_{n\\le x} f(n) \\ll_k x \\cdot \\exp\\Big\\{\\sum_{p\\le x}\\frac{f(p)-1}{p}\\Big\\} .\n\t\\]\n\\end{lem}",
+   "plain": "对每个正整数 k 给统一常数。τ_k 为积为 n 的有序正整数 k 元组数。f(1)=1，互素积可乘，0≤f≤τ_k，估计含素数指数和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺少对任意 k 和所有乘法函数统一的 Tenenbaum 估计。常函数一与单个素数幂上的验算不能覆盖该族。"
+  },
+  "A2687.claim_12": {
+   "id": "A2687.claim_12",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7.3",
+   "original": "\\begin{lem}[Few numbers with many prime factors]\\label{lem:Anatomy}\n\tFor $x,t\\ge1$ and $c\\in[1,10]$, we have\n\t\\[\n\t\\#\\bigg\\{n\\le x: \\sum_{\\substack{p|n\\\\  p\\ge t}}\\frac{1}{p} \\ge  c \\bigg\\} \\ll x\\exp\\{ - t^{e^{c-1}}\\}  \\, ;\n\t\\]\n\tthe implied constant is absolute.\n\\end{lem}",
+   "plain": "实数 x,t≥1 及 1≤c≤10，素因子按不同素数计入，p≥t，倒数和至少 c。常数对三者统一，指数为负的 t 的 exp(c−1) 次方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_13": {
+   "id": "A2687.claim_13",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 8.1",
+   "original": "\\begin{prop}[Iteration when $\\CR^\\flat(G)\\ne\\emptyset$]\\label{prop:IterationStep1}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$ such that \n\\[\n\\CR(G)\\subseteq\\{p>10^{2000}\\}\\quad\\text{and}\\quad \\CR^\\flat(G)\\neq\\emptyset.\n\\] \nThen there is a GCD subgraph $G'$ of $G$ with edge density $\\delta'>0$ and multiplicative data $(\\CP',f',g')$ such that\n\t\\[\n\t\\CP\\subsetneq\\CP'\\subseteq\\CP\\cup\\CR(G),\n\t\\quad\n\t\\CR(G')\\subsetneq \\CR(G),\n\t\\quad \n\t\\min\\bigg\\{1,\\frac{\\delta'}{\\delta}\\bigg\\} \\cdot \\frac{q(G')}{q(G)}\\ge 2^N ,\n\t\\]\n\twhere $N=\\#\\{p\\in\\CP'\\setminus \\CP:f'(p)\\neq g'(p)\\}$.\n\\end{prop}",
+   "plain": "剩余素数都严格大于 10^2000，平集非空。质量增益下界 2^N 只计新增且指数不等的素数，保留两处真包含。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_14": {
+   "id": "A2687.claim_14",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 8.2",
+   "original": "\\begin{prop}[Iteration when $\\CR^\\flat(G)=\\emptyset$]\\label{prop:IterationStep2}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$ such that \n\\[\n\\CR(G)\\subseteq\\{p> 10^{2000}\\},\n\\quad\n\\CR^\\flat(G)=\\emptyset ,\n\\quad\n\\CR^\\sharp(G)\\neq\\emptyset.\n\\] \nThen there is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP',f',g')$ of $G$ such that\n\\[\n\t\\CP\\subsetneq\\CP'\\subseteq\\CP\\cup\\CR(G),\n\\quad\n\\CR(G')\\subsetneq \\CR(G),\n\\quad \nq(G')\\ge q(G).\n\\]\n\\end{prop}",
+   "plain": "平集空、锐集非空且余素数均严格过界，求扩充 P 且剩余素数集真缩小的子图，质量不降。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_15": {
+   "id": "A2687.claim_15",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 8.3",
+   "original": "\\begin{prop}[Bounded quality loss for small primes]\\label{prop:SmallPrimes}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\emptyset,f_\\emptyset,g_\\emptyset)$ be a GCD graph with edge density $\\delta>0$ and trivial set of primes. Then there is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP',f',g')$ of $G$ with edge density $\\delta'>0$ such that\n\\[\n\\CP'\\subseteq\\{p\\le 10^{2000}\\},\n\\quad\n\\CR(G')\\subseteq\\{p> 10^{2000}\\},\n\\quad\n\\min\\bigg\\{1,\\frac{\\delta'}{\\delta}\\bigg\\} \\cdot \\frac{q(G')}{q(G)}\\ge \\frac{1}{10^{10^{3000}}} .\n\\]\n\\end{prop}",
+   "plain": "P 初始空，子图分开 ≤10^2000 与 >10^2000 的素数，增益至少 1/(10^(10^3000))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_16": {
+   "id": "A2687.claim_16",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 8.4",
+   "original": "\\begin{lem}[Removing the effect of $\\CR(G)$ from $L_t(v,w)$]\\label{lem:Cosmetic}\n\tLet $t\\ge300$ and $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$ such that\n\t\\[\n\t\\CR^\\flat(G)=\\emptyset,\n\t\\quad \n\t\\delta\\ge (10/t)^{50},\n\t\\quad\n\t\\CE\\subseteq\\{(v,w)\\in\\CV\\times\\CW: L_t(v,w)\\ge 10\\}.\n\t\\]\n\tThen there exists a GCD subgraph $G'=(\\mu,\\CV,\\CW,\\CE',\\CP,f,g)$ of $G$ such that\n\t\\[\n\tq(G')\\ge \\frac{q(G)}{2}>0\\quad\\text{and}\\quad\n\t\\CE'\\subseteq \\bigg\\{(v,w)\\in\\CV\\times\\CW:\n\t\\sum_{\\substack{p|v w/\\gcd(v,w)^2\\\\p\\ge t,\\ p\\notin \\CR(G)}}\\frac{1}{p}\\ge 5\\bigg\\}.\n\t\\]\n\\end{lem}",
+   "plain": "原印 t≥300。平集空、密度正且不低于 (10/t)^50，每边 L_t≥10。两侧顶点与素数资料不变，质量至少原来一半且这个下界为正，排除原剩余素数后每边和至少 5。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "目前有 t≥10^2000 时的去除估计，未证 300≤t<10^2000 的完整区间。原印阈值 300 保留，未找到满足边和条件的反例。"
+  },
+  "A2687.claim_17": {
+   "id": "A2687.claim_17",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 8.5",
+   "original": "\\begin{lem}[Subgraph with high-degree vertices]\\label{lem:HighDegreeSubgraph}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$. Then there is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP,f,g)$ of $G$ with edge density $\\delta'>0$ such that:\n\\begin{enumerate}\n\\item $q(G')\\ge q(G)$;\n\\item $\\delta'\\ge \\delta$;\n\\item For all $v\\in\\CV'$ and for all $w\\in\\CW'$, we have\n\\[\n\\mu(\\Gamma_{G'}(v))\\ge\\frac{9\\delta'}{10}\\mu(\\CW')\n\\quad\\text{and}\\quad \\mu(\\Gamma_{G'}(w))\\ge\\frac{9\\delta'}{10}\\mu(\\CV').\n\\]\n\\end{enumerate}\n\n\\end{lem}",
+   "plain": "保留乘法资料，子图质量、密度都不降，且子图两部每个顶点的邻域质量满足 9δ′/10 阈值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_18": {
+   "id": "A2687.claim_18",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 10.1",
+   "original": "\\begin{lem}[Quality increment or all vertices have high degree]\\label{lem:HighDegree}\nLet\t$G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$. For each $v\\in\\CV$ and for each $w\\in\\CW$, we let\n\\[\n\\Gamma_G(v):=\\{w\\in\\CW:\\,(v,w)\\in\\CE\\}\n\\quad\\text{and}\\quad\n\\Gamma_G(w):=\\{v\\in\\CV:\\,(v,w)\\in\\CE\\}\n\\]\nbe the sets of their neighbours. Then one of the following holds:\n\\begin{enumerate}\n\\item For all $v\\in\\CV$ and for all $w\\in\\CW$, we have\n\\[\n\\mu(\\Gamma_G(v))\\ge\\frac{9\\delta}{10}\\mu(\\CW)\n\\quad\\text{and}\\quad \\mu(\\Gamma_G(w))\\ge\\frac{9\\delta}{10}\\mu(\\CV).\n\\]\n\\item There is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP,f,g)$ of $G$ with edge density $\\delta'\\ge \\delta$, quality $q(G')\\ge q(G)$, and such that either $\\CV'\\subsetneq\\CV$ or $\\CW'\\subsetneq \\CW$.\n\\end{enumerate}\n\\end{lem}",
+   "plain": "两侧都达到高邻域下界或存在固定乘法资料且至少一部真缩小的子图，质量密度均不降。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_19": {
+   "id": "A2687.claim_19",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11.1",
+   "original": "\\begin{lem}[Quality variation for special GCD subgraphs]\\label{lem:InducedGraphs}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph, $p\\in\\CR(G)$ and $k,\\ell\\in\\Z_{\\ge0}$. If $G_{p^k,p^\\ell}$ is as in Definition \\ref{def:special graphs}, then $G_{p^k,p^\\ell}$ is a GCD subgraph of $G$. In addition, if $G$ is non-trivial and $\\mu(\\CV_{p^k}),\\mu(\\CW_{p^\\ell})>0$, then we have\n\\[\n\\frac{q(G_{p^k,p^\\ell})}{q(G)}\n\t=\\bigg(\\frac{\\mu(\\CE_{p^k,p^\\ell})}{\\mu(\\CE)}\\bigg)^{10}\n\t \\bigg(\\frac{\\mu(\\CV)}{\\mu(\\CV_{p^k})}\\bigg)^{9}\n\t \\bigg(\\frac{\\mu(\\CW)}{\\mu(\\CW_{p^\\ell})}\\bigg)^{9}\n\t \\frac{p^{|k-\\ell|}}{(1-\\un_{k=\\ell\\ge1}/p)^2(1-1/p^{31/30})^{10}}.\n\\]\n\\end{lem}",
+   "plain": "所有剩余素数和非负指数 k、l。特殊图无条件为子图，质量比公式仅在原图非平凡且两个切片质量正时要求。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_20": {
+   "id": "A2687.claim_20",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11.2",
+   "original": "\\begin{lem}[One subgraph must have limited quality loss]\\label{lem:Pigeonhole}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$, and let $\\CV=\\CV_1\\sqcup\\dots \\sqcup\\CV_I$ and $\\CW=\\CW_1\\sqcup\\dots \\sqcup\\CW_J$ be partitions of $\\CV$ and $\\CW$. Then there is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP,f,g)$ of $G$ with edge density $\\delta'>0$ such that\n\\[\nq(G')\\ge \\frac{q(G)}{(I J)^{10}},\\qquad \\delta'\\ge\\frac{\\delta}{I J},\n\\]\nand with $\\CV'\\in\\{\\CV_1,\\dots,\\CV_I\\}$, $\\CW'\\in\\{\\CW_1,\\dots,\\CW_J\\}$, and $\\CE'=\\CE\\cap(\\CV'\\times\\CW')$.\n\\end{lem}",
+   "plain": "两部分别由 I、J 个非空不交块覆盖。子图取各自某块及诱导边，密度与质量除数分别为 IJ 和 (IJ)^10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_21": {
+   "id": "A2687.claim_21",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11.3",
+   "original": "\\begin{lem}[Few edges between unbalanced sets, I]\\label{lem:UnbalancedSetEdges1}\nLet\t$G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$. Let $p\\in\\CR(G)$, $r\\in\\Z_{\\ge1}$ and $k\\in\\mathbb{Z}_{\\ge 0}$ be such that $p^r>10^{2000}$ and\n\\[\n\\frac{\\mu(\\CW_{p^k})}{\\mu(\\CW)}\\ge 1-\\frac{10^{40}}{p}.\n\\]\n(In particular, if $p\\le 10^{40}$, the last hypothesis is vacuous.) \n\nIf we set $\\CL_{k,r}=\\{\\ell\\in\\Z_{\\ge0}:|\\ell-k|\\ge r+1\\}$ and write $\\delta_{p^k,p^\\ell}$ for the edge density of the graph $G_{p^k,p^\\ell}$, then one of the following holds:\n\\begin{enumerate}\n\\item There is $\\ell\\in\\CL_{k,r}$ such that $q(G_{p^k,p^\\ell})>2q(G)$ and $\\delta_{p^k,p^\\ell}q(G_{p^k,p^\\ell})>2\\delta q(G)>0$.\n\\item $\\sum_{\\ell\\in\\CL_{k,r}}  \\mu(\\CE_{p^k,p^\\ell})\\le\\mu(\\CE)/(4p^{31/30})$.\n\\end{enumerate}\n\\end{lem}",
+   "plain": "对 W 的 k 切片作假设，求远离 k 的 l。质量和密度乘质量都严格加倍，或这些边总质量不超过 μ(E)/(4p^(31/30))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_22": {
+   "id": "A2687.claim_22",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11.4",
+   "original": "\\begin{lem}[Few edges between unbalanced sets, II]\\label{lem:UnbalancedSetEdges2}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$. Let $p\\in\\CR(G)$,  $r\\in\\mathbb{Z}_{\\ge 1}$ and $\\ell\\in\\Z_{\\ge0}$ be such that $p^r>10^{2000}$ and\n\\[\n\\frac{\\mu(\\CV_{p^\\ell})}{\\mu(\\CV)}\\ge 1-\\frac{10^{40}}{p},\n\\]\nand set $\\CK_{\\ell,r}=\\{k\\in\\Z_{\\ge0}:|\\ell-k|\\ge r+1\\}$. If $\\delta_{p^k,p^\\ell}$ denotes the edge density of the graph $G_{p^k,p^\\ell}$, then one of the following holds:\n\\begin{enumerate}\n\\item There is $k\\in\\CK_{\\ell,r}$ such that $q(G_{p^k,p^\\ell})>2q(G)$ and $\\delta_{p^k,p^\\ell}q(G_{p^k,p^\\ell})>2\\delta q(G)>0$.\n\\item $\\sum_{k\\in\\CK_{\\ell,r}}  \\mu(\\CE_{p^k,p^\\ell})\\le\\mu(\\CE)/(4p^{31/30})$.\n\\end{enumerate}\n\\end{lem}",
+   "plain": "对 V 的 l 切片作假设，求远离 l 的 k。保留 |k−l|≥r+1，p^r>10^2000，远离项按 k 求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_23": {
+   "id": "A2687.claim_23",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11.5",
+   "original": "\\begin{lem}[Few edges between small sets]\\label{lem:SmallSetEdges}\nLet\t$G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$ and let $\\eta\\in(0,1)$. Then one of the following holds:\n\\begin{enumerate}\n\t\\item For all sets $\\CA\\subseteq\\CV$ and $\\CB\\subseteq\\CW$ such that $\\mu(\\CA)\\le \\eta\\cdot  \\mu(\\CV)$ and  $\\mu(\\CB)\\le\\eta \\cdot \\mu(\\CW)$, we have $\\mu(\\CE\\cap(\\CA\\times\\CB))\\le \\eta^{9/5}\\cdot \\mu(\\CE)$.\n\t\\item There is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP,f,g)$ of $G$ such that $q(G')>q(G)$,  $\\CV'\\subsetneq \\CV$ and $\\CW'\\subsetneq \\CW$.\n\\end{enumerate}\n\\end{lem}",
+   "plain": "全称量化 η∈(0,1)。小集合交边上界使用 η^(9/5)，另一分支要求两侧都真缩小且质量严格增大。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_24": {
+   "id": "A2687.claim_24",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11.6",
+   "original": "\\begin{lem}[Subgraph with few edges between all small sets]\\label{lem:NoSmallSetEdges}\n\t\tLet\t$G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$, and let $\\eta\\in(0,1)$. Then there is a GCD subgraph $G'=(\\mu,\\CV',\\CW',\\CE',\\CP,f,g)$ of $G$ with edge density $\\delta'>0$ such that both of the following hold:\n\t\t\\begin{enumerate}\n\t\t\t\\item$q(G')\\ge q(G)>0$.\n\t\t\t\\item For all sets $\\CA\\subseteq\\CV'$ and $\\CB\\subseteq\\CW'$ such that $\\mu(\\CA)\\le \\eta\\cdot \\mu(\\CV')$ and $\\mu(\\CB)\\le \\eta\\cdot \\mu(\\CW')$, we have $\\mu(\\CE'\\cap(\\CA\\times\\CB))\\le \\eta^{9/5}\\mu(\\CE')$.\n\t\t\\end{enumerate}\n\\end{lem}",
+   "plain": "存在相同乘法资料且质量不降、密度正的子图，对其所有小集合都成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_25": {
+   "id": "A2687.claim_25",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 12.1",
+   "original": "\\begin{lem}[Bounds on edge sets]\\label{lem:EdgeSets}\nConsider a GCD graph $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ and a prime $p\\in\\CR(G)$. \nFor each $k,\\ell\\in\\Z_{\\ge0}$, let\n\\[\n\\alpha_k=\\frac{\\mu(\\CV_{p^k})}{\\mu(\\CV)}\n\\quad\\text{and}\\quad\n\\beta_\\ell=\\frac{\\mu(\\CW_{p^\\ell})}{\\mu(\\CW)}.\n\\]\nThen there exist $k,\\ell\\in \\Z_{\\ge0}$ such that $\\alpha_k,\\beta_\\ell>0$ and\n\\[\n\\frac{\\mu(\\CE_{p^k,p^\\ell})}{\\mu(\\CE)} \t\n\t\\ge \t\n\t\t\\begin{cases}\n\t\t(\\alpha_k\\beta_k)^{9/10}\n\t\t\t\t\t\t&\\text{if}\\ k=\\ell,\\\\\n\t\t\t\t\t\t\\\\\n\t\t\t\\ds\\frac{\\alpha_k(1-\\beta_k)\n\t\t\t\t+\\beta_k(1-\\alpha_k)\n\t\t\t\t+\\alpha_{\\ell}(1-\\beta_\\ell)\n\t\t\t\t+\\beta_\\ell(1-\\alpha_\\ell)}{2^{|k-\\ell|/20}\\times 1000}\n\t\t\t\t\t\t&\\text{otherwise}.\n\t\t\\end{cases}\n\\]\n\\end{lem}",
+   "plain": "任意 GCD 图及其剩余素数，存在 α_k、β_l 都正的指标，保留对角幂次和非对角四个交叉项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "没有直接加上正边质量前提。零权图使印版比值无定义，Lean 的总除法结果单独留证，不能据此认定通常实数除法下的原结论被证伪。"
+  },
+  "A2687.claim_26": {
+   "id": "A2687.claim_26",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 12.2",
+   "original": "\\begin{lem}[Quality increment unless a prime power divides almost all]\\label{lem:MainLem}\nConsider a GCD graph $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ with edge density $\\delta>0$ and a prime $p\\in\\CR(G)$ with $p>10^{40}$. Then one of the following holds:\n\\begin{enumerate}\n\\item There is a GCD subgraph $G'$ of $G$ with multiplicative data $(\\CP',f',g')$ and edge density $\\delta'>0$ such that\n\\[\n\\CP'=\\CP\\cup\\{p\\},\\quad\n\\CR(G')\\subseteq \\CR(G)\\setminus\\{p\\},\\quad \n\\min\\bigg\\{1,\\frac{\\delta'}{\\delta}\\bigg\\}\n\t\\cdot \\frac{q(G')}{q(G)} \\ge 2^{\\un_{f'(p)\\neq g'(p)}} .\n\\]\n\\item There is some $k\\in\\Z_{\\ge0}$ such that\n\\[\n\\frac{\\mu(\\CV_{p^k})}{\\mu(\\CV)}\\ge1-\\frac{10^{40}}{p}\n\\quad\\text{and}\\quad\n\\frac{\\mu(\\CW_{p^k})}{\\mu(\\CW)}\\ge 1-\\frac{10^{40}}{p}.\n\\]\n\\end{enumerate}\n\\end{lem}",
+   "plain": "p>10^40，新增 p 后的增益门槛由两个指数是否相等决定，另一分支要求同一 k 使两侧切片比例达 1−10^40/p。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_27": {
+   "id": "A2687.claim_27",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 13.1",
+   "original": "\\begin{lem}[Small quality loss or prime power divides positive proportion]\\label{lem:SmallPrime}\nConsider a GCD graph $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ with edge density $\\delta>0$, and let $p\\in\\CR(G)$ be a prime. Then one of the following holds:\n\\begin{enumerate}\n\\item There is a GCD subgraph $G'$ of $G$ with multiplicative data $(\\CP',f',g')$ and edge density $\\delta'>0$ such that\n\\[\n\\CP'=\\CP\\cup\\{p\\},\\quad\n\\CR(G')\\subseteq\\CR(G)\\setminus\\{p\\},\\quad \n\\min\\bigg\\{1,\\frac{\\delta'}{\\delta}\\bigg\\}\n\t\\cdot \\frac{q(G')}{q(G)} \\ge \\frac{1}{10^{40}} .\n\\]\n\\item There is some $k\\in\\Z_{\\ge0}$ such that\n\\[\n\\frac{\\mu(\\CV_{p^k})}{\\mu(\\CV)}\\ge \\frac{9}{10}\n\\quad\\text{and}\\quad\n\\frac{\\mu(\\CW_{p^k})}{\\mu(\\CW)}\\ge \\frac{9}{10}.\n\\]\n\\end{enumerate}\n\\end{lem}",
+   "plain": "p 为任意剩余素数。新增 p 子图增益至少 10^(−40)，或存在同一 k 使两侧切片比例至少 9/10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_28": {
+   "id": "A2687.claim_28",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 13.2",
+   "original": "\\begin{lem}[Adding small primes to $\\CP$]\\label{lem:SmallIteration}\nLet $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ be a GCD graph with edge density $\\delta>0$. Let $p\\in\\CR(G)$ be a prime with $p\\le 10^{2000}$.\n\nThen there is a GCD subgraph $G'$ of $G$ with set of primes $\\CP'$ and edge density $\\delta'>0$ such that \n\\[\n\\CP'=\\CP\\cup\\{p\\},\n\\quad \\CR(G')\\subseteq\\CR(G)\\setminus\\{p\\},\n\\quad \n\\min\\bigg\\{1,\\frac{\\delta'}{\\delta}\\bigg\\}\\cdot \\frac{q(G')}{q(G)}\\ge \\frac{1}{10^{50}}.\n\\]\n\\end{lem}",
+   "plain": "p≤10^2000，新增 p，剩余集包含在原集删去 p 后的集合中，密度正，增益至少 10^(−50)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_29": {
+   "id": "A2687.claim_29",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 14.1",
+   "original": "\\begin{lem}[Quality increment even when a prime power divides almost all]\\label{lem:MainLem2} \nConsider a GCD graph $G=(\\mu,\\CV,\\CW,\\CE,\\CP,f,g)$ with edge density $\\delta>0$ and let $p\\in\\CR(G)$ be a prime with $p\\ge 10^{2000}$. Then there is a GCD subgraph $G'$ of $G$ with set of primes $\\CP'=\\CP\\cup\\{p\\}$ such that\n\\[\n\\CR(G')\\subseteq\\CR(G)\\setminus\\{p\\}\n\\quad\\text{and}\\quad  q(G')\\ge q(G)>0.\n\\]\n\\end{lem}",
+   "plain": "p≥10^2000，新增 p，剩余集相应包含，质量不低于原正质量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_30": {
+   "id": "A2687.claim_30",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Remark before Lemma 6.7",
+   "original": "\\begin{rem}\nIf $\\mu(\\CV),\\mu(\\CW)>0$ we see that\n\\als{\n\t\tq(G)&= \\frac{\\mu(\\CE)^{10}}{\\mu(\\CV)^{9}\\mu(\\CW)^{9}}\n\t\\prod_{p\\in\\CP} \\frac{p^{|f(p)-g(p)|}}{(1-\\un_{f(p)=g(p)\\ge1}/p)^2(1-1/p^{31/30})^{10}} .\t\n\t}\n\\end{rem}",
+   "plain": "两侧顶点质量正，代入密度得到边质量十次方除以两侧质量各九次方，再乘完整素数因子积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2687.claim_31": {
+   "id": "A2687.claim_31",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Remark after Lemma 6.7",
+   "original": "\\begin{rem} In part (b) of Lemma \\ref{lem:Trivial}, it is not necessarily the case that $\\CR^\\flat(G_1)\\subseteq\\CR^\\flat(G_2)$ nor that $\\CR^\\sharp(G_1)\\subseteq \\CR^\\sharp(G_2)$.\n\\end{rem}",
+   "plain": "分别断定两个非包含关系各有子图见证。没有要求共用一对子图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "仍需分别构造平集或锐集失去单调性的子图，包含共同边素因子并跨过 1−10^40/p 的比例阈值。仅选小素数无法区分两类。"
+  },
+  "A2687.claim_32": {
+   "id": "A2687.claim_32",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Section 15 factorial example",
+   "original": "Now, let use explain why the presence of the weight $\\phi(v)/v$ is essential for the kind of argument we have given to work. Without using the $\\phi(v)/v$ weights, we essentially are attempting to prove that the Model Problem of Section \\ref{sec:outline} has an affirmative answer. However, one can construct examples to show that this is not the case. Such examples are based on the observation that all pairwise GCDs of elements of $\\{n!/j:\\, n/2\\le j\\le n\\}$ are at least $(n-2)!$, but there is no fixed integer of size $\\gg (n-2)!$ dividing a positive proportion of elements of this set. (We thank Sam Chow for showing us this construction.)",
+   "plain": "n≥2 时取 n/2≤j≤n，所有两两最大公因数至少为 (n−2)!。对每个 A、ε>0，充分大 n 后无大小至少 A(n−2)! 且可整除至少 ε 比例元素的整数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺少对每个固定正比例同时控制所有大因子的估计。相邻两个分母给出阶乘下界的临界情形，不能证明稀疏性。"
+  },
+  "A2687.claim_33": {
+   "id": "A2687.claim_33",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Section 15 Model Problem counterexample",
+   "original": "Specifically, we select an integer $n\\sim \\log\\log{x}$, a prime $p\\in[x^{1-c}n^2/n!,(9/8)x^{1-c}n^2/n!]$, and then take\n\\[\n\\CS:=\\Bigl\\{\\frac{n!}{j}p m:\\,\\frac{3 n}{4}\\le j\\le n,\\,\\frac{x^c}{n}\\le m\\le \\frac{4 x^c}{3 n},\\,\\gcd(m,j)=1\\Bigr\\}.\n\\]\nIt is straightforward to verify that $\\CS\\subseteq[x,2x]$, and $\\#\\CS\\asymp x^c$. Moreover, we see that if $v_1=n! p m_1/j_1$ and $v_2=n!p m_2/j_2$ are two elements of $\\CS$, then\n\\[\n\\gcd(v_1,v_2)=\\frac{p n!\\gcd(m_1,m_2)}{\\lcm(j_1,j_2)}\\ge \\frac{p n!}{n^2}\\ge x^{1-c},\n\\]\nso \\textit{all} pairs $v_1,v_2$ in $\\CS$ have a large gcd. However, we can easily check that there is no integer $d\\gg x^{1-c}$ dividing a positive proportion of elements of $\\CS$, and so this shows that the Model Problem of Section \\ref{sec:outline} has a negative answer.",
+   "plain": "模型问题的否定由一个可行的固定指数 c 给出。保留 n∼log log x、素数窗、j 与 m 的范围及互素条件、基数同阶、最大公因数等式、严格模型阈值与大因子稀疏性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未同时证明指定窗口中素数的选取、基数同阶和大因子统一稀疏。单对分母的最大公因数计算不足以完成反例。"
+  },
+  "A2687.claim_34": {
+   "id": "A2687.claim_34",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Section 15 weighted size",
+   "original": "On the other hand, if we count integers $v$ with weight $\\mu(v)=\\phi(v)/v$, then the set $\\CS$ we defined above has total weight $\\mu(\\CS)\\asymp x^c/\\log{n}$, and so it fails to be of a sufficiently large size unless we take $n$ bounded (in which case the prime $p$ is of size $\\asymp x^{1-c}$ and it divides a positive proportion of the elements of $\\CS$).  Thus the above counterexample no longer works if we count integers with weight $\\mu$.",
+   "plain": "对上述构造可行范围 0<c<1 的各个固定 c，顶点权之和与 x^c/log n 同阶且相对 x^c 趋零。另保留 n 有界时的素数规模和正比例整除。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未完成互素筛选后的欧拉函数加权和双侧估计及有界参数分支。共同素因子 p 本身不能给出对数衰减。"
+  },
+  "A2687.claim_35": {
+   "id": "A2687.claim_35",
+   "form": "A2687",
+   "paper": "1907.04593",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (1.5)",
+   "original": "Just like before, using the `easy' direction of the Borel-Cantelli lemma, we immediately find that\n\\begin{equation}\\label{DS-BC}\n\\sum_{q=1}^\\infty \\frac{\\phi(q)\\psi(q)}{q}<\\infty\n\\qquad\\implies\\qquad \\lambda(\\CA)=0.\n\\end{equation}",
+   "plain": "正整数上的 ψ 非负，带权级数收敛蕴含 A_q 上极限零测。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2687,
+    "at": "2026-12-12T20:53:12Z",
+    "module": "Audit.A2687",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
