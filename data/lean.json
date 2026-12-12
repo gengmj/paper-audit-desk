@@ -20458,7 +20458,37 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.1",
+     "Corollary 2.4",
+     "Corollary 2.5",
+     "Corollary 2.6",
+     "Corollary 2.7",
+     "Corollary 2.8",
+     "Corollary 2.9",
+     "Corollary 2.11",
+     "Lemma 4.2",
+     "Lemma 4.3",
+     "Proposition 4.4",
+     "Corollary 4.5",
+     "Proposition 4.6",
+     "Lemma 5.3",
+     "Theorem 5.4",
+     "Corollary 5.5",
+     "Proposition 5.7",
+     "Corollary 5.10",
+     "Theorem A.1",
+     "Theorem A.2"
+    ],
+    "missing": [],
+    "main": "Theorem 2.1",
+    "at": "2026-12-12T18:54:51Z"
+   }
   }
  },
  "claims": {
@@ -78163,11 +78193,33 @@
    "label": "Lemma 5.3",
    "original": "Suppose $P, L, \\I$ obey all the specified axioms. We begin with two standard trivial bounds: \\begin{lemma}[Trivial bounds]\\label{triv-lem} We have $|\\I| \\leq C_0^{1/2} |P| |L|^{1/2} + |L|$ and $|\\I| \\leq C_0^{1/2} |L| |P|^{1/2} + |P|$. \\end{lemma}",
    "plain": "对任意维数 d、实数 C_0 ≥ 1、R^d 中有限点集 P、R^d 中有限子集族 L 及关联集 I ⊆ {(p, l) ∈ P × L : p ∈ l}，若满足公理 (ii)（任意两个不同 l1, l2 ∈ L 最多与 C_0 个 p ∈ P 关联）与公理 (iii)（任意两个不同 p1, p2 ∈ P 最多与 C_0 个 l ∈ L 关联），则 |I| ≤ C_0^(1/2) |P| |L|^(1/2) + |L| 且 |I| ≤ C_0^(1/2) |L| |P|^(1/2) + |P|。该引理本质为组合 Kővári-Sós-Turán / Cauchy-Schwarz 界，证明仅用到公理 (ii)-(iii) 而无需实代数簇或公理 (i),(iv),(v)，故形式化省去未用到的几何假设得到更强陈述。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2657,
+     "verdict": "ok",
+     "note": "The printed lemma states: “We have |I| ≤ C_0^{1/2} |P| |L|^{1/2} + |L| and |I| ≤ C_0^{1/2} |L| |P|^{1/2} + |P|.” The Lean proposition has exactly these two bounds, with I a subset of the incidences and with the printed Axioms (ii) and (iii) as hypotheses. The unused geometric context is generalized to arbitrary finite families of sets; this is legitimate here because the printed proof expressly uses only Axioms (ii) and (iii), and no printed misprint is silently corrected.",
+     "readback": "For every natural dimension d and real C₀ ≥ 1, and for all finite point sets P and finite families L of subsets of ℝ^d, every finite incidence set I ⊆ {(p,ℓ) : p ∈ P, ℓ ∈ L, p ∈ ℓ} satisfying the two pseudoline counting axioms—at most C₀ common incidences for each pair of distinct sets and at most C₀ common incidences for each pair of distinct points—satisfies both |I| ≤ C₀^(1/2)|P||L|^(1/2)+|L| and |I| ≤ C₀^(1/2)|L||P|^(1/2)+|P|.",
+     "at": "2026-12-12T18:54:51Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2657,
+    "at": "2026-12-12T18:54:51Z",
+    "module": "Audit.A2657",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -78181,7 +78233,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T18:54:51Z"
   }
  }
 }
