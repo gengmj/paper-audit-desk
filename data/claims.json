@@ -4553,5 +4553,12 @@
   "at": "2026-12-12T21:54:57Z",
   "issue": 2695,
   "version": "v6"
+ },
+ "2101.04698": {
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-12T23:04:08Z",
+  "issue": 2700,
+  "version": "v3"
  }
 }

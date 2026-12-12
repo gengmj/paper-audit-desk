@@ -21681,7 +21681,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -21740,7 +21740,51 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 3,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2676s3": {
+   "id": "A2676s3",
+   "paper": "1006.5440",
+   "user": "desk-ai",
+   "issue": 2676,
+   "at": "2026-12-12T22:40:38Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2676.claim_3"
+  },
+  "A2675s3": {
+   "id": "A2675s3",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "issue": 2675,
+   "at": "2026-12-12T22:40:38Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2675.claim_3"
+  },
+  "A2675s6": {
+   "id": "A2675s6",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "issue": 2675,
+   "at": "2026-12-12T22:40:38Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2675.claim_6"
+  },
+  "A2668s1": {
+   "id": "A2668s1",
+   "paper": "0709.1663",
+   "user": "desk-ai",
+   "issue": 2668,
+   "at": "2026-12-12T22:40:38Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2668.claim_1"
   }
  },
  "claims": {
@@ -23843,6 +23887,10 @@
      "error: Sub/S1640s9.lean:222:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
      "error: Sub/S1640s9.lean:226:25: Unknown constant `List.length_eq_one.mp`"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A1640.claim_10": {
@@ -67492,6 +67540,10 @@
      "Full error:",
      "error: Sub/S2568s29.lean:38:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2568.claim_30": {
@@ -79857,7 +79909,14 @@
      "at": "2026-12-12T19:11:39Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2660s2.claim_1",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s2"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -79893,11 +79952,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
-   }
+    "tries": 3,
+    "errors": []
+   },
+   "judge_tries": 1
   },
   "A2660.claim_3": {
    "id": "A2660.claim_3",
@@ -80428,7 +80486,7 @@
    },
    "frozen_at": "2026-12-12T19:25:00Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
@@ -80514,7 +80572,14 @@
      "at": "2026-12-12T19:28:20Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2670s2.claim_1",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s2"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -80547,6 +80612,10 @@
    "frozen_at": "2026-12-12T19:28:20Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2670.claim_3": {
@@ -80799,6 +80868,14 @@
    "frozen_at": "2026-12-12T19:28:20Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2670s7.lean:18:33: Application type mismatch: The argument",
+     "error: Sub/S2670s7.lean:129:70: unsolved goals",
+     "error: Sub/S2670s7.lean:144:4: Type mismatch"
+    ]
    }
   },
   "A2670.claim_8": {
@@ -81232,7 +81309,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2675.claim_4": {
    "id": "A2675.claim_4",
@@ -81354,7 +81434,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2675s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2675,
+     "module": "Sub.S2675s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81384,7 +81471,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:59:01Z"
+   "frozen_at": "2026-12-12T19:59:01Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2675.claim_7": {
    "id": "A2675.claim_7",
@@ -81411,7 +81501,7 @@
    "open": "证明依赖 Theorem 1（四维非退化曲线解耦不等式）、Bourgain-Demeter 平面曲线 L^6 解耦定理 [B-D1] 与波包分解插值，Mathlib v4.36.0 均尚未形式化；已核验对角线项给出下界 Ω(N^6)，与上界 N^{6+ε} 一致，无反例。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -81443,7 +81533,7 @@
    "open": "由变量替换 y_3 = x_3/(δ N^2), y_4 = x_4/(Δ N) 可直接从 Theorem 2 推出（雅可比行列式恰好为 δ Δ N^3），故证明的唯一瓶颈是 Theorem 2 及底层 Bourgain-Demeter 解耦理论在 Mathlib v4.36.0 中缺失；在 δ=1/N^2, Δ=1/N 处即退化为 Theorem 2，主弧贡献匹配下界，无反例。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -81475,7 +81565,7 @@
    "open": "证明依赖黎曼 ζ 函数近似函数方程 [T](4.12.4)、Huxley 共振曲线与双大筛法 [H1] Theorem 3、指数对 (1/9, 13/18) 以及由 Corollary 3 推出的 Theorem 4，这些解析数论基础设施在 Mathlib v4.36.0 中均缺失；已核验临界线经典已知界与 Lindelöf 猜想（指数 0+ε），13/84 ≈ 0.15476 成立，无反例。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -81501,7 +81591,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2676s1.claim_1",
+     "user": "desk-ai",
+     "issue": 2676,
+     "module": "Sub.S2676s1"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81534,6 +81631,10 @@
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2676.claim_2": {
@@ -81625,7 +81726,7 @@
    },
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
@@ -81721,6 +81822,13 @@
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2676s5.lean:9:8: (kernel) invalid declaration, it uses unsafe declaration 'unsafeCast'",
+     "error: build failed"
+    ]
    }
   },
   "A2676.claim_6": {
@@ -81742,7 +81850,14 @@
      "at": "2026-12-12T19:59:01Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2676s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2676,
+     "module": "Sub.S2676s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81775,6 +81890,10 @@
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2678.claim_8": {
@@ -81802,7 +81921,7 @@
    "open": "一维重复基可分，一般情形尚缺推论1.5以及缩放后的算子界。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -81834,7 +81953,7 @@
    "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -81866,7 +81985,7 @@
    "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -81898,7 +82017,7 @@
    "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -81959,11 +82078,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s10.lean:44:12: Function expected at",
-     "error: Sub/S2678s10.lean:44:30: Application type mismatch: The argument",
-     "error: Sub/S2678s10.lean:88:12: Unknown constant `List.Sorted.eq_of_perm`"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -82022,6 +82139,14 @@
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2678s11.lean:14:4: unsolved goals",
+     "error: Sub/S2678s11.lean:29:8: `simp` made no progress",
+     "error: Sub/S2678s11.lean:49:14: Type mismatch: After simplification, term"
+    ]
    }
   },
   "A2678.claim_12": {
@@ -82049,7 +82174,7 @@
    "open": "缺从所有线段组合的实根性构造同时交错列的逆向定理。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -82494,11 +82619,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s16.lean:21:18: unsolved goals",
-     "error: Sub/S2678s16.lean:40:18: unsolved goals",
-     "error: Sub/S2678s16.lean:64:15: Application type mismatch: The argument"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -82622,6 +82745,14 @@
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2678s18.lean:88:21: Type mismatch: After simplification, term",
+     "error: Sub/S2678s18.lean:100:10: Tactic `simp` failed with a nested error:",
+     "error: Sub/S2678s18.lean:113:6: Tactic `simp` failed with a nested error:"
+    ]
    }
   },
   "A2678.claim_19": {
@@ -82649,7 +82780,7 @@
    "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -82681,7 +82812,7 @@
    "open": "缺多次施加屏障平移仍处于根上区域的归纳。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -82742,11 +82873,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s21.lean:20:4: Type mismatch: After simplification, term",
-     "error: Sub/S2678s21.lean:30:8: Type mismatch: After simplification, term",
-     "error: Sub/S2678s21.lean:41:28: Type mismatch: After simplification, term"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -82843,6 +82972,14 @@
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2678s23.lean:44:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "Full error:",
+     "error: Sub/S2678s23.lean:71:66: unsolved goals"
+    ]
    }
   },
   "A2678.claim_24": {
@@ -82870,7 +83007,7 @@
    "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -82902,7 +83039,7 @@
    "open": "需引理5.7推出对任意非负增量的屏障单调界。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -82934,7 +83071,7 @@
    "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -83004,7 +83141,7 @@
    "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -83164,11 +83301,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s30.lean:20:18: unsolved goals",
-     "error: Sub/S2678s30.lean:22:8: failed to synthesize instance of type class",
-     "error: Sub/S2678s30.lean:22:17: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -83227,6 +83362,14 @@
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2678s31.lean:25:42: Application type mismatch: The argument",
+     "error: Sub/S2678s31.lean:39:35: Application type mismatch: The argument",
+     "error: Sub/S2678s31.lean:58:24: Unknown constant `MvPolynomial.pderiv_add`"
+    ]
    }
   },
   "A2678.claim_32": {
@@ -83281,6 +83424,13 @@
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2678s32.lean:11:2: unsolved goals",
+     "error: build failed"
+    ]
    }
   },
   "A2678.claim_33": {
@@ -83396,6 +83546,14 @@
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2678s34.lean:160:35: unexpected identifier; expected ':='",
+     "error: Sub/S2678s34.lean:160:8: Unknown identifier `apply`",
+     "error: Sub/S2678s34.lean:160:8: invalid 'calc' step, left-hand side is"
+    ]
    }
   },
   "A2678.claim_35": {
@@ -83484,7 +83642,7 @@
    "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 2,
+    "tries": 3,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -83501,7 +83659,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2660.claim_2",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s2"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -83557,7 +83722,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2670.claim_2",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s2"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -85591,7 +85763,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2676.claim_1",
+     "user": "desk-ai",
+     "issue": 2676,
+     "module": "Sub.S2676s1"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -85619,7 +85798,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2676.claim_6",
+     "user": "desk-ai",
+     "issue": 2676,
+     "module": "Sub.S2676s6"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -87210,6 +87396,69 @@
    "reports": [],
    "result": null,
    "open": "证明卡在把 claim_1 的均匀三块替换论证 (每块长 k, 索引 Fin 3 x Fin k) 适配到混合块长 (1,4,4,1) 与 Fin 6 模式字母表: 首尾单点坐标的符号不同未必值不同 (0 与 0prime 同值), 逐对边论证须按坐标类别分情况且 prime 只出现在被展开列上这一性质要单独处理, 本稿未完成该适配。反例搜索: 已用 Python 按印刷 Table 2 块与 16 个模式构造全部 1024 个 10 维向量, 穷举全部 523776 对验证条件 (a)(b) 均成立且集合大小为 1024, 未发现反例; 对 1024 元集合直接内核 decide 逐对验证规模过大故未采用。"
+  },
+  "A2676s3.claim_1": {
+   "id": "A2676s3.claim_1",
+   "form": "A2676s3",
+   "paper": "1006.5440",
+   "user": "desk-ai",
+   "label": "Lemma 2",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2675s3.claim_1": {
+   "id": "A2675s3.claim_1",
+   "form": "A2675s3",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "label": "Equation (1.17)",
+   "original": "Let $\\Phi =(\\phi_1, \\ldots, \\phi_d): [0,1] \\to\\Gamma\\subset \\mathbb R^d$ be a smooth parametrization of a non-degenerate curve in $\\mathbb R^d$, more specifically we assume the Wronskian determinant $\\det [\\phi_j^{(s)} (t_s)_{1\\leq j, s\\leq d}]\\not= 0$ for all $t_1, \\ldots, t_d\\in [0,1]$. Let us assume moreover that $d$ is even. By (1.16) and since $\\phi''(t)=\\lim_{s\\to 0} \\frac 1s\\big(\\phi'(t+s)-\\phi'(t)\\big)$, it follows that for $t_1<\\cdots< t_{d/2}\\in [0,1]$ $O(1)$-separated, $|\\phi'(t_1)\\wedge \\phi'' (t_1)\\wedge \\phi'(t_2)\\wedge \\phi''(t_2)\\wedge\\cdots\\wedge \\phi'(t_{\\frac d2}) \\wedge\\phi''(t_{\\frac d2})|>c$ (1.17) holds.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2675s6.claim_1": {
+   "id": "A2675s6.claim_1",
+   "form": "A2675s6",
+   "paper": "1408.5794",
+   "user": "desk-ai",
+   "label": "Equation (2.25)",
+   "original": "For the remaining terms, write $I_s=[N_s, N_s+M_0]$, $N_s>100 M_0$, and make a further partition of $I_s$ in consecutive intervals $I_{s,1},\\ldots, I_{s, K}$ of size $M_1=\\frac{M_0}K$. The key point (going back to \\cite{B-G}) is an estimate of the from $$\\int\\Big|\\sum_{n\\in I_s} \\Big|^{12} \\leq 4^{12} \\sum_{s_1\\leq K}\\int \\Big|\\sum_{n\\in I_{s, s_1}} \\Big|^{12} +K^{18} \\sum_{\\substack{ s_1, s_2 \\leq K\\\\ |s_1-s_2|\\geq 2}} \\int\\Big\\{\\Big|\\sum_{n\\in I_{s, s_1}} \\Big|^6\\, \\Big|\\sum_{n\\in I_{s, s_2}}\\Big|^6\\Big\\}.\\eqno{(2.25)} $$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2675.claim_6",
+     "user": "desk-ai",
+     "issue": 2675,
+     "module": "Sub.S2675s6"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2668s1.claim_1": {
+   "id": "A2668s1.claim_1",
+   "form": "A2668s1",
+   "paper": "0709.1663",
+   "user": "desk-ai",
+   "label": "Lemma A3",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
