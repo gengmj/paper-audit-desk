@@ -20815,6 +20815,109 @@
     "main": "",
     "at": "2026-12-12T19:31:54Z"
    }
+  },
+  "A2672": {
+   "id": "A2672",
+   "paper": "1110.6638",
+   "user": "lizaixi01",
+   "issue": 2672,
+   "at": "2026-12-12T19:36:55Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1",
+     "why": "精细 Sato-Tate 猜想涉及数域 k 上 g 维阿贝尔簇 A、其 Sato-Tate 群 ST_A ⊆ USp(2g)、正规化 Haar 测度在共轭类空间 Conj(ST_A) 上的推前测度，以及由素理想 Frobenius 作用构造的共轭类 s(p) 的等分布性；Mathlib v4.36.0 缺少一般阿贝尔簇、l-adic Tate 模及 Sato-Tate 群的定义，且该陈述为开放猜想。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "断言数域 k 上任意阿贝尔曲面 A 的 Sato-Tate 群 ST_A 在 USp(4) 中共轭于 Theorem 3.4 列出的 55 个群之一；Mathlib v4.36.0 缺少阿贝尔曲面、l-adic 单值群 G_l^Zar 与 Sato-Tate 群 ST_A 的定义，以及紧李群分类所需的基础设施。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "断言数域 k 上阿贝尔曲面 A 的 Sato-Tate 群在 USp(4) 中的共轭类与 Galois 型 [Gal(K/k), End(A_K)_R] 一一互相决定；Mathlib v4.36.0 缺少阿贝尔曲面、自同态环 End(A_K)、极小定义域 K 及 Sato-Tate 群的定义。"
+    },
+    {
+     "label": "Theorem 1.5",
+     "why": "断言数域上阿贝尔曲面的 Galois 型恰有 52 种，其中有实位域上恰有 35 种、Q 上恰有 34 种；Mathlib v4.36.0 缺少阿贝尔曲面及其自同态代数 Galois 模结构（Galois 型）的定义，以及存在性所需的 52 条亏格 2 曲线雅可比簇构造理论。"
+    },
+    {
+     "label": "Theorem 1.6",
+     "why": "Serre 定理涉及 Sato-Tate 群 ST_A 的所有非平凡不可约线性表示 ρ 所对应的 Euler 乘积 L-函数 L(A, ρ, s) 在 Re(s) ≥ 1 上的全纯延拓与非零性推出 Conjecture 1.1；Mathlib v4.36.0 缺少阿贝尔簇 L-函数、Sato-Tate 群及其 Peter-Weyl / Tauberian 等分布框架。"
+    },
+    {
+     "label": "Lemma 2.8",
+     "why": "断言阿贝尔簇 A 的 l-adic 单值群 G_l^Zar、G_l^(1,Zar)、复基变换 G^1 及极大紧子群 ST_A 的连通分支群典范同构；Mathlib v4.36.0 缺少阿贝尔簇、l-adic Tate 模、GSp_{2g} 中的 Zariski 闭包、Bogomolov 开像定理及复李群极大紧子群连通性定理。"
+    },
+    {
+     "label": "Conjecture 2.12",
+     "why": "Mumford-Tate 猜想断言 G_l^(Zar,0) = MT_A ⊗_Q Q_l（等价于 G_l^(1,Zar,0) = Hg_A ⊗_Q Q_l）；Mathlib v4.36.0 缺少阿贝尔簇奇异同调上的复结构、Mumford-Tate 群、Hodge 群及 l-adic 单值群定义，且一般维数为开放猜想。"
+    },
+    {
+     "label": "Conjecture 2.13",
+     "why": "代数 Sato-Tate 猜想断言存在 Q 上代数子群 AST_A ⊆ GSp_{2g}/Q 使得对所有素数 l 有 G_l^(1,Zar) = AST_A ⊗_Q Q_l；Mathlib v4.36.0 缺少阿贝尔簇、l-adic 单值群及约化代数群基变换的定义，且一般维数为开放猜想。"
+    },
+    {
+     "label": "Theorem 2.16",
+     "why": "引用 Banaszak-Kedlaya 定理，涉及阿贝尔簇的 Hodge 群 Hg_A、Lefschetz 群 L_A、扭曲 Lefschetz 群 TL_A、Mumford-Tate 猜想与代数 Sato-Tate 猜想，并断言 g ≤ 3 时条件成立；Mathlib v4.36.0 缺少上述全部算术几何对象与定理。"
+    },
+    {
+     "label": "Proposition 2.17",
+     "why": "断言当 g ≤ 3 时，G_l^Zar、G_l^(1,Zar) 与 ST_A 的连通分支群同构于全部自同态极小定义域的 Galois 群 Gal(K/k)，且基变换到有限扩张 k'/k 时 ST_(A_k') 为 Gal(Kk'/k') 的原像；Mathlib v4.36.0 缺少阿贝尔簇自同态环与 Sato-Tate 群定义。"
+    },
+    {
+     "label": "Proposition 2.19",
+     "why": "断言当 g ≤ 3 时，USp(2g) 的子群 ST_A 唯一决定实自同态代数 End(A_K)_R 及其 Gal(K/k) 作用（证明依赖 Rosati 对合与正定 Rosati 二次型）；Mathlib v4.36.0 缺少阿贝尔簇极化、对偶阿贝尔簇、Rosati 对合与 Sato-Tate 群定义。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "断言满足 Mumford-Tate 猜想与代数 Sato-Tate 猜想的 g 维阿贝尔簇的 Sato-Tate 群满足权 w=1、h^(0,1)=h^(1,0)=g 的 Sato-Tate 公理 (ST1)-(ST3)；Mathlib v4.36.0 缺少阿贝尔簇、AST_A、GL_{2g}(C) 不可约特征标及紧李群各连通分支上的 Haar 期望。"
+    },
+    {
+     "label": "Theorem 3.4",
+     "why": "分类 USp(4) 中满足权 w=1、h^(0,1)=h^(1,0)=2 的 Sato-Tate 公理 (ST1)-(ST3) 的全部 55 个闭子群（共轭意义下）；虽然陈述属于紧李群理论，但其证明依赖 Lemma 3.7、Cartan 闭子群定理、SO(3) 与 O(2) 有限子群分类及 GL_4(C) 不可约特征标在各连通分支上的 Haar 积分计算，Mathlib v4.36.0 缺少这些基础设施，在 1/3 open 上限下无法证明。"
+    },
+    {
+     "label": "Lemma 3.7",
+     "why": "分类 USp(4) 中满足 w=1、g=h^(1,0)=h^(0,1)=2 的 Sato-Tate 公理的闭子群的单位连通分支 G^0（必共轭于 6 个群之一）；其证明依赖例外同构 USp(4)/{±1} ≃ SO(5)、紧李群极大环面定理、秩 ≤ 2 半单李代数的 Dynkin 图分类以及 g_2 和 sl_3 的最低维自对偶表示理论，Mathlib v4.36.0 均缺失，无法证明。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "引用 Silverberg 定理，断言对数域上任意阿贝尔簇 A 存在唯一的极小域扩张 K/k 使 A_Qbar 的所有自同态都在 K 上定义，且 K/k 正规并在 A 具有好约化或半稳定约化的素理想处不分歧；Mathlib v4.36.0 缺少阿贝尔簇及好/半稳定约化理论。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "第 4 节主定理，完整分类数域上阿贝尔曲面的全部 52 种 Galois 型及其与 Theorem 3.4 中 52 个 Sato-Tate 群的对应、Q 上可实现的 34 种，以及 (a) ST_A 共轭类、(b) Galois 型、(c) Gal(K/k) 及其子群格固定 R-代数三者互推；Mathlib v4.36.0 缺少阿贝尔曲面、自同态代数、Sato-Tate 群及亏格 2 曲线雅可比簇的构造工具。"
+    },
+    {
+     "label": "Proposition 4.4",
+     "why": "引用 Shimura 定理，断言具有四次 CM 域 M 复乘的阿贝尔曲面 A 的所有自同态极小定义域 K 等于基域 k 与反射域 M* 的复合域；Mathlib v4.36.0 缺少阿贝尔曲面复乘理论、CM 型与反射域的定义。"
+    },
+    {
+     "label": "Proposition 4.5",
+     "why": "对满足 End(A_Qbar)_Q ≃ M_1 × M_2（M_i 为 Q 或不同虚二次域）的阿贝尔曲面 A/k，断言 (i) 极小定义域 K = k M_1 M_2，(ii) 存在 k 上椭圆曲线 Ẽ_1, Ẽ_2 使 A 在 k 上同源于 Ẽ_1 × Ẽ_2（证明用 Ribet 下降定理与非交换上同调）；Mathlib v4.36.0 缺少阿贝尔曲面同源与下降理论。"
+    },
+    {
+     "label": "Proposition 4.6",
+     "why": "对类型 F 的阿贝尔曲面 A/k（在 K 上同源于具有虚二次域 M 复乘的椭圆曲线的平方），断言 M ⊆ K 且 Gal(K/kM) 平凡作用于 End(A_K)_Q ≃ M_2(M) 的中心（证明用正则微分空间 Ω^1_{E^2} 与 Ribet 定理）；Mathlib v4.36.0 缺少阿贝尔曲面与正则微分形式理论。"
+    },
+    {
+     "label": "Proposition 4.7",
+     "why": "对在 K 上同源于椭圆曲线平方的阿贝尔曲面 A/k，按 Gal(K/kC) 同构于 C_n、D_2、D_n 分类全部子群固定自同态代数 End(A_K)_Q^H 及相应的类型 E Galois 型；依赖阿贝尔曲面自同态四元数代数 B 的不定性（Albert 分类）与 Skolem-Noether 定理，Mathlib v4.36.0 缺少阿贝尔曲面及相应基础设施。"
+    },
+    {
+     "label": "Proposition 4.9",
+     "why": "对类型 F 的阿贝尔曲面 A/k，给出表示 ρ_A : Gal(K/k) → Aut(End(A_K)_R) 的迹公式（σ ∈ Gal(K/kM) 时为 2(2+ζ_r+ζ̄_r)，否则为 0）；依赖阿贝尔曲面好约化 L-多项式根的 Weil/超奇异素数性质及 l-adic 表示，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 4.11",
+     "why": "断言三个 Galois 型 F[C_2, C_1, H]、F[C_4, C_2]、F[C_6, C_3, H] 不能在具有实位的数域上由阿贝尔曲面实现（证明通过标量扩张到 R、复共轭 1-上循环与 GL_2(C) 的 Hilbert 90 定理）；Mathlib v4.36.0 缺少阿贝尔曲面及其扭曲理论。"
+    },
+    {
+     "label": "Lemma 4.12",
+     "why": "给出判断阿贝尔曲面 A/k（满足 A_L ~_L E × E'，E, E' 无复乘）的椭圆曲线因子非 Qbar-同源的 L-多项式判别准则（若存在在 L 中剩余次数为 1 的好约化素理想 p 使 L_p(A,T) 不形如 P(T)P(±T)，则非 Qbar-同源）；Mathlib v4.36.0 缺少阿贝尔曲面好约化 L-多项式与椭圆曲线二次扭曲同源理论。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {

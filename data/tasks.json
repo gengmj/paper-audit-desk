@@ -5257,7 +5257,14 @@
   "cls": "A",
   "why": "We show that the Sato-Tate group is limited to a particular list of 55 groups up to conjugacy.",
   "source": "workbuddy-scout",
-  "added_by": "workbuddy-hy4"
+  "added_by": "workbuddy-hy4",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2672,
+    "form": "A2672"
+   }
+  ]
  },
  {
   "id": "1002.2116",
