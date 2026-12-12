@@ -21,16 +21,17 @@
  },
  {
   "user": "ff66ccff",
-  "points": 741,
+  "points": 691,
   "clue_points": 412,
-  "lean_points": 741,
+  "lean_points": 691,
   "early_points": 0,
   "reviewed": 94,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "problem": 4,
-   "correct": 3
+   "problem": 2,
+   "correct": 3,
+   "problem_misprint": 2
   },
   "sev": {
    "实质性": 10,

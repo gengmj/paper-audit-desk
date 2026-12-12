@@ -784,8 +784,8 @@
  {
   "paper": "2410.22351",
   "sev": "实质性",
-  "title": "Theorem 3.1",
-  "text": "采用的读法：T,F 取总函数 R到R到R，一切量词限在 Icc 0 1，函数相等写逐点等式（区间外取值不进入命题）；general pseudo-homogeneous 按 Definition 3.1 展开（IsTNorm 四公理加 F 值域与等式 (1)）。分段公式拆写为正性支与零支两个蕴含；beta 的幂为 Real.rpow（负 beta 支在 (0,1] 上基 >0、正 beta 支基经 max 非负，无 junk）。(v) 的两支按原文集合条件写成互补划分（开方内且盒外取 0，其余取 min/xy），F 支的条件作用在点对 (x, xy) 上。 本轮结论：refute。反例为严格阈值 t-norm（(x,y) 在 (0,1)^2 且 min(x,y) 不超过 1/2 时取 0，否则取 min，配 F(x,y)=T(x,xy)），它是一般伪齐次的但不落印刷版六支中的任何一支：第五支要求闭方块 [c,1)^2，而该反例的 min 支是开方块 (1/2,1)^2。(v) 的闭阈值漏掉了严格阈值边界情形。",
+  "title": "Proposition 3.4",
+  "text": "读法：delta_T 按原文第272行定义为 T(x,x)；原文未点名 F，按前两条既有读法以对一切 T、F 及 GenPseudoHomog 为前提展开。左连续写 Tendsto（𝓝[<] x），连续写 ContinuousOn 于 Ioo 0 1。本轮结论：refute。严格阈值反例的对角在 1/2 处左连续（左侧恒 0）但不连续（右侧趋于 1/2），故印刷版 (i) 蕴含 (ii) 为假；原文证明把极限穿过 T(x,x) 的双变量表达式，未用任何连续性假设。",
   "checks": {
    "lean": true,
    "python": true,
@@ -794,15 +794,15 @@
    "author": false
   },
   "source": "desk",
-  "ref": "A2587.claim_1",
-  "issue": 2587,
-  "at": "2026-12-12T17:27:00Z"
+  "ref": "A2584.claim_5",
+  "issue": 2584,
+  "at": "2026-12-12T18:47:28Z"
  },
  {
   "paper": "2501.15444",
   "sev": "笔误",
-  "title": "Remark 3.5(a)",
-  "text": "照印刷版「weight k」（未写平方）。字面反例：Example 3.4 的 W（4 阶 weight 3）代入，W'W'^T 的 (1,1) 对角元 =9≠3，weight 3 不成立；而紧随其后的计算给出 k^2 I。本条按铁律照印证伪印刷版，与计算矛盾处请定性；实际重量 k^2 的结论在 claim_7 中。已 refute。",
+  "title": "Lemma 4.1",
+  "text": "照印刷版（含 f≥2 与正整数）。字面反例 f=2、n=1、k=1：(i) 由 {[1],[-1]} 满足；(ii) 要求 0∈A(X)，但 S^0 中单位向量仅 ±1，两两内积只能为 -1，0 不可能。A(X) 按定义式 innerR 集实现；orthonormal basis 按 card=n、两两正交、单位向量实现。已 refute。",
   "checks": {
    "lean": true,
    "python": true,
@@ -811,9 +811,26 @@
    "author": false
   },
   "source": "desk",
-  "ref": "A2586.claim_6",
+  "ref": "A2586.claim_9",
   "issue": 2586,
-  "at": "2026-12-12T17:27:00Z"
+  "at": "2026-12-12T18:47:28Z"
+ },
+ {
+  "paper": "2105.10147",
+  "sev": "笔误",
+  "title": "Example after Theorem th-css (listed=generated)",
+  "text": "按例中自身标号读法：印刷列表第 k 条 f_k（k=1..5）应等于定理公式生成的 n=k 序列（f_n=f+n·x_{π(1)}）。核对首条 i=5：列表值1，公式生成值2（decide 确认不等），且 i≥15 处与各 n 生成均不一致，故 refute。疑似例中序列计算错误；列表族本身为 CSS 见 claim_8（已冻结 proved）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2602.claim_7",
+  "issue": 2602,
+  "at": "2026-12-12T18:47:28Z"
  },
  {
   "paper": "1010.3231",

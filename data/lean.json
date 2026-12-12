@@ -71135,6 +71135,34 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "实质性",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "Proposition 3.4 (labelled lema3.1) claims that left-continuity of the diagonal on (0,1) implies continuity, but its proof merely attempts to establish right-continuity; the printed statement is genuinely false. For any 0<c<1, the t-norm T(x,y)=0 when x,y<c and T(x,y)=min{x,y} otherwise has diagonal δ(x)=0 for x<c and δ(x)=x for x≥c, which is left-continuous but discontinuous at c. Such t-norms are explicitly included in item 5 of Theorem 3.1, so this is not an isolated symbol slip but a false assertion used in the paper's reasoning."
+     },
+     {
+      "severity": "实质性",
+      "reason": "Proposition 3.4 (lema3.1) claims left-continuity of δ_T on (0,1) implies continuity for general pseudo-homogeneous T, and its proof asserts right-continuity via the displayed limits in eq0002 without any continuity of T to justify passing to the limit. This is false, not a typo: the pseudo-homogeneous tHalf has left-continuous but discontinuous diagonal. Proposition 4.6 later explicitly uses lema3.1 ('it suffices to show δ_T is left-continuous') to obtain continuity of δ_T and the subsequent classification, so the false statement is actually depended upon."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Grid check with denominator 20: range, commutativity, identity,\nmonotonicity, associativity, and T(lam*x,lam*y)=F(lam,T(x,y)) all passed.\ndelta(1/4) = 0\ndelta(1/2) = 0\ndelta(3/4) = 3/4\nFor 0<x<1: delta(x)=0 if x<=1/2, and delta(x)=x if x>1/2.\n(i) left-continuous on (0,1): True, by the displayed two cases.\nRight-hand points at 1/2 have delta-values: 3/4, 5/8, 9/16, 17/32, 33/64, 65/128\nHence the right-hand limit at 1/2 is 1/2, whereas delta(1/2)=0.\nIndeed, for every x in (1/2,1), |delta(x)-delta(1/2)| = x > 1/2.\n(ii) continuous on (0,1): False, because it is not right-continuous at 1/2.\nThe equivalence between (i) and (ii) therefore fails for this T.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\nZERO = Fraction(0)\nONE = Fraction(1)\nHALF = Fraction(1, 2)\n\ndef T(x: Fraction, y: Fraction) -> Fraction:\n    \"\"\"Counterexample from the Lean refutation, following the definition.\"\"\"\n    if ZERO < x < ONE and ZERO < y < ONE and (x <= HALF or y <= HALF):\n        return ZERO\n    return min(x, y)\n\ndef F(x: Fraction, y: Fraction) -> Fraction:\n    return T(x, x * y)\n\ndef delta(x: Fraction) -> Fraction:\n    return T(x, x)\n\n# Exhaustive exact checks on a rational grid.\nN = 20\ngrid = [Fraction(i, N) for i in range(N + 1)]\n\nfor x in grid:\n    for y in grid:\n        assert ZERO <= T(x, y) <= ONE\n        assert ZERO <= F(x, y) <= ONE\n        assert T(x, y) == T(y, x)          # commutativity\n        assert T(x, ONE) == x              # identity\n        assert T(ONE, x) == x\n        for z in grid:\n            assert T(x, T(y, z)) == T(T(x, y), z)        # associativity\n            if y <= z:\n                assert T(x, y) <= T(x, z)               # monotonicity\n        for lam in grid:\n            # General pseudo-homogeneity: T(lam*x, lam*y)=F(lam,T(x,y))\n            assert T(lam * x, lam * y) == F(lam, T(x, y))\n\nprint(f\"Grid check with denominator {N}: range, commutativity, identity,\")\nprint(\"monotonicity, associativity, and T(lam*x,lam*y)=F(lam,T(x,y)) all passed.\")\n\n# Exact diagonal values.\nprint(\"delta(1/4) =\", delta(Fraction(1, 4)))\nprint(\"delta(1/2) =\", delta(HALF))\nprint(\"delta(3/4) =\", delta(Fraction(3, 4)))\n\n# For 0<x<1, unfolding delta(x)=T(x,x) gives the exhaustive case split:\n#   x <= 1/2  -> 0\n#   x >  1/2  -> x\nassert delta(Fraction(1, 4)) == ZERO\nassert delta(HALF) == ZERO\nassert delta(Fraction(3, 4)) == Fraction(3, 4)\nprint(\"For 0<x<1: delta(x)=0 if x<=1/2, and delta(x)=x if x>1/2.\")\n\n# Left-continuity from this formula:\n# if x0<=1/2, sufficiently close x<x0 (and x>0) have delta(x)=0=delta(x0);\n# if x0>1/2, sufficiently close x<x0 satisfy x>1/2, hence delta(x)=x, tending to x0.\nprint(\"(i) left-continuous on (0,1): True, by the displayed two cases.\")\n\n# Discontinuity at 1/2 from the right, using exact rational points.\nright_values = []\nfor k in range(2, 8):\n    x = HALF + Fraction(1, 2**k)\n    assert ZERO < HALF < x < ONE\n    assert delta(x) == x\n    right_values.append(str(delta(x)))\nprint(\"Right-hand points at 1/2 have delta-values:\", \", \".join(right_values))\nprint(\"Hence the right-hand limit at 1/2 is 1/2, whereas delta(1/2)=0.\")\nprint(\"Indeed, for every x in (1/2,1), |delta(x)-delta(1/2)| = x > 1/2.\")\nprint(\"(ii) continuous on (0,1): False, because it is not right-continuous at 1/2.\")\nprint(\"The equivalence between (i) and (ii) therefore fails for this T.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T18:47:28Z",
+    "passed": true,
+    "publish_at": "2026-12-12T18:47:28Z"
    }
   },
   "A2584.claim_6": {
@@ -71197,6 +71225,34 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "实质性",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "Proposition 3.5 (labelled Proposition4.4 in the source) omits a genuine family of general pseudo-homogeneous t-norms: its third alternative allows only the minimum t-norm or the cutoff family that is zero below the cutoff and minimum otherwise. The cutoff t-norm that is zero whenever either argument is at most 1/2 and is the minimum otherwise satisfies the proposition's hypothesis at x₀ = 3/4 and conclusions (1)–(2), but satisfies neither third-alternative case. Since the later representation theorem repeats the same incomplete list, this is a substantive omission rather than an isolated symbol or index misprint."
+     },
+     {
+      "severity": "实质性",
+      "reason": "Proposition 3.5(3), case (2*), claims that apart from T=T_M there is an attained threshold c with T(c,c)=c and T=0 on (0,1)^2\\[c,1)^2, but the counterexample satisfies lim_{x↘3/4}T(x,x)=3/4 while having threshold 1/2 unattained and no such c. The proof’s dichotomy and scaling argument incorrectly derive vanishing outside [c,1)^2 from vanishing on a small square, and Theorem 3.1 item (5) then uses this false closed-square form as exhaustive. Hence the error is essential to the argument and later classification, not merely a boundary typo."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Grid check: T is a t-norm and T(lam*x, lam*y)=F(lam,T(x,y)) for F(x,y)=T(x,x*y).\nHypothesis: x0=3/4, T(x,x)=x for 1/2<x<1, so lim_{x>3/4} T(x,x) = 3/4; T(3/4,3/4)=3/4.\n(i) and (ii) hold on (3/4,1], so the failure must be in (iii).\n(1*) fails: T(1/4,1/4)=0, but min(1/4,1/4)=1/4.\nT(1/2,1/2)=0.\n  c=1/4: witness a=1/2, (2*) gives 1/2, actual T(a,a)=0.\n  c=1/2: witness a=1/2, (2*) gives 1/2, actual T(a,a)=0.\n  c=5/8: witness a=9/16, (2*) gives 0, actual T(a,a)=9/16.\n  c=3/4: witness a=5/8, (2*) gives 0, actual T(a,a)=5/8.\n  c=7/8: witness a=11/16, (2*) gives 0, actual T(a,a)=11/16.\n(2*) fails for every c by the two cases above; hence (iii) fails.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\nHALF = Fraction(1, 2)\nONE = Fraction(1)\nZERO = Fraction(0)\n\ndef T(x, y):\n    \"\"\"Counterexample t-norm: 0 on (0,1)^2 when min(x,y) <= 1/2, else min.\"\"\"\n    if ZERO < x < ONE and ZERO < y < ONE and (x <= HALF or y <= HALF):\n        return ZERO\n    return min(x, y)\n\ndef F(x, y):\n    return T(x, x * y)\n\ndef formula_2star(x, y, c):\n    \"\"\"The function prescribed by case (2*) for a given c.\"\"\"\n    if ZERO < x < ONE and ZERO < y < ONE and not (c <= x < ONE and c <= y < ONE):\n        return ZERO\n    return min(x, y)\n\ndef main():\n    # Exact rational grid checks of the paper's definitions:\n    # T is a t-norm and T(lambda*x, lambda*y) = F(lambda, T(x,y)).\n    grid = sorted({Fraction(i, 6) for i in range(7)} |\n                  {Fraction(1, 4), Fraction(3, 4), Fraction(5, 8)})\n    for x in grid:\n        for y in grid:\n            assert ZERO <= T(x, y) <= ONE\n            assert ZERO <= F(x, y) <= ONE\n            assert T(x, y) == T(y, x)          # commutativity\n            assert T(x, ONE) == x               # identity\n            for z in grid:\n                assert T(x, T(y, z)) == T(T(x, y), z)   # associativity\n                if y <= z:\n                    assert T(x, y) <= T(x, z)           # monotonicity\n            for lam in grid:\n                assert T(lam * x, lam * y) == F(lam, T(x, y))  # pseudo-homogeneity\n    print(\"Grid check: T is a t-norm and T(lam*x, lam*y)=F(lam,T(x,y)) for F(x,y)=T(x,x*y).\")\n\n    # Hypothesis at x0 = 3/4: for 1/2 < x < 1 the defining condition is false,\n    # so T(x,x)=x; hence the right-hand limit at any x0 > 1/2, in particular 3/4, is x0.\n    x0 = Fraction(3, 4)\n    assert T(x0, x0) == x0\n    for n in (10, 100, 1000, 1000000):\n        x = x0 + Fraction(1, n)\n        assert x0 < x < ONE and T(x, x) == x\n    print(f\"Hypothesis: x0=3/4, T(x,x)=x for 1/2<x<1, so lim_{{x>3/4}} T(x,x) = 3/4; T(3/4,3/4)={T(x0,x0)}.\")\n\n    # (i) and (ii) in fact hold here; only (iii) fails.\n    for x in grid:\n        if x0 < x < ONE:\n            assert T(x, x) == x\n        for y in grid:\n            if x0 < x <= ONE and x0 < y <= ONE:\n                assert T(x, y) == min(x, y)\n    print(\"(i) and (ii) hold on (3/4,1], so the failure must be in (iii).\")\n\n    # (1*) would require T = T_M everywhere.\n    t14 = T(Fraction(1, 4), Fraction(1, 4))\n    print(f\"(1*) fails: T(1/4,1/4)={t14}, but min(1/4,1/4)=1/4.\")\n    assert t14 == ZERO\n\n    # (2*) would require some c in (0,1) giving formula_2star everywhere.\n    # Case c <= 1/2: (1/2,1/2) lies in [c,1)^2, so (2*) predicts min=1/2.\n    # Case c > 1/2: a=(1/2+c)/2 satisfies 1/2 < a < c < 1, so (2*) predicts 0\n    #            at (a,a), whereas the actual value is a.\n    # The Fraction computations below instantiate this dichotomy exactly.\n    t12 = T(HALF, HALF)\n    print(f\"T(1/2,1/2)={t12}.\")\n    assert t12 == ZERO\n    for c in (Fraction(1,4), HALF, Fraction(5,8), Fraction(3,4), Fraction(7,8)):\n        assert ZERO < c < ONE\n        if c <= HALF:\n            a = HALF\n            assert formula_2star(a, a, c) == HALF and T(a, a) == ZERO\n        else:\n            a = (HALF + c) / 2\n            assert HALF < a < c < ONE\n            assert formula_2star(a, a, c) == ZERO and T(a, a) == a\n        print(f\"  c={c}: witness a={a}, (2*) gives {formula_2star(a,a,c)}, actual T(a,a)={T(a,a)}.\")\n    print(\"(2*) fails for every c by the two cases above; hence (iii) fails.\")\n\n    print(\"CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-12T18:47:28Z",
+    "passed": true,
+    "publish_at": "2026-12-12T18:47:28Z"
    }
   },
   "A2584.claim_7": {
@@ -71724,13 +71780,41 @@
     }
    },
    "frozen_at": "2026-12-12T15:35:29Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Lemma 4.1 is the linear-programming bound restated as claim_10. The Lean counterexample uses the two-point spherical set in R^2 with A(X)={0} and p_LP=0, making the LP constraints vacuous and the asserted bound invalid (even p_LP=1 is insufficient for this example). Section 4.3 explicitly applies the lemma with p_LP=p_SDP=5, indicating that the intended statement concerns a nondegenerate LP degree; the omitted degree restriction is a local parameter slip rather than a substantive false result."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Lemma 4.1 (lem:MUWM) is stated without proof as a variant of NS Proposition 2.3, and its equality A(X)={±1/√k,0} is too strong in the degenerate k=n=1 case used in the refutation, where distinct unit vectors in dimension 1 have inner product ±1, never 0, and the standard basis can collide with a row basis. The construction actually gives the nearby true statement with A(X)⊆{±1/√k,0} (apart from antipodal -1 handled separately later), i.e. a missing nondegeneracy/exact-attainment hypothesis. The paper uses Lemma 4.1 only in the forward direction for weight 9 and n=10..30 to feed the LP/SDP bounds in Section 4, where n>1 gives 0 inside an orthonormal basis and the relevant inner products are ±1/3,0, so those later applications do not depend on the false degenerate equality."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "f=2, n=1, k=1, sqrt(k)=1\nW1*W1^T=[[1]], W2*W2^T=[[1]] (k*I_1=[[1]])\nW1,W2 are weighing matrices of order 1 weight 1: True\n(1/sqrt(k))W1W2^T=[[Fraction(-1, 1)]], (1/sqrt(k))W2W1^T=[[Fraction(-1, 1)]]\nW1,W2 unbiased in both orders: True\nLeft-hand existence (i) is true: True\nS^0 = [(Fraction(1, 1),), (Fraction(-1, 1),)]\nA(S^0) = [Fraction(-1, 1)]; 0 in A(S^0): False\nrequired A(X) = [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)]\nRight-hand existence (ii) is possible: False\nThe two sides differ: (i) holds, (ii) cannot hold, so the equivalence fails.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom math import isqrt\n\ndef transpose(A):\n    return [list(row) for row in zip(*A)] if A else []\n\ndef matmul(A, B):\n    return [[sum(A[i][k] * B[k][j] for k in range(len(B)))\n             for j in range(len(B[0]))] for i in range(len(A))]\n\ndef scale(c, A):\n    return [[c * x for x in row] for row in A]\n\ndef identity(n):\n    return [[1 if i == j else 0 for j in range(n)] for i in range(n)]\n\ndef is_weighing(W, k):\n    n = len(W)\n    if any(not (-1 <= x <= 1) for row in W for x in row):\n        return False\n    return matmul(W, transpose(W)) == scale(k, identity(n))\n\ndef is_unbiased(W1, W2, k):\n    # Paper definition: (1/sqrt(k)) * W1 * W2^T is a weighing matrix.\n    r = isqrt(k)\n    assert r * r == k, \"k must be a square for this exact check\"\n    U = scale(Fraction(1, r), matmul(W1, transpose(W2)))\n    # Check U is a (1,-1,0)-matrix of weight k, exactly over the rationals.\n    return all(x in (Fraction(-1), Fraction(0), Fraction(1))\n               for row in U for x in row) and \\\n           matmul(U, transpose(U)) == scale(Fraction(k), identity(len(W1)))\n\n# Instance from the Lean refutation: f = 2, n = 1, k = 1.\nf, n, k = 2, 1, 1\nW1 = [[1]]\nW2 = [[-1]]\n\nlhs_matrices_ok = is_weighing(W1, k) and is_weighing(W2, k)\nlhs_unbiased_12 = is_unbiased(W1, W2, k)   # (1/sqrt(1)) * [1]*[-1] = [-1]\nlhs_unbiased_21 = is_unbiased(W2, W1, k)   # (1/sqrt(1)) * [-1]*[1] = [-1]\nlhs_exists = lhs_matrices_ok and lhs_unbiased_12 and lhs_unbiased_21\n\nprint(f\"f={f}, n={n}, k={k}, sqrt(k)={isqrt(k)}\")\nprint(f\"W1*W1^T={matmul(W1, transpose(W1))}, W2*W2^T={matmul(W2, transpose(W2))} (k*I_1=[[1]])\")\nprint(f\"W1,W2 are weighing matrices of order 1 weight 1: {lhs_matrices_ok}\")\nprint(f\"(1/sqrt(k))W1W2^T={(scale(Fraction(1, isqrt(k)), matmul(W1, transpose(W2))))}, \"\n      f\"(1/sqrt(k))W2W1^T={(scale(Fraction(1, isqrt(k)), matmul(W2, transpose(W1))))}\")\nprint(f\"W1,W2 unbiased in both orders: {lhs_unbiased_12 and lhs_unbiased_21}\")\nprint(f\"Left-hand existence (i) is true: {lhs_exists}\")\n\n# Right-hand side: X subset S^{0} in R^1.\n# A unit vector (s,) satisfies s^2 = 1, hence s = 1 or s = -1.\nunit_vectors = [(Fraction(1),), (Fraction(-1),)]\nassert all(sum(x * x for x in v) == 1 for v in unit_vectors)\n\ndef inner(x, y):\n    return sum(a * b for a, b in zip(x, y))\n\n# For the largest possible X, namely S^0 itself, compute A(X) exactly.\nX = unit_vectors\nA_of_X = {inner(x, y) for x in X for y in X if x != y}\nprint(f\"S^0 = {X}\")\nprint(f\"A(S^0) = {sorted(A_of_X)}; 0 in A(S^0): {Fraction(0) in A_of_X}\")\n\n# Any X subset S^0 has A(X) subset of A(S^0) = {-1}, so it cannot equal\n# {1/sqrt(k), -1/sqrt(k), 0} = {1, -1, 0}; in particular 0 is unattainable,\n# because distinct unit vectors in R^1 are opposite and have inner product -1.\nrequired_A = {Fraction(1, isqrt(k)), Fraction(-1, isqrt(k)), Fraction(0)}\nrhs_possible = A_of_X >= required_A  # would be necessary for A(X)=required_A\nprint(f\"required A(X) = {sorted(required_A)}\")\nprint(f\"Right-hand existence (ii) is possible: {rhs_possible}\")\nprint(\"The two sides differ: (i) holds, (ii) cannot hold, so the equivalence fails.\")\nprint(\"CONFIRMED\" if lhs_exists and not rhs_possible else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T18:47:28Z",
+    "passed": true,
+    "publish_at": "2026-12-12T18:47:28Z"
    }
   },
   "A2586.claim_10": {
@@ -72663,6 +72747,34 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "实质性",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "Proposition 3.4’s representation theorem, case (5), omits a genuine boundary-at-threshold family rather than merely misprinting a symbol. Take T(x,y)=0 when x,y<1 and min(x,y)≤1/2, and T(x,y)=min(x,y) otherwise, with F(x,y)=T(x,xy); this satisfies the paper’s Definition 3.4 and has T(1/2,1/2)=0. Yet case (5) with c=1/2 requires T(1/2,1/2)=1/2, and none of the other listed cases covers this example."
+     },
+     {
+      "severity": "实质性",
+      "reason": "Proposition 3.4 (label lema3.1) claims left-continuity of $_T$ implies continuity, but its proof asserts without any continuity hypothesis that $T(x_0,x_0)=\\lim_{z\\searrow x_0}T(y,yT(z,z))=T(x_0^+,x_0^+)$, i.e. that $\\delta_T$ is always right-continuous; no nearby true variant is proved and this is false in general. The paper later explicitly depends on it in Proposition 4.6: 'it suffices to show that $\\delta_T$ is left-continuous because of Lemma lema3.1', to obtain continuity of the diagonal and then of $F$ and $T$. Hence the false equivalence is substantively used, not a mere misprint."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Exact grid checks passed: T is a t-norm and T(lam*x,lam*y)=F(lam,T(x,y)).\nDiagonal values: delta(1/4) = 0 , delta(1/2) = 0 , delta(3/4) = 3/4\nLeft of 1/2: delta(1/2-1/n) = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ... -> 0 = delta(1/2)\nRight of 1/2: delta(1/2+1/n) = [Fraction(3, 4), Fraction(5, 8), Fraction(9, 16), Fraction(513, 1024), Fraction(500001, 1000000)] ... -> 1/2 != 0 = delta(1/2)\nThus delta_T is left-continuous on (0,1) but not continuous at 1/2: left limit 0, right limit 1/2, value 0.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\nZERO = Fraction(0)\nONE = Fraction(1)\nHALF = Fraction(1, 2)\n\ndef T(x, y):\n    # Counterexample from the Lean refutation, using paper definitions:\n    # T(x,y)=0 if 0<x<1, 0<y<1 and (x<=1/2 or y<=1/2), else min(x,y).\n    if ZERO < x < ONE and ZERO < y < ONE and (x <= HALF or y <= HALF):\n        return ZERO\n    return min(x, y)\n\ndef F(x, y):\n    return T(x, x * y)\n\ndef delta(x):\n    return T(x, x)\n\n# Finite exact sanity checks of the t-norm and pseudo-homogeneity axioms\n# on a rational grid containing the relevant boundary/threshold values.\ngrid = [Fraction(i, 8) for i in range(9)] + [\n    Fraction(1, 3), Fraction(2, 3), Fraction(1, 5), Fraction(4, 5)\n]\ngrid = sorted(set(grid))\n\nfor x in grid:\n    assert ZERO <= x <= ONE\n    assert T(x, ONE) == x\n    assert F(x, ONE) == delta(x)  # F(x,1)=T(x,x)\n    for y in grid:\n        assert ZERO <= T(x, y) <= ONE\n        assert ZERO <= F(x, y) <= ONE\n        assert T(x, y) == T(y, x)\n        for lam in grid:\n            assert T(lam * x, lam * y) == F(lam, T(x, y))\n        for z in grid:\n            assert T(x, T(y, z)) == T(T(x, y), z)\n\nfor x in grid:\n    for y in grid:\n        for z in grid:\n            if y <= z:\n                assert T(x, y) <= T(x, z)\n\nprint(\"Exact grid checks passed: T is a t-norm and T(lam*x,lam*y)=F(lam,T(x,y)).\")\n\n# Exact diagonal formula on (0,1), checked on grid points:\n# delta(x)=0 for 0<x<=1/2, and delta(x)=x for 1/2<x<1.\nfor x in grid:\n    if ZERO < x < ONE:\n        expected = ZERO if x <= HALF else x\n        assert delta(x) == expected\n\nprint(\"Diagonal values: delta(1/4) =\", delta(Fraction(1, 4)),\n      \", delta(1/2) =\", delta(HALF),\n      \", delta(3/4) =\", delta(Fraction(3, 4)))\n\n# Left continuity at every x0 in (0,1), from the exact piecewise formula:\n# - if x0<=1/2, points immediately to the left still lie in (0,1/2]\n#   (after staying >0), so delta=0 there, equal to delta(x0)=0;\n# - if x0>1/2, points sufficiently close on the left lie in (1/2,x0),\n#   where delta(x)=x, which tends to x0=delta(x0).\n# Numerical exact sequences illustrate the two one-sided behaviours at 1/2.\nleft_seq_values = [delta(HALF - Fraction(1, n)) for n in (3, 4, 8, 16, 1024)]\nright_seq_values = [delta(HALF + Fraction(1, n)) for n in (4, 8, 16, 1024, 1000000)]\nprint(\"Left of 1/2: delta(1/2-1/n) =\", left_seq_values, \"... -> 0 = delta(1/2)\")\nprint(\"Right of 1/2: delta(1/2+1/n) =\", right_seq_values, \"... -> 1/2 != 0 = delta(1/2)\")\n\n# Discontinuity witness: take epsilon=1/4 at x0=1/2. For every\n# 1/2 < x < 3/4 (in particular arbitrarily close on the right),\n# delta(x)=x>1/2, so |delta(x)-delta(1/2)|>1/2>epsilon.\neps = Fraction(1, 4)\nfor x in [Fraction(5, 8), Fraction(3, 4) - Fraction(1, 1000), Fraction(1, 2) + Fraction(1, 1000000)]:\n    assert HALF < x < HALF + eps and abs(delta(x) - delta(HALF)) > eps\n\nprint(\"Thus delta_T is left-continuous on (0,1) but not continuous at 1/2: \"\n      \"left limit 0, right limit 1/2, value 0.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "按论文第3节的命题3.4，在T于(0,1)^2中有一分量不超过1/2时取0、否则取min且x0=1/2时，δ_T在x0处的右极限应为δ_T(1/2)=0，实际是1/2。",
+    "at": "2026-12-12T18:47:28Z",
+    "passed": true,
+    "publish_at": "2026-12-12T18:47:28Z"
    }
   },
   "A2587.claim_6": {
@@ -72722,13 +72834,41 @@
     }
    },
    "frozen_at": "2026-12-12T15:39:16Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Proposition 3.5’s proof derives its three alternatives under precisely the stated continuous, strict-diagonal hypotheses: the strict case uses Lemma 2.1, while the nilpotent case derives the multiplicative generator φ(x)=x^β. The explicit counterexample tHalf used elsewhere in the audit is discontinuous and has T(x,x)=x for x>1/2, so it does not contradict Proposition 3.5. The discrepancy is therefore most conservatively a local printing/formalisation slip rather than a substantive failure of the intended classification."
+     },
+     {
+      "severity": "笔误",
+      "reason": "In Proposition 4.4 (the fifth proposition in \\S3) the proof of (3) locates a right-limit threshold c and proves (1)-(2) and vanishing below c, but incorrectly closes the interval as [c,1)^2 and asserts T(c,c)=c at the endpoint. Replacing [c,1)^2 by (c,1)^2, i.e. allowing the endpoint case T(c,c)<c, gives the statement actually established. The only later use, Theorem th0003.1 case (5), needs just this threshold min-or-zero form, not the closed endpoint, so this is a boundary misprint rather than substantive dependence."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "t-norm axioms and T(lam*x,lam*y)=F(lam,T(x,y)) checked exactly on a rational grid: True\nright-limit hypothesis at x0=3/4: T(x,x)=x for sampled x in (3/4,1): True\nT(3/4,3/4) = 3/4\n(1*) T=T_M would give T(1/4,1/4)=1/4, actual T(1/4,1/4)= 0\nc=1/20: witness=1/2, (2*) predicts 1/2, actual T=0\nc=1/10: witness=1/2, (2*) predicts 1/2, actual T=0\nc=3/20: witness=1/2, (2*) predicts 1/2, actual T=0\nc=1/5: witness=1/2, (2*) predicts 1/2, actual T=0\nc=1/4: witness=1/2, (2*) predicts 1/2, actual T=0\nc=3/10: witness=1/2, (2*) predicts 1/2, actual T=0\nc=7/20: witness=1/2, (2*) predicts 1/2, actual T=0\nc=2/5: witness=1/2, (2*) predicts 1/2, actual T=0\nc=9/20: witness=1/2, (2*) predicts 1/2, actual T=0\nc=1/2: witness=1/2, (2*) predicts 1/2, actual T=0\nc=11/20: witness=21/40, (2*) predicts 0, actual T=21/40\nc=3/5: witness=11/20, (2*) predicts 0, actual T=11/20\nc=13/20: witness=23/40, (2*) predicts 0, actual T=23/40\nc=7/10: witness=3/5, (2*) predicts 0, actual T=3/5\nc=3/4: witness=5/8, (2*) predicts 0, actual T=5/8\nc=4/5: witness=13/20, (2*) predicts 0, actual T=13/20\nc=17/20: witness=27/40, (2*) predicts 0, actual T=27/40\nc=9/10: witness=7/10, (2*) predicts 0, actual T=7/10\nc=19/20: witness=29/40, (2*) predicts 0, actual T=29/40\nno c in (0,1) can give case (2*); tested rational c and the two inequality cases above cover all real c: True\nHypothesis holds at x0=3/4, but (1*) fails at (1/4,1/4) and (2*) fails for every c.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\nZERO = Fraction(0)\nONE = Fraction(1)\nHALF = Fraction(1, 2)\n\n\n# Counterexample from the Lean refutation, using the paper's definitions:\n# T(x,y)=0 if 0<x<1, 0<y<1 and (x<=1/2 or y<=1/2), otherwise min{x,y}.\n# F(x,y)=T(x,x*y).\ndef T(x, y):\n    if ZERO < x < ONE and ZERO < y < ONE and (x <= HALF or y <= HALF):\n        return ZERO\n    return min(x, y)\n\n\ndef F(x, y):\n    return T(x, x * y)\n\n\ndef main():\n    ok = True\n\n    grid = sorted(set(\n        [Fraction(i, 12) for i in range(13)] +\n        [Fraction(1, 5), Fraction(2, 5), Fraction(3, 5), Fraction(4, 5),\n         Fraction(1, 3), Fraction(2, 3)]\n    ))\n\n    # Check, exactly on rationals, that T is a t-norm and that\n    # T(lambda*x,lambda*y)=F(lambda,T(x,y)) (general pseudo-homogeneity).\n    for x in grid:\n        if T(x, ONE) != x:\n            ok = False\n            print(\"identity fails at\", x)\n        for y in grid:\n            if not (ZERO <= T(x, y) <= ONE):\n                ok = False\n                print(\"range fails\", x, y)\n            if not (ZERO <= F(x, y) <= ONE):\n                ok = False\n                print(\"F range fails\", x, y)\n            if T(x, y) != T(y, x):\n                ok = False\n                print(\"commutativity fails\", x, y)\n            for z in grid:\n                if y <= z and T(x, y) > T(x, z):\n                    ok = False\n                    print(\"monotonicity fails\", x, y, z)\n                if T(x, T(y, z)) != T(T(x, y), z):\n                    ok = False\n                    print(\"associativity fails\", x, y, z)\n            for lam in grid:\n                if T(lam * x, lam * y) != F(lam, T(x, y)):\n                    ok = False\n                    print(\"pseudo-homogeneity fails\", lam, x, y)\n    print(\"t-norm axioms and T(lam*x,lam*y)=F(lam,T(x,y)) checked exactly on a rational grid:\", ok)\n\n    # Hypothesis at x0=3/4: for every x with 3/4<x<1, x>1/2, so the\n    # exceptional clause in T does not apply and T(x,x)=x.\n    # Hence the right-hand limit as x decreases to 3/4 is 3/4.\n    x0 = Fraction(3, 4)\n    seq_ok = True\n    for n in range(2, 30):\n        x = x0 + Fraction(1, 4 * n)\n        if T(x, x) != x:\n            seq_ok = False\n    print(\"right-limit hypothesis at x0=3/4: T(x,x)=x for sampled x in (3/4,1):\", seq_ok)\n    print(\"T(3/4,3/4) =\", T(x0, x0))\n\n    # Case (1*): T=T_M would require T(1/4,1/4)=min{1/4,1/4}=1/4.\n    t14 = T(Fraction(1, 4), Fraction(1, 4))\n    print(\"(1*) T=T_M would give T(1/4,1/4)=1/4, actual T(1/4,1/4)=\", t14)\n\n    # Case (2*): for a proposed c, predicted(x,y)=0 if (x,y) is in\n    # (0,1)^2 minus [c,1)^2, otherwise min{x,y}. No c works:\n    # if c<=1/2, witness (1/2,1/2) is in [c,1)^2, so prediction is 1/2,\n    # but actual T(1/2,1/2)=0.\n    # If 1/2<c<1, witness a=(1/2+c)/2 satisfies 1/2<a<c<1, so prediction\n    # is 0, but actual T(a,a)=a.\n    # The same two inequality arguments cover every real c; the code\n    # instantiates them for rational c.\n    def predicted_2star(x, y, c):\n        inside = (ZERO < x < ONE and ZERO < y < ONE)\n        in_square = (c <= x < ONE and c <= y < ONE)\n        if inside and not in_square:\n            return ZERO\n        return min(x, y)\n\n    def witness_for_c(c):\n        if c <= HALF:\n            w = HALF\n            return w, predicted_2star(w, w, c), T(w, w)\n        a = (HALF + c) / 2\n        return a, predicted_2star(a, a, c), T(a, a)\n\n    c_ok = True\n    for i in range(1, 20):\n        c = Fraction(i, 20)\n        w, pred, actual = witness_for_c(c)\n        if pred == actual:\n            c_ok = False\n            print(\"c not refuted\", c)\n        print(f\"c={c}: witness={w}, (2*) predicts {pred}, actual T={actual}\")\n    print(\"no c in (0,1) can give case (2*); tested rational c and the two inequality cases above cover all real c:\", c_ok)\n\n    confirmed = ok and seq_ok and (t14 == ZERO) and c_ok\n    print(\"Hypothesis holds at x0=3/4, but (1*) fails at (1/4,1/4) and (2*) fails for every c.\")\n    print(\"CONFIRMED\" if confirmed else \"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-12T18:47:28Z",
+    "passed": true,
+    "publish_at": "2026-12-12T18:47:28Z"
    }
   },
   "A2587.claim_7": {
@@ -76603,9 +76743,37 @@
     }
    },
    "frozen_at": "2026-12-12T16:44:40Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "In the Example following Theorem th-css, the five listed rows agree with the generating formula using residue indices n=0,1,2,3,4, although the paper labels them f_1 through f_5. The formalisation instead compares row k with cssSeqExample (k+1), introducing an off-by-one shift; for example, at i=5 the first listed entry is 1, matching n=0 rather than n=1. Correcting this index restores the intended example, whose generated sequence set is independently verified to be a (5,25)-CSS."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem th-css defines f_n for n=0,...,q-1, but the Example labels the five printed rows f_1,...,f_5; the rows match the generated sequences with an off-by-one index shift (row labelled f_1 is n=0), so a reindexing fixes the statement. The listed rows still form a (5,25)-CSS as the Example asserts, and the Example is only an illustration of Theorem th-css. Later results such as Theorem th-zccs invoke th-css in its general form, not this labelled equality, so no subsequent argument depends on the false labelling."
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "q=5, m=2, pi(1)=2, pi(2)=1, c0=0, alpha=1\nInstance: printed f_1 at i=5, so x1=0, x2=1\ncross term x_{pi(1)}*x_{pi(2)} mod 5 = 0\nunivariate sum mod 5 = 1, hence f(i) mod 5 = 1\nn*x_{pi(1)} = 1*1 = 1\ngenerated f_1[5] = (1 + 1) mod 5 = 2\nlisted    f_1[5] = 1\nThey differ: generated = 2, listed = 1.\nCONFIRMED\n",
+     "script": "# Independent check of the Example after Theorem th-css in arXiv:2105.10147v1.\n# Paper definitions (1-based indices):\n#   q = 5, m = 2, alpha = 1, pi(1) = 2, pi(2) = 1, c0 = 0\n#   f(x)  = alpha * x_{pi(1)} x_{pi(2)}\n#           + sum_{l=1}^{q-1} sum_{k=1}^{m} c_{l,k} x_k^l + c0\n#   f_n(x) = f(x) + n * x_{pi(1)}\n# For an integer i, x1 = i mod 5 and x2 = (i // 5) mod 5.\n# All arithmetic is exact integer arithmetic modulo 5.\n\nq = 5\nm = 2\nalpha = 1\nc0 = 0\n\n# pi in the paper's 1-based notation: pi(1)=2, pi(2)=1.\npi = {1: 2, 2: 1}\n\n# c_{l,k} for l=1..4, k=1..2:\n# (c_{1,1}, c_{1,2})=(1,3), (c_{2,1}, c_{2,2})=(2,4),\n# (c_{3,1}, c_{3,2})=(1,1), (c_{4,1}, c_{4,2})=(0,3).\nc = {\n    1: {1: 1, 2: 3},\n    2: {1: 2, 2: 4},\n    3: {1: 1, 2: 1},\n    4: {1: 0, 2: 3},\n}\n\n# Rows f_1, ..., f_5 exactly as printed in the Example.\nlisted = [\n    [0,4,3,3,0, 1,1,1,2,0, 3,4,0,2,1, 4,1,3,1,1, 2,0,3,2,3],\n    [0,4,3,3,0, 2,2,2,3,1, 0,1,2,4,3, 2,4,1,4,4, 1,4,2,1,2],\n    [0,4,3,3,0, 3,3,3,4,2, 2,3,4,1,0, 0,2,4,2,2, 0,3,1,0,1],\n    [0,4,3,3,0, 4,4,4,0,3, 4,0,1,3,2, 3,0,2,0,0, 4,2,0,4,0],\n    [0,4,3,3,0, 0,0,0,1,4, 1,2,3,0,4, 1,3,0,3,3, 3,1,4,3,4],\n]\n\n\ndef variables(i):\n    \"\"\"Return (x1, x2) for index i, using 1-based positions in a dict.\"\"\"\n    return {1: i % q, 2: (i // q) % q}\n\n\ndef base_value(i):\n    x = variables(i)\n    cross = alpha * x[pi[1]] * x[pi[2]]\n    uni = 0\n    for l in range(1, q):\n        for k in range(1, m + 1):\n            uni += c[l][k] * (x[k] ** l)\n    return (cross + uni + c0) % q, cross % q, uni % q\n\n\ndef generated(n, i):\n    x = variables(i)\n    base, _, _ = base_value(i)\n    return (base + n * x[pi[1]]) % q\n\n\n# Instance used in the Lean refutation of listed = generated:\n# row k = 0 (printed f_1), position i = 5.\nk = 0\ni = 5\nn = k + 1  # printed f_1 means n = 1 in f_n = f + n*x_{pi(1)}\n\nx = variables(i)\nbase, cross_mod, uni_mod = base_value(i)\nlisted_value = listed[k][i]\ngenerated_value = generated(n, i)\n\nprint(f\"q=5, m=2, pi(1)=2, pi(2)=1, c0=0, alpha=1\")\nprint(f\"Instance: printed f_{n} at i={i}, so x1={x[1]}, x2={x[2]}\")\nprint(f\"cross term x_{{pi(1)}}*x_{{pi(2)}} mod 5 = {cross_mod}\")\nprint(f\"univariate sum mod 5 = {uni_mod}, hence f(i) mod 5 = {base}\")\nprint(f\"n*x_{{pi(1)}} = {n}*{x[pi[1]]} = {n * x[pi[1]]}\")\nprint(f\"generated f_{n}[{i}] = ({base} + {n * x[pi[1]]}) mod 5 = {generated_value}\")\nprint(f\"listed    f_{n}[{i}] = {listed_value}\")\nprint(f\"They differ: generated = {generated_value}, listed = {listed_value}.\")\n\nif generated_value != listed_value:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T18:47:28Z",
+    "passed": true,
+    "publish_at": "2026-12-12T18:47:28Z"
    }
   },
   "A2602.claim_8": {

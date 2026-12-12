@@ -3598,5 +3598,50 @@
   "total": 1000,
   "currency": "CNY",
   "cost": 29.3926
+ },
+ {
+  "at": "2026-12-12T18:47:28Z",
+  "lane": "fast",
+  "seconds": 486,
+  "limits": {
+   "review": 10,
+   "misformal": 5,
+   "main": 30,
+   "cover": 30,
+   "hunt": 40,
+   "second": 20,
+   "proved": 10,
+   "differ": 3,
+   "judge": 10,
+   "screen": 30
+  },
+  "timings": [
+   {
+    "kind": "judge",
+    "n": 6,
+    "seconds": 486
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 6,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "step": 6,
+   "free": 13
+  },
+  "used": 970.3171,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.5003
  }
 ]
