@@ -21679,7 +21679,11 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   },
   "A2693": {
    "id": "A2693",
@@ -81139,7 +81143,7 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 2
+   "judge_tries": 3
   },
   "A2675.claim_2": {
    "id": "A2675.claim_2",

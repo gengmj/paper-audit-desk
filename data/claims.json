@@ -3339,14 +3339,12 @@
   "at": "2026-12-10T09:52:26Z"
  },
  "1507.02137": {
-  "status": "done",
-  "auditors": [
-   "ZXHYCZX",
-   "ff66ccff"
-  ],
-  "user": "ZXHYCZX",
-  "at": "2026-12-10T10:39:59Z",
-  "leads": [
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-12T22:15:34Z",
+  "issue": 2696,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "Lemma (lemmaF), lines 282-284; proof sentence lines 303-311",
     "severity": "笔误"
