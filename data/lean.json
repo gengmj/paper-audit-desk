@@ -21852,7 +21852,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -21889,7 +21889,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   }
@@ -23996,7 +23996,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -67649,7 +67649,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -77856,9 +77856,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "模型出错：空回复"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -78068,11 +78068,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2601s9.lean:29:14: Function expected at",
-     "error: Sub/S2601s9.lean:105:8: Type mismatch: After simplification, term",
-     "error: Sub/S2601s9.lean:196:16: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -78128,6 +78126,12 @@
    "frozen_at": "2026-12-12T16:39:31Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "模型出错：空回复"
+    ]
    }
   },
   "A2601.claim_11": {
@@ -79934,6 +79938,14 @@
    "frozen_at": "2026-12-12T18:54:51Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2657s1.lean:25:15: Unknown constant `Set.ncard_coe_Finset`",
+     "error: Sub/S2657s1.lean:40:15: Unknown constant `Set.ncard_coe_Finset`",
+     "error: build failed"
+    ]
    }
   },
   "A2660.claim_1": {
@@ -80177,6 +80189,14 @@
    "frozen_at": "2026-12-12T19:11:39Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2660s4.lean:175:28: Application type mismatch: The argument",
+     "error: Sub/S2660s4.lean:179:57: Application type mismatch: The argument",
+     "error: Sub/S2660s4.lean:228:8: unsolved goals"
+    ]
    }
   },
   "A2660.claim_5": {
@@ -80597,6 +80617,14 @@
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2668s1.lean:58:6: Type mismatch",
+     "error: Sub/S2668s1.lean:60:6: Type mismatch",
+     "error: Sub/S2668s1.lean:66:27: Application type mismatch: The argument"
+    ]
    }
   },
   "A2670.claim_1": {
@@ -80977,11 +81005,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2670s7.lean:18:33: Application type mismatch: The argument",
-     "error: Sub/S2670s7.lean:129:70: unsolved goals",
-     "error: Sub/S2670s7.lean:144:4: Type mismatch"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -81419,6 +81445,14 @@
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2675s3.lean:19:47: Application type mismatch: The argument",
+     "error: Sub/S2675s3.lean:26:4: Type mismatch",
+     "error: build failed"
+    ]
    }
   },
   "A2675.claim_4": {
@@ -81837,6 +81871,14 @@
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2676s3.lean:114:38: Function expected at",
+     "error: Sub/S2676s3.lean:293:56: Unknown identifier `R`",
+     "error: Sub/S2676s3.lean:294:30: Unknown identifier `R`"
+    ]
    }
   },
   "A2676.claim_4": {
@@ -81931,10 +81973,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2676s5.lean:9:8: (kernel) invalid declaration, it uses unsafe declaration 'unsafeCast'",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -82185,10 +82226,16 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s10.lean:38:51: unsolved goals",
+     "error: Sub/S2678s10.lean:70:15: Tactic `rcases` failed: `x✝ : p.roots = 0 → False` is not an inductive datatype",
+     "error: Sub/S2678s10.lean:110:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2678.claim_11": {
@@ -82248,11 +82295,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s11.lean:14:4: unsolved goals",
-     "error: Sub/S2678s11.lean:29:8: `simp` made no progress",
-     "error: Sub/S2678s11.lean:49:14: Type mismatch: After simplification, term"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -82726,9 +82771,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s16.lean:90:6: Type mismatch: After simplification, term",
+     "error: Sub/S2678s16.lean:112:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "error: Sub/S2678s16.lean:143:2: Type mismatch: After simplification, term"
     ]
    }
   },
@@ -82854,11 +82901,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s18.lean:88:21: Type mismatch: After simplification, term",
-     "error: Sub/S2678s18.lean:100:10: Tactic `simp` failed with a nested error:",
-     "error: Sub/S2678s18.lean:113:6: Tactic `simp` failed with a nested error:"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -82980,9 +83025,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s21.lean:63:4: Type mismatch: After simplification, term",
+     "error: Sub/S2678s21.lean:94:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "Full error:"
     ]
    }
   },
@@ -83081,11 +83128,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s23.lean:44:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-     "Full error:",
-     "error: Sub/S2678s23.lean:71:66: unsolved goals"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -83408,9 +83453,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s30.lean:20:20: unsolved goals",
+     "error: Sub/S2678s30.lean:22:8: failed to synthesize instance of type class",
+     "error: Sub/S2678s30.lean:22:17: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
     ]
    }
   },
@@ -83471,11 +83518,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s31.lean:25:42: Application type mismatch: The argument",
-     "error: Sub/S2678s31.lean:39:35: Application type mismatch: The argument",
-     "error: Sub/S2678s31.lean:58:24: Unknown constant `MvPolynomial.pderiv_add`"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -83533,10 +83578,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s32.lean:11:2: unsolved goals",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -83655,11 +83699,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2678s34.lean:160:35: unexpected identifier; expected ':='",
-     "error: Sub/S2678s34.lean:160:8: Unknown identifier `apply`",
-     "error: Sub/S2678s34.lean:160:8: invalid 'calc' step, left-hand side is"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
