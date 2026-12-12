@@ -1141,6 +1141,21 @@
   "source": "desk"
  },
  {
+  "user": "lizaixi01",
+  "kind": "audit",
+  "paper": "1909.06982",
+  "ref": "A2669",
+  "mult": 4.7,
+  "points": 94,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
+ },
+ {
   "user": "wzhyhxn",
   "kind": "problem",
   "paper": "2408.17272",
@@ -1160,11 +1175,11 @@
  },
  {
   "user": "wzhyhxn",
-  "kind": "problem_misprint",
+  "kind": "problem",
   "paper": "2503.19621",
-  "ref": "A1640.claim_1",
+  "ref": "A1640.claim_8",
   "mult": 1.0,
-  "points": 5,
+  "points": 30,
   "source": "desk"
  },
  {
@@ -1830,6 +1845,21 @@
    "harness": "deepseek-harness",
    "harness_version": "unknown",
    "effort": "max"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "1107.1219",
+  "ref": "A2660.claim_5",
+  "mult": 4.2,
+  "points": 126,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
   },
   "source": "desk"
  }

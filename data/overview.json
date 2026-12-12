@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 04:01",
+ "updated": "2026-12-13 04:20",
  "audited": [
   "0709.1663",
   "1001.1311",
@@ -248,6 +248,10 @@
  "confirmed_claims": 128,
  "found": [
   {
+   "paper": "1107.1219",
+   "stage": "pending"
+  },
+  {
    "paper": "1201.5088",
    "stage": "published"
   },
@@ -280,10 +284,14 @@
    "stage": "published"
   },
   {
+   "paper": "2503.19621",
+   "stage": "pending"
+  },
+  {
    "paper": "2507.06655",
    "stage": "published"
   }
  ],
- "misprints": 52,
+ "misprints": 51,
  "open_tasks": 2264
 }

@@ -20731,6 +20731,44 @@
    "package": true,
    "ai_review": {
     "tries": 1
+   },
+   "ai_cover": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Proposition 3.1",
+     "Theorem 3.2",
+     "Corollary 3.3",
+     "Corollary 4.1",
+     "Lemma A1",
+     "Lemma A2",
+     "Lemma A3",
+     "Lemma A4",
+     "Lemma A5",
+     "Lemma A6",
+     "Lemma A7",
+     "Lemma A8",
+     "Lemma A9",
+     "Lemma A10"
+    ],
+    "missing": [
+     "Proposition 3.1",
+     "Theorem 3.2",
+     "Corollary 3.3",
+     "Corollary 4.1",
+     "Lemma A1",
+     "Lemma A2",
+     "Lemma A4",
+     "Lemma A5",
+     "Lemma A6",
+     "Lemma A7",
+     "Lemma A8",
+     "Lemma A9",
+     "Lemma A10"
+    ],
+    "main": "Theorem 3.2",
+    "at": "2026-12-12T20:20:45Z"
    }
   },
   "A2670": {
@@ -20786,6 +20824,9 @@
    },
    "package": true,
    "ai_review": {
+    "tries": 1
+   },
+   "ai_cover": {
     "tries": 1
    }
   },
@@ -21139,6 +21180,126 @@
     "main": "Theorem 1.4",
     "at": "2026-12-12T19:59:01Z"
    }
+  },
+  "A2660s2": {
+   "id": "A2660s2",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "issue": 2660,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2660.claim_2"
+  },
+  "A2660s5": {
+   "id": "A2660s5",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "issue": 2660,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2660.claim_5"
+  },
+  "A2670s1": {
+   "id": "A2670s1",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "issue": 2670,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2670.claim_1"
+  },
+  "A2670s2": {
+   "id": "A2670s2",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "issue": 2670,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2670.claim_2"
+  },
+  "A2670s5": {
+   "id": "A2670s5",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "issue": 2670,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2670.claim_5"
+  },
+  "A2670s6": {
+   "id": "A2670s6",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "issue": 2670,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2670.claim_6"
+  },
+  "A2670s7": {
+   "id": "A2670s7",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "issue": 2670,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2670.claim_7"
+  },
+  "A2669s1": {
+   "id": "A2669s1",
+   "paper": "1909.06982",
+   "user": "desk-ai",
+   "issue": 2669,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2669.claim_1"
+  },
+  "A2660s1": {
+   "id": "A2660s1",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "issue": 2660,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2660.claim_1"
+  },
+  "A2660s3": {
+   "id": "A2660s3",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "issue": 2660,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2660.claim_3"
+  },
+  "A2660s4": {
+   "id": "A2660s4",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "issue": 2660,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2660.claim_4"
+  },
+  "A2657s1": {
+   "id": "A2657s1",
+   "paper": "1103.2926",
+   "user": "desk-ai",
+   "issue": 2657,
+   "at": "2026-12-12T20:20:45Z",
+   "version": "v6",
+   "skipped": [],
+   "second_of": "A2657.claim_1"
   }
  },
  "claims": {
@@ -23171,7 +23332,14 @@
      "at": "2026-12-10T15:04:40Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A1640s8.claim_1",
+     "user": "desk-ai",
+     "issue": 1640,
+     "module": "Sub.S1640s8"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -23188,13 +23356,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
-    "errors": [
-     "error: Sub/S1640s8.lean:21:49: Function expected at",
-     "error: Sub/S1640s8.lean:31:8: unsolved goals",
-     "error: Sub/S1640s8.lean:33:39: Application type mismatch: The argument"
-    ]
-   }
+    "tries": 3,
+    "errors": []
+   },
+   "judge_tries": 1
   },
   "A1640.claim_9": {
    "id": "A1640.claim_9",
@@ -23231,11 +23396,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S1640s9.lean:206:12: Unknown identifier `IsAntisymm`",
-     "error: Sub/S1640s9.lean:207:12: Unknown identifier `IsTotal`",
-     "error: Sub/S1640s9.lean:204:30: unsolved goals"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -56427,7 +56590,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A1640.claim_8",
+     "user": "desk-ai",
+     "issue": 1640,
+     "module": "Sub.S1640s8"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -65805,12 +65975,15 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "error: Sub/S2568s1.lean:15:15: Type mismatch",
-     "error: Sub/S2568s1.lean:13:71: unsolved goals",
-     "error: Sub/S2568s1.lean:11:39: unsolved goals"
+     "error: Sub/S2568s1.lean:25:65: unsolved goals",
+     "error: build failed"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2568.claim_13": {
@@ -66111,12 +66284,15 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "error: Sub/S2568s15.lean:12:56: Application type mismatch: The argument",
-     "error: Sub/S2568s15.lean:14:60: Application type mismatch: The argument",
-     "error: Sub/S2568s15.lean:15:15: Application type mismatch: The argument"
+     "error: Sub/S2568s15.lean:33:83: unsolved goals",
+     "error: build failed"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2568.claim_7": {
@@ -66489,12 +66665,15 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "error: Sub/S2568s22.lean:25:6: unsolved goals",
-     "error: Sub/S2568s22.lean:28:6: unsolved goals",
+     "error: Sub/S2568s22.lean:23:59: unsolved goals",
      "error: build failed"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2568.claim_23": {
@@ -66864,11 +67043,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2568s29.lean:18:26: unsolved goals",
-     "error: Sub/S2568s29.lean:9:68: unsolved goals",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -77923,7 +78100,14 @@
      "at": "2026-12-12T16:44:40Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2602s11.claim_1",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s11"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -77958,11 +78142,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
-    "errors": [
-     "error: Sub/S2602s11.lean:26:64: unsolved goals",
-     "error: build failed"
-    ]
+    "tries": 2,
+    "errors": []
    }
   },
   "A2602.claim_13": {
@@ -78953,7 +79134,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2602.claim_11",
+     "user": "desk-ai",
+     "issue": 2602,
+     "module": "Sub.S2602s11"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -79139,7 +79327,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T18:54:51Z"
+   "frozen_at": "2026-12-12T18:54:51Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2660.claim_1": {
    "id": "A2660.claim_1",
@@ -79160,7 +79351,14 @@
      "at": "2026-12-12T19:11:39Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2660s1.claim_1",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s1"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -79190,7 +79388,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:11:39Z"
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2660.claim_2": {
    "id": "A2660.claim_2",
@@ -79242,7 +79443,10 @@
     }
    },
    "frozen_at": "2026-12-12T19:11:39Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2660.claim_3": {
    "id": "A2660.claim_3",
@@ -79263,7 +79467,14 @@
      "at": "2026-12-12T19:11:39Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2660s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -79293,7 +79504,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:11:39Z"
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2660.claim_4": {
    "id": "A2660.claim_4",
@@ -79344,7 +79558,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:11:39Z"
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2660.claim_5": {
    "id": "A2660.claim_5",
@@ -79365,7 +79582,14 @@
      "at": "2026-12-12T19:11:39Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2660s5.claim_1",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s5"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -79396,7 +79620,11 @@
     }
    },
    "frozen_at": "2026-12-12T19:11:39Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   },
+   "judge_tries": 1
   },
   "A2660.claim_6": {
    "id": "A2660.claim_6",
@@ -79459,7 +79687,12 @@
    "reports": [],
    "result": null,
    "open": "证明依赖外部长文结果 Strong Absorbing Lemma（Lemma 4.1，引自 Han-Person-Schacht 2009）与 Frankl-Rodl 近完美匹配定理（Lemma 4.2，引自 Frankl-Rodl 1985），以及 Claim 4.1 中使用 Janson 不等式的两轮随机化构造，这些超图吸收与 nibble 机器在 Mathlib v4.36.0 中均缺失；已核验下界构造 H_0 与 H_1(n/k) 以及 k=2, d=1 等小情形，未见反例。",
-   "frozen_at": "2026-12-12T19:11:39Z"
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2660.claim_8": {
    "id": "A2660.claim_8",
@@ -79484,7 +79717,12 @@
    "reports": [],
    "result": null,
    "open": "由 Theorem 1.1 与 Theorem 1.2（d >= 1 情形）推出，从而同时依赖外部结果 Samuels 定理（Lemma 2.1，l = 3, 4）、Strong Absorbing Lemma（Lemma 4.1）与 Frankl-Rodl 定理（Lemma 4.2），Mathlib v4.36.0 缺少这些前置定理；已逐项验算五个常数 1-(3/4)^3=37/64、max(1-(4/5)^3,1/2)=1/2、1-(4/5)^4=369/625、1-(5/6)^4=671/1296、max(1-(6/7)^4,1/2)=1/2 均无误。",
-   "frozen_at": "2026-12-12T19:11:39Z"
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2665.claim_1": {
    "id": "A2665.claim_1",
@@ -79737,7 +79975,13 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:25:00Z"
+   "frozen_at": "2026-12-12T19:25:00Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2670.claim_1": {
    "id": "A2670.claim_1",
@@ -79758,7 +80002,14 @@
      "at": "2026-12-12T19:28:20Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2670s1.claim_1",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s1"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -79788,7 +80039,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:28:20Z"
+   "frozen_at": "2026-12-12T19:28:20Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2670.claim_2": {
    "id": "A2670.claim_2",
@@ -79839,7 +80093,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:28:20Z"
+   "frozen_at": "2026-12-12T19:28:20Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2670.claim_3": {
    "id": "A2670.claim_3",
@@ -79936,7 +80193,14 @@
      "at": "2026-12-12T19:28:20Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2670s5.claim_1",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s5"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -79966,7 +80230,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:28:20Z"
+   "frozen_at": "2026-12-12T19:28:20Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2670.claim_6": {
    "id": "A2670.claim_6",
@@ -79987,7 +80254,14 @@
      "at": "2026-12-12T19:28:20Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2670s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -80017,7 +80291,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:28:20Z"
+   "frozen_at": "2026-12-12T19:28:20Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2670.claim_7": {
    "id": "A2670.claim_7",
@@ -80068,7 +80345,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:28:20Z"
+   "frozen_at": "2026-12-12T19:28:20Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2670.claim_8": {
    "id": "A2670.claim_8",
@@ -80165,7 +80445,14 @@
      "at": "2026-12-12T19:31:54Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2669s1.claim_1",
+     "user": "desk-ai",
+     "issue": 2669,
+     "module": "Sub.S2669s1"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -80195,7 +80482,10 @@
      "effort": "xhigh"
     }
    },
-   "frozen_at": "2026-12-12T19:31:54Z"
+   "frozen_at": "2026-12-12T19:31:54Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2601s10.claim_1": {
    "id": "A2601s10.claim_1",
@@ -82432,6 +82722,223 @@
    "result": null,
    "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
    "frozen_at": "2026-12-12T19:59:01Z"
+  },
+  "A2660s2.claim_1": {
+   "id": "A2660s2.claim_1",
+   "form": "A2660s2",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "label": "Theorem 1.2",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2660s5.claim_1": {
+   "id": "A2660s5.claim_1",
+   "form": "A2660s5",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "label": "Section 5, lines 954-956",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2660.claim_5",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s5"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2670s1.claim_1": {
+   "id": "A2670s1.claim_1",
+   "form": "A2670s1",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "label": "Section III.C Step 1 (X-subproblem equivalence)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2670.claim_1",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s1"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2670s2.claim_1": {
+   "id": "A2670s2.claim_1",
+   "form": "A2670s2",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "label": "Section III.C Step 2 (Z-subproblem optimality linear system)",
+   "original": "\\mathcal{Z}^{(k+1)}=\\mathop{\\argmin}_{\\mathcal{Z}} \\langle \\Gamma_2^{(k)},\\mathcal{X}^{(k+1)}-\\mathcal{Z} \\rangle +\\langle \\Gamma_3^{(k)}, {D_w}(\\mathcal{Z})- \\mathcal{F}^{(k)} \\rangle+ \\frac{\\mu}{2}\\left(\\Vert\\mathcal{X}^{(k+1)}-\\mathcal{Z}\\Vert^2_F+\\Vert{D_w}(\\mathcal{Z})-\\mathcal{F}^{(k)}\\Vert^2_F\\right). Thus, optimizing this problem can be treated as solving the following linear system: $(\\mu\\mathbf{I}+\\mu{D^*_w}{D_w})\\mathcal{Z} = \\mu \\mathcal{X}^{(k+1)}+\\mu{D^*_w}(\\mathcal{F}^{(k)})+\\Gamma_2^{(k)}-{D^*_w}(\\Gamma_{3}^{(k)}),$ where ${D^*_w}$ indicates the adjoint operator of $D_w$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2670s5.claim_1": {
+   "id": "A2670s5.claim_1",
+   "form": "A2670s5",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "label": "Section III.C Step 4 (S-subproblem completing-the-square equivalence)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2670.claim_5",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s5"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2670s6.claim_1": {
+   "id": "A2670s6.claim_1",
+   "form": "A2670s6",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "label": "Section III.C Step 5 (N-subproblem completing-the-square equivalence and unique minimizer)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2670.claim_6",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s6"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2670s7.claim_1": {
+   "id": "A2670s7.claim_1",
+   "form": "A2670s7",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "label": "Section III.D (Approximate model X-subproblem equivalence)",
+   "original": "$\\mathop{\\min}_{\\mathbf{U}_{i}^{T}\\mathbf{U}_{i}=\\mathbf{I}}\\mu\\Big\\Vert\\mathcal{C}\\times_1 \\mathbf{U}_1\\times_2\\mathbf{U}_2\\times_3\\mathbf{U}_3-\\frac{1}{2} \\Big(\\mathcal{Y}-\\mathcal{S}^{(k)}+\\mathcal{Z}^{(k)} +(\\Gamma_1^{(k)}-\\Gamma_2^{(k)})/\\mu\\Big)\\Big\\Vert^2_F.$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2669s1.claim_1": {
+   "id": "A2669s1.claim_1",
+   "form": "A2669s1",
+   "paper": "1909.06982",
+   "user": "desk-ai",
+   "label": "Theorem 2.1",
+   "original": "For $\\mathbf{\\mathcal{A}}\\in \\mathbb{R}^{n_{1}\\times n_2\\times n_{3}}$, the t-SVD of $\\mathbf{\\mathcal{A}}$ is given by $\\mathbf{\\mathcal{A}}=\\mathbf{\\mathcal{U}}*\\mathbf{\\mathcal{S}}*\\mathbf{\\mathcal{V}}^\\text{\\rm H}$ where $\\mathbf{\\mathcal{U}}\\in \\mathbb{R}^{n_{1}\\times n_1\\times n_{3}}$ and $\\mathbf{\\mathcal{V}}\\in \\mathbb{R}^{n_{2}\\times n_2\\times n_{3}}$ are orthogonal tensors, and $\\mathbf{\\mathcal{S}}\\in \\mathbb{R}^{n_{1}\\times n_2\\times n_{3}}$ is an f-diagonal tensor.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2669.claim_1",
+     "user": "desk-ai",
+     "issue": 2669,
+     "module": "Sub.S2669s1"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2660s1.claim_1": {
+   "id": "A2660s1.claim_1",
+   "form": "A2660s1",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "label": "Proposition 1.1",
+   "original": "For all $k\\ge3$, $1\\le d\\le k-1$, and $n\\ge k$, $$ f_d(k,n)\\le f_0^{n/k}(k-d,n-d).$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2660.claim_1",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s1"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2660s3.claim_1": {
+   "id": "A2660s3.claim_1",
+   "form": "A2660s3",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "label": "Proposition 2.1",
+   "original": "For every integer $l \\geq 2$ and every  real number $x$ satisfying $0 < x \\leq \\frac{1}{l+1}$, if $\\mu_1=\\mu_2= \\ldots =\\mu_l=x$ then $$\\min_{t=0,\\dots,l-1} Q_t(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=Q_0(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=(1-x)^l.$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2660.claim_3",
+     "user": "desk-ai",
+     "issue": 2660,
+     "module": "Sub.S2660s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2660s4.claim_1": {
+   "id": "A2660s4.claim_1",
+   "form": "A2660s4",
+   "paper": "1107.1219",
+   "user": "desk-ai",
+   "label": "Theorem 2.1",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2657s1.claim_1": {
+   "id": "A2657s1.claim_1",
+   "form": "A2657s1",
+   "paper": "1103.2926",
+   "user": "desk-ai",
+   "label": "Lemma 5.3",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }

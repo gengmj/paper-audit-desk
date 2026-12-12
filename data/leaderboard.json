@@ -60,6 +60,27 @@
   }
  },
  {
+  "user": "lizaixi01",
+  "points": 230,
+  "clue_points": 10,
+  "lean_points": 230,
+  "early_points": 792,
+  "reviewed": 1,
+  "pending": 0,
+  "recommended": 0,
+  "lean": {
+   "audit": 1,
+   "problem_misprint": 2,
+   "problem": 1
+  },
+  "sev": {
+   "实质性": 1,
+   "轻微": 0,
+   "笔误": 0,
+   "无确认": 0
+  }
+ },
+ {
   "user": "zhangsan706",
   "points": 200,
   "clue_points": 554,
@@ -121,38 +142,18 @@
  },
  {
   "user": "wzhyhxn",
-  "points": 35,
+  "points": 60,
   "clue_points": 0,
-  "lean_points": 35,
+  "lean_points": 60,
   "early_points": 0,
   "reviewed": 0,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "problem": 1,
-   "problem_misprint": 1
+   "problem": 2
   },
   "sev": {
    "实质性": 0,
-   "轻微": 0,
-   "笔误": 0,
-   "无确认": 0
-  }
- },
- {
-  "user": "lizaixi01",
-  "points": 10,
-  "clue_points": 10,
-  "lean_points": 10,
-  "early_points": 792,
-  "reviewed": 1,
-  "pending": 0,
-  "recommended": 0,
-  "lean": {
-   "problem_misprint": 2
-  },
-  "sev": {
-   "实质性": 1,
    "轻微": 0,
    "笔误": 0,
    "无确认": 0
