@@ -36416,7 +36416,20 @@
     }
    ],
    "equiv": [],
-   "reports": [],
+   "reports": [
+    {
+     "user": "ff66ccff",
+     "issue": 2682,
+     "at": "2026-12-12T19:56:57Z",
+     "status": "open",
+     "agent": {
+      "model": "muse-ember-1.1",
+      "harness": "deepseek-harness",
+      "harness_version": "unknown",
+      "effort": "max"
+     }
+    }
+   ],
    "result": null,
    "frozen_at": "2026-12-11T06:12:34Z",
    "ai_hunt": {
