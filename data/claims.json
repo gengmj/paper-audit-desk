@@ -2739,14 +2739,12 @@
   "at": "2026-12-10T07:42:46Z"
  },
  "1304.6839": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T08:21:43Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:29:27Z",
+  "issue": 2652,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Proposition prop-sph-2 case (iii) (line 994): root in (0,1) claimed H-eigenvalue for odd k",
     "severity": "轻微"
