@@ -1222,6 +1222,15 @@
   "source": "desk"
  },
  {
+  "user": "zhangsan706",
+  "kind": "problem_misprint",
+  "paper": "1010.3231",
+  "ref": "A1682.claim_3",
+  "mult": 3.4,
+  "points": 17,
+  "source": "desk"
+ },
+ {
   "user": "wanghaoyu-hue",
   "kind": "problem_misprint",
   "paper": "1604.05608",
@@ -1770,6 +1779,15 @@
    "effort": "max",
    "model_claimed": "muse-ember-1.1"
   },
+  "source": "desk"
+ },
+ {
+  "user": "wanghaoyu-hue",
+  "kind": "problem_misprint",
+  "paper": "1306.3969",
+  "ref": "A2568.claim_2",
+  "mult": 20,
+  "points": 100,
   "source": "desk"
  }
 ]

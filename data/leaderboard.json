@@ -1,15 +1,15 @@
 [
  {
   "user": "wanghaoyu-hue",
-  "points": 1077,
+  "points": 1177,
   "clue_points": 189,
-  "lean_points": 1077,
+  "lean_points": 1177,
   "early_points": 0,
   "reviewed": 122,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "problem_misprint": 42,
+   "problem_misprint": 43,
    "problem": 5
   },
   "sev": {
@@ -60,16 +60,16 @@
  },
  {
   "user": "zhangsan706",
-  "points": 183,
+  "points": 200,
   "clue_points": 554,
-  "lean_points": 183,
+  "lean_points": 200,
   "early_points": 0,
   "reviewed": 106,
   "pending": 0,
   "recommended": 0,
   "lean": {
    "audit": 1,
-   "problem_misprint": 3,
+   "problem_misprint": 4,
    "main": 1
   },
   "sev": {

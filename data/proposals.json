@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "id": "1006.5440",
+  "title": "Listing All Maximal Cliques in Sparse Graphs in Near-optimal Time",
+  "year": 2010,
+  "field": "cs.DS",
+  "topic": "alg",
+  "abstract": "The degeneracy of an $n$-vertex graph $G$ is the smallest number $d$ such that every subgraph of $G$ contains a vertex of degree at most $d$. We show that there exists a nearly-optimal fixed-parameter tractable algorithm for enumerating all maximal cliques, parametrized by degeneracy. To achieve this result, we modify the classic Bron--Kerbosch algorithm and show that it runs in time $O(dn3^{d/3})$. We also provide matching upper and lower bounds showing that the largest possible number of maximal cliques in an $n$-vertex graph with degeneracy $d$ (when $d$ is a multiple of 3 and $n\\ge d+3$) is $(n-d)3^{d/3}$. Therefore, our algorithm matches the $Θ(d(n-d)3^{d/3})$ worst-case output size of the problem whenever $n-d=Ω(n)$.",
+  "note": "建议审计 Theorem 3（第 8 页）：当 3 整除 d 且 n ≥ d+3 时，退化度恰为 d 的 n 阶简单图的极大团数至多为 (n−d)·3^(d/3)，且有图取等，这一枚举输出规模的精确极值可用 SimpleGraph.IsClique、集合包含极大性和每个非空诱导子图的最小度来表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 2603,
+  "at": "2026-12-12T16:22:53Z",
+  "status": "pending"
+ }
+]

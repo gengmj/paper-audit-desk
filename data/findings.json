@@ -782,6 +782,40 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "1010.3231",
+  "sev": "笔误",
+  "title": "Theorem 2.2 (thm:algebra)",
+  "text": "(X, S) 可控、矩阵 A 与 z z^T 生成全 v×v 实矩阵代数、以及 {A^i z z^T A^j}_{0≤i,j<v} 构成全矩阵空间基三者等价。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A1682.claim_3",
+  "issue": 1682,
+  "at": "2026-12-12T16:19:05Z"
+ },
+ {
+  "paper": "1306.3969",
+  "sev": "笔误",
+  "title": "PDF p. 7, Proposition 3.9, kspreliminaries.tex L207–210, prop:setreal",
+  "text": "任意 n+1 元实稳定多项式及实数 a，固定第一坐标为 a 后，在余下所有虚部为正的输入处不消失。 eval₂ 通过实嵌入求值，Fin.cons 插入 a 按 PDF 第7页 D4 的条件不包括零。Annals 发表版 §3.2 明确包括零，故两例不适用于发表版。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2568.claim_2",
+  "issue": 2568,
+  "at": "2026-12-12T16:19:05Z"
+ },
+ {
   "paper": "1803.09988",
   "sev": "笔误",
   "title": "Example 2",

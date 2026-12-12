@@ -19001,7 +19001,168 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Proposition 2.1",
+     "Proposition 2.2",
+     "Lemma 3.1",
+     "Lemma 3.2",
+     "Theorem 3.3",
+     "Corollary 3.6",
+     "Lemma 4.1",
+     "Lemma 4.2",
+     "Proposition 4.3",
+     "Proposition 4.4",
+     "Proposition 5.1",
+     "Proposition 6.1",
+     "Proposition 6.2",
+     "Corollary 6.3",
+     "Proposition 6.4",
+     "Proposition 6.5",
+     "Proposition 6.6",
+     "Proposition 6.9",
+     "Proposition 6.11",
+     "Proposition 6.12",
+     "Proposition 6.13"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-12T16:13:31Z"
+   }
+  },
+  "A2568s1": {
+   "id": "A2568s1",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_1"
+  },
+  "A2568s2": {
+   "id": "A2568s2",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_2"
+  },
+  "A2568s15": {
+   "id": "A2568s15",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_15"
+  },
+  "A2568s22": {
+   "id": "A2568s22",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_22"
+  },
+  "A2568s27": {
+   "id": "A2568s27",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_27"
+  },
+  "A2568s29": {
+   "id": "A2568s29",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_29"
+  },
+  "A2580s10": {
+   "id": "A2580s10",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_10"
+  },
+  "A2580s13": {
+   "id": "A2580s13",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_13"
+  },
+  "A2580s14": {
+   "id": "A2580s14",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_14"
+  },
+  "A2580s3": {
+   "id": "A2580s3",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_3"
+  },
+  "A2580s7": {
+   "id": "A2580s7",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_7"
+  },
+  "A2580s16": {
+   "id": "A2580s16",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_16"
+  },
+  "A2580s17": {
+   "id": "A2580s17",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-12T16:14:26Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_17"
   }
  },
  "claims": {
@@ -20770,11 +20931,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S1640s1.lean:27:30: Application type mismatch: The argument",
-     "error: Sub/S1640s1.lean:69:25: failed to synthesize instance of type class",
-     "error: Sub/S1640s1.lean:70:17: failed to synthesize instance of type class"
+     "error: Sub/S1640s1.lean:40:39: Type mismatch",
+     "error: Sub/S1640s1.lean:43:78: unsolved goals",
+     "error: Sub/S1640s1.lean:54:29: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)"
     ]
    }
   },
@@ -24163,7 +24324,14 @@
      "at": "2026-12-11T17:08:25Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A1682s3.claim_1",
+     "user": "desk-ai",
+     "issue": 1682,
+     "module": "Sub.S1682s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -24176,17 +24344,41 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
-    "errors": [
-     "error: Sub/S1682s3.lean:36:34: Unknown constant `Matrix.permutation`",
-     "error: Sub/S1682s3.lean:38:28: Unknown constant `Matrix.permutation`",
-     "error: Sub/S1682s3.lean:36:58: unsolved goals"
-    ]
+    "tries": 3,
+    "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 2.2’s proof establishes the intended equivalence for nonzero characteristic vectors, but omits the degenerate zero-vector case. The Lean counterexample is the one-vertex empty graph with S = ∅: A = 0 and zzᵀ = 0, so their unital generated algebra is already all 1×1 matrices, while the walk matrix is zero and the pair is not controllable. Thus the printed statement needs a nondegeneracy condition such as n ≥ 2 or z ≠ 0, rather than a substantive change to the theorem."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 2.2's proof overlooks pure scalar/polynomial terms in A when reducing words in A and zz^T to A^r zz^T A^s, which matters in the degenerate 1-vertex empty-S case: z=0, W=0 is not controllable, yet the generated algebra contains scalars and is all 1x1 matrices. For v>1 the dimension bound can be repaired ((v-1)^2+v < v^2), so the intended equivalence holds apart from this missing case. The paper never cites thm:algebra later, so no later argument depends on the false 1x1 instance."
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "v=1, A=[[Fraction(0, 1)]], z=[Fraction(0, 1)], zz^T=[[Fraction(0, 1)]]\n(a) walk matrix W=[[Fraction(0, 1)]], det(W)=0, controllable=False\n(b) dimension of algebra generated by A and zz^T = 1 (v^2=1), generates all matrices=True\n(c) A^i zz^T A^j matrices=[[[Fraction(0, 1)]]], count=1, rank=0, is basis=False\nTheorem 2.2 claims (a), (b), (c) are equivalent, but here (a) is False while (b) is True.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef mat_mul(A, B):\n    n = len(A); m = len(B[0]); p = len(B)\n    C = [[Fraction(0)] * m for _ in range(n)]\n    for i in range(n):\n        for k in range(p):\n            if A[i][k] != 0:\n                aik = A[i][k]\n                for j in range(m):\n                    C[i][j] += aik * B[k][j]\n    return C\n\ndef mat_vec(A, x):\n    return [sum(A[i][j] * x[j] for j in range(len(x))) for i in range(len(A))]\n\ndef mat_pow(A, e):\n    n = len(A)\n    R = [[Fraction(1) if i == j else Fraction(0) for j in range(n)] for i in range(n)]\n    for _ in range(e):\n        R = mat_mul(A, R)\n    return R\n\ndef flatten(M):\n    return tuple(x for row in M for x in row)\n\ndef rank_of_vectors(vecs):\n    # rank over QQ by Gaussian elimination\n    rows = [list(v) for v in vecs if any(x != 0 for x in v)]\n    if not rows:\n        return 0\n    m = len(rows[0]); rank = 0; r = 0\n    rows = [row[:] for row in rows]\n    for c in range(m):\n        piv = None\n        for i in range(r, len(rows)):\n            if rows[i][c] != 0:\n                piv = i; break\n        if piv is None:\n            continue\n        rows[r], rows[piv] = rows[piv], rows[r]\n        pv = rows[r][c]\n        rows[r] = [x / pv for x in rows[r]]\n        for i in range(len(rows)):\n            if i != r and rows[i][c] != 0:\n                f = rows[i][c]\n                rows[i] = [rows[i][j] - f * rows[r][j] for j in range(m)]\n        r += 1; rank += 1\n        if r == len(rows):\n            break\n    return rank\n\ndef det_frac(M):\n    n = len(M)\n    A = [row[:] for row in M]\n    det = Fraction(1)\n    for c in range(n):\n        piv = None\n        for i in range(c, n):\n            if A[i][c] != 0:\n                piv = i; break\n        if piv is None:\n            return Fraction(0)\n        if piv != c:\n            A[c], A[piv] = A[piv], A[c]; det = -det\n        det *= A[c][c]\n        pv = A[c][c]\n        for i in range(c + 1, n):\n            if A[i][c] != 0:\n                f = A[i][c] / pv\n                A[i] = [A[i][j] - f * A[c][j] for j in range(n)]\n    return det\n\n# Counterexample instance from the Lean refutation:\n# v = 1, X = bottom graph (no edges on one vertex), S = empty set.\nv = 1\nA = [[Fraction(0)]]          # adjacency matrix of the edgeless 1-vertex graph\nz = [Fraction(0)]            # characteristic vector of S = empty set\nzzT = [[z[i] * z[j] for j in range(v)] for i in range(v)]\nI = [[Fraction(1) if i == j else Fraction(0) for j in range(v)] for i in range(v)]\n\n# (a) Controllable: W = [z, Az, ..., A^(v-1) z] invertible (paper, Introduction)\ncols = [mat_vec(mat_pow(A, r), z) for r in range(v)]\nW = [[cols[j][i] for j in range(v)] for i in range(v)]\ndetW = det_frac(W)\na_controllable = (detW != 0)\n\n# (b) A and zz^T generate all v x v matrices (unital algebra generated by I, A, zzT)\nbasis_mats = []\nbasis_vecs = []\ndef try_add(M):\n    fv = flatten(M)\n    if rank_of_vectors(basis_vecs + [fv]) > len(basis_vecs):\n        basis_mats.append(M); basis_vecs.append(fv); return True\n    return False\n\nfor M in [I, A, zzT]:\n    try_add(M)\nchanged = True\nwhile changed:\n    changed = False\n    snapshot = basis_mats[:]\n    for X in snapshot:\n        for Y in snapshot:\n            if try_add(mat_mul(X, Y)):\n                changed = True\ndim_generated = len(basis_mats)\nb_generates = (dim_generated == v * v)\n\n# (c) Matrices A^i zz^T A^j, 0 <= i,j < v, form a basis\nc_mats = []\nfor i in range(v):\n    for j in range(v):\n        c_mats.append(mat_mul(mat_mul(mat_pow(A, i), zzT), mat_pow(A, j)))\nc_rank = rank_of_vectors([flatten(M) for M in c_mats])\nc_basis = (len(c_mats) == v * v and c_rank == v * v)\n\nprint(f\"v={v}, A={A}, z={z}, zz^T={zzT}\")\nprint(f\"(a) walk matrix W={W}, det(W)={detW}, controllable={a_controllable}\")\nprint(f\"(b) dimension of algebra generated by A and zz^T = {dim_generated} (v^2={v*v}), generates all matrices={b_generates}\")\nprint(f\"(c) A^i zz^T A^j matrices={c_mats}, count={len(c_mats)}, rank={c_rank}, is basis={c_basis}\")\nprint(\"Theorem 2.2 claims (a), (b), (c) are equivalent, but here (a) is False while (b) is True.\")\nprint(\"CONFIRMED\" if not (a_controllable == b_generates == c_basis) else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T16:19:05Z",
+    "passed": true,
+    "publish_at": "2026-12-12T16:19:05Z"
    }
   },
   "A1682.claim_4": {
@@ -25303,6 +25495,27 @@
      "error: Sub/S1724s2.lean:11:24: unsolved goals",
      "error: Sub/S1724s2.lean:24:70: unsolved goals"
     ]
+   },
+   "ai_differ": {
+    "tries": 1
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "At the conclusion: Audit.A1724.claim_2 states only `signlessMax g q → let wr : ℝ := w (2*wr - 1 + Real.sqrt (4*wr^2 - 12*wr + 17)) / 2 ≤ q`, whereas Audit.A1724s2.claim_1 states `signlessLaplacianSpectralRadius G ≥ (2 * (w : ℝ) - 1 + Real.sqrt (4 * (w : ℝ)^2 - 12 * (w : ℝ) + 17)) / 2 ∧ (signlessLaplacianSpectralRadius G = (2 * (w : ℝ) - 1 + Real.sqrt (4 * (w : ℝ)^2 - 12 * (w : ℝ) + 17)) / 2 ↔ IsKiteGraph G (n - 1) ∧ w = n - 1)`. The second’s equality-characterization biconditional has no counterpart in the first.",
+      "why": "Corollary 3.2 states both the lower bound and equality if and only if G = Ki_{n,n-1} and ω = n-1. The second formalizes the full corollary, while the first formalizes only its inequality, so the statements are not equivalent."
+     },
+     {
+      "equivalent": false,
+      "matches": "first",
+      "difference": "First concludes only '(2*wr - 1 + Real.sqrt (4*wr^2 - 12*wr + 17)) / 2 ≤ q' under 'signlessMax g q'. Second concludes 'signlessLaplacianSpectralRadius G ≥ (2 * (w : ℝ) - 1 + Real.sqrt (4 * (w : ℝ)^2 - 12 * (w : ℝ) + 17)) / 2 ∧ (signlessLaplacianSpectralRadius G = (2 * (w : ℝ) - 1 + Real.sqrt (4 * (w : ℝ)^2 - 12 * (w : ℝ) + 17)) / 2 ↔ IsKiteGraph G (n - 1) ∧ w = n - 1)', adding an equality-iff conjunct absent from the first.",
+      "why": "The specified result, equation (10), is the lower-bound inequality for a connected graph with clique number at least 3. The first statement formalises exactly that inequality, whereas the second adds a separate equality-characterisation conjunct, making it a stronger, non-equivalent statement."
+     }
+    ],
+    "at": "2026-12-12T16:14:26Z"
    }
   },
   "A1726.claim_1": {
@@ -48936,12 +49149,33 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "error: Sub/S2504s8.lean:16:28: unsolved goals",
-     "error: Sub/S2504s8.lean:23:60: unsolved goals",
-     "error: Sub/S2504s8.lean:47:7: failed to synthesize instance of type class"
+     "error: Sub/S2504s8.lean:17:7: failed to synthesize instance of type class",
+     "error: Sub/S2504s8.lean:25:16: Function expected at",
+     "error: Sub/S2504s8.lean:26:8: No goals to be solved"
     ]
+   },
+   "ai_differ": {
+    "tries": 1
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "The first statement concludes only `Nat.card C = 4 ^ (s - r1) * 2 ^ (r1 - r2)`, whereas the second also requires `IsMinimalGeneratingSet (codeOf r s l f2 g2) (S3Of r s r1 l f2 g2 ∪ S4Of r s r1 r2 l g2 h2)`; it also formulates the code directly as a set of vectors rather than only through its quotient-module cardinality.",
+      "why": "Corollary 2 asserts both that `S_3 ∪ S_4` is a minimal generating set as an R-submodule and that the code has `4^{s-r_1}2^{r_1-r_2}` codewords. The second statement captures both conclusions, while the first captures only the cardinality conclusion, so they are not equivalent."
+     },
+     {
+      "equivalent": false,
+      "matches": "neither",
+      "difference": "First: `∀ (l f2 g2 h2 q2), g2 ∣ f2 → f2 * h2 = X^s-1 → g2 * q2 = X^s-1 → (X^r-1) ∣ (q2*l) → Nat.card C = 4^(s-r1)*2^(r1-r2)` with no minimal-generating conclusion. Second: `∀ l f2 g2, g2 ∣ f2 → f2 ∣ (X^s-1) → ∃ h2 q, f2*h2 = X^s-1 ∧ g2*q = X^s-1 ∧ (X^r-1) ∣ q*l ∧ IsMinimalGeneratingSet ... ∧ Nat.card ...`, making the quotients and divisibility existential conclusions rather than hypotheses.",
+      "why": "Corollary 2 assumes a given code satisfying g2|f2|(x^s-1) and (x^r-1)|((x^s-1)/g2)l, defines h2=(x^s-1)/f2, and concludes both that S3∪S4 is minimal and the cardinality formula. The first captures the antecedent placement but drops minimality; the second includes minimality and cardinality but wrongly turns the assumed quotients/divisibility into existential conclusions for arbitrary l."
+     }
+    ],
+    "at": "2026-12-12T16:14:26Z"
    }
   },
   "A2504.claim_9": {
@@ -49874,6 +50108,27 @@
      "error: Sub/S2504s25.lean:78:44: unsolved goals",
      "error: Sub/S2504s25.lean:80:44: unsolved goals"
     ]
+   },
+   "ai_differ": {
+    "tries": 1
+   },
+   "differ": {
+    "outcome": "original",
+    "verdicts": [
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "first is only `isDualPolyCode 3 9 (dcSpan2 3 9 F1 0 l F2) (dcSpan1 3 9 (Polynomial.X ^ 2 - 1) (Polynomial.X - 1))`; second is a conjunction also requiring `Module.Free (ZMod 4) ↥Ccode`, the explicit generator-set identities, `Nat.card ↥Ccode = 4 ^ 4`, the polynomial identities and existential witnesses for `hatF1 hatl hatF2 nu A q`, `Dcode = DaltCode`, the dual generating set, and `Nat.card ↥Dcode = 4 ^ 8`. Its duality conjunct is `(∀ c' : V39, (∀ c : V39, c ∈ Ccode → dotProd c c' = 0) ↔ c' ∈ Dcode)`, but that is only one part of the second statement.",
+      "why": "Example 5 specifies the code, its generating sets and cardinality, the reciprocal-polynomial calculation, and the dual in two generator forms; the second statement transcribes that whole example, while the first retains only the final dual-code assertion. The differing shift-span and polynomial-span presentations of the same generators do not account for the failure of equivalence; the additional conjuncts do."
+     },
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "First: 'isDualPolyCode 3 9 (dcSpan2 3 9 F1 0 l F2) (dcSpan1 3 9 (Polynomial.X ^ 2 - 1) (Polynomial.X - 1))' with F1=X^2+X+1, l=X+1, F2=X^6+X^3+1, i.e. only dual-module equality for the reciprocal generator. Second: the long conjunction beginning 'Odd 3 ∧ Odd 9 ∧ ... Module.Free (ZMod 4) ↥Ccode ∧ ... S1set ... S3Cset ... Nat.card ↥Ccode = 4 ^ 4 ∧ ... (∃ hatF1 hatl hatF2 nu A q, ... hatl = C (3 : ZMod 4) * X ^ 2 + 1 ... hatF2 = C (3 : ZMod 4) * X + 1 ...) ∧ (∀ c', (∀ c, c ∈ Ccode → dotProd c c' = 0) ↔ c' ∈ Dcode) ∧ Dcode = DaltCode ∧ ... Nat.card ↥Dcode = 4 ^ 8', additionally asserting the S1/S3 generating sets, freeness, cardinalities, gcd and hat/nu data, and equality with the (3X^2+1|3X+1) code.",
+      "why": "Example 5 in the paper asserts the generating sets S1 and S3, |C|=4^4, the computed hatF1, hatl, hatF2 and nu, the equality of (3x^2+1|3x+1) with (x^2-1|x-1) as codes, and |C^perp|=4^8, in addition to the final dual description. The second statement encodes all of these; the first encodes only the final dual-module equality and drops the other assertions."
+     }
+    ],
+    "at": "2026-12-12T16:14:26Z"
    }
   },
   "A2489.claim_1": {
@@ -53997,7 +54252,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A1682.claim_3",
+     "user": "desk-ai",
+     "issue": 1682,
+     "module": "Sub.S1682s3"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -60015,12 +60277,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
-    "errors": [
-     "error: Sub/S2546s10.lean:151:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-     "error: Sub/S2546s10.lean:201:2: maximum recursion depth has been reached",
-     "error: build failed"
-    ]
+    "tries": 2,
+    "errors": []
    },
    "ai_misformal": {
     "tries": 1
@@ -61342,7 +61600,12 @@
    "reports": [],
    "result": null,
    "open": "虽已构造并逐子句检查7824的解，尚未在内核验证7825的大规模不可满足证书。",
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2565.claim_2": {
    "id": "A2565.claim_2",
@@ -61367,7 +61630,12 @@
    "reports": [],
    "result": null,
    "open": "原印为猜想，二色结果不能推出任意正整数种颜色下的有限阈值存在。",
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2565.claim_3": {
    "id": "A2565.claim_3",
@@ -61634,7 +61902,12 @@
    "reports": [],
    "result": null,
    "open": "逐项重建已核对四份CNF，穷尽性与删除序列的内核证明未完成。",
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2565.claim_9": {
    "id": "A2565.claim_9",
@@ -61863,7 +62136,12 @@
    "reports": [],
    "result": null,
    "open": "本地见证满足18930条子句且四符号相反，尚缺从全部勾股关系到该见证的内核核验，不能把换色差异算作主定理反例。",
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2565.claim_14": {
    "id": "A2565.claim_14",
@@ -61888,7 +62166,12 @@
    "reports": [],
    "result": null,
    "open": "见证在原始CNF上通过，未在内核完成所有三元组的枚举完备性及计数。",
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2565.claim_15": {
    "id": "A2565.claim_15",
@@ -62952,7 +63235,12 @@
    "reports": [],
    "result": null,
    "open": "Requires formalizing the equivalence between repeated Euler operator (x d/dx)^i rational-function differentiation with punctured-neighborhood limit Filter.limUnder (nhdsWithin lam {lam}^c) (iteratedDeriv i f) and Stirling numbers of the second kind; straightforward numerically verified for small a,d,k,mu, while the other 7 claims in this paper are completely proved or refuted.",
-   "frozen_at": "2026-12-12T13:43:59Z"
+   "frozen_at": "2026-12-12T13:43:59Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2567.claim_6": {
    "id": "A2567.claim_6",
@@ -63117,7 +63405,12 @@
    "reports": [],
    "result": null,
    "open": "一维重复基可分，一般情形尚缺推论1.5以及缩放后的算子界。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_9": {
    "id": "A2568.claim_9",
@@ -63142,7 +63435,12 @@
    "reports": [],
    "result": null,
    "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_6": {
    "id": "A2568.claim_6",
@@ -63167,7 +63465,12 @@
    "reports": [],
    "result": null,
    "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_5": {
    "id": "A2568.claim_5",
@@ -63192,7 +63495,12 @@
    "reports": [],
    "result": null,
    "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_10": {
    "id": "A2568.claim_10",
@@ -63319,7 +63627,12 @@
    "reports": [],
    "result": null,
    "open": "缺从所有线段组合的实根性构造同时交错列的逆向定理。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_1": {
    "id": "A2568.claim_1",
@@ -63371,7 +63684,10 @@
     }
    },
    "frozen_at": "2026-12-12T13:50:29Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_13": {
    "id": "A2568.claim_13",
@@ -63494,7 +63810,14 @@
      "at": "2026-12-12T13:50:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2568s2.claim_1",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s2"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -63525,7 +63848,38 @@
     }
    },
    "frozen_at": "2026-12-12T13:50:29Z",
-   "severity": "实质性"
+   "severity": "笔误",
+   "ai_second": {
+    "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "Proposition 3.9 in kspreliminaries.tex claims that real stability is preserved by specializing one variable to a real number, but this fails under the paper’s definition of stability: for p(z₁,z₂)=z₁ and a=0, p is real stable while p|z₁=0 is the zero polynomial, which is not stable. The later use in Corollary 4.4 (mixedStable) specializes to xI+∑zᵢAᵢ, a nondegenerate case, but does not justify the unrestricted proposition. Repairing the statement requires an additional nondegeneracy hypothesis, not merely a symbol or index correction."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Proposition prop:setreal omits the needed hypothesis that the specialization is not identically zero: e.g. p=z1 and a=0 gives the zero polynomial, which is not stable under the definition in kspreliminaries.tex, whereas the cited Wagner Lemma 2.4(d) gives stability for the nonzero specialization. In Corollary cor:mixedStable in ksmixed.tex the specialization at all zi=0 is the mixed characteristic polynomial, hence monic and nonzero, so the corrected statement suffices. Likewise in ksbarriers.tex the use for q_{z,i} in eq:concdef has q_{z,i}(z_i)=p(z)>0 for z above the roots, so that restriction is nonzero and genuinely real-rooted."
+     }
+    ],
+    "version": {
+     "latest": "v4",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "p(z1,z2) = {(1, 0): Fraction(1, 1)}\na = 0\np|_{z1=a} = 0 (zero polynomial)\np(i,i) = (Fraction(0, 1), Fraction(1, 1))  (nonzero, as required)\nIm(i) = 1 > 0\n(p|_{z1=0})(i) = (Fraction(0, 1), Fraction(0, 1))\nOriginal p is real stable, but its restriction is the zero polynomial, which vanishes at z2=i with Im(i)>0; hence the restriction is not real stable.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Exact Gaussian rationals: a complex number is (re, im), both Fraction.\nZERO = (Fraction(0), Fraction(1) - Fraction(1))  # (0, 0)\nI = (Fraction(0), Fraction(1))\n\ndef cmul(x, y):\n    return (x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0])\n\ndef cpow(x, n):\n    r = (Fraction(1), Fraction(0))\n    for _ in range(n):\n        r = cmul(r, x)\n    return r\n\ndef eval_poly(poly, zs):\n    # poly: dict exponent-tuple -> Fraction coefficient\n    total = (Fraction(0), Fraction(0))\n    for exp, coeff in poly.items():\n        term = (coeff, Fraction(0))\n        for z, e in zip(zs, exp):\n            term = cmul(term, cpow(z, e))\n        total = (total[0] + term[0], total[1] + term[1])\n    return total\n\ndef restrict_first(poly, a):\n    # set z1 = a (a: Fraction), return polynomial in remaining variables\n    out = {}\n    for (e1, e2), c in poly.items():\n        c2 = c * (a ** e1)\n        if c2 != 0:\n            key = (e2,)\n            out[key] = out.get(key, Fraction(0)) + c2\n    return {k: v for k, v in out.items() if v != 0}\n\n# Counterexample from the printed statement: p(z1, z2) = z1, a = 0.\np = {(1, 0): Fraction(1)}          # coefficients are real (Fractions)\na = Fraction(0)\n\n# Universal check that p is real stable under the paper's definition:\n# p(z1, z2) = z1. If z1 were 0 then Im(z1) = 0, contradicting Im(z1) > 0.\n# Hence p(z) != 0 whenever Im(z1) > 0 and Im(z2) > 0.\nassert ZERO[1] == 0  # the zero complex number has imaginary part 0\n\nq = restrict_first(p, a)           # p|_{z1=0} in R[z2]\nprint(\"p(z1,z2) =\", p)\nprint(\"a =\", a)\nprint(\"p|_{z1=a} =\", q if q else \"0 (zero polynomial)\")\n\nval_p_at_ii = eval_poly(p, [I, I])\nval_q_at_i = eval_poly(q, [I])\nprint(\"p(i,i) =\", val_p_at_ii, \" (nonzero, as required)\")\nprint(\"Im(i) =\", I[1], \"> 0\")\nprint(\"(p|_{z1=0})(i) =\", val_q_at_i)\n\n# The restricted polynomial is identically zero, so at the upper-half-plane\n# point z2 = i it takes value 0, violating the definition of stability\n# (nonvanishing when all imaginary parts are positive).\nfails = (q == {}) and (I[1] > 0) and (val_q_at_i == ZERO) and (val_p_at_ii != ZERO)\nprint(\"Original p is real stable, but its restriction is the zero polynomial,\",\n      \"which vanishes at z2=i with Im(i)>0; hence the restriction is not real stable.\")\nprint(\"CONFIRMED\" if fails else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T16:19:05Z",
+    "passed": true,
+    "publish_at": "2026-12-12T16:19:05Z"
+   }
   },
   "A2568.claim_3": {
    "id": "A2568.claim_3",
@@ -63628,7 +63982,10 @@
     }
    },
    "frozen_at": "2026-12-12T13:50:29Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_7": {
    "id": "A2568.claim_7",
@@ -63857,7 +64214,12 @@
    "reports": [],
    "result": null,
    "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_20": {
    "id": "A2568.claim_20",
@@ -63882,7 +64244,12 @@
    "reports": [],
    "result": null,
    "open": "缺多次施加屏障平移仍处于根上区域的归纳。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_21": {
    "id": "A2568.claim_21",
@@ -63985,7 +64352,10 @@
     }
    },
    "frozen_at": "2026-12-12T13:50:29Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_23": {
    "id": "A2568.claim_23",
@@ -64061,7 +64431,12 @@
    "reports": [],
    "result": null,
    "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_25": {
    "id": "A2568.claim_25",
@@ -64086,7 +64461,12 @@
    "reports": [],
    "result": null,
    "open": "需引理5.7推出对任意非负增量的屏障单调界。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_26": {
    "id": "A2568.claim_26",
@@ -64111,7 +64491,12 @@
    "reports": [],
    "result": null,
    "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_27": {
    "id": "A2568.claim_27",
@@ -64132,7 +64517,14 @@
      "at": "2026-12-12T13:50:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2568s27.claim_1",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s27"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -64163,7 +64555,38 @@
     }
    },
    "frozen_at": "2026-12-12T13:50:29Z",
-   "severity": "实质性"
+   "severity": "笔误",
+   "ai_second": {
+    "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 6.1 (PDF p. 17, kspaving.tex) states that r = (6/ε)^4, although r must be an integer; for example, ε = 12 would require r = 1/20736. The proof obtains projection paving with 36/ε² parts and then applies Lemma 6.2, indicating the intended integer bound r = ⌈(6/ε)^4⌉. Thus the underlying paving result is supported by the paper's proof, while the printed exact equality needs an integrality correction."
+     },
+     {
+      "severity": "笔误",
+      "reason": "In kspaving.tex the proof of Theorem 6.1 obtains projection pavings with r=36/epsilon^2 and then squares this via Lemma lem:projpaving, yielding the displayed (6/epsilon)^4; the argument evidently intends an integer number of parts at least this large (e.g. a ceiling, at least 1), and fails literally only for values such as epsilon=12 where (6/epsilon)^4 is not a natural number. No later use depends on the exact real equality: ksintro.tex invokes the result only as the Anderson paving conjecture, i.e. existence of some r(epsilon), and the authors state they do not optimize the dependence. Rounding r up to an integer preserves the proof."
+     }
+    ],
+    "version": {
+     "latest": "v4",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "epsilon = 12\nd = 1, T = [[Fraction(0, 1)]]\nT is Hermitian: True; T has zero diagonal: True\nr = (6/epsilon)^4 = (6/12)^4 = 1/16\n0 < r < 1: True\nr is a natural number: False\nNo positive integer number of paving projections equals 1/16.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\n\ndef main() -> None:\n    # Instance used in the refutation: epsilon = 12, d = 1, T = [0].\n    epsilon = Fraction(12, 1)\n\n    # The 1x1 zero matrix over the rationals (embedded in the complexes).\n    T = [[Fraction(0, 1)]]\n    d = 1\n\n    # Check the hypotheses on T exactly.\n    assert epsilon > 0\n    is_hermitian = all(T[i][j] == T[j][i] for i in range(d) for j in range(d))\n    zero_diagonal = all(T[i][i] == 0 for i in range(d))\n    assert is_hermitian and zero_diagonal\n\n    # Left side of the printed formula: r must be the number of\n    # coordinate projections in a partition, hence a positive integer.\n    # Right side, computed exactly:\n    r_claimed = (Fraction(6, 1) / epsilon) ** 4\n\n    print(f\"epsilon = {epsilon}\")\n    print(f\"d = {d}, T = {T}\")\n    print(f\"T is Hermitian: {is_hermitian}; T has zero diagonal: {zero_diagonal}\")\n    print(f\"r = (6/epsilon)^4 = (6/{epsilon})^4 = {r_claimed}\")\n    print(f\"0 < r < 1: {0 < r_claimed < 1}\")\n\n    # A natural number equal to r_claimed would have to be either 0\n    # or at least 1. Since 0 < 1/16 < 1, no such natural number exists.\n    # Hence there is no partition into r coordinate projections as\n    # required by the paper's definition of an (r, epsilon)-paving.\n    r_is_natural = r_claimed.denominator == 1 and r_claimed >= 0\n    print(f\"r is a natural number: {r_is_natural}\")\n    print(\"No positive integer number of paving projections equals 1/16.\")\n\n    if is_hermitian and zero_diagonal and not r_is_natural:\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-12T16:19:05Z",
+    "passed": true,
+    "publish_at": "2026-12-12T16:19:05Z"
+   }
   },
   "A2568.claim_28": {
    "id": "A2568.claim_28",
@@ -64188,7 +64611,12 @@
    "reports": [],
    "result": null,
    "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2568.claim_4": {
    "id": "A2568.claim_4",
@@ -64291,7 +64719,10 @@
     }
    },
    "frozen_at": "2026-12-12T13:50:29Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_30": {
    "id": "A2568.claim_30",
@@ -64609,7 +65040,12 @@
    "reports": [],
    "result": null,
    "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2570.claim_1": {
    "id": "A2570.claim_1",
@@ -64710,7 +65146,12 @@
    "reports": [],
    "result": null,
    "open": "虽已构造并逐子句检查7824的解，尚未在内核验证7825的大规模不可满足证书。",
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2573.claim_2": {
    "id": "A2573.claim_2",
@@ -64735,7 +65176,12 @@
    "reports": [],
    "result": null,
    "open": "原印为猜想，二色结果不能推出任意正整数种颜色下的有限阈值存在。",
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2573.claim_3": {
    "id": "A2573.claim_3",
@@ -65244,7 +65690,12 @@
    "reports": [],
    "result": null,
    "open": "本地见证满足18930条子句且四符号相反，尚缺从全部勾股关系到该见证的内核核验，不能把换色差异算作主定理反例。",
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2573.claim_14": {
    "id": "A2573.claim_14",
@@ -65269,7 +65720,12 @@
    "reports": [],
    "result": null,
    "open": "见证在原始CNF上通过，未在内核完成所有三元组的枚举完备性及计数。",
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2573.claim_15": {
    "id": "A2573.claim_15",
@@ -65676,7 +66132,12 @@
    "reports": [],
    "result": null,
    "open": "一维重复基可分，一般情形尚缺推论1.5以及缩放后的算子界。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_9": {
    "id": "A2580.claim_9",
@@ -65701,7 +66162,12 @@
    "reports": [],
    "result": null,
    "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_6": {
    "id": "A2580.claim_6",
@@ -65726,7 +66192,12 @@
    "reports": [],
    "result": null,
    "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_5": {
    "id": "A2580.claim_5",
@@ -65751,7 +66222,12 @@
    "reports": [],
    "result": null,
    "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_10": {
    "id": "A2580.claim_10",
@@ -65802,7 +66278,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_11": {
    "id": "A2580.claim_11",
@@ -65853,7 +66332,15 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "error: Audit/A2580s11.lean:33:4: failed to synthesize instance of type class",
+     "error: Audit/A2580s11.lean:50:20: Function expected at",
+     "error: build failed"
+    ]
+   }
   },
   "A2580.claim_12": {
    "id": "A2580.claim_12",
@@ -65878,7 +66365,12 @@
    "reports": [],
    "result": null,
    "open": "缺从所有线段组合的实根性构造同时交错列的逆向定理。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_1": {
    "id": "A2580.claim_1",
@@ -65937,7 +66429,14 @@
      "at": "2026-12-12T14:30:05Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580s13.claim_1",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s13"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -65967,7 +66466,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_14": {
    "id": "A2580.claim_14",
@@ -65988,7 +66490,14 @@
      "at": "2026-12-12T14:30:05Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580s14.claim_1",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s14"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -66018,7 +66527,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_2": {
    "id": "A2580.claim_2",
@@ -66077,7 +66589,14 @@
      "at": "2026-12-12T14:30:05Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -66107,7 +66626,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_15": {
    "id": "A2580.claim_15",
@@ -66196,7 +66718,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_16": {
    "id": "A2580.claim_16",
@@ -66247,7 +66772,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_17": {
    "id": "A2580.claim_17",
@@ -66268,7 +66796,14 @@
      "at": "2026-12-12T14:30:05Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580s17.claim_1",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s17"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -66298,7 +66833,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_18": {
    "id": "A2580.claim_18",
@@ -66349,7 +66887,15 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "error: Audit/A2580s18.lean:20:6: Unknown constant `MvPolynomial.coeff`",
+     "error: Audit/A2580s18.lean:25:37: failed to synthesize instance of type class",
+     "error: build failed"
+    ]
+   }
   },
   "A2580.claim_19": {
    "id": "A2580.claim_19",
@@ -66374,7 +66920,12 @@
    "reports": [],
    "result": null,
    "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_20": {
    "id": "A2580.claim_20",
@@ -66399,7 +66950,14 @@
    "reports": [],
    "result": null,
    "open": "缺多次施加屏障平移仍处于根上区域的归纳。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 400 step: {\"error\":{\"message\":\"The content you provided or machine outputted is blocked. [trace_id=99ed0d72ffea00d372fb0783c895b236]\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}"
+    ]
+   }
   },
   "A2580.claim_21": {
    "id": "A2580.claim_21",
@@ -66450,7 +67008,17 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "error: Audit/A2580s21.lean:12:38: failed to synthesize instance of type class",
+     "error: Audit/A2580s21.lean:12:64: Application type mismatch: The argument",
+     "error: Audit/A2580s21.lean:41:39: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented",
+     "error: Audit/A2580s21.lean:41:19: failed to synthesize instance of type class",
+     "error: build failed"
+    ]
+   }
   },
   "A2580.claim_22": {
    "id": "A2580.claim_22",
@@ -66564,7 +67132,12 @@
    "reports": [],
    "result": null,
    "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_25": {
    "id": "A2580.claim_25",
@@ -66589,7 +67162,12 @@
    "reports": [],
    "result": null,
    "open": "需引理5.7推出对任意非负增量的屏障单调界。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_26": {
    "id": "A2580.claim_26",
@@ -66614,7 +67192,12 @@
    "reports": [],
    "result": null,
    "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": true,
+    "errors": []
+   }
   },
   "A2580.claim_27": {
    "id": "A2580.claim_27",
@@ -66677,7 +67260,16 @@
    "reports": [],
    "result": null,
    "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "error: Sub/S2580h28.lean:24:30: Application type mismatch: The argument",
+     "error: Sub/S2580h28.lean:24:21: Invalid argument name `Q` for function",
+     "error: build failed"
+    ]
+   }
   },
   "A2580.claim_4": {
    "id": "A2580.claim_4",
@@ -67097,7 +67689,14 @@
    "reports": [],
    "result": null,
    "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_hunt": {
+    "tries": 1,
+    "holds": false,
+    "errors": [
+     "模型出错：HTTP 400 step: {\"error\":{\"message\":\"The content you provided or machine outputted is blocked. [trace_id=1d8f5fcd379eb2a44e1e286cf723b0cc]\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}"
+    ]
+   }
   },
   "A2581.claim_1": {
    "id": "A2581.claim_1",
@@ -71266,11 +71865,33 @@
    "label": "Proposition 2.2",
    "original": "Assume there exists a weighing matrix of order $n$ and weight $k$ and a set of $f$ mutually suitable Latin squares of side $n$. Then, there exists a set of $f+1$ mutually unbiased weighing matrices of order $n^2$ and weight $k^2$.",
    "plain": "照印刷版并补原文隐含正性域 0<n、0<k（第一版审核意见指出旧版无此守卫时退化情形 n=0 为假）；分块矩阵索引为 Fin n × Fin n（阶 n²，与 Lemma 3.2 的块索引读法一致）。n≥2 时取 f 个分块矩阵加 Remark 3.5 的 W' 共 f+1 个：互异性由列外积单射性与 W' 块的对称性证明，两两无偏由分块无偏引理与 Remark 3.5(b)。n=1 时 k=1、f≤1，显式 1 阶矩阵（Fin 1×Fin 1 索引）。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The paper states: \"Assume there exists a weighing matrix of order n and weight k and a set of f mutually suitable Latin squares of side n. Then, there exists a set of f+1 mutually unbiased weighing matrices of order n² and weight k².\" The Lean construction uses the additional prime matrix and the block matrices, with the standard positive-order and positive-weight conventions.",
+     "readback": "For every positive order n and positive weight k, every weighing matrix W of order n and weight k, and every finite set S of f mutually suitable Latin squares of side n, there is a set of f+1 mutually unbiased weighing matrices of order n² and weight k².",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71284,7 +71905,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_2": {
    "id": "A2596.claim_2",
@@ -71294,11 +71916,33 @@
    "label": "Lemma 3.1",
    "original": "Let $W$ be a weighing matrix of order $n$ and weight $k$ with $i$-th column $w_i$. Define $C_i=w_i w_i^T$. Then: (i) $C_i$ is symmetric; (ii) $C_i C_j=O$ for $i\\neq j$; (iii) $C_i^2=k C_i$; (iv) $\\sum_{i=1}^n C_i=k I_n$.",
    "plain": "C_i 按列外积（colBlock，t=n 情形）实现；对称即转置相等；C_i^2 写为 C_i*C_i。(iv) 直接由 WW^T=kI；(ii)(iii) 需列正交 W^T W=kI：k=0 时由行范数得 W=0 单独处理，k>0 时在有理数上由 WW^T=kI 经左逆=右逆得到。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "This matches the four assertions in Lemma 3.1: \"C_i is symmetric,\" \"C_iC_j=O for i,j with 1≤i≠j≤n,\" \"C_i²=kC_i,\" and \"∑_{i=1}^n C_i=kI_n.\" The column-outer-product definition and matrix multiplication convention agree.",
+     "readback": "For every weighing matrix W of order n and weight k, its column outer products C_i are symmetric, distinct columns give C_iC_j=0, each satisfies C_i²=kC_i, and their sum is kI_n.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71312,7 +71956,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_3": {
    "id": "A2596.claim_3",
@@ -71322,11 +71967,33 @@
    "label": "Lemma 3.2",
    "original": "Let $W,C_i$ be as in Lemma 3.1, and $L=(l(i,j))$ a Latin square of side $t$, where $t\\ge n$. Set $C_i=O$ for $n+1\\le i\\le t$ if $t>n$. Then $\\widetilde{W}=(C_{l(i,j)})_{i,j=1}^t$ is a weighing matrix of order $tn$ and weight $k^2$.",
    "plain": "分块矩阵索引为 Fin t × Fin n（阶 tn），符号大于 n 时块为零矩阵（照原文置 O）。Latin 按行列双射。已 prove（逐项求和：同行块用行置换求和得 kI，异行块因列符号互异为零）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The paper says: \"Set C_i=O for i with n+1≤i≤t if t>n. Then \\widetilde W=(C_{l(i,j)})_{i,j=1}^t is a weighing matrix of order tn and weight k².\" The Lean colVec and blockMat implement exactly this zero extension.",
+     "readback": "If W has order n and weight k, t≥n, and L is a Latin square of side t, then replacing symbols above n by zero column blocks produces a weighing matrix of order tn and weight k².",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71340,7 +72007,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_4": {
    "id": "A2596.claim_4",
@@ -71350,11 +72018,33 @@
    "label": "Theorem 3.3",
    "original": "Assume there exists a weighing matrix of order $n$ and weight $k$, and a set of $f$ mutually suitable Latin squares of side $t$, where $t\\ge n$. Then there exists a set of $f$ mutually unbiased weighing matrices of order $tn$ and weight $k^2$.",
    "plain": "照印刷版并补正性域 0<n、0<k（第一版审核意见）；分块索引 Fin t × Fin n（阶 tn）。n≥2 时分块矩阵在 suitable 集上单射：块等式给出 cap 等式，行内两个小于 n 的符号位置与 suitable 唯一性矛盾。n=1 时分块矩阵可能碰撞（符号 0 模式相同），改用行 0 置换矩阵，其在 suitable 集上单射（t≥2）；t=1 时 f≤1。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The printed theorem asserts: \"there exists a set of f mutually unbiased weighing matrices of order tn and weight k².\" The Lean statement has the same t≥n condition and construction, with the conventional positive-weight hypothesis made explicit.",
+     "readback": "For positive n and k, t≥n, a weighing matrix W of order n and weight k, and f mutually suitable Latin squares of side t, there are f mutually unbiased weighing matrices of order tn and weight k².",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71368,7 +72058,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_5": {
    "id": "A2596.claim_5",
@@ -71378,11 +72069,33 @@
    "label": "Example 3.4",
    "original": "Let $W=\\begin{pmatrix}0&1&1&1\\\\-1&0&1&-1\\\\-1&-1&0&1\\\\-1&1&-1&0\\end{pmatrix}$ be a weighing matrix of order 4 and weight 3. Let $L_1,L_2$ be the printed suitable Latin squares of side 5 (cyclic tables). Then the matrices $C_i$ ($i=1,\\dots,5$) are as printed (with $C_5=O$), and the resulting $\\widetilde{W}_1,\\widetilde{W}_2$ are given by the printed block forms.",
    "plain": "逐项核对：W 为印刷矩阵；L1(i,j)=i+j、L2(i,j)=i+2j (mod 5) 与印刷表逐项一致，行列双射与 suitable 由 Fin 5 检查；C_i（i≤4 列外积）与印刷五矩阵逐项相等、i=5 为零矩阵；分块矩阵为同一构造（索引 Fin 5 × Fin 4），weighing 与无偏由 Lemma 3.2 及分块无偏引理得出。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The example explicitly gives W, L_1, L_2 and says: \"Then the matrices C_i (i∈{1,2,…,5}) are as follows,\" followed by the five blocks and the two resulting unbiased weighing matrices. The finite matrices and modular Latin squares in Lean match those data.",
+     "readback": "The displayed order-four weight-three matrix and the two side-five Latin squares have the stated properties, their five column blocks equal the printed C_1 through C_5, and the two resulting order-twenty matrices are unbiased of weight nine.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71396,7 +72109,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_6": {
    "id": "A2596.claim_6",
@@ -71406,11 +72120,33 @@
    "label": "Remark 3.5(a)",
    "original": "We consider the case $t=n$. Define a $(1,-1,0)$-matrix $W'$ to be $(w_j w_i^T)_{i,j=1}^n$. Then $W'$ is a weighing matrix of weight $k$.",
    "plain": "照印刷版「weight k」（未写平方）。字面反例：Example 3.4 的 W（4 阶 weight 3）代入，W'W'^T 的 (1,1) 对角元 =9≠3，weight 3 不成立；而紧随其后的计算给出 k^2 I。本条按铁律照印证伪印刷版，与计算矛盾处请定性；实际重量 k^2 的结论在 claim_7 中。已 refute。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The printed remark says: \"Then W' is a weighing matrix of weight k.\" Lean preserves this printed weight-k assertion rather than correcting it to k²; indeed refute_claim_6 supplies a counterexample, so this is a faithful formalisation of an apparent printed misstatement.",
+     "readback": "For every weighing matrix W of order n and weight k, the matrix W' with (i,j)-block w_jw_iᵀ is asserted to be a weighing matrix of the same order n² and weight k.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "ff66ccff",
@@ -71424,7 +72160,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z",
+   "severity": "实质性"
   },
   "A2596.claim_7": {
    "id": "A2596.claim_7",
@@ -71434,8 +72172,17 @@
    "label": "Remark 3.5(b)",
    "original": "Now we show that $W',\\widetilde{W}_m$ are unbiased for any $m\\in\\{1,2,\\ldots,f\\}$, where $\\widetilde{W}_1,\\ldots,\\widetilde{W}_f$ are the mutually unbiased weighing matrices constructed in Theorem 3.3 ($t=n$ case). Thus, Proposition 2.2 is obtained.",
    "plain": "t=n 情形：W' 与分块矩阵均为 weight k^2 weighing 矩阵（无偏须同重量，此处按紧随计算的实际重量 k^2 读，与 claim_6 印刷「weight k」对照）；块乘积 = k·w_a w_i^T（a 为 Latin 行中符号 i 的唯一列）给出无偏 witnessing 矩阵 U，其 weighing 性逐项求和证明。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "problem",
+     "note": "Remark 3.5(b) first prints \"Then W' is a weighing matrix of weight k,\" and then asserts that W' and each \\widetilde W_m are unbiased. The Lean claim silently replaces the weight-k assertion by weight k² and omits the printed assertion about W' alone; that is a correction of the apparent misprint rather than an as-printed transcription.",
+     "readback": "For every weighing matrix W and Latin square L of the same side n, Lean asserts that W' and the block matrix both have weight k² and that they are unbiased.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -71452,7 +72199,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_8": {
    "id": "A2596.claim_8",
@@ -71462,8 +72210,17 @@
    "label": "Corollary 3.6",
    "original": "Assume a weighing matrix of order $n$ and weight $n-1$ exists. Let $q$ be a prime power with $q\\ge n$. Then a set of $q-1$ mutually unbiased weighing matrices of order $nq$ and weight $(n-1)^2$ exists.",
    "plain": "照印刷版并补 0<n 守卫（第一版审核意见：自然数减法在 n=0 处截断改变印刷版；n≥1 时 (n-1:ℕ) 与整数减法一致）。字面反例 n=1 仍成立：weight (n-1)=0 由 [0] 满足，q=5 为 prime power；结论要求 4 个互异 weight 0 矩阵，不可能（只能零矩阵）。原文语境 n≥2 时结论为真，本条指出印刷版在 n=1 的退化。已 refute。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "problem",
+     "note": "The paper states: \"Assume a weighing matrix of order n and weight n−1 exists. Let q be a prime power with q≥n.\" Under the paper's positive-weight convention this requires n≥2, but Lean only assumes 0<n and therefore admits n=1 with weight 0; refute_claim_8 uses precisely this degenerate case. Thus the Lean hypothesis is weaker than the nondegenerate printed corollary.",
+     "readback": "For every positive n, every weighing matrix of order n and weight n−1, and every prime power q≥n, Lean asserts the existence of q−1 mutually unbiased weighing matrices of order nq and weight (n−1)².",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -71480,7 +72237,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_9": {
    "id": "A2596.claim_9",
@@ -71490,11 +72248,33 @@
    "label": "Lemma 4.1",
    "original": "Let $f,n,k$ be positive integers with $f\\ge2$. The existences of: (i) a set of $f$ mutually unbiased weighing matrices of order $n$ and weight $k$; (ii) a subset $X\\subset S^{n-1}$ with $A(X)=\\{\\pm 1/\\sqrt{k},0\\}$ and a partition $\\{X_0,\\ldots,X_f\\}$ of $X$ into orthonormal bases, are equivalent.",
    "plain": "照印刷版（含 f≥2 与正整数）。字面反例 f=2、n=1、k=1：(i) 由 {[1],[-1]} 满足；(ii) 要求 0∈A(X)，但 S^0 中单位向量仅 ±1，两两内积只能为 -1，0 不可能。A(X) 按定义式 innerR 集实现；orthonormal basis 按 card=n、两两正交、单位向量实现。已 refute。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "Lemma 4.1 says: \"Let f,n,k be positive integers such that f≥2. The existences of the following sets are equivalent,\" namely an f-set of mutually unbiased weighing matrices and the stated spherical set with partition into orthonormal bases. The Lean partition conditions express disjointness and coverage through unique membership and containment.",
+     "readback": "For positive f,n,k with f≥2, a set of f mutually unbiased weighing matrices exists exactly when there is a finite unit-vector set with inner-product set {±1/√k,0} partitioned into f+1 orthonormal bases of size n.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "ff66ccff",
@@ -71508,7 +72288,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z",
+   "severity": "实质性"
   },
   "A2596.claim_10": {
    "id": "A2596.claim_10",
@@ -71518,8 +72300,17 @@
    "label": "Lemma 4.2",
    "original": "Let $p_{LP}$ be the parameter. Let $X$ be a spherical $s$-distance set in $\\mathbb{R}^n$ with $A(X)=\\{d_1,\\ldots,d_s\\}$. Then $|X|\\le\\max\\{1+\\sum a_j \\mid \\sum_i a_i G^n_k(d_i)\\ge -1\\ (k=1,\\ldots,p_{LP}),\\ a_i\\ge0\\}$.",
    "plain": "照印刷版并补 1≤pL 守卫（参数为正的隐含域）；约束按印刷版 k=1..pL 编码（gegen 下标 kk.val+1）；|X| 预设 X 有限，故取 Finset。字面反例：pL=1、X={e1,e2}、s=1、d1=0：唯一约束为 G_1^n(0)=0，可行集使目标 1+a 无界，印刷版 max 无实数值，Lean sSup 按约定取 0，而 |X|=2>0。此即印刷版未设可行集有界/最大值存在的缺陷本身。已 refute。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "problem",
+     "note": "The printed LP lemma uses \"max\" over the feasible coefficients, whereas Lean uses Real.sSup. These differ when the feasible objective set is unbounded: Mathlib's sSup of an unbounded-above set is 0, and refute_claim_10 exhibits such a spherical one-distance set. This is a substantive junk-value/optimisation-convention mismatch, not merely a proof gap.",
+     "readback": "For a finite unit-vector set with s distinct inner products enumerated by d, Lean bounds its cardinality by the real supremum of 1+∑a_j over nonnegative coefficients satisfying the first p_LP Gegenbauer inequalities.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -71536,7 +72327,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_11": {
    "id": "A2596.claim_11",
@@ -71546,11 +72338,33 @@
    "label": "Proposition 4.3",
    "original": "Assume a set of $f$ mutually unbiased weighing matrices of order $n$ and weight $k$ exists. Then $f\\le\\frac{(n-1)(n+4)}6$. If $3k-(n+2)>0$, then $f\\le\\frac{k(n-1)}{3k-(n+2)}$.",
    "plain": "照印刷版：一般 k，界在 ℚ 中陈述。字面反例 n=1、k=1、f=2，集 {[1],[-1]} 两两 unbiased，第一界右端为 0，2≤0 为假。出处 [Corollary 10, BKR] 应有额外假设（如 n≥2），印刷版未写。已 refute。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The paper prints exactly: \"f≤((n−1)(n+4))/6\" and, if \"3k−(n+2)>0,\" \"f≤k(n−1)/(3k−(n+2)).\" Lean retains these formulas literally; refute_claim_11 shows that the printed first bound fails at the degenerate instance n=k=1, f=2, rather than silently adding a nondegeneracy hypothesis.",
+     "readback": "Any set of f mutually unbiased weighing matrices of order n and weight k satisfies f≤(n−1)(n+4)/6, and also f≤k(n−1)/(3k−(n+2)) when 3k−(n+2)>0.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "ff66ccff",
@@ -71564,7 +72378,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z",
+   "severity": "实质性"
   },
   "A2596.claim_12": {
    "id": "A2596.claim_12",
@@ -71574,11 +72390,33 @@
    "label": "Proposition 5.1",
    "original": "Let $W_1,W_2$ be unbiased weighing matrices of order $n$ and weight $k$. Assume $k\\equiv0\\pmod 3$. Then, every row of $W_2$ is presented as a $C_3(W_1)^\\perp$ codeword.",
    "plain": "C_3(W) 为 ZMod 3 上由行生成的子模 span，dualOf 为其标准点积正交补（子模 carrier 定义）。无偏按整数形：存在 m 使 k=m·m 且 W1W2^T=mU。k≡0(3) 且为平方数⇒3|m⇒行内积在 ZMod 3 为 0，再由 span 归纳到全部码字。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "Proposition 5.1 states: \"Assume k≡0 (mod 3). Then, every row of W₂ is presented as a C_3(W₁)^⊥ codeword.\" The definitions cast integer entries into ZMod 3 and use the standard dot-product dual, with the correct W₂-row/W₁-code orientation.",
+     "readback": "If two order-n weight-k weighing matrices are unbiased and 3 divides k, then every row of W₂, viewed over F₃, belongs to the dual of the ternary code generated by the rows of W₁.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71592,7 +72430,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_13": {
    "id": "A2596.claim_13",
@@ -71602,11 +72441,33 @@
    "label": "Remark 5.2(1)-(2)",
    "original": "(1) It follows from the proof of Proposition 5.1 that $C_3(W_2)\\subset C_3(W_1)^\\perp$. (2) Since $W_1W_1^T\\equiv W_2W_2^T\\equiv O\\pmod 3$, $C_3(W_1),C_3(W_2)$ are self-orthogonal. (3) For the case $n=k$ a similar observation is given in [HK].",
    "plain": "(1) 即 Proposition 5.1 生成元版本经 span_le 到子模包含；(2) 行内积 =(kI) 在 ZMod 3 为 0（3|k），同样 span_le。第 (3) 项为文献指针，单列 skipped。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The remark states: \"C_3(W₂)⊂C_3(W₁)^⊥\" and \"C_3(W₁),C_3(W₂) are self-orthogonal.\" Lean expresses these as the three corresponding submodule inclusions and retains the hypothesis k%3=0.",
+     "readback": "Under the same unbiasedness and divisibility-by-three hypotheses, the row code of W₂ lies in the dual of the row code of W₁, and both row codes are self-orthogonal.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71620,7 +72481,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_14": {
    "id": "A2596.claim_14",
@@ -71630,11 +72492,33 @@
    "label": "Remark 5.3",
    "original": "The result may be generalized to codes over $\\mathbb{F}_p$ ($p$ prime, $p\\ge5$): let $W_1,W_2$ be unbiased of order $n$ weight $k$ with $k\\equiv0\\pmod p$; then every row of $W_2$ is a codeword of the dual code over $\\mathbb{F}_p$ generated by rows of $W_1$.",
    "plain": "与 Proposition 5.1 同证，p 改为任意素数（保留印刷的 p≥5 条件）：p|k=m·m⇒p|m，行内积在 ZMod p 为 0，span 归纳。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The printed generalisation is for \"a prime with p≥5\" and assumes \"k≡0 (mod p),\" concluding that every row of W₂ is a codeword of the dual code over F_p. The Lean prime, lower-bound, congruence, and dual-code statements all match.",
+     "readback": "For every prime p≥5, unbiased order-n weight-k weighing matrices with p dividing k have every row of W₂ in the dual of the code over F_p generated by the rows of W₁.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71648,7 +72532,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_15": {
    "id": "A2596.claim_15",
@@ -71658,12 +72543,22 @@
    "label": "Proposition 6.1",
    "original": "No weighing matrix of order $n$ and weight $9$ has an unbiased mate for $n=10,12,14$.",
    "plain": "Pair9 用整数形无偏（3U）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The proposition says: \"No weighing matrix of order n and weight 9 has an unbiased mate for n=10,12,14.\" Lean's three negated Pair9 assertions state exactly those three nonexistence claims.",
+     "readback": "There is no unbiased pair of weighing matrices of weight nine in any of orders 10, 12, and 14.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：n=10、12 可由一阶矩计数+奇偶性在 Lean 内证明（proofs/A1648_claim3_prove.lean 已有一般引理），但 n=14 一阶矩无矛盾（总量 350≥126，且显式整数矩阵满足全部一阶矩与奇偶约束，见 A1648_claim1_n14_notes.md），二阶矩计数同样不排除。论文实际证明依赖 14 阶 weight 9 分类（7 个等价类，Table 1 引 [HM]）加 Magma+C+Cliquer 团枚举，Mathlib 无此分类与枚举，无法在 Lean 内核复现。已试计数/奇偶/二阶矩路线并被可行性见证排除。open。"
+   "open": "open：n=10、12 可由一阶矩计数+奇偶性在 Lean 内证明（proofs/A1648_claim3_prove.lean 已有一般引理），但 n=14 一阶矩无矛盾（总量 350≥126，且显式整数矩阵满足全部一阶矩与奇偶约束，见 A1648_claim1_n14_notes.md），二阶矩计数同样不排除。论文实际证明依赖 14 阶 weight 9 分类（7 个等价类，Table 1 引 [HM]）加 Magma+C+Cliquer 团枚举，Mathlib 无此分类与枚举，无法在 Lean 内核复现。已试计数/奇偶/二阶矩路线并被可行性见证排除。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_16": {
    "id": "A2596.claim_16",
@@ -71673,11 +72568,33 @@
    "label": "Proposition 6.2",
    "original": "A pair of unbiased weighing matrices of order $13$ and weight $9$ exists. If $n\\le 9$ and $n=11$, then there exists no weighing matrix for order $n$ and weight $9$.",
    "plain": "13 阶一对由显式矩阵逐项 decide 验证（两矩阵与乘积 witnessing 矩阵 WW^T=9I、积=3U）；1≤n≤9 或 n=11 不存在由行范数计数（n=9 时 mod 2 行内积论证）得出，移植自旧 proofs/A1648_claim2_prove.lean。补 1≤n 守卫：0 阶空矩阵平凡满足定义，论文语境阶为正整数（旧版审核已认可）。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The proposition asserts: \"A pair of unbiased weighing matrices of order 13 and weight 9 exists,\" and the preceding text supplies the nonexistence range n≤9 and n=11. Lean combines these with the correct inclusive small-order range and the separate equality n=11.",
+     "readback": "An unbiased pair of order thirteen and weight nine exists, while no single weighing matrix of weight nine exists in any positive order at most nine or in order eleven.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71691,7 +72608,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_17": {
    "id": "A2596.claim_17",
@@ -71701,11 +72619,33 @@
    "label": "Corollary 6.3",
    "original": "The smallest order for which there exists a pair of unbiased weighing matrices of weight 9 is 13.",
    "plain": "13 阶存在性同 claim_16；一切 1≤n<13 不存在：n≤9、11 无 weighing 矩阵，n=10、12 由一阶矩+α 类计数证明，移植自旧 proofs/A1648_claim3_prove.lean。1≤n 守卫同上。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The corollary states: \"The smallest order for which there exists a pair of unbiased weighing matrices of weight 9 is 13.\" The Lean conjunction of existence at 13 and nonexistence for 1≤n<13 is equivalent to that statement.",
+     "readback": "A weight-nine unbiased pair exists in order thirteen, and no such pair exists in any positive order below thirteen.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2596,
+    "at": "2026-12-12T16:13:31Z",
+    "module": "Audit.A2596",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -71719,7 +72659,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_18": {
    "id": "A2596.claim_18",
@@ -71729,12 +72670,22 @@
    "label": "Proposition 6.4",
    "original": "The maximum size of mutually unbiased weighing matrices of order 13 and weight 9 is 3.",
    "plain": "最大数展开为 HasSet9 13 3 ∧ ¬HasSet9 13 4（有更大集则子集给出 card=4 的集）；MutUnb9 已补「每元为 IsW9」（旧版 claim_4 因缺此条 retired，本版重新形式化）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The paper states: \"The maximum size among sets of mutually unbiased weighing matrices of order 13 and weight 9 is 3.\" Max9 13 3 expresses existence of a three-element set together with nonexistence of a four-element set.",
+     "readback": "The largest possible cardinality of a set of mutually unbiased order-thirteen weight-nine weighing matrices is three.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：存在性需提取 Table Tab:13M 的三个 13 阶矩阵并 decide 验证（表格以 2 代 -1 且篇幅大，本轮未提取）；不存在性须对全部 8 个 13 阶等价类做 Γ_9 团枚举（Magma+Cliquer，论文 Sec 5 方法），Lean 内无法复现。Proposition 4.3 仅给出 f≤9（不足以定 3），且其一般印刷版已被 claim_11 证伪不能援引。已试用 claim_16 的显式矩阵对，未能验证三元集。open。"
+   "open": "open：存在性需提取 Table Tab:13M 的三个 13 阶矩阵并 decide 验证（表格以 2 代 -1 且篇幅大，本轮未提取）；不存在性须对全部 8 个 13 阶等价类做 Γ_9 团枚举（Magma+Cliquer，论文 Sec 5 方法），Lean 内无法复现。Proposition 4.3 仅给出 f≤9（不足以定 3），且其一般印刷版已被 claim_11 证伪不能援引。已试用 claim_16 的显式矩阵对，未能验证三元集。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_19": {
    "id": "A2596.claim_19",
@@ -71744,12 +72695,22 @@
    "label": "Proposition 6.5",
    "original": "The maximum size among sets of mutually unbiased weighing matrices of order 15 and weight 9 is 7.",
    "plain": "展开为 HasSet9 15 7 ∧ ¬HasSet9 15 8；成员须为 IsW9（同 claim_18 的修正）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The printed proposition says: \"The maximum size among sets of mutually unbiased weighing matrices of order 15 and weight 9 is 7.\" The Lean maximum predicate uses existence at seven and nonexistence at eight.",
+     "readback": "The largest possible cardinality of a set of mutually unbiased order-fifteen weight-nine weighing matrices is seven.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：存在性需 Table Tab:15-12 七个矩阵的提取与验证；不存在性须对 37 个 15 阶类做团枚举并结合 SDP 上界表（Table UB），Lean 无此枚举与 SDP 基础设施。已试 Proposition 4.3 特化路线，因一般版已被 claim_11 证伪而不可用。open。"
+   "open": "open：存在性需 Table Tab:15-12 七个矩阵的提取与验证；不存在性须对 37 个 15 阶类做团枚举并结合 SDP 上界表（Table UB），Lean 无此枚举与 SDP 基础设施。已试 Proposition 4.3 特化路线，因一般版已被 claim_11 证伪而不可用。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_20": {
    "id": "A2596.claim_20",
@@ -71759,12 +72720,22 @@
    "label": "Proposition 6.6",
    "original": "The maximum size among sets of mutually unbiased weighing matrices of order 16 and weight 9 is 15.",
    "plain": "展开为 HasSet9 16 15 ∧ ¬HasSet9 16 16；成员须为 IsW9。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "Proposition 6.6 states: \"The maximum size among sets of mutually unbiased weighing matrices of order 16 and weight 9 is 15.\" Max9 16 15 faithfully combines a fifteen-element construction with the exclusion of sixteen elements.",
+     "readback": "The largest possible cardinality of a set of mutually unbiased order-sixteen weight-nine weighing matrices is fifteen.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：上界 ¬HasSet9 16 16 数学上由 Proposition 4.3 第二界（3k-(n+2)=9>0 时 f≤9·15/9=15）得出，但需在 Lean 内形式化 Lemma 4.1 的球面等价与 LP 界证明链，而二者印刷版均已被 claim_9、claim_11 证伪（缺假设），不能直接援引；存在性需 Tables Tab:16/Tab:16-2 十五矩阵提取。open。"
+   "open": "open：上界 ¬HasSet9 16 16 数学上由 Proposition 4.3 第二界（3k-(n+2)=9>0 时 f≤9·15/9=15）得出，但需在 Lean 内形式化 Lemma 4.1 的球面等价与 LP 界证明链，而二者印刷版均已被 claim_9、claim_11 证伪（缺假设），不能直接援引；存在性需 Tables Tab:16/Tab:16-2 十五矩阵提取。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_21": {
    "id": "A2596.claim_21",
@@ -71774,12 +72745,22 @@
    "label": "Proposition 6.9",
    "original": "$W_{max}(17,9)\\in\\{5,\\dots,18\\}$ and $W_{max}(18,9)\\in\\{4,\\dots,21\\}$.",
    "plain": "区间展开为 HasSet9 n a ∧ ¬HasSet9 n (b+1)（子集论证同 claim_18）；成员须为 IsW9。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The paper prints: \"W_max(17,9)∈{5,6,…,18}, W_max(18,9)∈{4,5,…,21}.\" Range9 encodes each interval by a construction at the lower endpoint and exclusion of one more than the upper endpoint.",
+     "readback": "The maximum size for order seventeen lies from five through eighteen, and the maximum size for order eighteen lies from four through twenty-one.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：下界需 17/18 阶显式矩阵（Tables Tab:17/Tab:18，未提取），上界需 Proposition 4.3 界的 Lean 证明链（障碍同 claim_20）。已试区间展开与子集等价性，两端构造均缺。open。"
+   "open": "open：下界需 17/18 阶显式矩阵（Tables Tab:17/Tab:18，未提取），上界需 Proposition 4.3 界的 Lean 证明链（障碍同 claim_20）。已试区间展开与子集等价性，两端构造均缺。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_22": {
    "id": "A2596.claim_22",
@@ -71789,12 +72770,22 @@
    "label": "Proposition 6.11",
    "original": "$W_{\\max}(19,9)\\in\\{6,\\dots,27\\}$.",
    "plain": "区间展开为 HasSet9 19 6 ∧ ¬HasSet9 19 28；成员须为 IsW9。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The proposition states: \"W_max(19,9)∈{6,7,…,27}.\" Lean's Range9 19 6 27 gives the corresponding lower construction and upper exclusion with the correct endpoints.",
+     "readback": "The maximum size of a mutually unbiased set of order-nineteen weight-nine weighing matrices lies from six through twenty-seven.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：19 阶分类未知，论文由三元极大自正交码搜得 6 矩阵（Table Tab:19）并援引 Proposition 4.3 上界 27；Lean 无码分类搜索与界证明链。open。"
+   "open": "open：19 阶分类未知，论文由三元极大自正交码搜得 6 矩阵（Table Tab:19）并援引 Proposition 4.3 上界 27；Lean 无码分类搜索与界证明链。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_23": {
    "id": "A2596.claim_23",
@@ -71804,12 +72795,22 @@
    "label": "Proposition 6.12",
    "original": "$W_{\\max}(20,9)\\in\\{4,5,\\ldots,34\\}$.",
    "plain": "区间展开为 HasSet9 20 4 ∧ ¬HasSet9 20 35；成员须为 IsW9。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The printed result is: \"W_max(20,9)∈{4,5,…,34}.\" The Lean range statement matches both endpoints and uses order twenty with weight nine.",
+     "readback": "The maximum size of a mutually unbiased set of order-twenty weight-nine weighing matrices lies from four through thirty-four.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：下界 4 元集由 Corollary 3.6（n=4、q=5）得到，但 Corollary 3.6 印刷版已被 claim_8 证伪；其 n=4 特例需 GF(5) 上 4 个 suitable Latin squares 的 Lean 构造（未建）。上界 34 同 claim_20 障碍。已试直接引用 Corollary 3.6 的 n≥2 特例形式，因印刷版无此假设而不可援引。open。"
+   "open": "open：下界 4 元集由 Corollary 3.6（n=4、q=5）得到，但 Corollary 3.6 印刷版已被 claim_8 证伪；其 n=4 特例需 GF(5) 上 4 个 suitable Latin squares 的 Lean 构造（未建）。上界 34 同 claim_20 障碍。已试直接引用 Corollary 3.6 的 n≥2 特例形式，因印刷版无此假设而不可援引。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
   },
   "A2596.claim_24": {
    "id": "A2596.claim_24",
@@ -71819,12 +72820,246 @@
    "label": "Proposition 6.13",
    "original": "$W_{\\max}(21,9)\\in\\{3,\\dots,45\\}$, $W_{\\max}(22,9)\\in\\{2,\\dots,63\\}$, $W_{\\max}(23,9)\\in\\{9,\\dots,99\\}$, $W_{\\max}(24,9)\\in\\{6,\\dots,96\\}$.",
    "plain": "四个阶各展开为 HasSet9 n a ∧ ¬HasSet9 n (b+1)；成员须为 IsW9。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2596,
+     "verdict": "ok",
+     "note": "The paper lists exactly: \"W_max(21,9)∈{3,4,…,45}, W_max(22,9)∈{2,3,…,63}, W_max(23,9)∈{9,10,…,99}, W_max(24,9)∈{6,7,…,96}.\" All four Lean ranges reproduce these values, including the SDP upper bound 96 at order 24.",
+     "readback": "The maximum sizes for orders 21, 22, 23, and 24 lie respectively in the intervals 3–45, 2–63, 9–99, and 6–96.",
+     "at": "2026-12-12T16:13:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "open：21–24 阶分类未知，下界由论文 Sec 5 码方法搜得（Tables Tab:21–24 显式矩阵未提取），上界为 LP/SDP 计算值（Table UB，含 Prop 4.4 的 SDP 对象，见 skipped），Lean 内不可复现。open。"
+   "open": "open：21–24 阶分类未知，下界由论文 Sec 5 码方法搜得（Tables Tab:21–24 显式矩阵未提取），上界为 LP/SDP 计算值（Table UB，含 Prop 4.4 的 SDP 对象，见 skipped），Lean 内不可复现。open。",
+   "frozen_at": "2026-12-12T16:13:31Z"
+  },
+  "A2568s1.claim_1": {
+   "id": "A2568s1.claim_1",
+   "form": "A2568s1",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Proposition 3.6, kspreliminaries.tex L154–161, pro:BBdet",
+   "original": "If $A_{1}, \\dots , A_{m}$ are positive semidefinite Hermitian matrices, then the polynomial \\[ \\mydet{\\sum_{i} z_{i} A_{i}} \\] is real stable.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s2.claim_1": {
+   "id": "A2568s2.claim_1",
+   "form": "A2568s2",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Proposition 3.9, kspreliminaries.tex L207–210, prop:setreal",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2568.claim_2",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s2"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2568s15.claim_1": {
+   "id": "A2568s15.claim_1",
+   "form": "A2568s15",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Theorem 3.11, kspreliminaries.tex L264–269, thm:jacobi",
+   "original": "For an invertible matrix $A$ and another matrix $B$ of the same dimensions, \\[ \\partial_{t} \\mydet{A + tB} =  \\mydet{A}\\trace{A^{-1} B} . \\]",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s22.claim_1": {
+   "id": "A2568s22.claim_1",
+   "form": "A2568s22",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 12, Lemma 5.5, ksbarriers.tex L96–103, lem:bivariate",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s27.claim_1": {
+   "id": "A2568s27.claim_1",
+   "form": "A2568s27",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 17, Theorem 6.1, kspaving.tex L7–10, thm:paving",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2568.claim_27",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s27"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2568s29.claim_1": {
+   "id": "A2568s29.claim_1",
+   "form": "A2568s29",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 17, Constant coefficient for m = d, ksconclusion.tex L4–11",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2580s10.claim_1": {
+   "id": "A2580s10.claim_1",
+   "form": "A2580s10",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 5, Lemma 3.2, kspreliminaries.tex L55–66, lem:interlacing",
+   "original": "Let $f_{1}, \\dotsc , f_{k}$ be polynomials of the same degree that are real-rooted and have positive leading coefficients. Define \\[ f_{\\emptyset} = \\sum_{i=1}^{k} f_{i}. \\] If $f_{1}, \\dotsc , f_{k}$ have a common interlacing, then there exists an $i$ so that the largest root of $f_{i}$ is at most the largest root of $f_{\\emptyset}$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2580s13.claim_1": {
+   "id": "A2580s13.claim_1",
+   "form": "A2580s13",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Theorem 3.7, kspreliminaries.tex L173–181, thm:marden",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2580.claim_13",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s13"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2580s14.claim_1": {
+   "id": "A2580s14.claim_1",
+   "form": "A2580s14",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Corollary 3.8, kspreliminaries.tex L183–189, cor:partialRealStable",
+   "original": "\\begin{corollary}\\label{cor:partialRealStable}\nIf $p \\in \\R[z_{1}, \\dots , z_{m}]$ is real stable,\n  then so is\n\\[\n  (1 - \\partial_{z_{1}}) p (z_{1}, \\dots , z_{m}).\n\\]\n\\end{corollary}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2580.claim_14",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s14"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2580s3.claim_1": {
+   "id": "A2580s3.claim_1",
+   "form": "A2580s3",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Lemma 3.10, kspreliminaries.tex L243–248, lem:rank1update",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2580.claim_3",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2580s7.claim_1": {
+   "id": "A2580s7.claim_1",
+   "form": "A2580s7",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Lemma 3.12, kspreliminaries.tex L278–283, lem:traceProd",
+   "original": "If $A$ and $B$ are positive semidefinite matrices of the same dimension, then\n\\[\n  \\trace{A B} \\geq 0.\n\\]",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2580s16.claim_1": {
+   "id": "A2580s16.claim_1",
+   "form": "A2580s16",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Theorem 4.1, ksmixed.tex L3–14, thm:mixed",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2580s17.claim_1": {
+   "id": "A2580s17.claim_1",
+   "form": "A2580s17",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Lemma 4.2, ksmixed.tex L24–30, cor:jameslee",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2580.claim_17",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s17"
+    }
+   ],
+   "reports": [],
+   "result": null
   }
  }
 }
