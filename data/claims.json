@@ -3338,23 +3338,6 @@
   "user": "wanghaoyu-hue",
   "at": "2026-12-10T09:52:26Z"
  },
- "1507.02137": {
-  "user": "ff66ccff",
-  "status": "claimed",
-  "at": "2026-12-12T22:15:34Z",
-  "issue": 2696,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Lemma (lemmaF), lines 282-284; proof sentence lines 303-311",
-    "severity": "笔误"
-   },
-   {
-    "label": "Section 4, wording after the displayed relations (1) (line 615; same wording at lines 579 and 650)",
-    "severity": "笔误"
-   }
-  ]
- },
  "2607.23415": {
   "status": "done",
   "auditors": [
