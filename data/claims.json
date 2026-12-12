@@ -3658,14 +3658,11 @@
   ]
  },
  "1107.1121": {
-  "status": "done",
-  "auditors": [
-   "ZXHYCZX",
-   "ff66ccff"
-  ],
-  "user": "ZXHYCZX",
-  "at": "2026-12-10T11:04:09Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:01:52Z",
+  "issue": 2620,
+  "lead_for": [
    {
     "label": "Theorem f1 (Ore size condition for Hamilton paths/cycles), lines 1868-1878",
     "severity": "轻微"
