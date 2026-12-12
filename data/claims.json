@@ -4533,5 +4533,12 @@
   "at": "2026-12-12T18:07:42Z",
   "issue": 2627,
   "version": "v2"
+ },
+ "1503.05121": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:10:04Z",
+  "issue": 2630,
+  "version": "v3"
  }
 }
