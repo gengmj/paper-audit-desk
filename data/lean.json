@@ -20362,6 +20362,103 @@
     }
    ],
    "all_skipped": true
+  },
+  "A2657": {
+   "id": "A2657",
+   "paper": "1103.2926",
+   "user": "lizaixi01",
+   "issue": 2657,
+   "at": "2026-12-12T18:51:15Z",
+   "version": "v6",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "Szemerédi-Trotter 定理（引用背景结果 [SzT]）；其证明需要平面图欧拉公式与交叉数不等式（依赖 Jordan 曲线定理）或多项式剖分（依赖 Borsuk-Ulam 定理），Mathlib v4.36.0 均缺少这些基础设施，在最多三分之一 open 的限制下无法证明。"
+    },
+    {
+     "label": "Theorem 2.1",
+     "why": "论文主定理涉及 R^d 中实代数簇作为 C^d 中 k 维次数不超过 C_0 的复代数簇的实点集、实光滑点及 k 维实切空间 T_p l 的横截性；Mathlib v4.36.0 缺少仿射复代数簇的次数（由一般余维数 k 仿射子空间交点数定义）、局部复流形光滑点及实/复切空间的标准定义，且证明依赖 Borsuk-Ulam、Bézout 与 Milnor-Thom 等定理。"
+    },
+    {
+     "label": "Corollary 2.4",
+     "why": "k 维仿射子空间的弱 Szemerédi-Trotter 界是 Theorem 2.1 的直接推论，需经由多项式火腿三明治剖分（Borsuk-Ulam 定理）、Milnor-Thom 连通分支界与复代数簇几何归纳证明，Mathlib v4.36.0 缺少上述定理，无法给出 Lean 证明。"
+    },
+    {
+     "label": "Corollary 2.5",
+     "why": "C^2 中点与复直线的弱 Szemerédi-Trotter 界是 Corollary 2.4（k=2, d=4）的特例，其第 3 节独立证明亦依赖多项式火腿三明治定理、Harnack 曲线定理、Bézout 定理及平面图交叉数不等式，Mathlib v4.36.0 均缺失，无法证明。"
+    },
+    {
+     "label": "Corollary 2.6",
+     "why": "四元数平面 H^2 中点与四元数直线的弱 Szemerédi-Trotter 界由 Corollary 2.4（k=4, d=8）推出，依赖尚未在 Mathlib v4.36.0 中建立的高维多项式剖分与代数几何关联界理论，无法证明。"
+    },
+    {
+     "label": "Corollary 2.7",
+     "why": "C^2 中点与复单位圆的弱 Szemerédi-Trotter 界由 Theorem 2.1（k=2, d=4, C_0=4）推出，依赖 Theorem 2.1 的多项式剖分与复代数簇理论，Mathlib v4.36.0 缺少前置定理，无法证明。"
+    },
+    {
+     "label": "Corollary 2.8",
+     "why": "C^2 中复单位距离上界 O_eps(|P|^(4/3+eps)) 由 Corollary 2.7 直接推出，同样依赖 Theorem 2.1 的高维关联几何基础设施，Mathlib v4.36.0 缺少前置定理，无法证明。"
+    },
+    {
+     "label": "Corollary 2.9",
+     "why": "实矩阵与向量的和积估计 |V+W|+|AW| ≥ c n^(5/4-eps) 由 Corollary 2.4 推出（即便 k=1 也等价于 Elekes 借助 Szemerédi-Trotter 得到的 n^(5/4) 和积界），Mathlib v4.36.0 缺少 Szemerédi-Trotter / k-flat 关联定理，无法证明。"
+    },
+    {
+     "label": "Corollary 2.11",
+     "why": "成对独立 r-rich 仿射变换个数的上界 A n^(4+eps)/r^3 由 Corollary 2.4（k=d, 维数 2d）推出，Mathlib v4.36.0 缺少 Corollary 2.4 及其多项式剖分前置理论，无法证明。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "涉及 C^d 中不可约复代数簇的次数（通过一般余维数 r 仿射子空间的交点数定义）与其定义多项式组复杂度之间的定量关系（引用 Breuillard-Green-Tao Theorem A.3 / Mumford），Mathlib v4.36.0 缺少复仿射代数簇次数的定义与相应定量代数几何定理。"
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "涉及由次数不超过 D 的 m 个复多项式定义的代数集分解为 O_{m,D,d}(1) 个不可约复代数簇且每个次数为 O_{m,D,d}(1)（引用 Breuillard-Green-Tao Lemma A.4 与 3.5），Mathlib v4.36.0 缺少复仿射代数簇的次数定义与定量不可约分解理论。"
+    },
+    {
+     "label": "Proposition 4.4",
+     "why": "涉及 C^d 中 k 维次数不超过 D 的复代数簇的光滑点集与奇异点集 V^sing（由局部 k 维复流形定义），并断言 V^sing 可被 O_{D,d}(1) 个维数至多 k-1、次数 O_{D,d}(1) 的子簇覆盖；Mathlib v4.36.0 缺少仿射复代数簇次数、局部复流形光滑点及定量分解基础设施。"
+    },
+    {
+     "label": "Corollary 4.5",
+     "why": "由 Proposition 4.4 迭代得到的复代数簇按光滑点集 V^smooth 与低维子簇光滑点集 W^smooth 的定量覆盖，同样依赖 Mathlib v4.36.0 中缺失的复代数簇次数与光滑点定义。"
+    },
+    {
+     "label": "Proposition 4.6",
+     "why": "涉及复代数簇 V 的实点集 V_R、光滑实点集 V_R^smooth、复切空间 T_p V 与实切空间 T_p V_R := T_p V ∩ R^d 的维数及低维子簇光滑点覆盖，Mathlib v4.36.0 缺少复代数簇次数、光滑点与复/实切空间的标准定义。"
+    },
+    {
+     "label": "Theorem 5.4",
+     "why": "多项式火腿三明治定理（Stone-Tukey）：本意要求存在非零多项式 Q（印刷版遗漏 Q ≠ 0 使得按字面 Q=0 平凡成立，但不宜借此空洞证出），而非零版本的证明依赖高维 Borsuk-Ulam 定理及球面拓扑度/同调理论，Mathlib v4.36.0 尚未包含 Borsuk-Ulam 定理。"
+    },
+    {
+     "label": "Corollary 5.5",
+     "why": "Guth-Katz 多项式胞腔分解推论由 Theorem 5.4（非零多项式火腿三明治定理）迭代得到（印刷版同样遗漏 Q ≠ 0 及各开胞腔两两不相交的条件，且证明末句有 D^(1/d) 应为 D^d 的笔误），其真实版本依赖 Borsuk-Ulam 定理，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 5.7",
+     "why": "归纳步骤命题断言在假设 Theorem 2.1 对更小 d+k 成立的前提下，R^(2k) 中 r 维次数不超过 D 的实代数簇 Sigma 上的关联数满足目标界；依赖 Theorem 2.1 的全部代数簇、维数、次数、光滑点与切空间定义及 Proposition 4.4 / Corollary 4.5，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 5.10",
+     "why": "去掉 Theorem 2.1 的公理 (iv) 并将公理 (v) 中的切空间替换为实代数簇的光滑曲线切锥 C_p l，依赖 Theorem 2.1 的复/实代数簇次数、维数及奇异点处切锥的定义与 Corollary 4.5 的定量奇点分解，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Theorem A.1",
+     "why": "Oleinik-Petrovsky-Milnor-Thom 连通分支上界（{x ∈ R^d : P(x) ≠ 0} 的连通分支数为 O_d(D^d)）；其证明依赖 Sard/泛型微扰下梯度映射 ∇P : C^d → C^d 纤维有限性及 C^d 中的复 Bézout 定理，Mathlib v4.36.0 缺少多变量复 Bézout 定理，无法证明。"
+    },
+    {
+     "label": "Theorem A.2",
+     "why": "实半代数集 {x ∈ V \\ W : P(x) ≠ 0} 的连通分支上界 O_{M,d,k}(D^k) 使用了论文第 4 节仅作非正式说明的代数集复杂度（complexity at most M）、实代数集维数、法丛 NV 的 Zariski 闭包及仿射 Bézout 不等式，Mathlib v4.36.0 均缺少相关定义与定理。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -78057,6 +78154,34 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A2657.claim_1": {
+   "id": "A2657.claim_1",
+   "form": "A2657",
+   "paper": "1103.2926",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3",
+   "original": "Suppose $P, L, \\I$ obey all the specified axioms. We begin with two standard trivial bounds: \\begin{lemma}[Trivial bounds]\\label{triv-lem} We have $|\\I| \\leq C_0^{1/2} |P| |L|^{1/2} + |L|$ and $|\\I| \\leq C_0^{1/2} |L| |P|^{1/2} + |P|$. \\end{lemma}",
+   "plain": "对任意维数 d、实数 C_0 ≥ 1、R^d 中有限点集 P、R^d 中有限子集族 L 及关联集 I ⊆ {(p, l) ∈ P × L : p ∈ l}，若满足公理 (ii)（任意两个不同 l1, l2 ∈ L 最多与 C_0 个 p ∈ P 关联）与公理 (iii)（任意两个不同 p1, p2 ∈ P 最多与 C_0 个 l ∈ L 关联），则 |I| ≤ C_0^(1/2) |P| |L|^(1/2) + |L| 且 |I| ≤ C_0^(1/2) |L| |P|^(1/2) + |P|。该引理本质为组合 Kővári-Sós-Turán / Cauchy-Schwarz 界，证明仅用到公理 (ii)-(iii) 而无需实代数簇或公理 (i),(iv),(v)，故形式化省去未用到的几何假设得到更强陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2657,
+    "at": "2026-12-12T18:51:15Z",
+    "module": "Audit.A2657",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
