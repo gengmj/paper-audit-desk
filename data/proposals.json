@@ -98,11 +98,32 @@
   "year": 2022,
   "field": "cs.GT",
   "topic": "alg",
-  "abstract": "The minimax theorem for zero-sum games is easily proved from the strong duality theorem of linear programming. For the converse direction, the standard proof by Dantzig (1951) is known to be incomplete. We explain and combine classical theorems about solving linear equations with nonnegative variables to give a correct alternative proof, more directly than Adler (2013). We also extend Dantzig's game so that any max-min strategy gives either an optimal LP solution or shows that none exists.",
   "note": "建议审计 Theorem 1 与 Proposition 10 的强对偶和严格互补结论：若实线性规划 max{cᵀx | Ax≤b, x≥0} 与 min{bᵀy | Aᵀy≥c, y≥0} 均可行，则存在目标值相等的最优解对，每对互补变量与对应松弛量恰有一个为零，这两个经典结论可用有限矩阵乘法、内积与逐坐标不等式表述。",
   "user": "KEYLUNdhdh",
   "issue": 2610,
   "at": "2026-12-12T16:46:18Z",
+  "status": "accepted",
+  "tries": 1,
+  "why": "矩阵、实向量、逐坐标不等式、有限内积与存在性命题均可直接用 Mathlib 及少量辅助定义表达，结论确定且无需另建大块理论。",
+  "claim": "对所述可行线性规划及其对偶，存在目标值相等的最优解，并且每个原始变量与相应对偶松弛、每个对偶变量与相应原始松弛均恰有一个为零。",
+  "mathlib": [
+   "Mathlib.Data.Matrix.Basic",
+   "Mathlib.Data.Matrix.Mul",
+   "Mathlib.Data.Real.Basic"
+  ],
+  "decided_at": "2026-12-12T16:48:51Z"
+ },
+ {
+  "id": "1405.2480",
+  "title": "A Quantitative Doignon-Bell-Scarf Theorem",
+  "year": 2014,
+  "field": "math.MG",
+  "topic": "other",
+  "abstract": "The famous Doignon-Bell-Scarf Theorem is a Helly-type result about the existence of integer solutions on systems of linear inequalities. The purpose of this paper is to present the following quantitative generalization: Given an integer $k$, we prove that there exists a constant $c(n,k)$, depending only on the dimension $n$ and $k$, such that if a polyhedron ${x: Ax \\leq b}$ contains exactly k integer solutions, then there exists a subset of the rows, of cardinality no more than $c(n,k)$, defining a polyhedron that contains exactly the same $k$ integer points. In this case $c(n,0) = 2^n$ is the original case of Doignon-Bell-Scarf for infeasible systems of inequalities. We work on both upper and lower bounds for the constant $c(n,k)$ and discuss some consequences, including a Clarkson-style algorithm to find the $l$-th best solution of an integer program with respect to the ordering induced by the objective function.",
+  "note": "建议审计 Theorem 1 及紧随其后的显式上界：若 n 维有限线性不等式组 Ax≤b 恰有 k 个整数解，令 t=⌈2(k+1)/3⌉，则至多保留 t·2ⁿ−2t+2 行就能保持整数解集合完全相同，这是经典整数可行性证书的定量推广，可用有限行集和整数向量上的谓词等价表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 2612,
+  "at": "2026-12-12T16:50:00Z",
   "status": "pending"
  }
 ]

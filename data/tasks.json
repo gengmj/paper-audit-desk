@@ -1,5 +1,18 @@
 [
  {
+  "id": "2205.11196",
+  "title": "Zero-Sum Games and Linear Programming Duality",
+  "year": 2022,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 18,
+  "citations_checked": true,
+  "why": "对所述可行线性规划及其对偶，存在目标值相等的最优解，并且每个原始变量与相应对偶松弛、每个对偶变量与相应原始松弛均恰有一个为零。。推荐理由：建议审计 Theorem 1 与 Proposition 10 的强对偶和严格互补结论：若实线性规划 max{cᵀx | Ax≤b, x≥0} 与 min{bᵀy | Aᵀy≥c, y≥0} 均可行，则存在目标值相等的最优解对，每对互补变量与对应松弛量恰有一个为零，这两个经典结论可用有限矩阵乘法、内积与逐坐标不等式表述。",
+  "source": "user",
+  "added_by": "KEYLUNdhdh",
+  "added_at": "2026-12-12T16:48:51Z"
+ },
+ {
   "id": "1107.1052",
   "title": "The traveling salesman problem on cubic and subcubic graphs",
   "year": 2011,
