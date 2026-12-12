@@ -20648,6 +20648,87 @@
     "main": "Theorem 3",
     "at": "2026-12-12T19:19:35Z"
    }
+  },
+  "A2668": {
+   "id": "A2668",
+   "paper": "0709.1663",
+   "user": "lizaixi01",
+   "issue": 2668,
+   "at": "2026-12-12T19:23:15Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 3.1",
+     "why": "依赖非参数多元局部多项式 M-回归的完整渐近框架（联合/条件密度与条件期望导数 g(x)=G_1(m(x),x)、多元 Taylor 展开与词典序分块矩阵 S_{n,p}, B_1, B_2 等，Mathlib 4.36 缺乏正则条件密度与多元局部多项式平滑理论）；且印刷版公式中 m_{p+1}(x), m_{p+2}(x), \\tilde M(x), N_p(x) 仅在证明中定义、第二分支存在矩阵乘法维度错位 m_{p+1}(x){\\tilde M(x)-N_p S_p^{-1} B_1}，并省略了核对称性与 h→0 条件。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "刻画强混合平稳时间序列下多元局部多项式 M-回归极小化估计 \\hat\\beta_p(x) 的一致强 Bahadur 展开；所需核心对象（局部多项式 M-回归极小值、条件 (A7) 中的正则条件密度 f_{X|Y} 及 f_{(X_1,X_{l+1})|(Y_1,Y_{l+1})}、Remark 7 中的条件期望导数 G_1, G_2、Bradley 强逼近耦合定理及 Masry (1996) 一致收敛定理）均不在 Mathlib v4.36.0 中。"
+    },
+    {
+     "label": "Remark 1",
+     "why": "式 (10)（\\label{mathisca}）为 Theorem 3.2 在 \\varphi Lipschitz 连续时的细化一致 Bahadur 展开速率 O(\\log n / (nh^d)) a.s.，同样依赖整个多元局部多项式 M-回归、强混合过程、条件密度 (A7) 与 Bradley 强逼近框架，Mathlib v4.36.0 未提供相关理论。"
+    },
+    {
+     "label": "Remark 3",
+     "why": "式 (11)（\\label{pot}）给出使强混合系数衰减率 \\gamma[k]=O(k^{-c}) 满足条件 (A6) 可和性式 (19) 的显式下界 c > c(d,p,\\nu_2,\\bar a,\\lambda_1,\\lambda_2)，依赖于带宽渐近等价记号 h_n \\sim (\\log n / n)^{\\bar a}、L_n 与 (A6) 整套强混合渐近参数约定（且式 (19) 对所有 M>0 的依赖未完全定量化）。"
+    },
+    {
+     "label": "Remark 4",
+     "why": "式 (12)（\\label{gexp}）将 Theorem 3.2 推广到估计量分量的光滑泛函 G(\\hat\\beta_{p r}(x))；除依赖 Theorem 3.2 全部未形式化框架外，印刷版将 G 写作 R^d→R 却作用在标量分量 \\beta_{pr}(x) 上，无法在不改写原文的前提下直接类型检查。"
+    },
+    {
+     "label": "Corollary 3.3",
+     "why": "作为 Theorem 3.2（取 s=0）的线性化一致强 Bahadur 展开推论，直接依赖 Theorem 3.2、Proposition 3.1 以及强混合弱相依随机变量和的一致收敛定理（Masry 1996），相关非参数时间序列与条件密度理论均不在 Mathlib v4.36.0 中。"
+    },
+    {
+     "label": "Corollary 4.1",
+     "why": "给出可加 M-回归模型边缘积分估计 \\phi_{n1}(x_1) 的渐近正态性及分位数回归特例的渐近方差，依赖 Corollary 3.3、强混合平稳过程的中心极限定理（Bosq 1998 Theorem 1.7）、依分布收敛到正态分布及误差条件密度 f_\\varepsilon(0|x_1, X_2)，Mathlib v4.36.0 缺乏相关定理与框架。"
+    },
+    {
+     "label": "Lemma A1",
+     "why": "（\\label{L2}）给出中心化增量过程 \\sum R_{ni}(x;\\alpha,\\beta) 在紧集 D 与球 B_n^{(1)}, B_n^{(2)} 上的一致几乎必然界 M^{3/2} d_n，依赖全部局部多项式 M-回归定义 (A1)-(A6)、递归矩形链与 Bradley 强逼近耦合引理，Mathlib v4.36.0 未形式化。"
+    },
+    {
+     "label": "Lemma A2",
+     "why": "（\\label{xi}）断言 Q_2 \\le M^{3/2} d_n / 3 a.s.，其中 Q_2 仅在 Lemma A1 的证明内部定义，且结论与证明依赖 Lemma A1 的整套非参数 M-回归、强混合过程、条件密度与 Bradley 强逼近工具，无法脱离上下文且 Mathlib v4.36.0 缺少相关基础。"
+    },
+    {
+     "label": "Lemma A4",
+     "why": "（\\label{mm}）为强混合严格平稳序列的指数尾不等式，其证明核心依赖 Mathlib v4.36.0 缺失的 Bradley 耦合/强逼近引理；且印刷版陈述未对常数 C 量化、未明确 B_1, B_2, \\eta, n 的渐近量词（条件给出 r_n→∞, nB_1/\\eta→∞, q_n=[n/r_n]→∞），同时陈述定义 q_n=[n/r_n] 而证明采用 n=2q_n r_n+v 并略去余块 W_n'''。"
+    },
+    {
+     "label": "Lemma A5",
+     "why": "（\\label{Var1}）印刷版将左端写作单参数的 \\Cov(\\sum |\\psi_x(X_i,Y_i)|)（缺少第二个参数，类型不合法），且未在陈述中声明 h, p, d, \\nu_2 及密度条件 (A4)-(A5)，依赖强混合多元时间序列联合密度重叠积分分解（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma A6",
+     "why": "（\\label{Z}）对 Lemma A2 证明中定义的 U_{ni}^l（式 38）与 Lemma A1 证明中定义的 Z_{ni}（式 26）给出方差与协方差之和的界，依赖内部证明构造、(A2)-(A6)、Remark 7 条件密度界 (14) 及 Lemma A5，Mathlib v4.36.0 缺少对应非参数时间序列框架。"
+    },
+    {
+     "label": "Lemma A7",
+     "why": "（\\label{Var}）给出 \\Phi_{ni} 的方差与协方差之和在 x∈D, \\alpha∈B_n^{(1)}, \\beta∈B_n^{(2)} 上的一致界 C n h^d (M_n^{(1)})^2 M_n^{(2)}，依赖未形式化的局部多项式 M-回归记号 \\Phi_{ni}、条件 (A2)-(A6)、Remark 7 条件密度光滑性 (14) 及 Lemma A5。"
+    },
+    {
+     "label": "Lemma A8",
+     "why": "（\\label{Masry}）断言 \\sup_{x∈D} |S_{np}(x)-g(x)f(x)S_p| = O(h+(nh^d/\\log n)^{-1/2}) a.s.，直接引用 Masry (1996) Theorem 2（Mathlib v4.36.0 缺失），且正文中 S_{np}(x) 按式 (8) 定义为确定性积分矩阵而引理陈述为几乎必然随机收敛率，并依赖 Remark 7 的条件期望导数 g(x)。"
+    },
+    {
+     "label": "Lemma A9",
+     "why": "（\\label{L3}）给出 \\sum E\\Phi_{ni}(x;\\alpha,\\beta) 的一致二次型逼近误差 C M^{3/2} d_{n1}，依赖局部多项式 M-回归设置、(A1)-(A5) 与 (17)、Remark 7 中条件期望导数 G_1, G_2 的二阶展开及多元高阶导数矩阵 S_{np}(x)（Mathlib v4.36.0 缺少相关正则条件期望微积分框架）。"
+    },
+    {
+     "label": "Lemma A10",
+     "why": "（\\label{L1}）给出核加权得分和 \\frac{1}{nh^d} W_p S_{np}^{-1}(x) H_n^{-1} \\sum K_h(X_i-x)\\varphi(\\varepsilon_i)\\mu(X_i-x) 的一致几乎必然收敛率 O((\\log n / (nh^d))^{1/2})，直接调用 Masry (1996) Theorem 5 与 Lemma A8（Mathlib v4.36.0 缺失强混合非参数核估计一致收敛理论）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -78941,6 +79022,34 @@
    "result": null,
    "open": "论文第 2 节通过仿射对偶与引理 7 将该定理归约至 Rudnev 的三维点面关联定理（定理 6）；而定理 6 依赖 Guth-Katz 多项式方法与 Kollar 关于 P^3 中代数曲面包含直线的代数几何定理（Mathlib v4.36.0 缺少三维射影簇次数、直纹面与 Bezout 定理），因此无法从零形式化证明。已在 Elekes 紧性构造（例 5）及小有限域笛卡尔积上核验，未发现反例。",
    "notified": "2026-12-12T19:19:35Z"
+  },
+  "A2668.claim_1": {
+   "id": "A2668.claim_1",
+   "form": "A2668",
+   "paper": "0709.1663",
+   "user": "lizaixi01",
+   "label": "Lemma A3",
+   "original": "Suppose that $X$ and $Y$ are random variables which are $\\mathcal G-$ and $\\mathcal H-$ measurable, respectively, and that $E|X|^p<\\infty$, $E|Y|^q<\\infty,$ where $p,\\ q>1,\\ p^{-1}+q^{-1}<1$. Then $|EXY-EXEY|\\le 8\\|X\\|_p\\|Y\\|_q\\Big\\{\\sup\\limits_{A\\in \\mathcal G,B\\in \\mathcal H}|P(AB)-P(A)P(B)|\\Big\\}^{1-p^{-1}-q^{-1}}.$",
+   "plain": "对任意概率空间 (Ω, m₀, P)、其任意两个子 σ-代数 G ≤ m₀ 与 H ≤ m₀、分别关于 G 和 H 可测的实值随机变量 X 和 Y，以及满足 p > 1、q > 1 且 p⁻¹ + q⁻¹ < 1 的实数 p, q，若 |X|^p 与 |Y|^q 关于 P 可积（即 E|X|^p < ∞ 且 E|Y|^q < ∞），则 |E[XY] - E[X]E[Y]| ≤ 8 (E|X|^p)^(1/p) (E|Y|^q)^(1/q) (sup_{A ∈ G, B ∈ H} |P(A ∩ B) - P(A)P(B)|)^(1 - p⁻¹ - q⁻¹)。按统计论文惯例，随机变量取实值，P(AB) 记事件交集 P(A ∩ B)，‖X‖_p = (E|X|^p)^(1/p)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2668,
+    "at": "2026-12-12T19:23:15Z",
+    "module": "Audit.A2668",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
