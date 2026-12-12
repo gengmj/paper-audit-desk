@@ -2550,14 +2550,12 @@
   ]
  },
  "1011.3699": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "qyssz"
-  ],
-  "user": "qyssz",
-  "at": "2026-12-10T08:24:44Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:13:22Z",
+  "issue": 2635,
+  "version": "v3",
+  "lead_for": [
    {
     "label": "Example (rem_divisorial)",
     "severity": "轻微"
