@@ -19797,6 +19797,139 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Lemma 2.1",
+     "Lemma 2.2",
+     "Theorem 2.3",
+     "Lemma 2.4",
+     "Lemma 3.1",
+     "Lemma 3.2",
+     "Proposition 3.3",
+     "Theorem 4.1",
+     "Lemma 4.2",
+     "Theorem 4.3",
+     "Lemma 5.1",
+     "Corollary 5.2",
+     "Lemma 6.1",
+     "Theorem 6.2",
+     "Theorem 7.1",
+     "Theorem 8.1",
+     "Lemma 8.2",
+     "Lemma 8.3",
+     "Lemma 8.4"
+    ],
+    "missing": [
+     "Lemma 2.1",
+     "Lemma 2.2",
+     "Theorem 2.3",
+     "Lemma 2.4",
+     "Lemma 3.1",
+     "Proposition 3.3",
+     "Theorem 4.1",
+     "Theorem 4.3",
+     "Lemma 5.1",
+     "Corollary 5.2",
+     "Lemma 6.1",
+     "Theorem 6.2",
+     "Theorem 7.1",
+     "Theorem 8.1",
+     "Lemma 8.2",
+     "Lemma 8.3",
+     "Lemma 8.4"
+    ],
+    "main": "Theorem 1.1",
+    "at": "2026-12-12T17:10:08Z"
+   }
+  },
+  "A2613": {
+   "id": "A2613",
+   "paper": "math/0301343",
+   "user": "wzhyhxn",
+   "issue": 2613,
+   "at": "2026-12-12T17:16:07Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 2.1",
+     "why": "陈述含 dilation 集合 B·ξ 与 min(1/2|A||B|, 1/10|F|) 的确切常数，本身可写；但其证明要用容斥原理对 a+Bξ 的重数做 double counting 并对 ξ∈F* 取平均，Mathlib 缺少有限域上适合的容斥/卷积计数引理，无法在本次工作中给出内核可验证的证明，且非 open 名额所能容纳，故跳过。"
+    },
+    {
+     "label": "Lemma 2.2 (Sumset estimates)",
+     "why": "陈述依赖『任意加法组合 A±A±...±A』的任意长度表达式族与随长度变化的隐式常数 C K^C；论文未把该表达式族形式化定义，Lean 中无法在不换意的前提下忠实写出对任意这类组合的普遍量词。跳过。"
+    },
+    {
+     "label": "Theorem 2.3",
+     "why": "即 Balog-Szemeredi-Gowers 定理的 Gowers 定量形式，含 |G|≥|A||B|/K、cK^{-C}|A|^5 解的强陈述。其结果在 Mathlib 中没有对应定理，从零证明需重构 Gowers 的图论/能量论证，超出本次工作范围，故跳过。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "结论 |A'·A'-A'·A'|≤CK^C|A'| 的证明引用 KT2001，依赖 Theorem 2.3（BSG）与 Lemma 2.2（Plünnecke-Ruzsa）两项 Mathlib 缺失工具，以及 Fubini/乘法形式的 sumset 估计；无法忠实给出证明，故跳过。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "陈述对『任意整系数多元多项式 P』的求值集 P(A,...,A) 量化，需形式化多元整系数多项式在 Finset 上的求值；其证明依赖 Subseteq(essentially contained) 记号与 Lemma 3.1 自身的归纳，且常数 C 依赖 P。Mathlib 无该求值集记号，无法忠实写出，故跳过。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "三条陈述（每个 A 中元素 good、good 对加减乘封闭）依赖论文自定义谓词 good（x·A ⊑ A-A）与 ⊑ 记号，其中隐式常数『每次出现都不同』；这种常数可变性无法忠实编码为单个 Lean 谓词，故跳过。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "陈述含 k~1/δ（渐近等价）的选取与 F=Aξ_1+...+Aξ_k 的点集和；证明要迭代 Lemma 2.1 约 O(1/δ) 次再用 Cauchy-Davenport。k~1/δ 无精确定义、Cauchy-Davenport 定量形式在 Mathlib 缺失，无法忠实写出并证明，故跳过。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "陈述依赖『有限域 F 的子域 G』（Mathlib 有 subfield 概念但论文对一般有限域而非素数阶）、K^{C(δ)} 与集合 A⊆ξG∪X。其证明在原文明写为 Proof (Sketch)，含降秩到子域的非形式化论证，无法照proof写成内核证明，故跳过。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "why": "陈述用渐近记号 ≳ 与条件 X≫|B|（『存在绝对常数』），证明为 popularity 论证加 Cauchy-Schwarz。按印刷版须保留 ≳，其绝对常数无法唯一确定；可证的具体常数版本会改变原文含义，故跳过。"
+    },
+    {
+     "label": "Corollary 5.2",
+     "why": "陈述为关联数上界 |{(p,l)∈P×L:p∈l}| ≲ |P|^{1/2}|L|+|P|，依赖渐近记号 ≲ 与有限平面 F² 中『直线』的形式化；Mathlib 无现成记号，忠实写出需引入未定义的常数，故跳过。"
+    },
+    {
+     "label": "Lemma 6.1",
+     "why": "陈述需形式化 F² 中直线族 l(a,b)={(x,y):y=b(x-a)} 与点线关联，且声称 |L|=|A|²（要求不同 (a,b) 给出不同直线，需 A 无非零元的额外约定，原文未声明）。忠实写出会落入该歧义与未定义对象，故跳过。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "陈述在射影平面 PF³（F³\\{0} 按 dilation 商）中的点线与关联数上界 C·N^{3/2-ε}；Mathlib 没有 PF³、点线关联、射影变换的形式化，ε=ε(α)>0 仅为存在性陈述。缺少关键定义，无法忠实写出，故跳过。"
+    },
+    {
+     "label": "Theorem 7.1",
+     "why": "陈述依赖有限域平面的距离 d((x1,y1),(x2,y2))=(x1-x2)^2+(y1-y2)^2 与距离集 Δ(P)，结论 |Δ(P)| ≳ N^{1/2+ε} 用渐近记号；证明要调用 Theorem 6.2（已跳过）与垂直平分线论证。渐近记号与缺失的关联工具使忠实形式化不可行，故跳过。"
+    },
+    {
+     "label": "Theorem 8.1",
+     "why": "陈述依赖 F³ 中直线集合、Wolff 公理（每个 2-平面内直线数 O(|F|)）与 |L|~|F|²、|P|≳|F|^{5/2+ε}；Mathlib 无 F³ 直线/平面/斜交的形式化，Wolff 公理与 ~、≳ 记号均未定义，无法忠实写出，故跳过。"
+    },
+    {
+     "label": "Lemma 8.2",
+     "why": "陈述依赖 F³ 中直线相交关系、二次曲面（regulus）与 ≲|F|^{1/2+Cε}；这些几何对象在 Mathlib 中无形式化，证明引用 T.2 与二次曲面含线数的结论，缺少关键定义，故跳过。"
+    },
+    {
+     "label": "Lemma 8.3",
+     "why": "陈述为 hairbrush 集 H(l_*) 的基数估计 ≲|F|^{3/2+Cε}，依赖 F³ 直线相交与 Wolff hairbrush 论证；几何对象与渐近记号均无 Mathlib 对应，无法忠实写出，故跳过。"
+    },
+    {
+     "label": "Lemma 8.4",
+     "why": "陈述断言存在映射 Π（直线到 F² 的点）与 Λ（直线到 F² 的直线）满足三条性质，需形式化 F³ 到 F² 的代数变换与纤维基数 ≤|F|^{1/2+Cε}；映射在原文明写为构造性存在但证明分散于多页且依赖前述几何，缺少关键定义，故跳过。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
    "package": true
   }
  },
@@ -75863,12 +75996,22 @@
    "label": "Theorem 1.1 (Sum-product estimate)",
    "original": "Let F := Z/qZ for some prime q, and let A be a subset of F such that |F|^δ < |A| < |F|^{1-δ} for some δ>0. Then one has a bound of the form max(|A+A|,|A·A|) ≥ c(δ)|A|^{1+ε} for some ε=ε(δ)>0.",
    "plain": "设 q 为素数、A 为 ZMod q 的子集，若存在 δ>0 使 q^δ < |A| < q^(1-δ)（用实数幂），则存在 ε>0 与 c>0，使 max(|A+A|,|A·A|) ≥ c·|A|^(1+ε)。A+A、A·A 用 product+image 的点集实现；c(δ),ε(δ) 的『依赖 δ』按『存在正数』忠实读出（原文未给显式函数）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2611,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.1、Lemma 2.2、Theorem 2.3、Lemma 2.4、Lemma 3.1、Proposition 3.3、Theorem 4.1、Theorem 4.3、Lemma 5.1、Corollary 5.2）；这条本身也有问题：The printed theorem requires “for some $\\eps = \\eps(\\delta) > 0$,” and the abstract writes $c(\\delta)|A|^{1+\\eps}$. In the Lean proposition, both existential choices occur after the quantifiers on q and A, so they may depend on q and A rather than only on δ. This weakens the printed statement by per",
+     "readback": "",
+     "at": "2026-12-12T17:10:08Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明卡在论文第 4 节的核心论证：需先用 Lemma 2.1 迭代得 k~1/δ 个系数的线性满射 Aξ_1+...+Aξ_k=F，再反复用 Lemma 4.2 降秩；降秩到秩 1 时得 |P(A,...,A)|≥|F|，与 (7) 的 |P(A,...,A)|≤|F|^{1-Cε}|A| 矛盾。该论证还依赖 Lemma 2.1/2.4/3.1 与 Cauchy-Davenport 的定量形式。反例方面：这是已发表定理，在素数阶域且 q^δ<|A|<q^(1-δ) 的前提下未找到反例；小域暴力搜索（对满足条件的 A 枚举）也未发现违背。Mathlib 无 Cauchy-Davenport 定量的 sumset 工具与 BSG，无法在本次工作中完成完整证明。"
+   "open": "证明卡在论文第 4 节的核心论证：需先用 Lemma 2.1 迭代得 k~1/δ 个系数的线性满射 Aξ_1+...+Aξ_k=F，再反复用 Lemma 4.2 降秩；降秩到秩 1 时得 |P(A,...,A)|≥|F|，与 (7) 的 |P(A,...,A)|≤|F|^{1-Cε}|A| 矛盾。该论证还依赖 Lemma 2.1/2.4/3.1 与 Cauchy-Davenport 的定量形式。反例方面：这是已发表定理，在素数阶域且 q^δ<|A|<q^(1-δ) 的前提下未找到反例；小域暴力搜索（对满足条件的 A 枚举）也未发现违背。Mathlib 无 Cauchy-Davenport 定量的 sumset 工具与 BSG，无法在本次工作中完成完整证明。",
+   "notified": "2026-12-12T17:10:08Z"
   },
   "A2611.claim_2": {
    "id": "A2611.claim_2",
@@ -75878,8 +76021,17 @@
    "label": "Lemma 3.2",
    "original": "Let A and B be subsets of F such that |A+B| ≤ CK^C|A| or |A-B| ≤ CK^C|A|. Then B ⊑ X+(A-A) (i.e. B⊆X+(A-A) for some X with |X|≤CK^C).",
    "plain": "在加法阿贝尔群（取 F=ZMod q）中：若存在自然数 k 使 |A+B| ≤ k·|A|，则存在 X 满足 |X|≤k 且 B⊆X+(A-A)。这里把原文的隐式常数 CK^C 参数化为自然数 k（吸收常数），⊑ (essentially contained) 按原文定义展开为 B⊆X+(A-A) 且 |X|≤k。证明照原文：取 B 中平移 x+A 两两不交的极大子集 X，由 |X||A|≤|A+B| 得 |X|≤k，再由极大性得每个 b∈B 落入某个 x+(A-A)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2611,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.1、Lemma 2.2、Theorem 2.3、Lemma 2.4、Lemma 3.1、Proposition 3.3、Theorem 4.1、Theorem 4.3、Lemma 5.1、Corollary 5.2）；这条本身也有问题：The paper states: “Let $A$ and $B$ be subsets of $F$ such that $|A+B| \\leq CK^C |A|$ or $|A-B| \\leq CK^C |A|$. Then $B \\Subset A-A$.” The Lean proposition formalizes only the |A+B| alternative, with k restricted to natural numbers, and adds the hypothesis A.Nonempty. It therefore omits the printed |",
+     "readback": "",
+     "at": "2026-12-12T17:10:08Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -75896,11 +76048,93 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-12T17:10:08Z"
   },
   "A2611.claim_3": {
    "id": "A2611.claim_3",
    "form": "A2611",
+   "paper": "math/0301343",
+   "user": "wzhyhxn",
+   "label": "Lemma 4.2",
+   "original": "Let B be a non-empty subset of F, and suppose k>1 is such that there is a linear surjection from B^k to F. Then there is a linear surjection from Btilde^(k-1) to F, where Btilde := B·(B-B)+B·(B-B).",
+   "plain": "F=ZMod q（q 素数）。若存在系数 ξ_1..ξ_k 使映射 (a_1..a_k)∈B^k ↦ Σ a_i ξ_i 满射到 F，且 k>1，则存在 k-1 个系数使 (Btilde)^(k-1) 满射到 F，其中 Btilde=B·(B-B)+B·(B-B)。k 写成 n+1 且要求 n>0（即 k>1）。证明照原文：满射非单射（否则 |B|^k=q 与 q 素数、k>1 矛盾）给出两元组同像，取差异坐标得 Σ(b_i-b'_i)ξ_i=0，消去该坐标的 ξ，用 Btilde 的元素重写每个系数。",
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2611,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.1、Lemma 2.2、Theorem 2.3、Lemma 2.4、Lemma 3.1、Proposition 3.3、Theorem 4.1、Theorem 4.3、Lemma 5.1、Corollary 5.2）",
+     "readback": "",
+     "at": "2026-12-12T17:10:08Z"
+    }
+   ],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wzhyhxn",
+    "issue": 2611,
+    "at": "2026-12-12T17:07:50Z",
+    "module": "Audit.A2611",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
+   "notified": "2026-12-12T17:10:08Z"
+  },
+  "A2613.claim_1": {
+   "id": "A2613.claim_1",
+   "form": "A2613",
+   "paper": "math/0301343",
+   "user": "wzhyhxn",
+   "label": "Theorem 1.1 (Sum-product estimate)",
+   "original": "Let F := Z/qZ for some prime q, and let A be a subset of F such that |F|^δ < |A| < |F|^{1-δ} for some δ>0. Then one has a bound of the form max(|A+A|,|A·A|) ≥ c(δ)|A|^{1+ε} for some ε=ε(δ)>0.",
+   "plain": "设 q 为素数、A 为 ZMod q 的子集，若存在 δ>0 使 q^δ < |A| < q^(1-δ)（用实数幂），则存在 ε>0 与 c>0，使 max(|A+A|,|A·A|) ≥ c·|A|^(1+ε)。A+A、A·A 用 product+image 的点集实现；c(δ),ε(δ) 的『依赖 δ』按『存在正数』忠实读出（原文未给显式函数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在论文第 4 节的核心论证：需先用 Lemma 2.1 迭代得 k~1/δ 个系数的线性满射 Aξ_1+...+Aξ_k=F，再反复用 Lemma 4.2 降秩；降秩到秩 1 时得 |P(A,...,A)|≥|F|，与 (7) 的 |P(A,...,A)|≤|F|^{1-Cε}|A| 矛盾。该论证还依赖 Lemma 2.1/2.4/3.1 与 Cauchy-Davenport 的定量形式。反例方面：这是已发表定理，在素数阶域且 q^δ<|A|<q^(1-δ) 的前提下未找到反例；小域暴力搜索（对满足条件的 A 枚举）也未发现违背。Mathlib 无 Cauchy-Davenport 定量的 sumset 工具与 BSG，无法在本次工作中完成完整证明。"
+  },
+  "A2613.claim_2": {
+   "id": "A2613.claim_2",
+   "form": "A2613",
+   "paper": "math/0301343",
+   "user": "wzhyhxn",
+   "label": "Lemma 3.2",
+   "original": "Let A and B be subsets of F such that |A+B| ≤ CK^C|A| or |A-B| ≤ CK^C|A|. Then B ⊑ X+(A-A) (i.e. B⊆X+(A-A) for some X with |X|≤CK^C).",
+   "plain": "在加法阿贝尔群（取 F=ZMod q）中：若存在自然数 k 使 |A+B| ≤ k·|A|，则存在 X 满足 |X|≤k 且 B⊆X+(A-A)。这里把原文的隐式常数 CK^C 参数化为自然数 k（吸收常数），⊑ (essentially contained) 按原文定义展开为 B⊆X+(A-A) 且 |X|≤k。证明照原文：取 B 中平移 x+A 两两不交的极大子集 X，由 |X||A|≤|A+B| 得 |X|≤k，再由极大性得每个 b∈B 落入某个 x+(A-A)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wzhyhxn",
+    "issue": 2613,
+    "at": "2026-12-12T17:16:07Z",
+    "module": "Audit.A2613",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2613.claim_3": {
+   "id": "A2613.claim_3",
+   "form": "A2613",
    "paper": "math/0301343",
    "user": "wzhyhxn",
    "label": "Lemma 4.2",
@@ -75914,9 +76148,9 @@
    "attached": {
     "kind": "prove",
     "user": "wzhyhxn",
-    "issue": 2611,
-    "at": "2026-12-12T17:07:50Z",
-    "module": "Audit.A2611",
+    "issue": 2613,
+    "at": "2026-12-12T17:16:07Z",
+    "module": "Audit.A2613",
     "name": "prove_claim_3",
     "agent": {
      "model": "unknown",
