@@ -166,7 +166,14 @@
   "why": "来源为电子科技大学教师代表论文清单，关联教师为 魏朝祯。本轮的 Lean 核查目标是 §2.2.3，式 (27)–(30)（发表版 PDF 第 14–15 页）。 原文 https://arxiv.org/abs/1901.08081v2 。 重新推荐以处理前次 arXiv 查询失败（#2287）。",
   "source": "user",
   "added_by": "wanghaoyu-hue",
-  "added_at": "2026-12-11T14:50:04Z"
+  "added_at": "2026-12-11T14:50:04Z",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2658,
+    "form": "A2658"
+   }
+  ]
  },
  {
   "id": "2203.07680",

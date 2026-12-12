@@ -20319,6 +20319,49 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A2601.claim_9"
+  },
+  "A2658": {
+   "id": "A2658",
+   "paper": "1901.08081",
+   "user": "lizaixi01",
+   "issue": 2658,
+   "at": "2026-12-12T18:46:37Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 1",
+     "why": "该命题陈述 Algorithm 1（Chambolle-Pock 原始-对偶分裂算法）对 Problem 3(a) 的收敛性。其形式化依赖：(1) 一般空间维数 d 下离散 PDE 约束矩阵 A 与向量 b 的完整定义（论文正文未给出一般 d 维的显式公式，附录 A 仅写出 1D Crank-Nicolson 情形）；(2) 扩充实值凸函数的 Fenchel-Legendre 共轭 i_delta^*、邻近算子 Prox 与 Chambolle-Pock 原始-对偶分裂收敛理论（Mathlib v4.36.0 均缺失）；(3) 伪代码算法中依赖停止准则 (21)-(22) 的输出极限 u^*（且 (21) 引用了 Problem 3(a) 未定义的 F(u^{(l)})），无法在不改变原文的前提下忠实形式化。"
+    },
+    {
+     "label": "Proposition 2",
+     "why": "该命题陈述 Algorithm 2（Yan 的三算子原始-对偶分裂算法 PD3O）对 Problem 3(b) 的收敛性。其形式化依赖一般维数 d 下离散约束矩阵 \\tilde{A} 与 \\tilde{b}、Fenchel 共轭邻近算子 Prox_{\\sigma i_\\delta^*}、基于停止准则 (21)-(22) 的迭代输出极限 u^*，以及凸次微分算子、余强制（cocoercive）梯度与三算子原始-对偶分裂收敛定理（Yan 2018），这些核心凸优化与算子分裂基础设施在 Mathlib v4.36.0 中均缺失。"
+    },
+    {
+     "label": "Proposition 3",
+     "why": "该命题在假设 (H1)-(H6) 下构造离散约束集 C^h 中的逼近序列 (\\tilde{\\rho}^h, \\tilde{m}^h)。其前提 (H1)-(H6) 及约束集 C 依赖 2-Wasserstein 度量空间 (P(\\Omega), d_W)、度量空间绝对连续曲线 AC(0,1; P_{ac}(\\Omega))、与 C_c^\\infty(R^d \\times [0,1]) 对偶的分布意义连续性方程及无通量边界条件、Banach 值高阶正则空间 C^2([0,1]; C^1(\\overline{\\Omega})) 与 C^1([0,1]; C^2(\\overline{\\Omega}))、超矩形边界 (d-1) 维面积分 L^2(\\partial\\Omega \\times [0,1])，以及一般 d 维下未给出显式构造的离散外法向量 \\nu^h（证明第 817 行还使用了假设中未列出的 \\nu^h 几何邻近性质）。上述最优传输与边界测度/PDE 基础设施在 Mathlib v4.36.0 中均缺失。"
+    },
+    {
+     "label": "Theorem 1",
+     "why": "该定理在假设 (H1)-(H6) 下证明离散动态 JKO 问题 Problem 1^h 极小值点的存在性。其假设 (H6) 要求连续动态 JKO 问题 Problem 1 存在光滑严格正极小值点，从而直接依赖 Mathlib v4.36.0 缺失的 2-Wasserstein 距离 d_W、AC(0,1; P_{ac}(\\Omega)) 及分布意义连续性方程；同时约束集 C^h 依赖 (H3) 中的抽象有限差分算子、离散外法向量 \\nu^h 与边界 L^2(\\partial\\Omega \\times [0,1]) 范数，且证明直接依赖 Proposition 3 与 Benamou-Brenier 透视泛函 \\Phi 的下半连续性，无法在不弱化的前提下忠实形式化。"
+    },
+    {
+     "label": "Lemma 1",
+     "why": "该引理在假设 (H1)-(H6) 下建立离散约束集 C^h 中序列的 L^2 初值收敛、概率测度弱-* 子列紧性 (\\rho^h \\wsto \\rho \\in P(\\Omega \\times [0,1]), \\rho^h(\\cdot,1) \\wsto \\mu \\in P(\\Omega)) 以及离散弱 PDE 极限等式 (28)。其陈述与证明依赖假设 (H1)-(H6)（含 Problem 1 的 Wasserstein 空间定义与抽象有限差分对偶算子 D_t^{-h}, D_x^{-h}）、边界空间 L^2(\\partial\\Omega \\times [0,1]) 范数，以及有界区域上 Radon 测度空间的弱-* 拓扑与序列紧性，这些结构在 Mathlib v4.36.0 中缺失。"
+    },
+    {
+     "label": "Proposition 4",
+     "why": "该命题在假设 (H1)-(H6) 下证明离散能量泛函 E^h 沿测度弱-* 收敛序列 \\rho^h \\wsto \\rho 的下半连续性 \\liminf_{h \\to 0} E^h(\\rho^h) \\ge E(\\rho)。其陈述依赖 (H1)-(H6) 及测度空间上的弱-* 收敛，其核心情形 (H2a)/(H2b) 的证明直接依赖内能泛函 \\int_\\Omega U(\\rho) dx 关于概率测度弱-* 收敛的下半连续性（Ambrosio-Gigli-Savare Remark 9.3.8，涉及超线性凸泛函在 Radon 测度上的扩张与 Lebesgue 分解），这些理论在 Mathlib v4.36.0 中均缺失。"
+    },
+    {
+     "label": "Theorem 2",
+     "why": "该定理在假设 (H1)-(H6) 下建立离散动态 JKO 问题 Problem 1^h 到连续问题 Problem 1 的 \\Gamma-收敛（弱-* 拓扑下的 \\liminf 不等式与光滑正目标的恢复序列 \\limsup 不等式）。其形式化与证明核心依赖 2-Wasserstein 空间上的绝对连续曲线与分布连续性方程的等价性（AGS Lemma 8.1.2）、Benamou-Brenier 作用量泛函 (\\rho, m) \\mapsto \\int_0^1 \\int_\\Omega \\Phi(\\rho, m) dx dt 关于向量值 Radon 测度弱-* 收敛的下半连续性（Ambrosio-Fusco-Pallara Example 2.36）、内能泛函弱-* 下半连续性（Proposition 4）以及 Proposition 3，Mathlib v4.36.0 均缺乏相关库支持。"
+    },
+    {
+     "label": "Theorem 3",
+     "why": "该主定理在假设 (H1)-(H6) 下证明离散动态 JKO 问题 Problem 1^h 极小值点序列沿子列弱-* 收敛到连续问题 Problem 1 的极小值点。其陈述与证明直接整合 Lemma 1、Proposition 4 与 Theorem 2，完整依赖 2-Wasserstein 距离 d_W、Benamou-Brenier 动态表述、向量值 Radon 测度的弱-* 紧性与 \\Gamma-收敛理论，以及边界 L^2(\\partial\\Omega \\times [0,1]) 有限差分框架，在 Mathlib v4.36.0 中无法不弱化地忠实形式化。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
