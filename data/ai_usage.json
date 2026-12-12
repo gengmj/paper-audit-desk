@@ -3399,5 +3399,104 @@
   "total": 1000,
   "currency": "CNY",
   "cost": 0.7428
+ },
+ {
+  "at": "2026-12-12T17:18:54Z",
+  "lane": "fast",
+  "seconds": 76,
+  "limits": {
+   "review": 10,
+   "misformal": 5,
+   "main": 30,
+   "cover": 30,
+   "hunt": 40,
+   "second": 20,
+   "proved": 10,
+   "differ": 3,
+   "judge": 10,
+   "screen": 30
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 1,
+    "seconds": 76
+   }
+  ],
+  "done": {
+   "review": 1,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "step": 1
+  },
+  "used": 938.7166,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0
+ },
+ {
+  "at": "2026-12-12T17:22:29Z",
+  "lane": "slow",
+  "seconds": 3078,
+  "limits": {
+   "review": 10,
+   "misformal": 5,
+   "main": 30,
+   "cover": 30,
+   "hunt": 40,
+   "second": 20,
+   "proved": 10,
+   "differ": 3,
+   "judge": 10,
+   "screen": 30
+  },
+  "timings": [
+   {
+    "kind": "hunt",
+    "n": 29,
+    "seconds": 1480
+   },
+   {
+    "kind": "second",
+    "n": 20,
+    "seconds": 1466
+   },
+   {
+    "kind": "differ",
+    "n": 1,
+    "seconds": 131
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 29,
+   "second": 20,
+   "differ": 1,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "free": 166,
+   "step": 105
+  },
+  "used": 940.1524,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 57.9769
  }
 ]

@@ -21,15 +21,15 @@
  },
  {
   "user": "ff66ccff",
-  "points": 651,
+  "points": 711,
   "clue_points": 412,
-  "lean_points": 651,
+  "lean_points": 711,
   "early_points": 0,
   "reviewed": 94,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "problem": 1,
+   "problem": 3,
    "correct": 3
   },
   "sev": {

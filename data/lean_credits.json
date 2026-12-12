@@ -1789,5 +1789,35 @@
   "mult": 20,
   "points": 100,
   "source": "desk"
+ },
+ {
+  "user": "ff66ccff",
+  "kind": "problem",
+  "paper": "2410.22351",
+  "ref": "A2584.claim_1",
+  "mult": 1.0,
+  "points": 30,
+  "agent": {
+   "model": "unknown",
+   "harness": "other",
+   "harness_version": "unknown",
+   "effort": "max"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "ff66ccff",
+  "kind": "problem",
+  "paper": "2501.15444",
+  "ref": "A2586.claim_6",
+  "mult": 1.0,
+  "points": 30,
+  "agent": {
+   "model": "unknown",
+   "harness": "other",
+   "harness_version": "unknown",
+   "effort": "max"
+  },
+  "source": "desk"
  }
 ]
