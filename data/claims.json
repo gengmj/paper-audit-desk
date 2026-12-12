@@ -2451,14 +2451,12 @@
   ]
  },
  "1603.07007": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "gengmj",
-  "at": "2026-12-10T07:12:07Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:27:02Z",
+  "issue": 2649,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Section 1 (delta, delta' in same coset)",
     "severity": "轻微"
