@@ -5,11 +5,32 @@
   "year": 2010,
   "field": "cs.DS",
   "topic": "alg",
-  "abstract": "The degeneracy of an $n$-vertex graph $G$ is the smallest number $d$ such that every subgraph of $G$ contains a vertex of degree at most $d$. We show that there exists a nearly-optimal fixed-parameter tractable algorithm for enumerating all maximal cliques, parametrized by degeneracy. To achieve this result, we modify the classic Bron--Kerbosch algorithm and show that it runs in time $O(dn3^{d/3})$. We also provide matching upper and lower bounds showing that the largest possible number of maximal cliques in an $n$-vertex graph with degeneracy $d$ (when $d$ is a multiple of 3 and $n\\ge d+3$) is $(n-d)3^{d/3}$. Therefore, our algorithm matches the $Θ(d(n-d)3^{d/3})$ worst-case output size of the problem whenever $n-d=Ω(n)$.",
   "note": "建议审计 Theorem 3（第 8 页）：当 3 整除 d 且 n ≥ d+3 时，退化度恰为 d 的 n 阶简单图的极大团数至多为 (n−d)·3^(d/3)，且有图取等，这一枚举输出规模的精确极值可用 SimpleGraph.IsClique、集合包含极大性和每个非空诱导子图的最小度来表述。",
   "user": "KEYLUNdhdh",
   "issue": 2603,
   "at": "2026-12-12T16:22:53Z",
+  "status": "accepted",
+  "tries": 1,
+  "why": "图、团与集合计数已有 Mathlib 定义，退化度及极大团族可用少量辅助定义忠实表达；该结论是明确的极值上界与存在取等命题，不依赖算法复杂度理论。",
+  "claim": "当 3 整除 d 且 n ≥ d+3 时，退化度恰为 d 的 n 阶简单图的极大团数至多为 (n−d)·3^(d/3)，且存在图取等。",
+  "mathlib": [
+   "SimpleGraph.IsClique",
+   "Finset.card",
+   "Finset.powerset"
+  ],
+  "decided_at": "2026-12-12T16:23:48Z"
+ },
+ {
+  "id": "1310.7321",
+  "title": "Rank and fooling set size",
+  "year": 2013,
+  "field": "cs.CC",
+  "topic": "alg",
+  "abstract": "Say that A is a Hadamard factorization of the identity I_n of size n if the entrywise product of A and the transpose of A is I_n. It can be easily seen that the rank of any Hadamard factorization of the identity must be at least sqrt{n}. Dietzfelbinger et al. raised the question if this bound can be achieved, and showed a boolean Hadamard factorization of the identity of rank n^{0.792}. More recently, Klauck and Wolf gave a construction of Hadamard factorizations of the identity of rank n^{0.613}. Over finite fields, Friesen and Theis resolved the question, showing for a prime p and r=p^t+1 a Hadamard factorization of the identity A of size r(r-1)+1 and rank r over F_p. Here we resolve the question for fields of zero characteristic, up to a constant factor, giving a construction of Hadamard factorizations of the identity of rank r and size (r+1)r/2. The matrices in our construction are blockwise Toeplitz, and have entries whose magnitudes are binomial coefficients.",
+  "note": "建议审计第 3 节 Claim 6 与 Claim 8 的联合结论：对每个正整数 r，令 n=r(r+1)/2，存在 n 阶整数矩阵 A，使 A 与其转置的逐项乘积为单位矩阵且 A 在有理数域上的秩恰为 r，这一通信复杂度中的 fooling set 构造可用逐项等式与 Matrix.rank 表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 2604,
+  "at": "2026-12-12T16:24:37Z",
   "status": "pending"
  }
 ]

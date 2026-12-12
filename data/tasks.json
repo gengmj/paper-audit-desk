@@ -1,5 +1,18 @@
 [
  {
+  "id": "1006.5440",
+  "title": "Listing All Maximal Cliques in Sparse Graphs in Near-optimal Time",
+  "year": 2010,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 0,
+  "citations_checked": false,
+  "why": "当 3 整除 d 且 n ≥ d+3 时，退化度恰为 d 的 n 阶简单图的极大团数至多为 (n−d)·3^(d/3)，且存在图取等。。推荐理由：建议审计 Theorem 3（第 8 页）：当 3 整除 d 且 n ≥ d+3 时，退化度恰为 d 的 n 阶简单图的极大团数至多为 (n−d)·3^(d/3)，且有图取等，这一枚举输出规模的精确极值可用 SimpleGraph.IsClique、集合包含极大性和每个非空诱导子图的最小度来表述。",
+  "source": "user",
+  "added_by": "KEYLUNdhdh",
+  "added_at": "2026-12-12T16:23:48Z"
+ },
+ {
   "id": "2103.14626",
   "title": "Divide-and-Conquer: A Distributed Hierarchical Factor Approach to Modeling Large-Scale Time Series Data",
   "year": 2021,
