@@ -22846,13 +22846,41 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 3,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "The second assertion of Theorem 1.2 is false as stated, not merely affected by an index or symbol slip. For n=2, at the constant vector x=(1/2,1/2,1/2,1/2), the symmetrized Catalan indicator equals 1, while the rank-2 direct sum U_{2,2}⊕U_{0,2} has value 0; since every such direct-sum indicator is at most 1 at x, the required relative-interior condition is impossible. The paper’s indicator decomposition in Proposition Theoindicator concerns the special family U_λ and does not establish interior in the hull of all direct sums of uniform matroids."
+     },
+     {
+      "severity": "笔误",
+      "reason": "The proof of Proposition Theoindicator and Proposition coroindicatorab establishes only \\(\\indicator{\\mathcal P(C_n)}=\\sum_{\\lambda\\vdash n}z_\\lambda^{-1}\\indicator{\\mathcal P(U_\\lambda)}\\) for the balanced partition direct sums \\(U_\\lambda^{1,1}\\), with positive coefficients summing to 1, hence non-extremality and relative interior in the convex hull of those \\(U_\\lambda\\) points. Theorem 1.2 as printed omits this restriction to partition direct sums and thus also allows degenerate/unbalanced summands such as \\(U_{2,2}\\oplus U_{0,2}\\) for \\(n=2\\). No later result uses the stronger unrestricted interior claim; the Ehrhart, Tutte, and Kazhdan--Lusztig corollaries use only the main decomposition formula \\eqref{main-formula}."
+     }
+    ],
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Catalan C_2 bases (Schubert T<=S): [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)]\nMds = U_{2,2} (+) U_{0,2} bases: [(0, 1)]\nx0 in P(C_2): True ; x0 in P(Mds): False\nsymIndicator(C_2)(x0) = 1 ; symIndicator(Mds)(x0) = 0\nInterior test vs y=symIndicator(Mds): 1 = theta*z(x0) <= theta < 1 would be required\nPASS cat bases include (0,3),(1,2)\nPASS both ranks are 2\nPASS 1/2*e{0,3}+1/2*e{1,2} == x0\nPASS all Mds vertices have coord2=0 but x0[2]=1/2\nPASS sym values are 1 and 0\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\nfrom itertools import combinations, permutations\n\n# Paper definitions: Schubert bases T<=S componentwise after sorting;\n# uniform bases are all k-subsets; direct-sum bases are unions across blocks;\n# matroid polytope is conv of basis vectors; indicator is 1 inside, else 0;\n# symmetrised (unlabeled) indicator averages over all coordinate permutations.\n\nn = 2\nground = list(range(4))          # paper [4], written 0-based here\nS_cat = (1, 3)                   # C_2: r(S)=(1,1,1,1), S={2,4} in 1-based notation\nx0 = (Fraction(1, 2),) * 4\n\ndef schubert_bases(S):\n    out = []\n    for T in combinations(range(4), len(S)):\n        if all(T[i] <= S[i] for i in range(len(S))):\n            out.append(T)\n    return out\n\ndef basis_vec(B):\n    return tuple(Fraction(1) if i in B else Fraction(0) for i in range(4))\n\ncat_bases = schubert_bases(S_cat)\n\n# Mds = U_{2,2} on {0,1} direct-sum U_{0,2} on {2,3} (rank 2, a direct sum of uniforms)\nmds_bases = [tuple(sorted(a + b)) for a in combinations([0, 1], 2)\n             for b in combinations([2, 3], 0)]\n\nprint(\"Catalan C_2 bases (Schubert T<=S):\", cat_bases)\nprint(\"Mds = U_{2,2} (+) U_{0,2} bases:\", mds_bases)\nchecks = []\nchecks.append((\"cat bases include (0,3),(1,2)\", (0, 3) in cat_bases and (1, 2) in cat_bases))\nchecks.append((\"both ranks are 2\", all(len(B) == 2 for B in cat_bases + mds_bases)))\n\n# x0 is in Catalan polytope: explicit convex combination of two basis vectors\ncombo = tuple(Fraction(1, 2) * a + Fraction(1, 2) * b\n              for a, b in zip(basis_vec((0, 3)), basis_vec((1, 2))))\nchecks.append((\"1/2*e{0,3}+1/2*e{1,2} == x0\", combo == x0))\nin_cat = combo == x0\n\n# x0 is not in Mds polytope: every Mds basis vector has coordinate 2 equal to 0,\n# hence so does every convex combination, whereas x0[2]=1/2.\nmds_coord2_all_zero = all(basis_vec(B)[2] == 0 for B in mds_bases)\nin_mds = False  # forced by the preceding necessary condition\nchecks.append((\"all Mds vertices have coord2=0 but x0[2]=1/2\",\n               mds_coord2_all_zero and x0[2] == Fraction(1, 2) and not in_mds))\nprint(\"x0 in P(C_2):\", in_cat, \"; x0 in P(Mds):\", in_mds)\n\ndef sym_indicator(in_polytope):\n    total = Fraction(0)\n    for sigma in permutations(range(4)):\n        permuted = tuple(x0[sigma[i]] for i in range(4))  # x0∘sigma\n        assert permuted == x0\n        total += Fraction(1) if in_polytope else Fraction(0)\n    return total / 24\n\ncat_val = sym_indicator(in_cat)\nmds_val = sym_indicator(in_mds)\nprint(\"symIndicator(C_2)(x0) =\", cat_val, \"; symIndicator(Mds)(x0) =\", mds_val)\nchecks.append((\"sym values are 1 and 0\", cat_val == 1 and mds_val == 0))\n\n# Every generator symIndicator(M) is an average of 0/1 indicators, hence <=1 at x0;\n# the same bound holds on their convex hull. Mds itself is such a generator.\n# Relative interior would require, for y=symIndicator(Mds) in the hull,\n# z in the hull and 0<theta<1 with symIndicator(C_2)=(1-theta)*y+theta*z.\n# Evaluating at x0 gives 1 = theta*z(x0) <= theta < 1, impossible.\nprint(\"Interior test vs y=symIndicator(Mds): 1 = theta*z(x0) <= theta < 1 would be required\")\nall_pass = all(ok for _, ok in checks)\nfor name, ok in checks:\n    print((\"PASS \" if ok else \"FAIL \") + name)\nprint(\"CONFIRMED\" if all_pass else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T19:54:27Z",
+    "passed": true,
+    "publish_at": "2026-12-12T19:54:27Z"
    }
   },
   "A1640.claim_2": {
@@ -31225,7 +31253,20 @@
     }
    ],
    "equiv": [],
-   "reports": [],
+   "reports": [
+    {
+     "user": "ff66ccff",
+     "issue": 2681,
+     "at": "2026-12-12T19:55:47Z",
+     "status": "open",
+     "agent": {
+      "model": "muse-ember-1.1",
+      "harness": "deepseek-harness",
+      "harness_version": "unknown",
+      "effort": "max"
+     }
+    }
+   ],
    "result": null,
    "frozen_at": "2026-12-11T07:54:28Z",
    "ai_hunt": {
@@ -74910,13 +74951,41 @@
     }
    },
    "frozen_at": "2026-12-12T16:13:31Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 2,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "In the Remark following Theorem 4.1, the matrix W' is claimed to have weight k, but the displayed calculation gives W'W'^T = k^2 I_n, so the intended weight is k^2. Proposition 4.3’s subsequent use of W' relies on weight k^2, and the corrected statement is exactly the first conjunct formalised in claim_7. Thus claim_6’s k should be k^2, a constant slip rather than a substantive error."
+     },
+     {
+      "severity": "笔误",
+      "reason": "Proposition 4.3 (prop:f) is restated from [Corollary 10] BKR and later used only for weight 9 and n=10,...,30 in Table UB and bounds such as Wmax(16,9)\\le 15. Its printed form omits the non-degenerate hypothesis needed for the spherical argument, e.g. k>1 so that \\pm1/\\sqrt{k} are distinct from 1; the Lean counterexample n=k=1, f=2 with [1],[-1] violates (n-1)(n+4)/6=0. Adding that missing case makes the cited bound true in all applications, so this is a misprint rather than a substantive dependence."
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=1, k=1, f=2\nMatrices [1] and [-1] are weighing of weight 1, and are unbiased:\n  (1/sqrt(1))*[1]*[-1]^T = [-1], and similarly in reverse order, both weighing.\nFirst bound: (n-1)(n+4)/6 = 0\nCondition for second bound: 3k-(n+2) = 0 > 0 is False, so second bound is not applicable here.\nBut f = 2 > 0.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nimport math\n\n# Paper definitions:\n# W is weighing of order n, weight k iff entries in {-1,0,1} and W*W^T = k*I_n.\n# W1,W2 are unbiased iff (1/sqrt(k))*W1*W2^T is weighing of order n, weight k.\n# Instance from Lean refutation: n=1, k=1, S={[1],[-1]}, f=2.\n\nn = 1\nk = 1\nmats = [\n    [[1]],\n    [[-1]],\n]\nf = len(mats)\n\ndef transpose(A):\n    return [[A[i][j] for i in range(len(A))] for j in range(len(A[0]))]\n\ndef matmul(A, B):\n    return [[sum(A[i][t] * B[t][j] for t in range(len(B)))\n             for j in range(len(B[0]))] for i in range(len(A))]\n\ndef is_weighing(W, k):\n    nn = len(W)\n    if any(len(row) != nn for row in W):\n        return False\n    if any(x not in (-1, 0, 1) for row in W for x in row):\n        return False\n    P = matmul(W, transpose(W))\n    for i in range(nn):\n        for j in range(nn):\n            expected = k if i == j else 0\n            if P[i][j] != expected:\n                return False\n    return True\n\ndef is_unbiased(W1, W2, k):\n    m = math.isqrt(k)\n    if m * m != k:\n        return False\n    P = matmul(W1, transpose(W2))\n    if any(x % m != 0 for row in P for x in row):\n        return False\n    U = [[x // m for x in row] for row in P]\n    return is_weighing(U, k)\n\n# Verify the set is mutually unbiased in the paper's sense.\nassert mats[0] != mats[1]\nfor W in mats:\n    assert is_weighing(W, k), f\"not weighing: {W}\"\nfor i in range(f):\n    for j in range(f):\n        if i != j:\n            assert is_unbiased(mats[i], mats[j], k), f\"not unbiased pair {i},{j}\"\n\n# Printed Proposition 4.3 bounds, computed exactly.\nbound1 = Fraction((n - 1) * (n + 4), 6)\ndenom = 3 * k - (n + 2)\nbound2 = Fraction(k * (n - 1), denom) if denom > 0 else None\n\nprint(f\"n={n}, k={k}, f={f}\")\nprint(\"Matrices [1] and [-1] are weighing of weight 1, and are unbiased:\")\nprint(\"  (1/sqrt(1))*[1]*[-1]^T = [-1], and similarly in reverse order, both weighing.\")\nprint(f\"First bound: (n-1)(n+4)/6 = {bound1}\")\nprint(f\"Condition for second bound: 3k-(n+2) = {denom} > 0 is {denom > 0}, so second bound is not applicable here.\")\nprint(f\"But f = {f} > {bound1}.\" if f > bound1 else f\"f = {f} <= {bound1}.\")\n\nfails = Fraction(f) > bound1\nprint(\"CONFIRMED\" if fails else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-12T19:54:27Z",
+    "passed": true,
+    "publish_at": "2026-12-12T19:54:27Z"
    }
   },
   "A2596.claim_12": {

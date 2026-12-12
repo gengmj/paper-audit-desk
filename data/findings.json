@@ -153,6 +153,23 @@
   "at": "2026-12-19T08:29:20Z"
  },
  {
+  "paper": "2503.19621",
+  "sev": "笔误",
+  "title": "Lemma 2.2, equation (2.3), PDF p. 4",
+  "text": "基为逐坐标不超过 S 的有序 k 子集；左侧是基的指示向量的实凸包。右侧按印版保留非负性、总和与前 s_j 项的不等式。Lean 用零起点下标。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A1731.claim_1",
+  "issue": 1731,
+  "at": "2026-12-19T07:18:19Z"
+ },
+ {
   "paper": "1106.2987",
   "sev": "笔误",
   "title": "Section 5, p. 10, first displayed equality after Fig. 2",
@@ -763,6 +780,23 @@
   "ref": "A1674.claim_1",
   "issue": 2091,
   "at": "2026-12-18T07:46:05Z"
+ },
+ {
+  "paper": "2501.15444",
+  "sev": "笔误",
+  "title": "Proposition 4.3",
+  "text": "照印刷版：一般 k，界在 ℚ 中陈述。字面反例 n=1、k=1、f=2，集 {[1],[-1]} 两两 unbiased，第一界右端为 0，2≤0 为假。出处 [Corollary 10, BKR] 应有额外假设（如 n≥2），印刷版未写。已 refute。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2596.claim_11",
+  "issue": 2596,
+  "at": "2026-12-12T19:54:27Z"
  },
  {
   "paper": "2410.22351",
