@@ -20553,6 +20553,73 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.2",
+     "Corollary 1.1",
+     "Proposition 1.1",
+     "Proposition 2.1",
+     "Theorem 2.1",
+     "Corollary 2.1",
+     "Corollary 4.1"
+    ],
+    "missing": [],
+    "main": "Theorem 1.1",
+    "at": "2026-12-12T19:11:39Z"
+   }
+  },
+  "A2665": {
+   "id": "A2665",
+   "paper": "1609.06284",
+   "user": "lizaixi01",
+   "issue": 2665,
+   "at": "2026-12-12T19:17:28Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 2",
+     "why": "引用的已有文献结论（Jones 2012），本文未给出其证明；从零证明需 Balog-Szemeredi-Gowers 与有限域和积能量估计或依赖定理 3/Rudnev 定理 6（涉及 Mathlib v4.36.0 缺失的 P^3 代数曲面与直纹面理论），且 open 条数受 floor(N/3) 上限限制（已由主定理 3、4 占满）。"
+    },
+    {
+     "label": "Example 5",
+     "why": "Elekes 构造是说明定理 4 上界在特定参数下紧性的具体示例（Example 环境），并非独立定理/引理/命题/推论，且其末尾渐近匹配结论直接引用定理 4。"
+    },
+    {
+     "label": "Theorem 6",
+     "why": "引用的外部结论（Rudnev 2018 三维点面关联界），本文未给出其证明；其证明核心依赖 Guth-Katz / Kollar（Corollary 40）关于 P^3 中 d 次代数曲面、Bezout 定理与双直纹二次曲面的代数几何理论，Mathlib v4.36.0 缺失相关基础，无法形式化证明，且 open 配额已由主定理 3、4 占满。"
+    },
+    {
+     "label": "Corollary 9",
+     "why": "论文第 5.1 节由定理 4 推出的和积下界推论，证明实质依赖定理 4 及 Rudnev 定理 6（需 Mathlib v4.36.0 缺失的 P^3 代数几何工具），无法脱离定理 6 独立证明，且 open 配额 floor(N/3) 已由主定理 3、4 占满。"
+    },
+    {
+     "label": "Corollary 10",
+     "why": "论文第 5.1 节关于 |A*(A+1)| 的推论，证明直接依赖定理 4 及 Rudnev 定理 6（需 Mathlib v4.36.0 缺失的 P^3 代数几何工具），无法脱离定理 6 独立证明，且 open 配额 floor(N/3) 已由主定理 3、4 占满。"
+    },
+    {
+     "label": "Corollary 12",
+     "why": "论文第 5.2 节（未命名编号推论，紧接 Corollary 11 之后）关于扩张多项式 f(x,y) = x^2 + xy 的下界，证明直接依赖定理 4 及 Rudnev 定理 6（需 Mathlib v4.36.0 缺失的 P^3 代数几何工具），无法独立证明，且 open 配额 floor(N/3) 已由主定理 3、4 占满。"
+    },
+    {
+     "label": "Corollary 13",
+     "why": "论文第 5.3 节关于不同距离与固定点距离集的推论，证明直接依赖定理 3、定理 4 及 Rudnev 定理 6（需 Mathlib v4.36.0 缺失的 P^3 代数几何工具），无法独立证明，且 open 配额 floor(N/3) 已由主定理 3、4 占满。"
+    },
+    {
+     "label": "Corollary 14",
+     "why": "论文第 5.4 节关于任意域上 Beck 定理的推论，证明直接依赖定理 3、定理 4 及 Rudnev 定理 6（需 Mathlib v4.36.0 缺失的 P^3 代数几何工具），无法独立证明，且 open 配额 floor(N/3) 已由主定理 3、4 占满。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
    "package": true
   }
  },
@@ -78309,11 +78376,33 @@
    "label": "Proposition 1.1",
    "original": "For all $k\\ge3$, $1\\le d\\le k-1$, and $n\\ge k$, $f_d(k,n)\\le f_0^{n/k}(k-d,n-d)$.",
    "plain": "对任意整数 k >= 3、1 <= d <= k - 1 和 n >= k，保证 n 顶点 k-一致超图存在完美分数匹配（大小至少 n/k）的最小 d-度阈值 f_d(k,n) 不超过保证 (n-d) 顶点 (k-d)-一致超图存在大小至少 n/k 的分数匹配的最小边数阈值 f_0^{n/k}(k-d, n-d)。采用论文 Definition 1.1 与第 185-187 行约定，f_d(k,n) 即 f_d^{n/k}(k,n)（无需 k 整除 n）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper states: “For all k≥3, 1≤d≤k−1, and n≥k, f_d(k,n)≤f_0^{n/k}(k−d,n−d).” The Lean statement preserves these ranges, the direction of the inequality, and the unchanged real superscript n/k.",
+     "readback": "For all natural numbers k, d, n with k ≥ 3, 1 ≤ d ≤ k−1 and n ≥ k, the fractional perfect-matching threshold f_d(k,n) is at most f_0^{n/k}(k−d,n−d), where f_0 uses the same real target n/k on the reduced hypergraph.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -78327,7 +78416,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_2": {
    "id": "A2660.claim_2",
@@ -78337,11 +78427,33 @@
    "label": "Theorem 1.2",
    "original": "For every $k\\ge3$ and $k-4\\le d\\le k-1$, we have $f_{d}(k,n)\\sim \\left\\{1-\\left(\\frac{k-1}k\\right)^{k-d}\\right\\}\\binom{n-d}{k-d}$.",
    "plain": "按印刷版原样形式化：对任意自然数 k >= 3 与自然数 d（Definition 1.1 中 f_d(k,n) 的定义域为 0 <= d <= k - 1）满足 k - 4 <= d <= k - 1，当 n -> infinity 时有 f_d(k,n) ~ (1 - ((k-1)/k)^(k-d)) * C(n-d, k-d)。印刷版遗漏了 d >= 1 的条件（前文 Conjecture 1.2 有 1 <= d <= k - 1，但 Theorem 1.2 陈述中仅写 k - 4 <= d <= k - 1），导致在 k = 4, d = 0（及 k = 3, d = 0）处 f_0(k,n) ~ C(n,k) 而右端系数严格小于 1，命题按印刷版不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The printed theorem says: “For every k≥3 and k−4≤d≤k−1, we have f_d(k,n)∼{1−((k−1)/k)^{k−d}} binom(n−d,k−d).” Lean reproduces this statement, including the d=0 cases allowed by the printed range; it does not silently repair the result, which is refuted in the file at k=4, d=0.",
+     "readback": "For every k ≥ 3 and every natural d satisfying k−4 ≤ d ≤ k−1, the ratio of f_d(k,n) to (1−((k−1)/k)^{k−d}) times the binomial coefficient (n−d choose k−d) tends to 1 as n tends to infinity.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -78355,7 +78467,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "severity": "实质性"
   },
   "A2660.claim_3": {
    "id": "A2660.claim_3",
@@ -78365,11 +78479,33 @@
    "label": "Proposition 2.1",
    "original": "For every integer $l \\geq 2$ and every real number $x$ satisfying $0 < x \\leq \\frac{1}{l+1}$, if $\\mu_1=\\mu_2= \\ldots =\\mu_l=x$ then $\\min_{t=0,\\dots,l-1} Q_t(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=Q_0(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=(1-x)^l$.",
    "plain": "对任意整数 l >= 2 和实数 0 < x <= 1/(l+1)，当 mu_1 = ... = mu_l = x 时，Samuels 猜想中的量 Q_t(mu_1,...,mu_l) 在 t = 0,...,l-1 上的最小值在 t = 0 处取到，且等于 (1 - x)^l。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper states: “For every integer l≥2 and every real number x satisfying 0<x≤1/(l+1), if μ_1=⋯=μ_l=x then min_{t=0,…,l−1}Q_t=Q_0=(1−x)^l.” Lean’s Q_val uses the corresponding zero-based product index and denominator, and its finite minimum is over exactly t=0,…,l−1.",
+     "readback": "For every integer l ≥ 2 and real x with 0 < x ≤ 1/(l+1), when all l means equal x, the minimum of Q_t over t=0,…,l−1 is attained at t=0 and equals (1−x)^l.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -78383,7 +78519,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_4": {
    "id": "A2660.claim_4",
@@ -78393,11 +78530,33 @@
    "label": "Theorem 2.1",
    "original": "For any $l \\geq 3$ and $0< x \\leq \\frac{1}{l+1}$, if Conjecture 2.1 holds for $l$ and $\\mu_1=\\mu_2 = \\ldots =\\mu_l=x$ then $f_0^{xm}(l,m) \\sim \\left\\{1-(1-x)^l\\right\\} {m \\choose l}$.",
    "plain": "对任意整数 l >= 3 和实数 0 < x <= 1/(l+1)，若 Samuels 的 Conjecture 2.1 对参数 l 和等期望 mu_1 = ... = mu_l = x 成立（即所有 l 个独立非负可积随机变量和小于 1 的概率下确界等于 min_{0 <= t < l} Q_t），则当 m -> infinity 时，f_0^{xm}(l,m) ~ (1 - (1 - x)^l) * C(m, l)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper’s conditional theorem says: “For any l≥3 and 0<x≤1/(l+1), if Conjecture [Samuels] holds for l and μ_1=⋯=μ_l=x then f_0^{xm}(l,m)∼{1−(1−x)^l} binom(m,l).” Lean expresses that hypothesis as equality of the Samuels infimum with the Q-minimum at the specified equal means, and keeps the strict small-deviation event and all printed asymptotic constants.",
+     "readback": "For every l ≥ 3 and 0 < x ≤ 1/(l+1), assuming the Samuels infimum for l independent nonnegative variables with all means equal to x equals the minimum of Q_t, the ratio of f_0^{xm}(l,m) to (1−(1−x)^l) times (m choose l) tends to 1 as m tends to infinity.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -78411,7 +78570,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_5": {
    "id": "A2660.claim_5",
@@ -78421,11 +78581,33 @@
    "label": "Section 5, lines 954-956",
    "original": "$F^T(2,n)\\sim f_0^T(2,n) \\sim m_0^T(2,n)\\sim\\max \\left\\{\\binom{2T}{2} ,\\binom{n}{2}-\\binom{n-T}{2}\\right\\}$. An easy calculation shows that the above maximum equals the first term if $\\frac{2}{5}n \\le T \\leq \\frac{1}{2} n$.",
    "plain": "按印刷版原样形式化（历史线索）：按第 5 节约定 T 为正整数、n >= 2 为整数，当 (2/5)n <= T <= (1/2)n 时，max(C(2T, 2), C(n, 2) - C(n - T, 2)) = C(2T, 2)。这是笔误：精确比较给出 5T - 1 >= 2n 即 T >= (2n + 1)/5；在每个 n = 5k, T = 2k（k >= 1）处均有 C(2T, 2) = 8k^2 - 2k < 8k^2 - k = C(n, 2) - C(n - T, 2)，如反例 n = 5, T = 2 时 6 < 7。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper says: “An easy calculation shows that the above maximum equals the first term if (2/5)n≤T≤(1/2)n.” Lean preserves that printed threshold exactly; the statement is in fact false, for example at n=5, T=2, where the two terms are 6 and 7, and the file correctly refutes it rather than changing the bound.",
+     "readback": "For all natural n and T with n ≥ 2, T > 0, and (2/5)n ≤ T ≤ n/2, the larger of (2T choose 2) and (n choose 2)−(n−T choose 2) is exactly (2T choose 2).",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -78439,7 +78621,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "severity": "实质性"
   },
   "A2660.claim_6": {
    "id": "A2660.claim_6",
@@ -78449,8 +78633,17 @@
    "label": "Section 5, lines 954-956 (intended)",
    "original": "An easy calculation shows that the above maximum equals the first term if $\\frac{2n+1}{5} \\le T \\leq \\frac{1}{2} n$ (corrected threshold for $\\max \\{\\binom{2T}{2}, \\binom{n}{2}-\\binom{n-T}{2}\\} = \\binom{2T}{2}$).",
    "plain": "Section 5 第 954-956 行的作者本意修正版：对任意整数 n >= 2 和正整数 T，若 (2n + 1)/5 <= T <= n/2，则 max(C(2T, 2), C(n, 2) - C(n - T, 2)) = C(2T, 2)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "problem",
+     "note": "The printed sentence gives the range “(2/5)n≤T≤(1/2)n,” whereas this claim uses (2n+1)/5≤T. Although this is a plausible intended correction of the false printed inequality, it is not the statement as printed and therefore is not a faithful formalisation of that sentence.",
+     "readback": "For all natural n and T with n ≥ 2, T > 0, and (2n+1)/5 ≤ T ≤ n/2, the larger of (2T choose 2) and (n choose 2)−(n−T choose 2) is exactly (2T choose 2).",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -78467,7 +78660,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_7": {
    "id": "A2660.claim_7",
@@ -78477,12 +78671,22 @@
    "label": "Theorem 1.1",
    "original": "For every $1\\le d\\le k-1$ if there exists $c^*>0$ such that $f_d(k,n)\\sim c^*\\binom{n-d}{k-d}$ then $m_d(k,n)\\sim\\max \\left \\{c^*,\\tfrac12 \\right\\}\\binom{n-d}{k-d}$.",
    "plain": "对任意 1 <= d <= k - 1，若存在常数 c^* > 0 使得当 n -> infinity 时 f_d(k,n) ~ c^* * C(n-d, k-d)，则当 n = k*q -> infinity（按论文第 186-187 行约定，写 m_d(k,n) 时默认 k 整除 n）时，有 m_d(k,n) ~ max(c^*, 1/2) * C(n-d, k-d)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper states: “For every 1≤d≤k−1 if there exists c^*>0 such that f_d(k,n)∼c^*binom(n−d,k−d) then m_d(k,n)∼max{c^*,1/2}binom(n−d,k−d).” Lean’s universal c with an implication is equivalent to the printed existential hypothesis, and using n=kq respects the paper’s convention that m_d(k,n) is used when k divides n.",
+     "readback": "For every 1 ≤ d < k and every real c > 0, if f_d(k,n)/(c times (n−d choose k−d)) tends to 1 along all natural n, then m_d(k,kq)/(max(c,1/2) times (kq−d choose k−d)) tends to 1 as q tends to infinity.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明依赖外部长文结果 Strong Absorbing Lemma（Lemma 4.1，引自 Han-Person-Schacht 2009）与 Frankl-Rodl 近完美匹配定理（Lemma 4.2，引自 Frankl-Rodl 1985），以及 Claim 4.1 中使用 Janson 不等式的两轮随机化构造，这些超图吸收与 nibble 机器在 Mathlib v4.36.0 中均缺失；已核验下界构造 H_0 与 H_1(n/k) 以及 k=2, d=1 等小情形，未见反例。"
+   "open": "证明依赖外部长文结果 Strong Absorbing Lemma（Lemma 4.1，引自 Han-Person-Schacht 2009）与 Frankl-Rodl 近完美匹配定理（Lemma 4.2，引自 Frankl-Rodl 1985），以及 Claim 4.1 中使用 Janson 不等式的两轮随机化构造，这些超图吸收与 nibble 机器在 Mathlib v4.36.0 中均缺失；已核验下界构造 H_0 与 H_1(n/k) 以及 k=2, d=1 等小情形，未见反例。",
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_8": {
    "id": "A2660.claim_8",
@@ -78492,12 +78696,164 @@
    "label": "Corollary 1.1",
    "original": "We have $m_1(4,n)\\sim \\tfrac{37}{64}\\binom{n-1}3$, $m_2(5,n)\\sim \\tfrac12\\binom{n-2}3$, $m_1(5,n)\\sim \\tfrac{369}{625}\\binom{n-1}4$, $m_2(6,n)\\sim \\tfrac{671}{1296}\\binom{n-2}4$, $m_3(7,n)\\sim \\tfrac12\\binom{n-3}4$.",
    "plain": "对五组具体参数 (d,k) = (1,4), (2,5), (1,5), (2,6), (3,7)，当 n = k*q -> infinity（k 整除 n）时，完美匹配最小 d-度阈值 m_d(k,n) 分别渐近等于 (37/64)C(n-1,3)、(1/2)C(n-2,3)、(369/625)C(n-1,4)、(671/1296)C(n-2,4) 与 (1/2)C(n-3,4)。",
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The corollary prints exactly these five instances: m_1(4,n)∼(37/64)binom(n−1,3), m_2(5,n)∼(1/2)binom(n−2,3), m_1(5,n)∼(369/625)binom(n−1,4), m_2(6,n)∼(671/1296)binom(n−2,4), and m_3(7,n)∼(1/2)binom(n−3,4). Lean specializes each to the divisible subsequence n=kq, as required by the definition of m_d(k,n).",
+     "readback": "Along n=4q, 5q, 6q and 7q respectively, the five printed perfect-matching thresholds are asymptotic to 37/64 times (4q−1 choose 3), 1/2 times (5q−2 choose 3), 369/625 times (5q−1 choose 4), 671/1296 times (6q−2 choose 4), and 1/2 times (7q−3 choose 4).",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由 Theorem 1.1 与 Theorem 1.2（d >= 1 情形）推出，从而同时依赖外部结果 Samuels 定理（Lemma 2.1，l = 3, 4）、Strong Absorbing Lemma（Lemma 4.1）与 Frankl-Rodl 定理（Lemma 4.2），Mathlib v4.36.0 缺少这些前置定理；已逐项验算五个常数 1-(3/4)^3=37/64、max(1-(4/5)^3,1/2)=1/2、1-(4/5)^4=369/625、1-(5/6)^4=671/1296、max(1-(6/7)^4,1/2)=1/2 均无误。",
+   "frozen_at": "2026-12-12T19:11:39Z"
+  },
+  "A2665.claim_1": {
+   "id": "A2665.claim_1",
+   "form": "A2665",
+   "paper": "1609.06284",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Let $\\P$ be a set of $m$ points in $\\FF^2$ and $\\L$ a set of $n$ lines in $\\FF^2$. Then $\\I(\\P,\\L)\\leq \\min\\left\\{m^{1/2}n+m, mn^{1/2}+n\\right\\}$.",
+   "plain": "对任意域 F、F^2 中任意有限点集 P（基数 m）与有限直线集 L（基数 n），点线关联数 I(P, L) = |{(q, l) in P x L : q in l}| 不超过 min{m^(1/2)*n + m, m*n^(1/2) + n}。",
    "status": "pending",
    "reviews": [],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "由 Theorem 1.1 与 Theorem 1.2（d >= 1 情形）推出，从而同时依赖外部结果 Samuels 定理（Lemma 2.1，l = 3, 4）、Strong Absorbing Lemma（Lemma 4.1）与 Frankl-Rodl 定理（Lemma 4.2），Mathlib v4.36.0 缺少这些前置定理；已逐项验算五个常数 1-(3/4)^3=37/64、max(1-(4/5)^3,1/2)=1/2、1-(4/5)^4=369/625、1-(5/6)^4=671/1296、max(1-(6/7)^4,1/2)=1/2 均无误。"
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2665,
+    "at": "2026-12-12T19:17:28Z",
+    "module": "Audit.A2665",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2665.claim_2": {
+   "id": "A2665.claim_2",
+   "form": "A2665",
+   "paper": "1609.06284",
+   "user": "lizaixi01",
+   "label": "Lemma 7",
+   "original": "Let $X$ and $Y$ be finite sets, and let $\\varphi:X\\to Z$ be a function, where $Y\\subset Z$. Then $|\\{(x,y)\\in X\\times Y: \\varphi(x)=y\\}| \\leq |Y|^{1/2} \\cdot |\\{(x,x')\\in X\\times X: \\varphi(x) = \\varphi(x')\\}|^{1/2}$.",
+   "plain": "对任意有限集 X、有限集 Y（Y 为集合 Z 的子集）及映射 phi : X -> Z，满足 phi(x) = y 的对 (x, y) in X x Y 的个数不超过 |Y|^(1/2) 乘以满足 phi(x) = phi(x') 的对 (x, x') in X x X 个数的平方根。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2665,
+    "at": "2026-12-12T19:17:28Z",
+    "module": "Audit.A2665",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2665.claim_3": {
+   "id": "A2665.claim_3",
+   "form": "A2665",
+   "paper": "1609.06284",
+   "user": "lizaixi01",
+   "label": "Lemma 8",
+   "original": "The following holds for any constants $c_2>c_1>0$. Let $\\P$ be a set of $m$ points and $\\L$ a set of $n$ lines, such that between $c_1 K$ and $c_2 K$ lines of $\\L$ pass through each point in $\\P$. Assume $K\\geq 4n/(c_1m)$, $K\\geq 8/c_1$ and $K^3\\geq 2^6n^2/(c_1^3m)$. Then there are distinct points $p_1,q_1\\in\\P$ and a set $G \\subseteq \\P\\backslash\\overline{p_1q_1}$ of cardinality $|G|\\geq c_1^4 K^4m/(2^9n^2)$, such that $G$ is covered by at most $c_2K$ lines from $\\L$ through $p_1$, and by at most $c_2K$ lines from $\\L$ through $q_1$.",
+   "plain": "对任意域 F 和任意实常数 c_2 > c_1 > 0、实数 K，设 P 是 F^2 中 m 个点的非空有限集（因假设中以 m 作分母，隐含 m > 0，且由每点至少过 c_1*K >= 8 条直线自动推出 n > 0），L 是 n 条直线的有限集，P 中每个点都恰被 L 中介于 c_1*K 与 c_2*K 之间的直线穿过；假设 K >= 4n/(c_1*m)、K >= 8/c_1、K^3 >= 2^6*n^2/(c_1^3*m)。则存在相异两点 p_1, q_1 in P 与子集 G subseteq P \\ line(p_1, q_1)，满足 |G| >= c_1^4*K^4*m/(2^9*n^2)，且 G 可被 L 中不超过 c_2*K 条过 p_1 的直线覆盖，同时也可被 L 中不超过 c_2*K 条过 q_1 的直线覆盖。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2665,
+    "at": "2026-12-12T19:17:28Z",
+    "module": "Audit.A2665",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2665.claim_4": {
+   "id": "A2665.claim_4",
+   "form": "A2665",
+   "paper": "1609.06284",
+   "user": "lizaixi01",
+   "label": "Corollary 11",
+   "original": "Let $A,B,C\\subset \\FF$ be finite sets, none of which equals $\\{0\\}$. If $\\FF$ has positive characteristic $p$, assume $|A||B||C|\\less p^2$. Then $|A+BC| \\more (|A||B||C|)^{1/2}$ and $|A(B+C)| \\more (|A||B||C|)^{1/2}$.",
+   "plain": "照印刷版形式化：按第 1.1 节渐近记号，对任意正特征界常数 C_0 > 0，存在绝对常数 c > 0，使得对任意域 F 及任意均不等于 {0} 的有限子集 A, B, C subseteq F（若 F 具正特征 p，则假设 |A||B||C| <= C_0 * p^2），均有 |A + B*C| >= c*(|A||B||C|)^(1/2) 且 |A*(B + C)| >= c*(|A||B||C|)^(1/2)。按印刷版该结论为假：当 B = {1}, C = {-1} 时，虽然 B, C 均不等于 {0}，但 B + C = {0}，导致在特征 0 域 Q 上取 A = {1,...,N} 时 A*(B+C) = {0} 基数恒为 1，无法被 c*N^(1/2) 下界控制（证明第 755-760 行仅排除 0 in A 并声称余下计算与第一部分对称，遗漏了 B + C = {0} 的退化情形）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2665,
+    "at": "2026-12-12T19:17:28Z",
+    "module": "Audit.A2665",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2665.claim_5": {
+   "id": "A2665.claim_5",
+   "form": "A2665",
+   "paper": "1609.06284",
+   "user": "lizaixi01",
+   "label": "Theorem 3",
+   "original": "Let $\\P$ be a set of $m$ points in $\\FF^2$ and $\\L$ a set of $n$ lines in $\\FF^2$, with $m^{7/8} < n < m^{8/7}$. If $\\FF$ has positive characteristic $p$, assume $m^{-2}n^{13}\\less p^{15}$. Then $\\I(\\P,\\L)\\less m^{11/15}n^{11/15}$.",
+   "plain": "论文主定理之一：对任意正特征界常数 C_0 > 0，存在绝对常数 C > 0，使得对任意域 F 及 F^2 中任意 m 个点的有限集 P 与 n 条直线的有限集 L，若 m^(7/8) < n < m^(8/7)（且当 F 具正特征 p 时满足 m^(-2)*n^13 <= C_0*p^15），则点线关联数 I(P, L) <= C * m^(11/15) * n^(11/15)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖定理 4（笛卡尔积上的点线关联界）并进而归约至 Rudnev 的三维点面关联定理（定理 6）；定理 6 的证明依赖 Guth-Katz / Kollar 在射影空间 P^3 中关于 d 次代数曲面、直纹面与 Bezout 定理的代数几何理论，Mathlib v4.36.0 尚未具备这些工具。已在小素域 F_p、特征 0 网格及 Elekes 构造上检验边界，未发现反例。"
+  },
+  "A2665.claim_6": {
+   "id": "A2665.claim_6",
+   "form": "A2665",
+   "paper": "1609.06284",
+   "user": "lizaixi01",
+   "label": "Theorem 4",
+   "original": "Let $A, B\\subset \\FF$ be sets with $|A|=a$, $|B|=b$, $a\\leq b$ and $ab^2\\leq n^3$. Let $\\L$ be a finite set of lines of size $n$. If $\\FF$ has positive characteristic $p$, assume $a n \\less p^2$. Then $\\I(A\\times B,\\L) \\less a^{3/4}b^{1/2}n^{3/4} + n$.",
+   "plain": "论文主定理之一：对任意正特征界常数 C_0 > 0，存在绝对常数 C > 0，使得对任意域 F、有限集 A, B subseteq F（基数 a <= b）及 F^2 中 n 条直线的有限集 L，若 a*b^2 <= n^3（且当 F 具正特征 p 时满足 a*n <= C_0*p^2），则 I(A x B, L) <= C * (a^(3/4)*b^(1/2)*n^(3/4) + n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文第 2 节通过仿射对偶与引理 7 将该定理归约至 Rudnev 的三维点面关联定理（定理 6）；而定理 6 依赖 Guth-Katz 多项式方法与 Kollar 关于 P^3 中代数曲面包含直线的代数几何定理（Mathlib v4.36.0 缺少三维射影簇次数、直纹面与 Bezout 定理），因此无法从零形式化证明。已在 Elekes 紧性构造（例 5）及小有限域笛卡尔积上核验，未发现反例。"
   }
  }
 }

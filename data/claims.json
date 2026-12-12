@@ -4531,13 +4531,6 @@
   "issue": 2645,
   "version": "v1"
  },
- "1609.06284": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:25:49Z",
-  "issue": 2646,
-  "version": "v4"
- },
  "math/0610050": {
   "user": "lizaixi01",
   "status": "claimed",
@@ -4579,5 +4572,24 @@
   "at": "2026-12-12T18:56:50Z",
   "issue": 2666,
   "version": "v2"
+ },
+ "1107.1219": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "qyssz"
+  ],
+  "user": "qyssz",
+  "at": "2026-12-10T11:40:55Z",
+  "leads": [
+   {
+    "label": "Concluding Remarks restatement with binom{n}{k}, lines 973-980 (cf. Theorem rel)",
+    "severity": "笔误"
+   },
+   {
+    "label": "Storage F^T(2,n) threshold 2n/5, lines 954-956",
+    "severity": "笔误"
+   }
+  ]
  }
 }
