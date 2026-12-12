@@ -19163,6 +19163,195 @@
    "version": "v4",
    "skipped": [],
    "second_of": "A2580.claim_17"
+  },
+  "A2598": {
+   "id": "A2598",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "issue": 2598,
+   "at": "2026-12-12T16:24:54Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 1.2",
+     "why": "陈述涉及 R^3 中直线集合与 regulus；Mathlib 没有 regulus、ruling 或三维直线关联几何的定义，无法忠实写出前提中的 plane/regulus 条件。"
+    },
+    {
+     "label": "Theorem 1.3",
+     "why": "joints 定理（Kaplan-Sharir-Shustin、Quilodrán）。陈述可写但证明依赖多项式方法（Dvir 有限域 Kakeya 式论证）与代数几何，Mathlib 无相应定理，无法给出内核可检查的证明。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "Szemerédi–Trotter 定理。Mathlib 中不存在该定理，证明需要胞腔分解/交叉数方法，无法在本次会话内形式化。"
+    },
+    {
+     "label": "Proposition 2.2",
+     "why": "|Q(P)| ≲ N^3 log N 的界，证明依赖 Proposition 2.5 的关联估计（进而依赖 Theorem 2.10、2.11），Mathlib 缺少相应关联几何定理。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "计数 E^{-1}(g) 中的四元组数需要形式化 Elekes 映射 E 及其在刚体运动群上的纤维并做二项式计数；涉及 Mot 与 G 的完整群同构，本次会话未完成，故不写出以免命题失配。"
+    },
+    {
+     "label": "Proposition 2.5",
+     "why": "|G_k(P)| ≲ N^3 k^{-2}，证明依赖 Theorem 2.10(k=2) 与 Theorem 2.11(k≥3) 两条三维直线关联定理，Mathlib 均无相应结果。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "g 属于 G_k(P) 当且仅当它落在至少 k 条曲线 S_{pq} 上；需要形式化 G_k、S_{pq} 及 Mot 与刚体运动群 G 的同一性并做纤维计数，本次会话未完成，故不写出以免命题失配。"
+    },
+    {
+     "label": "Proposition 2.7",
+     "why": "把 S_{pq}∩G' 在坐标 ρ(x,y,θ)=(x,y,cot(θ/2)) 下写成 R^3 中的直线，需要形式化刚体运动参数化、cot 与 G' 的定义，Mathlib 无 G' 与 Elekes–Sharir 坐标变换的现成定义。"
+    },
+    {
+     "label": "Proposition 2.8",
+     "why": "关于 Elekes–Sharir 直线族中同一平面或同一 regulus 内直线数的上界，依赖 regulus/ruling 概念，Mathlib 无定义。"
+    },
+    {
+     "label": "Lemma 2.9",
+     "why": "关于含至少五条直线的 regulus 的 ruling 结构，依赖 regulus 与 doubly-ruled 曲面理论，Mathlib 无定义。"
+    },
+    {
+     "label": "Theorem 2.10",
+     "why": "R^3 中 N^2 条直线的二重交点数上界 O(N^3)，证明依赖 flecnode 多项式、Bézout 型引理与直纹面分类（第3节），Mathlib 均无相应定义与定理。"
+    },
+    {
+     "label": "Theorem 2.11",
+     "why": "R^3 中 k 重交点数 ≲ N^3 k^{-2}（k≥3），证明依赖多项式胞腔分解(Theorem 4.1)、Stone–Tukey 多项式 ham sandwich(Theorem 4.3)与 Szemerédi–Trotter，Mathlib 均无相应定义/定理。"
+    },
+    {
+     "label": "Lemma 2.12",
+     "why": "平移子群上的四元组计数与 |G_k^trans(P)| ≲ N^3 k^{-2}，证明依赖前述关联估计与刚体运动群分解，Mathlib 缺少相应工具。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "三元多项式 Bézout 型引理（无公共因子则共含直线数 ≤ deg(P)deg(Q)），需要形式化公共因子与直线含于代数曲面，Mathlib 无相应定理。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "曲面为直纹面当且仅当 flecnode 多项式在曲面上恒为零；Mathlib 没有 flecnode polynomial 的定义，无法写出前提。"
+    },
+    {
+     "label": "Corollary 3.3",
+     "why": "含超过 11d^2-24d 条直线的 d 次曲面有直纹因子；依赖 flecnode 多项式与 Bézout 型引理，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "why": "plane-free、regulus-free 直纹面上 N^2 条直线的交点数 ≲ N^3；Mathlib 无直纹面、regulus 的定义。"
+    },
+    {
+     "label": "Lemma 3.5",
+     "why": "不可约单叶直纹面的 exceptional point / exceptional line 结构，Mathlib 无直纹面与 exceptional 点/线的定义。"
+    },
+    {
+     "label": "Corollary 3.6",
+     "why": "不可约曲面至多一个 exceptional point、至多两条 exceptional line，依赖 Lemma 3.5 的直纹面理论，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Theorem 4.1",
+     "why": "多项式胞腔分解：存在次数 ≲ 2^{J/n} 的超曲面把 R^n 分成 2^J 个各含 ≤ 2^{-J}S 点的开胞腔，证明依赖多项式 ham sandwich 定理，Mathlib 无相应定义与定理。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "Ham sandwich 定理（n 个有限体积开集可被一个超平面同时平分），证明依赖 Borsuk–Ulam 拓扑定理，Mathlib 无相应定理。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "Stone–Tukey 多项式 ham sandwich 定理，Mathlib 无多项式 halving 曲面的定义与存在性定理。"
+    },
+    {
+     "label": "Corollary 4.4",
+     "why": "有限点集的多项式 ham sandwich 版本，依赖 Theorem 4.3，Mathlib 无相应定理。"
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "R^3 中 k 重交点数 ≤ C(L^{3/2}k^{-2}+LBk^{-3}+Lk^{-1})，证明依赖胞腔分解与 Szemerédi–Trotter，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Theorem 4.6",
+     "why": "高维 Szemerédi–Trotter 型界 |S| ≲ L^2 k^{-3}+Lk^{-1}，Mathlib 无该定理。"
+    },
+    {
+     "label": "Proposition 4.7",
+     "why": "均匀情形的主要估计，依赖 Theorem 4.5 的胞腔分解论证，Mathlib 缺少相应工具。"
+    },
+    {
+     "label": "Lemma 4.8",
+     "why": "存在低次代数曲面包含 (1-10^{-8})S 个点，依赖多项式 ham sandwich 与胞腔分解的二分论证，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 4.9",
+     "why": "胞腔分解曲面的次数估计 d < 10^{-8} S k L^{-1}，依赖 Lemma 4.8 的次数界，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Lemma 4.10",
+     "why": "含足够多 S 中点的直线必整条包含于 Z，依赖代数曲面与 critical/flat point 理论，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 4.11",
+     "why": "完全含于 Z 的直线集合大小 ≥ L/200，依赖前述二分论证，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Lemma 4.12",
+     "why": "S'_Z 中每点是 Z 的 critical 或 flat point，Mathlib 无 critical/flat point 的定义。"
+    },
+    {
+     "label": "Lemma 4.13",
+     "why": "S 中不在 S'_Z 的点集大小估计，依赖 Lemma 4.12 的 critical/flat point 论证，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 4.14",
+     "why": "曲面 Z 上正则点的局部结构，依赖代数曲面正则点/flat point 理论，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 4.15",
+     "why": "含超过一定点数于 S 中的直线满足的性质，依赖多项式方法的 critical point 论证，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Lemma 4.16",
+     "why": "直线含点数上界，依赖多项式方法的 flat point 分析，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Lemma 4.17",
+     "why": "L'_Z 中每条直线的结构，依赖 Lemma 4.12–4.16 的 critical/flat point 与胞腔分解理论，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 4.18",
+     "why": "L'_Z 中直线数估计，依赖前述多项式方法，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Lemma 4.19",
+     "why": "曲面 Z 的直纹分解结构，依赖直纹面理论，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 4.20",
+     "why": "满足条件的 Z 的次数/点数界，依赖胞腔分解二分论证，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Lemma 4.21",
+     "why": "EKS Proposition 8（引自文献）关于平面/regulus 中直线数的界，依赖 regulus 概念，Mathlib 无定义。"
+    },
+    {
+     "label": "Proposition 4.22",
+     "why": "均匀情形 k≥3 的关联估计，依赖 Theorem 4.5 与前述多项式方法，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "why": "附录中格点构造：若 a,b,c,d 为 norm ≤ S 的正整数则从 (a,b,0) 到 (c,d,1) 的直线属于 L；需要形式化附录的格点直线族 L 与该 norm 定义，它们不在 Mathlib 中。"
+    },
+    {
+     "label": "Proposition 5.2",
+     "why": "附录中 |S_k| ≳ S^6 k^{-2} 的下界，依赖 Lemma 5.1 的格点构造与整个多项式方法，Mathlib 无相应定义与定理。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -73060,6 +73249,77 @@
    ],
    "reports": [],
    "result": null
+  },
+  "A2598.claim_1": {
+   "id": "A2598.claim_1",
+   "form": "A2598",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Lemma 2.1",
+   "original": "For any set P subset R^2 with N points, |d(P)| >= (N^4 - 2N^3)/|Q(P)|.",
+   "plain": "对平面中任意 N 点集 P，非零距离集合 d(P) 的基数至少为 (N^4-2N^3)/|Q(P)|，其中 Q(P) 是满足 d(p1,p2)=d(p3,p4)≠0 的距离四元组集合。用有限集 Cauchy-Schwarz 计数：令 a_r 为距离为 r 的有序对不同点数，则 sum_r a_r = N(N-1)，sum_r a_r^2 = |Q(P)|，由 (sum a_r)^2 <= |d(P)| * sum a_r^2 得结论。已按论文证明给出内核可检查的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wzhyhxn",
+    "issue": 2598,
+    "at": "2026-12-12T16:24:54Z",
+    "module": "Audit.A2598",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2598.claim_2": {
+   "id": "A2598.claim_2",
+   "form": "A2598",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Proposition 2.3",
+   "original": "Let (p1,p2,p3,p4) be a distance quadruple in Q(P). Then there is a unique g in G so that g(p1)=p3 and g(p2)=p4.",
+   "plain": "给定距离四元组（四点属于 P，‖p1-p2‖=‖p3-p4‖≠0），存在唯一的保向刚体运动 g 使 g(p1)=p3、g(p2)=p4。把平面取为复数域 C，保向刚体运动取为 z ↦ a*z+b 且 ‖a‖=1（平面保向等距变换的标准模型）。取 a=(p4-p3)/(p2-p1)、b=p3-a*p1 即得存在性与唯一性，均为初等复代数，已给出内核可检查的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wzhyhxn",
+    "issue": 2598,
+    "at": "2026-12-12T16:24:54Z",
+    "module": "Audit.A2598",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2598.claim_3": {
+   "id": "A2598.claim_3",
+   "form": "A2598",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 1.1",
+   "original": "A set of N points in the plane determines >~ N/log N distinct distances.",
+   "plain": "平面中 N 个点确定的不同距离数至少为 c*N/log N，其中存在万有常数 c>0（≳ 按原文的定义）。这是本文主定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖多项式胞腔分解(Theorem 4.1)、flecnode 多项式与直纹面分类(第3节)以及 Szemerédi–Trotter 定理(Theorem 1.4)，Mathlib 均无相应定义与定理；本次会话内无法写出内核可检查的证明，该定理为真故也未找到反例，卡在缺少上述全部几何工具。"
   }
  }
 }
