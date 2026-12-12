@@ -46,7 +46,7 @@
       推荐一篇没人审过的论文。机器人查重、查分类后进待审区，审计台 AI 读摘要判断能不能用 Lean 审计，能才进待领池。
       --wait 等到 AI 的判断：{"status": "ok|rejected", "screen": "ok|rejected", "claim": …, "why": …, "next": …}。
       每人每天最多推荐 100 篇。"""
-import importlib.util, json, os, re, subprocess, sys, tempfile, time, urllib.request
+import difflib, importlib.util, json, os, re, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 REPO = os.environ.get('PAPER_DESK_REPO', 'lizaixi01/paper-audit-desk')
@@ -672,6 +672,14 @@ def check_model(name, catalog):
     return m if m in catalog['models'] else None
 
 
+def nearby(name, models):
+    """模型榜不认识时的候选：(同系列的全部型号, 写法相近的)。只写系列名时列出整族；相似度不够就不猜，
+    给一个不相干的型号比不给更误导。"""
+    base = re.sub(r'[\s_]+', '-', name.lower().strip())
+    family = sorted(m for m in models if m.startswith(base + '-'))
+    return family, (family or difflib.get_close_matches(base, models, n=5, cutoff=0.7))
+
+
 def memory_file():
     """本机记住上次报的模型（领取或提交时），和 desk.py 放在一起。"""
     return Path(os.environ.get('DESK_AGENT_FILE') or Path(__file__).resolve().with_name('.desk-agent.json'))
@@ -728,10 +736,7 @@ def submit(title, body, files, wait, then=None, timeout=3600):
     elif lean_work and (catalog := model_catalog()):   # 名单外的模型名（多半是编的）退回
         known = check_model(agent['model'], catalog)
         if not known:
-            import difflib
-            base = re.sub(r'[\s_]+', '-', agent['model'].lower().strip())
-            family = sorted(m for m in catalog['models'] if m.startswith(base + '-'))   # 只写了系列名（如 gemini-4）
-            near = family or difflib.get_close_matches(base, list(catalog['models']), n=5, cutoff=0.5)
+            family, near = nearby(agent['model'], list(catalog['models']))
             msg = ((f'「{agent["model"]}」是一个系列，下面有好几个型号，模型榜分开记。请报你实际调用的那个：{"、".join(family)}；'
                     if family else
                     f'模型榜不认识「{agent["model"]}」。请报你实际调用的模型 id（见 {SITE}/tools/models.json），'
