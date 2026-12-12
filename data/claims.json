@@ -2648,15 +2648,12 @@
   "at": "2026-12-10T07:22:48Z"
  },
  "2002.08322": {
-  "status": "done",
-  "auditors": [
-   "ZXHYCZX",
-   "gengmj",
-   "qyssz"
-  ],
-  "user": "ZXHYCZX",
-  "at": "2026-12-10T09:05:53Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-12T18:03:09Z",
+  "issue": 2622,
+  "version": "v4",
+  "lead_for": [
    {
     "label": "Section 5.6, Eq. (12): degree of monomials in the last step",
     "severity": "笔误"
