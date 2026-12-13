@@ -22621,6 +22621,70 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2730": {
+   "id": "A2730",
+   "paper": "1310.0416",
+   "user": "Zinczinc67",
+   "issue": 2730,
+   "at": "2026-12-13T01:51:27Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 1",
+     "original": "Let R be a nil clean ring. Then the element 2 is a (central) nilpotent and, as such, is always contained in J(R).",
+     "why": "需要 nil-clean 环上 2 的 nilpotence 以及 Jacobson radical J(R) 的严格定义；论文只引用 Diesl 的 Proposition 3.14 而未证明，Mathlib 无该环论定理，无法在包内给出内核可查证明。"
+    },
+    {
+     "label": "Theorem 3",
+     "original": "Suppose that K is a field. The following are equivalent: (1) K≅F₂; (2) For every positive integer n the matrix ring M_n(K) is nil-clean; (3) There exists a positive integer n such that M_n(K) is nil-clean.",
+     "why": "主定理。(1)⇒(2) 依赖 Frobenius 标准形、伴随矩阵的三类显式幂等/nilpotent 分解与 Cayley–Hamilton；(3)⇒(1) 依赖 Lemma 1 及标量矩阵中心的论证。Mathlib 缺少 Frobenius 标准形与 nil-clean 矩阵环的完整框架，无法忠实地对任意域 K 与所有 n 写出并证明。"
+    },
+    {
+     "label": "Lemma 4",
+     "original": "Let I be a nil ideal of the ring R. Then R is nil-clean if and only if the quotient ring R/I is nil-clean.",
+     "why": "论文引用 Diesl 的 Proposition 3.15，正文未给证明；nil 理想提升幂等元需要 Mathlib 中相应的幂等元提升/商环 nilpotence 引理，无法在包内从零证明。"
+    },
+    {
+     "label": "Corollary 5",
+     "original": "If R is any nil-clean commutative local ring then M_n(R) is nil-clean.",
+     "why": "需要局部环、Jacobson radical、J(M_n(R))=M_n(J(R)) 与商环同构 M_n(F₂) 的完整形式化；论文证明引用 Diesl 的 Proposition 3.24，Mathlib 无对应定理，无法给出忠实证明。"
+    },
+    {
+     "label": "Corollary 6",
+     "original": "If R is any Boolean ring then M_n(R) is nil-clean.",
+     "why": "证明需要有限生成的 Boolean 子环分解为 F₂ 的有限直积、以及矩阵环对有限直积的同构；Mathlib 没有 Boolean 环的有限分解定理，无法忠实写出一般 R 的结论并证明。"
+    },
+    {
+     "label": "Corollary 7",
+     "original": "If R is any commutative nil-clean ring then M_n(R) is nil-clean.",
+     "why": "依赖 R/J(R) 为 Boolean、J(R) nil 与 M_n(R/J(R))≅M_n(R)/J(M_n(R)) 等同构；论文引用 Diesl 的 Corollary 3.20，Mathlib 缺少这些环论结果。"
+    },
+    {
+     "label": "Lemma 8",
+     "original": "Let G be a finite Abelian 2-group of rank n. Then there is an isomorphism End(G)/2End(G)≅M_n(F₂).",
+     "why": "历史线索标注为疑似实质性错误。忠实写出需要有限阿贝尔 2-群的循环分解、End(G) 的矩阵表示、Hom(C_i,C_j) 的模 2 约化以及论文中 rank（循环因子个数）的精确含义；Mathlib 缺少这些群论/环论同构，且 rank 在 Mathlib 中通常指 torsion-free rank（有限群为 0），按印刷版照写会面临定义歧义，故不写可能变义的命题，也不在未确认前写反例。"
+    },
+    {
+     "label": "Proposition 9",
+     "original": "A finite rank Abelian group G is nil-clean if and only if G is a finite 2-group.",
+     "why": "需要定义『有限秩』阿贝尔群、End(G) 的 nil-clean 性，并证明 2∈End(G) nilpotent 蕴含 G 为有界 2-群；论文证明依赖 Lemma 1、Lemma 4、Lemma 8 与 Theorem 3，这些在 Mathlib 中均无现成结果，无法忠实证明。"
+    },
+    {
+     "label": "Proposition 10",
+     "original": "An Abelian group G is strongly nil-clean if and only if G is a cyclic 2-group.",
+     "why": "历史线索标注为疑似实质性错误（论文证明中『所有单射自同态都可写成 1+n 且仅在 1 维成立』的论证有漏洞）。忠实写出需要 row-finite 矩阵环、无限维 F₂ 向量空间自同态与循环 2-群的完整框架；Mathlib 缺少这些定义，且未能在不改写原文的前提下给出内核可查的反例或证明，故跳过而不误报。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "AI_AGENT",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -96201,6 +96265,36 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2730.claim_1": {
+   "id": "A2730.claim_1",
+   "form": "A2730",
+   "paper": "1310.0416",
+   "user": "Zinczinc67",
+   "label": "Lemma 2",
+   "original": "A unit is strongly nil-clean if and only if it is unipotent.",
+   "plain": "环 R 中，若 u 是单位，则 u 能写成幂等元 e 与 nilpotent 元 n 之和且 en=ne，当且仅当存在 nilpotent 元 n 使 u=1+n。Lean 用 IsUnit、IsIdempotentElem、IsNilpotent、Commute 忠实表达：左向证明取 f=1-e，由 f·u=f·n，而 f·n 与 u⁻¹ 交换且 nilpotent，故 f nilpotent；f 又幂等，所以 f=0、e=1。右向直接取 e=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2730,
+    "at": "2026-12-13T01:51:27Z",
+    "module": "Audit.A2730",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
     }
    }
   }

@@ -4231,23 +4231,6 @@
    }
   ]
  },
- "1310.0416": {
-  "user": "Zinczinc67",
-  "status": "claimed",
-  "at": "2026-12-13T01:17:09Z",
-  "issue": 2723,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Lemma (lemma-end), lines 318-331",
-    "severity": "实质性"
-   },
-   {
-    "label": "Proposition (strongly nil-clean iff cyclic 2-group), lines 353-374",
-    "severity": "实质性"
-   }
-  ]
- },
  "1808.01195": {
   "user": "cxc654321",
   "status": "claimed",
