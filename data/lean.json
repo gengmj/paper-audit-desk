@@ -26083,6 +26083,53 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2811": {
+   "id": "A2811",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "issue": 2811,
+   "at": "2026-12-13T04:36:53Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 2.2",
+     "why": "φ_k 的平均阶渐近式：Σ_{n≤x} φ_k(n) = C_k/(k+1)·x^{k+1} + O(x^k (log x)^{k+1})，其中 C_k=∏_p(1+1/p^{k+1}((1−1/p)((p−1)^k−(−1)^k)−p^k)) 是无穷素数乘积。Lean 4 + Mathlib 写不出忠实的命题：Mathlib 有 Asymptotics.IsBigO 的框架，但论文的证明依赖 (a) 无穷欧拉乘积 C_k 的收敛性（Mathlib 没有这个乘积，也没有「无穷素数乘积＝某个 Dirichlet 级数在 1 处的值」的一般结论）；(b) 对 Piltz 除数函数的两个估计 Σ_{d≤x} τ_{k+1}(d)/d ≪ (log x)^{k+1} 与 Σ_{d>x} τ_{k+1}(d)/d^2 ≪ (log x)^k/x（论文引 [Tot2002] Lemma 3；Mathlib 没有 τ_{k+1} 及其这种估计）；(c) 由 |g_k(n)| ≤ (k+1)^{ω(n)} n^{k−1} 做部分求和/Abel 变换。把渐近式弱化成有限和或去掉 O 项都属于改变原意，所以整条放进 skipped。"
+    },
+    {
+     "label": "Corollary 2.3",
+     "why": "k=2 的特例：Σ_{n≤x} X(n) = C_2/3·x^3 + O(x^2(log x)^3)，C_2=∏_p(1−3/p^2+2/p^3)≈0.286747。它完全依赖定理 2.2 的证明与无穷欧拉乘积 C_2 的收敛性/数值估计；Mathlib 没有这个无穷乘积及其数值界，写不出忠实的命题（弱化成有限项或去掉 O 项都不是原结论）。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "这是定理 2.1、2.4 证明中的中间计数引理（证明手段），论文没有把它当独立结论，也没有给证明（作者原话：Lemma 3.1 is known in the literature, see Apostol Th. 5.32）。Lean 方面：它要在 {a≤n : (a,n)=1} 中数满足 a≡r (mod d) 的个数，需要「模 n 的单位群→模 d 的单位群」的纤维大小 = φ(n)/φ(d)，Mathlib 没有这条结论（只有 ZMod.unitsMap_surjective 这种满射性），要自己建单位群作用的计数。按审计规则，这类纯证明步骤不计为论文结论。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "同样是证明手段（只用于定理 2.1/2.4 的证明，本文未给证明，引自作者前作 [Tot2019, Lemma 2.1]）。Lean 方面：它要求把两个同余 a≡r (mod d)、a≡s (mod e) 在 (d,e)|(r−s) 时合并为模 lcm(d,e) 的单个同余，并用恒等式 φ(lcm(d,e))·(d,e)=φ(de)；Mathlib 的非互素模数 CRT 与这条 totient 恒等式都没有现成形式。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "φ_k(n,m) 的二变量递推公式，只用于定理 2.1 的证明（证明手段，定理 2.1 已按原文完整写成 claim_1）。Lean 方面：证明要把 k 元组按最后一个坐标拆开、对 μ 的双重和重排并调用 Lemma 3.1 的计数，属于大段 Finset 组合恒等式的机械推导。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "N_k(n,d,δ) 的递推公式，只用于定理 2.4 的证明（证明手段）。定理 2.4 我们在 claim_4 中用另一条不经过 N_k 的路线（单位群作用 + Möbius 反演）完整证明了，故这条中间引理不单列为结论；它的证明本身还依赖 Lemma 3.2。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "N_k 的闭式计算公式，只用于定理 2.4 的证明（证明手段）；定理 2.4 已由 claim_4 独立证明，不经过这条引理。其证明需要对 k 归纳并用 ∏_{p|d}(1−μ(p)/φ(p)(⋯)) 的乘积恒等式，Lean 中要写大量 Nat.primeFactors 上的乘积运算。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -113913,6 +113960,81 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A2811.claim_1": {
+   "id": "A2811.claim_1",
+   "form": "A2811",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.1",
+   "original": "For every $k,n\\in\\mathbb{N}$, $\\varphi_k(n) = \\varphi(n)^k \\prod_{p\\mid n} \\left(1- \\frac1{p-1}+\\frac1{(p-1)^2}-\\cdots +(-1)^{k-1} \\frac1{(p-1)^{k-1}}\\right) = n^k \\prod_{p\\mid n} \\left(1-\\frac1{p} \\right) \\left(\\left(1-\\frac{1}{p}\\right)^k - \\frac{(-1)^{k}}{p^k} \\right)$.",
+   "plain": "对任意正整数 k,n（论文的 ℕ 指正整数，故带假设 1≤k）：φ_k(n) 等于两个乘积公式。φ_k(n) 是满足 1≤a_i≤n、(a_1⋯a_k,n)=1、(a_1+⋯+a_k,n)=1 的 k 元组个数（Lean 中 def phiK k n = #{a : Fin k → Fin n | Nat.Coprime (∏ i, (a i).val+1) n ∧ Nat.Coprime (∑ i, (a i).val+1) n}，取值 ℕ，其中 Fin n 的元素 x 代表 [1,n] 中的 x.val+1）。乘积取遍 n 的所有不同素因子 p：第一个式子是 φ(n)^k∏(1−1/(p−1)+1/(p−1)^2−⋯+(−1)^{k−1}/(p−1)^{k−1})（第 i 项分母为 (p−1)^i，共 k 项），第二个式子是 n^k∏(1−1/p)((1−1/p)^k−(−1)^k/p^k)。两个等式都在 ℚ 中表述（两边本来都是整数；n=0 时取空积，两边都是 0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "命题按原文完整写出（两个乘积公式都在，∀ k n 且 1≤k），但没能给出 Lean 证明。卡在两点：(1) φ_k 关于 n 的乘性——需要把模 n 的元组按中国剩余定理分解到各素数幂，并证明「乘积与和都互素」这两个条件逐素数分解，Mathlib 有 ZMod.chineseRemainder 但没有这种「同时约束乘积与和」的计数乘性引理；(2) 素数幂处的局部计数 φ_k(p^ν)=φ(p^ν)^k·(1−1/(p−1)+⋯) 的公式，等价于在 ZMod p 上数「所有分量非零且和不为零」的 k 元组，其值为 Σ_{i=0}^{k−1}(−1)^i(p−1)^{k−i}，需要容斥或对「和为零」的个数做递推，工作量超出本次时间。反例没有：命题在数值上已核对过（k=1 退化为 φ(n)，k=2 与论文引言中 X(n)=n^2∏(1−1/p)(1−2/p) 一致），不应证伪。"
+  },
+  "A2811.claim_4": {
+   "id": "A2811.claim_4",
+   "form": "A2811",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.4",
+   "original": "Let $f$ be an arbitrary arithmetic function. Then for every $k,n\\in\\mathbb{N}$, $\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n f((a_1+\\cdots +a_k-1,n)) = \\varphi_k(n)\\sum_{d\\mid n} \\frac{(\\mu \\ast f)(d)}{\\varphi(d)}$.",
+   "plain": "对任意算术函数 f:ℕ→ℤ 和任意正整数 k,n（1≤k）：左边是满足 (a_1⋯a_k,n)=1 与 (a_1+⋯+a_k,n)=1 的所有 k 元组（1≤a_i≤n）上 f(gcd(a_1+⋯+a_k−1,n)) 的和；右边是 φ_k(n)·Σ_{d|n}(μ*f)(d)/φ(d)，其中 μ 是 Möbius 函数（ArithmeticFunction.moebius），(μ*f) 是 Dirichlet 卷积，Lean 中写成其反对角形式 (μ*f)(d)=Σ_{x·y=d} μ(x)f(y)（与论文的 Σ_{e|d}μ(e)f(d/e) 相同）；整式在 ℚ 中理解（左边是整数和，右边以 φ(d) 为分母）。n=0 时两边都是 0，命题对 n=0 也成立。证明走了一条不依赖论文 N_k 引理的路线：令 T 为模 n 的满足「各分量是单位、和是单位」的 k 元组集合，用单位群 (ℤ/n)^* 在 T 上的乘法作用证明：对每个 d|n，T 中「和 ≡1 (mod d)」的元组个数乘 φ(d) 等于 |T|（乘法作用把 φ(d) 个纤维变成同一大小，而它们填满 T）；再对每个元组用 Möbius 反演 f(m)=Σ_{d|m}(μ*f)(d) 展开 f(gcd(...))，交换求和即得。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2811,
+    "at": "2026-12-13T04:36:53Z",
+    "module": "Audit.A2811",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2811.claim_5": {
+   "id": "A2811.claim_5",
+   "form": "A2811",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Corollary 2.5",
+   "original": "($f(n)=n$) For every $k,n\\in\\mathbb{N}$, $\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n (a_1+\\cdots +a_k-1,n) = \\varphi_k(n)\\tau(n)$.",
+   "plain": "取 f(n)=n 的特例：满足两个互素条件的 k 元组上 gcd(a_1+⋯+a_k−1,n) 的和等于 φ_k(n)·τ(n)，其中 τ(n) 是 n 的正因子个数（Lean 中 n.divisors.card）。命题按原文写成自然数等式（corSum k n = phiK k n * n.divisors.card，其中 corSum k n = Σ_{a : Fin k → Fin n, 好元组} gcd(Σ(a_i.val+1)−1,n)）。证明：在定理 2.4 中取 f(n)=n，由 Möbius 反演 Σ_{d|n}φ(d)=n 得 (μ*id)(d)=φ(d)，故右端 Σ_{d|n}φ(d)/φ(d)=τ(n)；两边先在 ℚ 中相等，再用 ℕ→ℚ 的单射得自然数等式。n=0 时两边都是 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2811,
+    "at": "2026-12-13T04:36:53Z",
+    "module": "Audit.A2811",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
     }
    }
   }
