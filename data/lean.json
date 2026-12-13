@@ -24069,7 +24069,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -28013,7 +28013,7 @@
    "label": "Proposition 2.3",
    "original": "Let $I\\subset S$ be a polymatroidal ideal. Then $I$ has the persistence property.",
    "plain": "任意多拟阵理想 I 满足持久性：对任意素理想 P 与 k ≥ 1，若 P ∈ Ass(I^k)，则 P ∈ Ass(I^{k+1})。",
-   "status": "frozen",
+   "status": "proved",
    "reviews": [
     {
      "user": "gengmj",
@@ -28026,7 +28026,19 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2448,
+    "at": "2026-12-13T03:56:20Z",
+    "module": "Sub.S2448",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "ai_hunt": {
     "tries": 1,
     "holds": true,

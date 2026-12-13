@@ -82,9 +82,9 @@
  },
  {
   "user": "zhangsan706",
-  "points": 200,
+  "points": 299,
   "clue_points": 554,
-  "lean_points": 200,
+  "lean_points": 299,
   "early_points": 0,
   "reviewed": 106,
   "pending": 0,
@@ -92,7 +92,7 @@
   "lean": {
    "audit": 1,
    "problem_misprint": 4,
-   "main": 1
+   "main": 2
   },
   "sev": {
    "实质性": 21,

@@ -4628,5 +4628,20 @@
   "at": "2026-12-13T03:53:27Z",
   "issue": 2788,
   "version": "v1"
+ },
+ "1211.5531": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T08:49:47Z",
+  "leads": [
+   {
+    "label": "式 (2.12) 与 f_{2A}, f_{3A} 的 q 展开",
+    "severity": "笔误"
+   }
+  ]
  }
 }

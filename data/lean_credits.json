@@ -1193,6 +1193,15 @@
  },
  {
   "user": "zhangsan706",
+  "kind": "main",
+  "paper": "1109.5834",
+  "ref": "A1673.claim_3",
+  "mult": 3.3,
+  "points": 99,
+  "source": "desk"
+ },
+ {
+  "user": "zhangsan706",
   "kind": "problem_misprint",
   "paper": "1109.5834",
   "ref": "A1673.claim_9",
