@@ -31467,7 +31467,23 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.2 (Erdős et al.)",
+     "Corollary 1.3",
+     "Corollary 1.4",
+     "Lemma 2.1",
+     "Lemma 2.2"
+    ],
+    "missing": [],
+    "main": "Theorem 1.1",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2928": {
    "id": "A2928",
@@ -31584,7 +31600,43 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2.5",
+     "Proposition 2.6",
+     "Corollary 2.7",
+     "Corollary 2.8",
+     "Proposition 2.9",
+     "Proposition 2.10",
+     "Proposition 2.11",
+     "Proposition 2.12",
+     "Proposition 3.2",
+     "Theorem 3.3",
+     "Lemma 4.1",
+     "Theorem 4.2",
+     "Theorem 4.4",
+     "Lemma 4.5",
+     "Lemma 4.6",
+     "Theorem 4.7",
+     "Theorem 4.8",
+     "Proposition 4.9",
+     "Proposition 4.10",
+     "Lemma 4.11",
+     "Theorem 4.12",
+     "Lemma 4.13",
+     "Theorem 4.14",
+     "Theorem 4.15",
+     "Proposition 5.1",
+     "Proposition 5.2"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2929": {
    "id": "A2929",
@@ -31669,7 +31721,35 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.1 (§ supervised approach): E_{s~d_pi*}[ℓ(s,π)] = ε ⇒ J(π) ≤ J(π*) + T²",
+     "Theorem 2.2 (thmforward): E_{s~d_pi}[ℓ]=ε 且 Q^{π*}_{T−t+1}(s,a)−Q^{π*}(s,π*) ≤ u",
+     "Theorem 3.1 (thmDagger): N 为 õ(T) ⇒ ∃π̂∈π̂_{1:N}, E_{s~d_π̂}[ℓ(s,π̂)] ≤ ε_N + O(",
+     "Theorem 3.2 (thmDaggerCost): N 为 õ(uT) ⇒ J(π̂) ≤ J(π*) + uT ε_N + O(1)",
+     "Theorem 3.3 (thmDaggerGen): N 为 O(T²log(1/δ)), m 为 O(1) ⇒ 以概率 ≥1−δ ∃π̂, E_{s~d_π",
+     "Theorem 3.4 (thmDaggerGenCost): N 为 O(u²T²log(1/δ)) ⇒ 以概率 ≥1−δ J(π̂) ≤ J(π*) + u",
+     "Lemma 4.1 (§DATASET AGGREGATION): ||d_{π_i} − d_{π̂_i}||_1 ≤ 2T β_i",
+     "Theorem 4.1 (thmDagger2): ∃π̂∈π̂_{1:N}, E_{s~d_π̂}[ℓ] ≤ ε_N + γ_N + (2ℓ_max/N)[n",
+     "Theorem 4.2 (finite sample, §THEORETICAL ANALYSIS): 以概率 ≥1−δ ∃π̂, E[ℓ] ≤ ε̂_N + ",
+     "Theorem (Appendix: DAgger as an Online Learning Algorithm) — regret bound for co",
+     "Corollary (no regret): 若 π̂_{1:∞} 无 regret、β̄_N→0、ℓ_i(π*)≤C，则 DAgger 无 regret",
+     "Theorem (§NO REGRET ALGORITHMS GUARANTEES): ∃π∈π_{1:N}, E_{s~d_π}[ℓ(s,π)] ≤ ε_N ",
+     "Corollary: ∃π∈π_{1:N}, J(π) ≤ J(π*) + uT(ε_N + γ_N)",
+     "Lemma (Appendix, duplicate): ||d_{π_i} − d_{π̂_i}||_1 ≤ 2T β_i",
+     "Theorem (Appendix thmDagger, duplicate): ∃π̂∈π̂_{1:N}, E[ℓ] ≤ ε_N + γ_N + (2ℓ_ma",
+     "Theorem (Appendix finite sample): 以概率 ≥1−δ ∃π∈π_{1:N}, E_{s~d_π}[ℓ] ≤ ε̂_N + γ_N",
+     "Theorem (Appendix DAgger finite sample): 以概率 ≥1−δ ∃π̂∈π̂_{1:N}, E[ℓ] ≤ ε̂_N + γ_",
+     "Corollary (Appendix final): N 为 O(u²T²log(1/δ)) ⇒ J(π̂) ≤ J(π*) + uT ε̂_N + O(1)"
+    ],
+    "missing": [],
+    "main": "Theorem 3.1 (thmDagger): N 为 õ(T) ⇒ ∃π̂∈π̂_{1:N}, E_{s~d_π̂}[ℓ(s,π̂)] ≤ ε_N + O(",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2927": {
    "id": "A2927",
@@ -31810,7 +31890,49 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2.1",
+     "Proposition 2.2",
+     "Corollary 2.5",
+     "Proposition 2.7",
+     "Corollary 2.8",
+     "Corollary 2.9",
+     "Lemma 2.11",
+     "Proposition 2.12",
+     "Corollary 2.13",
+     "Proposition 3.3",
+     "Lemma 3.5",
+     "Proposition 3.6",
+     "Theorem 3.7",
+     "Corollary 3.8",
+     "Proposition 3.9",
+     "Corollary 3.10",
+     "Theorem 3.11",
+     "Corollary 3.12",
+     "Claim 1",
+     "Corollary 3.17",
+     "Theorem 4.1",
+     "Corollary 4.2",
+     "Theorem 5.1",
+     "Claim 2",
+     "Claim 3",
+     "Proposition 6.1",
+     "Corollary 6.2",
+     "Theorem 6.3",
+     "Corollary 6.4",
+     "Theorem 6.5",
+     "Lemma 6.6",
+     "Corollary 6.9"
+    ],
+    "missing": [],
+    "main": "Theorem 5.1",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2933": {
    "id": "A2933",
@@ -31826,7 +31948,27 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2.1",
+     "Lemma 2.2",
+     "Lemma 2.3",
+     "Theorem 3.1",
+     "Corollary 3.2",
+     "Lemma 4.1",
+     "Theorem 4.2",
+     "Corollary 4.7",
+     "Theorem 5.1",
+     "Theorem 5.4"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2936": {
    "id": "A2936",
@@ -32247,7 +32389,26 @@
     "harness_signal": "CODEX_THREAD_ID",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.1",
+     "Theorem 2.2",
+     "Theorem 3.1",
+     "Theorem 3.2",
+     "Theorem 3.3",
+     "Theorem 3.4",
+     "Lemma 4.1",
+     "Theorem 4.1",
+     "Theorem 4.2"
+    ],
+    "missing": [],
+    "main": "Theorem 3.1",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2940": {
    "id": "A2940",
@@ -32265,7 +32426,18 @@
     "harness_signal": "CODEX_THREAD_ID",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2"
+    ],
+    "missing": [],
+    "main": "Theorem 2",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2947": {
    "id": "A2947",
@@ -32283,7 +32455,29 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Corollary 2",
+     "Proposition 3",
+     "Proposition 4",
+     "Proposition 5",
+     "Lemma 6",
+     "Theorem 7",
+     "Corollary 8",
+     "Lemma 9",
+     "Theorem 10",
+     "Theorem 11",
+     "Corollary 12"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2951": {
    "id": "A2951",
@@ -32479,7 +32673,33 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.2",
+     "Theorem 1.3",
+     "Lemma 2.1",
+     "Theorem 2.2",
+     "Theorem 2.3",
+     "Lemma 2.4",
+     "Lemma 2.5",
+     "Lemma 2.6",
+     "Theorem 3.1",
+     "Theorem 4.1",
+     "Proposition 4.2",
+     "Theorem 4.3",
+     "Theorem 4.4",
+     "Theorem 4.5",
+     "Theorem 4.6"
+    ],
+    "missing": [],
+    "main": "Theorem 2.3",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2950": {
    "id": "A2950",
@@ -32504,7 +32724,31 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Main Theorem (Title / Section 1)",
+     "Section 2 (4-colourings of H)",
+     "Section 3.2 (6 triple-free 4-colourings of J)",
+     "Section 3.2 (Linking-vertex trichotomy of J)",
+     "Section 3.3 (Linking diagonals of K)",
+     "Section 3.4 (Forced monochromatic triple in L)",
+     "Section 4.1 (Graphs T and U)",
+     "Section 4.2 (Unshown 97-vertex graph with 78 spindles)",
+     "Section 4.2 (No mono triple in central H of M)",
+     "Section 4.2 (Non-4-colourability of N)",
+     "Section 4.3 (Mathematica 11 DFS heuristic algorithm and runtime)",
+     "Section 5.1 (5-chromatic 1581-vertex graph G)"
+    ],
+    "missing": [
+     "Section 4.2 (Unshown 97-vertex graph with 78 spindles)"
+    ],
+    "main": "Main Theorem (Title / Section 1)",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2948": {
    "id": "A2948",
@@ -32621,7 +32865,52 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.8",
+     "Theorem 1.9",
+     "Corollary 1.10",
+     "Corollary 1.12",
+     "Theorem 3.2",
+     "Lemma 4.1",
+     "Lemma 4.2",
+     "Lemma 4.7",
+     "Lemma 4.8",
+     "Lemma 5.1",
+     "Proposition 5.2",
+     "Proposition 5.3",
+     "Proposition 6.3",
+     "Theorem 7.1",
+     "Lemma 7.2",
+     "Lemma 7.3",
+     "Proposition 7.4",
+     "Proposition 7.5",
+     "Corollary 7.6",
+     "Proposition 8.1",
+     "Proposition 8.2",
+     "Lemma 9.1",
+     "Lemma 9.2",
+     "Theorem 9.3",
+     "Proposition 10.1",
+     "Corollary 10.2",
+     "Proposition 11.1",
+     "Proposition 11.2",
+     "Proposition 12.1",
+     "Proposition 13.1",
+     "Corollary 15.2",
+     "Theorem 15.3",
+     "Lemma 15.4",
+     "Corollary 15.6",
+     "Lemma 15.8"
+    ],
+    "missing": [],
+    "main": "Theorem 1.8",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2953": {
    "id": "A2953",
@@ -32654,7 +32943,26 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Lemma 1",
+     "Theorem 2",
+     "Lemma 2",
+     "Lemma 3"
+    ],
+    "missing": [
+     "Lemma 1",
+     "Theorem 2",
+     "Lemma 2"
+    ],
+    "main": "Theorem 1",
+    "at": "2026-12-13T06:51:44Z"
+   }
   },
   "A2961": {
    "id": "A2961",
@@ -148987,11 +149295,33 @@
    "label": "Theorem 1.1",
    "original": "In any two-coloring of E², there exists a monochromatic congruent copy of ℓ₃.",
    "plain": "平面的任意二染色都存在同色的 p、p+d、p+2d，其中 d 的欧氏范数为 1。由引理 2.2，在任意中心和方向放置网格，距中心 4/√3 的圆周点均与中心同色。取相距 1 的两点为圆心，以网格步向量 (±1/8, √(61/192)) 的四倍给出公共交点，推出两圆心同色；再平移同一步长，得到单色三项等差数列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "ok",
+     "note": "The paper states: 'In any two-coloring of E^2, there exists a monochromatic congruent copy of ell_3.' Since ell_3 is defined as three collinear points with consecutive distance 1, eapAP c expresses exactly the existence of p,p+d,p+2d with ||d||=1 and equal Boolean values.",
+     "readback": "For every Boolean coloring of the Euclidean plane, there are a point p and a vector d of norm 1 such that p, p+d, and p+2d all have the same color.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -149005,7 +149335,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2925.claim_2": {
    "id": "A2925.claim_2",
@@ -149015,11 +149346,33 @@
    "label": "Scaling consequence following Theorem 1.1",
    "original": "Thus, by scaling, there naturally exists a monochromatic 3-term arithmetic progression with any common difference.",
    "plain": "给定任意平面二染色及任意正实数步长 a，都存在同色的 p、p+d、p+2d，且 d 的欧氏范数为 a。对 x ↦ c(a x) 应用定理 1.1 后缩放即可。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "ok",
+     "note": "The paper says: 'Thus, by scaling, there naturally exists a monochromatic 3-term arithmetic progression with any common difference.' The Lean statement formalizes scaling the unit ell_3 by a positive length a.",
+     "readback": "For every coloring of the plane and every positive real number a, there are a point p and a vector d with norm a such that p, p+d, and p+2d have the same color.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -149033,7 +149386,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2925.claim_3": {
    "id": "A2925.claim_3",
@@ -149043,11 +149397,33 @@
    "label": "Lemma 2.2",
    "original": "If E² is two-colored without a monochromatic ℓ₃, a 1/√3 scaled hexagonal grid has only one valid coloring up to isometry.",
    "plain": "假设整个平面没有单位步长的单色三项等差数列。任取网格原点 p 和长度均为 1/√3、夹角 60° 的基向量 u,v。在三个格线方向 u、v、u−v 中有一个方向使得每行均为同色，相隔两行必为异色。因此沿横向只有红红蓝蓝的四个平移相位，三个方向也由网格等距变换联系。证明用引理 2.1 在相邻中心的单位等边三角形之间传播颜色，再对两条整数坐标分别双向归纳，覆盖无限网格。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "ok",
+     "note": "The paper states: 'If E^2 is two-colored without a monochromatic ell3, a 1/sqrt(3) scaled hexagonal grid has only one valid coloring up to isometry.' The Lean eapFrame/eapGridPattern definitions make this precise by classifying every grid copy into one of the three isometric stripe patterns.",
+     "readback": "If a plane coloring has no monochromatic unit three-term arithmetic progression, then for every isometric copy of the 1/sqrt(3)-scaled grid, the coloring on the integer lattice generated by a pair of frame vectors u and v is one of three stripe patterns: constant along one direction and alternating in the other, or the analogous patterns after replacing u or v by v or u-v.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -149061,7 +149437,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2925.claim_4": {
    "id": "A2925.claim_4",
@@ -149071,11 +149448,33 @@
    "label": "Theorem 1.2 (Erdős et al.)",
    "original": "Let n ≥ 2. A given 2-coloring of Eⁿ admits a monochromatic (a,b,c) triangle if and only if it admits a monochromatic equilateral triangle of side a, b, or c.",
    "plain": "对同一个 n 维欧氏空间二染色，存在边长 a、b、c 的单色三角形，当且仅当存在边长为这三者之一的单色正三角形。三边为正且满足非严格三角不等式，保留脚注所说的退化情形。依原文引用的文献 [10] 定理 1 图 1 构造八点，用两次反射与平移对准任意已知三角形，再证明八点的任意二染色下两类三角形的出现等价。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "ok",
+     "note": "The paper states: 'Let n >= 2. A given 2-coloring of E^n admits a monochromatic (a,b,c) triangle if and only if it admits a monochromatic equilateral triangle of side a, b, or c.' Lean adds the usual positivity and non-strict triangle inequalities, consistent with the footnote that degenerate collinear triangles are allowed.",
+     "readback": "For every n at least 2, every coloring of Euclidean n-space, and every positive real triple a,b,c satisfying the triangle inequalities, the coloring contains a monochromatic triangle with labeled side lengths a,b,c if and only if it contains a monochromatic equilateral triangle of side length a, b, or c.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -149089,7 +149488,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2925.claim_5": {
    "id": "A2925.claim_5",
@@ -149099,11 +149499,33 @@
    "label": "Corollary 1.3",
    "original": "If n ≥ 2, then Eⁿ →² T for an (α, 2α, xα) triangle T for any α > 0 and x ∈ [1,3].",
    "plain": "任意 n≥2、任意二染色，对每个正实数 α 和每个 1≤x≤3，均有单色三角形，其三条边为 α、2α、xα。两个端点都包括在内。证明把平面嵌入 n 维空间并缩放，先用定理 1.1，再两次用定理 1.2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "ok",
+     "note": "The paper states: 'If n >= 2, then E^n -> T for an (alpha, 2 alpha, x alpha) triangle T for any alpha>0 and x in [1,3].' The Lean statement uses the labeled distances a,2a,x a, which is an equivalent way of specifying the side lengths of the triangle up to relabeling.",
+     "readback": "For every n at least 2, every coloring of Euclidean n-space, every positive a, and every real x with 1 <= x <= 3, there exist three monochromatic points whose pairwise distances are a, 2a, and x a.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -149117,7 +149539,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2925.claim_6": {
    "id": "A2925.claim_6",
@@ -149127,11 +149550,33 @@
    "label": "Corollary 1.4",
    "original": "Every red-blue coloring of Eⁿ contains either a red copy of ℓ₃, or a blue translate of every 2-point configuration.",
    "plain": "按独立陈述的印刷版，未写 n≥2，因此对每个正整数 n 量化。红色记为 true；或者有步长为 1 的红色三项等差数列，或者任意两个不同点都能用同一个平移向量移到两个蓝点。反例是实直线以整数部分的奇偶性染色：相距 1 的两点总异色，红色等差数列与 {0,1} 的蓝色平移都不可能出现。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "ok",
+     "note": "The paper states: 'Every red-blue coloring of E^n contains either a red copy of ell_3, or a blue translate of every 2-point configuration.' The Lean statement reads this literally with n positive and true=red/false=blue, preserving the printed omission of an explicit n>=2 hypothesis.",
+     "readback": "For every positive dimension n and every coloring of Euclidean n-space, either there is a red monochromatic unit three-term arithmetic progression, or for every two distinct points a and b there is a translate t such that t+a and t+b are both blue.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2925",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "zhangsan706",
@@ -149145,7 +149590,9 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z",
+   "severity": "实质性"
   },
   "A2925.claim_7": {
    "id": "A2925.claim_7",
@@ -149155,8 +149602,17 @@
    "label": "Corollary 1.4 (intended)",
    "original": "Every red-blue coloring of Eⁿ contains either a red copy of ℓ₃, or a blue translate of every 2-point configuration.",
    "plain": "若沿用推论 1.3 的 n≥2 前提（原证明用到了平面定理），则推论成立。假如存在没有蓝色平移的一对点 a,b，按 p+a 的颜色对 p 重新染色，应用定理 1.1 后沿 a 或 b 平移就得到红色的单位三项等差数列。此条单列，不替代按印刷版的检验。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "problem",
+     "note": "The printed Corollary 1.4 says: 'Every red-blue coloring of E^n contains either a red copy of ell_3, or a blue translate of every 2-point configuration.' Lean adds the extra hypothesis 2 <= n, which is presumably intended but is not printed; this is a silent correction of the paper's omission.",
+     "readback": "For every dimension n at least 2 and every coloring of Euclidean n-space, either there is a red monochromatic unit three-term arithmetic progression, or every two-point configuration has a blue translate.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149173,7 +149629,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2925.claim_8": {
    "id": "A2925.claim_8",
@@ -149183,11 +149640,33 @@
    "label": "Lemma 2.1",
    "original": "If E² is two-colored without a monochromatic ℓ₃, any unit equilateral triangle colored red-blue-blue has a blue centroid.",
    "plain": "对任意整平面二染色，若全平面无公差长度为 1 的单色三项等差数列，则任意三边均为 1、后二顶点同色而首顶点异色的三角形的重心与后二顶点同色；Bool 颜色可交换，对应正文紧邻的对称情形。证明用附录 B 公开的 56 个点和精确距离证书逐步推出矛盾；命题量化的是任意整平面染色，不限于点集。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2925,
+     "verdict": "ok",
+     "note": "The paper states: 'any unit equilateral triangle colored red-blue-blue has a blue centroid.' The Lean proposition gives the color-symmetric equivalent formulation: the centroid takes the color shared by the two equal-colored vertices, which includes the named red-blue-blue case and the symmetric case mentioned in the proof.",
+     "readback": "If a plane coloring has no monochromatic unit three-term arithmetic progression, then for any unit equilateral triangle p,q,r in which q and r have the same color and p has the opposite color, the centroid has the same color as q and r.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -149201,7 +149680,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2928.claim_1": {
    "id": "A2928.claim_1",
@@ -149211,8 +149691,17 @@
    "label": "Lemma 4.5",
    "original": "Let $\\mathfrak{g}$ be a finite dimensional simple Lie algebra and $\\mathfrak{h}$ a Cartan subalgebra. Fix a non-degenerate symmetric invariant bilinear form $(,)$ on $\\mathfrak{g}$ so that $(\\theta, \\theta)=2$ where $\\theta$ is the maximal root of $\\mathfrak{g}$. Let $\\omega_0$ be the compact involution of $\\mathfrak{g}$ which is the anti-linear automorphism determined by $\\omega_0(e_i)=-f_i$, $\\omega_0(f_i)=-e_i$, $\\omega_0(h_i)=-h_i$, where $\\{h_i, e_i, f_i\\}$ are the Chevalley generators of $\\mathfrak{g}$. For any $x, y\\in \\mathfrak{g},$ we have $\\overline{(\\omega_0(x), \\omega_0(y))}=(x, y)$.",
    "plain": "设 g 为有限维复单李代数，h 为其 Cartan 子代数，{h_i, e_i, f_i} 为 g 的一组 Chevalley 生成元（由 LieAlgebra.Basis ι H 给出），B 为 g 上的非退化对称不变双线性型，并按最高根 theta 满足 (theta, theta) = 2 归一化（即存在 t in h 使对所有 h' in h 有 B(t, h') = theta(h') 且 B(t, t) = 2）。设 omega_0 为 g 的紧对合，即满足 omega_0(e_i) = -f_i、omega_0(f_i) = -e_i、omega_0(h_i) = -h_i 的反线性李代数自同构。则对任意 x, y in g，有 conj(B(omega_0(x), omega_0(y))) = B(x, y)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2928,
+     "verdict": "problem",
+     "note": "Printed Lemma 4.5 states, under its standing assumptions, that \"For any x,y in g, overline((omega_0(x),omega_0(y)))=(x,y)\", where the bilinear form is fixed and normalized so that the maximal root satisfies (theta,theta)=2. The Lean claim instead quantifies over arbitrary B and over roots θ with extra conditions (nonnegative integrality of theta minus every root and existence of t with B(t,t)=2), and does not state the printed normalization on the maximal root. Thus it is not a faithful as-printed translation of Lemma 4.5.",
+     "readback": "The Lean proposition states that for every finite-dimensional complex simple Lie algebra g, every Cartan subalgebra H, every finite indexing type ι with a basis b, and every nondegenerate symmetric invariant bilinear form B; for every root θ such that θ minus any root is a nonnegative integer combination of the simple-root forms b.baseSupp i, and for which there is an element t in H satisfying B(t,h)=θ(h) for all h in H and B(t,t)=2; and for every semilinear Lie algebra automorphism ω0 sending b.e_i to -b.f_i, b.f_i to -b.e_i, and b.h_i to -b.h_i, one has conj(B(ω0 x, ω0 y)) = B(x,y) for all x,y in g.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149229,7 +149718,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2929.claim_1": {
    "id": "A2929.claim_1",
@@ -149239,8 +149729,17 @@
    "label": "Theorem (Appendix: DAgger as an Online Learning Algorithm) — regret bound for convex losses",
    "original": "Given a sequence of convex loss functions {ℓ_i}, let γ_N be the average regret of the policies π̂_{1:N}, and ℓ_i(π*) ≤ C for all i. Then the corresponding sequence of policies π_{1:N} produced by DAgger guarantees (1/N)∑_{i=1}^N ℓ_i(π_i) − min_{π∈Π} (1/N)∑_{i=1}^N ℓ_i(π) ≤ γ_N + C β̄_N.",
    "plain": "设策略空间 P 为实向量空间，ℓ_i 为 P 上的凸函数且取非负值（论文约定 ℓ 是 0-1 损失或其上界），π* 为专家，β_i∈[0,1]，DAgger 混合策略 π_i = β_i π* + (1−β_i) π̂_i，且 ℓ_i(π*) ≤ C。记 γ_N 为 π̂_{1:N} 的平均 regret、β̄_N 为 β_i 的均值，则 DAgger 序列的平均 regret ≤ γ_N + C β̄_N。证明正是论文那一步：由凸性 ℓ_i(π_i) ≤ β_i ℓ_i(π*) + (1−β_i) ℓ_i(π̂_i)，再用 ℓ_i(π*) ≤ C、ℓ_i ≥ 0 与 1−β_i ≤ 1 得 ℓ_i(π_i) ≤ C β_i + ℓ_i(π̂_i)，对 i 求和即得。min 用「存在最优策略 pmin」这一论文 min 符号隐含的前提表达。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2929,
+     "verdict": "problem",
+     "note": "The printed theorem says: 'Given a sequence of convex loss functions {ell_i}_{i=1}^infty, let gamma_N be the average regret of the policies hat pi_{1:N}, and ell_i(pi^*) <= C for all i. Then the corresponding sequence of policies pi_{1:N} produced by DAgger guarantees ...'. The Lean statement reindexes from 0 to N-1 rather than 1 to N, replaces the min over the policy class Pi by an explicit global minimizer over the entire vector space P, and adds the global hypothesis that every loss value is nonnegative, which is not in the printed theorem statement. It also implicitly corrects the printed proof's apparent typo using ell_i(pi_i) where convexity of the mixture requires ell_i(hat pi_i). This is mathematically close but not exactly as printed.",
+     "readback": "For every real vector space P, every positive N, every sequence of nonnegative convex real-valued losses on P, every bound C on the losses at the expert point, every expert point, every sequence of learned points, every sequence beta_i in [0,1], and every point pmin that minimizes the N-average loss over all of P, the average loss of the mixed sequence beta_i pstar + (1-beta_i) phat_i minus the loss of pmin is bounded by the average loss of phat_i minus pmin plus C times the average of beta_i.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149257,7 +149756,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2927.claim_1": {
    "id": "A2927.claim_1",
@@ -149267,8 +149767,17 @@
    "label": "Lemma 2.1",
    "original": "Lemma 2.1. $\\mathrm{e}_0(I) = \\ell_R(R/Q)$ and $0 \\le \\mathrm{e}_1(I) = \\ell_R(I^r/Q^r) = \\ell_R(S/R) \\le \\ell_R(\\overline{R}/R)$.",
    "plain": "设 (R, m) 是一维 Cohen-Macaulay 局部环（即 Noether 局部环且 Krull 维数与深度均为 1），I 为 m-准素理想，a ∈ I 使 Q = (a) 是 I 的约化（存在 r ≥ 0 使 I^{r+1} = Q I^r），r = red_Q(I) 为最小这样的非负整数，S = R[I/a] ⊆ Q(R)，R̄ 为 R 在全商环 Q(R) 中的整闭包。则 I 的 Hilbert 系数 e_0(I), e_1(I) 存在，且满足 e_0(I) = ℓ_R(R/Q) 以及 0 ≤ e_1(I) = ℓ_R(I^r/Q^r) = ℓ_R(S/R) ≤ ℓ_R(R̄/R)（长度在 ℕ∞ 中比较，以兼容 R̄/R 长度可能为无穷的情形）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2927,
+     "verdict": "problem",
+     "note": "The printed lemma reads: `$e_0(I)=ell_R(R/Q)$ and `$0 le e_1(I)=ell_R(I^r/Q^r)=ell_R(S/R) le ell_R(overline R/R)$`; it uses coefficients already introduced in the surrounding paragraph. The Lean proposition additionally asserts `(exists e0 e1, IsHilbertCoeffs I e0 e1)` as a conclusion, which is not part of Lemma 2.1 as printed. It also defines r by `Nat.find`, i.e. a least nonnegative integer, whereas the printed formula says min over integers (although the surrounding text assumes r >= 0).",
+     "readback": "The Lean statement says that for every Noetherian local Cohen-Macaulay ring of dimension 1, every m-primary ideal I, and every a in I such that Q=(a) is a reduction of I with r the least nonnegative integer satisfying I^{r+1}=QI^r, Hilbert coefficients e0,e1 for I exist, and for every such pair the length of R/Q is e0, e1 is nonnegative, the length of I^r/Q^r equals the length of R[I/a]/R and is e1, and the latter length is at most the length of the integral closure of R in the total quotient ring over R.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149285,7 +149794,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2927.claim_2": {
    "id": "A2927.claim_2",
@@ -149295,11 +149805,33 @@
    "label": "Proposition 2.2",
    "original": "Proposition 2.2. $r \\le \\mathrm{e}_1(I)$ and $\\mu_R(I/Q) = \\mu_R(I) - 1 \\le \\ell_R(I/Q) = \\mathrm{e}_0(I) - \\ell_R(R/I) \\le \\mathrm{e}_1(I)$. We furthermore have: (1) $\\mu_R(I/Q) = \\ell_R(I/Q)$ iff $\\mathfrak{m}I \\subseteq Q$, i.e., $\\mathfrak{m}I = \\mathfrak{m}Q$; (2) $\\ell_R(I/Q) = \\mathrm{e}_1(I)$ iff $I^2 = QI$.",
    "plain": "在 Lemma 2.1 相同的 Section 2 假设下（(R, m) 是一维 Cohen-Macaulay 局部环，I 为 m-准素理想，Q = (a) 是 I 的约化，r = red_Q(I)）：有 r ≤ e_1(I) 及 μ_R(I/Q) = μ_R(I) - 1 ≤ ℓ_R(I/Q) = e_0(I) - ℓ_R(R/I) ≤ e_1(I)；且 (1) μ_R(I/Q) = ℓ_R(I/Q) 当且仅当 m I ⊆ Q，亦等价于 m I = m Q；(2) ℓ_R(I/Q) = e_1(I) 当且仅当 I^2 = Q I。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2927,
+     "verdict": "ok",
+     "note": "The printed proposition says: `$r le e_1(I)$ and `$mu_R(I/Q)=mu_R(I)-1 le ell_R(I/Q)=e_0(I)-ell_R(R/I) le e_1(I)$`, with assertions (1) `$mu_R(I/Q)=ell_R(I/Q)` iff `$mI subseteq Q`, i.e. `$mI=mQ$, and (2) `$ell_R(I/Q)=e_1(I)` iff `$I^2=QI`. The Lean formulation uses equivalent natural-number casts and finite-length witnesses; no substantive mismatch is visible.",
+     "readback": "The Lean statement says that under the same one-dimensional Cohen-Macaulay m-primary ideal and reduction hypotheses, for any integers e0,e1 giving the eventual Hilbert function of I, the reduction number r satisfies r <= e1, the minimal number of generators of I/Q is one less than that of I, this minimal number is at most the length of I/Q, there are finite length witnesses for I/Q and R/I with length(I/Q)=e0-length(R/I) <= e1, the equality of the minimal number and length is equivalent to mI subset Q and hence to mI=mQ, and the equality of length(I/Q) with e1 is equivalent to I^2=QI.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2927,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2927",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -149313,7 +149845,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2927.claim_3": {
    "id": "A2927.claim_3",
@@ -149323,8 +149856,17 @@
    "label": "Corollary 2.5",
    "original": "Corollary 2.5. (1) Let $I$ and $J$ be $\\mathfrak{m}$-primary ideals of $R$ and suppose that $I$ contains a reduction $Q=(a)$. If $I \\subseteq J \\subseteq \\overline{I}$, then $\\mathrm{e}_1(I) \\le \\mathrm{e}_1(J)$. (2) Suppose that $R$ is not a discrete valuation ring. Then $\\mathrm{e}_1(Q :_R \\mathfrak{m}) = \\mathrm{r}(R)$ for every parameter ideal $Q=(a)$ of $R$, where $\\mathrm{r}(R)$ denotes the Cohen-Macaulay type of $R$.",
    "plain": "设 (R, m) 是一维 Cohen-Macaulay 局部环。(1) 若 I, J 为 m-准素理想，I 含主约化 Q = (a) 且 I ⊆ J ⊆ Ī（Ī 为理想 I 的整闭包），则 J 的 Hilbert 系数存在且 e_1(I) ≤ e_1(J)。(2) 若 R 不是离散赋值环，则对每个参数理想 Q = (a)（即主 m-准素理想），I = Q :_R m 的 Hilbert 系数存在且 e_1(Q :_R m) = r(R) = ℓ_R(Ext_R^1(R/m, R))。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2927,
+     "verdict": "problem",
+     "note": "The printed corollary states: (1) `$I subseteq J subseteq overline I` implies `$e_1(I) le e_1(J)$`; (2) if R is not a DVR, then `$e_1(Q:_R m)=r(R)$ for every parameter ideal Q=(a)`. The Lean version adds the extra conclusion that J has Hilbert coefficients (and, in part (2), adds an existence and `0 <= e1` assertion) and does not symmetrically assert existence of coefficients for I in part (1). This is stronger/differently packaged than the printed result, even though the added statements are consequences of the surrounding setup.",
+     "readback": "The Lean statement says two things for a one-dimensional Cohen-Macaulay local ring: first, if I and J are m-primary, I contains a reduction Q=(a), and I is contained in J contained in the integral closure of I, then J has Hilbert coefficients and for any Hilbert coefficients of I and J the second coefficient of I is at most that of J; second, if R is not a discrete valuation ring and Q=(a) is m-primary, then for the ideal I=Q:m the Hilbert coefficients exist, the second coefficient is nonnegative, and its natural number value equals the Cohen-Macaulay type of R.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149341,7 +149883,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2927.claim_4": {
    "id": "A2927.claim_4",
@@ -149351,12 +149894,22 @@
    "label": "Lemma 2.11",
    "original": "Lemma 2.11 ([Bo, AC IX, p. 41, Corollaire]). Let $(R, \\mathfrak{m})$ be a Noetherian local ring with $k = R/\\mathfrak{m}$. Then for each extension $k_1/k$ of fields, there exists a flat local homomorphism $(R, \\mathfrak{m}) \\to (R_1, \\mathfrak{m}_1)$ of Noetherian local rings such that (a) $\\mathfrak{m}_1 = \\mathfrak{m} R_1$, (b) $R_1/\\mathfrak{m}_1 \\cong k_1$ as $k$-algebras.",
    "plain": "设 (R, m) 为 Noether 局部环，k = R/m 为剩余域，k_1/k 为任意域扩张，则存在 Noether 局部环的平坦局部同态 φ : (R, m) → (R_1, m_1)，使得 (a) m_1 = m R_1，且 (b) R_1/m_1 作为 k-代数同构于 k_1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2927,
+     "verdict": "ok",
+     "note": "The printed lemma says: `$k_1/k$ extension of fields, there exists a flat local homomorphism $(R,m)->(R_1,m_1)$ of Noetherian local rings with $m_1=mR_1$ and `$R_1/m_1 cong k_1$ as k-algebras. The Lean statement captures the same data using `IsLocalHom`, `Module.Flat`, the equality of mapped maximal ideals, and an algebra equivalence of residue fields.",
+     "readback": "The Lean statement says that for every Noetherian local ring R and every field extension of its residue field k to a field k1, there exists a Noetherian local ring R1 and a local ring homomorphism R -> R1 such that R1 is flat over R, the maximal ideal of R1 is the extension of the maximal ideal of R, and the residue field of R1 is isomorphic to k1 as a k-algebra.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该引理为 Bourbaki (AC IX, p. 41, Corollaire) 的经典局部环剩余域扩张（gonflement）构造，需要 Cohen 结构定理/完备局部环上超越基与超限归纳构造平坦局部扩张，Mathlib v4.36.0 缺少相关构造基础设施；已核验有限单扩张与纯超越扩张情形均成立，无反例。"
+   "open": "该引理为 Bourbaki (AC IX, p. 41, Corollaire) 的经典局部环剩余域扩张（gonflement）构造，需要 Cohen 结构定理/完备局部环上超越基与超限归纳构造平坦局部扩张，Mathlib v4.36.0 缺少相关构造基础设施；已核验有限单扩张与纯超越扩张情形均成立，无反例。",
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_1": {
    "id": "A2933.claim_1",
@@ -149366,12 +149919,22 @@
    "label": "Lemma 2.1",
    "original": "When $N=2$, the Gauss periods are given by $\\eta_0^{(2, r)}=\\frac{-1+(-1)^{sm-1} \\sqrt r}{2}$ if $p \\equiv 1 \\pmod 4$, and $\\frac{-1+(-1)^{sm-1} (\\sqrt{-1})^{sm} \\sqrt r}{2}$ if $p \\equiv 3 \\pmod 4$, and $\\eta_1^{(2, r)}=-1-\\eta_0^{(2, r)}$.",
    "plain": "当 N = 2、r = q^m = p^{sm} 且 2 ∣ (r - 1)（p 为奇素数）时，有限域 F_r^* 上 2 阶高斯周期满足：若 p ≡ 1 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} √r) / 2；若 p ≡ 3 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} i^{sm} √r) / 2；且 η_1^{(2,r)} = -1 - η_0^{(2,r)}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "ok",
+     "note": "The paper says: 'When N=2, the Gauss periods are given by ... and eta_1^{(2, r)}=-1-eta_0^{(2, r)}.' The Lean statement encodes the same two congruence classes of p, the same signs, and the same eta_1 relation; 2 | r-1 is the implicit N=2 condition.",
+     "readback": "For a prime p and positive integers s,m, with r=p^{sm} and r-1 even, and for any finite field Fr of cardinality r with a primitive element alpha, the Lean proposition says that when p is 1 modulo 4 the order-2 Gauss period eta_0 equals (-1+(-1)^{sm-1} sqrt r)/2; when p is 3 modulo 4 it equals (-1+(-1)^{sm-1} i^{sm} sqrt r)/2; and eta_1=-1-eta_0.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明需要素域 F_p 上二次高斯和的精确符号确定（Gauss 定理，Mathlib 仅含平方关系 gaussSum_sq 而未形式化其符号）以及扩域上的 Davenport-Hasse 提升关系；已在 F_3, F_5, F_7, F_9, F_11, F_13, F_25, F_27, F_49 上数值验证全部成立，未发现反例。"
+   "open": "证明需要素域 F_p 上二次高斯和的精确符号确定（Gauss 定理，Mathlib 仅含平方关系 gaussSum_sq 而未形式化其符号）以及扩域上的 Davenport-Hasse 提升关系；已在 F_3, F_5, F_7, F_9, F_11, F_13, F_25, F_27, F_49 上数值验证全部成立，未发现反例。",
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_2": {
    "id": "A2933.claim_2",
@@ -149381,12 +149944,22 @@
    "label": "Lemma 2.2",
    "original": "Assume that there exists a least positive integer $e$ such that $p^e \\equiv -1\\pmod N$. Let $r=p^{2ef}$ for some positive integer $f$. (1) If $f, p$, and $\\frac{p^e+1}{N}$ are all odd, then $\\eta_{N/2}^{(N, r)}=\\frac{(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=-\\frac{\\sqrt r+1}{N}$ for $i \\neq N/2$. (2) In all other cases, $\\eta_0^{(N, r)}=\\frac{(-1)^{f+1}(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=\\frac{(-1)^f\\sqrt r-1}{N}$ for $i \\neq 0$.",
    "plain": "半本原情形的高斯周期：设 e 为使 p^e ≡ -1 (mod N) 的最小正整数，r = p^{2ef}（f ≥ 1）。若 f, p 与 (p^e + 1)/N 均为奇数，则 η_{N/2}^{(N,r)} = ((N - 1)√r - 1)/N 且对 i ≠ N/2 有 η_i^{(N,r)} = -(√r + 1)/N；其余情形下 η_0^{(N,r)} = ((-1)^{f+1}(N - 1)√r - 1)/N 且对 i ≠ 0 有 η_i^{(N,r)} = ((-1)^f √r - 1)/N。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "ok",
+     "note": "The paper states: 'Assume that there exists a least positive integer e such that p^e ≡ -1 mod N. Let r=p^{2ef}... If f, p, and (p^e+1)/N are all odd... In all other cases...' The Lean captures the minimality of e by the universal negation and the two cases exactly.",
+     "readback": "For a prime p, positive N,e,f with e the least positive integer such that N divides p^e+1, and r=p^{2ef}, the proposition states the semi-primitive Gauss-period formulas: in the all-odd case it gives eta_{N/2}=((N-1)sqrt r-1)/N and all other eta_i=-(sqrt r+1)/N; otherwise it gives eta_0=((-1)^{f+1}(N-1)sqrt r-1)/N and all other eta_i=((-1)^f sqrt r-1)/N.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "半本原高斯周期（Stickelberger 定理）在 f > 1 时需借助 Davenport-Hasse 关系将 F_{p^{2e}} 上的特征和提升至 F_{p^{2ef}}，当前 Mathlib v4.36.0 尚无 Davenport-Hasse 定理；已在 9 组参数（覆盖奇偶两分支）上数值验证全部成立，未发现反例。"
+   "open": "半本原高斯周期（Stickelberger 定理）在 f > 1 时需借助 Davenport-Hasse 关系将 F_{p^{2e}} 上的特征和提升至 F_{p^{2ef}}，当前 Mathlib v4.36.0 尚无 Davenport-Hasse 定理；已在 9 组参数（覆盖奇偶两分支）上数值验证全部成立，未发现反例。",
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_3": {
    "id": "A2933.claim_3",
@@ -149396,8 +149969,17 @@
    "label": "Lemma 2.3",
    "original": "Let $N > 3$ be a prime with $N \\equiv 3 \\pmod 4$, $p$ a prime such that $[\\mathbb Z_N^\\ast : \\langle p \\rangle]=2$, and $r=p^{\\frac{N-1}{2} k}$ for some positive integer $k$. Let $h$ be the class number of $\\mathbb Q(\\sqrt{-N})$ and $a,b$ the integers satisfying $4p^h=a^2+Nb^2$, $a \\equiv -2p^{\\frac{N-1+2h}{4}} \\pmod N$, $b>0, p \\nmid b$. Then the Gauss periods of order $N$ are given by $\\eta_0^{(N, r)}=\\frac{1}{N}(P^{(k)}A^{(k)}(N-1)-1)$, $\\eta_u^{(N,r)}=\\frac{-1}{N}(P^{(k)}A^{(k)}+P^{(k)}B^{(k)}N+1)$ if $(\\frac{u}{N})=1$, and $\\eta_u^{(N,r)}=\\frac{-1}{N}(P^{(k)}A^{(k)}-P^{(k)}B^{(k)}N+1)$ if $(\\frac{u}{N})=-1$, where $P^{(k)}=(-1)^{k-1}p^{\\frac{k}{4}(N-1-2h)}$, $A^{(k)}=\\mathrm{Re}(\\frac{a+b\\sqrt{-N}}{2})^k$, $B^{(k)}=\\mathrm{Im}(\\frac{a+b\\sqrt{-N}}{2})^k/\\sqrt N$.",
    "plain": "指数 2 情形的高斯周期（按原文直译）：设素数 N > 3 且 N ≡ 3 (mod 4)，素数 p 满足 [Z_N^* : <p>] = 2，r = p^{((N-1)/2)k}，h 为 Q(√(-N)) 的类数，整数 a, b 满足 4p^h = a^2 + Nb^2、a ≡ -2p^{(N-1+2h)/4} (mod N)、b > 0 且 p ∤ b，则对第 2 节任意固定的本原元 α ∈ F_r^*，高斯周期 η_0^{(N,r)} 与 η_u^{(N,r)}（依勒让德符号 (u/N) = ±1）由文中公式给出。实质性缺陷（已证伪）：原文同时固定任意本原元 α（第 2 节）与 b > 0（引理 2.3），但更换 α ↦ α^3 会对调二次剩余类与非剩余类（等价于改变 b 的符号）；在 N = 7, p = 2, k = 1, r = 8、F_8 = F_2[x]/(x^3+x+1)、α = x、h(Q(√(-7))) = 1、a = -1, b = 1 时，实际 η_1^{(7,8)} = 1 而公式给出 -1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "problem",
+     "note": "The paper says: 'Let N > 3 be a prime with N ≡ 3 mod 4, p a prime such that [Z_N^*:<p>]=2... Then the Gauss periods of order N are given by...' The Lean statement asserts the branch formulas for every primitive alpha of Fr under only the printed numerical hypotheses; the index-two formula is sensitive to the labeling of cyclotomic classes by a primitive element, and as written it is refuted (e.g. p=2,N=7). This is a convention/quantifier departure from the fixed-alpha formulation.",
+     "readback": "For a prime p, a prime N>3 with N=3 mod 4 and index two subgroup generated by p in (Z/NZ)^*, positive k, r=p^{(N-1)k/2}, a finite field Fr of size r with primitive alpha, and any quadratic number field K containing a square root of -N, if h is its class number and integers a,b satisfy 4p^h=a^2+Nb^2, a ≡ -2p^{(N-1+2h)/4} mod N, b>0, and p does not divide b, then the Lean proposition asserts the index-two Gauss period formulas for eta_0, eta_u with Legendre symbol 1, and eta_u with Legendre symbol -1.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149414,7 +149996,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_4": {
    "id": "A2933.claim_4",
@@ -149424,11 +150007,33 @@
    "label": "Theorem 3.1",
    "original": "Let each $g_i$ be of order $n_i$, $r-1=n_1N_1=\\cdots=n_uN_u$ and $\\gcd(n_i,n_j)=1$ for $1\\le i\\ne j\\le u$, then the weight of the codeword $c(a_1, a_2, \\ldots, a_u)$ as (1.2) is $\\frac{(q-1)n}{q}-\\frac{1}{q} \\sum_{y \\in \\mathbb F_q^\\ast} \\sum_{x_1 \\in C_0^{(N_1, r)}}\\psi(y a_1x_1) \\cdots \\sum_{x_u \\in C_0^{(N_u, r)}}\\psi(y a_ux_u)$.",
    "plain": "设 r = q^m，每个 g_i ∈ F_r^* 的阶为 n_i，r - 1 = n_1 N_1 = ... = n_u N_u，且对 i ≠ j 有 gcd(n_i, n_j) = 1，n = n_1 ... n_u。则码字 c(a_1, ..., a_u) 的汉明重量等于 ((q-1)n)/q - (1/q) ∑_{y ∈ F_q^*} ∏_{j=1}^u ∑_{x_j ∈ C_0^{(N_j,r)}} ψ(y a_j x_j)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "ok",
+     "note": "The paper states: 'the weight of the codeword c(a_1,...,a_u) as (1.2) is ((q-1)n)/q - 1/q sum_{y in F_q^*} sum_{x_1 in C_0^{(N_1,r)}} psi(y a_1 x_1) ...' The Lean definitions of codeword, cycloClass, and canonicalAddChar match this formula.",
+     "readback": "For p,s,m with q=p^s,r=q^m, finite fields Fq and Fr of those cardinalities and a primitive alpha of Fr, if g_i has order n_i, r-1=n_i N_i, and the n_i are pairwise coprime, then the Hamming weight of the trace codeword c(a_1,...,a_u) of length product n_i equals ((q-1) product n_i)/q minus (1/q) times the sum over y in Fq^* of the product over i of sums over the cyclotomic class C_0^{(N_i,r)} of the canonical additive character applied to y a_i x.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2933",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -149442,7 +150047,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_5": {
    "id": "A2933.claim_5",
@@ -149452,11 +150058,33 @@
    "label": "Corollary 3.2",
    "original": "The assumptions are as Theorem 3.1. If $q=2$, then the weight of codeword $c(a_1,\\ldots, a_u)$ is $\\frac{n}{2}-\\frac{1}{2}\\overline{\\eta}_{a_1}\\cdots \\overline{\\eta}_{a_u}$, where $\\overline{\\eta}_{a_i}=n_i$ if $a_i=0$ and $\\eta_j^{(N_i, r)}$ if $a_i\\in C_{j}^{(N_i, r)}$.",
    "plain": "在 Theorem 3.1 的假设下且 q = 2 时，码字 c(a_1, ..., a_u) 的汉明重量为 n/2 - (1/2) ∏_{i=1}^u η̄_{a_i}，其中若 a_i = 0 则 η̄_{a_i} = n_i，若 a_i ∈ C_{j_i}^{(N_i, r)} 则 η̄_{a_i} = η_{j_i}^{(N_i, r)}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "ok",
+     "note": "The paper says: 'If q=2, then the weight ... is n/2 - 1/2 overline eta_{a_1} ... overline eta_{a_u}', with overline eta_{a_i}=n_i if a_i=0 and eta_j if a_i in C_j. The Lean formalizes the membership choice j_i and the same product formula.",
+     "readback": "In the binary case q=2, with r=2^m and the same order and pairwise-coprime assumptions, the proposition says that if each nonzero coefficient a_i lies in the cyclotomic class C_{j_i}^{(N_i,r)}, then the Hamming weight equals (product n_i)/2 minus (1/2) times the product over i of n_i when a_i=0 and eta_{j_i}^{(N_i,r)} when a_i is nonzero.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2933",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -149470,7 +150098,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_6": {
    "id": "A2933.claim_6",
@@ -149480,11 +150109,33 @@
    "label": "Lemma 4.1",
    "original": "Let $H$ and $K$ be two subgroups of a finite Abelian group $G$. (1) Then $h_1K=h_2K$ if and only if $h_1(H \\cap K)=h_2(H \\cap K)$ for $h_1, h_2 \\in H$. Moreover, there is an isomorphism of groups: $HK/K \\cong H/(H \\cap K)$ and $[HK : K]=[H :(H \\cap K)]$, where $HK=\\{hk : h \\in H, k \\in K\\}$. (2) Then there is an isomorphism of groups: $(H \\times K)/\\Delta \\cong HK$, where $H \\times K=\\{(h, k) : h \\in H, k \\in K\\}$ and $\\Delta=\\{(h, h^{-1}) : h \\in H \\cap K\\}$. Moreover, $|H|\\cdot|K|=|HK|\\cdot|H\\cap K|$.",
    "plain": "设 H, K 为有限阿贝尔群 G 的两个子群。(1) 对 h_1, h_2 ∈ H，h_1 K = h_2 K 当且仅当 h_1(H ∩ K) = h_2(H ∩ K)，且 HK/K ≅ H/(H ∩ K)、[HK : K] = [H : H ∩ K]；(2) (H × K)/Δ ≅ HK（其中 Δ = {(h, h^{-1}) : h ∈ H ∩ K}），且 |H| · |K| = |HK| · |H ∩ K|。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "ok",
+     "note": "The paper states: 'Let H and K be two subgroups of a finite Abelian group G... (1) ... HK/K ≅ H/(H∩K) ... (2) (H×K)/Delta ≅ HK ... |H|·|K|=|HK|·|H∩K|.' The Lean groupDelta and quotient statements match these claims.",
+     "readback": "For a finite abelian group G and subgroups H,K, the proposition asserts the coset equality h_1K=h_2K iff h_1(H∩K)=h_2(H∩K), an isomorphism HK/K ≅ H/(H∩K) and equality of the corresponding indices, and an isomorphism (H×K)/Delta ≅ HK for Delta={(h,h^{-1})}, together with |H||K|=|HK||H∩K|.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2933",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -149498,7 +150149,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_7": {
    "id": "A2933.claim_7",
@@ -149508,8 +150160,17 @@
    "label": "Theorem 4.2",
    "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2)}$ is given by Table 1.",
    "plain": "设 gcd(n_1, n_2) = 1，N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)，则循环码 C_{(q,m,n_1,n_2)} 的重量分布由 Table 1 给出。实质性缺陷（已证伪）：定理遗漏了 deg(h_1) = deg(h_2) = m（即参数映射 (a, b) ↦ c(a, b) 单射）的条件，Table 1 实际给出的是全部 r^2 个参数对 (a, b) ∈ F_r^2 的多重集重量分布而非码字集合 C 的重量分布；在论文自身的 Example 4.3（q=4, m=2, n_1=5, n_2=3）中，g_2 ∈ F_4^* 导致 |C| ≤ 64，而 Table 1 频数总和为 256（且重量 0 总频数为 4 而非 1）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "problem",
+     "note": "The paper states: 'If gcd(n_1, n_2)=1, N_0=..., d_1=..., d_2=..., and d=..., then the weight distribution of the cyclic code C_{(q,m,n_1,n_2)} is given by Table 1.' The Lean adds (1<n1 or 1<n2) not in the theorem, and more importantly it counts distinct codewords in cyclicCode while the proof's 'This value occurs ... times' counts choices of parameters; for the paper's own example (q,m,n1,n2)=(4,2,5,3) the table frequencies total 256 but the code is described as having 64 codewords.",
+     "readback": "For p,s,m with q=p^s,r=q^m, fields Fq,Fr of those sizes, primitive alpha, and integers n1,n2,N1,N2 satisfying r-1=n1N1=n2N2, gcd(n1,n2)=1, and at least one n_i>1, it defines N0,d1,d2,d, g=(alpha^{N1},alpha^{N2}), the code C as the image of trace codewords of length n1n2, and then asserts that for every complex z the number of codewords of weight z equals the summed frequency from a list reproducing the four printed rows of Table 1.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149526,7 +150187,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_8": {
    "id": "A2933.claim_8",
@@ -149536,8 +150198,17 @@
    "label": "Corollary 4.7",
    "original": "Note that $c(a_1, b)=c(a_2, b)$ if $\\mathrm{Tr}_{r/q}(a_1)=\\mathrm{Tr}_{r/q}(a_2)$. Then the weight distribution of $\\mathcal C_{(q, m, 1, n_2)}$ is given by Table 2.",
    "plain": "循环码 C_{(q,m,1,n_2)} 的重量分布由 Table 2 给出（注：原文 Table 2 标题误写为 C_{(q,m,n_1,1)}）。实质性缺陷（已证伪）：推论仅消去了 g_1 = 1 引起的 r/q 重数，仍遗漏了 deg(h_2) = m 的条件；当 q = 4, m = 2, n_2 = 3 时 g_2 ∈ F_4^* 导致 |C| ≤ 16，而 Table 2 频数总和为 q r = 64。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "problem",
+     "note": "The corollary says: 'Then the weight distribution of C_{(q, m, 1, n_2)} is given by Table 2.' Table 2's caption inconsistently says C_{(q,m,n_1,1)}, while the Lean follows the text and rows with n2. The Lean also adds n2>1, which is not explicitly stated, and equates code-image fiber sizes to Table 2 frequencies; the proof counts trace-parameter choices, and the counterexample q=4,n2=3 gives a table sum incompatible with the image cardinality.",
+     "readback": "For p,s,m,q=p^s,r=q^m, fields Fq,Fr, primitive alpha in Fr, and alphaq in Fq whose image in Fr is alpha^{N0}, with r-1=n2N2 and n2>1, it forms the code with g=(1,alpha^{N2}) of length n2 and asserts that the weight-frequency function of the code equals the summed entries of the table2Entries list reproducing Table 2.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149554,7 +150225,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_9": {
    "id": "A2933.claim_9",
@@ -149564,8 +150236,17 @@
    "label": "Theorem 5.1",
    "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 3.",
    "plain": "设 gcd(n_1, n_2) = 1，N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)，则循环码 C_{(q,m,n_1,n_2,1)} 的重量分布由 Table 3 给出。实质性缺陷（已证伪）：定理仅消去了常数项 c 引起的 r/q 重数，仍遗漏了 deg(h_1) = deg(h_2) = m 的条件；在论文自身的 Example 5.2（q=4, m=2, n_1=5, n_2=3）中，g_2 ∈ F_4^* 导致 |C| ≤ 256，而 Table 3 频数总和为 q r^2 = 1024。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "problem",
+     "note": "The paper states: 'If gcd(n_1, n_2)=1, N_0=..., d_1=..., d_2=..., and d=..., then the weight distribution of the cyclic code C_{(q,m,n_1,n_2,1)} is given by Table 3.' The Lean adds 1<n1 and 1<n2, not in the theorem wording, and the equality with code fiber cardinalities contradicts the printed proof's parameter counts; the example q=4,n1=5,n2=3 has Table 3 frequency sum 1024, far above the image code size.",
+     "readback": "Under p,s,m,q,r and fields as before, with primitive alpha, alphaq mapping to alpha^{N0}, and n1,n2,N1,N2 satisfying r-1=n1N1=n2N2, gcd(n1,n2)=1, and both n1,n2>1, the proposition defines g=(alpha^{N1},alpha^{N2},1), forms the length n1n2 trace code, and asserts that every weight-frequency in the code equals the summed entries of table3Entries, a literal expansion of Table 3.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149582,7 +150263,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2933.claim_10": {
    "id": "A2933.claim_10",
@@ -149592,8 +150274,17 @@
    "label": "Theorem 5.4",
    "original": "If $q=2$ and $\\gcd(n_1, n_2)=1$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 4.",
    "plain": "若 q = 2 且 gcd(n_1, n_2) = 1，则循环码 C_{(q,m,n_1,n_2,1)} 的重量分布由 Table 4 给出（历史线索记作 Theorem 5.2 (Table 4)）。实质性错误（已证伪）：Table 4 最后两行将频数误印为 (r - 1)/N_2（漏掉了因子 n_1 = (r - 1)/N_1，正确参数频数应为 (r - 1)^2 / (N_1 N_2)），致使频数总和为 2 + 4(r-1) + 2 N_1 (r-1)；在论文自身的 Example 5.5（q=2, m=4, n_1=5, n_2=3）中，Table 4 频数总和为 152，既不等于真实码字数 |C| = 128，也不等于参数总数 512，甚至不是 2 的幂次（而二元线性码的基数必为 2^k）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2933,
+     "verdict": "problem",
+     "note": "The theorem says: 'If q=2 and gcd(n_1, n_2)=1, then the weight distribution of the cyclic code C_{(q,m,n_1,n_2,1)} is given by Table 4.' The Lean imposes 1<n1 and 1<n2, which are not in the theorem statement, and equates the code's distinct-codeword fiber sizes with the printed Table 4 frequencies; the paper's own example (2,4,5,3) yields a table frequency total incompatible with a binary [15,7] code, and the Lean file refutes it.",
+     "readback": "For m>0 and r=2^m, with Fr a field of size r over ZMod 2 and primitive alpha, if n1,n2,N1,N2 satisfy r-1=n1N1=n2N2, gcd(n1,n2)=1, and n1,n2>1, then with g=(alpha^{N1},alpha^{N2},1) the binary trace code C of length n1n2 has, for every complex z, weight-frequency equal to the summed entries of table4Entries, a literal expansion of Table 4.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149610,7 +150301,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2942.claim_1": {
    "id": "A2942.claim_1",
@@ -149620,11 +150312,35 @@
    "label": "Theorem 2.1",
    "original": "E_{s∼d_{π*}}[ℓ(s,π)] = ε  ⟹  J(π) ≤ J(π*) + T² ε.",
    "plain": "任意正时域 T、可测状态与动作空间、初始分布、转移核及 [0,1] 值任务成本。p 是学习策略，e 是专家，按各自的动作核在同一状态独立取动作，0-1 损失是动作不同的概率。允许确定性标签。若可积代理损失逐点支配这项概率，且在专家的时间平均状态分布上期望为 ε，学习者总成本至多为专家总成本加 T²ε。时刻从 0 起，时间可并入状态。沿专家到达分布展开每一步改用学习策略的成本差，以 T 控制剩余成本。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2942,
+     "verdict": "ok",
+     "note": "The paper says: 'Let E_{s ∼ d_{π*}}[ℓ(s,π)] = ε, then J(π) ≤ J(π*) + T² ε.' The Lean risk/bill definitions match the average state distribution and total cost, and the disagree ≤ loss hypothesis encodes that the surrogate loss upper bounds the 0-1 disagreement loss.",
+     "readback": "For any measurable state and action types with measurable equality, any Markov process law, any two decision rules p and e, any cost C bounded in [0,1], any positive horizon T, and any time-indexed loss, if the probability that p and e choose different actions is pointwise bounded by loss, if loss is integrable under the states induced by e, and if the average loss under e is epsilon, then the total cost incurred by p is at most the total cost incurred by e plus T squared times epsilon.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -149640,7 +150356,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2942.claim_2": {
    "id": "A2942.claim_2",
@@ -149650,8 +150367,17 @@
    "label": "Theorem 2.2",
    "original": "E_{s∼d_π}[ℓ(s,π)] = ε,  Q^{π*}_{T−t+1}(s,a) − Q^{π*}_{T−t+1}(s,π*) ≤ u  (∀a, 1 ≤ t ≤ T, d^t_π(s)>0)  ⟹  J(π) ≤ J(π*) + uTε.",
    "plain": "按算法 1 的 (s,π*(s)) 将专家动作读成给定状态的确定标签，学习策略可随机。代理损失支配标签错误概率，在学习者自己的平均状态分布上期望为 ε。每个时刻在学习者到达分布几乎处处，对所有动作，先执行该动作再用专家的剩余成本比直接用专家至多多 u。离散情形即所有正概率状态。用从 0 开始的 t 时，剩余步数为 T−t。逐步换入学习策略并望远镜求和，总成本增加至多 uTε。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2942,
+     "verdict": "problem",
+     "note": "The printed theorem says: 'Let π be such that E_{s ∼ d_π}[ℓ(s,π)] = ε, and Q^{π*}_{T-t+1}(s,a) - Q^{π*}_{T-t+1}(s,π*) ≤ u ... then J(π) ≤ J(π*) + u T ε.' It speaks of an arbitrary expert policy π*, whereas the Lean statement restricts the expert to a deterministic measurable teacher produced by label. This changes the quantifier/domain of π* rather than restating the printed result as written.",
+     "readback": "For any Markov process, learned decision p, measurable deterministic teacher label, cost C bounded in [0,1], horizon T>0, time loss, and bound u, if p's error probability against the deterministic label is bounded by loss, if the average loss under p is epsilon, and if along almost every state of p the cost-to-go of any action under the deterministic teacher exceeds the teacher's own action-value by at most u, then the total cost of p is at most the total cost of the teacher plus uT epsilon.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149670,7 +150396,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2942.claim_3": {
    "id": "A2942.claim_3",
@@ -149680,11 +150407,35 @@
    "label": "Lemma 4.1",
    "original": "‖d_{π_i} − d_{π̂_i}‖₁ ≤ 2 T β_i.",
    "plain": "固定任一轮。混合策略 m 在每一步按概率 β 选专家 e、按 1−β 选学习策略 p。两种时间平均状态分布的 L¹ 距离，用所有可测 [0,1] 值测试函数的期望差绝对值之上确界的两倍表示。逐步分解混合核，保留从未调用专家的概率 (1−β)^t，再用伯努利不等式得到 2Tβ。包括 β 为 0 或 1 的情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2942,
+     "verdict": "ok",
+     "note": "The paper states: '||d_{π_i} - d_{hatπ_i}||_1 ≤ 2 T β_i.' The definition stateL1 gives twice the sup over bounded test functions, which is the usual L1 total-variation norm for probability measures, and Mixed formalizes π_i = β_i π* + (1-β_i) hatπ_i.",
+     "readback": "For any positive horizon T, decisions m, e, p, and probability parameter beta with m the beta-mixture of e and p, the L1 distance between the average state distributions of m and p—formalized as twice the supremum over [0,1] functions of their average integral difference—is at most 2 T beta.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -149700,7 +150451,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2942.claim_4": {
    "id": "A2942.claim_4",
@@ -149710,11 +150462,35 @@
    "label": "Theorem 4.1",
    "original": "∃ π̂ ∈ π̂_{1:N},  E_{s∼d_{π̂}}[ℓ(s,π̂)] ≤ ε_N + γ_N + (2ℓ_max/N)[n_β + T∑_{i=n_β+1}^N β_i].",
    "plain": "第 4 节按通用在线学习器的遗憾保证分析 DAgger。每轮 p i 属于候选类，m i 是逐步混入专家的采集策略。ε 是在这些采集分布上同一候选策略跨 N 轮的平均损失最小值，γ 按式 (3) 上界学习序列的平均遗憾，可取实际值。β 非增，n 是严格超过 1/T 的轮数，无则为 0。下标从 0 起，尾和为 [n,N)。非负损失仅要求在各学习策略自己的到达分布上几乎处处不超过 L。截断后比较期望，再由最小值不超过均值选出一轮，保留原式的系数 2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2942,
+     "verdict": "ok",
+     "note": "The paper states: 'For DAgger, there exists a policy hatπ ∈ hatπ_{1:N} s.t. E_{s ∼ d_hatπ}[ℓ(s,hatπ)] ≤ ε_N + γ_N + 2ℓmax/N [nβ + T sum ...].' The Lean uses ε for ε_N and γ as an upper bound on average regret; the Schedule encodes non-increasing beta and the threshold definition of nβ.",
+     "readback": "Under a decreasing beta schedule and the DAgger mixture policies m_i = beta_i e + (1-beta_i)p_i, if p_i lies in the policy class, losses are nonnegative, the loss of each current policy p_i is bounded by L on its own induced states, ε is the least average true loss over the policy class under the query policies m_i, and the current policies have empirical/regret average at most γ above ε, then some current policy p_i has true average loss at most ε + γ + 2L/N (n + T sum of the remaining beta_i terms).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -149730,7 +150506,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2942.claim_5": {
    "id": "A2942.claim_5",
@@ -149740,11 +150517,35 @@
    "label": "Theorem 4.2",
    "original": "Pr[∃ π̂ ∈ π̂_{1:N},  E_{s∼d_{π̂}}[ℓ(s,π̂)] ≤ ε̂_N + γ_N + (2ℓ_max/N)[n_β + T∑_{i=n_β+1}^N β_i] + ℓ_max √(2 log(1/δ)/(mN))] ≥ 1−δ.",
    "plain": "r 是原文每轮的 m 条轨迹，D 按轮和轨迹顺序排成 N r 条，每条取 T 步均值。给定先前信息 F k，当前学习策略的损失已知。SampleLaw 用任意有界非负历史权重及可测测试函数表达新轨迹的条件平均状态分布为采集策略的 d，不要求轨迹内各步独立。ε 为样本上事后最佳固定策略的平均损失。定理前一段的遗憾式写 π_i，定理末句和证明写 π̂_i，此处按定理末句和证明对学习策略序列计经验遗憾，采样仍用混合策略。以截断损失构造鞅差并证明指数矩界，再用原始经验损失上界截断经验损失。对 0<δ<1，在概率至少 1−δ 的事件上存在一轮满足所示上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2942,
+     "verdict": "ok",
+     "note": "The finite-sample theorem says: 'For DAgger, with probability at least 1−δ, there exists a policy hatπ ... ≤ hatε_N + γ_N + penalty + ℓmax sqrt(2 log(1/δ)/(mN)).' Lean's radius L δ (N*r) uses r for the paper's m trajectories per iteration, and SampleLaw/PastTest encode the zero-mean, bounded sampling conditions needed for the Azuma-Hoeffding argument.",
+     "readback": "In a probability space with a filtration, if for each sample ω the DAgger rollout conditions hold, the sampled trajectories are centered with respect to the query policies via SampleLaw, the empirical min loss over the policy class is εω, and the empirical current-policy loss exceeds εω by at most γω, then with probability at least 1−δ there is an event on which some current policy p_i has true average loss at most εω + γω + the same beta penalty + L sqrt(2 log(1/δ)/(Nr)).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -149760,7 +150561,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_1": {
    "id": "A2940.claim_1",
@@ -149770,11 +150572,35 @@
    "label": "Theorem 1 (Rubinstein)",
    "original": "For every $n$ that is an even perfect square, we can construct a Boolean $f$ on $n$ variables with $2 bs(f)={s(f)}^2=n$.",
    "plain": "偶数完全平方数 n 上，存在 n 位布尔函数使 2bs=s²=n。这里用存在好行的函数作为见证，另行核对文中紧随其后的具体公式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper states: 'For every n that is an even perfect square, we can construct a Boolean f on n variables with 2 bs(f)={s(f)}^2=n.' The Lean formalises the quantitative existence assertion; the explicit displayed Rubinstein construction is handled separately by claim_3/claim_4.",
+     "readback": "The Lean claim says that for every natural number n that is both even and a perfect square, there exists a Boolean function f on n bits such that twice its maximum block sensitivity equals the square of its maximum sensitivity, and that square equals n.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -149790,7 +150616,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_2": {
    "id": "A2940.claim_2",
@@ -149800,11 +150627,35 @@
    "label": "Theorem 2",
    "original": "For every non-negative integer $k$ there exists a Boolean function $f$ of $n = (2k+1)^2$ variables, for which $s(f) = 2k+1$ and $bs(f) = (2k+1)(k+1)$.",
    "plain": "对每个非负整数 k，包括 0，都在 (2k+1)² 个坐标上给出一个布尔函数，同时满足 s=2k+1、bs=(2k+1)(k+1)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper states: 'For every non-negative integer k there exists a Boolean function f of n = (2k+1)^2 variables, for which s(f)=2k+1 and bs(f)=(2k+1)(k+1).' The Lean claim is the same existence statement with bMax/sMax for bs/s.",
+     "readback": "For every nonnegative k there exists a Boolean function on (2k+1)^2 variables whose maximum sensitivity is 2k+1 and whose maximum block sensitivity is (2k+1)(k+1).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -149820,7 +150671,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_3": {
    "id": "A2940.claim_3",
@@ -149830,11 +150682,35 @@
    "label": "Theorem 1 (Rubinstein, displayed construction)",
    "original": "For every $n$ that is an even perfect square, we can construct a Boolean $f$ on $n$ variables with $2 bs(f)={s(f)}^2=n$.\nLet $\\Delta_i$ denote the interval $\\Delta_i = \\{ (i-1) \\sqrt{n}+1, \\ldots, i \\sqrt{n} \\}$ ($i = 1, \\ldots, \\sqrt{n}$).\nLet $g_i$ denote the Boolean function defined as follows: $g_i(H) = 1$ exactly if $H \\cap \\Delta_i = \\{ 2j-1, 2j \\}$ for some $j$ such that $2j \\in \\Delta_i$.\nWe define $f$ to be join of all such $g_i$: $f(H) = g_1(H) \\wedge \\ldots \\wedge g_{\\sqrt{n}}(H)$.",
    "plain": "按印刷的合取号逐行求与，检验所定义的具体函数是否对每个偶数平方长度都同时满足两个等式。边长 2 时，全 1 输入的四个坐标都敏感。此处只涉及显示的构造，存在性见第 1 条。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The displayed formula in the paper is: 'f(H) = g_1(H) ∧ ... ∧ g_{√n}(H)' (despite the word 'join'). The Lean claim formalizes that displayed conjunction as allRows(2k).",
+     "readback": "For every k, the function allRows on a 2k by 2k grid, i.e. the conjunction over rows that each row is exactly one adjacent pair of ones, has block sensitivity and sensitivity satisfying 2 bMax f=(sMax f)^2=(2k)^2.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -149850,7 +150726,9 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z",
+   "severity": "实质性"
   },
   "A2940.claim_4": {
    "id": "A2940.claim_4",
@@ -149860,8 +150738,17 @@
    "label": "Theorem 1 (Rubinstein, displayed construction) (intended)",
    "original": "For every $n$ that is an even perfect square, we can construct a Boolean $f$ on $n$ variables with $2 bs(f)={s(f)}^2=n$.\nLet $\\Delta_i$ denote the interval $\\Delta_i = \\{ (i-1) \\sqrt{n}+1, \\ldots, i \\sqrt{n} \\}$ ($i = 1, \\ldots, \\sqrt{n}$).\nLet $g_i$ denote the Boolean function defined as follows: $g_i(H) = 1$ exactly if $H \\cap \\Delta_i = \\{ 2j-1, 2j \\}$ for some $j$ such that $2j \\in \\Delta_i$.\nWe define $f$ to be join of all such $g_i$: $f(H) = g_1(H) \\wedge \\ldots \\wedge g_{\\sqrt{n}}(H)$.",
    "plain": "按文字 join 解释为或，只要有一行完整地选中一个相邻配对就输出 1。证明所有偶数边长上 2bs=s²=n，行列从 0 编号，配对为第 2j 和 2j+1 位。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "problem",
+     "note": "The displayed construction in the paper uses a conjunction over sections in the formula. This claim replaces it by anyRow (disjunction over sections) to realize the intended 'join'; that is a correction of the printed formula, so as_printed fails.",
+     "readback": "For every k, the function anyRow on a 2k by 2k grid, i.e. the disjunction over rows that each row is exactly one adjacent pair of ones, satisfies 2 bMax f=(sMax f)^2=(2k)^2.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -149880,7 +150767,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_5": {
    "id": "A2940.claim_5",
@@ -149890,11 +150778,35 @@
    "label": "Section 2, Theorem 2 construction and equality",
    "original": "We will divide variables into $2k+1$ disjoint sections with $2k+1$ variables in each section. We define $f$ to be $1$ iff there is a section $x_1, x_2, \\ldots, x_{2k+1}$ such that either:\n\\item $x_{2i-1} = x_{2i} = 1$ for some $1 \\leq i \\leq k$ and all other $x_j$'s are $0$, or\n\\item $x_{2k+1} = 1$ and all other $x_j$'s are $0$.\nWe observe that for input $w = 0 \\ldots 0$ we have $s(f, w) = 2k+1$ and $bs(f, w) = (2k+1)(k+1)$. We will now prove that these are extremal values for sensitivity and block sensitivity, respectively.\nThis implies that for our function we have $bs(f) = \\frac{1}{2}{s(f)}^2+\\frac{1}{2} s(f)$.",
    "plain": "行长 2k+1。每行的候选支集是每个固定配对以及末位单例。有一行支集恰为某个候选就输出 1。全零输入的两个局部量同时达到全局最大值，并且 2bs=s²+s。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper says: 'We observe that for input w=0...0 we have s(f,w)=2k+1 and bs(f,w)=(2k+1)(k+1). We will now prove that these are extremal...' and later defines f to be 1 iff there is a good section. Lean's anyRow matches the printed OR-over-sections construction.",
+     "readback": "For every k, if m=2k+1 and f is the constructed odd-section function anyRow m, then at the zero input the number of sensitive singletons is m and the number of disjoint sensitive blocks is m(k+1), and globally sMax f=m, bMax f=m(k+1), so 2 bMax f=m^2+m.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -149910,7 +150822,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_6": {
    "id": "A2940.claim_6",
@@ -149920,11 +150833,35 @@
    "label": "Section 2, maximal family count",
    "original": "Assume that the maximal block sensitivity is achieved using $u$ blocks of size $1$ and $v$ blocks of size at least $2$. Number of blocks of size $1$ can't exceed the sensitivity of the function, therefore $u \\leq 2k+1$. The total size of all blocks is at most $u + 2v$, furthermore, the total size of all blocks can't exceed the total number of variables, therefore $u + 2v \\leq {(2k+1)}^2$.",
    "plain": "对第 2 节构造的函数，取任意达到全局最大块敏感度的不交敏感块族。u 为单例数，v 为大小至少 2 的块数。保留印刷的总大小上界。对一般块族自然得到的是反向不等式，但此函数取到全局最大值时可以推出等号。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The proof says: 'Assume that the maximal block sensitivity is achieved using u blocks of size 1 and v blocks of size at least 2... u ≤ 2k+1... The total size of all blocks is at most u + 2v... therefore u + 2v ≤ (2k+1)^2.' The Lean claim reproduces these printed inequalities.",
+     "readback": "For the Theorem 2 function with odd m, any packing of disjoint sensitive blocks achieving maximum cardinality can be written as u singleton blocks and v blocks of size at least two, satisfying u≤m, the sum of block sizes is at most u+2v, and u+2v≤m^2.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -149940,7 +150877,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_7": {
    "id": "A2940.claim_7",
@@ -149950,11 +150888,35 @@
    "label": "Section 3.3, experimental bound",
    "original": "Our experiments show that for all functions with at most 12 variables $bs(f)$ does not exceed $\\frac{1}{2} {s(f)}^2 + \\frac{1}{2} s(f)$.",
    "plain": "对每个 n≤12 的全部布尔函数证明 2bs≤s²+s。把原搜索的不可满足情形用不交计数和局部敏感度约束排除。小敏感度下分别分析单例、配对和极小三元块，未把猜想扩展到更大的 n。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper states: 'Our experiments show that for all functions with at most 12 variables bs(f) does not exceed 1/2 {s(f)}^2 + 1/2 s(f).' The Lean inequality is the equivalent integer form for n≤12.",
+     "readback": "For every n≤12 and every Boolean function on n bits, twice the maximum block sensitivity is at most the square of the maximum sensitivity plus that sensitivity.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -149970,7 +150932,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_8": {
    "id": "A2940.claim_8",
@@ -149980,8 +150943,17 @@
    "label": "Table 1 (unqualified caption)",
    "original": "\\caption{All permissable $(n, s, bs)$ triples for $n \\leq 12$}\n$n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ \\\\\n$\\geq 4$ & $2$ & $3$ &  $\\geq 8$ & $4$ & $6$ &  $\\geq 10$ & $4$ & $7$ &  $\\geq 11$ & $9$ & $10$ \\\\\n$\\geq 5$ & $3$ & $4$ &  $\\geq 8$ & $6$ & $7$ &  $\\geq 10$ & $6$ & $8$ &  $12$ & $4$ & $8$ \\\\\n$\\geq 6$ & $4$ & $5$ &  $\\geq 9$ & $3$ & $6$ &  $\\geq 10$ & $8$ & $9$ &  $12$ & $6$ & $9$ \\\\\n$\\geq 7$ & $3$ & $5$ &  $\\geq 9$ & $5$ & $7$ &  $\\geq 11$ & $5$ & $8$ &  $12$ & $8$ & $10$ \\\\\n$\\geq 7$ & $5$ & $6$ &  $\\geq 9$ & $7$ & $8$ &  $\\geq 11$ & $7$ & $9$ &  $12$ & $10$ & $11$ \\\\",
    "plain": "表题若按字面包括所有可行三元组，逐项表列条件应当等价于存在恰好有这两个量的函数。1 位恒等函数给出 s=bs=1，表中没有等值行。结合本节讨论分离的语境，严格分离的读法另列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "problem",
+     "note": "The table caption says: 'All permissable (n, s, bs) triples for n ≤ 12', and the displayed table contains only strict-separation entries. Treating every realizable triple, including s=d examples such as one-bit parity, as permissible is not faithful to the printed table's 'permissable' notion.",
+     "readback": "For n≤12, a triple (n,s,d) is listed in inTable exactly when there exists some Boolean function on n bits with maximum sensitivity s and maximum block sensitivity d.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150000,7 +150972,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_9": {
    "id": "A2940.claim_9",
@@ -150010,8 +150983,17 @@
    "label": "Table 1 (strict separation) (intended)",
    "original": "\\caption{All permissable $(n, s, bs)$ triples for $n \\leq 12$}\n$n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ \\\\\n$\\geq 4$ & $2$ & $3$ &  $\\geq 8$ & $4$ & $6$ &  $\\geq 10$ & $4$ & $7$ &  $\\geq 11$ & $9$ & $10$ \\\\\n$\\geq 5$ & $3$ & $4$ &  $\\geq 8$ & $6$ & $7$ &  $\\geq 10$ & $6$ & $8$ &  $12$ & $4$ & $8$ \\\\\n$\\geq 6$ & $4$ & $5$ &  $\\geq 9$ & $3$ & $6$ &  $\\geq 10$ & $8$ & $9$ &  $12$ & $6$ & $9$ \\\\\n$\\geq 7$ & $3$ & $5$ &  $\\geq 9$ & $5$ & $7$ &  $\\geq 11$ & $5$ & $8$ &  $12$ & $8$ & $10$ \\\\\n$\\geq 7$ & $5$ & $6$ &  $\\geq 9$ & $7$ & $8$ &  $\\geq 11$ & $7$ & $9$ &  $12$ & $10$ & $11$ \\\\",
    "plain": "按本节的分离问题理解，只列 bs>s。逐字编码 20 项，包括全部长度下界与 4 个长度 12 的条目。证明表列条件等价于严格分离且有函数精确实现 s、bs。构造允许添加无关输入，指标仍在全部 n 个坐标上取。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "problem",
+     "note": "The printed caption does not explicitly state the added hypothesis s<d; it says only 'All permissable (n, s, bs) triples'. This claim adds the strict-separation condition as an intended correction, so it is not a literal translation of the printed unqualified caption.",
+     "readback": "For n≤12, the table entries are exactly the strict-separation triples s<d that are realized by some Boolean function on n bits with sMax=s and bMax=d.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150030,7 +151012,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_10": {
    "id": "A2940.claim_10",
@@ -150040,11 +151023,35 @@
    "label": "Section 3.1, input translation",
    "original": "We note that for any $T \\subseteq \\{1, \\ldots, n \\}$ and $g(x) = f(x^{T})$ we have $s(f) = s(g)$ and $bs(f) = bs(g)$.",
    "plain": "对任意长度、任意函数和任意固定翻转集合，预先翻转这些坐标同时保持敏感度与块敏感度。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper says: 'for any T ... and g(x)=f(x^T) we have s(f)=s(g) and bs(f)=bs(g).' The Lean g is exactly f(flipBits w T), and bMax/sMax are the paper's bs/s.",
+     "readback": "For every n, Boolean function f on n bits, and set of variables T, translating the input by flipping T preserves both maximum sensitivity and maximum block sensitivity.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150060,7 +151067,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_11": {
    "id": "A2940.claim_11",
@@ -150070,11 +151078,35 @@
    "label": "Section 3.1, normalization",
    "original": "This permits us to assume, without loss of generality, that $f$ attains the maximal block sensitivity on input $0\\ldots0$, furthermore we can assume that $f(0\\ldots0) = 0$.",
    "plain": "选择固定输入翻转集合，并在需要时将输出取反。两项全局量保持不变，全零点取值为 0 且达到最大块敏感度。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper says: 'This permits us to assume ... that f attains the maximal block sensitivity on input 0...0, furthermore we can assume that f(0...0)=0.' The Lean translation with q formalizes that assumption, including the standard output-complement step needed to make the zero value false.",
+     "readback": "Every Boolean function can be transformed by a fixed input flip and possibly an output complement into an equivalent-sensitivity function g such that g(zeros)=false and its maximum block sensitivity is attained at the zero input.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150090,7 +151122,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_12": {
    "id": "A2940.claim_12",
@@ -150100,11 +151133,35 @@
    "label": "Section 3.1, reordering a given function",
    "original": "This permits us to assume, without loss of generality, that $f$ attains the maximal block sensitivity on input $0\\ldots0$, furthermore we can assume that $f(0\\ldots0) = 0$. If $bs(f) \\geq bs$ then by reordering variables we can enforce $\\neg f(0\\ldots0) \\wedge \\bigwedge_{i}{f({{0\\ldots0}^{P_i}})}$ where $\\displaystyle P_i = \\{ \\sum_{j=1}^{i-1} p_j + 1, \\sum_{j=1}^{i-1} p_j + 2, \\ldots, \\sum_{j=1}^{i} p_j \\}$.",
    "plain": "按固定已归一化的 f 来读，若 bs(f)≥b>0，则只重排坐标便能令覆盖 n 位的 b 个连续非空区间都敏感。两位异或在全零处达到最大值 2，但 b=1 时唯一分区要同时翻两位，任何重排均不改变函数值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper says: 'If bs(f) >= bs then by reordering variables we can enforce ... P_i = {...}' with P_i coming from a partition of n. The Lean claim follows this printed partition requirement, after the normalization assumptions stated earlier in the section.",
+     "readback": "If f is false at zeros, attains its maximum block sensitivity at zeros, and has at least b blocks there, then after some permutation of variables f can be made sensitive on b consecutive positive blocks whose lengths sum to n.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -150120,7 +151177,9 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z",
+   "severity": "实质性"
   },
   "A2940.claim_13": {
    "id": "A2940.claim_13",
@@ -150130,11 +151189,35 @@
    "label": "Section 3.1, satisfiability over functions",
    "original": "In order to describe $bs(f) \\geq bs$ we constructed one SAT instance for each partition of $n$ into $bs$ parts $p_1, \\ldots, p_{bs}$. The semantic meaning for the constraint we will describe is ``there is a function which is sensitive on blocks of sizes $p_1, \\ldots, p_{bs}$''. The constraint $bs(f) \\geq bs$ is feasible if and only if there exists a partition for which the constraint described below is satisfiable. If $bs(f) \\geq bs$ then by reordering variables we can enforce $\\neg f(0\\ldots0) \\wedge \\bigwedge_{i}{f({{0\\ldots0}^{P_i}})}$ where $\\displaystyle P_i = \\{ \\sum_{j=1}^{i-1} p_j + 1, \\sum_{j=1}^{i-1} p_j + 2, \\ldots, \\sum_{j=1}^{i} p_j \\}$.",
    "plain": "在搜索函数的存在性层面，给定 s 与正整数分块数 b，存在 s(f)≤s、bs(f)≥b 的函数，等价于某个 n 的 b 个正部件分拆对应的约束可满足，仍保留 s 的限制。区间用前缀和给出。未覆盖的输入可固定并补成无关位，因而允许更换见证函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper says: 'The constraint bs(f) >= bs is feasible if and only if there exists a partition for which the constraint described below is satisfiable.' The formalization adds 0<b, consistent with the SAT construction being for a positive number of block parts.",
+     "readback": "For positive b, there exists a Boolean function on n bits with sensitivity bound s and block sensitivity at least b if and only if there exists such a function whose zero value is false and which is sensitive on b consecutive positive blocks partitioning the variables.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150150,7 +151233,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_14": {
    "id": "A2940.claim_14",
@@ -150160,11 +151244,35 @@
    "label": "Section 3.2, unary dynamic program",
    "original": "The set of $a_i$'s was built incrementally using a dynamic programming table $\\{ c_{i,j} \\}$ ($0 \\leq i, j \\leq n$), where $c_{i,j} = 1$ iff at least $j$ of $b_1, \\ldots, b_i$ are $1$. Following the semantic meaning of $c_{i,j}$ we have the base conditions of $c_{i,0} = 1$ and $c_{i, j} = 0$ ($i < j$). Furthermore, the following recurrence holds: $c_{i,j} = (c_{i-1, j-1} \\wedge b_i) \\vee c_{i-1,j}$ ($1 \\leq j \\leq i \\leq n$).",
    "plain": "对任意邻居值的比特串，前 i 项至少有 j 个 1 的语义满足两个边界条件和递推。反过来这些约束唯一确定 0 至 n 的整个表。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper defines c_{i,j}=1 iff at least j of b_1,...,b_i are 1 and states the base/recurrence. The Lean claim formalizes that definition and adds uniqueness, which is logically implied by those recurrence conditions on the finite triangle.",
+     "readback": "For every bit-vector w, the predicate entry w i j='j is at most the number of true bits among the first i coordinates' satisfies the base rules and recurrence of the unary counting table, and any table c satisfying those rules agrees with entry on indices up to n.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150180,7 +151288,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_15": {
    "id": "A2940.claim_15",
@@ -150190,11 +151299,35 @@
    "label": "Section 3.2, displayed output indices",
    "original": "The set of $a_i$'s is exactly the last row of the matrix: $a_i = c_{i,n}$.",
    "plain": "照印刷版逐项检验 a_i=c_{i,n}。排序后第一项可以为 1，但长度 2 时第一项中不可能已有两个 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper's printed last-row sentence is: 'The set of a_i's is exactly the last row of the matrix: a_i = c_{i,n}.' With c=entry, this gives the displayed c_{i,n} relation, which the Lean claim preserves.",
+     "readback": "If a is a descending binary vector with the same number of ones as w, then for every index i, a_i is true exactly when n is at most the number of true bits among the first i+1 coordinates of w.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -150210,7 +151343,9 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z",
+   "severity": "实质性"
   },
   "A2940.claim_16": {
    "id": "A2940.claim_16",
@@ -150220,8 +151355,17 @@
    "label": "Section 3.2, last row (intended)",
    "original": "That is, we introduced new Boolean variables $a_1, \\ldots, a_n$ and defined a set of constraints that force $a_1+a_2+\\ldots+a_n=b_1+b_2+\\ldots+b_n$ and $a_1 \\geq a_2 \\geq \\ldots \\geq a_n$, essentially sorting the $b_i$'s. The set of $a_i$'s is exactly the last row of the matrix: $a_i = c_{i,n}$.",
    "plain": "按文字 last row 读取 c_{n,i}。证明存在降序且保留 1 的总数的序列，而且对任意满足递推的表，满足这两项要求恰好等价于逐位等于最后一行。布尔串中 1 的个数相等就是两个多重集相同。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "problem",
+     "note": "The printed text says 'a_i = c_{i,n}', which is almost certainly a transposition. The Lean claim uses c n (i.val+1), i.e. c_{n,i+1}, correcting the indices; because it is an intended correction rather than the printed formula, as_printed fails.",
+     "readback": "For any table c satisfying the dynamic-programming rules, there exists a sorted binary vector a with the same number of ones as the original vector, and a is sorted exactly when its i-th bit is the intended last-row value c_{n,i}.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150240,7 +151384,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_17": {
    "id": "A2940.claim_17",
@@ -150250,11 +151395,35 @@
    "label": "Section 3.2, local sensitivity constraint",
    "original": "If $\\{ a_i \\}$ is a permutation of $\\{ b_i \\}$ sorted in descending order, then the constraint $s(f, w) \\leq s$ can be implemented as $(\\neg f(w) \\wedge \\neg a_{s+1}) \\vee (f(w) \\wedge a_{n-s})$.",
    "plain": "对每个输入和任意满足排序要求的相邻值串，局部敏感度至多 s 等价于文中的析取式。两个下标都有效的范围是 0≤s<n，Lean 中转为从 0 编号。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper states: 'the constraint s(f,w) <= s can be implemented as (¬ f(w) ∧ ¬ a_{s+1}) ∨ (f(w) ∧ a_{n-s}).' Lean uses 0-based indexing a_s and a_{n-s-1}, matching those 1-based formulas.",
+     "readback": "For s<n, given sorted bits a counting the one-bit sensitivities of f at w, the local sensitivity at w is at most s exactly if the unary test (false value forces a_s false; true value forces a_{n-s-1} true) holds.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150270,7 +151439,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_18": {
    "id": "A2940.claim_18",
@@ -150280,11 +151450,35 @@
    "label": "Section 3.2, global sensitivity constraint",
    "original": "We constructed the constraint $s(f) \\leq s$ as a conjunction of constraints of the form $s(f, w) \\leq s$, where $w$ ranged over all $2^n$ inputs. If $\\{ a_i \\}$ is a permutation of $\\{ b_i \\}$ sorted in descending order, then the constraint $s(f, w) \\leq s$ can be implemented as $(\\neg f(w) \\wedge \\neg a_{s+1}) \\vee (f(w) \\wedge a_{n-s})$.",
    "plain": "对任意 s，全局上界等价于全部输入的局部上界。对 s<n，再证明等价于对每一输入存在满足递推、末行读出及局部判据的辅助变量。s≥n 时所有局部上界自动成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper says: 'We constructed the constraint s(f) <= s as a conjunction of constraints of the form s(f,w) <= s, where w ranged over all 2^n inputs.' The Lean formalizes this with the DP/unary encoding used in the text; the explicit s<n side condition is needed for the printed a_{n-s} indexing.",
+     "readback": "The statement sMax f ≤ s is equivalent to requiring that for every input w there are DP table c and sorted vector a representing the last row c_{n,i}, such that the unary test for local sensitivity ≤s holds.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150300,7 +151494,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_19": {
    "id": "A2940.claim_19",
@@ -150310,11 +151505,35 @@
    "label": "Section 3, function count",
    "original": "The number of $12$-variable Boolean functions is $2^{4096}$ and a brute-force approach is clearly not feasible.",
    "plain": "12 位输入共有 2^12 个，全部 12 变量布尔函数共有 2^4096 个。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper says: 'We built our SAT instances by considering 2^12 variables corresponding to the values of f(...) ... The number of 12-variable Boolean functions is 2^4096.' Lean states exactly these cardinalities.",
+     "readback": "There are 2^12 possible 12-bit inputs and therefore 2^4096 Boolean functions on 12 variables.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150330,7 +151549,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2940.claim_20": {
    "id": "A2940.claim_20",
@@ -150340,11 +151560,35 @@
    "label": "Section 2, one-bit changes in the construction",
    "original": "\\item $f(w) = 0$. Then we claim that for each of $2k+1$ sections there is at most one bit whose change could flip the value of $f$.\nWe will call a pair ``incomplete'', if exactly one of its bits is set to $1$. We consider three cases based on the number of incomplete pairs in a section:\n\\item there are at least two ``incomplete'' pairs. Then we can't change the value of $f$ by flipping just one bit, because doing so will leave at least one ``incomplete'' pair.\n\\item there is exactly one ``incomplete'' pair $P$. We first note that we can't make the section ``good'' without flipping a bit in $P$. If unsetting the $1$-bit in $P$ makes the section ``good'', then $x_{2k+1} = 1$ or $x_{2i-1} = x_{2i} = 1$ for some $1 \\leq i \\leq k$ and setting the $0$-bit in $P$ will not make the section ``good''. If setting the $0$-bit in $P$ makes the section ``good'', then the only $1$-bit in $x$ is also in $P$ and unsetting it will not make the section ``good''. In either case there is at most one choice for the bit to alter.\n\\item there are no ``incomplete'' pairs. Then flipping any of $x_i$ for $1 \\leq i \\leq 2k$ will introduce an ``incomplete'' pair and the section will not become ``good''. Therefore there is at most one bit whose change could flip the value of $f$, namely, $x_{2k+1}$.\n\\item $f(w) = 1$. If there are two ``good'' sections, we can't change the value of $f$ by flipping just one input bit. If there is only one ``good'' section, we have at most $2k+1$ choices for the bit to alter.",
    "plain": "当输出为 0，每行至多一个敏感坐标。若翻转某一位可使该行变好，原来不完整的配对恰是含该位的配对，故覆盖零个、一个和至少两个不完整配对的讨论。当输出为 1，每个敏感位必须同时属于所有好行，因此有两行好时没有单比特能改变输出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2940,
+     "verdict": "ok",
+     "note": "The paper's proof says: 'for each of 2k+1 sections there is at most one bit whose change could flip the value' and then analyzes incomplete pairs. Lean's bitL/bitR describe exactly those pairs and the last bit.",
+     "readback": "For the Theorem 2 construction on odd row length 2m+1, if the function is false then each row has at most one sensitive singleton, and a sensitive singleton occurs only when the row's incomplete pairs are exactly the pair containing that coordinate (or none for the last coordinate); if the function is true then every sensitive singleton lies in a good row.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -150360,7 +151604,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_1": {
    "id": "A2947.claim_1",
@@ -150370,11 +151615,35 @@
    "label": "Theorem 1",
    "original": "Let $p = (\\pi,R)$ be a mesh pattern and let $\\dual{p} = (\\pi,R^c)$, where $R^c = [0,|\\pi|]^2\\setminus R$. Then $p = \\sum_{\\sigma\\in\\sym}\\lambda(\\sigma)\\sigma$, where $\\lambda(\\sigma) = (-1)^{|\\sigma|-|\\pi|}\\dual{p}(\\sigma)$.",
    "plain": "对任意网格模式 p=(π,R)（π∈S_k，R⊆[0,k]×[0,k]）及互补限制网格模式 p⋆=(π,[0,k]²\\R)，对任意排列 τ∈S_n，p 在 τ 中的出现次数等于 ∑_{m=0}^n ∑_{σ∈S_m} (-1)^{m-k} p⋆(σ) σ(τ)（其中 m<k 时 p⋆(σ)=0，故仅 m≥k 有贡献；用整数幂保证无截断）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"Let p = (π,R) be a mesh pattern and let p^* = (π,R^c)... Then p = sum_σ λ(σ)σ, where λ(σ)=(-1)^{|σ|-|π|} p^*(σ).\" The Lean sums only m≤n, which is exact since σ(τ)=0 for |σ|>|τ|, and meshCompl is the printed complement.",
+     "readback": "For every mesh pattern (π,R) of length k and every permutation τ on n points, the number of occurrences of p in τ equals the finite sum over all permutations σ of sizes m≤n of (-1)^(m-k), times the number of occurrences of the complementary mesh pattern (π,[0,k]^2\\R) in σ, times the number of classical occurrences of σ in τ.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150390,7 +151659,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_2": {
    "id": "A2947.claim_2",
@@ -150400,11 +151670,35 @@
    "label": "Corollary 2",
    "original": "The inverse of $P$ in $I(\\sym)$ is given by $P^{-1}(\\pi,\\tau) = (-1)^{|\\tau|-|\\pi|}P(\\pi,\\tau)$. Equivalently, if $f,g : \\sym \\rightarrow \\CC$, then $f(\\pi) = \\sum_{\\sigma \\leq \\pi} g(\\sigma)\\sigma(\\pi)$, for all $\\pi\\in\\sym$, if and only if $g(\\pi) = \\sum_{\\sigma \\leq \\pi} f(\\sigma)(-1)^{|\\pi|-|\\sigma|}\\sigma(\\pi)$, for all $\\pi \\in \\sym$.",
    "plain": "在排列模式包含偏序 (S,≤) 的关联代数 I(S) 中，记 P(π,τ)=π(τ)（古典模式出现次数），则 P_inv(π,τ)=(-1)^{|τ|-|π|}P(π,τ) 是 P 的双边逆（满足对所有 π≤τ，卷积 (P·P_inv)(π,τ)=(P_inv·P)(π,τ)=δ(π,τ)）；等价地，对任意函数 f,g:S→ℂ，(∀π, f(π)=∑_{σ≤π} g(σ)σ(π)) 当且仅当 (∀π, g(π)=∑_{σ≤π} f(σ)(-1)^{|π|-|σ|}σ(π))。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper says: \"The inverse of P... is P^{-1}(π,τ)=(-1)^{|τ|-|π|}P(π,τ). Equivalently... if and only if...\". Lean makes the inverse property explicit by the two convolution identities, which is equivalent to the printed statement.",
+     "readback": "The signed incidence function P_inv, with value (-1)^{|τ|-|π|} times the classical occurrence count, is a two-sided inverse of P_inc on comparable permutation pairs, and for functions f,g on permutations the incidence transform equivalence between f and g holds exactly with the printed sign.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150420,7 +151714,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_3": {
    "id": "A2947.claim_3",
@@ -150430,11 +151725,35 @@
    "label": "Proposition 3",
    "original": "$\\lmax = \\sum_{\\pi\\in\\sym,\\, \\pi(|\\pi|) = 1} (-1)^{|\\pi|-1}\\pi$.",
    "plain": "对任意排列 τ∈S_n，τ 的左到右极大值个数 lmax(τ) 等于对所有非空排列 π（1≤|π|≤n 且 π(|π|)=1）求和 ∑ (-1)^{|π|-1} π(τ)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"lmax = sum_{π in sym}_{π(|π|)=1} (-1)^{|π|-1} π.\" Lean uses last value = 0 in 0-based Fin m, matching π(|π|)=1, and sums m=1..n, exact for τ of size n.",
+     "readback": "For every permutation τ, lmax(τ) is the sum over classical patterns π of length m≤n whose last entry is minimal, with coefficient (-1)^(m-1), of the number of classical occurrences of π in τ.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150450,7 +151769,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_4": {
    "id": "A2947.claim_4",
@@ -150460,11 +151780,35 @@
    "label": "Proposition 4",
    "original": "Let $k \\in \\ZZ$. Then $\\exc_k = \\sum_{\\pi}\\left((-1)^{|\\pi|-k-1}\\sum_{x\\in\\SSF(\\pi)}\\binom{|\\pi|-1}{x-k-1}\\right)\\pi$. In particular $\\fix = \\sum_{\\pi}\\left((-1)^{|\\pi|-1}\\sum_{x\\in\\SSF(\\pi)}\\binom{|\\pi|-1}{x-1}\\right)\\pi$ and $\\exc = \\sum_{\\pi}\\left((-1)^{|\\pi|-2}\\sum_{x\\in\\SSF(\\pi)}\\binom{|\\pi|-2}{x-2}\\right)\\pi$.",
    "plain": "对任意整数 k∈ℤ 与任意排列 τ∈S_n，(1) excess 等于 k 的元素个数 exc_k(τ) 等于 ∑_π (-1)^{|π|-k-1} (∑_{x∈SSF(π)} C(|π|-1, x-k-1)) π(τ)（其中二项式系数 C(a,b) 按标准整数约定：b<0 时为 0）；(2) 特别地，不动点数 fix(τ) 等于 k=0 时的上式；(3) 超越数 exc(τ)（满足 π(j)>j 的个数）等于 ∑_π (-1)^{|π|-2} (∑_{x∈SSF(π)} C(|π|-2, x-2)) π(τ)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"exc_k = sum_π ((-1)^{|π|-k-1} sum_{x in SSF(π)} binom{|π|-1}{x-k-1}) π\" and the two in-particular identities. Lean converts 0-based values to x by adding 1, and zChoose is zero for negative lower index, matching the usual convention.",
+     "readback": "For every integer k, the exc_k statistic expands as the sum over patterns π with coefficient (-1)^{|π|-k-1} times a sum over skew-strong-fixed points x of the generalized binomial binom(|π|-1, x-k-1); the corresponding special cases for fixed points and excedance tops are also stated.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150480,7 +151824,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_5": {
    "id": "A2947.claim_5",
@@ -150490,11 +151835,35 @@
    "label": "Proposition 5",
    "original": "$\\sfix = \\sum_{\\pi}(-1)^{|\\pi|-1}\\ssfix(\\pi)\\pi$.",
    "plain": "对任意排列 τ∈S_n，强不动点个数 sfix(τ) 等于对所有排列 π（|π|≤n）求和 ∑ (-1)^{|π|-1} ssfix(π) π(τ)（其中 |π|=0 时 ssfix(π)=0，无贡献）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"sfix = sum_π (-1)^{|π|-1} ssfix(π) π.\" Lean's m=0 term contributes zero because ssfix of the empty permutation is zero; for m≥1 this is exactly the printed formula.",
+     "readback": "For every τ, the number of strong fixed points sfix(τ) equals the sum over classical patterns π of length at most n of (-1)^{|π|-1} ssfix(π) times the number of occurrences of π in τ.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150510,7 +151879,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_6": {
    "id": "A2947.claim_6",
@@ -150520,11 +151890,35 @@
    "label": "Lemma 6",
    "original": "Let $\\pi \\in \\sym_{n}$ be such that $\\pi(n)=n$. Write $\\pi$ as the concatenation $\\pi=L1R$. Then $\\pi$ is an Andr\\'e permutation of the first kind if and only if $L$ and $R$ are Andr\\'e permutations of the first kind.",
    "plain": "设 n≥1 且 π∈S_n 满足 π(n)=n，按元素 1 的位置将 π 拆成连接 π=L1R（L,R 视为各自全序子集上的排列），则 π 是第一类 André 排列当且仅当 L 和 R 都是第一类 André 排列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"Let π ∈ sym_n be such that π(n)=n. Write π as the concatenation π=L1R. Then π is an André permutation... iff L and R are...\" Lean uses pos1=π^{-1}(1), take/drop around it, and isAndreList on the actual subwords; André permutations are order-invariant, so this matches the printed convention.",
+     "readback": "For a permutation π on n points with π(n)=n, if pos1 is the position of the value 1, then π is an André permutation of the first kind exactly when the prefix before 1 and the suffix after 1 are André permutations (with the same order type).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150540,7 +151934,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_7": {
    "id": "A2947.claim_7",
@@ -150550,11 +151945,35 @@
    "label": "Theorem 7",
    "original": "Let $\\pi \\in \\sym_{n}$. Then $\\pi$ is an Andr\\'e permutation of the first kind if and only if it avoids $\\Andre = (321, \\{(1,0),(1,3),(2,0),(2,3)\\})$ and $(21, \\{(2,0),(2,1),(2,2)\\})$.",
    "plain": "对任意 n≥0 及 π∈S_n，π 是第一类 André 排列当且仅当 π 同时避开网格模式 (321, {(1,0),(1,3),(2,0),(2,3)}) 与 (21, {(2,0),(2,1),(2,2)})。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"Then π is an André permutation of the first kind if and only if it avoids Andre = [321 pattern] and [21 pattern].\" The Lean sets andreR and lastPatR exactly match the two tikz shading lists in the source.",
+     "readback": "A permutation π is an André permutation of the first kind if and only if it avoids the displayed 321 mesh pattern Andre and also avoids the displayed 21 mesh pattern with the last column shaded.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150570,7 +151989,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_8": {
    "id": "A2947.claim_8",
@@ -150580,11 +152000,35 @@
    "label": "Corollary 8",
    "original": "$|\\sym_n(\\Andre)| = E_{n+1}$.",
    "plain": "对任意 n≥0，S_n 中避开网格模式 Andre=(321, {(1,0),(1,3),(2,0),(2,3)}) 的排列个数等于第 n+1 个欧拉数 E_{n+1}（定义为 S_{n+1} 中交替排列 π(1)>π(2)<π(3)>⋯ 的个数）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"|sym_n(Andre)| = E_{n+1}.\" In the notation of the paper sym_n(Andre) is avoidance of the displayed Andre mesh pattern; Lean counts exactly meshCount 3 pat321 andreR = 0 and uses its 0-based Euler-number definition.",
+     "readback": "For each n, the number of permutations of length n avoiding the single Andre mesh pattern equals the Euler number E_{n+1}.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150600,7 +152044,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_9": {
    "id": "A2947.claim_9",
@@ -150610,11 +152055,35 @@
    "label": "Lemma 9",
    "original": "Let $M,I \\subseteq [n]$ be such that $|M|=|I|$ and $n \\in M\\cap I$. Then $\\ci(\\pi) = \\ci(\\sigma)$ if and only if $\\pi = \\sigma$, and $\\ca(\\pi) = \\ca(\\sigma)$ if and only if $\\pi = \\sigma$, for all $\\pi, \\sigma \\in \\sym_n(M,I)$.",
    "plain": "设 n≥1，M,I⊆[1,n] 满足 |M|=|I| 且 n∈M∩I。对任意 π,σ∈S_n(M,I)（右到左极大值位置集恰为 I、值集恰为 M 的排列），ci(π)=ci(σ) 当且仅当 π=σ，且 ca(π)=ca(σ) 当且仅当 π=σ（ci, ca 定义在 [1,n]\\M 上，取非负整数值 |I^+_y| 和 |A^+_y|）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"Let M,I ⊆ [n] be such that |M|=|I| and n∈M∩I. Then ci(π)=ci(σ) iff π=σ, and ca(π)=ca(σ) iff π=σ.\" Lean's inSnMI uses right-to-left maxima positions and values, and ciVal/caVal count the printed I^+_y and A^+_y sets.",
+     "readback": "For M and I of equal size containing the largest element n, the ci-values outside M determine a permutation in sym_n(M,I), and likewise the ca-values outside M determine it.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150630,7 +152099,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_10": {
    "id": "A2947.claim_10",
@@ -150640,11 +152110,35 @@
    "label": "Theorem 10",
    "original": "Let $M,I \\subseteq [n]$ be such that $|M|=|I|$ and $n \\in M\\cap I$. There is an involution $\\psi : \\sym_n(M,I) \\rightarrow \\sym_n(M,I)$ such that $(\\ca(\\pi),\\ci(\\pi)) = (\\ci(\\psi(\\pi)),\\ca(\\psi(\\pi)))$, for all $\\pi \\in \\sym_n(M,I)$. Moreover, $\\psi$ fixes $|A^-(\\pi)|$.",
    "plain": "设 n≥1，M,I⊆[1,n] 满足 |M|=|I| 且 n∈M∩I。存在对合 ψ: S_n(M,I)→S_n(M,I)（对任意 π∈S_n(M,I) 有 ψ(π)∈S_n(M,I) 且 ψ(ψ(π))=π），使得对所有 π∈S_n(M,I) 有 ca(π)=ci(ψ(π))、ci(π)=ca(ψ(π))，并且 |A^-(ψ(π))|=|A^-(π)|。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"There is an involution ψ... such that (ca(π),ci(π))=(ci(ψ(π)),ca(ψ(π)))... Moreover, ψ fixes |A^-(π)|.\" AMinusCount = meshCount 2 pat12 {(2,2)} is the printed mesh-pattern count for A^- (non-inversions not in a 123 occurrence).",
+     "readback": "Under the same hypotheses on M and I, there exists an involution on sym_n(M,I) swapping the ci and ca statistics, and it preserves the statistic A^-, formalized as occurrences of the 12 pattern with the bottom-right cell shaded.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150660,7 +152154,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_11": {
    "id": "A2947.claim_11",
@@ -150670,11 +152165,35 @@
    "label": "Theorem 11",
    "original": "For $n\\geq 0$, $F_{n+1} = \\sum_{k=0}^n \\pqbin{n}{k}p_1^kp_2^{n-k}F_kF_{n-k}$. Moreover $\\left(\\frac{d}{dx}\\right)_{q_1,q_2}\\F(x) = \\F(p_1 x)\\F(p_2 x)$.",
    "plain": "对任意复数 p₁,p₂,q₁,q₂ 满足 q₁≠q₂ 且对所有 m≥1 有 [m]_{q₁,q₂}=∑_{j=0}^{m-1} q₁^{m-1-j} q₂^j ≠ 0（从而所有 [m]! 与 (q₁,q₂)-二项式系数及 (q₁,q₂)-导数均有良好定义），记 F_n = ∑_{π∈S_n} p₁^{S₁(π)} p₂^{S₂(π)} q₁^{T₁(π)} q₂^{T₂(π)}，F(x)=∑_{n≥0} F_n x^n/[n]! 为形式幂级数，则对所有 n≥0 有 F_{n+1}=∑_{k=0}^n [n choose k]_{q₁,q₂} p₁^k p₂^{n-k} F_k F_{n-k}，且形式幂级数满足 (d/dx)_{q₁,q₂} F(x) = F(p₁ x) F(p₂ x)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"For n≥0, F_{n+1}=... Moreover (d/dx)_{q1,q2}F(x)=F(p1x)F(p2x).\" The extra q1≠q2 and qNum nonzero hypotheses are not printed separately but are the domain conditions needed to interpret the displayed complex denominators without x/0=0.",
+     "readback": "For complex p1,p2,q1,q2 satisfying the nonvanishing conditions needed to divide by q1-q2 and by the q-factorials, the joint enumerator Fn satisfies the stated q-binomial recursion, and the q-derivative of the q-exponential generating function is the product of the scaled generating functions at p1 and p2.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150690,7 +152209,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_12": {
    "id": "A2947.claim_12",
@@ -150700,11 +152220,35 @@
    "label": "Corollary 12",
    "original": "The statistic $\\mix'$ is Mahonian.",
    "plain": "统计量 mix' = S₁ + T₂ 是 Mahonian 的，即对任意 n≥0 与任意 k≥0，S_n 中满足 mix'(π)=k 的排列个数等于满足 inv(π)=k 的排列个数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "ok",
+     "note": "The paper states: \"The statistic mix' is Mahonian.\" Lean uses mixPrime = S1+T2 and invCount = classical occurrences of 21, which matches the printed definitions of mix' and inv.",
+     "readback": "For every n and k, the number of permutations of length n with mix' equal to k equals the number with inversion statistic equal to k; hence mix' is Mahonian.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "zhangsan706",
@@ -150720,7 +152264,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_13": {
    "id": "A2947.claim_13",
@@ -150730,8 +152275,17 @@
    "label": "Section 1.1 Mesh pattern formula for comp (lines 261-263)",
    "original": "We say that $\\tau$ has $k$ components, and write $\\comp(\\tau)=k$, if $\\tau$ is the direct sum of $k$, but not $k+1$, non-empty permutations. We have $\\comp = (1, \\{(0,0),(0,1),(1,0),(1,1)\\}) + (12, \\{(0,1),(0,2),(1,1),(1,2),(2,0)\\})$.",
    "plain": "第 1.1 节中关于连通分量个数 comp 的网格模式印刷公式：对任意 n≥0 及 τ∈S_n，comp(τ) 等于网格模式 (1, {(0,0),(0,1),(1,0),(1,1)}) 与 (12, {(0,1),(0,2),(1,1),(1,2),(2,0)}) 在 τ 中出现次数之和。实际上对所有 n≥2，第一项为 0、第二项只计分量分界点个数 comp(τ)-1，例如 τ=21 时 comp(21)=1 而右端为 0+0=0，故印刷公式不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "problem",
+     "note": "The paper writes: \"We have ... \\comp = pattern{1}{1/1}{0/0,0/1,1/0,1/1} + pattern{2}{1/1,2/2}{0/1,0/2,1/1,1/2,2/0}.\" Lean copies this printed formula and the printed definition of comp as components. However the formula is evidently wrong as printed (for τ=21 the left side is 1, the right side is 0; the Lean file contains refute_claim_13), likely missing a final +1 or using components-1. This is flagged as a paper/result issue, not a silent correction.",
+     "readback": "For every τ, the number of direct-sum components of τ is asserted to equal the number of occurrences of the length-one mesh pattern with all four cells shaded, plus the number of occurrences of the displayed length-two 12 mesh pattern.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150750,7 +152304,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2947.claim_14": {
    "id": "A2947.claim_14",
@@ -150760,8 +152315,17 @@
    "label": "Simsun definition range",
    "original": "A simsun permutation may be defined as a permutation $\\pi \\in \\sym_n$ for which for all $1\\leq i \\leq n$, after removing the $i$ largest letters of $\\pi$, the remaining word has no double descents. In terms of mesh patterns, a permutation is simsun if and only if it avoids the pattern $\\SimSun = (321, \\{(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)\\})$.",
    "plain": "第 4 节中按印刷范围 1≤i≤n 给出的 simsun 排列等价刻画：对任意 n≥0 及 π∈S_n，(对所有 1≤i≤n，删去 π 中最大的 i 个数后所得子词无连续双降) 当且仅当 π 避开网格模式 SimSun=(321, {(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)})。由于印刷范围漏掉 i=0，当 n=3, π=321 时左端成立（删去 1,2,3 个最大元后剩余词长 ≤2 无双降）但 π=321 包含 SimSun，故该等价命题不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2947,
+     "verdict": "problem",
+     "note": "The paper states: \"a permutation π∈sym_n for which for all 1≤i≤n, after removing the i largest letters of π, the remaining word has no double descents. In terms of mesh patterns, a permutation is simsun iff it avoids ... SimSun.\" Lean uses exactly the printed range 1≤i≤n. With that range the equivalence is false (e.g. π=321 satisfies the printed removal condition but is an occurrence of SimSun; see refute_claim_14), so the printed range appears to be a typo for 0≤i≤n. The translation is faithful but the printed result is problematic.",
+     "readback": "For every permutation π, the condition that after removing i largest letters for every 1≤i≤n the remaining word has no double descent is asserted to be equivalent to avoiding the displayed SimSun mesh pattern.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150780,7 +152344,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2945.claim_1": {
    "id": "A2945.claim_1",
@@ -150790,11 +152355,33 @@
    "label": "Lemma 2.1",
    "original": "The function $I_p$ is well defined on $\\widetilde{\\mathcal{W}}$ and is lower semicontinuous under the cut metric $\\delta_\\Box$ on $\\widetilde{\\mathcal{W}}$.",
    "plain": "对任意固定参数 $p \\in (0,1)$，速率函数 $I_p(h) = \\int_{[0,1]^2} I_p(h(x,y))\\,dx\\,dy$ 在图极限商空间 $\\widetilde{\\mathcal{W}}$（按切距 $\\delta_\\Box(f,g) = 0$ 商去测度保持双射轨道闭包）上良定义（不依赖代表元选取），且关于商空间上的切度量 $\\delta_\\Box$ 下半连续。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2945,
+     "verdict": "ok",
+     "note": "Paper: 'The function I_p is well defined on mmm and is lower semicontinuous under the cut metric delta_Box on mmm.' The Lean proposition adds the natural assumption 0 < p < 1 for the entropy function, asserts equality of IpGraphon for equal quotient classes, and lower semicontinuity of the quotient function, which matches the printed lemma.",
+     "readback": "For every real p with 0 < p < 1, the integral entropy IpGraphon p gives the same value to graphons whose classes in the cut-metric quotient are equal, and the induced function IpQuot p on the quotient metric space is lower semicontinuous.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2945",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -150808,7 +152395,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2945.claim_2": {
    "id": "A2945.claim_2",
@@ -150818,8 +152406,17 @@
    "label": "Theorem 3.1",
    "original": "Take any $p\\in (0,1)$. Let $\\widetilde{F}$ be a closed subset of $\\widetilde{\\mathcal{W}}$ satisfying $\\inf_{\\widetilde{h}\\in \\widetilde{F}^o} I_p(\\widetilde{h}) = \\inf_{\\widetilde{h}\\in \\widetilde{F}} I_p(\\widetilde{h}) > 0$. Let $\\widetilde{F}^*$ be the subset of $\\widetilde{F}$ where $I_p$ is minimized. Then $\\widetilde{F}^*$ is non-empty and compact, and for each $n$, and each $\\epsilon > 0$, $\\mathbb{P}(\\delta_\\Box(G(n,p), \\widetilde{F}^*) \\ge \\epsilon \\mid G(n,p)\\in \\widetilde{F}) \\le e^{-C(\\epsilon, \\widetilde{F}) n^2}$ where $C(\\epsilon, \\widetilde{F})$ is a positive constant depending only on $\\epsilon$ and $\\widetilde{F}$. In particular, if $\\widetilde{F}^*$ contains only one element $\\widetilde{h}^*$, then the conditional distribution of $G(n,p)$ given $G(n,p)\\in \\widetilde{F}$ converges to the point mass at $\\widetilde{h}^*$ as $n\\to\\infty$.",
    "plain": "按原文印刷版形式化：对任意 $p\\in(0,1)$ 及满足 $\\inf_{\\widetilde{F}^o} I_p = \\inf_{\\widetilde{F}} I_p > 0$ 的闭集 $\\widetilde{F}\\subseteq\\widetilde{\\mathcal{W}}$，极小化子集 $\\widetilde{F}^*$ 非空紧致，且对每个 $\\epsilon>0$ 存在正常数 $C>0$ 使得对一切正整数 $n\\ge 1$（当条件事件概率为正时）有 $\\mathbb{P}(\\delta_\\Box(G(n,p),\\widetilde{F}^*)\\ge\\epsilon\\mid G(n,p)\\in\\widetilde{F})\\le e^{-C n^2}$，且若 $\\widetilde{F}^*$ 为单点则条件分布弱收敛于该点质量。按印刷版该结论不成立：论文证明仅给出 $\\limsup_{n\\to\\infty} n^{-2}\\log\\mathbb{P}(\\cdots)\\le I_1-I_2<0$（仅对充分大的 $n$ 成立），而对有限 $n$（如 $p=1/4$、$\\widetilde{F}=\\{\\widetilde{h}:\\iint h\\ge 2/5\\}$、$n=2$、$\\epsilon=1/10$）条件事件仅包含 $K_2$（概率 $1/4>0$），条件概率恒为 $1 > e^{-4C}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2945,
+     "verdict": "problem",
+     "note": "Paper: 'Then WF* is non-empty and compact, and for each n, and each epsilon > 0, P(... | G(n,p) in WF) <= e^{-C(epsilon,WF)n^2}.' The Lean statement follows the literal 'for each n' with n >= 1, but this is too strong for an asymptotic large-deviation corollary and is actually refuted in the file (refute_claim_2) by a small-n finite-graph counterexample. A faithful theorem would need the bound for all sufficiently large n (or a limsup/limit form), not literally every n.",
+     "readback": "For every p in (0,1) and every closed set F in the quotient graphon space, if the infimum of IpQuot p over the interior of F equals its infimum over F and this common value is positive, then the minimizer set Fstar is nonempty and compact; for each epsilon > 0 there is C > 0 such that for every n >= 1 with positive conditioning probability, the conditional probability (computed via the finite-graph measure erProb) that the graphon class of the graph is at cut-metric distance at least epsilon from Fstar is at most exp(-C n^2); and if Fstar is a singleton, the conditional expectations of bounded continuous test functions converge to the value at that singleton.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150836,7 +152433,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2945.claim_3": {
    "id": "A2945.claim_3",
@@ -150846,8 +152444,17 @@
    "label": "Theorem 4.1",
    "original": "Let $G(n,p)$ be the Erd\\H{o}s-R\\'enyi random graph on $n$ vertices with edge probability $p$. Let $T_{n,p}$ denote the number of triangles in $G(n,p)$. Let $\\phi$ be defined as above. Then for each $p\\in (0,1)$ and each $t\\ge 0$, $\\lim_{n\\to\\infty} \\frac{1}{n^2}\\log \\mathbb{P}(T_{n,p}\\ge tn^3) = -\\phi(p,t)$. Next, take any $p\\in (0,1)$ and $t\\in (p^3/6, 1/6)$. Let $F_{p,t}^*$ be the set of minimizers for the variational problem (4.4) and $\\widetilde{F}_{p,t}^*$ be its image in $\\widetilde{\\mathcal{W}}$. Then $\\widetilde{F}_{p,t}^*$ is a non-empty compact subset of $\\widetilde{\\mathcal{W}}$. Moreover, for each $\\epsilon > 0$ there exists a positive constant $C(\\epsilon, p, t)$ depending only on $\\epsilon$, $p$ and $t$ such that for any $n$, $\\mathbb{P}(\\delta_\\Box(G(n,p), \\widetilde{F}_{p,t}^*) \\ge \\epsilon \\mid T_{n,p}\\ge tn^3) \\le e^{-C(\\epsilon, p, t) n^2}$.",
    "plain": "按原文印刷版形式化：对任意 $p\\in(0,1)$ 与 $t\\ge 0$，三角形数 $T_{n,p}$ 上尾的对数概率满足 $\\lim_{n\\to\\infty} n^{-2}\\log\\mathbb{P}(T_{n,p}\\ge tn^3) = -\\phi(p,t)$（在广义实数 $\\overline{\\mathbb{R}}$ 中，$t\\ge 1/6$ 时为 $-\\infty$）；且对 $t\\in(p^3/6,1/6)$，变分问题极小化子像集 $\\widetilde{F}_{p,t}^*$ 非空紧致，且对每个 $\\epsilon>0$ 存在 $C>0$ 使对任意正整数 $n\\ge 1$（当条件事件概率为正时）有 $\\mathbb{P}(\\delta_\\Box(G(n,p),\\widetilde{F}_{p,t}^*)\\ge\\epsilon\\mid T_{n,p}\\ge tn^3)\\le e^{-C n^2}$。按印刷版该有限 $n$ 断言不成立：取 $p=1/2, t=1/36, \\epsilon=1/54, n=3$，事件 $\\{T_{3,p}\\ge 3/4\\}$ 恰好为 $\\{K_3\\}$（概率 $1/8>0$），由 Proposition 4.2(iii) 任意极小化子满足 $T(f)=1/36$ 而 $T(f^{K_3})=1/27$，故 $\\delta_\\Box(K_3, \\widetilde{F}_{p,t}^*)\\ge 2(1/27-1/36)=1/54=\\epsilon$，条件概率恒为 $1 > e^{-9C}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2945,
+     "verdict": "problem",
+     "note": "Paper: 'Moreover, for each epsilon > 0 there exists a positive constant C(epsilon,p,t) ... such that for any n, P(delta_Box(G(n,p), WF*_{p,t}) >= epsilon | T_{n,p} >= t n^3) <= e^{-C(epsilon,p,t)n^2}.' The Lean mirrors the literal 'for any n' by quantifying over every n >= 1, but this all-n exponential bound is refuted in the file (refute_claim_3) by a small-n example. The theorem is an asymptotic consequence of the large deviation principle and should be stated with a sufficiently-large-n/limit qualifier.",
+     "readback": "First, for every p in (0,1) and every t >= 0, the triangle upper-tail log-probability normalized by n^2 tends to minus phiExt p t, where phiExt is phi for t < 1/6 and infinity above. Second, for every p in (0,1) and t in (p^3/6,1/6), the set of quotient minimizers is nonempty and compact, and for every epsilon > 0 there is C > 0 such that for every n >= 1 with positive conditioning probability the conditional probability of being at cut-metric distance at least epsilon from the minimizer set, given at least t n^3 triangles, is at most exp(-C n^2).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150864,7 +152471,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2945.claim_4": {
    "id": "A2945.claim_4",
@@ -150874,11 +152482,33 @@
    "label": "Proposition 4.2",
    "original": "For each fixed $p\\in (0,1)$, the following hold: (i) The function $\\phi(p,t)$ is continuous in $t$ in the interval $[0,1/6)$. (ii) As a function of $t$, $\\phi(p,t) = 0$ in the interval $[0, p^3/6]$ and strictly increasing in $(p^3/6, 1/6)$. Moreover, for $p^3/6 < t < s < 1/6$, $\\phi(p,t) < (t/s)^{1/3} \\phi(p,s)$. (iii) For $t\\in (p^3/6, 1/6)$, $\\phi(p,t) = \\inf\\{I_p(f) : f\\in \\mathcal{W},\\; T(f) = t\\}$. Moreover, if $\\{f_n\\}_{n\\ge 1}$ is a sequence in $\\mathcal{W}$ such that $T(f_n)\\ge t$ for all $n$ and $I_p(f_n)\\to \\phi(p,t)$, then $T(f_n)\\to t$. In particular, the elements of $\\widetilde{F}_{p,t}^*$ all satisfy $T(f)=t$.",
    "plain": "对任意固定 $p\\in(0,1)$：(i) $\\phi(p,t)$ 在 $[0,1/6)$ 上关于 $t$ 连续；(ii) $\\phi(p,t)$ 在 $[0,p^3/6]$ 上恒为 $0$，在 $(p^3/6,1/6)$ 上严格递增，且对 $p^3/6<t<s<1/6$ 有 $\\phi(p,t) < (t/s)^{1/3}\\phi(p,s)$；(iii) 对 $t\\in(p^3/6,1/6)$ 有 $\\phi(p,t)=\\inf\\{I_p(f):f\\in\\mathcal{W}, T(f)=t\\}$，若序列 $f_n\\in\\mathcal{W}$ 满足 $T(f_n)\\ge t$ 且 $I_p(f_n)\\to\\phi(p,t)$ 则 $T(f_n)\\to t$，特别地 $\\widetilde{F}_{p,t}^*$ 中所有元素均满足 $T(\\widetilde{f})=t$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2945,
+     "verdict": "ok",
+     "note": "Paper: 'The function phi(p,t) is continuous in t in the interval [0,1/6)... phi(p,t)=0 in [0,p^3/6] and strictly increasing in (p^3/6,1/6)... for p^3/6 < t < s < 1/6, phi(p,t) < (t/s)^{1/3} phi(p,s)...' The Lean proposition includes all three parts with the printed strict inequalities and exact representation, and the sequence/minimizer conclusion matches the printed 'T(f_n) -> t' and 'elements of WF* all satisfy T(f)=t'.",
+     "readback": "For every p in (0,1), phi p is continuous on [0,1/6), equals 0 on [0,p^3/6], is strictly increasing on (p^3/6,1/6), satisfies the strict cubic interpolation inequality phi p t < (t/s)^{1/3} phi p s for p^3/6 < t < s < 1/6, and for t in (p^3/6,1/6) can be represented as the infimum over graphons with triangle density exactly t; moreover, if a sequence has triangle density at least t and entropies tending to phi p t, then its triangle densities tend to t, and every quotient minimizer has triangle density t.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2945",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -150892,7 +152522,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2945.claim_5": {
    "id": "A2945.claim_5",
@@ -150902,11 +152533,33 @@
    "label": "Theorem 4.5",
    "original": "There exists $p_0 > 0$ such that if $p\\le p_0$, then there exists $p^3/6 < t' < t'' < 1/6$ such that the variational problem (4.4) is solved by the constant function $c_t \\equiv (6t)^{1/3}$ when $t\\in (p^3/6, t')\\cup (t'', 1/6)$, but there is a non-empty subset of $(t', t'')$ where all optimizers are non-constant.",
    "plain": "存在 $p_0 > 0$，使得对一切 $p\\in(0,1)$ 且 $p\\le p_0$，存在 $p^3/6 < t' < t'' < 1/6$，满足当 $t\\in(p^3/6,t')\\cup(t'',1/6)$ 时常函数 $c_t\\equiv (6t)^{1/3}$ 是变分问题 (4.4) 的极小化子，而在 $(t',t'')$ 中存在非空子集，其上变分问题 (4.4) 的所有极小化子都不是（几乎处处）常函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2945,
+     "verdict": "ok",
+     "note": "Paper: 'There exists p0 > 0 such that if p <= p0, then there exists p^3/6 < t' < t'' < 1/6 such that the variational problem ... is solved by the constant function c_t ... when t in (p^3/6,t') union (t'',1/6), but there is a non-empty subset of (t',t'') where all optimizers are non-constant.' The Lean statement matches this, including the nonconstant conclusion for all minimizers on a nonempty subset and the quotient/minimizer definition.",
+     "readback": "There exists p0 > 0 such that for every p with 0 < p < 1 and p <= p0, there are p^3/6 < t' < t'' < 1/6 for which the constant graphon c_t is a minimizer for every t in (p^3/6,t') union (t'',1/6), while on some nonempty subset of (t',t'') every minimizer is nonconstant almost everywhere.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2945",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -150920,7 +152573,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_1": {
    "id": "A2950.claim_1",
@@ -150930,8 +152584,17 @@
    "label": "Main Theorem (Title / Section 1)",
    "original": "The chromatic number of the plane is at least 5. We present a family of finite unit-distance graphs in the plane that are not 4-colourable, thereby improving the lower bound of the Hadwiger-Nelson problem.",
    "plain": "平面的单位距离图色数至少为 5：不存在用 4 种颜色对二维欧几里得平面 ℝ² 的所有点进行着色且使任意距离恰好为 1 的两点不同色的方案。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150948,7 +152611,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_2": {
    "id": "A2950.claim_2",
@@ -150958,8 +152622,17 @@
    "label": "Section 2 (4-colourings of H)",
    "original": "Figure 1 shows the four essentially distinct (i.e., up to rotation, reflection and colour transposition) colourings of H with at most four colours. The top two colourings possess, and the bottom two lack, a triple of vertices all the same colour.",
    "plain": "由边长为 1 的正六边形的中心与 6 个顶点构成的 7 顶点单位距离图 H，在平面等距对称（旋转、反射）与颜色置换意义下恰好有 4 种本质不同的至多 4 色正常着色，其中 2 种含同色三元组、2 种不含同色三元组。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -150976,7 +152649,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_3": {
    "id": "A2950.claim_3",
@@ -150986,8 +152660,17 @@
    "label": "Section 3.2 (6 triple-free 4-colourings of J)",
    "original": "Figure 3 shows six essentially distinct such colourings up to rotation, reflection, colour transposition and the colours of the vertices coloured black in Figure 3 (which will not concern us hereafter).",
    "plain": "由 13 个 H 拷贝构成的 31 顶点单位距离图 J，在忽略距原点距离大于 2 的 12 个黑色顶点颜色、并模去 J 的等距对称与颜色置换后，恰好有 6 种本质不同的正常 4-着色使得 J 中全部 13 个 H 拷贝均不含同色三元组。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151004,7 +152687,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_4": {
    "id": "A2950.claim_4",
@@ -151014,8 +152698,17 @@
    "label": "Section 3.2 (Linking-vertex trichotomy of J)",
    "original": "The aspect of the colourings in Figure 3 that will be our focus below is that they feature only three essentially distinct colourings of the vertices at distance 2 from the centre, which we shall hereafter term the linking vertices. Either (a) the linking vertices are all the same colour as the centre (left-hand cases in Figure 3), or (b) four consecutive ones (when enumerated going clockwise around the centre) are the same colour as the centre and the other two are a second colour (middle cases), or (c) two opposite ones are the same colour as the centre and all the other four are a second colour (right-hand cases).",
    "plain": "在 J 的任意使全部 13 个 H 拷贝无同色三元组的正常 4-着色中，距中心距离为 2 的 6 个连接顶点的着色必属于以下三种情形之一，且三种情形均可实现：(a) 全部与中心同色；(b) 沿圆周连续 4 个与中心同色、其余 2 个同为另一色；(c) 相对的 2 个与中心同色、其余 4 个同为另一色。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151032,7 +152725,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_5": {
    "id": "A2950.claim_5",
@@ -151042,8 +152736,17 @@
    "label": "Section 3.3 (Linking diagonals of K)",
    "original": "We now construct K as the union of J with a copy of J rotated clockwise around the origin by 2 arcsin(1/4). This rotation causes corresponding linking vertices to lie at distance 1 from each other; see Figure 4. We now note that, in any 4-colouring of K in which none of the 26 copies of H contains a monochromatic triple, both copies of J must have their linking vertices coloured according to option (c) above. This is of interest because in option (c) each of the three linking diagonals of J is monochromatic. Thus, in all 4-colourings of K where no copy of H contains a monochromatic triple, all six linking diagonals are monochromatic.",
    "plain": "将 J 与绕原点顺时针旋转 2 arcsin(1/4) 所得拷贝取并得到 61 顶点图 K；在 K 的任意使全部 26 个 H 拷贝均无同色三元组的正常 4-着色中，两个 J 拷贝的连接顶点都必须满足情形 (c)，从而全部 6 条连接对角线都是同色的。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151060,7 +152763,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_6": {
    "id": "A2950.claim_6",
@@ -151070,8 +152774,17 @@
    "label": "Section 3.4 (Forced monochromatic triple in L)",
    "original": "Finally, we construct L as the union of K with a copy of K rotated around A by 2 arcsin(1/8). This rotation causes the counterpart of B (denoted B') to lie at distance 1 from B ... The property noted above for K guarantees that in no 4-colouring of L do all of its 52 constituent copies of H lack a monochromatic triple.",
    "plain": "将 K 与绕点 A=(-2,0) 旋转 2 arcsin(1/8) 所得拷贝取并得到 121 顶点图 L（注：按原文顺/逆时针旋转所得两个 L 彼此镜面对称，结论一致）；不存在使 L 中全部 52 个 H 拷贝均不含同色三元组的正常 4-着色。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151088,7 +152801,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_7": {
    "id": "A2950.claim_7",
@@ -151098,8 +152812,17 @@
    "label": "Section 4.1 (Graphs T and U)",
    "original": "we begin by noting two attractive features of the 9-vertex unit-distance graph T that is obtained by adding two particular vertices to a spindle (see Figure 6, left). These vertices, P and Q: 1. form an equilateral triangle with the tip X of the spindle 2. lie on (the extension of) the line forming the base YZ of the spindle. We can thus construct a 15-vertex unit-distance graph U (Figure 6, right) that contains three spindles and possesses rotational and reflectional triangular symmetry.",
    "plain": "存在 9 顶点单位距离图 T，由一个 Moser 纺锤加两点 P, Q 得到，使得 P, Q 与纺锤尖端 X 构成等边三角形且 P, Q 位于底边 YZ 所在直线上（并与纺锤相应顶点保持单位距离）；进而存在 15 顶点单位距离图 U，包含 3 个不同尖端的 Moser 纺锤，并在绕某中心旋转 2π/3 及某一轴反射下均保持不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151116,7 +152839,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_8": {
    "id": "A2950.claim_8",
@@ -151126,8 +152850,17 @@
    "label": "Section 4.2 (No mono triple in central H of M)",
    "original": "The angles of the edges relative to the vector (1,0) are i arcsin(sqrt(3)/2) + j arcsin(1/sqrt(12)), i in 0..5, j in -2..2. Let W be the 301-vertex graph consisting of all points at distance <= sqrt(3) from the origin that are the sum of two edges of V (interpreted as vectors). The 1345-vertex graph shown in Figure 8 is the union of W with six translates of it in which the origin is mapped to a vertex of H. Our program did not find any 4-colouring of this latter graph in which the central H contains a monochromatic triple, so it can serve as our M.",
    "plain": "由 30 条单位向量构成图 V（注：原文公式末尾多了一个多余的右花括号，不影响含义），取两条 V 中向量之和且距原点距离 ≤ √3 的全体点得 301 顶点图 W，再将 W 与平移至 H 外圈 6 顶点的 6 个拷贝取并得 1345 顶点图 M；不存在 M 的正常 4-着色使其中心 H 含有同色三元组。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151144,7 +152877,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_9": {
    "id": "A2950.claim_9",
@@ -151154,8 +152888,17 @@
    "label": "Section 4.2 (Non-4-colourability of N)",
    "original": "We can, in other words, create a non-4-colourable unit-distance graph N as the union of 52 copies of M, translated and rotated so that each instance of H in L coincides with the central H of a copy of M.",
    "plain": "将 52 个 M 拷贝经刚体变换分别对齐到 L 中的 52 个 H 拷贝上取并得到单位距离图 N，该图 N 不存在正常 4-着色。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151172,7 +152915,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2950.claim_10": {
    "id": "A2950.claim_10",
@@ -151182,12 +152926,22 @@
    "label": "Section 5.1 (5-chromatic 1581-vertex graph G)",
    "original": "our current record being the 1581-vertex graph G ... [Steps 1-7 defining S, S_a, S_b, Y, Y_a, Y_b, G] ... Happily, G has turned out to be within the reach of standard SAT solvers, with which others have now confirmed its chromatic number to be 5 without the need to resort to using custom code or checking weaker properties of subgraphs.",
    "plain": "按第 5.1 节步骤 1–7 由显式 39 点集合 S 经 D_6 对称闭包 S_a、逆时针旋转 2 arcsin(1/4) 得 S_b、删去 (±1/3,0) 得 Y、再绕 (-2,0) 逆时针分别旋转 π/2 ± arcsin(1/8) 取并构成的 1581 顶点单位距离图 G，其色数恰好为 5（不可 4-着色且可 5-着色）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2950,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Section 4.2 (Unshown 97-vertex graph with 78 spindles)）；这条本身也有问题：The paper says, e.g., \"our current record being the 1581-vertex graph G\" and the figure caption reads \"The 1581-vertex, non-4-colourable unit-distance graph G\". The Lean claim captures non-4-colourability and 5-colourability but omits the printed vertex-count assertion Nat.card G_set = 1581, so it i",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "经 Python/CaDiCaL 与 Glucose4 数值验证，G 确为 1581 顶点 7877 边、存在 5-着色且不存在 4-着色（反例已排除）；但直接证明核心子图 Y（791 顶点）强制 (-2,0) 与 (2,0) 同色在现代 CDCL 求解器中需约 59.6 万次冲突（S_a 子图亦需数万次冲突），由此产生的纯内核 RUP 证明远超 2 MiB 文件大小与禁止 native_decide 的验证限制，而本文主定理（claim_1）已通过无任何外部公理的完整内核证明经由 M 与 N（claim_8、claim_9）直接证毕。"
+   "open": "经 Python/CaDiCaL 与 Glucose4 数值验证，G 确为 1581 顶点 7877 边、存在 5-着色且不存在 4-着色（反例已排除）；但直接证明核心子图 Y（791 顶点）强制 (-2,0) 与 (2,0) 同色在现代 CDCL 求解器中需约 59.6 万次冲突（S_a 子图亦需数万次冲突），由此产生的纯内核 RUP 证明远超 2 MiB 文件大小与禁止 native_decide 的验证限制，而本文主定理（claim_1）已通过无任何外部公理的完整内核证明经由 M 与 N（claim_8、claim_9）直接证毕。",
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_1": {
    "id": "A2948.claim_1",
@@ -151197,8 +152951,17 @@
    "label": "Lemma 4.1",
    "original": "If $(G',S')$ is a $(K,R)$-subgroup of $(G,S)$, and $(G'',S'')$ is a $(K',R')$-subgroup of $(G',S')$, then $(G'',S'')$ is a $(KK'(K+RK'+1), RR')$-subgroup of $(G,S)$.",
    "plain": "照原文印刷版写：按定义 1.3，对任意正实数 K, R, K', R' > 0 及有限生成群 (G, S)，若 (G', S') 是 (G, S) 的 (K, R)-子群且 (G'', S'') 是 (G', S') 的 (K', R')-子群，则 (G'', S'') 是 (G, S) 的 (K K'(K + R K' + 1), R R')-子群。印刷版遗漏了 K, K' ≥ 1 的条件：当 K' < 1 时 K K'(K + R K' + 1) 可严格小于 1，取 G = ℤ/2ℤ、S = {1}、G' = G'' = {0}、S' = S'' = {0}、K = R = 1、K' = R' = 1/10，则 K'' = 0.21 < 1，B_S(1.21) = G ⊄ {0} = B_S(0.21) · B_{S''}(0.21)，从而反证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "problem",
+     "note": "The printed lemma says: 'If (G',S') is a (K,R)-subgroup of (G,S), and (G'',S'') is a (K',R')-subgroup of (G',S'), then ... (KK'(K+RK'+1), RR')-subgroup.' The Lean statement quantifies over all positive real K,K',R,R'. That literal version is false: taking G=Z/2Z, S={e}, S'=S''={1}, K=R=1 and K'=R'=1/10 satisfies the hypotheses but violates the conclusion. The proof implicitly needs K,K'≥1 (or a modified constant); the missing lower-bound hypotheses are the issue.",
+     "readback": "For every group G with a symmetric generating finset S, if S' is a symmetric finset giving a (K,R)-subgroup of S and S'' is a symmetric finset giving a (K',R')-subgroup of S', then S'' gives a (K*K'*(K+R*K'+1), R*R')-subgroup of S.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151215,7 +152978,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_2": {
    "id": "A2948.claim_2",
@@ -151225,11 +152989,33 @@
    "label": "Lemma 4.2",
    "original": "Let $d \\geq 1$, $0 < \\kappa < 1$, and $R_0 \\geq 100^{1/\\kappa}$, and let $(G,S)$ be a $(R_0,d)$-growth group. Then there exists a $(R_0^\\kappa, R_0^\\kappa)$-subgroup $(G',S')$ of $G$ with $|S'| \\ll O(1)^{d/\\kappa}$. In particular (by Remark \\ref{growth}) $(G',S')$ is a $(R_0^{1-\\kappa}, d/(1-\\kappa))$-growth group. Furthermore we have $G = G' \\cdot B_S(R_0^\\kappa)$.",
    "plain": "存在绝对常数 C > 0，使得对任意 d ≥ 1、0 < κ < 1、R_0 ≥ 100^{1/κ} 及任意 (R_0, d)-增长群 (G, S)，均存在 (G, S) 的 (R_0^κ, R_0^κ)-子群 (G', S') 满足 |S'| ≤ C^{d/κ}，(G', S') 是 (R_0^{1-κ}, d/(1-κ))-增长群，且 G = G' · B_S(R_0^κ)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "ok",
+     "note": "The printed result says: 'Let d ≥ 1, 0 < κ < 1, and R0 ≥ 100^{1/κ} ... Then there exists a (R0^κ, R0^κ)-subgroup (G',S') ... with |S'| ≪ O(1)^{d/κ} ... Furthermore we have G = G' · B_S(R0^κ).' The Lean formalization matches these hypotheses, the cardinality bound, the inherited growth bound, and the decomposition.",
+     "readback": "There is an absolute positive constant C such that for every d≥1, 0<κ<1, R0≥100^(1/κ), and every (R0,d)-growth group (G,S), one can find a symmetric finset S' which is a (R0^κ,R0^κ)-subgroup of S, has size at most C^(d/κ), has (R0^(1-κ), d/(1-κ))-growth, and satisfies G=closure(S')·B_S(R0^κ).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -151243,7 +153029,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_3": {
    "id": "A2948.claim_3",
@@ -151253,8 +153040,17 @@
    "label": "Lemma 4.7",
    "original": "Let $d \\geq 1$, $0 < \\kappa < 1$, and $R_0 \\geq C d^{C/\\kappa}$ for some sufficiently large absolute constant $C$, and let $(G,S)$ be a $(R_0,d)$-growth group. Then there exists a set of generators $S'$ of $[G,G]$, each of the form $g[e,e']g^{-1}$ for some $e,e' \\in S$ and $g \\in B_S(\\frac{1}{2} R_0^\\kappa - 4)$. In particular, $([G,G],S')$ is a $(\\infty,R_0^\\kappa)$-subgroup of $(G,S)$, and thus (by Remark \\ref{growth}) $([G,G],S')$ is a $(R_0^{1-\\kappa}, d/(1-\\kappa))$-growth group.",
    "plain": "照原文印刷版写：存在绝对常数 C，使得对任意 d ≥ 1、0 < κ < 1、R_0 ≥ C d^{C/κ} 及任意 (R_0, d)-增长群 (G, S)，换位子群 [G, G] 均存在对称有限生成集 S'，其元素皆形如 g[e, e']g^{-1}（其中 e, e' ∈ S，g ∈ B_S(R_0^κ/2 - 4)），且 ([G, G], S') 是 (G, S) 的 (∞, R_0^κ)-子群和 (R_0^{1-κ}, d/(1-κ))-增长群。印刷版在假设 R_0 ≥ C d^{C/κ} 中漏掉括号（原意应为 (Cd)^{C/κ}）：当 d = 1 时 C · 1^{C/κ} = C 与 κ 无关，对任意 C 取 R_0 = max(C, 100)、κ = (ln 9)/(ln R_0) ∈ (0, 1) 得 R_0^κ/2 - 4 = 1/2 > 0 与 B_S(1/2) = {1}；取 64 阶群 G = (ℤ/2ℤ)^4 ⋊ ℤ/4ℤ（满足 |B_S(R_0)| ≤ 64 ≤ R_0^1），其换位子群 [G, G] 阶为 8，而 {[e, e'] : e, e' ∈ S} 仅生成 4 阶子群，从而反证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "problem",
+     "note": "The printed lemma says: 'Let d ≥ 1, 0 < κ < 1, and R0 ≥ C d^{C/κ} for some sufficiently large absolute constant C ... each of the form g[e,e']g^{-1} ... g ∈ B_S(1/2 R0^κ - 4).' The Lean does not impose C>0 or 'sufficiently large' as a threshold, and the displayed lower bound is too weak to ensure the conjugation radius is even non-negative. Indeed for d=1 one may choose R0^κ=9, making the radius 1/2 while the hypotheses hold, and the formal claim is refutable.",
+     "readback": "There is a constant C such that for all d≥1, 0<κ<1, and R0 satisfying C*d^(C/κ)≤R0, every (R0,d)-growth group (G,S) has a symmetric generating set S' for the commutator group [G,G]; each element of S' is of the form g[e,e']g^{-1} with e,e'∈S and g∈B_S(1/2 R0^κ - 4); moreover S' is contained in B_S(R0^κ) and S' itself has (R0^(1-κ), d/(1-κ))-growth.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151271,7 +153067,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_4": {
    "id": "A2948.claim_4",
@@ -151281,11 +153078,33 @@
    "label": "Lemma 4.8",
    "original": "Let $d \\geq 1$, $I \\geq 1$. Let $G = (G,S)$ be a finitely generated group, and let $G'$ be a finite index subgroup of $G$ with index $|G:G'| \\leq I$. Then there exists a set $S' \\subset B_S(2I+1)$ of generators of $G'$ such that $(G',S')$ is a $(2I+1,2I+1)$-subgroup of $G$.",
    "plain": "对任意 d ≥ 1、I ≥ 1、有限生成群 (G, S) 以及 G 的有限指标子群 G'（满足 [G : G'] ≤ I），存在 G' 的对称有限生成集 S' ⊆ B_S(2I + 1) 使得 (G', S') 是 (G, S) 的 (2I + 1, 2I + 1)-子群。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "ok",
+     "note": "The printed lemma says: 'Let d ≥ 1, I ≥ 1. Let G=(G,S) ... finite index subgroup of G with index |G:G'| ≤ I. Then there exists a set S' ⊂ B_S(2I+1) of generators of G' such that (G',S') is a (2I+1,2I+1)-subgroup of G.' The Lean includes the same hypotheses, including the unused d, and the same conclusion.",
+     "readback": "For all d≥1 and I≥1, if (G,S) is a symmetric finitely generated group and G'≤G is finite index with real index at most I, then there is a symmetric finset S' generating G', contained in B_S(2I+1), such that S' gives a (2I+1,2I+1)-subgroup of S.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -151299,7 +153118,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_5": {
    "id": "A2948.claim_5",
@@ -151309,11 +153129,33 @@
    "label": "Lemma 5.1",
    "original": "Suppose that $(G,S)$ is a $(R,d)$-growth group for some $0 < d < 1$ and $R > 1$. Then $G = B_S(R)$ and so $G$ is finite with $|G| \\leq R^d$.",
    "plain": "若 (G, S) 是 0 < d < 1 且 R > 1 的 (R, d)-增长群，则 G = B_S(R)，从而 G 有限且 |G| ≤ R^d。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "ok",
+     "note": "The printed lemma says: 'Suppose that (G,S) is a (R,d)-growth group for some 0 < d < 1 and R > 1. Then G = B_S(R) and so G is finite with |G| ≤ R^d.' The Lean's ∀g∈G, g∈wordBall S R and the constructed Fintype/cardinality bound express exactly that.",
+     "readback": "If R>1 and 0<d<1, then any (R,d)-growth group (G,S) satisfies G=B_S(R); hence G is finite and |G|≤R^d.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -151327,7 +153169,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_6": {
    "id": "A2948.claim_6",
@@ -151337,11 +153180,33 @@
    "label": "Lemma 7.2",
    "original": "Let $f: G \\to \\mathbf{R}$, $x \\in G$, and $r \\geq 1$. Let $f_{B(x,r)} := \\frac{1}{|B(x,r)|} \\int_{B(x,r)} f$ be the average value of $f$ on $B(x,r)$. Then $\\| f - f_{B(x,r)} \\|_{\\ell^2(B(x,r))} \\leq 2r \\frac{|B_S(2r)|}{|B_S(r)|} \\| \\nabla f \\|_{\\ell^2(B(x,3r))}$.",
    "plain": "对任意有限生成群 (G, S)、函数 f : G → ℝ、x ∈ G 及 r ≥ 1，记 f_{B(x,r)} 为 f 在左平移球 B(x, r) = x · B_S(r) 上的平均值，则 ‖f - f_{B(x,r)}‖_{ℓ^2(B(x,r))} ≤ 2r (|B_S(2r)| / |B_S(r)|) ‖∇f‖_{ℓ^2(B(x,3r))}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "ok",
+     "note": "The printed lemma says: '|| f - f_{B(x,r)} ||_{ℓ²(B(x,r))} ≤ 2r |B_S(2r)|/|B_S(r)| ||∇f||_{ℓ²(B(x,3r))}.' The Lean definitions of ballAt, avgOn, l2Norm, and gradNorm match this; r≥1 and IsSymmetricGenSet S avoid empty-denominator pitfalls.",
+     "readback": "For a symmetric generating finset S, every real-valued function f, center x, and radius r≥1 satisfies the discrete Poincaré inequality on the ball B(x,r), with the factor 2r |B_S(2r)|/|B_S(r)| and gradient energy over B(x,3r).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -151355,7 +153220,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_7": {
    "id": "A2948.claim_7",
@@ -151365,11 +153231,33 @@
    "label": "Lemma 7.3",
    "original": "Let $f: G \\to \\mathbf{R}$ be $\\varepsilon$-harmonic Lipschitz, and let $B(x,r)$ be a ball for some $r \\geq 1$. Then $\\| \\nabla f \\|_{\\ell^2(B(x,r))} \\ll |S|^{O(1)} (\\frac{1}{r} \\|f\\|_{\\ell^2(B(x,2r))} + \\varepsilon r |B_S(2r)|^{1/2})$.",
    "plain": "存在绝对常数 C > 0、α > 0，使得对任意有限生成群 (G, S)、ε > 0、ε-调和 Lipschitz 函数 f : G → ℝ、x ∈ G 及 r ≥ 1，均有 ‖∇f‖_{ℓ^2(B(x,r))} ≤ C |S|^α (r^{-1} ‖f‖_{ℓ^2(B(x,2r))} + ε r |B_S(2r)|^{1/2})。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "ok",
+     "note": "The printed lemma says: '||∇f||_{ℓ²(B(x,r))} ≪ |S|^{O(1)} ( (1/r)||f||_{ℓ²(B(x,2r))} + eps r |B_S(2r)|^{1/2} ).' The Lean introduces an explicit C and α and uses IsEpsHarmonicLip exactly for the hypothesis.",
+     "readback": "There exist positive constants C and α such that for any symmetric generating S, eps>0, eps-harmonic Lipschitz f, center x, and r≥1, the ℓ² norm of the gradient over B(x,r) is bounded by C|S|^α times (r^{-1}||f||_{ℓ²(B(x,2r))} + eps r |B_S(2r)|^{1/2}).",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -151383,7 +153271,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_8": {
    "id": "A2948.claim_8",
@@ -151393,11 +153282,33 @@
    "label": "Proposition 12.1",
    "original": "Let $R_0, d \\geq 1$ be such that $R_0 \\geq C^d$ for some sufficiently large absolute constant $C$. Suppose we have a short exact sequence $0 \\to H \\to G \\to A$ of groups, where $A$ is cyclic. Suppose also that $G = (G,S)$ is a $(R_0,d)$-growth group with $S = S_H \\cup \\{e,e^{-1}\\}$, where $S_H \\subset H$ generates $H$, and the projection $e$ of $S$ to $A$ generates $A$. Then there exists a symmetric set $\\tilde S \\subset B_S(R_0^{1/10}) \\cap H$ generating $H$ such that $\\| T^n h \\|_{\\tilde S} \\ll \\exp( |n| / R_0^{0.01} ) \\| h \\|_{\\tilde S}$ for all $n \\in \\mathbf{Z}$ and $h \\in H$, where $T: H \\to H$ is the conjugation map $Th := ehe^{-1}$.",
    "plain": "存在绝对常数 C, C_1 > 0，使得对任意 R_0, d ≥ 1（满足 R_0 ≥ C^d）、正规子群 H ⊴ G、循环商群 G/H（由 eH 生成）、(R_0, d)-增长群 (G, S)（其中 S = S_H ∪ {e, e^{-1}} 且对称有限集 S_H 生成 H），存在对称有限生成集 S̃ ⊆ B_S(R_0^{1/10}) ∩ H 生成 H，满足对所有 n ∈ ℤ 与 h ∈ H 有 ‖e^n h e^{-n}‖_{S̃} ≤ C_1 exp(|n| / R_0^{0.01}) ‖h‖_{S̃}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "ok",
+     "note": "The printed proposition says: 'there exists a symmetric set \\tilde S ⊂ B_S(R_0^{1/10}) ∩ H generating H such that ||T^n h||_{\\tilde S} ≪ exp(|n|/R_0^{0.01}) ||h||_{\\tilde S}.' The Lean uses R0^(1/100), the same exponent, and encodes the cyclic quotient by zpowers of mk e = top.",
+     "readback": "There are positive constants C,C1 such that whenever R0,d≥1 and C^d≤R0, H◁G, S=S_H∪{e,e^{-1}} is a symmetric generating finset with S_H generating H, the coset eH generates G/H, and (G,S) has (R0,d)-growth, then H has a symmetric generating finset S_tilde inside B_S(R0^{1/10}) and word length under conjugation by e^n grows at most exponentially with rate |n|/R0^{1/100}.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -151411,7 +153322,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_9": {
    "id": "A2948.claim_9",
@@ -151421,11 +153333,33 @@
    "label": "Lemma 15.4",
    "original": "If a group $G$ has a subgroup $G'$ of index at most $I$ which contains a polycyclic normal subgroup of index at most $J$, then $G$ has a polycyclic normal subgroup of index at most $(I\\cdot J)!$.",
    "plain": "若群 G 存在有限指标子群 G' 满足 [G : G'] ≤ I，且 G' 含有有限指标多循环正规子群 G'' 满足 [G' : G''] ≤ J，则 G 存在有限指标多循环正规子群 H 满足 [G : H] ≤ (I · J)!。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "ok",
+     "note": "The printed lemma says: 'If a group G has a subgroup G' of index at most I which contains a polycyclic normal subgroup of index at most J, then G has a polycyclic normal subgroup of index at most (I·J)!.' The Lean expresses normality inside G', finite indices, IsPolycyclic, and the factorial bound correctly.",
+     "readback": "If G has a subgroup G' of index at most I, and G' contains a normal polycyclic subgroup G'' of index at most J, then G has a normal polycyclic subgroup of index at most (I*J)!.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:51:44Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -151439,7 +153373,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T06:51:44Z"
   },
   "A2948.claim_10": {
    "id": "A2948.claim_10",
@@ -151449,8 +153384,17 @@
    "label": "Lemma 15.8",
    "original": "Let $G = (G,S,+)$ be a finitely generated abelian group with $D$ generators $S = \\{ \\pm e_1, \\ldots, \\pm e_D \\}$, and let $F: \\mathbf{R}^+ \\to \\mathbf{R}^+$ be an arbitrary function. Then there exists an integer $1 \\leq M \\ll_{F,D} 1$ and a $(M,1)$-subgroup $(G',S')$ of $G$ with $S' = \\{ \\pm f_1, \\ldots, \\pm f_{D'} \\}$ for some $1 \\leq D' \\leq D$, such that $(G',S')$ is $F(M)$-torsion-free.",
    "plain": "照原文印刷版写：存在仅依赖 F 与 D 的上界 C(F, D)，使得对任意正函数 F : ℝ⁺ → ℝ⁺、任意 D ≥ 1 及任意由 S = {±e_1, …, ±e_D} 生成的交换群 G，存在整数 1 ≤ M ≤ C(F, D)、1 ≤ D' ≤ D 及 (M, 1)-子群 (G', S')（S' = {±f_1, …, ±f_{D'}}）使其为 F(M)-无挠。印刷版遗漏了有限交换群须允许 D' = 0（平凡子群）的情形：取 G = ℤ/2ℤ、D = 1、e_1 = 1、F ≡ 2，则必有 D' = 1，但对任意 f_1 ∈ ℤ/2ℤ 均有 1 · f_1 = (-1) · f_1，故不存在 2-无挠的 1 生成元子群，从而反证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2948,
+     "verdict": "problem",
+     "note": "The printed lemma says: 'there exists an integer 1≤M ≪_{F,D}1 and a (M,1)-subgroup (G',S') ... with S'={±f_1,...,±f_{D'}} for some 1≤D'≤D, such that (G',S') is F(M)-torsion-free.' The Lean keeps 1≤D', but this makes the statement false for finite groups such as Z/2Z with F≡2: no nonempty symmetric generating set can be F(M)-torsion-free there. The intended quantitative torsion-free lemma must allow the trivial subgroup (D'=0) or assume positive rank, so the formal claim is problematic.",
+     "readback": "There is a function C such that for every positive function F and every D≥1, if a finitely generated abelian group G is generated by symAddGen e, then one can find M≥1 with M≤C(F,D), a dimension D' with 1≤D'≤D, and generators f of a symmetric subgroup symAddGen f such that symAddGen f is an (M,1)-subgroup of symAddGen e and is F(M)-torsion-free in the sense that l1-norm bounded integer coefficient sums are unique.",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151467,7 +153411,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2953.claim_1": {
    "id": "A2953.claim_1",
@@ -151477,8 +153422,17 @@
    "label": "Lemma 3 (first inequality)",
    "original": "For any positive integers a ≥ b ≥ 1, it holds that C(a,3)+C(b,3) ≤ C(a+1,3)+C(b-1,3).",
    "plain": "对自然数 a≥b≥1，choose a 3 + choose b 3 ≤ choose (a+1) 3 + choose (b-1) 3。证明用 Nat.choose_succ_succ' 展开两端：C(a+1,3)-C(a,3)=C(a,2)，C(b,3)-C(b-1,3)=C(b-1,2)，再由 a≥b-1 得 C(a,2)≥C(b-1,2)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2953,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1、Theorem 2、Lemma 2）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151495,7 +153449,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2953.claim_2": {
    "id": "A2953.claim_2",
@@ -151505,8 +153460,17 @@
    "label": "Lemma 3 (consequence)",
    "original": "Consequently, for any positive integers a,b and any positive integer c with max(a,b) ≤ c ≤ a+b, it holds that C(a,3)+C(b,3) ≤ C(c,3)+C(a+b-c,3).",
    "plain": "对正自然数 a,b,c 且 max(a,b)≤c≤a+b，choose a 3 + choose b 3 ≤ choose c 3 + choose (a+b-c) 3。证明把 b 单位的「质量」逐步从较小者移到较大者（每次移动不减和，由第一条保证），迭代 k=c−max(a,b) 步到达 (c, a+b−c)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2953,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1、Theorem 2、Lemma 2）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -151523,7 +153487,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2953.claim_3": {
    "id": "A2953.claim_3",
@@ -151533,12 +153498,22 @@
    "label": "Theorem 1 / Gan-Loh-Sudakov Conjecture (max triangles by max degree)",
    "original": "For any positive integers n,d ≥ 1, any graph on n vertices with maximum degree d has at most q·C(d+1,3)+C(r,3) triangles, where n = q(d+1)+r, 0 ≤ r ≤ d.",
    "plain": "n 顶点、最大度 d 的图，三角形数（写成 G.cliqueFinset 3 的基数）≤ (n/(d+1))·C(d+1,3) + C(n%(d+1),3)。这是论文主定理，也是 Gan–Loh–Sudakov 猜想。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2953,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1、Theorem 2、Lemma 2）",
+     "readback": "",
+     "at": "2026-12-13T06:51:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明卡在 Lemma 2 的组合恒等式 6·Σ_v|T_{N[v]}| + |W(G)| = Σ_v d(v)^3：论文把它拆成 9 类诱导子图逐一计数（Figure 1），要在 Lean 中对 4-元组按邻接模式分类并建立两组三重计数双射，需要在有限集上按 u,v,w 的邻接关系做大量分情况讨论。在此基础上还要做 Theorem 1 对 n 的归纳：取 v 使 |T_{N[v]}|≤C(d(v)+1,3)，删去闭邻域后用 Lemma 3 合并两个二项式项，并处理 n−(d(v)+1) 的带余除法与两条分支（d(v)+1≤r 与 d(v)+1>r）。 Lemma 1（Σ_v d(v)^3 与鸽巢）与 Lemma 2 同属这条证明链。本次在内核可查的精细度上未能完成，故标 open：命题为真（论文已证），未找到反例。"
+   "open": "证明卡在 Lemma 2 的组合恒等式 6·Σ_v|T_{N[v]}| + |W(G)| = Σ_v d(v)^3：论文把它拆成 9 类诱导子图逐一计数（Figure 1），要在 Lean 中对 4-元组按邻接模式分类并建立两组三重计数双射，需要在有限集上按 u,v,w 的邻接关系做大量分情况讨论。在此基础上还要做 Theorem 1 对 n 的归纳：取 v 使 |T_{N[v]}|≤C(d(v)+1,3)，删去闭邻域后用 Lemma 3 合并两个二项式项，并处理 n−(d(v)+1) 的带余除法与两条分支（d(v)+1≤r 与 d(v)+1>r）。 Lemma 1（Σ_v d(v)^3 与鸽巢）与 Lemma 2 同属这条证明链。本次在内核可查的精细度上未能完成，故标 open：命题为真（论文已证），未找到反例。",
+   "notified": "2026-12-13T06:51:44Z"
   },
   "A2964.claim_1": {
    "id": "A2964.claim_1",
