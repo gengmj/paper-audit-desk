@@ -187185,7 +187185,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T09:00:29Z"
+   "notified": "2026-12-13T09:00:29Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3126,
+    "at": "2026-12-13T09:46:49Z",
+    "status": "open"
+   }
   },
   "A3054.claim_6": {
    "id": "A3054.claim_6",
@@ -187930,7 +187936,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T09:00:29Z"
+   "notified": "2026-12-13T09:00:29Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3130,
+    "at": "2026-12-13T09:46:18Z",
+    "status": "open"
+   }
   },
   "A3040.claim_1": {
    "id": "A3040.claim_1",
