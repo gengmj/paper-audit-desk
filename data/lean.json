@@ -183203,7 +183203,13 @@
      "harness_confidence": "high"
     }
    },
-   "notified": "2026-12-13T08:37:10Z"
+   "notified": "2026-12-13T08:37:10Z",
+   "appeal": {
+    "user": "tianhao2316-beep",
+    "issue": 3136,
+    "at": "2026-12-13T09:51:18Z",
+    "status": "open"
+   }
   },
   "A3034.claim_35": {
    "id": "A3034.claim_35",

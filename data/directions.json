@@ -5,7 +5,7 @@
   "desc": "差分隐私、优化收敛、泛化界、RL、表达力与对齐",
   "color": "#c2410c",
   "audited": 0,
-  "open": 45,
+  "open": 107,
   "issues": 0,
   "pending": 0
  },
@@ -15,7 +15,7 @@
   "desc": "博弈论、拍卖机制、匹配、在线优化与控制论",
   "color": "#0f766e",
   "audited": 0,
-  "open": 93,
+  "open": 141,
   "issues": 0,
   "pending": 0
  },
@@ -25,7 +25,7 @@
   "desc": "图、设计、拉姆齐与极值组合、排列",
   "color": "#2e7d4f",
   "audited": 20,
-  "open": 588,
+  "open": 627,
   "issues": 1,
   "pending": 1
  },
@@ -35,7 +35,7 @@
   "desc": "素数、多项式、有限域、矩阵与群",
   "color": "#a86b00",
   "audited": 21,
-  "open": 613,
+  "open": 627,
   "issues": 0,
   "pending": 4
  },
@@ -45,7 +45,7 @@
   "desc": "MDS 码、极化码、循环码、量子纠错码与量子算法",
   "color": "#1f6f8b",
   "audited": 25,
-  "open": 263,
+  "open": 307,
   "issues": 1,
   "pending": 5
  },
@@ -55,7 +55,7 @@
   "desc": "差分谱、布尔函数、相关性、互补序列",
   "color": "#b3261e",
   "audited": 15,
-  "open": 113,
+  "open": 123,
   "issues": 3,
   "pending": 4
  },
@@ -65,7 +65,7 @@
   "desc": "算法正确性、数据结构与通信复杂度下界",
   "color": "#6b4fa0",
   "audited": 0,
-  "open": 100,
+  "open": 150,
   "issues": 0,
   "pending": 0
  },
@@ -75,7 +75,7 @@
   "desc": "压缩感知、分析不等式、概率统计与几何",
   "color": "#5f6b64",
   "audited": 30,
-  "open": 643,
+  "open": 668,
   "issues": 0,
   "pending": 5
  }
