@@ -4297,14 +4297,12 @@
   ]
  },
  "1310.0416": {
-  "status": "done",
-  "auditors": [
-   "ZXHYCZX",
-   "ff66ccff"
-  ],
-  "user": "ZXHYCZX",
-  "at": "2026-12-10T10:35:10Z",
-  "leads": [
+  "user": "Zinczinc67",
+  "status": "claimed",
+  "at": "2026-12-13T01:17:09Z",
+  "issue": 2723,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Lemma (lemma-end), lines 318-331",
     "severity": "实质性"
