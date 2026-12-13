@@ -22467,7 +22467,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -22620,7 +22620,11 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   },
   "A2730": {
    "id": "A2730",
@@ -22683,6 +22687,135 @@
     "effort": "high",
     "harness_signal": "AI_AGENT",
     "harness_confidence": "high"
+   },
+   "package": true
+  },
+  "A2729": {
+   "id": "A2729",
+   "paper": "math/0411095",
+   "user": "Zinczinc67",
+   "issue": 2729,
+   "at": "2026-12-13T01:54:04Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "结论为 P(|det M_n| ≥ √(n!) exp(−29 √n ln^{1/2} n)) = 1 − o(1)。含 n→∞ 的 o(1) 极限与 exp/ln 混合的渐近概率；Mathlib 没有把一族有限概率空间上的 P(·)=1−o(1) 渐近命题忠实写成 Prop 并证明所需的框架，行列式集中不等式需从零建立。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "结论 P(det M_n = 0) = o(1) 是 n→∞ 的渐近概率陈述。o(1) 需 filter 极限，且 det M_n=0 的分布是随 n 变化的有限概率空间族；论文结论的核心内容（渐近趋于零）无法在不改写意思的前提下用 Mathlib 现有概率工具表达。"
+    },
+    {
+     "label": "Conjecture 1.3",
+     "why": "这是一个未证明的猜想 P(det M_n = 0) = (1 − o(1)) n 2^{1−n}，论文并未给出证明或反例，无法附 prove_/refute_；且含 o(1) 渐近概率，同样缺乏可忠实表达的框架。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "结论 P(det M_n = 0) ≤ (1 − ε + o(1))^n，ε := .001，含 o(1) 渐近概率与随 n 变化的界；Mathlib 没有表达此类渐近概率上界的机制，且该结果是引用文献 [6] 的深定理。"
+    },
+    {
+     "label": "Theorem 1.5",
+     "why": "结论 P(det M_n = 0) ≤ (1 − ε + o(1))^n，ε := .06191…，ε 定义为超越方程 h(ε)+ε/log₂(16/15)=1 在 (0,1/2) 的唯一解；含熵函数与 o(1) 渐近概率，无法忠实写成可核查的 Lean 命题。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "结论 E(dist(X,W)²)=n−d 及 P(|dist(X,W)−√(n−d)| ≥ t+2) ≤ 4 exp(−t²/16)。dist(X,W) 由正交投影矩阵定义且含 √ 与 exp 的集中不等式；Mathlib 没有该随机距离的期望/尾概率形式化，指数集中需从零建立。"
+    },
+    {
+     "label": "Remarks 2.3",
+     "why": "这是关于可用 Azuma 不等式推出类似集中结果的评注，不是带编号的可证明结论；正文只给出思路，无精确可形式化的命题陈述。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "结论 P(dist(X,W) ≤ 1/(4n)) = O(1/√ln n)，W 由 d 个随机 ±1 向量张成。含大 O 渐近、随机子空间与单个概率的极限；Mathlib 缺少把 O(·) 作用于这类概率命题的框架。"
+    },
+    {
+     "label": "Remark 3.2",
+     "why": "评注：因 W 由随机向量张成可固定 X。属证明技巧说明，不是独立的可证明结论。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "结论 P(dist(X,W) ≤ 1/(4n)) ≤ O(1/√l)，对 l-typical 固定子空间 W。需先形式化 l-typical（单位法向量有 ≥l 个坐标绝对值 ≥1/(2n)）及大 O 渐近概率，Mathlib 均无现成定义。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "why": "Erdős 的 Littlewood–Offord 引理：|a_i|>1 时 P(∑ a_i ε_i ∈ I)=O(1/√k)（I 长度 ≤1）。证明依赖 Sperner 引理与大 O 渐近；Mathlib 没有相应反集中不等式与 O(·) 概率框架。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "why": "结论 P(X_1,…,X_n 线性相关) ≤ n^{o(1)} P(X_1,…,X_n 张成超平面)。含 n^{o(1)} 渐近因子与线性相关/张成超平面的概率；Mathlib 缺少此类渐近概率陈述的表达工具。"
+    },
+    {
+     "label": "Remark 5.2",
+     "why": "评注：可把 n^{o(1)} 改进为 1+o(1)。属可选改进说明，不是独立可证明结论。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "结论「退化非平凡超平面个数 ≤ n^{o(1)}」。需形式化退化超平面（整数法向量非零坐标 ≤ log log n）及 n^{o(1)} 渐近计数，Mathlib 均无相应定义与工具。"
+    },
+    {
+     "label": "Lemma 5.4",
+     "why": "结论 ∑_{V∈Ω_d} P(X_1,…,X_n 张成 V) ≤ n^{−ε+o(1)}，d 为 1/n 的整数倍且 1 ≤ d ≤ (ε−o(1))n。需 Ω_d 的定义与多重 o(1) 渐近概率，无法忠实写成可核查命题。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "结论 P(X ∈ V) ≤ (1/2 + o(1)) P(X^{(1/16)} ∈ V)（V 非退化非平凡超平面）。需形式化加权随机向量 X^{(μ)}（条目取 ±1 与 0 的加权分布）与 o(1) 渐近，且证明依赖 Halász 傅里叶论证，Mathlib 均无现成基础。"
+    },
+    {
+     "label": "Remark 6.3",
+     "why": "评注：可对更小的 μ 得到类似结果。属可选推广说明，不是独立可证明结论。"
+    },
+    {
+     "label": "Lemma 7.1 (20)",
+     "why": "第三个估计 ∫_0^1 G(ξ) dξ ≤ o(1) 含积分与 o(1) 渐近；论文在式 (17) 中以 (1/2+o(1)) 因子使用，需整套积分渐近框架，Mathlib 无法忠实表达。"
+    },
+    {
+     "label": "Remark 7.2",
+     "why": "评注：可用类似傅里叶论证证明 Lemma 3.4。属证明方法说明，不是独立可证明结论。"
+    },
+    {
+     "label": "Theorem 8.2",
+     "why": "一般 (c,ρ)-性质独立（不必同分布）条目模型下 P(det M_n = 0)=o(1)。需形式化 (c,ρ)-property 与渐近概率，Mathlib 缺少这些定义与框架。"
+    },
+    {
+     "label": "Lemma 8.3",
+     "why": "结论 P(X_j ∈ W) ≤ (1−ρ)^{n−k}。需形式化满足 (c,ρ)-property 的非同分布条目概率模型与该有限概率上界；Mathlib 没有 (c,ρ)-property 的定义，无法忠实写出假设。"
+    },
+    {
+     "label": "Lemma 8.4",
+     "why": "结论 P(X_j ∈ W_{j−1}) = O(1/√ln n)（n/2 ≤ j ≤ n）。含大 O 渐近概率与随机张成子空间，Mathlib 无法忠实表达。"
+    },
+    {
+     "label": "Lemma 8.5",
+     "why": "结论「以概率 1−o(1/n)，X_1,…,X_n 是 l-universal」。需形式化 l-universal 与 1−o(1/n) 渐近概率，且条目非同分布；Mathlib 缺少相关定义与框架。"
+    },
+    {
+     "label": "Corollary 8.6",
+     "why": "结论关于 H（由 n−1 个随机向量张成）的垂直单位向量有 ≥l+1 个坐标绝对值 ≥1/(Kn)，概率 1−o(1/n)。需 l-universal 推论链与渐近概率，无法忠实表达。"
+    },
+    {
+     "label": "Lemma 8.7",
+     "why": "一般 Littlewood–Offord：|a_i|>1、ε_i 满足 (c,ρ)-property 时 P(∑a_i ε_i ∈ I)=O(1/√k)。需 (c,ρ)-property 与大 O 渐近概率，Mathlib 均无现成定义。"
+    },
+    {
+     "label": "Theorem 8.9",
+     "why": "结论 P(|det M_n| ≥ √(n!) exp(−n^{1/2+ε})) = 1 − o(1)，条目满足连续概率性质。含 o(1) 极限与 exp/ln 渐近概率，需该类随机矩阵模型与极限框架，Mathlib 无法忠实表达。"
+    },
+    {
+     "label": "Lemma 8.10",
+     "why": "Bourgain 引理：存在常数 a>0, 1>b>0 使固定子空间 W（dim d ≤ n−1）与随机向量 X 满足 P(dist(X,W) ≤ a/√n) ≤ b。这是存在常数的非构造性命题，证明原文未给出（私人交流）；且需 dist 的尾概率框架，无法附证明或反例。"
+    },
+    {
+     "label": "Theorem 8.11",
+     "why": "结论「以概率 1−o(1)，|det M_n| ≥ n^{(1/2−o(1))n}」。含双重 o(1) 渐近在指数上，是 n→∞ 的渐近概率陈述，Mathlib 无法忠实写成可核查命题。"
+    }
+   ],
+   "agent": {
+    "model": "minimax-m4",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
    },
    "package": true
   }
@@ -96295,6 +96428,118 @@
      "effort": "high",
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A2729.claim_1": {
+   "id": "A2729.claim_1",
+   "form": "A2729",
+   "paper": "math/0411095",
+   "user": "Zinczinc67",
+   "label": "Lemma 7.1, estimate (18)",
+   "original": "Let F(ξ) := ∏_{j=1}^n |cos(π ξ v_j)| and G(ξ) := ∏_{j=1}^n (15/16 + (1/16) cos(2π ξ v_j)), where v_j are integers. For any ξ ∈ [0,1], F(ξ) ≤ G(ξ)^4.",
+   "plain": "对任意整数向量 v 和实数 ξ∈[0,1]，∏_j |cos(π ξ v_j)| ≤ (∏_j (15/16 + (1/16)cos(2π ξ v_j)))^4。采用逐点不等式 |cos θ| ≤ (15/16 + (1/16)cos 2θ)^4 的读法（论文式 (18) 的证明即由此逐项相乘得到）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2729,
+    "at": "2026-12-13T01:54:04Z",
+    "module": "Audit.A2729",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2729.claim_2": {
+   "id": "A2729.claim_2",
+   "form": "A2729",
+   "paper": "math/0411095",
+   "user": "Zinczinc67",
+   "label": "Lemma 7.1, estimate (19)",
+   "original": "For any ξ, ξ′ ∈ [0,1], F(ξ) F(ξ′) ≤ G(ξ + ξ′)^2, where operations on ξ and ξ′ such as ξ + ξ′ are considered modulo 1.",
+   "plain": "对任意整数向量 v 和实数 ξ,ξ′∈[0,1]，∏_j |cos(π ξ v_j)| · ∏_j |cos(π ξ′ v_j)| ≤ (∏_j (15/16 + (1/16)cos(2π (ξ+ξ′) v_j)))^2。由于 v_j 是整数、cos 周期性，mod 1 与普通相加给出相同值，故按普通相加写出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2729,
+    "at": "2026-12-13T01:54:04Z",
+    "module": "Audit.A2729",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2729.claim_3": {
+   "id": "A2729.claim_3",
+   "form": "A2729",
+   "paper": "math/0411095",
+   "user": "Zinczinc67",
+   "label": "Equation (1)",
+   "original": "E((det M_n)^2) = n!, where M_n is a uniformly random n×n matrix with independent ±1 entries.",
+   "plain": "对任意 n，把均匀随机的 n×n ±1 矩阵按全部 2^(n²) 个符号矩阵求和：∑_b (det(signMatrix b))² = n! · 2^(n²)。这等价于 E((det M_n)²) = n!，即论文用「行列式展开为 n! 个符号之和、协方差全部消失」证明的式 (1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2729,
+    "at": "2026-12-13T01:54:04Z",
+    "module": "Audit.A2729",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2729.claim_4": {
+   "id": "A2729.claim_4",
+   "form": "A2729",
+   "paper": "math/0411095",
+   "user": "Zinczinc67",
+   "label": "Lemma 2.1 (Odlyzko)",
+   "original": "P(dist(X, W) = 0) ≤ 2^{d−n}, where X is a random vector uniformly distributed in {−1,1}^n and W is a fixed subspace of dimension d in R^n.",
+   "plain": "对任意 ℝ 上有限维子空间 W⊆(Fin n→ℝ)，若 finrank W = d，则落在 W 中的 ±1 符号向量个数 ≤ 2^d。因 X 均匀，P(dist(X,W)=0)=P(X∈W)=个数/2^n ≤ 2^{d−n}，即 Odlyzko 引理 2.1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2729,
+    "at": "2026-12-13T01:54:04Z",
+    "module": "Audit.A2729",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }

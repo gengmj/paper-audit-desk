@@ -4543,5 +4543,24 @@
   "at": "2026-12-13T01:51:11Z",
   "issue": 2735,
   "version": "v1"
+ },
+ "1310.0416": {
+  "status": "done",
+  "auditors": [
+   "ZXHYCZX",
+   "ff66ccff"
+  ],
+  "user": "ZXHYCZX",
+  "at": "2026-12-10T10:35:10Z",
+  "leads": [
+   {
+    "label": "Lemma (lemma-end), lines 318-331",
+    "severity": "实质性"
+   },
+   {
+    "label": "Proposition (strongly nil-clean iff cyclic 2-group), lines 353-374",
+    "severity": "实质性"
+   }
+  ]
  }
 }
