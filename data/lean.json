@@ -43483,7 +43483,24 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.1",
+     "Theorem 2.4",
+     "Lemma 2.5",
+     "Observation 2.6",
+     "Theorem 2.7"
+    ],
+    "missing": [
+     "Lemma 2.5"
+    ],
+    "main": "",
+    "at": "2026-12-13T10:17:09Z"
+   }
   },
   "A3132": {
    "id": "A3132",
@@ -43528,7 +43545,20 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Proposition 1",
+     "Proposition 2",
+     "Proposition 3"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-13T10:17:09Z"
+   }
   },
   "A3137": {
    "id": "A3137",
@@ -156701,6 +156731,15 @@
      "note": "Paper: \"Let $q=5$, $m=4$ and $N=4(q-1)=16$. Then the set $\\C(r,q-1)$ ... is a $[39, 4, 28]$ code over $\\gf(5)$ with the weight distribution $1+ 156x^{28} + 156x^{31} + 156x^{32} + 156 x^{34}$.\" The example's N is 16 (the \"\\C(r,q-1)\" is the paper's typo), and 39 = 624/16; the Lean instead builds the code with N = 5 − 1 = 4, whose length is 624/4 = 156, while still asserting length 39, dimension 4 and d = 28. So the index N is misread and the statement is internally inconsistent with the printed parameters — it is neither the printed code nor a consistent reading of the misprint.",
      "readback": "For every finite fields K, L with K → L an algebra, |K| = 5 and |L| = 5^4 = 625, and every primitive α of Lˣ, the irreducible cyclic code taken with N = 5 − 1 = 4 is asserted to have length (625−1)/4 = 39, K-dimension 4, minimum nonzero weight exactly 28, and weight enumerator 1 + 156·X^28 + 156·X^31 + 156·X^32 + 156·X^34.",
      "at": "2026-12-13T09:19:41Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3155,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The paper states: 'Let $q=5$, $m=4$ and $N=4(q-1)=16$. Then the set $\\C(r,q-1)$ in (\\ref{eqn-irrecode}) is a $[39, 4, 28]$ code over $\\gf(5)$ with the weight distribution $1+ 156x^{28} + 156x^{31} + 156x^{32} + 156 x^{34}$.' The Lean uses N=(5-1)=4 for the code, dropping the factor 4 from 4(q-1)=16, so it describes the N=4 code (length 156, weights 112 etc.) while retaining the N=16 weights; its length conjunct (625-1)/4=39 is also arithmetically false (it is 156).",
+     "readback": "For all finite fields K and L with |K|=5, |L|=5^4, an algebra structure K→L, and a primitive generator α of Lˣ, the Lean asserts (|L|-1)/(5-1)=39, the irreducible cyclic code defined using divisor (5-1)=4 has finrank 4 over K, minimum distance 28, and weight enumerator 1+156X^28+156X^31+156X^32+156X^34.",
+     "at": "2026-12-13T10:17:09Z"
     }
    ],
    "equiv": [],
@@ -156720,12 +156759,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T09:19:41Z",
+   "notified": "2026-12-13T10:17:09Z",
    "appeal": {
     "user": "lizaixi01",
     "issue": 3155,
     "at": "2026-12-13T10:10:29Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A2836.claim_29": {
@@ -222285,8 +222325,17 @@
    "label": "Theorem 2.4",
    "original": "If $G$ is an $n$-vertex graph without isolated vertices, then $$R(G) = \\frac n2 - \\sum_{uv \\in E(G)} \\frac 12\\left(\\frac 1{\\sqrt{d(u)}} -\\frac 1{\\sqrt{d(v)}} \\right)^2.$$",
    "plain": "照原文写。两点读法：(1) Lean 里 R 用有序对定义 R = (1/2) Σ_u Σ_{v∈N(u)} 1/√(d(u)d(v))，每条边被两个方向各算一次再乘 1/2，因此右边的 Σ_{uv∈E} ½(1/√d(u) − 1/√d(v))² 写成 (1/4) Σ_u Σ_{v∈N(u)} (1/√d(u) − 1/√d(v))²（同样每边算两次，系数 1/4 = ½·½）。(2) 无孤立点写成 ∀ v, d(v) ≠ 0。hgt v 记 1/√d(v)，d(v) = nb G v 的基数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3119,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.5）",
+     "readback": "",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -222305,7 +222354,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T10:17:09Z"
   },
   "A3119.claim_2": {
    "id": "A3119.claim_2",
@@ -222315,8 +222365,17 @@
    "label": "Observation 2.6",
    "original": "For $1 \\le x < y < z$, we have $$\\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{z}} \\right)^2 > \\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{y}} \\right)^2 + \\left(\\frac 1{\\sqrt{y}} - \\frac 1{\\sqrt{z}} \\right)^2.$$",
    "plain": "原文只说 1 ≤ x < y < z，没写 x,y,z 是整数；论文里它们取度数（正整数），但两边只用到 1/√x 的单调性和代数恒等式，对实数同样成立，所以写成实数的 ∀（比只写整数更一般，不是弱化）。三个条件 1 ≤ x、x < y、y < z 与原文一致；不等号是严格的，与原文一致。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3119,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.5）",
+     "readback": "",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -222335,7 +222394,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T10:17:09Z"
   },
   "A3119.claim_3": {
    "id": "A3119.claim_3",
@@ -222345,8 +222405,17 @@
    "label": "Theorem 2.1",
    "original": "If $G$ is an $n$-vertex graph with minimum degree $d$ and maximum degree $D$, then $R(G) \\ge \\frac{\\sqrt{dD}}{d+D}n$. Equality holds only when $G$ is an $n$-vertex $(d,D)$-biregular.",
    "plain": "「最小度 d、最大度 D」照原文拆成四条：∀v, d ≤ d(v)；∀v, d(v) ≤ D；存在度为 d 的顶点；存在度为 D 的顶点（论文的 d、D 是正整数且 d < D，见摘要，这里也带上了 0 < d 与 d < D）。(d,D)-biregular 照原文定义写成 IsBiregular：存在两个部分 A、B，互不相交、并集是全部顶点，A 上所有顶点度为 d、B 上所有顶点度为 D，且每条边都跨 A、B。等号情形是「等号成立 ⟹ biregular」这个单向蕴含，与原文的 Equality holds only when 一致。证明没走原文的 m_{ij} 记账，而是用逐边不等式：对 d ≤ i,j ≤ D 有 √(dD)(i+j) ≤ (d+D)√(ij)（等价于 (Di−dj)(di−Dj) ≤ 0），于是每条边 1/√(d(u)d(v)) ≥ √(dD)/(d+D)·(1/d(u)+1/d(v))，再用握手恒等式 Σ_u Σ_{v∈N(u)} 1/d(u) = n = Σ_u Σ_{v∈N(u)} 1/d(v) 求和，得到 R ≥ √(dD)/(d+D)·n；误差项逐项非负，等号成立迫使每条边两端度数为 d 与 D，从而 biregular。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3119,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.5）",
+     "readback": "",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -222365,7 +222434,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T10:17:09Z"
   },
   "A3119.claim_4": {
    "id": "A3119.claim_4",
@@ -222375,12 +222445,22 @@
    "label": "Theorem 2.7",
    "original": "If $G$ is an $n$-vertex connected graph with minimum degree $d$ and maximum degree $D$, then $$R(G) \\le \\frac n2- \\sum_{i=d}^{D-1}\\frac 12 \\left( \\frac 1{\\sqrt{i}} - \\frac 1{\\sqrt{i+1}}\\right)^2.$$ Equality holds only for $G \\in {\\cal F}$.",
    "plain": "连通性用 G.Connected；最小/最大度同 claim_3 拆成四条存在性与界。等号情形里的族 F 照 Construction 2.2 的定义写成 InFamily：对每个 i ∈ [d,D−1]，恰有一个度为 i 的顶点在 V_{i+1} 中恰有一个邻居。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3119,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.5）",
+     "readback": "",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡在把连通性变成路径、再沿路径做望远镜求和这一步。思路照原文：由 Theorem 2.4 把 R 写成 n/2 减去所有边的误差和，取一条从度 d 顶点到度 D 顶点的路径 P，在 P 上用 Observation 2.6（1/√x 的增量单调）把每段的 (1/√d(x_i) − 1/√d(x_{i+1}))² 与区间 [d(x_i), d(x_{i+1})] 上 ½(1/√j − 1/√(j+1))² 之和比较，再用「这些区间覆盖 [d,D]」得到 Σ_{i=d}^{D−1} 的下界。Mathlib 里 SimpleGraph.Connected / Reachable / Walk 都有，但要自己搭三块：(a) 从 Reachable 取一条边互不相同的路径（否则边会被重复计数）；(b) 区间覆盖后『每个 j 至少被覆盖一次，非负项之和 ≥ 望远镜和』的计数引理；(c) 等号情形要判定只有路径上相邻度差为 0 或 1，并用 Construction 2.2 的族 F（已写成 InFamily）。本段时间用在了 Theorem 2.4 与 2.1 的证明上，没有继续攻这一条；也没做系统的数值反例搜索，从文献与定理结构看这个上界应当成立，卡点纯在形式化。"
+   "open": "卡在把连通性变成路径、再沿路径做望远镜求和这一步。思路照原文：由 Theorem 2.4 把 R 写成 n/2 减去所有边的误差和，取一条从度 d 顶点到度 D 顶点的路径 P，在 P 上用 Observation 2.6（1/√x 的增量单调）把每段的 (1/√d(x_i) − 1/√d(x_{i+1}))² 与区间 [d(x_i), d(x_{i+1})] 上 ½(1/√j − 1/√(j+1))² 之和比较，再用「这些区间覆盖 [d,D]」得到 Σ_{i=d}^{D−1} 的下界。Mathlib 里 SimpleGraph.Connected / Reachable / Walk 都有，但要自己搭三块：(a) 从 Reachable 取一条边互不相同的路径（否则边会被重复计数）；(b) 区间覆盖后『每个 j 至少被覆盖一次，非负项之和 ≥ 望远镜和』的计数引理；(c) 等号情形要判定只有路径上相邻度差为 0 或 1，并用 Construction 2.2 的族 F（已写成 InFamily）。本段时间用在了 Theorem 2.4 与 2.1 的证明上，没有继续攻这一条；也没做系统的数值反例搜索，从文献与定理结构看这个上界应当成立，卡点纯在形式化。",
+   "notified": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_1": {
    "id": "A3132.claim_1",
@@ -222390,11 +222470,33 @@
    "label": "Proposition 1 (Appendix A, Conjugacy class)",
    "original": "\\begin{proposition}[Conjugacy class]\\label{prop:cc}\nTwo permutations $\\alpha$ and $\\alpha'$ have the same cycle type if and only if they are related to each other by conjugation, i.e $\\alpha' = \\sigma \\alpha \\sigma^{-1}$ for some $\\sigma$.\n\\end{proposition}",
    "plain": "对任意自然数 $n$ 及对称群 $S_n$ 中的任意两个置换 $\\alpha, \\alpha' \\in S_n$，$\\alpha$ 与 $\\alpha'$ 具有相同的轮换型（即含 1-轮换在内的全部轮换长度构成的无序多重集 / 分拆相同）当且仅当它们共轭，即存在 $\\sigma \\in S_n$ 使得 $\\alpha' = \\sigma \\alpha \\sigma^{-1}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: 'Two permutations α and α' have the same cycle type if and only if they are related to each other by conjugation, i.e α' = σ α σ^{-1} for some σ.' The Lean proposition reproduces this universally in n and uses the usual cycle type with fixed points, so it is faithful.",
+     "readback": "For every natural number n and every two permutations of Fin n, the cycle-type partition with fixed points of one permutation equals that of the other exactly when the second is conjugate to the first by some permutation of Fin n.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222408,7 +222510,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_2": {
    "id": "A3132.claim_2",
@@ -222418,11 +222521,33 @@
    "label": "Proposition 2 (Appendix A, Burnside's lemma)",
    "original": "\\begin{proposition}[Burnside's lemma]\\label{prop:BL}\nThe number of orbits of the $G$-action on $X$, denoted $|X / G|$ is given by average number of fixed points of the group action. More explicitly,\n$|X / G| = \\frac{1}{|G|} \\sum_{g \\in G} X^g$\nwhere $X^g = \\{x \\in X,\\, gx = x\\}$ is the set of fixed point of $g$.\n\\end{proposition}",
    "plain": "设有限群 $G$ 作用在有限集合 $X$ 上，则轨道数 $|X / G|$ 等于群作用不动点个数的平均值：$|X / G| = \\frac{1}{|G|} \\sum_{g \\in G} |X^g|$，其中 $X^g = \\{x \\in X \\mid g \\cdot x = x\\}$ 为 $g$ 的不动点集（注：原文公式用 $X^g$ 简记其基数 $|X^g|$，正文与证明均明确指不动点个数）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: 'The number of orbits of the G-action on X ... is given by average number of fixed points of the group action ... |X / G| = 1/|G| sum_{g in G} X^g.' The Lean version quantifies over all finite G and finite X with a group action and matches that statement.",
+     "readback": "For any finite group G acting on any finite set X, the number of orbits is the average over g in G of the number of fixed points of g, written here as a rational equality.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222436,7 +222561,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_3": {
    "id": "A3132.claim_3",
@@ -222446,11 +222572,33 @@
    "label": "Proposition 3 (Appendix A, Size of conjugacy classes)",
    "original": "\\begin{proposition}[Size of conjugacy classes]\\label{prop:ncc}\nConsider the conjugacy class $T_p$ in the symmetric group $G=S_n$ with cycle type entirely determined by the list $p = (p_1, p_2, \\dots, p_n)$, where $p_i$ gives the number of cycles of size $i$. This list forms a partition of $n$ since $n = \\sum_i i p_i$. Then the size of the conjugacy class $|T_p|$ is given by $|T_p| = \\frac{n!}{\\Sym~p}$, $\\Sym~p = \\prod_{i=1}^n (i^{p_i})(p_i!)$, where $\\Sym~p$ is the number of elements of $S_n$ commuting with any permutation in the conjugacy class $T_p$.\n\\end{proposition}",
    "plain": "对任意自然数 $n$ 与 $n$ 的任意分拆 $p$（其中 $p_i$ 为长度为 $i$ 的轮换个数，满足 $\\sum_{i=1}^n i p_i = n$），记 $T_p = \\{\\sigma \\in S_n \\mid \\sigma \\text{ 的轮换型为 } p\\}$，$\\mathrm{Sym}(p) = \\prod_{i=1}^n i^{p_i} p_i!$，则共轭类大小 $|T_p| = n! / \\mathrm{Sym}(p)$，且对任意 $\\alpha \\in T_p$，在 $S_n$ 中与 $\\alpha$ 交换的元素个数恰为 $\\mathrm{Sym}(p)$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: '|T_p| = n! / Sym p, Sym p = prod_{i=1}^n (i^{p_i})(p_i!)' and says Sym p is the number of commuting elements. The Lean proposition also makes the centralizer claim explicit, which is part of the printed explanation.",
+     "readback": "For every n and every partition p of n, the number of permutations of Fin n whose cycle-type partition is p equals n! divided by the partition symmetry factor, and for each such permutation the size of its centralizer equals that symmetry factor.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222464,7 +222612,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_4": {
    "id": "A3132.claim_4",
@@ -222474,11 +222623,33 @@
    "label": "Section 3.2, Double coset counting formula (Eqs. (18)-(19) / hgh2 & doubcosdelta)",
    "original": "For general subgroups $H_1 \\subset G, H_2 \\subset G$, the cardinality of this double coset is given by\n$|H_1 \\setminus G / H_2| = \\frac{1}{|H_1||H_2|} \\sum_C Z_C^{H_1 \\to G} Z_C^{H_2 \\to G} \\Sym(C)$\nThe fixed-point counting formula for the number of orbits becomes\n$|H_1 \\setminus G / H_2| = \\frac{1}{|H_1||H_2|} \\sum_{h_1 \\in H_1} \\sum_{h_2 \\in H_2} \\sum_{g \\in G} \\delta(h_1 g h_2 g^{-1})$.",
    "plain": "对任意有限群 $G$ 及其任意两个子群 $H_1, H_2 \\le G$，双陪集空间 $H_1 \\setminus G / H_2$（等价关系 $g_1 \\sim g_2 \\iff \\exists h_1 \\in H_1, h_2 \\in H_2, g_2 = h_1 g_1 h_2$）的基数满足 $|H_1 \\setminus G / H_2| = \\frac{1}{|H_1||H_2|} \\sum_{h_1 \\in H_1} \\sum_{h_2 \\in H_2} \\sum_{g \\in G} \\delta(h_1 g h_2 g^{-1}) = \\frac{1}{|H_1||H_2|} \\sum_C Z_C^{H_1 \\to G} Z_C^{H_2 \\to G} \\mathrm{Sym}(C)$，其中求和遍及 $G$ 的所有共轭类 $C$，$Z_C^{H \\to G} = |H \\cap C|$，$\\mathrm{Sym}(C) = |G|/|C|$ 为 $C$ 中元素的中心化子大小。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: '|H1\\\\G/H2| = 1/(|H1||H2|) sum_{h1,h2,g} δ(h1 g h2 g^{-1})' and the conjugacy-class version with Z_C^{H} and Sym(C). The Lean proposition keeps the printed order h1*g*h2*g^{-1} and the printed same-class formula without 'correcting' possible inverse ambiguities.",
+     "readback": "For any finite group G and subgroups H1 and H2, the number of double cosets is given both by the Burnside delta-function sum over h1, h2, and g and by the conjugacy-class formula multiplying the numbers of elements of H1 and H2 in each conjugacy class by the centralizer size |G|/|C|.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222492,7 +222663,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_5": {
    "id": "A3132.claim_5",
@@ -222502,11 +222674,33 @@
    "label": "Section 3.2 & 3.4, Colored tensor invariant counting Z_d(n) (Eqs. sol3 & ncopdtens)",
    "original": "$Z_3(n) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (\\frac{n!}{\\Sym(p)})^2 (\\Sym(p))^3 = \\sum_{p \\vdash n} \\Sym(p)$, $\\Sym(p) := \\prod_{i=1}^n (i^{p_i})(p_i!)$.\nFor rank $d$ tensors, using $d$-tuples of permutations $(\\sigma_1, \\dots, \\sigma_d) \\in (S_n)^{\\times d}$ equivalent under the diagonal action $\\diag(S_n)$ such that $(\\sigma_1, \\dots, \\sigma_d) \\sim (\\gamma_1 \\sigma_1 \\gamma_2, \\dots, \\gamma_1 \\sigma_d \\gamma_2)$, ... $Z_d(n) = \\sum_{p \\vdash n} (\\Sym(p))^{d-2}$.",
    "plain": "对任意阶数 $d \\ge 2$（按论文第 2.1 节全局约定 $d \\ge 2$）与任意自然数 $n$，双陪集空间 $\\mathrm{Diag}(S_n) \\setminus S_n^d / \\mathrm{Diag}(S_n)$ 的基数 $Z_d(n)$ 等于 $\\sum_{p \\vdash n} (\\mathrm{Sym}(p))^{d-2}$，其中 $p$ 遍历 $n$ 的所有分拆，$\\mathrm{Sym}(p) = \\prod_{i=1}^n i^{p_i} p_i!$（特例 $d=3$ 即 $Z_3(n) = \\sum_{p \\vdash n} \\mathrm{Sym}(p)$）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: 'Z_d(n) = sum_{p ⊢ n} (Sym(p))^{d-2}.' The Lean hypothesis 2 ≤ d is compatible with the paper's tensor-rank context (d≥2), and the formula is stated for all n rather than checked finitely.",
+     "readback": "For every d at least 2 and every n, the colored invariant count defined as the number of double cosets of the diagonal subgroup of S_n^d equals the sum over partitions p of n of the partition symmetry factor raised to the power d-2.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222520,7 +222714,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_6": {
    "id": "A3132.claim_6",
@@ -222530,11 +222725,33 @@
    "label": "Section 4.2 & 4.3, Double coset to conjugation equivalence for d=3 (Eqs. gam1, gam2, triplesequivs)",
    "original": "$Z_3(n) = \\frac{1}{(n!)^2} \\sum_{\\gamma_1, \\gamma_2 \\in S_n} \\sum_{\\sigma_1, \\sigma_2, \\sigma_3 \\in S_n} \\delta(\\gamma_1 \\sigma_1 \\gamma_2 \\sigma_1^{-1}) \\delta(\\gamma_1 \\sigma_2 \\gamma_2 \\sigma_2^{-1}) \\delta(\\gamma_1 \\sigma_3 \\gamma_2 \\sigma_3^{-1}) = \\frac{1}{n!} \\sum_{\\gamma \\in S_n} \\sum_{\\tau_1, \\tau_2 \\in S_n} \\delta(\\gamma \\tau_1 \\gamma^{-1} \\tau_1^{-1}) \\delta(\\gamma \\tau_2 \\gamma^{-1} \\tau_2^{-1}) = \\frac{1}{n!} \\sum_{\\gamma \\in S_n} \\sum_{\\tau_0, \\tau_1, \\tau_2 \\in S_n} \\delta(\\gamma \\tau_0 \\gamma^{-1} \\tau_0^{-1}) \\delta(\\gamma \\tau_1 \\gamma^{-1} \\tau_1^{-1}) \\delta(\\gamma \\tau_2 \\gamma^{-1} \\tau_2^{-1}) \\delta(\\tau_0 \\tau_1 \\tau_2)$, counting equivalence classes of triples $(\\tau_0, \\tau_1, \\tau_2)$ obeying $\\tau_0 \\tau_1 \\tau_2 = 1$ under simultaneous conjugation $\\tau_i \\sim \\gamma \\tau_i \\gamma^{-1}$.",
    "plain": "对任意自然数 $n$，$Z_3(n) = |\\mathrm{Diag}(S_n) \\setminus S_n^3 / \\mathrm{Diag}(S_n)|$ 依次等于：(1) $\\frac{1}{(n!)^2} \\sum_{\\gamma_1,\\gamma_2,\\sigma_1,\\sigma_2,\\sigma_3 \\in S_n} \\prod_{k=1}^3 \\delta(\\gamma_1 \\sigma_k \\gamma_2 \\sigma_k^{-1})$；(2) $\\frac{1}{n!} \\sum_{\\gamma,\\tau_1,\\tau_2 \\in S_n} \\delta(\\gamma \\tau_1 \\gamma^{-1} \\tau_1^{-1}) \\delta(\\gamma \\tau_2 \\gamma^{-1} \\tau_2^{-1})$；(3) $\\frac{1}{n!} \\sum_{\\gamma,\\tau_0,\\tau_1,\\tau_2 \\in S_n} \\prod_{k=0}^2 \\delta(\\gamma \\tau_k \\gamma^{-1} \\tau_k^{-1}) \\delta(\\tau_0 \\tau_1 \\tau_2)$；(4) 满足 $\\tau_0 \\tau_1 \\tau_2 = 1$ 的三元组 $(\\tau_0,\\tau_1,\\tau_2) \\in S_n^3$ 在 $S_n$ 同时共轭作用下的等价类个数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper writes the chain of identities ending with 'this is counting equivalence classes of these triples under the conjugation equivalence by γ ∈ S_n : τ_i ∼ γ τ_i γ^{-1}.' The Lean proposition includes the displayed δ-formulas and the Burnside orbit count exactly as printed.",
+     "readback": "For every n, the d=3 colored double-coset count equals the initial triple delta-function formula, equals the two-permutation conjugation formula, equals the symmetric three-permutation formula with product one, and equals the number of simultaneous conjugacy classes of triples whose product is one.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222548,7 +222765,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_7": {
    "id": "A3132.claim_7",
@@ -222558,11 +222776,33 @@
    "label": "Section 5.1, Color-symmetrized d=3 delta-function decomposition (lines 1207-1212)",
    "original": "$Z_{3;\\,\\col}(n) = \\frac{1}{6 n!} \\sum_{\\gamma \\in S_n} \\sum_{\\sigma_2, \\sigma_3 \\in S_n} \\delta(\\gamma^{-1} \\sigma_2 \\gamma \\sigma_2^{-1}) \\delta(\\gamma^{-1} \\sigma_3 \\gamma \\sigma_3^{-1}) + \\frac{1}{2 n!} \\sum_{\\gamma \\in S_n} \\sum_{\\sigma \\in S_n} \\delta(\\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3 \\sigma^3)$.",
    "plain": "对任意自然数 $n$，按第 5.1 节式 (inter) 定义的 3 阶颜色对称化不变量计数 $Z_{3;\\mathrm{sc}}(n) = \\frac{1}{(3!)^2 (n!)^2} \\sum_{\\gamma_1,\\gamma_2 \\in S_n} \\sum_{\\sigma_1,\\sigma_2,\\sigma_3 \\in S_n} \\sum_{\\alpha,\\beta \\in S_3} \\prod_{k=1}^3 \\delta(\\gamma_1 \\sigma_{\\alpha(k)} \\gamma_2 \\sigma_{\\beta(k)}^{-1})$ 等于上述三项 $S_n$ 上 delta 函数之和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: 'Z_{3;col}(n) = 1/(6 n!) sum ... δ(γ^{-1} σ2 γ σ2^{-1}) ... + 1/(2 n!) sum δ(γ^2 σ γ^{-2} σ^{-1}) + 1/(3 n!) sum δ(γ^3 σ^3).' The Lean formula is the same term by term.",
+     "readback": "For every n, the color-symmetrized rank-three count Z_sc 3 n is the sum of three terms: a 1/(6 n!) term with two commuting delta factors using γ^{-1} σ_i γ, a 1/(2 n!) term with δ(γ^2 σ γ^{-2} σ^{-1}), and a 1/(3 n!) term with δ(γ^3 σ^3).",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222576,7 +222816,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_8": {
    "id": "A3132.claim_8",
@@ -222586,11 +222827,33 @@
    "label": "Section 5.1, Eq. s1s2s3 (lines 1217-1221)",
    "original": "\\be\nZ_{3;\\,\\col}(n) = \\frac{1}{6 n!} \\sum_{p \\vdash n} \\Sym(p) + \\frac{1}{2 n!} \\sum_{\\gamma \\in S_n} \\sum_{\\sigma \\in S_n} \\delta(\\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3 \\sigma^3)\n\\label{s1s2s3}\n\\ee",
    "plain": "照印刷版 Eq. (s1s2s3) 逐字陈述：对任意自然数 $n$，$Z_{3;\\mathrm{sc}}(n) = \\frac{1}{6 n!} \\sum_{p \\vdash n} \\mathrm{Sym}(p) + \\frac{1}{2 n!} \\sum_{\\gamma,\\sigma \\in S_n} \\delta(\\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma,\\sigma \\in S_n} \\delta(\\gamma^3 \\sigma^3)$。注：印刷版第一项多出了因子 $1/n!$（正确应为 $\\frac{1}{6}\\sum_{p \\vdash n} \\mathrm{Sym}(p)$，如紧随其后的式子所示），导致 $n=2$ 时左端为 $2$ 而右端为 $5/3$，原印刷版为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The printed equation is: 'Z_{3;col}(n) = 1/(6 n!) sum_{p ⊢ n} Sym(p) + 1/(2 n!) sum ... + 1/(3 n!) sum ...'. This appears inconsistent with the preceding formula, but the Lean claim reproduces the printed text exactly rather than silently changing the 1/n! factor.",
+     "readback": "For every n, the color-symmetrized rank-three count is written as the first partition sum with coefficient 1/(6 n!), plus the same two remaining δ-sums with coefficients 1/(2 n!) and 1/(3 n!).",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -222604,7 +222867,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z",
+   "severity": "实质性"
   },
   "A3132.claim_9": {
    "id": "A3132.claim_9",
@@ -222614,11 +222879,33 @@
    "label": "Section 5.2, Color-symmetrized d=4 delta-function decomposition (Eq. z4scdeltas)",
    "original": "$Z_{4;\\,\\col}(n) = \\frac{1}{24 n!} \\sum_{\\gamma, \\sigma_2, \\sigma_3, \\sigma_4 \\in S_n} \\delta(\\gamma^{-1}\\sigma_2\\gamma\\sigma_2^{-1})\\delta(\\gamma^{-1}\\sigma_3\\gamma\\sigma_3^{-1})\\delta(\\gamma^{-1}\\sigma_4\\gamma\\sigma_4^{-1}) + \\frac{1}{4 n!} \\sum_{\\gamma, \\sigma_1, \\sigma_2 \\in S_n} \\delta(\\gamma\\sigma_1\\gamma^{-1}\\sigma_1^{-1})\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3\\sigma\\gamma^{-3}\\sigma^{-1}) + \\frac{1}{8 n!} \\sum_{\\gamma, \\sigma_1, \\sigma_2 \\in S_n} \\delta(\\sigma_1^2\\gamma^2)\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1}) + \\frac{1}{4 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\sigma^4\\gamma^4)$.",
    "plain": "对任意自然数 $n$，按第 5.2 节式 (interd) 定义的 4 阶颜色对称化不变量计数 $Z_{4;\\mathrm{sc}}(n)$ 等于 Eq. (z4scdeltas) 给出的五个 $S_n$ 上 delta 函数和（对应 $S_4$ 的五个共轭类 $[1^4], [2,1^2], [3,1], [2^2], [4]$）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper gives exactly the five terms beginning with 'Z_{4;col}(n) = 1/(24 n!) sum ...' and ending with '1/(4 n!) sum δ(σ^4 γ^4)'. The Lean proposition matches the printed sum indices and delta arguments.",
+     "readback": "For every n, Z_sc 4 n equals the displayed five-term decomposition with coefficients 1/(24 n!), 1/(4 n!), 1/(3 n!), 1/(8 n!), and 1/(4 n!), and with the corresponding products of Kronecker delta functions over permutation groups.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222632,7 +222919,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_10": {
    "id": "A3132.claim_10",
@@ -222642,11 +222930,33 @@
    "label": "Section 5.2 & Appendix B, Partition formula for S^(4)_{[2,1^2]}(n) (Eqs. Eff-forms-d4 & s4212)",
    "original": "$S^{(4)}_{[2,1^2]}(n) = \\frac{1}{n!} \\sum_{\\gamma, \\sigma_1, \\sigma_2 \\in S_n} \\delta(\\gamma \\sigma_1 \\gamma^{-1} \\sigma_1^{-1}) \\delta(\\gamma^2 \\sigma_2 \\gamma^{-2} \\sigma_2^{-1}) = \\sum_{p \\vdash n} \\big[\\prod_{j=1}^{\\lfloor n/2 \\rfloor} (2j)^{2 p_{4j}} (2 p_{4j})!\\big]\\big[\\prod_{j=0}^{\\lfloor n/2 \\rfloor} (2j+1)^{p_{2j+1} + 2 p_{4j+2}} (p_{2j+1} + 2 p_{4j+2})!\\big]$.",
    "plain": "对任意自然数 $n$，$S^{(4)}_{[2,1^2]}(n) = \\frac{1}{n!} \\sum_{\\gamma,\\sigma_1,\\sigma_2 \\in S_n} \\delta(\\gamma\\sigma_1\\gamma^{-1}\\sigma_1^{-1})\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1})$ 等于对 $n$ 的全部分拆 $p$ 求和 $\\sum_{p \\vdash n} \\big(\\prod_{j=1}^{\\lfloor n/2 \\rfloor} (2j)^{2 p_{4j}} (2 p_{4j})!\\big)\\big(\\prod_{j=0}^{\\lfloor n/2 \\rfloor} (2j+1)^{p_{2j+1} + 2 p_{4j+2}} (p_{2j+1} + 2 p_{4j+2})!\\big)$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper writes the left side with a leading 1/n! and the right side as the printed product formula with products over j=1 to floor(n/2) and j=0 to floor(n/2). The Lean version preserves the printed bounds and the printed exponents/factorials.",
+     "readback": "For every n, the normalized double δ-sum (1/n!) sum_{γ,σ1,σ2} δ(γ σ1 γ^{-1} σ1^{-1}) δ(γ^2 σ2 γ^{-2} σ2^{-1}) equals the explicit product over partitions p of two finite products involving p_{4j}, p_{2j+1}, and p_{4j+2}.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222660,7 +222970,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_11": {
    "id": "A3132.claim_11",
@@ -222670,11 +222981,33 @@
    "label": "Section 6.1, Non-colored general tensor invariant counting (lines 1481-1497)",
    "original": "Equivalently we are counting points in the double coset $S_n \\setminus S_{dn} / S_n$ [where $S_n = \\diag(S_n^{\\times d}) \\subset S_{dn}$]. ... We finally get $\\mathcal{Z}_{d;\\,\\ncol}(n) = \\sum_{p \\vdash n} \\frac{1}{(\\Sym(p))^2} \\prod_i i^{d p_i} (d p_i)! = \\sum_{p \\vdash n} \\prod_i \\frac{i^{(d-2) p_i} (d p_i)!}{(p_i!)^2}$.",
    "plain": "对任意阶数 $d \\ge 2$ 与自然数 $n$，将 $S_n$ 对角嵌入 $S_{dn} \\cong \\mathrm{Perm}(\\mathrm{Fin}\\,d \\times \\mathrm{Fin}\\,n)$ 为 $g \\mapsto ((k, i) \\mapsto (k, g(i)))$，则无色一般张量不变量计数 $\\mathcal{Z}_{d;\\mathrm{noncolor}}(n) = |\\mathrm{Diag}(S_n^d) \\setminus S_{dn} / \\mathrm{Diag}(S_n^d)|$ 等于 $\\sum_{p \\vdash n} \\prod_{i=1}^n \\frac{i^{(d-2) p_i} (d p_i)!}{(p_i!)^2}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: 'Z_{d;nocol}(n) = sum_{p ⊢ n} prod_i i^{(d-2)p_i}(d p_i)!/(p_i!)^2' for non-colored tensors. The Lean uses the diagonal embedding into Perm(Fin d × Fin n), which realizes the printed double coset S_n \\ S_{dn} / S_n.",
+     "readback": "For d≥2 and every n, the number of double cosets of the diagonal copy of S_n in S_{dn} equals the sum over partitions p of n of the product over i=1 to n of i^{(d-2)p_i}(d p_i)!/(p_i!)^2, interpreted as a rational number.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222688,7 +223021,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_12": {
    "id": "A3132.claim_12",
@@ -222698,11 +223032,33 @@
    "label": "Section 7, Simplified 2-point correlator identity (lines 1702-1709)",
    "original": "The equation (\\ref{corr2pt}) can be further simplified by defining $\\alpha_2 = \\sigma_1^{-1}\\sigma_2, \\alpha_3 = \\sigma_1^{-1}\\sigma_3$ and $\\beta_2 = \\tau_1^{-1}\\tau_2, \\beta_3 = \\tau_1^{-1}\\tau_3$. $\\langle \\cO_{\\sigma_1,\\sigma_2,\\sigma_3} \\bar{\\cO}_{\\tau_1,\\tau_2,\\tau_3} \\rangle = n! \\sum_{\\mu \\in S_n} \\delta(\\beta_2^{-1} \\mu^{-1} \\alpha_2 \\mu \\Omega_1 \\Omega_2) \\delta(\\beta_3^{-1} \\mu^{-1} \\alpha_3 \\mu \\Omega_1 \\Omega_3)$.",
    "plain": "照印刷版第 7 节（lines 1702-1709）陈述：对任意 $n \\ge 1$、满足 $N_1, N_2, N_3 > n$ 的正整数维数及 $\\sigma_i, \\tau_i \\in S_n$，记 $\\alpha_2=\\sigma_1^{-1}\\sigma_2, \\alpha_3=\\sigma_1^{-1}\\sigma_3, \\beta_2=\\tau_1^{-1}\\tau_2, \\beta_3=\\tau_1^{-1}\\tau_3$ 以及群代数元素 $\\Omega_a = \\sum_{\\sigma \\in S_n} N_a^{C_\\sigma - n} \\sigma \\in \\mathbb{Q}[S_n]$，则式 (corr2pt) 定义的两点关联函数等于 $n! \\sum_{\\mu \\in S_n} \\delta(\\beta_2^{-1}\\mu^{-1}\\alpha_2\\mu \\Omega_1 \\Omega_2) \\delta(\\beta_3^{-1}\\mu^{-1}\\alpha_3\\mu \\Omega_1 \\Omega_3)$。注：该式不仅遗漏前因子 $N_1^n N_2^n N_3^n$，更有实质性代数错误——作者在积分 $\\mu_1$ 时将群代数和 $\\Omega_1$ 当作单个群元素分别代入两个 $\\delta$ 函数，导致两处独立对 $\\Omega_1$ 求和；即使补回 $N_1^n N_2^n N_3^n$，在 $n=2, N_1=N_2=N_3=3, \\sigma_i=\\tau_i=1$ 时左端为 $1512$，右端为 $400/81$（乘 $729$ 后为 $3600 \\neq 1512$），原陈述为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states the simplification: 'n! sum_{μ∈S_n} δ(β_2^{-1} μ^{-1} α_2 μ Ω_1 Ω_2) δ(β_3^{-1} μ^{-1} α_3 μ Ω_1 Ω_3)'. The Lean proposition copies this literal normalization (and the paper's earlier Ω convention) rather than silently correcting the apparent inconsistency.",
+     "readback": "Under the standing large-N assumptions 1≤n and n<N_i, for six permutations σ_i and τ_i, the algebraically defined corr2pt equals n! times the sum over μ of two δ-of-product group-algebra expressions using α_i=σ_1^{-1}σ_i and β_i=τ_1^{-1}τ_i.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -222716,7 +223072,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z",
+   "severity": "实质性"
   },
   "A3132.claim_13": {
    "id": "A3132.claim_13",
@@ -222726,11 +223084,33 @@
    "label": "Section 7, Centrality of Omega_a and double-coset invariance of 2-point correlator (lines 1676-1689)",
    "original": "A transformation $\\sigma_i \\to \\gamma_1 \\sigma_i \\gamma_2$, $\\tau_i \\to \\gamma'_1 \\tau_i \\gamma'_2$ can be absorbed by changing variables in the sums ... This shows that the correlator gives a pairing of the equivalence classes of permutation triples which we counted in Section \\ref{sect:Counting}. Note that $\\Omega_a$ commute with all permutations in $S_n$.",
    "plain": "对任意自然数 $n$、任意 $N_1, N_2, N_3 \\in \\mathbb{Q}$ 及任意置换 $\\sigma_1,\\sigma_2,\\sigma_3,\\tau_1,\\tau_2,\\tau_3,\\gamma_1,\\gamma_2,\\gamma'_1,\\gamma'_2 \\in S_n$：(1) 群代数元素 $\\Omega_a = \\sum_{\\sigma \\in S_n} N_a^{C_\\sigma - n} \\sigma$ 位于 $\\mathbb{Q}[S_n]$ 的中心（与 $S_n$ 中任意置换交换）；(2) 式 (corr2pt) 定义的两点关联函数在左右对角平移 $\\sigma_i \\mapsto \\gamma_1 \\sigma_i \\gamma_2$ 与 $\\tau_i \\mapsto \\gamma'_1 \\tau_i \\gamma'_2$ 下保持不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper states: 'Note that Ω_a commute with all permutations in S_n' and that the transformation σ_i→γ1 σ_i γ2, τ_i→γ'_1 τ_i γ'_2 can be absorbed by redefining μ variables. The Lean proposition formalizes precisely these two assertions.",
+     "readback": "The element omega n N is central in the group algebra for every n, rational N, and permutation g, and the correlator corr2pt is invariant when all σ_i are multiplied by a common left and right permutation and all τ_i are multiplied by another pair of left and right permutations.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222744,7 +223124,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_14": {
    "id": "A3132.claim_14",
@@ -222754,11 +223135,33 @@
    "label": "Section 8.2.1, Color-symmetrization S_3 action (C_1, C_2) on permutation triples (lines 1789-1807)",
    "original": "Given a permutation triple, $(\\tau_1, \\tau_2, \\tau_3)$ obeying $\\tau_1 \\tau_2 \\tau_3 = 1$, Color-symmetrization proceeds by group actions generated by $(C_1, C_2)$: $C_1(\\tau_1, \\tau_2, \\tau_3) = (\\tau_2, \\tau_1, \\tau_1^{-1}\\tau_2^{-1})$, $C_2(\\tau_1, \\tau_2, \\tau_3) = (\\tau_1^{-1}, \\tau_1^{-1}\\tau_2, \\tau_2^{-1}\\tau_1^2)$. One checks that $C_1^2 = 1$, $C_2^2 = 1$, $C_1 C_2 C_1 = C_2 C_1 C_2$.",
    "plain": "对任意自然数 $n$，在满足 $\\tau_1 \\tau_2 \\tau_3 = 1$ 的置换三元组集合 $T_n \\subseteq S_n^3$ 上，映射 $C_1(\\tau_1,\\tau_2,\\tau_3) = (\\tau_2, \\tau_1, \\tau_1^{-1}\\tau_2^{-1})$ 与 $C_2(\\tau_1,\\tau_2,\\tau_3) = (\\tau_1^{-1}, \\tau_1^{-1}\\tau_2, \\tau_2^{-1}\\tau_1^2)$ 均保持乘积为 $1$（映 $T_n$ 到自身），且在 $T_n$ 上满足 $S_3$ 生成元关系 $C_1^2 = \\mathrm{id}$、$C_2^2 = \\mathrm{id}$、$C_1 C_2 C_1 = C_2 C_1 C_2$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper defines C_1 and C_2 as printed and says: 'One checks that C_1^2=1, C_2^2=1, C_1 C_2 C_1 = C_2 C_1 C_2.' The Lean definitions and relations match the printed formulas and the product-one triple condition.",
+     "readback": "For every n and every triple of permutations with product one, the printed maps C_1 and C_2 are involutions and satisfy the braid relation C_1 C_2 C_1 = C_2 C_1 C_2.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222772,7 +223175,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3132.claim_15": {
    "id": "A3132.claim_15",
@@ -222782,11 +223186,33 @@
    "label": "Section 8.2.1, Braid generators (B_1, B_2) relations on permutation triples (lines 1815-1822)",
    "original": "There is another $S_3$ action on triples $\\tau_1, \\tau_2, \\tau_3$ which multiply to $1$, which is generated by two braiding generators $B_1, B_2$ which act as follows: $B_1(\\tau_1, \\tau_2, \\tau_3) = (\\tau_2, \\tau_2^{-1}\\tau_1\\tau_2, \\tau_3)$, $B_2(\\tau_1, \\tau_2, \\tau_3) = (\\tau_1, \\tau_3, \\tau_3^{-1}\\tau_2\\tau_3)$. Again we have $B_1^2 = B_2^2 = 1$ and $B_1 B_2 B_1 = B_2 B_1 B_2$, so that the group generated is $S_3$.",
    "plain": "照印刷版第 8.2.1 节（lines 1815-1822）逐字陈述：在满足 $\\tau_1 \\tau_2 \\tau_3 = 1$ 的置换三元组集合 $T_n$ 上，辫群生成元 $B_1(\\tau_1,\\tau_2,\\tau_3) = (\\tau_2, \\tau_2^{-1}\\tau_1\\tau_2, \\tau_3)$ 与 $B_2(\\tau_1,\\tau_2,\\tau_3) = (\\tau_1, \\tau_3, \\tau_3^{-1}\\tau_2\\tau_3)$ 满足 $B_1^2 = \\mathrm{id}$、$B_2^2 = \\mathrm{id}$ 与 $B_1 B_2 B_1 = B_2 B_1 B_2$。注：虽然 $B_1 B_2 B_1 = B_2 B_1 B_2$ 在三元组上成立，且 $B_1^2, B_2^2$ 在同时共轭等价类上为恒等（$B_1^2(t) = (\\tau_1\\tau_2)^{-1} t (\\tau_1\\tau_2)$），但在原文所述三元组本身上 $B_1^2 \\neq \\mathrm{id}$（反例：$n=3, \\tau_1=(12), \\tau_2=(23), \\tau_3=(132)$ 时 $B_1^2(t) = ((13),(12),(132)) \\neq t$），原印刷版为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper writes: 'B_1(τ_1,τ_2,τ_3)=... Again we have B_1^2=B_2^2=1 and B_1B_2B_1=B_2B_1B_2.' Although this is an evident misprint if braid generators are meant, the Lean claim reproduces the printed involution relations literally.",
+     "readback": "For every n and every triple of permutations with product one, the printed Hurwitz maps B_1 and B_2 are required to satisfy B_1^2=1, B_2^2=1, and B_1 B_2 B_1 = B_2 B_1 B_2.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -222800,7 +223226,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z",
+   "severity": "实质性"
   },
   "A3132.claim_16": {
    "id": "A3132.claim_16",
@@ -222810,11 +223238,33 @@
    "label": "Appendix B, Partition-sum identity for S^(3)_{[2,1]} (Eqs. (B.1) & S2nKeyFormula)",
    "original": "Let us start by $S^{(3)}_{[2,1]}$ and find a way to perform this sum. We have\n$S^{(3)}_{[2,1]} = \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1})$.\n... We can finally write\n$S^{(3)}_{[2,1]} = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(2)}_p \\Sym(p)$.",
    "plain": "照附录 B 印刷版式 (B.1) 与式 (S2nKeyFormula) 逐字陈述：对任意自然数 $n$，记 $Z^{(2)}_p = |\\{\\gamma \\in S_n \\mid \\gamma^2 \\in T_p\\}|$，有 $\\sum_{\\gamma,\\sigma \\in S_n} \\delta(\\gamma^2\\sigma\\gamma^{-2}\\sigma^{-1}) = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(2)}_p \\mathrm{Sym}(p)$。注：附录 B 式 (B.1) 在写出 $S^{(3)}_{[2,1]}$ 时漏写了前因子 $\\frac{1}{n!}$（与第 5.1 节定义不一致），导致 $n=2$ 时左端为 $4$ 而右端为 $2$，按附录 B 印刷版不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper defines \"S^{(3)}_{[2,1]}= \\sum_{ \\gamma , \\sigma \\in S_n} \\delta ( \\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1} )\" (no prefactor) and then prints \"S^{(3)}_{[2,1]} &=& { 1 \\over n! }  \\sum_{ p \\vdash n  } Z^{(2)}_p  \\, \\Sym (  p )\" in (B.1)/S2nKeyFormula. The Lean reproduces exactly this printed pair of expressions, including the spurious 1/n! (the mathematically correct identity has no 1/n!, since ∑_σ δ(γ²σγ^{-2}σ^{-1}) = Sym(cycle type of γ²)); the file's refute_claim_16 exhibits the failure at n=2, i.e. it audits the misprint rather than silently repairing it. Zpow 2 n p correctly counts γ with γ² of cycle type p, matching Z^{(2)}_p defined via ∑_γ γ² = ∑_p Z^{(2)}_p T_p/|T_p|, and symP matches Sym(p); no division-by-zero or truncated-subtraction issues (n! ≠ 0, n=0 case is consistent).",
+     "readback": "For every natural number n, the unnormalised double sum over all pairs γ, σ in S_n of the group delta function δ(γ² σ γ^{-2} σ^{-1}) equals (1/n!) times the sum over all partitions p of n of Z^{(2)}_p · Sym(p), where Z^{(2)}_p is the number of γ ∈ S_n whose square γ² has cycle type p and Sym(p) = ∏_{i=1}^n i^{p_i} p_i!.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -222828,7 +223278,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z",
+   "severity": "实质性"
   },
   "A3132.claim_17": {
    "id": "A3132.claim_17",
@@ -222838,11 +223290,33 @@
    "label": "Appendix B, Partition-sum identities for S^(3)_{[3]}, S^(4)_{[3,1]}, S^(4)_{[2^2]} (Eqs. B.10, B.12, s431, s422)",
    "original": "$S^{(3)}_{[3]} = \\frac{1}{n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3 \\sigma^3) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(3)}_p)^2 \\Sym(p)$; $S^{(4)}_{[3,1]}(n) = \\frac{1}{n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3 \\sigma \\gamma^{-3} \\sigma^{-1}) = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(3)}_p \\Sym(p)$; $S^{(4)}_{[2^2]}(n) = \\frac{1}{n!} \\sum_{\\gamma, \\sigma_1, \\sigma_2 \\in S_n} \\delta(\\sigma_1^2 \\gamma^2)\\delta(\\gamma^2 \\sigma_2 \\gamma^{-2} \\sigma_2^{-1}) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(2)}_p)^2 (\\Sym(p))^2$.",
    "plain": "对任意自然数 $n$，记 $Z^{(k)}_p = |\\{\\gamma \\in S_n \\mid \\gamma^k \\in T_p\\}|$，则附录 B 与第 5.2 节明确印出的其余三个有限分拆求和恒等式均成立：(1) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma} \\delta(\\gamma^3\\sigma^3) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(3)}_p)^2 \\mathrm{Sym}(p)$；(2) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma} \\delta(\\gamma^3\\sigma\\gamma^{-3}\\sigma^{-1}) = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(3)}_p \\mathrm{Sym}(p)$；(3) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma_1,\\sigma_2} \\delta(\\sigma_1^2\\gamma^2)\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1}) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(2)}_p)^2 (\\mathrm{Sym}(p))^2$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3132,
+     "verdict": "ok",
+     "note": "The paper prints \"S^{(3)}_{[3]} ={ 1 \\over n! } \\sum_{ \\gamma , \\sigma \\in S_n } \\delta  ( \\gamma^3 \\sigma^3  )\" together with \"={ 1 \\over (n!)^2  }  \\sum_{ p \\vdash n }  \\left (   Z^{(3) }_p  \\right  )^2 \\Sym ( p )\", \"S^{(4)}_{[3,1]}(n) &=& { 1 \\over n! }  \\sum_{ p \\vdash n  } Z^{(3)}_p  \\, \\Sym (  p )\" (whose delta form is the third line of z4scdeltas, (1/n!)∑δ(γ³σγ^{-3}σ^{-1})), and in (s422) \"S^{(4)}_{[2^2]} (n ) &=& { 1 \\over  n! } \\sum ... \\delta(\\s_1^2\\gamma^2\\,) \\delta(\\gamma^{2} \\s_2 \\gamma^{-2}\\,\\s_{2}^{-1} ) ... & =& { 1 \\over (n !)^2 } \\sum_{ p \\vdash n  }  (  Z^{(2)}_p )^2 (\\Sym(p))^2\". All three Lean conjuncts carry exactly these normalisations, argument orders and exponents, with the correct Z^{(k)}_p and Sym(p) definitions; the statements are universally quantified in n (not just small n), all denominators are nonzero factorials, and no natural-subtraction or default-value traps occur.",
+     "readback": "For every natural number n three identities hold simultaneously: (i) (1/n!)∑_{γ,σ∈S_n} δ(γ³σ³) = (1/(n!)²)∑_{p⊢n} (Z^{(3)}_p)² Sym(p); (ii) (1/n!)∑_{γ,σ∈S_n} δ(γ³ σ γ^{-3} σ^{-1}) = (1/n!)∑_{p⊢n} Z^{(3)}_p Sym(p); (iii) (1/n!)∑_{γ,σ₁,σ₂∈S_n} δ(σ₁²γ²)·δ(γ²σ₂γ^{-2}σ₂^{-1}) = (1/(n!)²)∑_{p⊢n} (Z^{(2)}_p)² (Sym(p))², where Z^{(k)}_p counts permutations whose k-th power has cycle type p.",
+     "at": "2026-12-13T10:17:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3132,
+    "at": "2026-12-13T10:17:09Z",
+    "module": "Audit.A3132",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -222856,7 +223330,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:17:09Z"
   },
   "A3137.claim_1": {
    "id": "A3137.claim_1",
