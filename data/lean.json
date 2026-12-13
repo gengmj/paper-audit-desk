@@ -36185,6 +36185,147 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3038": {
+   "id": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "issue": 3038,
+   "at": "2026-12-13T08:32:33Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "关于全有理 $2$-挠椭圆曲线二次扭曲族的 $2^k$-Selmer 群分布主定理；Mathlib v4.36.0 缺少椭圆曲线局部 Kummer 映射、局部-全局 Galois 上同调与 $2^k$-Selmer 群基础设施。"
+    },
+    {
+     "label": "Corollary 1.2",
+     "why": "断言 $\\mathrm{corank}\\,\\mathrm{Sel}^{2^\\infty} E^{(d)} \\ge 2$ 的二次扭曲密度为零；直接依赖 Mathlib v4.36.0 尚未建立的椭圆曲线 $2^\\infty$-Selmer 群定义。"
+    },
+    {
+     "label": "Corollary 1.3",
+     "why": "在 Birch and Swinnerton-Dyer 猜想条件下推出 Goldfeld 猜想；Mathlib v4.36.0 缺少椭圆曲线 Hasse-Weil $L$-函数、解析秩与 BSD 猜想基础设施。"
+    },
+    {
+     "label": "Proposition 2.1",
+     "why": "使用全局类域论构造无分歧 $(S, \\bar{x})$-扩张；依赖 $H^2(G_{\\mathbb{Q}}, \\overline{\\mathbb{Q}}^\\times) \\hookrightarrow \\prod_v H^2(G_{\\mathbb{Q}_v}, \\overline{\\mathbb{Q}}_v^\\times)$（Hasse-Brauer-Noether 定理）、Hilbert 90 及局部不变量 $\\mathrm{inv}_v$，均在 Mathlib v4.36.0 中缺失。"
+    },
+    {
+     "label": "Proposition 2.3",
+     "why": "支配扩张集合 $\\mathfrak{G}$ 的存在性；依赖 Proposition 2.1、$K(X)$ 的窄 Hilbert 类域（narrow Hilbert class field）及全局数域有限素点分歧与分裂理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 2.4",
+     "why": "支配扩张定义域 $M(\\bar{z}_0)$ 的线性无关性；陈述直接引用 Proposition 2.3 证明中的窄 Hilbert 类域 $M_S(X)$ 并依赖 $H^2(\\mathrm{Gal}(M_S(X)/\\mathbb{Q}), \\mathbb{F}_2)$ 与支配域扩张，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 2.5",
+     "why": "原始上循环在立方体上的和属于 $C^1(G_{\\mathbb{Q}}, N[2])$；依赖在指定素数集处无分歧的连续 $G_{\\mathbb{Q}}$-模 $N \\cong (\\mathbb{Q}_2/\\mathbb{Z}_2)^m$（需绝对 Galois 群惯性子群与连续上同调基础设施），且印刷版条件 $T \\subsetneq S$ 遗漏了 $T \\ne \\emptyset$（极小性仅对非空子集定义）。"
+    },
+    {
+     "label": "Proposition 2.6",
+     "why": "原始上循环与支配扩张一致时的上循环判据；依赖 Definition 2.2 的支配扩张集合（含全部有限素点无分歧与完全分裂条件）及无分歧 $G_{\\mathbb{Q}}$-模上同调，且 Definition 2.2 (2) 印刷版遗漏 $T \\ne \\emptyset$、$i_a$-一致性定义遗漏 $\\pi_{[d]-S}(x)=\\pi_{[d]-S}(x')$。"
+    },
+    {
+     "label": "Proposition 2.7",
+     "why": "以 $C^1(\\mathrm{Gal}(K(x)^{\\mathrm{ur}}/\\mathbb{Q}), N(x)[2^k])$ 刻画 $2^{k-1}\\mathrm{Cl}^\\vee K(x)[2^k]$；依赖最大处处无分歧扩张 $K(x)^{\\mathrm{ur}}$（Hilbert 类域）及全局类域论 Artin 互反同构，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Theorem 2.8",
+     "why": "用支配扩张在 Frobenius 元上的取值控制虚二次域 $2^k$-类群的 Artin 配对立方体和；依赖 Artin 符号、Hilbert 互反律与局部不变量，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Theorem 2.9",
+     "why": "用支配扩张控制椭圆曲线二次扭曲 $2^k$-Selmer 群的 Cassels-Tate 配对立方体和；依赖 $2^k$-Selmer 群、Weil 配对杯积与 Cassels-Tate 配对定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "为支配扩张集合 $\\mathfrak{G}$ 构造加性限制系统；依赖 Definition 2.2 支配扩张在素点处的无分歧二次特征与完全分裂条件，Mathlib v4.36.0 缺少配套数域局部-全局分裂基础设施。"
+    },
+    {
+     "label": "Proposition 3.6",
+     "why": "由加性限制输入 $\\mathscr{P}$ 导出类群 Artin 配对与 Selmer 群 Cassels-Tate 配对的立方体和公式；直接依赖 Theorem 2.8、Theorem 2.9、支配扩张及惯性元构造，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "why": "Soundararajan 积分 $I_k(u)$ 的渐近估计；证明依赖 Mellin/Perron 复围道积分反演、指数积分函数 $E_1(s/u)$ 的复平面解析延拓与 $1/\\Gamma(z)$ 的 Hankel 围道表示，Mathlib v4.36.0 缺少相关复围道渐近工具。"
+    },
+    {
+     "label": "Proposition 5.2 (2)-(3)",
+     "why": "第 (2) 项（$C_0$-正则性）依赖五次幂网格上的条件二项分布 Hoeffding 归纳分析，第 (3) 项（极奢间距）依赖条件顺序统计量密度与 Lemma 5.1 的 $I_k(u)$ 渐近估计，均缺少 Mathlib 现成基础设施；自包含的第 (1) 项已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Theorem 5.4",
+     "why": "集合 $S_r(N, D)$ 中整数的素因子舒适间距、正则性与极奢间距高概率估计；依赖带余项素数定理、Mertens 渐近公式、Lemma 5.1、Proposition 5.2、Proposition 5.5 与 Proposition 5.6，Mathlib v4.36.0 缺少素数定理定量余项库。"
+    },
+    {
+     "label": "Proposition 5.5",
+     "why": "$|S_r(N, D)|$ 的上下界渐近估计；证明依赖素数定理定量余项 $\\sum_{p \\le x} \\frac{1}{p} = \\log\\log x + B_1 + O(e^{-c\\sqrt{\\log x}})$ 及 Lemma 5.1，Mathlib v4.36.0 缺少相应解析数论定理。"
+    },
+    {
+     "label": "Proposition 5.6 (part 2)",
+     "why": "以 $\\mathrm{Vol}(\\mathrm{Grid}(T_1))/\\mathrm{Vol}(\\mathrm{Grid}(T_2))$ 界定 $|S_{r,k}(N,D,T_1)|/|S_{r,k}(N,D,T_2)|$；依赖 Proposition 5.5 的素数分布渐近估计与素数网格测度（且印刷版存在 $S_r(N,D,T)$ 与 $S_{r,k}(N,D,T)$ 的记号不一致及 $T_2$ 需非空的隐含前提）；含明确印刷笔误的第一部分已忠实形式化并反驳于 claim_7。"
+    },
+    {
+     "label": "Proposition 6.3",
+     "why": "素数区间乘积上勒让德符号矩阵的原始等分布命题；依赖 Definition 6.2 的 Dirichlet $L$-函数 Siegel 零点（Landau 定理）、有效 Chebotarev 密度定理（Proposition 6.5）与 Jutila 大筛法（Proposition 6.6），且 Definition 6.1 存在印刷笔误 $[r] \\times V$（应为 $P$）及 $(d/x_j)$（应为 $x_i$）。"
+    },
+    {
+     "label": "Theorem 6.4",
+     "why": "置换平均下的勒让德符号矩阵等分布主定理；依赖 Siegel 零点（Definition 6.2）、Proposition 6.3 与 Proposition 6.7，Mathlib v4.36.0 缺少 Siegel 零点与大筛法基础设施。"
+    },
+    {
+     "label": "Proposition 6.5",
+     "why": "$2$-群 Galois 扩张的无条件有效 Chebotarev 密度定理；依赖 Artin $L$-函数、$2$-群单阶表示的 Artin 猜想及 Iwaniec-Kowalski 无零点区域与显式公式，Mathlib v4.36.0 完全缺失。"
+    },
+    {
+     "label": "Proposition 6.6",
+     "why": "基于 Jutila (1975) 二次特征大筛法的双素数集勒让德符号特征和估计；文中直接引用外部文献 Lemma 3，Mathlib v4.36.0 缺少二次特征大筛法不等式。"
+    },
+    {
+     "label": "Proposition 6.7",
+     "why": "印刷版存在多处类型与公式错误无法原样形式化：主不等式写作 $(2^{-m_C} k_2! - \\{\\sigma \\in \\mathscr{P}(r_2) : x \\in X_C(\\sigma, a)\\})^2$，既缺绝对值/基数符号（导致实数减集合无法在 Lean 中键入），又出现未定义自由变量 $r_2$（应为 $k_2$）；且条件 $\\sigma^{-1}(i) \\le \\sigma^{-1}(j)$ 允许 $i = j$ 使勒让德符号 $(x_i/x_i)=0 \\ne \\pm 1$，并依赖含 $V$/$x_j$ 笔误的 Definition 6.1。"
+    },
+    {
+     "label": "Proposition 6.9",
+     "why": "盒平滑引理（将盒上密度估计过渡到整个 $S_r(N, D)$）；依赖 Proposition 5.5 与 $H_r(N, D)$ 的素数定理定量余项估计，且陈述中误将盒 $X$ 写成未定义的 $B_X$。"
+    },
+    {
+     "label": "Proposition 6.10",
+     "why": "避开稀疏平方自由序列（Siegel 零点模）的盒并集测度界；证明依赖 $S_r(N, D)$ 中含指定素因子盒计数的解析数论上界（Proposition 5.5 及 Mertens/Brun-Titchmarsh 估计），Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 6.11",
+     "why": "重证 Kane 关于椭圆曲线二次扭曲 $2$-Selmer 群分布的定量结果；依赖 $2$-Selmer 群定义、Theorem 6.4 及 Swinnerton-Dyer 马尔可夫链收敛率，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Theorem 7.1",
+     "why": "Theorem 1.1 的定量显式误差版本；直接涉及 Mathlib v4.36.0 尚未建立的椭圆曲线 $2^k$-Selmer 群 $R_{E,k}(n)$。"
+    },
+    {
+     "label": "Corollary 7.2",
+     "why": "Corollary 1.2 的显式五重对数误差版本；涉及椭圆曲线 $2^\\infty$-Selmer 余秩及 Corollary 6.11、Theorem 7.1，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 7.3",
+     "why": "Theorem 7.1 在可接受盒上的约化命题；涉及 $2^k$-Selmer 群、无 Siegel 零点盒与极奢间距盒，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 7.4",
+     "why": "在给定下阶配对与可变指标的 $X(a, P^-_{\\mathrm{pre\\text{-}gap}})$ 上第 $m$ 阶 Cassels-Tate 配对的等分布；依赖 Selmer 群、Cassels-Tate 配对与 Theorem 6.4，且印刷版存在 $n$（未绑定，应为 $n_1$ 或 $n_m$）及 $i(a, P^-)$（应为 $X(a, P^-)$）笔误。"
+    },
+    {
+     "label": "Proposition 7.5",
+     "why": "在支配子网格 $Z$ 上第 $m$ 阶 Cassels-Tate 配对的等分布；依赖 Selmer 群、Cassels-Tate 配对、支配域扩张 $M(j_1, j_2)$、有效 Chebotarev 密度定理（Proposition 6.5）及 Proposition 3.6/4.4。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -170011,6 +170152,189 @@
     "at": "2026-12-13T08:31:11Z",
     "module": "Audit.A3039",
     "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3038.claim_1": {
+   "id": "A3038.claim_1",
+   "form": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "label": "Theorem 1.4",
+   "original": "Take $m \\ge 2$, and choose any sequence of nonnegative integers $n_2 \\ge n_3 \\ge \\dots \\ge n_{m+1}$. Then $\\lim_{N \\to \\infty} \\frac{|\\{1, \\dots, N\\} \\cap R_{\\mathrm{Im}, 2}(n_2) \\cap \\dots \\cap R_{\\mathrm{Im}, m}(n_m) \\cap R_{\\mathrm{Im}, m+1}(n_{m+1})|}{|\\{1, \\dots, N\\} \\cap R_{\\mathrm{Im}, 2}(n_2) \\cap \\dots \\cap R_{\\mathrm{Im}, m}(n_m)|} = P^{\\mathrm{Mat}}(n_{m+1} \\mid n_m)$.",
+   "plain": "本文关于虚二次域 $2^\\infty$-类群分布的核心主定理：对任意整数 $m \\ge 2$ 及任意非增非负整数列 $n_2 \\ge n_3 \\ge \\dots \\ge n_{m+1}$，在 $1 \\le d \\le N$ 的无平方因子整数中，给定虚二次域 $\\mathbb{Q}(\\sqrt{-d})$ 的 $2^k$-类群满足 $\\dim_{\\mathbb{F}_2} 2^{k-1}\\mathrm{Cl}\\,\\mathbb{Q}(\\sqrt{-d})[2^k] = n_k$（$2 \\le k \\le m$）的条件下，进一步满足 $k = m + 1$ 时维数为 $n_{m+1}$ 的渐近条件比例等于随机均匀 $n_m \\times n_m$ 阶 $\\mathbb{F}_2$ 矩阵核维数恰为 $n_{m+1}$ 的概率 $P^{\\mathrm{Mat}}(n_{m+1} \\mid n_m)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "此为本文虚二次域 $2^\\infty$-类群 Cohen-Lenstra 启发式核心主定理，完整证明综合调用全篇的支配扩张（全局类域论）、Artin 配对控制、加性限制系统、Ramsey 理论、素因子泊松点过程模型、勒让德符号大筛法与无条件有效 Chebotarev 密度定理；在 $m=2$ 等经典情形与 Fouvry-Klüners 及 Cohen-Lenstra-Gerth 预测一致，未发现反例，形式化证明受限于 Mathlib v4.36.0 尚缺全局类域论、有效 Chebotarev 密度定理与 Jutila 二次特征大筛法。"
+  },
+  "A3038.claim_2": {
+   "id": "A3038.claim_2",
+   "form": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2",
+   "original": "Suppose $X = X_1 \\times \\dots \\times X_d$ is a product of finite sets, and suppose $((\\overline{Y}_S, \\overline{Y}^\\circ_S, F_S, A_S) : S \\subset [d])$ is an additive-restrictive system on $X$. Write $\\delta$ for the density of $\\overline{Y}^\\circ_\\emptyset$ in $X$, and write $|A|$ for the maximum size of a group $A_S$. Then, for any $S \\subseteq [d]$, the density of $\\overline{Y}^\\circ_S$ in $\\overline{X}_S$ is at least $\\delta^{2^{|S|}} |A|^{-3^{|S|}}$.",
+   "plain": "设 $X = X_1 \\times \\dots \\times X_d$ 为有限非空集之积，$((\\overline{Y}_S, \\overline{Y}^\\circ_S, F_S, A_S) : S \\subseteq [d])$ 为 $X$ 上的加性限制系统（Definition 3.1），$\\delta$ 为 $\\overline{Y}^\\circ_\\emptyset$ 在 $X$ 中的密度，$|A| = \\max_{S \\subseteq [d]} |A_S|$ 为群的最大阶。则对任意 $S \\subseteq [d]$，$\\overline{Y}^\\circ_S$ 在 $\\overline{X}_S$ 中的密度至少为 $\\delta^{2^{|S|}} |A|^{-3^{|S|}}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3038,
+    "at": "2026-12-13T08:32:33Z",
+    "module": "Audit.A3038",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3038.claim_3": {
+   "id": "A3038.claim_3",
+   "form": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "label": "Proposition 4.1",
+   "original": "Take $d \\ge 2$ to be an integer, take $2^{-d-1} > \\delta > 0$, and take $X_1, \\dots, X_d$ to be finite sets with cardinality at least $n > 0$. Suppose that $Y$ is a subset of $X = X_1 \\times \\dots \\times X_d$ of cardinality at least $\\delta \\cdot |X|$. Then, for any positive $r$ satisfying $r \\le \\left(\\frac{\\log n}{5 \\log \\delta^{-1}}\\right)^{1/(d-1)}$, there exists a choice of sets $Z_1, \\dots, Z_d$, each of cardinality $r$, such that $Z_1 \\times \\dots \\times Z_d \\subseteq Y$.",
+   "plain": "Ramsey/Zarankiewicz 子网格引理（与引言无编号命题一致）：对任意整数 $d \\ge 2$、实数 $0 < \\delta < 2^{-d-1}$、正整数 $n$ 及基数均至少为 $n$ 的有限集 $X_1, \\dots, X_d$，若 $Y \\subseteq X_1 \\times \\dots \\times X_d$ 满足 $|Y| \\ge \\delta |X|$，则对任意满足 $r \\le (\\frac{\\log n}{5 \\log \\delta^{-1}})^{1/(d-1)}$ 的正整数 $r$，存在各含 $r$ 个元素的子集 $Z_i \\subseteq X_i$ 使 $Z_1 \\times \\dots \\times Z_d \\subseteq Y$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3038,
+    "at": "2026-12-13T08:32:33Z",
+    "module": "Audit.A3038",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3038.claim_4": {
+   "id": "A3038.claim_4",
+   "form": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "label": "Proposition 4.3",
+   "original": "Taking $X$ and $Z$ as in the previous definition, choose $\\delta > 0$ so that $|Z| \\ge \\delta \\cdot |\\pi_S(X)|$. Suppose $|X_i| \\ge n$ for each $i \\in S$. Then, for $\\epsilon > 0$, $\\frac{|\\mathscr{G}_S(\\epsilon, Z)|}{|\\mathscr{G}_S(Z)|} \\le \\exp\\left(|\\pi_S(X)| \\cdot \\left(-\\delta \\epsilon^2 + 2^{|S|+2} \\cdot n^{-1/2^{|S|}}\\right)\\right)$.",
+   "plain": "设 $X_1, \\dots, X_d$ 为有限非空集，$S \\subseteq [d]$ 满足 $|S| \\ge 2$，$Z \\subseteq X$ 在 $\\pi_{[d] \\setminus S}$ 下的像为单点，且 $|Z| \\ge \\delta |\\pi_S(X)|$（$\\delta > 0$）；设对每个 $i \\in S$ 有 $|X_i| \\ge n$（$n \\ge 1$）。则对任意 $\\epsilon > 0$，由在 $Z$ 上取 $1$ 的比例偏离 $1/2$ 超过 $\\epsilon$ 的函数 $F : Z \\to \\mathbb{F}_2$ 所诱导的差分像 $\\mathscr{G}_S(\\epsilon, Z)$ 在全体差分像 $\\mathscr{G}_S(Z)$ 中的占比不超过 $\\exp(|\\pi_S(X)|(-\\delta\\epsilon^2 + 2^{|S|+2} n^{-1/2^{|S|}}))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3038,
+    "at": "2026-12-13T08:32:33Z",
+    "module": "Audit.A3038",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3038.claim_5": {
+   "id": "A3038.claim_5",
+   "form": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "label": "Proposition 4.4",
+   "original": "There is an absolute positive constant $A$ so that we have the following: Take $X$ and $S$ as in the previous definition. For $a \\ge 2$ and $\\epsilon > 0$, define $\\mathscr{G}_S(\\epsilon, a, X)$ to be the set of $g \\in \\mathscr{G}_S(\\pi_S(X_S))$ for which there is some $Z \\subseteq X$, some $F : Z \\to \\mathbb{F}_2$, some additive restrictive system $\\mathfrak{A}$ on $X$, and some subset $\\overline{Z}_S$ of $\\overline{X}_S$ satisfying the five conditions. Write $n$ for $\\min_{i \\in S} |X_i|$. Then, if $\\epsilon < a^{-1}$ and $\\log n \\ge A \\cdot 6^{|S|} \\log \\epsilon^{-1}$, we have $\\frac{|\\mathscr{G}_S(\\epsilon, a, X)|}{|\\mathscr{G}_S(\\pi_S(X_S))|} \\le \\exp(-|\\pi_S(X)| \\cdot n^{-1/2})$.",
+   "plain": "存在绝对正常数 $A > 0$，使得对任意有限非空集 $X_1, \\dots, X_d$、$|S| \\ge 2$ 的子集 $S \\subseteq [d]$、整数 $a \\ge 2$ 与实数 $0 < \\epsilon < a^{-1}$，若 $n = \\min_{i \\in S} |X_i|$ 满足 $\\log n \\ge A \\cdot 6^{|S|} \\log \\epsilon^{-1}$，则对任意满足题设五条加性限制系统（$|A_T| \\le a$）与偏倚计数条件的函数 $g \\in \\mathscr{G}_S(\\pi_S(X))$（文中记为 $\\mathscr{G}_S(\\pi_S(X_S))$）所构成的集合 $\\mathscr{G}_S(\\epsilon, a, X)$，其在 $\\mathscr{G}_S(\\pi_S(X))$ 中的占比不超过 $\\exp(-|\\pi_S(X)| \\cdot n^{-1/2})$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3038,
+    "at": "2026-12-13T08:32:33Z",
+    "module": "Audit.A3038",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3038.claim_6": {
+   "id": "A3038.claim_6",
+   "form": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "label": "Proposition 5.2 (1)",
+   "original": "Take $X_1, \\dots, X_n$ to be a sample as in the above definition. (1) For $\\delta > 0$ and $0 \\le L_0 < L$, the probability that this sample is not $\\delta$-comfortably spaced above $L_0$ is bounded by $\\mathcal{O}(\\delta \\cdot \\exp(-L_0))$ with absolute implicit constant.",
+   "plain": "Proposition 5.2 第 (1) 项：存在绝对正常数 $C > 0$，使得对任意 $L > 2$、满足 $|L - n| < L^{3/4}$ 的正整数 $n$、$\\delta > 0$ 及 $0 \\le L_0 < L$，在 $[0, L]^n$ 上独立均匀抽样 $X_1, \\dots, X_n$（排序统计量为 $U_{(1)} \\le \\dots \\le U_{(n)}$）时，样本在 $L_0$ 以上不满足 $\\delta$-舒适间距（即存在 $i < n$ 满足 $U_{(i)} \\ge L_0$ 且 $U_{(i+1)} - U_{(i)} < \\delta e^{-U_{(i)}}$）的概率不超过 $C \\delta e^{-L_0}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3038,
+    "at": "2026-12-13T08:32:33Z",
+    "module": "Audit.A3038",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3038.claim_7": {
+   "id": "A3038.claim_7",
+   "form": "A3038",
+   "paper": "1702.02325",
+   "user": "lizaixi01",
+   "label": "Proposition 5.6 (part 1)",
+   "original": "Given $\\epsilon$, $N$, $D$, and $r$ as above, the density of the set $\\bigcup_{|r - 0.5k| > r^{2/3}} S_{r, k}(N, D)$ in $S_r(N, D)$ is bounded by $\\mathcal{O}(\\exp(-c(\\log \\log N)^{1/3}))$ for some $c > 0$, with $c$ and the implicit constant depending only on $\\epsilon$.",
+   "plain": "按原文印刷版写 Proposition 5.6 第一部分：设 $0 < \\epsilon < 1$，$N, D$ 满足 $\\log\\log N > (1+\\epsilon)\\log\\log D > 0$，正整数 $r$ 满足 $1 \\le \\epsilon r \\le \\log u \\le \\epsilon^{-1} r$（其中 $u = \\frac{\\log N}{\\exp(F(D)-B_1)}$），则并集 $\\bigcup_{|r - 0.5k| > r^{2/3}} S_{r, k}(N, D)$ 在 $S_r(N, D)$ 中的密度为 $\\mathcal{O}(\\exp(-c(\\log\\log N)^{1/3}))$（即使允许 $N$ 充分大）。印刷版存在明确笔误：并集下标误把 $|0.5r - k| > r^{2/3}$（见下文紧邻第二部分的 $|0.5r - k| \\le r^{2/3}$）印成 $|r - 0.5k| > r^{2/3}$；因为对一切 $0 \\le k \\le r$ 均有 $r - 0.5k \\ge 0.5r$，只要 $r \\ge 9$ 就有 $0.5r > r^{2/3}$，从而该并集等于整个非空集合 $S_r(N, D)$、密度恒为 $1$，当 $N \\to \\infty$ 时不可能被 $C\\exp(-c(\\log\\log N)^{1/3}) \\to 0$ 界住，原印刷版为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3038,
+    "at": "2026-12-13T08:32:33Z",
+    "module": "Audit.A3038",
+    "name": "refute_claim_7",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
