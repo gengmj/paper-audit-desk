@@ -25,7 +25,7 @@
   "desc": "图、设计、拉姆齐与极值组合、排列",
   "color": "#2e7d4f",
   "audited": 20,
-  "open": 587,
+  "open": 588,
   "issues": 1,
   "pending": 1
  },
@@ -35,7 +35,7 @@
   "desc": "素数、多项式、有限域、矩阵与群",
   "color": "#a86b00",
   "audited": 21,
-  "open": 612,
+  "open": 613,
   "issues": 0,
   "pending": 4
  },
@@ -55,7 +55,7 @@
   "desc": "差分谱、布尔函数、相关性、互补序列",
   "color": "#b3261e",
   "audited": 15,
-  "open": 112,
+  "open": 113,
   "issues": 3,
   "pending": 4
  },
@@ -65,7 +65,7 @@
   "desc": "算法正确性、数据结构与通信复杂度下界",
   "color": "#6b4fa0",
   "audited": 0,
-  "open": 99,
+  "open": 100,
   "issues": 0,
   "pending": 0
  },

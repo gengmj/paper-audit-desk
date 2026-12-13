@@ -34300,7 +34300,94 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 1",
+     "Corollary 1'",
+     "The Alternating Sign Matrix Theorem",
+     "Crucial Fact ℵ_0",
+     "Crucial Fact ℵ_1",
+     "Crucial Fact ℵ_2",
+     "Crucial Fact ℵ_3",
+     "Crucial Fact ℵ_4",
+     "Crucial Fact ℵ_5",
+     "Vandermonde's Determinant Identity",
+     "Trivial (Yet Crucial) Fact ℵ_6",
+     "Crucial Fact ℵ_4'",
+     "Crucial Fact ℵ_5'",
+     "Crucial Fact ℵ_7",
+     "Crucial Fact ℵ_7'",
+     "Crucial Fact ℵ_8",
+     "Crucial Fact ℵ_8'",
+     "Sublemma 1.1",
+     "Subsublemma 1.1.1",
+     "Subsubsublemma 1.1.1.1",
+     "Subsubsublemma 1.1.1.2",
+     "Subsubsubsublemma 1.1.1.2.1",
+     "Subsubsubsublemma 1.1.1.2.2",
+     "Subsubsublemma 1.1.1.3",
+     "Subsublemma 1.1.2",
+     "Subsublemma 1.1.3",
+     "Sublemma 1.2",
+     "Subsublemma 1.2.1",
+     "Subsubsublemma 1.2.1.1",
+     "Subsubsublemma 1.2.1.2",
+     "Subsubsubsublemma 1.2.1.2.1",
+     "Subsubsubsubsublemma 1.2.1.2.1.1",
+     "Subsubsubsubsubsublemma 1.2.1.2.1.1.1",
+     "Subsubsubsubsubsublemma 1.2.1.2.1.1.2",
+     "Subsubsubsublemma 1.2.1.2.2",
+     "Subsubsubsublemma 1.2.1.2.3",
+     "Subsubsubsubsublemma 1.2.1.2.3.1",
+     "Subsubsubsubsubsublemma 1.2.1.2.3.1.1",
+     "Subsubsubsublemma 1.2.1.2.4",
+     "Subsubsubsublemma 1.2.1.2.5",
+     "Subsubsublemma 1.2.1.3",
+     "Sublemma 1.1'",
+     "Sublemma 1.2'",
+     "Sublemma 1.3",
+     "Sublemma 1.3'",
+     "Subsublemma 1.3.1",
+     "Subsubsublemma 1.3.1.1",
+     "Subsubsubsublemma 1.3.1.1.1",
+     "Subsubsublemma 1.3.1.2",
+     "Subsubsublemma 1.3.1.3",
+     "Subsubsublemma 1.3.1.4",
+     "Sublemma 1.4",
+     "Sublemma 1.4'",
+     "Subsublemma 1.4.1",
+     "Subsubsublemma 1.4.1.1",
+     "Subsubsubsublemma 1.4.1.1.1",
+     "Subsubsublemma 1.4.1.2",
+     "Subsubsublemma 1.4.1.3",
+     "Subsubsublemma 1.4.1.4",
+     "Subsubsubsublemma 1.4.1.4.1",
+     "Subsubsubsubsublemma 1.4.1.4.1.1",
+     "Subsubsublemma 1.4.1.5",
+     "Subsubsubsublemma 1.4.1.5.1",
+     "Subsubsublemma 1.4.1.6",
+     "Sublemma 1.1''",
+     "Sublemma 1.2''",
+     "Sublemma 1.1'''",
+     "Sublemma 1.2'''",
+     "Sublemma 1.5",
+     "Subsublemma 1.5.1",
+     "Subsubsublemma 1.5.1.1",
+     "Subsubsublemma 1.5.1.2",
+     "Subsublemma 1.5.2",
+     "Subsubsublemma 1.5.2.1",
+     "Subsubsublemma 1.5.2.2",
+     "Subsubsubsublemma 1.5.2.2.1",
+     "Subsubsublemma 1.5.2.3"
+    ],
+    "missing": [],
+    "main": "The Alternating Sign Matrix Theorem",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3010": {
    "id": "A3010",
@@ -34467,7 +34554,70 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Example 2.1 (1)-(5)",
+     "Example 2.2 (1)",
+     "Example 2.2 (2)",
+     "Example 2.2 (3)",
+     "Example 2.2 (4)",
+     "Lemma 2.3 (i)",
+     "Lemma 2.3 (ii)",
+     "Lemma 2.3 (iii)",
+     "Lemma 2.4 (i)",
+     "Lemma 2.4 (ii)",
+     "Lemma 2.4 (iii)",
+     "Lemma 2.5 (i)",
+     "Lemma 2.5 (ii)",
+     "Corollary 2.6 (i)",
+     "Corollary 2.6 (ii)",
+     "Corollary 2.6 (iii)",
+     "Theorem 2.7 (i)",
+     "Theorem 2.7 (ii)",
+     "Theorem 3.1",
+     "Corollary 3.2 (i)",
+     "Corollary 3.2 (ii)",
+     "Theorem 3.3 (i)",
+     "Theorem 3.3 (ii)",
+     "Theorem 3.3 (iii)",
+     "Corollary 3.4 (i)",
+     "Corollary 3.4 (ii)",
+     "Corollary 3.4 (iii)",
+     "Theorem 3.5 (i)",
+     "Theorem 3.5 (ii)",
+     "Theorem 3.5 (iii)",
+     "Theorem 3.6",
+     "Theorem 3.7",
+     "Theorem 3.8",
+     "Corollary 3.9 (i)",
+     "Corollary 3.9 (ii)",
+     "Corollary 3.9 (iii)",
+     "Corollary 3.10 (i)",
+     "Corollary 3.10 (ii)",
+     "Corollary 3.10 (iii)",
+     "Theorem 3.11",
+     "Theorem 4.1 (i)",
+     "Theorem 4.1 (ii)",
+     "Theorem 4.2",
+     "Theorem 5.1",
+     "Theorem 5.2",
+     "Theorem 5.4",
+     "Theorem 5.5 (i)",
+     "Theorem 5.5 (ii)",
+     "Theorem 5.6",
+     "Theorem 6.1",
+     "Theorem 6.2",
+     "Remark 6.3",
+     "Corollary 6.4 (i)-(v)"
+    ],
+    "missing": [],
+    "main": "Theorem 3.1",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3008": {
    "id": "A3008",
@@ -34504,7 +34654,21 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Corollary 1",
+     "Corollary 2"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3019": {
    "id": "A3019",
@@ -34611,7 +34775,40 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.2",
+     "Theorem 1.3",
+     "Theorem 1.4",
+     "Theorem 1.5",
+     "Corollary 1",
+     "Corollary 2",
+     "Corollary 3",
+     "Theorem 2.1",
+     "Lemma 2.2",
+     "Lemma 2.3",
+     "Lemma 2.4",
+     "Lemma 2.5",
+     "Lemma 2.6",
+     "Proposition 2.7",
+     "Proposition 2.8",
+     "Lemma 2.9",
+     "Lemma 2.10",
+     "Lemma 2.11",
+     "Lemma 2.12",
+     "Lemma 2.13",
+     "Proposition 2.14",
+     "Corollary 4"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3006": {
    "id": "A3006",
@@ -34632,7 +34829,19 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Lemma 2"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3009": {
    "id": "A3009",
@@ -34675,7 +34884,27 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 1",
+     "Corollary 1",
+     "Lemma 2",
+     "Lemma 3",
+     "Lemma 4",
+     "Theorem 1",
+     "Theorem 2",
+     "Theorem 3"
+    ],
+    "missing": [
+     "Lemma 1"
+    ],
+    "main": "",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3021": {
    "id": "A3021",
@@ -34792,7 +35021,43 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2.5",
+     "Proposition 2.6",
+     "Corollary 2.7",
+     "Corollary 2.8",
+     "Proposition 2.9",
+     "Proposition 2.10",
+     "Proposition 2.11",
+     "Proposition 2.12",
+     "Proposition 3.2",
+     "Theorem 3.3",
+     "Lemma 4.1",
+     "Theorem 4.2",
+     "Theorem 4.4",
+     "Lemma 4.5",
+     "Lemma 4.6",
+     "Theorem 4.7",
+     "Theorem 4.8",
+     "Proposition 4.9",
+     "Proposition 4.10",
+     "Lemma 4.11",
+     "Theorem 4.12",
+     "Lemma 4.13",
+     "Theorem 4.14",
+     "Theorem 4.15",
+     "Proposition 5.1",
+     "Proposition 5.2"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3023": {
    "id": "A3023",
@@ -34831,7 +35096,18 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Proposition 3.1"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3024": {
    "id": "A3024",
@@ -34852,7 +35128,28 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Main Theorem (Title / Section 1)",
+     "Section 2 (4-colourings of H)",
+     "Section 3.2 (6 triple-free 4-colourings of J)",
+     "Section 3.2 (Linking-vertex trichotomy of J)",
+     "Section 3.3 (Linking diagonals of K)",
+     "Section 3.4 (Forced monochromatic triple in L)",
+     "Section 4.1 (Graphs T and U)",
+     "Section 4.2 (Unshown 97-vertex graph with 78 spindles)",
+     "Section 4.2 (No mono triple in central H of M)",
+     "Section 4.2 (Non-4-colourability of N)",
+     "Section 5.1 (5-chromatic 1581-vertex graph G)"
+    ],
+    "missing": [],
+    "main": "Main Theorem (Title / Section 1)",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3022": {
    "id": "A3022",
@@ -34993,7 +35290,49 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2.1",
+     "Proposition 2.2",
+     "Corollary 2.5",
+     "Proposition 2.7",
+     "Corollary 2.8",
+     "Corollary 2.9",
+     "Lemma 2.11",
+     "Proposition 2.12",
+     "Corollary 2.13",
+     "Proposition 3.3",
+     "Lemma 3.5",
+     "Proposition 3.6",
+     "Theorem 3.7",
+     "Corollary 3.8",
+     "Proposition 3.9",
+     "Corollary 3.10",
+     "Theorem 3.11",
+     "Corollary 3.12",
+     "Corollary 3.14",
+     "Lemma 3.15",
+     "Theorem 3.16",
+     "Corollary 3.17",
+     "Theorem 4.1",
+     "Corollary 4.2",
+     "Theorem 5.1",
+     "Proposition 6.1",
+     "Corollary 6.2",
+     "Theorem 6.3",
+     "Corollary 6.4",
+     "Theorem 6.5",
+     "Lemma 6.6",
+     "Corollary 6.9"
+    ],
+    "missing": [],
+    "main": "Theorem 5.1",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3029": {
    "id": "A3029",
@@ -35044,7 +35383,29 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.1",
+     "Theorem 2.2",
+     "Corollary 2.3",
+     "Theorem 2.4",
+     "Corollary 2.5",
+     "Lemma 3.3",
+     "Lemma 4.1",
+     "Lemma 4.2"
+    ],
+    "missing": [
+     "Lemma 3.3",
+     "Lemma 4.1",
+     "Lemma 4.2"
+    ],
+    "main": "Theorem 2.4",
+    "at": "2026-12-13T08:10:31Z"
+   }
   },
   "A3030": {
    "id": "A3030",
@@ -35075,7 +35436,18 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem"
+    ],
+    "missing": [],
+    "main": "Theorem",
+    "at": "2026-12-13T08:10:31Z"
+   }
   }
  },
  "claims": {
@@ -162042,12 +162414,22 @@
    "label": "Lemma 1",
    "original": "For $n \\geq k \\geq 1$, the number of $n \\times k$-Gog trapezoids equals the number of $n \\times k$-Magog trapezoids.",
    "plain": "对任意满足 n ≥ k ≥ 1 的正整数，n×k-Gog 梯形（由 n-Gog 单调三角形截去 j > k 的列所得）的个数等于 n×k-Magog 梯形（1 ≤ i ≤ k, 1 ≤ j ≤ n-i+1，满足 1 ≤ c_{i,j} ≤ j、沿列不增、沿行不减）的个数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'For n ≥ k ≥ 1, the number of n×k-Gog trapezoids equals the number of n×k-Magog trapezoids.' The Lean quantifiers and the Magog inequalities match the chopped-triangle description used in the Introduction. I found no missing or reversed hypothesis.",
+     "readback": "For every natural n and k with 1 ≤ k and k ≤ n, the finite number of n×k-Gog trapezoids equals the finite number of n×k-Magog trapezoids.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "整篇 84 页论文的主体都是 Lemma 1 的证明，需要建立多元有理函数迭代常数项与迭代留数理论、五幕约化与 Act V 多项式恒等式；已在 Python 中对所有 1 ≤ k ≤ n ≤ 5 数值验证全部相等（如 n=5, k=3 时两侧均为 387），未发现反例。"
+   "open": "整篇 84 页论文的主体都是 Lemma 1 的证明，需要建立多元有理函数迭代常数项与迭代留数理论、五幕约化与 Act V 多项式恒等式；已在 Python 中对所有 1 ≤ k ≤ n ≤ 5 数值验证全部相等（如 n=5, k=3 时两侧均为 387），未发现反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_2": {
    "id": "A3004.claim_2",
@@ -162057,12 +162439,22 @@
    "label": "Corollary 1'",
    "original": "For $n \\geq 1$, the number of $n$-Gog triangles equals the number of $n$-Magog triangles.",
    "plain": "对任意 n ≥ 1，n-Gog 三角形（即大小为 n 的单调三角形）的个数等于 n-Magog 三角形的个数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'For n ≥ 1, the number of n-Gog triangles equals the number of n-Magog triangles.' The Lean sets use the n×n trapezoid arrays, which are exactly these triangles, with the same first row and monotonicity conditions.",
+     "readback": "For every n ≥ 1, the number of n-Gog triangles equals the number of n-Magog triangles.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "在论文中本推论直接取 Lemma 1 的 n = k 情形得到，证明瓶颈与 Lemma 1 相同（需完整的五幕迭代留数约化）；已在 Python 中对 n = 1, 2, 3, 4, 5 验证个数分别为 1, 2, 7, 42, 429，未发现反例。"
+   "open": "在论文中本推论直接取 Lemma 1 的 n = k 情形得到，证明瓶颈与 Lemma 1 相同（需完整的五幕迭代留数约化）；已在 Python 中对 n = 1, 2, 3, 4, 5 验证个数分别为 1, 2, 7, 42, 429，未发现反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_3": {
    "id": "A3004.claim_3",
@@ -162072,12 +162464,22 @@
    "label": "The Alternating Sign Matrix Theorem",
    "original": "The number of $n \\times n$ alternating sign matrices, for $n \\geq 1$, is $\\prod_{i=0}^{n-1} \\frac{(3i+1)!}{(n+i)!}$.",
    "plain": "对任意 n ≥ 1，n×n 交错符号矩阵（元素取自 {-1, 0, 1}、每行每列和为 1、每行每列非零元素正负交替）的个数等于乘积 ∏_{i=0}^{n-1} (3i+1)! / (n+i)!（在 ℚ 中求值避免整除截断）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says the theorem: 'The number of n×n alternating sign matrices, for n ≥ 1, is ... ∏_{i=0}^{n-1} {(3i+1)!}/{(n+i)!}.' The Lean ASM definition enforces entries in {-1,0,1}, unit row/column sums, and alternating nonzero signs. The factorial product matches the printed formula.",
+     "readback": "For every n ≥ 1, the number of n×n alternating sign matrices, viewed as a rational number, is the product from i=0 to n-1 of (3i+1)!/(n+i)!.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "本定理为论文主定理，证明依赖 Lemma 1、Gog 三角形与 ASM 双射、Magog 三角形与 TSSCPP 双射及 Andrews (1994) 的 TSSCPP 计数定理；已对 n = 1..5 核验个数 1, 2, 7, 42, 429 均吻合公式，未发现反例。"
+   "open": "本定理为论文主定理，证明依赖 Lemma 1、Gog 三角形与 ASM 双射、Magog 三角形与 TSSCPP 双射及 Andrews (1994) 的 TSSCPP 计数定理；已对 n = 1..5 核验个数 1, 2, 7, 42, 429 均吻合公式，未发现反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_4": {
    "id": "A3004.claim_4",
@@ -162087,11 +162489,33 @@
    "label": "Crucial Fact ℵ_2",
    "original": "Let $P(x)$ be a polynomial of degree $\\leq 2A$, in (the single variable) $x$, that is anti-symmetric w.r.t. to the operation $x \\rightarrow 1-x$ (i.e. $P(1-x) = -P(x)$). Then $CT_x [ P(x) / ((1-x)^{A+1} x^A) ] = 0$.",
    "plain": "设 A 为非负整数，P(x) ∈ ℚ[x] 是次数不超过 2A 且满足 P(1-x) = -P(x) 的一元多项式，则有理函数 P(x) / ((1-x)^{A+1} x^A) 的形式 Laurent 级数常数项（x^0 系数）为 0。已通过 Crucial Fact ℵ_5 完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'Let P(x) be a polynomial of degree ≤2A ... anti-symmetric ... Then CT_x [P(x)/((1-x)^{A+1}x^A)]=0.' The Lean ctUni is exactly the coefficient 0 of the one-variable Laurent expansion. Degree bound and P(1-X)=-P match printed text.",
+     "readback": "For every A and polynomial P over Q with degree at most 2A and P(1-x)=-P(x), the coefficient of x^0 in the Laurent series of P(x)/((1-x)^(A+1)x^A) is 0.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162105,7 +162529,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_5": {
    "id": "A3004.claim_5",
@@ -162115,11 +162540,33 @@
    "label": "Crucial Fact ℵ_5",
    "original": "Let $A$ be a non-negative integer, and let $P(x)$ be a Laurent polynomial in $x$ of degree $\\leq 2A$, then $CT_x [ P(x) / ((1-x)^{A+1} x^A) ] = CT_x [ P(1-x) / ((1-x)^{A+1} x^A) ]$.",
    "plain": "设 A 为非负整数，P(x) ∈ ℚ[x, x^{-1}] 是最高次幂不超过 2A 的一元 Laurent 多项式，则 P(x) / ((1-x)^{A+1} x^A) 与 P(1-x) / ((1-x)^{A+1} x^A) 的形式 Laurent 级数常数项相等。已按原文对单项式 x^b 分 b ≤ A 与 A < b ≤ 2A 完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'Let A be a non-negative integer, and let P(x) be a Laurent polynomial in x of degree ≤2A, then CT_x[...] = CT_x[...].' Lean's support condition formalizes 'degree ≤2A' for Laurent polynomials and uses the same denominator.",
+     "readback": "For every A and Laurent polynomial P whose exponents are all at most 2A, the constant term of P(x)/((1-x)^(A+1)x^A) equals the constant term of P(1-x)/((1-x)^(A+1)x^A).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162133,7 +162580,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_6": {
    "id": "A3004.claim_6",
@@ -162143,11 +162591,33 @@
    "label": "Vandermonde's Determinant Identity",
    "original": "$\\sum_{\\pi \\in \\S_k} \\sgn(\\pi) \\cdot \\pi (\\prod_{i=1}^k x_i^{i-1}) = \\prod_{1 \\leq i < j \\leq k} (x_j - x_i)$.",
    "plain": "对任意 k ∈ ℕ，在多元多项式环 ℚ[x_1, ..., x_k] 中，对置换群 S_k 求反对称和 ∑_{π ∈ S_k} sgn(π) · π(∏_{i=1}^k x_i^{i-1}) 等于 Vandermonde 乘积 ∏_{1 ≤ i < j ≤ k} (x_j - x_i)。已通过 Mathlib 的 Matrix.det_vandermonde 完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states 'Vandermonde's Determinant Identity: ∑_{π∈S_k} sgn(π) π(∏_{i=1}^k x_i^{i-1}) = ∏_{1≤i<j≤k}(x_j-x_i).' The Lean Fin k indexing uses exponents 0,...,k-1 and the same x_j-x_i Vandermonde product.",
+     "readback": "For every k, the signed sum over permutations of x_{π(1)}^0 ... x_{π(k)}^{k-1} equals ∏_{1≤i<j≤k}(x_j-x_i).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162161,7 +162631,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_7": {
    "id": "A3004.claim_7",
@@ -162171,11 +162642,33 @@
    "label": "Crucial Fact ℵ_5'",
    "original": "Let $A$ be a non-negative integer, and let $P(x)$ be a Laurent polynomial in $x$ of degree $\\leq 2A$, then $Res_x [ P(x) / ((1-x)^{A+1} x^{A+1}) ] = Res_x [ P(1-x) / ((1-x)^{A+1} x^{A+1}) ]$.",
    "plain": "设 A 为非负整数，P(x) ∈ ℚ[x, x^{-1}] 是最高次幂不超过 2A 的一元 Laurent 多项式，则 P(x) / ((1-x)^{A+1} x^{A+1}) 与 P(1-x) / ((1-x)^{A+1} x^{A+1}) 的形式留数（x^{-1} 系数）相等。已由 Crucial Fact ℵ_5 直接证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper gives the residue version: 'Res_x[P(x)/((1-x)^{A+1}x^{A+1})] = Res_x[P(1-x)/((1-x)^{A+1}x^{A+1})].' resUni in Lean is coefficient -1 of the one-variable Laurent series, matching Res_x.",
+     "readback": "For every A and Laurent polynomial P with all exponents at most 2A, the residue (coefficient of x^{-1}) of P(x)/((1-x)^(A+1)x^(A+1)) equals that of P(1-x)/((1-x)^(A+1)x^(A+1)).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162189,7 +162682,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_8": {
    "id": "A3004.claim_8",
@@ -162199,11 +162693,33 @@
    "label": "Crucial Fact ℵ_7",
    "original": "For any rational function $f(x_1 , \\ldots , x_k)$, its antisymmetrizer w.r.t. $\\S_k$: $\\sum_{\\pi \\in \\S_k} \\sgn(\\pi) \\cdot \\pi f(x_1 , \\ldots , x_k)$, is an $\\S_k$-antisymmetric function.",
    "plain": "对任意 k ∈ ℕ 及有理函数 f ∈ Frac(ℚ[x_1, ..., x_k])，其关于 S_k 的反对称化子 ∑_{π ∈ S_k} sgn(π) · π f 是 S_k-反对称函数（即任给 σ ∈ S_k，作用后等于 sgn(σ) 倍自身）。已完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'For any rational function f, its antisymmetrizer w.r.t. S_k: ∑_{π∈S_k} sgn(π)πf is an S_k-antisymmetric function.' The Lean theorem states the equivalent equivariance identity for every σ.",
+     "readback": "For every k, rational function f, and permutation σ, the S_k-antisymmetrizer of f is sent to sgn(σ) times itself under σ.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162217,7 +162733,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_9": {
    "id": "A3004.claim_9",
@@ -162227,11 +162744,33 @@
    "label": "Crucial Fact ℵ_7'",
    "original": "For any rational function $f(x_1 , \\ldots , x_k)$, its antisymmetrizer w.r.t. $W(\\B_k)$: $\\sum_{g \\in W(\\B_k)} \\sgn(g) \\cdot g f(x_1 , \\ldots , x_k)$, is a $W(\\B_k)$-anti-symmetric function.",
    "plain": "对任意 k ∈ ℕ 及有理函数 f ∈ Frac(ℚ[x_1, ..., x_k])，其关于带符号置换群 W(B_k) 的反对称化子 ∑_{g ∈ W(B_k)} sgn(g) · g f 是 W(B_k)-反对称函数（其中 (π, ε) f = ε(π f) 且 ε_i = -1 时将 x_i 替换为 1 - x_i）。已完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'For any rational function f, its antisymmetrizer w.r.t. W(B_k): ∑_{g∈W(B_k)} sgn(g)gf is a W(B_k)-anti-symmetric function.' Lean signedSign and signedActRat match the printed signed-permutation action.",
+     "readback": "For every k, rational function f, and signed permutation h, the W(B_k)-antisymmetrizer of f is sent to sgn(h) times itself under h.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162245,7 +162784,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_10": {
    "id": "A3004.claim_10",
@@ -162255,11 +162795,33 @@
    "label": "Crucial Fact ℵ_8",
    "original": "Any $S_k$-antisymmetric polynomial is divisible by $\\prod_{1 \\leq i < j \\leq k} (x_j - x_i)$.",
    "plain": "任意 S_k-反对称多项式 P ∈ ℚ[x_1, ..., x_k] 均可被 ∏_{1 ≤ i < j ≤ k} (x_j - x_i) 整除。已在唯一分解整环 ℚ[x_1, ..., x_k] 中按两两非相伴一次素因子完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'Any S_k-antisymmetric polynomial is divisible by ∏_{1≤i<j≤k}(x_j-x_i).' The Lean hypothesis permActPoly π P = sgn(π)P is exactly S_k-antisymmetry, and the divisibility is in the polynomial ring.",
+     "readback": "Any polynomial in k variables that is anti-symmetric under all ordinary permutations is divisible by the Vandermonde product ∏_{i<j}(x_j-x_i).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162273,7 +162835,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_11": {
    "id": "A3004.claim_11",
@@ -162283,11 +162846,33 @@
    "label": "Crucial Fact ℵ_8'",
    "original": "Any $W(\\B_k)$-antisymmetric polynomial is divisible by $\\Delta_k(x_1, \\dots, x_k) := \\prod_{i=1}^k (1-2x_i) \\prod_{1 \\leq i < j \\leq k} (x_j - x_i)(x_j + x_i - 1)$.",
    "plain": "任意 W(B_k)-反对称多项式 P ∈ ℚ[x_1, ..., x_k] 均可被 Δ_k(x) = ∏_{i=1}^k (1 - 2 x_i) ∏_{1 ≤ i < j ≤ k} (x_j - x_i)(x_j + x_i - 1) 整除。已在 ℚ[x_1, ..., x_k] 中完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'Any W(B_k)-antisymmetric polynomial is divisible by Δ_k(x_1,...,x_k) := ∏(1-2x_i)∏_{1≤i<j≤k}(x_j-x_i)(x_j+x_i-1).' Lean deltaPoly and signedActPoly/signedSign match the printed definition.",
+     "readback": "Any polynomial in k variables that is anti-symmetric under all signed permutations is divisible by Δ_k = ∏(1-2x_i)∏_{i<j}(x_j-x_i)(x_j+x_i-1).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162301,7 +162886,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_12": {
    "id": "A3004.claim_12",
@@ -162311,11 +162897,33 @@
    "label": "Subsubsubsublemma 1.1.1.2.2",
    "original": "Let $F_{k;a_1,\\dots,a_k}(x_1,\\dots,x_k) := ([\\prod_{i=1}^k x_i^{k-a_i+i}] \\Delta_k(x_1,\\dots,x_k)) / (\\prod_{i=1}^k x_i^{2k} \\bar x_i^{2k})$, where $k \\geq a_1 \\geq a_2 \\dots \\geq a_k \\geq 2$. Then $\\sum_{g \\in W(\\B_k)} g[F_{k;a_1,\\dots,a_k}(x)] = 0$.",
    "plain": "设 k ≥ 1 且整数序列满足 k ≥ a_1 ≥ ... ≥ a_k ≥ 2，定义有理函数 F_{k;a}(x) = (∏_{i=1}^k x_i^{k - a_i + i}) Δ_k(x) / ∏_{i=1}^k (x_i^{2k} (1 - x_i)^{2k})，则 ∑_{g ∈ W(B_k)} g[F_{k;a}(x)] = 0。已按原文用 Crucial Fact ℵ_7'、ℵ_8' 及关于 x_1 的次数比较 2k - 2 < 2k - 1 完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states (Efes'') for F_{k;a} with 'k ≥ a_1 ≥ ... ≥ a_k ≥ 2': '∑_{g∈W(B_k)} g[F_{k;a}(x)] = 0.' Lean's exponents and Δ_k/denominator agree; for k=1 the printed hypotheses are impossible and Lean is correspondingly vacuous.",
+     "readback": "For k ≥ 2 (implicitly) and a nonincreasing integer vector a with 2≤a_i≤k, if F is the rational function [∏x_i^{k-a_i+i}Δ_k]/[∏x_i^{2k}(\\bar x_i)^{2k}], then summing g[F] over all signed permutations g gives 0.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162329,7 +162937,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_13": {
    "id": "A3004.claim_13",
@@ -162339,11 +162948,33 @@
    "label": "Subsubsublemma 1.1.1.3",
    "original": "There is a unique sequence of discrete functions $X_k(n; a_1, \\dots, a_k)$, defined for $k \\geq 1$ and $(n; a_1, \\dots, a_k) \\in \\overline{Land\\_Of\\_Magog_k}$, satisfying $(P\\Delta E(X_k))$ for $n > k$ and $n \\geq a_1 \\geq \\dots \\geq a_k \\geq 1$, together with boundary/initial conditions $(X1_i)$, $(X1_k)$, $(X2)$, $(X3)$, and $(X4)$.",
    "plain": "在扩充区域 \\overline{Land_Of_Magog_k} 上（k ≥ 1，取整数值 ℤ），满足偏差分方程 ∏_{i=1}^k (I - A_i^{-1}) X_k(n; a) = X_k(n-1; a) 以及边界/初值条件 (X1_i)、(X1_k)、(X2)、(X3)（k ≥ 2）与 (X4)（X_1(1; a_1) = δ(1, a_1)）的离散函数序列 X_k 存在且在 \\overline{Land_Of_Magog_k} 上唯一。已通过良基构造与对 (k, n, ∑ a_i) 归纳完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'There is a unique sequence of discrete functions X_k(n;a_1,...,a_k), defined for k≥1 and (n;a) in overline Land_Magog_k, satisfying ... (PΔE(X_k)), (X1_i), ... (X4).' Lean's InMagogBar, recurrence, and boundary conditions match the printed over-domain and conditions; natural subtraction is safe on the stated domains.",
+     "readback": "There exists, and up to values on the Magog over-domain is unique, a family X_k(n;a) satisfying the full product recurrence ∏_{i=1}^k(I-A_i^{-1})X_k(n;a)=X_k(n-1;a) on the stated region, together with the listed zero/boundary and Eve conditions.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162357,7 +162988,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_14": {
    "id": "A3004.claim_14",
@@ -162367,12 +162999,22 @@
    "label": "Subsublemma 1.1.3",
    "original": "$\\sum_{\\pi \\in \\S_k} \\sgn(\\pi) \\cdot \\pi [ (x_1 x_2^2 \\cdots x_k^k) / ((1-x_k)(1-x_k x_{k-1}) \\cdots (1-x_k x_{k-1} \\cdots x_1)) ] = (x_1 \\cdots x_k \\prod_{1 \\leq i < j \\leq k} (x_j - x_i)) / (\\prod_{i=1}^k (1-x_i) \\prod_{1 \\leq i < j \\leq k} (1-x_i x_j))$.",
    "plain": "对任意 k ∈ ℕ，在多元有理函数域 Frac(ℚ[x_1, ..., x_k]) 中，对称群反对称和 ∑_{π ∈ S_k} sgn(π) · π[(∏_{i=1}^k x_i^i) / ∏_{i=1}^k (1 - ∏_{j=i}^k x_j)] 等于 (∏ x_i · ∏_{i<j}(x_j - x_i)) / (∏(1 - x_i) · ∏_{i<j}(1 - x_i x_j))。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states identity (Issai): '∑_{π∈S_k} sgn(π)π[x_1x_2^2...x_k^k / ((1-x_k)(1-x_kx_{k-1})...(1-x_k...x_1))] = ...' The Lean denominator product over Ici matches the displayed factors, and RHS uses the printed Vandermonde and symmetric denominator.",
+     "readback": "For every k, the signed sum over permutations of the rational function x_1x_2^2...x_k^k divided by ∏_{i=1}^k(1-x_i...x_k...x_i) equals x_1...x_k∏_{i<j}(x_j-x_i) divided by ∏(1-x_i)∏_{i<j}(1-x_ix_j).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "论文中仅引用 Pólya-Szegő [PS] VII.47 与 Macdonald Schur 函数求和恒等式而未给独立证明，形式化需建立对称函数/Schur 展开或 Cauchy-Binet 归纳；已在 Python 中对 k = 1, 2, 3, 4 精确有理数验证全部成立，未发现反例。"
+   "open": "论文中仅引用 Pólya-Szegő [PS] VII.47 与 Macdonald Schur 函数求和恒等式而未给独立证明，形式化需建立对称函数/Schur 展开或 Cauchy-Binet 归纳；已在 Python 中对 k = 1, 2, 3, 4 精确有理数验证全部成立，未发现反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_15": {
    "id": "A3004.claim_15",
@@ -162382,11 +163024,33 @@
    "label": "Subsubsubsubsublemma 1.2.1.2.1.1",
    "original": "Let $Jamie(x_1, \\dots, x_k) := \\prod_{j=1}^l \\bar x_{r_j} - (\\prod_{i=1}^k \\bar x_i)(\\prod_{j=1}^l \\prod_{i=r_{j-1}+2}^{r_j} x_i)$. Then $Jamie(x_1, \\dots, x_k) = \\sum_{p=2, p \\notin \\{r_1+1,\\dots,r_{l-1}+1\\}}^k POL(\\hat x_{p-1}, \\hat x_p) \\cdot \\bar x_p (1 - \\bar x_{p-1} x_p)$.",
    "plain": "设 k, l ≥ 1 且 0 = r_0 < r_1 < ... < r_l = k 为严格递增整数列，则多项式 Jamie(x) 可写成对所有 p ∈ {2..k} \\ {r_1+1, ..., r_{l-1}+1} 的和 ∑ POL_p · (1 - x_p) · (1 - (1 - x_{p-1}) x_p)，其中每个 POL_p 不含变量 x_{p-1} 和 x_p。已按原文用 1.2.1.2.1.1.1 和 1.2.1.2.1.1.2 完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says (Herb): 'Jamie(x)=∑_{p=2, p not in {r_1+1,...,r_{l-1}+1}}^k POL(\\hat x_{p-1},\\hat x_p)\\bar x_p(1-\\bar x_{p-1}x_p), where POL ... does not depend on x_{p-1},x_p.' Lean's activeP, xbar/xvar indexing, and vars-exclusion formalize the shorthand faithfully.",
+     "readback": "Given strictly increasing r with r_0=0 and r_l=k, the polynomial Jamie can be written as a sum over active p from 2 to k of a polynomial not involving x_{p-1} or x_p, times \\bar x_p(1-\\bar x_{p-1}x_p).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162400,7 +163064,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_16": {
    "id": "A3004.claim_16",
@@ -162410,11 +163075,33 @@
    "label": "Subsubsubsubsubsublemma 1.2.1.2.1.1.1",
    "original": "Let $U_j$, $j=1, \\dots, l$, be quantities in an associative algebra, then $1 - \\prod_{j=1}^l U_j = \\sum_{j=1}^l \\{ \\prod_{h=1}^{j-1} U_h \\} (1 - U_j)$.",
    "plain": "对任意结合含幺环 R（不要求交换）、任意 l ∈ ℕ 及序列 U : ℕ → R，有序乘积满足裂项恒等式 1 - ∏_{j=1}^l U_j = ∑_{j=1}^l (∏_{h=1}^{j-1} U_h)(1 - U_j)。已对 l 归纳完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states: 'Let U_j, j=1,...,l, be quantities in an associative algebra, then: 1-∏_{j=1}^l U_j = ∑_{j=1}^l {∏_{h=1}^{j-1}U_h}(1-U_j).' Lean ordProd preserves the left-to-right multiplication order, and Ring allows noncommutativity.",
+     "readback": "In any associative ring, for a list U_1,...,U_l, the noncommutative telescoping identity 1-∏_{j=1}^l U_j = ∑_{j=1}^l(∏_{h=1}^{j-1}U_h)(1-U_j) holds.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162428,7 +163115,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_17": {
    "id": "A3004.claim_17",
@@ -162438,11 +163126,33 @@
    "label": "Subsubsubsubsubsublemma 1.2.1.2.1.1.2",
    "original": "Let $U_j$, ($j=K, \\dots, L$), be quantities in an associative algebra, then $1 - \\prod_{i=K}^L U_i = \\sum_{p=K}^L (1 - U_p) \\{ \\prod_{h=p+1}^L U_h \\}$.",
    "plain": "对任意结合含幺环 R（不要求交换）、任意自然数 K, L 及序列 U : ℕ → R，有序乘积满足反向裂项恒等式 1 - ∏_{i=K}^L U_i = ∑_{p=K}^L (1 - U_p)(∏_{h=p+1}^L U_h)。已完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states: 'Let U_j, (j=K,...,L), be quantities in an associative algebra, then: 1-∏_{i=K}^L U_i = ∑_{p=K}^L(1-U_p){∏_{h=p+1}^L U_h}.' Lean's ordProd on the right multiplies U_{p+1}...U_L in the displayed order; empty products are handled consistently.",
+     "readback": "In any associative ring, for K≤L or empty range, 1-∏_{i=K}^L U_i equals the decreasing-telescoping sum ∑_{p=K}^L(1-U_p)(∏_{h=p+1}^L U_h).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162456,7 +163166,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_18": {
    "id": "A3004.claim_18",
@@ -162466,11 +163177,33 @@
    "label": "Subsubsublemma 1.2.1.3",
    "original": "There is a unique sequence of discrete functions $Y_k(n; a_1, \\dots, a_k)$, defined on $\\overline{Land\\_Of\\_Gog_k}$ that satisfies $(P\\Delta E(Y_k))$ valid for $n > k$ and $(n; a_1, \\dots, a_k) \\in Land\\_Of\\_Gog_k$, and initial/boundary conditions $(Y1_i)$, $(Y2)$, $(Y3)$, and $(Y4)$.",
    "plain": "在扩充区域 \\overline{Land_Of_Gog_k} 上（k ≥ 1，取整数值 ℤ），满足偏差分方程 P^{(a)}(A_1, ..., A_k) Y_k(n; a) = Y_k(n-1; a_1, min(a_1-1, a_2), ..., min(a_{k-1}-1, a_k)) 以及边界/初值条件 (Y1_i)、(Y2)、(Y3)（k ≥ 2）与 (Y4)（Y_1(1;1) = 1）的离散函数序列 Y_k 存在且在 \\overline{Land_Of_Gog_k} 上唯一。已通过良基构造与归纳完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'There is a unique sequence of discrete functions Y_k... satisfying (PΔE(Y_k)) ... (Y1_i), (Y2), (Y3), and finally the Adam condition Y_1(1;1)=1.' Lean's gogStrictDrops, gogRhsVec, InGogBar, and boundary clauses match the printed operator and domain.",
+     "readback": "There exists, and on the Gog over-domain is unique, a family Y_k(n;a) satisfying the Gog partial difference recurrence using strict drops, plus the boundary conditions a_i=k-i, a_1=n+1, the reduction at n=k, and the Adam condition.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162484,7 +163217,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_19": {
    "id": "A3004.claim_19",
@@ -162494,11 +163228,33 @@
    "label": "Subsubsubsublemma 1.3.1.1.1",
    "original": "$\\Delta_k(x_1, x_2, \\dots, x_k)|_{x_R = 1/z_i} = \\pm ((z_i - 2)(1 - 2z_i)(1 - z_i^2)(1 - z_i \\bar z_i) \\cdot \\Delta_{k-2}(x_1, \\dots, \\hat x_i, \\dots, \\hat x_R, \\dots, x_k) / z_i^{2k-1}) \\cdot \\prod_{j=1, j \\neq i, R}^k \\{ (1 - z_i z_j)(1 - z_i \\bar z_j)(z_j - z_i)(z_j + z_i - 1) \\}$.",
    "plain": "对任意域 K、任意 k 及两异指标 R ≠ i、符号赋值 ε 与变量值 x（设 z_j = ε_j(x_j) 且 z_i ≠ 0），将 Δ_k(x) 的第 R 个坐标替换为 z_i^{-1} 后，在相差一个正负号 ±1 的意义下等于 ((z_i - 2)(1 - 2 z_i)(1 - z_i^2)(1 - z_i(1 - z_i)) Δ_{k-2}(x_{\\hat i, \\hat R}) / z_i^{2k-1}) · ∏_{j ≠ i, R} (1 - z_i z_j)(1 - z_i(1 - z_j))(z_j - z_i)(z_j + z_i - 1)。已完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states identity (1.3.1.1.1): 'Δ_k(...) |_{x_R=1/z_i} = ± ...' with the displayed z_i factors and Δ_{k-2}. Lean's x' update, z_j, rem product, and denominator z_i^(2k-1) match the printed formula; the sign is allowed to depend on g and ordering.",
+     "readback": "In any field, for distinct R and i and nonzero z_i, evaluating Δ_k after replacing x_R by 1/z_i yields, up to an overall sign, the printed product of (z_i-2), (1-2z_i), (1-z_i^2), (1-z_i\\bar z_i), the reduced Δ, powers of z_i, and cross factors over j≠i,R.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162512,7 +163268,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_20": {
    "id": "A3004.claim_20",
@@ -162522,12 +163279,22 @@
    "label": "Sublemma 1.5",
    "original": "$\\Delta_k(x_1, \\dots, x_k) \\sum_{g \\in W(\\B_k)} \\sgn(g) \\cdot g [ \\prod_{i=1}^k x_i^{i+1} \\prod_{1 \\leq i < j \\leq k} (1 - \\bar x_i x_j)(1 - x_i \\bar x_j)(1 - \\bar x_i \\bar x_j) ] = (-1)^k \\Phi_k(x_1, \\dots, x_k)^2$.",
    "plain": "对任意 k ∈ ℕ，在多元多项式环 ℚ[x_1, ..., x_k] 中，Δ_k(x) 乘以 ∏_{i=1}^k x_i^{i+1} ∏_{1 ≤ i < j ≤ k} (1 - (1-x_i)x_j)(1 - x_i(1-x_j))(1 - (1-x_i)(1-x_j)) 关于 W(B_k) 的反对称化子，等于 (-1)^k Φ_k(x)^2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states (Gog=Magog): 'Δ_k ∑_{g∈W(B_k)} sgn(g)g[Q] = (-1)^k Φ_k^2', with Φ_k defined in (Gog_1). Lean's phiPoly, deltaPoly, and base products match those printed definitions exactly.",
+     "readback": "For every k, Δ_k times the signed-permutation antisymmetrizer of the three-factor product base equals (-1)^k times the square of Φ_k, where Φ_k is the signed antisymmetrizer of the two-factor base with leading (-1)^k.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "本引理为 Act V 的核心多项式恒等式，其证明依赖商多项式 Ω_k = Φ_k / Δ_k 和 L_k 在 2k-3 个特化点处的递推赋值（Subsublemmas 1.5.1 与 1.5.2）及多项式插值唯一性；已在 Python 中对 k = 1, 2, 3 精确有理数验证全部成立，未发现反例。"
+   "open": "本引理为 Act V 的核心多项式恒等式，其证明依赖商多项式 Ω_k = Φ_k / Δ_k 和 L_k 在 2k-3 个特化点处的递推赋值（Subsublemmas 1.5.1 与 1.5.2）及多项式插值唯一性；已在 Python 中对 k = 1, 2, 3 精确有理数验证全部成立，未发现反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_21": {
    "id": "A3004.claim_21",
@@ -162537,11 +163304,33 @@
    "label": "Subsubsublemma 1.5.1.1",
    "original": "$((1 - \\overline{x_2^{-1}} t)(1 - x_2^{-1} \\bar t)(1 - \\overline{x_2^{-1}} \\bar t) / (t + x_2^{-1} - 1)) \\cdot ((1 - \\bar x_2 t)(1 - x_2 \\bar t)(1 - \\bar x_2 \\bar t) / (t + x_2 - 1)) = ((1 - \\bar x_2 \\bar t)(1 - \\bar x_2 t) / x_2)^2$.",
    "plain": "对任意域 K 中满足 x_2 ≠ 0、t + x_2^{-1} - 1 ≠ 0、t + x_2 - 1 ≠ 0 的元素 x_2, t，有理函数恒等式 (1.5.1.1) 成立（其中 \\bar u := 1 - u）。已用 field_simp 与 ring 完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states identity (1.5.1.1): '[(1-\\bar{x_2^{-1}}t)...]/(t+x_2^{-1}-1) * [(1-\\bar{x_2}t)...]/(t+x_2-1) = ((1-\\bar{x_2}\\bar t)(1-\\bar{x_2}t)/x_2)^2.' Lean expands all bars as 1 minus the variable; the added nonzero hypotheses only make rational evaluations safe.",
+     "readback": "In any field, whenever x_2 and the two displayed denominators are nonzero, the product of the two t-brackets involving x_2 and x_2^{-1} equals the displayed square divided by x_2^2.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162555,7 +163344,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_22": {
    "id": "A3004.claim_22",
@@ -162565,11 +163355,33 @@
    "label": "Subsubsublemma 1.5.1.2",
    "original": "$((x_2^{-1})^2 / (1 - 2x_2^{-1})) \\cdot (x_2^2 / (1 - 2x_2)) \\cdot ((1 - \\overline{x_2^{-1}} x_2)(1 - x_2^{-1} \\bar x_2)(1 - \\overline{x_2^{-1}} \\bar x_2) / (x_2 + x_2^{-1} - 1)) = 1$.",
    "plain": "对任意域 K 中满足 x_2 ≠ 0、1 - 2 x_2^{-1} ≠ 0、1 - 2 x_2 ≠ 0、x_2 + x_2^{-1} - 1 ≠ 0 的元素 x_2，有理函数恒等式 (1.5.1.2) 恒等于 1。已用 field_simp 与 ring 完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states identity (1.5.1.2): '(x_2^{-1})^2/(1-2x_2^{-1}) * x_2^2/(1-2x_2) * [...] = 1.' Lean's factors use the printed bars, and the added hypotheses avoid division by zero without changing the rational identity.",
+     "readback": "In any field, with x_2 and the displayed denominators nonzero, the product of three fractions involving x_2, x_2^{-1}, and x_2+x_2^{-1}-1 equals 1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162583,7 +163395,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_23": {
    "id": "A3004.claim_23",
@@ -162593,11 +163406,33 @@
    "label": "Subsubsubsublemma 1.5.2.2.1",
    "original": "For each signed permutation $(\\sigma, \\epsilon')$ of $W(\\B_3)$, $(\\sigma, \\epsilon')[(1 - x_1 \\bar x_2)(1 - \\bar x_1 \\bar x_2)(1 - x_1 \\bar x_3)(1 - \\bar x_1 \\bar x_3)(1 - x_2 \\bar x_3)(1 - \\bar x_2 \\bar x_3)]$ vanishes when $x_3 = (\\bar x_2)^{-1}$ and $x_1 = (x_2)^{-1}$.",
    "plain": "对任意域 K 中满足 x_2 ≠ 0 且 1 - x_2 ≠ 0 的元素 x_2 及 W(B_3) 中全部 48 个带符号置换 (σ, ε')，将 (σ, ε') 作用在 (1-x_1 \\bar x_2)(1-\\bar x_1 \\bar x_2)(1-x_1 \\bar x_3)(1-\\bar x_1 \\bar x_3)(1-x_2 \\bar x_3)(1-\\bar x_2 \\bar x_3) 上并在 x_1 = x_2^{-1}, x_3 = (1-x_2)^{-1} 处求值，结果恒为 0。已穷尽所有 48 种情形完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper says 'For each signed permutation (σ,ε') of W(B_3), (σ,ε')[...six factors...] vanishes when x_3=(\\bar x_2)^{-1} and x_1=(x_2)^{-1}.' Lean uses the same signed-permutation action convention and the required inverse substitutions; the printed identity is an all-case statement over W(B_3).",
+     "readback": "For any signed permutation of three signed variables and any field x_2 with x_2 and 1-x_2 nonzero, after substituting x_1=x_2^{-1}, x_3=(1-x_2)^{-1}, the signed permutation of the six-factor product vanishes.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162611,7 +163446,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_24": {
    "id": "A3004.claim_24",
@@ -162621,11 +163457,33 @@
    "label": "Subsubsublemma 1.1.1.1",
    "original": "Let $k \\geq 1$. The following partial recurrence holds in the subset of $\\overline{Land\\_Of\\_Magog_k}$ of points $(n; a_1, \\dots, a_k)$ for which $n > k$, and $n \\geq a_1 \\geq a_2 \\geq \\dots \\geq a_k \\geq 1$: $\\{\\prod_{i=1}^k (I - A_i^{-1})\\} B_k(n; a_1, \\dots, a_k) = B_k(n-1; a_1, \\dots, a_k)$. $B_k(n; a_1, \\dots, a_k)$ also satisfies the initial/boundary conditions in $(n; a_1, \\dots, a_k) \\in \\overline{Land\\_Of\\_Magog_k}$: $(B1_i)$ $B_k=0$ on $a_i - a_{i+1} = -1$; $(B1_k)$ $B_k=0$ on $a_k = 0$; $(B2)$ $B_k(n; n+1, a_2, \\dots, a_k) = 0$; $(B3)$ $B_k(k; a_1, \\dots, a_k) = B_{k-1}(k; a_1, \\dots, a_{k-1})\\delta(a_k, 1)$; and $(B4)$ $B_1(1; a_1) = \\delta(a_1, 1)$.",
    "plain": "右边界为 a_1,...,a_k 的 n×k Magog 梯形计数函数 B_k（在扩充区域 \\overline{Land_Of_Magog_k} \\setminus Land_Of_Magog_k 上自然取 0）满足完整偏差分方程系统 MagogRecSystem：n>k 时 ∏_{i=1}^k (I - A_i^{-1}) B_k(n; a) = B_k(n-1; a)，以及边界/初值条件 (B1_i)、(B1_k)、(B2)、(B3)（k≥2）和 (B4)（B_1(1; a_1) = δ(a_1, 1)）。已从组合定义完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states Subsubsublemma 1.1.1.1: B_k(n;a) satisfies (PΔE(B_k)), (B1_i), (B1_k), (B2), (B3), and (B4) on the Magog domains. magogB counts Magog trapezoids with prescribed rightmost border and is 0 when impossible, matching the printed extension.",
+     "readback": "The combinatorial Magog border-count function B_k(n;a), extended by 0 outside the natural domain, satisfies the Magog partial difference recurrence and all the listed boundary, reduction, and Eve conditions.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162639,7 +163497,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3004.claim_25": {
    "id": "A3004.claim_25",
@@ -162649,11 +163508,33 @@
    "label": "Subsubsublemma 1.2.1.1",
    "original": "Let $k \\geq 1$ and for any non-increasing vector of non-negative integers $a=(a_1,\\dots,a_k)$, define $P^{(a)}(A_1,\\dots,A_k) := \\prod_{\\{i \\mid a_i - a_{i+1} > 0\\}}(I - A_i^{-1})$ (with $a_{k+1}=0$). $\\tilde M_k$ satisfies the partial recurrence $P^{(a)}(A_1,\\dots,A_k)\\tilde M_k(n; a_1,\\dots,a_k) = \\tilde M_k(n-1; a_1, \\min(a_1-1,a_2), \\dots, \\min(a_{k-1}-1,a_k))$ whenever $n > k$ and $(n; a_1,\\dots,a_k) \\in Land\\_Of\\_Gog_k$, together with the initial/boundary conditions on $\\overline{Land\\_Of\\_Gog_k}$: $(M1_i)$ $\\tilde M_k = 0$ on $a_i = k-i$; $(M2)$ $\\tilde M_k(n; n+1, a_2, \\dots, a_k) = 0$; $(M3)$ $\\tilde M_k(k; k, a_2, \\dots, a_k) = \\tilde M_{k-1}(k; a_2, \\dots, a_k)$; and $(M4)$ $\\tilde M_1(1; 1) = 1$.",
    "plain": "由 n×k Gog 梯形边界计数 M_k 经对角线求和定义的辅助计数函数 \\tilde M_k（在 \\overline{Land_Of_Gog_k} \\setminus Land_Of_Gog_k 上取 0）满足完整偏差分方程系统 GogRecSystem：n>k 且 (n; a) ∈ Land_Of_Gog_k 时 P^{(a)} \\tilde M_k(n; a) = \\tilde M_k(n-1; a_1, min(a_1-1, a_2), ..., min(a_{k-1}-1, a_k))，以及边界/初值条件 (M1_i)、(M2)、(M3)（k≥2）和 (M4)（\\tilde M_1(1; 1) = 1）。已从 Gog 梯形组合定义完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3004,
+     "verdict": "ok",
+     "note": "Paper states Subsubsublemma 1.2.1.1: \\tilde M_k satisfies (PΔE(\\tilde M_k)), (M1_i), (M2), (M3), and (M4) on Land/overline domains. gogMtilde is defined by the printed sums and the n=k recursive tail, with zero outside InGog, matching the stated extension.",
+     "readback": "The auxiliary Gog count function \\tilde M_k(n;a), defined by summation over b with a local recurrence at n=k, satisfies the Gog strict-drop partial difference recurrence and the printed boundary and Adam conditions.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -162667,7 +163548,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3010.claim_1": {
    "id": "A3010.claim_1",
@@ -162677,11 +163559,35 @@
    "label": "Lemma 2.3 (i)",
    "original": "Let $G$ be a graph on $n$ vertices and $\\mathcal{F}$ and $\\mathcal{F}'$ be two families of graphs. The following assertions hold. (i) If $\\mathcal{F}' \\subseteq \\mathcal{F}$, then $\\iota(G,\\mathcal{F}') \\le \\iota(G, \\mathcal{F})$.",
    "plain": "图族用 Sigma 型编码：族成员是 $\\Sigma m:\\mathbb{N},\\ \\mathrm{SimpleGraph}(\\mathrm{Fin}(m+1))$，即顶点数 $m+1\\ge 1$ 的有限简单图（论文的族成员都非空）。Occurs 表示该成员作为（不必诱导的）子图出现在点集 T 诱导的子图里，与论文『$H$ 不必是诱导子图』的约定一致。$\\iota(G,\\mathcal{F})$ 是最小的使 $R(S)=V\\setminus N[S]$ 不含 $\\mathcal{F}$ 任何成员的 $|S|$。断言：族越大，隔离数不减；证明是把 $\\mathcal{F}$-free 取最小集直接转成 $\\mathcal{F}'$-free。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "ok",
+     "note": "Paper: 'If $\\mathcal{F}' \\subseteq \\mathcal{F}$, then $\\iota(G,\\mathcal{F}') \\le \\iota(G, \\mathcal{F})$.' The Lean quantifies over all finite simple graphs and all graph families, and uses the formal definition of iotaF; the monotonicity is expressed exactly as printed.",
+     "readback": "For every finite type and simple graph G on that type, and for every two families of graph types, if Fam' is a subset of Fam then the Fam'-isolation number of G is at most the Fam-isolation number of G.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -162697,7 +163603,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3010.claim_2": {
    "id": "A3010.claim_2",
@@ -162707,11 +163614,35 @@
    "label": "Lemma 2.4 (i)",
    "original": "Let $G$ be a graph on $n$ vertices and $\\mathcal{F}$ a family of graphs. The following assertions hold. (i) $\\iota(G,\\mathcal{F}) \\le \\gamma(G)$.",
    "plain": "若是支配集 $S$（每个 $v\\notin S$ 在 $S$ 中有邻点），则 $R(S)=V\\setminus N[S]=\\emptyset$，空点集当然不含任何族成员，所以 $S$ 是 $\\mathcal{F}$-isolating 集。因此 $\\iota(G,\\mathcal{F})$ 不超过最小支配集大小 $\\gamma(G)$。（族成员非空是必要条件，Sigma 编码已保证成员至少有一个顶点。）",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "ok",
+     "note": "Paper: '$\\iota(G,\\mathcal{F}) \\le \\gamma(G)$.' The Lean uses iotaF for the family-based isolation number and gamma for domination; the statement is universal over finite graphs and families, matching the printed lemma.",
+     "readback": "For every finite simple graph G and every family of graphs, the isolation number of G with respect to that family is at most the domination number of G.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -162727,7 +163658,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3010.claim_3": {
    "id": "A3010.claim_3",
@@ -162737,11 +163669,35 @@
    "label": "Example 2.2 (1)",
    "original": "For $k \\le n-1$, $\\iota_k(\\overline{K_n}) = 0$ and $\\iota_k(K_n) = 1$.",
    "plain": "照印刷版：对所有 n≥1 和所有 k ≤ n-1 断言 ι_k(K_n)=1 且 ι_k(\\bar{K_n})=0。按论文自己的定义（Example 2.1(3)：{K_{1,k+1}}-isolating 等价于剩余点集最大度 ≤ k），K_n 里 R(S) 诱导 K_{n-|S|}，故 ι_k(K_n) 是使 n-|S|-1 ≤ k 的最小 |S|，即 ι_k(K_n)=n-1-k（k<n 时；k≥n-1 时为 0）。所以印刷版的「=1」只在 k=n-2 时成立（n=1,k=0 时 ι_0(K_1)=0；n=4,k=0 时 ι_0(K_4)=3，都不是 1）。本命题照印刷版写（k ≤ n-1 时 =1），故为假；反例取 n=2,k=1：K_2 的最大度为 1 ≤ k，空集已是 1-isolating，ι_1(K_2)=0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "ok",
+     "note": "Paper: 'For $k \\le n-1$, $\\iota_k(\\overline{K_n}) = 0$ and $\\iota_k(K_n) = 1$.' The Lean keeps the printed bound $k \\le n-1$ and the order of the two conclusions; it does not silently correct the apparent error (for example n=2,k=1). The added $1 \\le n$ is the usual positive-order convention for $K_n$ and avoids n=0 junk cases.",
+     "readback": "For all natural numbers n and k, if n is at least 1 and k is at most n-1, then the k-isolation number of the empty graph on n vertices is 0 and the k-isolation number of the complete graph on n vertices is 1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3010",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "ZJYUESTC",
@@ -162757,7 +163713,9 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z",
+   "severity": "实质性"
   },
   "A3010.claim_4": {
    "id": "A3010.claim_4",
@@ -162767,11 +163725,35 @@
    "label": "Section 6, opening observation",
    "original": "Observe that $\\iota(G) = 0$ if and only if $G = \\overline{K_n}$.",
    "plain": "$\\iota(G)=0$ 等价于 $G$ 没有边（即 $G=\\overline{K_n}$）。理由：$\\iota(G)=0$ 表示存在 $0$ 元的 isolating 集，即 $\\emptyset$ 是 isolating 集，也就是 $R(\\emptyset)=V$ 是独立集，等价于 $G$ 没有边。反过来无边图的整个点集是独立集，$\\emptyset$ 即可。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "ok",
+     "note": "Paper: 'Observe that $\\iota(G) = 0$ if and only if $G = \\ov{K_n}$.' The Lean translates this as iota G = 0 iff the graph is edgeless. I read the formalized observation as this first equivalence; the following lower-bound sentence is a separate consequence not encoded in claim_4.",
+     "readback": "For every finite simple graph G, its isolation number is 0 exactly when G has no adjacent pair of vertices.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -162787,7 +163769,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3010.claim_5": {
    "id": "A3010.claim_5",
@@ -162797,12 +163780,22 @@
    "label": "Theorem 3.1",
    "original": "Let $G$ be a connected graph on $n \\ge 3$ vertices and different from $C_5$. Then $\\iota(G) \\le \\frac{n}{3}$ and this bound is sharp.",
    "plain": "连通用 ∀u v, G.Reachable u v 表示；「不是 C_5」在连通图里等价于「并非 n=5 且所有顶点度为 2」（连通且 5 点全 2 正则当且仅当是 5-圈），这样避免 Mathlib 缺 cycleGraph/图同构接口。原文是「ι(G) ≤ n/3 **and this bound is sharp**」，故本命题写成合取：(1) 3·ι(G) ≤ n；(2) 存在连通的、满足同一排除条件的图使 3·ι(G)=n（sharpness）。第 (2) 项显式取存在某个 n 与连通图 G 使 3ι(G)=n——原文的构造是「每个顶点接一个 K_2」那一族。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "problem",
+     "note": "Paper: 'Let $G$ be a connected graph on $n \\ge 3$ vertices and different from $C_5$. Then $\\iota(G) \\le \\frac{n}{3}$ and this bound is sharp.' The universal bound and the exclusion of C5 are encoded correctly, but the sharpness conjunct only gives one finite equality witness. The paper's sharpness is supported by constructions from an arbitrary connected graph, yielding arbitrarily large examples, so the Lean under-formalizes the printed sharpness assertion.",
+     "readback": "Every finite connected simple graph with at least three vertices, and not a 5-cycle (formally not a graph with five vertices in which every vertex has degree 2), has isolation number at most one third of its order; in addition, there exists at least one finite connected graph of order at least three whose order equals three times its isolation number.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "论文用 BFS 树的复杂归纳：对倒数第二层做十几种情形的分类（Case 1 / Subcase 1.1–1.3；Case 2 / Subcase 2.1(i)-(iii)、2.2(i)-(iii)），每步构造孤点集并验证剩余集独立。卡在 Subcase 2.2(iii)：需要把 G* = G−{x,y,z} 上的归纳假设与 G 的连通性/l≥2 条件对齐，同时要处理 2.2(i) 里「G 是 C+vx」的显式结构；Mathlib 没有 BFS 树、树的层分解（generation）与直径路 API，取不出「V_{l-2} 中带孙子的顶点」并证明删去三顶点后仍连通。反例搜索：试了 C_5 附近、K_{1,2} 粘接、小网格 P_s×P_t（s,t≤4）与完全二部图，均不违反 3ι≤n。"
+   "open": "论文用 BFS 树的复杂归纳：对倒数第二层做十几种情形的分类（Case 1 / Subcase 1.1–1.3；Case 2 / Subcase 2.1(i)-(iii)、2.2(i)-(iii)），每步构造孤点集并验证剩余集独立。卡在 Subcase 2.2(iii)：需要把 G* = G−{x,y,z} 上的归纳假设与 G 的连通性/l≥2 条件对齐，同时要处理 2.2(i) 里「G 是 C+vx」的显式结构；Mathlib 没有 BFS 树、树的层分解（generation）与直径路 API，取不出「V_{l-2} 中带孙子的顶点」并证明删去三顶点后仍连通。反例搜索：试了 C_5 附近、K_{1,2} 粘接、小网格 P_s×P_t（s,t≤4）与完全二部图，均不违反 3ι≤n。",
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3010.claim_6": {
    "id": "A3010.claim_6",
@@ -162812,12 +163805,22 @@
    "label": "Theorem 6.1",
    "original": "Let $G$ be a graph with minimum degree $\\delta$. Then, if $\\iota(\\overline{G}) \\ge 3$, $\\iota(G)+ \\iota(\\overline{G}) \\le \\delta+1$.",
    "plain": "『最小度为 $\\delta$』拆成两条：所有顶点度 $\\ge D$，且存在顶点度恰为 $D$（即 $D=\\delta(G)$，避免为空图定义 min）。$\\overline{G}$ 用 Mathlib 的 $G^{\\complement}$。断言：若补图隔离数至少 3，则两图隔离数之和不超过 $\\delta+1$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "ok",
+     "note": "Paper: 'Let $G$ be a graph with minimum degree $\\delta$. Then, if $\\iota(\\ov{G}) \\ge 3$, $\\iota(G)+ \\iota(\\ov{G}) \\le \\delta+1$.' The Lean encodes minimum degree by D being a lower bound and attained, and uses Gᶜ for the complement; the implication and conclusion match.",
+     "readback": "For every finite simple graph G and natural D, if every vertex of G has degree at least D and some vertex has degree D, i.e. D is the minimum degree, and if the complement of G has isolation number at least 3, then the sum of the isolation number of G and that of its complement is at most D+1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "论文证明本身不完整：证明里出现从未定义的集合 $X$（原文『Let $Y = V \\setminus N_G[u]$ and $X' = N_G(u) \\setminus X$』，$X$ 无定义；后文又写『by the minimality condition on $X$』），无法照抄。独立路线：需先证 $\\delta(G)\\ge4$ 时 $\\mathrm{diam}(G)\\le2$、由 $\\iota(\\overline G)\\ge3$ 得 $|N_G(x)\\cap N_G(y)|\\ge2$，再做以最小度顶点为中心的精细计数；我化成计数不等式后未能闭合。反例搜索：$n\\le 8$、$\\delta\\le4$ 的小图枚举无违背者；$K_{4,4}$、$K_{4,4,4}$、$C_5$ 的补、Petersen 图均满足。"
+   "open": "论文证明本身不完整：证明里出现从未定义的集合 $X$（原文『Let $Y = V \\setminus N_G[u]$ and $X' = N_G(u) \\setminus X$』，$X$ 无定义；后文又写『by the minimality condition on $X$』），无法照抄。独立路线：需先证 $\\delta(G)\\ge4$ 时 $\\mathrm{diam}(G)\\le2$、由 $\\iota(\\overline G)\\ge3$ 得 $|N_G(x)\\cap N_G(y)|\\ge2$，再做以最小度顶点为中心的精细计数；我化成计数不等式后未能闭合。反例搜索：$n\\le 8$、$\\delta\\le4$ 的小图枚举无违背者；$K_{4,4}$、$K_{4,4,4}$、$C_5$ 的补、Petersen 图均满足。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3010.claim_7": {
    "id": "A3010.claim_7",
@@ -162827,11 +163830,35 @@
    "label": "Corollary 2.6 (i)",
    "original": "Let $G$ be a graph on $n$ vertices. Let $k \\ge 0$ be an integer such that $\\Delta(F) \\ge k+1$ for all $F \\in \\mathcal{F}$. Then $\\iota(G, \\mathcal{F}) \\le \\iota_k(G)$.",
    "plain": "「Δ(F) ≥ k+1」写成「存在 H 的一个顶点 i，使它在 H 中的度 ≥ k+1」（度用 deg H.2 i，即 H 上 i 的邻点个数）。证明不用显式构造 K_{1,k+1}：既然 S 是 k-isolating（R(S) 诱导的最大度 ≤ k），若某个 F∈𝓕 出现在 R(S) 里、见证映射为 f，则 f 把 i 的 ≥k+1 个邻点单射进 nbIn G (R(S)) (f i)，与最大度 ≤ k 矛盾。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "ok",
+     "note": "Paper: 'Let $k \\ge 0$ be an integer such that $\\Delta(F) \\ge k+1$ for all $F \\in \\mathcal{F}$. Then $\\iota(G, \\mathcal{F}) \\le \\iota_k(G)$.' The Lean replaces $\\Delta(H) \\ge k+1$ by the equivalent existence of a vertex with degree at least k+1 in H.2, and uses iotak for iota_k.",
+     "readback": "For every finite simple graph G, every natural k, and every family of graph types such that each member of the family has some vertex of degree at least k+1, the isolation number of G with respect to that family is at most the k-isolation number of G.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -162847,7 +163874,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3010.claim_8": {
    "id": "A3010.claim_8",
@@ -162857,8 +163885,17 @@
    "label": "Remark 6.3",
    "original": "Observe that, if $\\delta(G) \\le 1$, then $\\iota(\\overline{G}) = 1$.",
    "plain": "「δ(G) ≤ 1」写成「存在度 ≤ 1 的顶点」的对偶形式：所有顶点度 ≥ D 且某点度恰为 D（D 即最小度）。断言补图的隔离数为 1。照印刷版（原文没有 n 的下界）此式为假：取 G=K_2（δ=1）则补图是两点无边图，ι=0≠1；n=1 时 ι(补)=0。反例用 α=Fin 2、G=⊤、D=1：补图的每条边要同时满足「两端不同」和「不是 ⊤ 的边」，不可能存在，所以 ι(补)=0，而命题要求 =1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3010,
+     "verdict": "problem",
+     "note": "Paper: 'Observe that, if $\\delta(G) \\le 1$, then $\\iota(\\ov{G}) = 1$.' The Lean omits the essential hypothesis $D \\le 1$ and asserts the conclusion for every minimum degree. This is not the printed remark; for instance G = K_2 has minimum degree 1 but its complement is edgeless, so iota(Gᶜ) = 0, not 1.",
+     "readback": "For every finite simple graph G and natural D, if D is the minimum degree of G (all degrees are at least D and some vertex has degree D), then the isolation number of the complement of G is equal to 1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -162877,7 +163914,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_1": {
    "id": "A3008.claim_1",
@@ -162887,12 +163925,22 @@
    "label": "Theorem 1",
    "original": "There are no zeros of $\\zeta(\\sigma+it)$ for $|t|\\geq 2$ and \\[ \\sigma > 1 - \\frac{1}{5.573412 \\log |t|}. \\]",
    "plain": "逐字对照编号陈述(149-154行): ζ 为 Riemann zeta 函数(Mathlib riemannZeta), σ+it 编码为 (σ:ℂ)+(t:ℂ)·I; 量词为任意实数 σ,t, 前提 |t|≥2 与 σ>1-1/(5.573412·log|t|), 严格大于号照印, 结论该点 ζ≠0。log 为自然对数。注意摘要(37行)写作 σ≥, 与编号定理的严格 > 不一致, 本条按编号陈述照印。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "Paper: 'There are no zeros of ζ(σ+it) for |t|≥2 and σ > 1 - 1/(5.573412 log|t|).' The Lean statement has the same universal real sigma and t, the same strict lower bound on sigma, and the same nonzero conclusion. It avoids the log-zero pitfall because |t|≥2.",
+     "readback": "For all real sigma and t, if the absolute value of t is at least 2 and sigma is strictly greater than 1 minus one divided by 5.573412 times log(abs t), then the Riemann zeta function at sigma + i t is nonzero.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点: 证明走 Kadiri 方法(第2节主不等式253-259行)加改进(295-306行: 参数 T0=3.06·10^10 取自已验 RH 高度引文[PlattPi]、t0=10^5、θ=1.85573、r=5、R=5.7, 迭代至 R0=5.573412)与第4节误差项 C(η)=C1+C2+C3+C4 的展开(332-459行, 用外部 Lemma 3.6、Lehman 结果与零点求和 Σ 界), 并依赖 F16 多项式非负性仅由模拟退火构造方法声称(281-284行)。Mathlib 有 riemannZeta 但没有 Kadiri 式显式零点自由区域定理及该误差项体系。已试方向: 检索 Mathlib 仅有 Re>1 的 Euler 乘积非零与一般 PNT, 未找到 5.573412 常数的经典型区域结果。反例方向: 数值上区域成立, 未找到反例。"
+   "open": "卡点: 证明走 Kadiri 方法(第2节主不等式253-259行)加改进(295-306行: 参数 T0=3.06·10^10 取自已验 RH 高度引文[PlattPi]、t0=10^5、θ=1.85573、r=5、R=5.7, 迭代至 R0=5.573412)与第4节误差项 C(η)=C1+C2+C3+C4 的展开(332-459行, 用外部 Lemma 3.6、Lehman 结果与零点求和 Σ 界), 并依赖 F16 多项式非负性仅由模拟退火构造方法声称(281-284行)。Mathlib 有 riemannZeta 但没有 Kadiri 式显式零点自由区域定理及该误差项体系。已试方向: 检索 Mathlib 仅有 Re>1 的 Euler 乘积非零与一般 PNT, 未找到 5.573412 常数的经典型区域结果。反例方向: 数值上区域成立, 未找到反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_2": {
    "id": "A3008.claim_2",
@@ -162902,11 +163950,33 @@
    "label": "Theorem 2",
    "original": "Let $P_n$ denote the set of even trigonometric polynomials $f_n(\\varphi)=\\sum_{k=0}^n a_k\\cos(k\\varphi)$ of degree $n$ having each $a_k\\geq0$ and $a_1>a_0$, and let \\[ V = \\lim_{n\\to\\infty} \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}. \\] Then $34.468305 < V < 34.4889920009$.",
    "plain": "as_printed 读法: 严格按 Theorem 2(166-172行, PDF 第3页)内部对 P_n 的重定义: 只要求 ak≥0 与 a1>a0, 不含全局定义(78行, PDF 第2页)中的 f_n(φ)≥0 条件; 此处疑似漏印条件(笔误)。V 的 lim 在 Lean 中从次数 1 起重索引 (k+1), 不改变极限; Vn 是该集合 ratio 的 sInf。已 refute: 每个 n≥1 取 a=(0,1,0,...) 得 ratio=1 (claim_8), 故任一如此极限 V≤1, 与下界 34.468305 矛盾。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "Paper Theorem 2 as printed says 'Let P_n denote the set of even trigonometric polynomials ... having each a_k≥0 and a_1>a_0' and then gives 34.468305 < V < 34.4889920009. Lean uses exactly the printed coefficient-only class, so it preserves the printed omission of the condition f_n(φ)≥0. The shift k+1 does not affect the limit.",
+     "readback": "There exists a real V such that the sequence, indexed by k, of infimum Landau ratios for degree k+1 coefficient sequences satisfying a_k≥0 up to degree and a_0<a_1 converges to V, and V lies strictly between 34.468305 and 34.4889920009.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "ff66ccff",
@@ -162920,7 +163990,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z",
+   "severity": "实质性"
   },
   "A3008.claim_3": {
    "id": "A3008.claim_3",
@@ -162930,12 +164002,22 @@
    "label": "Corollary 1",
    "original": "Let $\\epsilon_{0}(x) = \\sqrt{\\frac{8}{17 \\pi}} X^{1/2}e^{-X}, \\quad X = \\sqrt{(\\log x)/R}, \\quad R = 6.315.$ Then $|\\theta(x) - x| \\leq x \\epsilon_{0}(x), \\quad x \\geq 149$, $|\\psi(x) - x| \\leq x \\epsilon_{0}(x), \\quad x \\geq 23$.",
    "plain": "θ、ψ 按746行定义 θ(x)=∑_{p≤x} log p、ψ(x)=∑_{n≤x} Λ(n), 与 Mathlib Chebyshev.theta/psi(对 ⌊x⌋₊ 求和)逐字一致; ε0 按705-708行, R=6.315, X=√((log x)/R), x≥23 时 X^{1/2}=√X 已写为 sqrt 嵌套; 两条不等式分别在 x≥149、x≥23, ≤ 照印。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "Paper Corollary 1 gives |θ(x)-x|≤xε_0(x), x≥149, and |ψ(x)-x|≤xε_0(x), x≥23, with ε_0(x)=sqrt(8/(17π)) X^{1/2}e^{-X}, X=sqrt(log x/6.315). The Lean eps0 expands this identically, and the non-strict x-bounds and quantifiers match.",
+     "readback": "The absolute difference between Chebyshev theta(x) and x is at most x times the printed epsilon_0(x) for every real x with 149≤x, and the same type of bound holds for Chebyshev psi(x) for every real x with 23≤x.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点: 证明在718-723行, 由 Theorem 1 化为 σ≥1-1/(6.315·log|t/17|) (t≥24) 的区域(720-722行)再套 [Trudgianprime] 第2页的论证, 本文未展开其数值计算; Mathlib 无此 ε0 形状的显式 PNT 误差项。已试方向: Mathlib Chebyshev 文件只有 θ、ψ 的一般界, 无 149/23 起点与该常数; 反例方向: x=149、x=23 处数值差均小于右端, 未见反例。"
+   "open": "卡点: 证明在718-723行, 由 Theorem 1 化为 σ≥1-1/(6.315·log|t/17|) (t≥24) 的区域(720-722行)再套 [Trudgianprime] 第2页的论证, 本文未展开其数值计算; Mathlib 无此 ε0 形状的显式 PNT 误差项。已试方向: Mathlib Chebyshev 文件只有 θ、ψ 的一般界, 无 149/23 起点与该常数; 反例方向: x=149、x=23 处数值差均小于右端, 未见反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_4": {
    "id": "A3008.claim_4",
@@ -162945,12 +164027,22 @@
    "label": "Corollary 2",
    "original": "If $x\\geq 229$ then $|\\pi(x) - \\li(x)| \\leq 0.2593 \\frac{x}{(\\log x)^{3/4}} \\exp\\left(-\\sqrt{\\frac{\\log x}{6.315}}\\right)$.",
    "plain": "π(x) 为不超过 x 的素数个数, Lean 写为 Nat.primeCounting ⌊x⌋₊ (x≥229 时与实变量定义一致); li(x)=∫_2^x dt/log t 写为 liFun 的区间积分; (log x)^{3/4} 为实数幂 rpow, x≥229 时 log x>0 无默认值陷阱; 常数 0.2593 与 6.315 照印。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "Paper Corollary 2: 'If x≥229 then |π(x)-li(x)| ≤ 0.2593 x/(log x)^{3/4} exp(-sqrt(log x/6.315)).' Lean interprets π(x) as primes ≤ floor(x) and li(x) as the usual offset logarithmic integral ∫_2^x dt/log t, consistent with the explicit prime-number theorem convention used here. The bound, constants, and x≥229 hypothesis match.",
+     "readback": "For every real x at least 229, the absolute difference between the prime-counting number not exceeding floor(x), as a real, and the integral from 2 to x of 1/log t is bounded above by 0.2593 times x over (log x)^{3/4} times exp(-sqrt(log x/6.315)).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点: 证明在733-735行自述几乎同 [Trudgianprime], 依赖外部计算结果 θ(t)<t (t<1.39·10^17, [PlattTrudgianTheta]) 及 α=1.70、x0=1.5·10^8 的数值选取, 本文未给出可机械核验的完整计算; Mathlib 有 primeCounting 与 θ 界但无 li 的此显式不等式。已试方向: Mathlib 的 θ 上界不足以推出 0.2593 常数与 (log x)^(-3/4)·exp(-√(log x/6.315)) 的形状; 反例方向: 无。"
+   "open": "卡点: 证明在733-735行自述几乎同 [Trudgianprime], 依赖外部计算结果 θ(t)<t (t<1.39·10^17, [PlattTrudgianTheta]) 及 α=1.70、x0=1.5·10^8 的数值选取, 本文未给出可机械核验的完整计算; Mathlib 有 primeCounting 与 θ 界但无 li 的此显式不等式。已试方向: Mathlib 的 θ 上界不足以推出 0.2593 常数与 (log x)^(-3/4)·exp(-√(log x/6.315)) 的形状; 反例方向: 无。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_5": {
    "id": "A3008.claim_5",
@@ -162960,12 +164052,22 @@
    "label": "Theorem 2 (intended)",
    "original": "Let $P_n$ denote the set of even trigonometric polynomials $f_n(\\varphi) = \\sum_{k=0}^n a_k \\cos(k\\varphi)$ having nonnegative real coefficients with $a_1>a_0$ and satisfying $f_n(\\varphi)\\geq0$ for all real $\\varphi$ (line 78). Define $V_n = \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$ and $V = \\lim_{n\\to\\infty} V_n$. Theorem 2: Then $34.468305 < V < 34.4889920009$.",
    "plain": "intended 读法: P_n 采用78行全局定义(ak≥0、a1>a0 且 f_n(φ)≥0 对所有 φ), V 的 lim 从次数 2 起重索引 (k+2), 数值界对照 Theorem 2。本条为作者本意版本, claim_2 为照印版本(见其 plain 关于漏印 f≥0 的说明)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "problem",
+     "note": "The printed Theorem 2 says only 'having each a_k≥0 and a_1>a_0'; Lean adds the condition ∀φ, trigPoly n a φ≥0. This is the mathematically intended Landau class from the Introduction, but it is not the printed theorem statement, so it violates as_printed.",
+     "readback": "There exists a real V such that the sequence, indexed by k, of infimum Landau ratios for degree k+2 coefficient sequences with nonnegative coefficients, a_0<a_1, and nonnegative polynomial values for all φ, converges to V, with the same strict numerical bounds 34.468305<V<34.4889920009.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点: 下界 34.468305 在159-162行是引文的 Arestov-Kondrat'ev 1990 结果(1.3式), 本文未证; 上界在568-569行称由 F40 给出 V40<34.488992000856 从而建立 Theorem 2, 但 F40 系数只以约15位小数印在577-613行的图1-2中, 且只绘制 [π/2,π] 的图(572行), 文中没有 F40(φ)≥0 在全部 φ 上的严格误差核验, Mathlib 也无 Landau Vn 理论。已试方向: claim_11 给出显式见证 (3/2,2,1) 的一步上界, 但只得到约83的弱界, 远未达 34.4889920009; 反例方向: 无, 数值上界与 AK90 的 34.5035864 相容。"
+   "open": "卡点: 下界 34.468305 在159-162行是引文的 Arestov-Kondrat'ev 1990 结果(1.3式), 本文未证; 上界在568-569行称由 F40 给出 V40<34.488992000856 从而建立 Theorem 2, 但 F40 系数只以约15位小数印在577-613行的图1-2中, 且只绘制 [π/2,π] 的图(572行), 文中没有 F40(φ)≥0 在全部 φ 上的严格误差核验, Mathlib 也无 Landau Vn 理论。已试方向: claim_11 给出显式见证 (3/2,2,1) 的一步上界, 但只得到约83的弱界, 远未达 34.4889920009; 反例方向: 无, 数值上界与 AK90 的 34.5035864 相容。",
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_6": {
    "id": "A3008.claim_6",
@@ -162975,11 +164077,33 @@
    "label": "Proof step: f_n(0) - a_0 as a sum",
    "original": "$f_n(\\varphi)=\\sum_{k=0}^n a_k\\cos(k\\varphi)$, $A=A(f_n):=f_n(0)-a_0$, $V_n = \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$.",
    "plain": "一般恒等式: 对任意次数 n 与任意系数序列 a, φ=0 时 cos(k·0)=1, 故 f_n(0)-a_0 = ∑_{k=1}^n a_k, 写为 ∑_{k∈range n} a(k+1)。已 prove, 这是 ratio 分子化简的定义性一步。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "This is the direct algebraic consequence of the paper's f_n(φ)=Σ_{k=0}^n a_k cos(kφ), for which f_n(0)-a_0=Σ_{k=1}^n a_k. Lean's Finset.range n shift exactly gives the indices 1 through n, with no additional or missing hypotheses.",
+     "readback": "For every natural n and every real coefficient sequence a, the value at zero of the truncated cosine sum minus a_0 equals the sum of a_1 through a_n, expressed as a sum over Finset.range n of a(k+1).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -162993,7 +164117,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_7": {
    "id": "A3008.claim_7",
@@ -163003,11 +164128,33 @@
    "label": "Proof step: denominator positive and ratio nonnegative",
    "original": "$P_n$: each $a_k\\geq0$ and $a_1>a_0$; ratio $\\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$.",
    "plain": "对任意 n≥1 与满足印刷版 P_n 条件的 a: a_0≥0 且 a_1>a_0, 由 sqrt 严格单调得 (√a_1-√a_0)^2>0; 分子为非负系数和(claim_6)故 ratio≥0。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "The paper defines the ratio with denominator (sqrt(a_1)-sqrt(a_0))^2 and assumes a_k≥0 and a_1>a_0. For n≥1, the hypotheses make sqrt(a_1)>sqrt(a_0) and make the numerator Σ_{k=1}^n a_k nonnegative; the Lean statement records exactly that, with satisfiable hypotheses.",
+     "readback": "For every natural n at least 1 and every coefficient sequence satisfying the printed coefficient nonnegativity and a_0<a_1 conditions, the denominator sqrt(a_1)-sqrt(a_0) squared is strictly positive, and the Landau ratio is nonnegative.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163021,7 +164168,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_8": {
    "id": "A3008.claim_8",
@@ -163031,11 +164179,33 @@
    "label": "Proof step: printed-class V_n ≤ 1",
    "original": "$V = \\lim_{n\\to\\infty} \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$ with $P_n$ as redefined in Theorem 2.",
    "plain": "照印版 P_n 下的一般步骤: 对每个 n≥1, 系数序列 (0,1,0,...) 属于该 P_n 且 ratio 恰为1, 而所有 ratio≥0(claim_7), 故 Vn≤1。已 prove; 它是 claim_2 反驳的关键一步(极限≤1)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "The witness a_0=0, a_1=1, and all later coefficients zero satisfies the printed class for every n≥1 and has ratio 1, hence the infimum is ≤1. The paper does not print this as a separate result, but it is a faithful consequence of the printed coefficient-only definition.",
+     "readback": "For every natural n at least 1, the infimum Landau ratio over the printed coefficient-only class is at most 1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163049,7 +164219,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_9": {
    "id": "A3008.claim_9",
@@ -163059,11 +164230,33 @@
    "label": "Introduction example (page 2)",
    "original": "de la Vall\\'ee Poussin used the polynomial $(1+\\cos\\varphi)^2=\\frac{3}{2}+2\\cos\\varphi+\\cos2\\varphi$.",
    "plain": "as_printed 照印: 对所有实数 φ 断言 (1+cos φ)^2 = 3/2+2cos φ+cos(2φ)。此处疑似笔误: cos(2φ) 的系数应为 1/2(claim_10)。已 refute: 取 φ=0, 左边为4, 右边为9/2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "Paper: 'de la Vallée Poussin used the polynomial (1+cos φ)^2 = 3/2 + 2cos φ + cos2φ.' Lean reproduces that printed identity exactly, including the apparent missing factor 1/2. Thus it is as printed, even though the identity itself is false.",
+     "readback": "For every real φ, the square (1+cos φ)^2 equals 3/2 + 2 cos φ + cos(2φ).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "ff66ccff",
@@ -163077,7 +164270,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z",
+   "severity": "实质性"
   },
   "A3008.claim_10": {
    "id": "A3008.claim_10",
@@ -163087,8 +164282,17 @@
    "label": "Introduction example (intended)",
    "original": "de la Vall\\'ee Poussin used the polynomial $(1+\\cos\\varphi)^2=\\frac{3}{2}+2\\cos\\varphi+\\cos2\\varphi$.",
    "plain": "intended 读法: 将 cos(2φ) 系数订正为 1/2, 即 (1+cos φ)^2 = 3/2+2cos φ+(1/2)cos(2φ), 对所有 φ 成立。已 prove(用 cos(2φ)=2cos²φ-1)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "problem",
+     "note": "This is the mathematically correct expansion, but the printed paper writes cos(2φ) rather than (1/2)cos(2φ). Since this claim replaces the printed misprint, it does not satisfy as_printed, even though it is more correct mathematically.",
+     "readback": "For every real φ, the square (1+cos φ)^2 equals 3/2 + 2 cos φ + (1/2) cos(2φ).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163105,7 +164309,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_11": {
    "id": "A3008.claim_11",
@@ -163115,11 +164320,33 @@
    "label": "Proof step: intended-class upper bound from (3/2, 2, 1)",
    "original": "$(1+\\cos\\varphi)^2=\\frac{3}{2}+2\\cos\\varphi+\\cos2\\varphi$; $P_n$ global definition (line 78); $V_n = \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$.",
    "plain": "系数序列 (3/2,2,1,0,...) 给出的多项式为 3/2+2cos φ+cos(2φ)=2(cos φ+1/2)^2≥0(注意这是系数本身, 非 (1+cos φ)^2, 见 claim_9/10), 故对每个 n≥2 它属于 intended 版 P_n, 其 ratio 为 3/(√2-√(3/2))^2, 从而 Vn≤该值。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "The printed example displays the polynomial with coefficients (3/2,2,1), and the Introduction's definition of P_n includes the nonnegativity requirement. The displayed polynomial is indeed nonnegative, so it gives a valid upper bound in that intended class. This is not a printed numbered theorem, but it faithfully uses the printed definitions and coefficients.",
+     "readback": "For every natural n with n≥2, the infimum V_n over the intended coefficient class with nonnegative trigonometric polynomial is at most the ratio obtained from the coefficient sequence a_0=3/2, a_1=2, a_2=1, and a_k=0 for k>2.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163133,7 +164360,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_12": {
    "id": "A3008.claim_12",
@@ -163143,11 +164371,33 @@
    "label": "Proof step: ε_0(x) > 0 for x > 1",
    "original": "$\\epsilon_{0}(x) = \\sqrt{\\frac{8}{17 \\pi}} X^{1/2}e^{-X}, \\quad X = \\sqrt{(\\log x)/R}, \\quad R = 6.315.$",
    "plain": "对任意 x>1: log x>0, 故 X>0、√X>0、√(8/(17π))>0、exp(-X)>0, 三因子乘积 ε0(x)>0。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "The paper defines ε_0(x) in Corollary 1 using sqrt(8/(17π)), sqrt(X), and exp(-X), with X=sqrt(log x/6.315). For x>1, log x is positive, so every factor is positive. The Lean statement is a valid proof step, not a separately numbered result.",
+     "readback": "For every real x strictly greater than 1, the Lean definition of eps0(x) is positive.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163161,7 +164411,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3008.claim_13": {
    "id": "A3008.claim_13",
@@ -163171,11 +164422,33 @@
    "label": "Proof step: Corollary 2 right-hand side positive",
    "original": "$0.2593 \\frac{x}{(\\log x)^{3/4}} \\exp\\left(-\\sqrt{\\frac{\\log x}{6.315}}\\right)$ for $x\\geq 229$.",
    "plain": "对任意 x≥229: x>0 且 log x>0, 故 (log x)^{3/4} (rpow) 为正、exp 为正, 整个右端>0。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3008,
+     "verdict": "ok",
+     "note": "Corollary 2 is stated for x≥229; under this hypothesis x and log x are positive, so the denominator, power, exponential, and constant 0.2593 are all positive. The Lean claim accurately expresses this positivity and avoids log-zero or division-by-zero pitfalls.",
+     "readback": "For every real x at least 229, the positive-looking right-hand side of Corollary 2, namely 0.2593*x/(log x)^{3/4}*exp(-sqrt(log x/6.315)), is strictly positive.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163189,7 +164462,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3019.claim_1": {
    "id": "A3019.claim_1",
@@ -163199,11 +164473,35 @@
    "label": "Proposition 2.7",
    "original": "Proposition 2.6 (prop:properties). For every $n\\geq 1$, the function $F_n$ satisfies $F_n(0)=1, F_n(1)=e, F_n(1/x)=F_n(x)/x, F_n'(1)=e/2$.",
    "plain": "原文编号：第 2 节的第 7 个带编号结论（lemma/proposition 共用 theorem 计数器，按出现顺序：Theorem 2.1、Lemma 2.2、Lemma 2.3、Lemma 2.4、Lemma 2.5、Lemma 2.6、Proposition 2.7）。按第 2 节记号 $P_n(x)=1+x+\\cdots+x^n$、$F_n(x)=P_n(x^{\\log(n+1)/n})^{1/\\log(n+1)}$；Lean 里 polySum 是 $P_n$，Ffunc 是 $F_n$，n ≥ 1 保证 $\\log(n+1)\\neq0$、$n\\neq0$。四条依次写成：Ffunc n 0 = 1；Ffunc n 1 = exp 1；对任意 x > 0 有 Ffunc n (1/x) = Ffunc n x / x（x = 0 时 Lean 的 1/0 = 0 是默认值陷阱，原文该等式也只对 x > 0 有意义，故加 x > 0）；HasDerivAt (Ffunc n) (exp 1 / 2) 1，即 $F_n$ 在 1 处可导、导数为 e/2。证明照原文：前三条是实次幂的代数计算（$F_n(1/x)=F_n(x)/x$ 来自 $P_n(z^{-1})z^n=P_n(z)$），第四条由链式法则得 $b\\cdot(n+1)^{b-1}\\cdot an(n+1)/2$，其中 $a=\\log(n+1)/n$、$b=1/\\log(n+1)$，化简为 $e/2$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3019,
+     "verdict": "ok",
+     "note": "The paper says: \"For every n≥1, the function F_n satisfies F_n(0)=1, F_n(1)=e, F_n(1/x)=F_n(x)/x, F_n'(1)=e/2.\" The Lean definition of Ffunc matches P_n(x^{log(n+1)/n})^{1/log(n+1)}, the positivity hypothesis on x is the natural implicit domain for 1/x, and HasDerivAt correctly formalizes the derivative value at 1.",
+     "readback": "For every natural number n with 1 <= n, the Lean proposition defines F_n(x)=(1+x^a+...+(x^a)^n)^{1/log(n+1)}, where a=log(n+1)/n, and asserts F_n(0)=1, F_n(1)=exp(1), F_n(1/x)=F_n(x)/x for all real x>0, and that F_n has derivative exp(1)/2 at x=1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3019,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3019",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -163219,7 +164517,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3019.claim_2": {
    "id": "A3019.claim_2",
@@ -163229,12 +164528,22 @@
    "label": "Theorem 2.1",
    "original": "Theorem 2.1 (Compressing dimension). Fix positive numbers $p_{1}, \\ldots, p_{n}>0$ and nonempty finite sets $S_{1}, \\ldots, S_{n} \\subset \\mathbb{Z}$. The inequality $$\\sum_{z \\in \\mathbb{Z}^{d}}\\max_{x^{(1)}+\\ldots+x^{(n)}=z} \\prod_{j=1}^{n}f^{p_{j}}_{j}(x^{(j)})  \\geq \\prod_{j=1}^{n}\\left(\\sum_{x \\in \\mathbb{Z}^{d}}f_{j}(x)\\right)^{p_{j}}$$ holds for all non-negative functions $f_{j}$ supported on $S_{j}^{d}$, $j=1, \\ldots, n$, and all $d\\geq 1$,  if and only if it holds for $d=1$.",
    "plain": "照原文：固定 n、正的指数 $p_j$ 与非空有限集 $S_j\\subset\\mathbb{Z}$；对每个 $d\\geq1$，(fbur) 要对一切非负、支撑在 $S_j^d$ 上的 $f_j$ 成立。Lean 里左端 fburLhs：$z$ 遍历所有可能的和（$S_j^d$ 的 n 元组之和的像，有限），每个 $z$ 上取 $\\prod_j f_j(x^{(j)})^{p_j}$ 在 $x^{(1)}+\\cdots+x^{(n)}=z$ 上的最大值（maxOver；空集约定为 0，此时该 z 本来不出现）；右端 fburRhs 是 $\\prod_j\\left(\\sum_{x\\in S_j^d}f_j(x)\\right)^{p_j}$（$f_j$ 在 $S_j^d$ 外为 0，故这个有限和就是 $\\sum_{x\\in\\mathbb{Z}^d}f_j(x)$）。FburHolds n p S d 即该维数下不等式成立；结论照抄成 $\\left(\\forall d,\\ 1\\le d\\to\\mathrm{FburHolds}\\ d\\right)\\leftrightarrow\\mathrm{FburHolds}\\ 1$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3019,
+     "verdict": "ok",
+     "note": "The paper says: \"Fix positive numbers p_1,...,p_n>0 and nonempty finite sets S_1,...,S_n subset Z. The inequality ... holds for all non-negative functions f_j supported on S_j^d, j=1,...,n, and all d>=1, if and only if it holds for d=1.\" The Lean hypotheses include p_j>0, S_j nonempty, nonnegativity, and support on S_j^d; the finite sum over the image of sumsets is equivalent to summing over all Z^d since outside the support terms are zero.",
+     "readback": "For every n, every function p from indices 1..n to positive real numbers, and every n-tuple of nonempty finite integer sets S_j, the Lean proposition states that the weighted finite sum-max inequality for all nonnegative functions f_j supported on S_j^d and for all dimensions d>=1 is equivalent to the same inequality in dimension d=1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证不出，也找不到反例。卡在维数归纳步：原文「先对 $\\bar x$ 取纤维上的最大、再对最后一维用 d=1 的不等式、然后对 d 归纳」，Lean 里要证 (i) 把 $\\max$ 与 $\\sum$ 在纤维上交换（同 $\\bar z$ 下先 max 后 sum ≥ 先 sum 后 max），(ii) 对每个固定 $\\bar x$ 把 $x\\mapsto f_j(\\bar x,x)$ 的 d=1 情形与 FburHolds 1 对齐（这里 $S_j^1$ 与 $S_j$ 的定义域要对齐），(iii) 对 $x\\mapsto\\sum_{x}f_j(\\bar x,x)$（边缘化后仍支撑在 $S_j^{d-1}$）用归纳假设。Mathlib 没有有限支撑函数空间上的 sup 卷积、也没有这种 max–sum 交换引理，$\\mathbb{Z}^d$ 上按维归纳所需的 $(\\mathrm{Fin}\\,(d{+}1)\\to\\mathbb{Z})\\simeq(\\mathrm{Fin}\\,d\\to\\mathbb{Z})\\times\\mathbb{Z}$ 上的函数变换也要自己搭，缺的是这些对象而不是代数运算。反例试过：n=1 且 $p_1>1$（此时 d=1 与 d≥1 都不成立，iff 平凡成立）、n=1 且 $p_1=1$（两侧恒等）、$S_j$ 取单点集（两侧相等）、d=1 的所有退化取值，都没找到「d=1 成立而某个 d 不成立」的例子。"
+   "open": "证不出，也找不到反例。卡在维数归纳步：原文「先对 $\\bar x$ 取纤维上的最大、再对最后一维用 d=1 的不等式、然后对 d 归纳」，Lean 里要证 (i) 把 $\\max$ 与 $\\sum$ 在纤维上交换（同 $\\bar z$ 下先 max 后 sum ≥ 先 sum 后 max），(ii) 对每个固定 $\\bar x$ 把 $x\\mapsto f_j(\\bar x,x)$ 的 d=1 情形与 FburHolds 1 对齐（这里 $S_j^1$ 与 $S_j$ 的定义域要对齐），(iii) 对 $x\\mapsto\\sum_{x}f_j(\\bar x,x)$（边缘化后仍支撑在 $S_j^{d-1}$）用归纳假设。Mathlib 没有有限支撑函数空间上的 sup 卷积、也没有这种 max–sum 交换引理，$\\mathbb{Z}^d$ 上按维归纳所需的 $(\\mathrm{Fin}\\,(d{+}1)\\to\\mathbb{Z})\\simeq(\\mathrm{Fin}\\,d\\to\\mathbb{Z})\\times\\mathbb{Z}$ 上的函数变换也要自己搭，缺的是这些对象而不是代数运算。反例试过：n=1 且 $p_1>1$（此时 d=1 与 d≥1 都不成立，iff 平凡成立）、n=1 且 $p_1=1$（两侧恒等）、$S_j$ 取单点集（两侧相等）、d=1 的所有退化取值，都没找到「d=1 成立而某个 d 不成立」的例子。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3019.claim_3": {
    "id": "A3019.claim_3",
@@ -163244,8 +164553,17 @@
    "label": "Theorem 1.5 (upper bound half only)",
    "original": "Let $d\\geq 1$. The following inequalities hold $$\\left(k-1+\\frac{1}{k}\\right)^d\\geq  \\inf_{\\{0,1,\\dots,k-1\\}^d\\subseteq A\\subset\\mathbb{Z}^d}\\frac{|kA|}{|A|}\\geq k^{\\frac{d(k-1)}{k}}.$$",
    "plain": "**原文是双边链式不等式，本 claim 只取上界那一半（第一个不等号）**；下界那一半（$\\ge k^{d(k-1)/k}$，依赖 Plünnecke 不等式）在本 JSON 的 skipped 里点名列出，不在本 claim 中——这里没有偷偷弱化，只是把同一条定理拆成两半分别处理，下界没有声称被证明。上界的含义：对每个 $d\\ge1$、$k\\ge1$，存在包含 $\\{0,\\dots,k-1\\}^d$ 的有限集 $A\\subseteq\\mathbb{Z}^d$ 使 $|kA|/|A|\\le(k-1+1/k)^d$，即 $(k-1+1/k)^d\\ge$ 该 inf。原文自己用 $A=\\{0,\\dots,k-1\\}^d$ 取到（与原文写的 $\\{0,\\dots,k-1\\}^d\\subseteq A$ 一致，包含号取 $\\subseteq$）：此时 $|A|=k^d$、$kA=\\{0,\\dots,k(k-1)\\}^d$，比值 $=(k^2-k+1)^d/k^d=((k^2-k+1)/k)^d=(k-1+1/k)^d$，正好相等。Lean 里 cube d k 是 $\\{0,\\dots,k-1\\}^d$，ksmul d k A 是 $A$ 的 k 元组之和的集合；只需证 $|kA|\\le(k(k-1)+1)^d$（每个坐标是 k 个 $[0,k-1]$ 中整数之和，故落在 $[0,k(k-1)]$），再除以 $|A|=k^d$，全程在 $\\mathbb{Q}$ 里算，不用无理次幂。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3019,
+     "verdict": "problem",
+     "note": "The printed upper half says: \"(k-1+1/k)^d >= inf_{ {0,1,...,k-1}^d subset A subset Z^d } |kA|/|A|.\" The Lean statement instead only exhibits the existence of an admissible finite A with ratio <= the same constant (indeed taking A to be the cube proves this witness). It does not formalize the infimum over all admissible A, so it is a consequence/witness for the upper bound rather than the printed proposition itself.",
+     "readback": "For all natural numbers d,k with d>=1 and k>=1, the Lean proposition asserts that there exists a finite A subset Z^d containing the cube {0,...,k-1}^d such that the rational ratio |kA|/|A| is at most ((k^2-k+1)/k)^d.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163264,7 +164582,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_1": {
    "id": "A3006.claim_1",
@@ -163274,12 +164593,22 @@
    "label": "Theorem 1",
    "original": "For any n≥1 and 2k+1≥5, ex(n;C_{2k+1}) equals n choose 2 for n≤2k, equals g(n,k) for 2k+1≤n≤4k-1, and equals floor(n^2/4) for n≥4k-2. Furthermore, the only extremal graphs are K_n for n≤2k; B(n;2k,n-2k+1) for 2k+1≤n≤4k-1; H_1(n,k) for n∈{3k-1,3k}; and the complete bipartite graph K_{ceil(n/2),floor(n/2)} for n≥4k-2.",
    "plain": "编码：exNum n k 为 Mathlib 的 SimpleGraph.extremalNumber n (cycleGraph (2k+1))，即在 Fin n 上无 C_{2k+1} 子图副本的图的最大边数（Free 指无副本包含，含非导出子图，与第70-71行 F-free 定义一致）；ecount 为 edgeSet 的 ncard。整数 k 以 2≤k 读 2k+1≥5。分段值用 if 写：n≤2k 取 choose n 2，否则 n≤4k-1 取 gval，否则取 fl4 n=n*n/4（自然除法即 floor(n^2/4)）。印刷两段在 n=4k-2,4k-1 重叠，按 if-else 取 gval 支，两支数值相等见 claim_8。gval 把印刷表示 n=(s-1)(2k-1)+r（2≤r≤2k）展开为 q=(n-2)/(2k-1)、r=(n-2)%(2k-1)+2。极值图唯一性按图同构 GraphIsoOn 读（存在保持邻接的顶点双射）：完全图取顶图；B 取 bGraph（前 2k 个顶点成团、顶点 0 与其余顶点成第二团，两团大小 2k 与 n-2k+1，恰 B(n;2k,n-2k+1)）；H_1 取 h1Graph（前 k 个顶点成团并与余部全连、余部无内部边）；二部 Turan 图取 bipGraph（前 n-n/2 个顶点为大部、余部为小部，部间全连）。各条适用范围照印刷区间，重叠处取并集（3k-1,3k 处 H_1 与 B 同时极值，4k-2,4k-1 处 B 与 Turan 同时极值）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The theorem says 'For any n>=1 and 2k+1>=5' and lists the values and extremal graph families. Lean uses k>=2,n>=1 and the same family ranges; at n=4k-2,4k-1 the if/else chooses gval, but the paper also states gval=floor there, so the printed value is preserved. The classification disjunction correctly allows the exceptional non-uniqueness.",
+     "readback": "For all natural k,n with k>=2 and n>=1, the extremal number ex(n,C_{2k+1}) is binomial(n,2) when n<=2k, gval(n,k) when 2k+1<=n<=4k-1, and floor(n^2/4) when n>=4k; moreover any C_{2k+1}-free graph on Fin n with ex(n,C_{2k+1}) edges is isomorphic to one of the four printed families in the ranges specified.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点：完整证明需要 Brandt 全圈长定理与 Kopylov 定理（本包 claim_3、claim_4，均缺于 Mathlib），以及 Theorem 证明中的块分解、公共顶点重排与逐块替换组装（第247-280行，见 skipped）。已试方向：数值链条已证（claim_6 至 claim_10、claim_17 及替换不等式 claim_14、claim_15），但极大块分类到全图唯一性的组装、平衡二部块上 Mantel 唯一性的调用、各具体构造图的免圈与边数实现未形式化（图本身已编码于本条）。反例方向：公式在重叠区间的一致性已核对（claim_8），小参数 k=2 时与已知 C5 极值相容，未发现使公式或唯一性列表失败的例子，故记 open 而非 refute。"
+   "open": "卡点：完整证明需要 Brandt 全圈长定理与 Kopylov 定理（本包 claim_3、claim_4，均缺于 Mathlib），以及 Theorem 证明中的块分解、公共顶点重排与逐块替换组装（第247-280行，见 skipped）。已试方向：数值链条已证（claim_6 至 claim_10、claim_17 及替换不等式 claim_14、claim_15），但极大块分类到全图唯一性的组装、平衡二部块上 Mantel 唯一性的调用、各具体构造图的免圈与边数实现未形式化（图本身已编码于本条）。反例方向：公式在重叠区间的一致性已核对（claim_8），小参数 k=2 时与已知 C5 极值相容，未发现使公式或唯一性列表失败的例子，故记 open 而非 refute。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_2": {
    "id": "A3006.claim_2",
@@ -163289,12 +164618,22 @@
    "label": "Lemma 2",
    "original": "Suppose that n≥2k+1≥5 and G is a 2-connected, C_{2k+1}-free, non-bipartite graph with at least floor(n^2/4) edges. Then e(G)≤ex(n;C_{2k+1}) and here equality holds only if n∈{3k-1,3k} and G=H_1(n,k).",
    "plain": "编码：2-连通以 TwoConnected 读（连通且删任一顶点后诱导子图仍连通，在 n≥5 时是通常的无割点读法）；C-free 以 (cycleGraph (2k+1)).Free 读；非二部以 ¬IsBipartite 读；边数下界以 fl4 n≤ecount G 读。第一部分 e(G)≤exNum 是 C-free 图边数不超过极值数的定义性结论（Mathlib extremalNumber）；等号部分按图同构读 G=H_1(n,k)（h1Graph）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper says 'Suppose that n>=2k+1>=5 and G is a 2-connected, C_{2k+1}-free, non-bipartite graph with at least floor(n^2/4) edges.' Lean reproduces these hypotheses, the upper bound by exNum, and the equality case only for n in {3k-1,3k} with graph isomorphic to h1Graph.",
+     "readback": "If k>=2 and n>=2k+1, and a graph on Fin n is 2-connected, C_{2k+1}-free, non-bipartite, and has at least floor(n^2/4) edges, then its number of edges is at most ex(n,C_{2k+1}); if equality holds, then n=3k-1 or n=3k and the graph is isomorphic to H_1(n,k).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点：证明依赖 Brandt（claim_3）与 Kopylov（claim_4）两条外部定理，Mathlib 均无；本包已证 Brandt 阈值算术（claim_11）、最长圈推论（claim_12）、h1 与 g 的比较及等号特征（claim_6）、两端点等式（claim_8）、h1<floor（claim_10）与最终阶数演绎（claim_13），但 Kopylov 界与极值唯一性、eq* 左端 max{g,floor}≤ex 的下界实现未形式化。另注意：打印证明中的比较句 g>h2（除两对外）按字面为假（claim_5 已证伪），照原文的推导链在该行断裂。反例方向：未构造出满足假设、边数达 ex 且不同构于 H_1 的具体图；本结论与 Theorem 1 的极值列表相容，故记 open。"
+   "open": "卡点：证明依赖 Brandt（claim_3）与 Kopylov（claim_4）两条外部定理，Mathlib 均无；本包已证 Brandt 阈值算术（claim_11）、最长圈推论（claim_12）、h1 与 g 的比较及等号特征（claim_6）、两端点等式（claim_8）、h1<floor（claim_10）与最终阶数演绎（claim_13），但 Kopylov 界与极值唯一性、eq* 左端 max{g,floor}≤ex 的下界实现未形式化。另注意：打印证明中的比较句 g>h2（除两对外）按字面为假（claim_5 已证伪），照原文的推导链在该行断裂。反例方向：未构造出满足假设、边数达 ex 且不同构于 H_1 的具体图；本结论与 Theorem 1 的极值列表相容，故记 open。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_3": {
    "id": "A3006.claim_3",
@@ -163304,12 +164643,22 @@
    "label": "Proof step: Brandt theorem (equation Brandt)",
    "original": "Let G be a non-bipartite graph of order n and suppose that e(G)>(n-1)^2/4+1. Then G contains cycles of every length between 3 and the length of its longest cycle.",
    "plain": "编码：最长圈长度 ℓ 按论文第227-228行 stands for the longest cycle length，以 HasCycleLen G ℓ 且对一切带圈长 t 有 t≤ℓ 两个条件刻画；HasCycleLen 以 ZMod m 上的单射循环邻接序列定义，即 G 含 C_m 为子图（可非导出）。非二部条件与严格大于阈值照印刷。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper states Brandt's theorem: if G is non-bipartite and e(G) > (n-1)^2/4+1, then G contains cycles of every length between 3 and the length of its longest cycle. Lean formalizes the edge condition over Reals and expresses the longest-cycle condition with HasCycleLen and maximality.",
+     "readback": "For any graph G on n vertices and any cycle length ell, if G is non-bipartite, has more than (n-1)^2/4+1 edges, contains a cycle of length ell, and has no cycle longer than ell, then G contains a cycle of every length m with 3<=m<=ell.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点：Brandt 1997 的全圈长定理本身未被 Mathlib 包含，其证明需要长圈结构理论；本包只证明了它在 Lemma 2 中的数值前提（claim_11：floor 超阈值）与所要的推论形式（claim_12）。反例方向：此为被引用的已证定理，未找到反例方向；无具体图使阈值成立而某中间长度缺失。"
+   "open": "卡点：Brandt 1997 的全圈长定理本身未被 Mathlib 包含，其证明需要长圈结构理论；本包只证明了它在 Lemma 2 中的数值前提（claim_11：floor 超阈值）与所要的推论形式（claim_12）。反例方向：此为被引用的已证定理，未找到反例方向；无具体图使阈值成立而某中间长度缺失。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_4": {
    "id": "A3006.claim_4",
@@ -163319,12 +164668,22 @@
    "label": "Proof step: Kopylov theorem (equation Kop)",
    "original": "Suppose that the 2-connected graph G on n vertices contains no cycles of length 2k+1 or larger and n≥2k+1≥5. Then e(G)≤max{h_1(n,k),h_2(n,k)} and this bound is the best possible. Moreover, only the graphs H_1(n,k) and H_2(n,k) could be extremal.",
    "plain": "编码：无长圈以一切 m≥2k+1 均无 HasCycleLen 读；h1val、h2val 用印刷公式（h2val=choose(2k-1,2)+2(n-2k+1)）。H_2 按其文字读法编码为 h2Graph：前 2k-1 个顶点成团，指标 0、1 两个特殊顶点与一切其他顶点相连，团外顶点仅与两特殊顶点相连（边数与印刷 h2 公式一致）；极值唯一性按取到界时与 h1Graph 或 h2Graph 同构读（could be extremal）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper says 'contains no cycles of length 2k+1 or larger' and gives the bound e(G) <= max{h_1(n,k),h_2(n,k)}, with only H_1 and H_2 extremal. Lean encodes the no-cycle condition for all m>=2k+1 and the equality classification; the extra phrase about the bound being best possible is outside the used equation.",
+     "readback": "If k>=2 and n>=2k+1, then every 2-connected graph on n vertices containing no cycle of length at least 2k+1 has at most max(h_1(n,k),h_2(n,k)) edges; equality to that maximum forces the graph to be isomorphic to H_1(n,k) or H_2(n,k).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "卡点：Kopylov 1977 定理未被 Mathlib 包含，需要 2-连通无长圈图的分解与边数极大化论证及两类极值图的刻画；本包仅证明其数值比较输入（claim_6、claim_9、claim_10）。反例方向：定理在文献中成立且与本文 Lemma、Theorem 相容，未发现可使界或唯一性失败的具体小图。"
+   "open": "卡点：Kopylov 1977 定理未被 Mathlib 包含，需要 2-连通无长圈图的分解与边数极大化论证及两类极值图的刻画；本包仅证明其数值比较输入（claim_6、claim_9、claim_10）。反例方向：定理在文献中成立且与本文 Lemma、Theorem 相容，未发现可使界或唯一性失败的具体小图。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_5": {
    "id": "A3006.claim_5",
@@ -163334,8 +164693,17 @@
    "label": "Proof step: g(n,k) > h_2(n,k) except for (5,2),(6,2)",
    "original": "Since g(n,k) > h_2(n,k) except for (n,k) ∈ {(5,2),(6,2)} and g(n,k) > h_1(n,k) except if n is in the form n=(s-1)(2k-1)+r where s≥2 and r∈{k,k+1} we obtain that e(G)=h_1(n,k), n should be in this form, and G=H_1(n,k).",
    "plain": "照印刷句的字面全称读（Lemma 上下文仅给出 n≥2k+1≥5），gval、h2val 按印刷公式。该比较为假：取 (n,k)=(8,2)，表示为 8=2·3+2，g=2·choose(4,2)+choose(2,2)=13，而 h2=choose(3,2)+2(8-4+1)=3+10=13，不大于。事实上 k=2 且 n 除以 3 余 0 或 2 时恒有 g=h2（n=5,6,8,9,11,12,14,15,…），Lean 中 refute_claim_5 以直接计算 gval 8 2 与 h2val 8 2 均为 13 证伪。注：这不推翻 Lemma 2 本身，该对在 floor 比较下仍被排除（claim_9、claim_10），只是印刷比较句作为全称断言错误，原证明此行需补 floor 一侧的论证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "problem",
+     "note": "The paper literally says 'Since g(n,k) > h_2(n,k) except for (n,k) in {(5,2),(6,2)}'. The Lean statement follows this literal wording, but the universal claim is false and is refuted in the file: for k=2,n=8 one has gval=h2val=13. Thus this cannot be a valid formalized proof step; it likely has a missing restriction or an incomplete exception list.",
+     "readback": "For all k,n with k>=2 and n>=2k+1, either h_2(n,k) < g(n,k), or (n,k)=(5,2), or (n,k)=(6,2).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163352,7 +164720,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_6": {
    "id": "A3006.claim_6",
@@ -163362,11 +164731,33 @@
    "label": "Proof step: h_1(n,k) ≤ g(n,k) and equality cases",
    "original": "Note that h_1(n,k) ≤ g(n,k) for all k≤n and here equality holds if n is in the form n=(s-1)(2k-1)+r where s≥1 and r∈{k,k+1}. (Lemma 2 proof: g(n,k)>h_1(n,k) except if s≥2 and r∈{k,k+1}.)",
    "plain": "gval 按印刷表示展开，r 为 (n-2)%(2k-1)+2。恒等式 2(g-h1)=(r-k)(r-k-1) 给出非负性（两因子同号或为零）与等号当且仅当 r∈{k,k+1}。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper says 'h_1(n,k)<=g(n,k) for all k<=n and here equality holds if n is in the form n=(s-1)(2k-1)+r ... and r in {k,k+1}'. Lean states the same inequality and turns the printed equality condition into an iff for the natural remainder r, which matches the formula for g and h_1.",
+     "readback": "For k>=2 and k<=n, h_1(n,k) <= g(n,k), and equality holds exactly when the remainder r=(n-2) mod (2k-1)+2 in the division form of n is k or k+1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163380,7 +164771,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_7": {
    "id": "A3006.claim_7",
@@ -163390,11 +164782,33 @@
    "label": "Proof step: g(n,k) > floor(n^2/4) for 3≤n≤4k-3",
    "original": "Note that g(n,k) > floor(n^2/4) for 3≤n≤4k-3.",
    "plain": "在表示 n=q(2k-1)+r 下，范围给出 q≤1。q=0 时差为 r(r-2)>0（r=n≥3）；q=1 时 4g-n^2=(2k-r)^2-1≥3（r≤2k-2），配合 4·fl4≤n^2。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper says 'Note that g(n,k) > floor(n^2/4) for 3<=n<=4k-3'. Lean uses 2<=k and the same closed inequality on Nat, with fl4 as floor(n^2/4).",
+     "readback": "For all k>=2 and n with 3<=n<=4k-3, floor(n^2/4) < gval(n,k).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163408,7 +164822,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_8": {
    "id": "A3006.claim_8",
@@ -163418,11 +164833,33 @@
    "label": "Proof step: g(n,k) = floor(n^2/4) for n∈{4k-2,4k-1}",
    "original": "we have g(n,k)=e(T_{n,2})=floor(n^2/4) if n∈{4k-2,4k-1}.",
    "plain": "两处表示分别为 (q,r)=(1,2k-1) 与 (1,2k)，g 为两团边数之和；fl4 的精确值分别为 (2k-1)^2 与 (2k-1)^2+(2k-1)，二项式恒等式给出相等。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper says 'we have g(n,k)=e(T_{n,2})=floor(n^2/4) if n in {4k-2,4k-1}'. Lean states exactly these two equalities for k>=2.",
+     "readback": "For every k>=2, gval(4k-2,k)=floor((4k-2)^2/4) and gval(4k-1,k)=floor((4k-1)^2/4).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163436,7 +164873,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_9": {
    "id": "A3006.claim_9",
@@ -163446,11 +164884,33 @@
    "label": "Proof step: g(n,k) < floor(n^2/4) for n≥4k",
    "original": "Since g(n,k) < e(T_{n,2}) for n > 4k-1 we get that n≤4k-1. (Theorem 1 proof)",
    "plain": "e(T_{n,2}) 按 claim_16 为 fl4 n。范围给出 q≥2；以 4·fl4≥n^2-3 及恒等分解 n^2-4g=q(2k-1)(q-2)(2k-1)+2(q-2)(2k-1)(r-1)+[4(2k-1)(r-1)-r(r-2)] 比较得严格小于。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The theorem proof says 'Since g(n,k)<e(T_{n,2}) for n>4k-1', which is equivalent to n>=4k, and e(T_{n,2}) is floor(n^2/4). Lean formalizes that inequality.",
+     "readback": "For all k>=2 and n>=4k, gval(n,k) is strictly less than floor(n^2/4).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163464,7 +164924,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_10": {
    "id": "A3006.claim_10",
@@ -163474,11 +164935,33 @@
    "label": "Proof step: h_1(n,k) < floor(n^2/4) for n≥4k",
    "original": "Finally, h_1(n,k) < floor(n^2/4) for n≥4k so we obtain that indeed n∈{3k-1,3k}. (Lemma 2 proof)",
    "plain": "4·h1=2k(k-1)+4k(n-k)，而 n^2-4·h1-3=(n-4k)·n+(2k^2+2k-3)>0（配合 4·fl4≥n^2-3）。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The lemma proof states 'Finally, h_1(n,k)< floor(n^2/4) for n>=4k'. Lean reproduces exactly this with k>=2 and n>=4k, avoiding Nat subtraction issues since n>=k.",
+     "readback": "For all k>=2 and n>=4k, h_1(n,k) is strictly less than floor(n^2/4).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163492,7 +164975,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_11": {
    "id": "A3006.claim_11",
@@ -163502,11 +164986,33 @@
    "label": "Proof step: Brandt threshold is below floor(n^2/4)",
    "original": "G is a non-bipartite graph with at least floor(n^2/4) edges (Lemma 2 hypothesis); Brandt's theorem applies when e(G)>(n-1)^2/4+1 (equation Brandt).",
    "plain": "实数不等式 ((n:ℝ)-1)^2/4+1 < ((fl4 n:ℕ):ℝ)：在范围 n≥2k+1≥5 下，由 4·fl4≥n^2-3 且差为 2n-8>0。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper uses Brandt's threshold (n-1)^2/4+1 and needs to compare it with floor(n^2/4) in the lemma, where n>=2k+1>=5. Lean states the strict real inequality exactly under those hypotheses.",
+     "readback": "For all k>=2 and n>=2k+1, the real number ((n-1)^2)/4+1 is strictly less than floor(n^2/4).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163520,7 +165026,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_12": {
    "id": "A3006.claim_12",
@@ -163530,11 +165037,33 @@
    "label": "Proof step: longest cycle length at most 2k",
    "original": "We obtain that G contains cycles of all lengths 3,4,…,l where l stands for the longest cycle length in G. It follows that l≤2k.",
    "plain": "条件式读法：假设 Brandt 结论形式（长 3 到 l 的圈都存在）与无 C_{2k+1}，取 m=2k+1（≥3 因 k≥2）得 l≤2k，逆否即是。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The proof says 'We obtain that G contains cycles of all lengths 3,4,...,ell ... It follows that ell<=2k' because G is C_{2k+1}-free. Lean formalizes exactly this implication with the cycle-length predicate.",
+     "readback": "For k>=2, if a graph contains cycles of every length from 3 through ell and contains no cycle of length 2k+1, then ell<=2k.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163548,7 +165077,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_13": {
    "id": "A3006.claim_13",
@@ -163558,11 +165088,33 @@
    "label": "Proof step: special form with n<4k forces n∈{3k-1,3k}",
    "original": "we obtain that e(G)=h_1(n,k), n should be in this form, and G=H_1(n,k). Finally, h_1(n,k)<floor(n^2/4) for n≥4k so we obtain that indeed n∈{3k-1,3k}.",
    "plain": "形式 n=(s-1)(2k-1)+r，s≥2，r∈{k,k+1}，且 n<4k：s≥3 时 n≥2(2k-1)+k=5k-2≥4k 矛盾；s=2 时 n=2k-1+r 即 3k-1 或 3k。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The lemma proof uses that n must be in the form n=(s-1)(2k-1)+r with s>=2 and r in {k,k+1}, and then h_1<floor forces n<4k, leaving only s=2. Lean encodes this numerical consequence exactly.",
+     "readback": "For k>=2, s>=2, r in {k,k+1} with 2<=r<=2k, if n=(s-1)(2k-1)+r and n<4k, then n is 3k-1 or 3k.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163576,7 +165128,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_14": {
    "id": "A3006.claim_14",
@@ -163586,11 +165139,33 @@
    "label": "Proof step: merging two bipartite blocks gains edges (equation 51)",
    "original": "e(T_{a,2})+e(T_{b,2}) ≤ (1/4)a^2+(1/4)b^2 < floor((1/4)(a+b-1)^2) = e(T_{a+b-1,2}).",
    "plain": "只写末步的自然数不等式 fl4 a+fl4 b<fl4(a+b-1)（e(T_{m,2})=fl4 m 见 claim_16），范围 a≥5（上下文 a≥2k+1、k≥2）、b≥2；4 倍界配合 (a-5)(b-2)≥0。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "Equation (51) says e(T_{a,2})+e(T_{b,2}) <= a^2/4+b^2/4 < floor((a+b-1)^2/4)=e(T_{a+b-1,2}). In the context a is at least 2k+1>=5 and a block has size at least 2, so Lean's a>=5,b>=2 with fl4 captures the needed strict inequality.",
+     "readback": "For all natural a,b with a>=5 and b>=2, floor(a^2/4)+floor(b^2/4) is strictly less than floor((a+b-1)^2/4).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163604,7 +165179,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_15": {
    "id": "A3006.claim_15",
@@ -163614,11 +165190,33 @@
    "label": "Proof step: remaining block replacements in Theorem 1 proof",
    "original": "If G[V_i]=T_{a,2} and G[V_j]=H_1(b,k) or K_b then we can replace them again by a complete bipartite graph T_{a+b-1,2}. If G[V_i]=H_1(a,k) for some a∈{3k-1,3k} and G[V_j]=H_1(b,k) (with b∈{3k-1,3k}) or G[V_j]=K_b with k≤b≤2k then we replace G[V_i]∪G[V_j] again by a T_{a+b-1,2}. Finally, if G[V_i]=H_1(a,k) for some a∈{3k-1,3k} and G[V_j]=K_b with 2≤b≤k then we replace G[V_i]∪G[V_j] by two complete graphs of sizes 2k and a+b-2k and use e(H_1(a,k))+e(K_b) < e(B(a+b-1;2k,a+b-2k)) to get a contradiction.",
    "plain": "五种情形照印刷范围逐条写为自然数严格不等式：(1) T_a+H1(b)<T_{a+b-1}（a≥2k+1，b∈{3k-1,3k}）；(2) T_a+K_b<T_{a+b-1}（2≤b≤2k）；(3) H1(a)+H1(b)<T_{a+b-1}；(4) H1(a)+K_b<T_{a+b-1}（k≤b≤2k）；(5) H1(a)+K_b<C(2k,2)+C(a+b-2k,2)（2≤b≤k）。证明统一经整数化：4·fl4 界、choose2 的两倍恒等式与分情形的乘积非负证书（nlinarith），其中情形 (5) 两支差分别为 2(b-1)(k-1) 与 2k(b-1) 的两倍值。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper states the remaining block-replacement inequalities, including H1+K_b for 2<=b<=k being replaced by two complete graphs of sizes 2k and a+b-2k. Lean's five conjuncts match those cases with the same bounds and strict inequalities; the expressions stay away from Nat subtraction traps under the stated hypotheses.",
+     "readback": "It lists the five edge-count inequalities used in the theorem proof for replacing T+H1, T+K_b, H1+H1, H1+K_b with k<=b<=2k, and H1+K_b with 2<=b<=k by a Turan or cactus graph, always with strict gain over the original block union.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163632,7 +165230,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_16": {
    "id": "A3006.claim_16",
@@ -163642,11 +165241,33 @@
    "label": "Proof step: Turan bipartite edge count equals floor(n^2/4)",
    "original": "the complete bipartite graph K_{ceil(n/2), floor(n/2)} has floor(n^2/4) edges (and ex(n;C_{2k+1})≥floor(n^2/4)).",
    "plain": "大部大小 n-n/2 为 ceil(n/2)，小部大小 n/2 为 floor，乘积 (n-n/2)(n/2) 按奇偶分情形等于 n*n/4（fl4）。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The paper says e(T_{n,2})=floor(n^2/4), with part sizes ceil(n/2) and floor(n/2). Lean proves (n-n/2)*(n/2)=fl4 n, which is exactly the product formula for the bipartite Turan graph.",
+     "readback": "For every natural n, the product (n-floor(n/2))*floor(n/2) equals floor(n^2/4), the edge count of the complete bipartite Turan graph on n vertices.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163660,7 +165281,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3006.claim_17": {
    "id": "A3006.claim_17",
@@ -163670,11 +165292,33 @@
    "label": "Proof step: two-block cactus value in the middle range",
    "original": "g(n,k)=(s-1)·C(2k,2)+C(r,2) for n=(s-1)(2k-1)+r; the extremal graph in the middle range is B(n;2k,n-2k+1).",
    "plain": "中间范围 2k+1≤n≤4k-1 时表示唯一地给出 q=s-1=1、r=n-2k+1，故 gval n k=choose(2k,2)+choose(n-2k+1,2)，即两团块 B(n;2k,n-2k+1) 的边数。已 prove。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3006,
+     "verdict": "ok",
+     "note": "The theorem proof obtains, in the middle range, a two-block cactus with one block of size 2k and the other of size n-2k+1. Lean states the corresponding edge-count equality, and the hypothesis n>=2k+1 prevents Nat subtraction from distorting n-2k+1.",
+     "readback": "For k>=2 and 2k+1<=n<=4k-1, gval(n,k) equals binomial(2k,2)+binomial(n-2k+1,2), the edge count of the cactus with two blocks of sizes 2k and n-2k+1.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -163688,7 +165332,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3009.claim_1": {
    "id": "A3009.claim_1",
@@ -163698,8 +165343,17 @@
    "label": "Corollary 1（唯一性步骤）",
    "original": "Given that the sequences $\\left\\{\\mm{B}(m) \\right\\}_{m \\in N_{0}}$ and $\\left\\{\\mathit{\\beta}(m) \\right\\}_{m \\in N_{0}}$ satisfy the same recurrence relation and as they agree for $m=0$ and $m=1$, we conclude that $\\mm{B}(m) =\\mathit{\\beta}(m)$, for $m\\!\\in\\!N_{0}$.",
    "plain": "读法：这里的「同一递推关系」就是论文 (4) 式 $B(m+1)+\\frac{4}{3}B(m)=(-1)^m\\frac{(2m-1)!}{2^{2m-1}(m-1)!(m+1)!}$（对 $m\\ge 1$）。原文这句「since they satisfy the same recurrence and agree for $m=0,1$, we conclude $B(m)=\\beta(m)$」本身就是唯一性论证；本命题把它写成对任意两条实数列成立：若前两项都是 $1$ 与 $-1/3$，且都满足该递推，则逐项相等。这比推论更强（取 $B$、$\\beta$ 即得原推论），不是弱化。$B$、$\\beta$ 的具体级数定义没有形式化：要先把 $\\beta(m)=\\frac{3(-1)^m}{2^{2m+1}}\\sum_k\\frac{(2k+2m-1)!}{(k+m-1)!(k+m+1)!}(3/16)^k$ 算成 $B(m)$ 的显式公式，那是 Wilf–Zeilberger 求和（见 skipped 里的 Lemma 1）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3009,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）；这条本身也有问题：The printed corollary says: 'Given that the sequences {B(m)} and beta(m) satisfy the same recurrence relation and as they agree for m=0 and m=1, we conclude that B(m)=beta(m), for m in N_0.' The Lean claim instead states a general uniqueness principle for arbitrary sequences B and b satisfying the r",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163718,7 +165372,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3009.claim_2": {
    "id": "A3009.claim_2",
@@ -163728,8 +165383,17 @@
    "label": "Lemma 3",
    "original": "For $m \\in N_0$ the following holds: $$\\frac{{8(m + 2)}}{{2m + 13}} = \\mathop \\sum \\limits_{k = 0}^\\infty  {\\left( {\\frac{{m + \\frac{1}{2}}}{{m + 2}}} \\right)^k}{\\left( {\\frac{3}{4}} \\right)^k} < {\\beta_1}(m) < \\mathop \\sum \\limits_{k = 0}^\\infty  {\\left( {\\frac{3}{4}} \\right)^k} = 4.$$",
    "plain": "$\\beta_1(m)=\\sum_{k\\ge0}\\Big(\\prod_{n=0}^{k-1}\\frac{m+1/2+n}{m+2+n}\\Big)(3/4)^k$，$m$ 取自然数（$N_0=\\{0,1,2,\\dots\\}$）。左右两端是几何级数求和：$\\sum_k\\big(\\frac{m+1/2}{m+2}\\cdot\\frac34\\big)^k=\\frac{1}{1-\\frac{3(m+1/2)}{4(m+2)}}=\\frac{8(m+2)}{2m+13}$，$\\sum_k(3/4)^k=4$；Lean 里直接把这两个和算成 $\\frac{8(m+2)}{2m+13}$ 与 $4$（用 $\\texttt{hasSum\\_geometric\\_of\\_lt\\_one}$ 与 $\\texttt{tsum\\_geometric}$），不再经过几何级数的记法。左边严格、右边也严格：上界在 $k=1$ 处就严格（每个因子 $(m+1/2+n)/(m+2+n)<1$），下界在 $k=2$ 处严格（$\\frac{m+1/2+1}{m+2+1}>\\frac{m+1/2}{m+2}$）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3009,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163748,7 +165412,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3009.claim_3": {
    "id": "A3009.claim_3",
@@ -163758,8 +165423,17 @@
    "label": "Lemma 4",
    "original": "For $m \\in N_0$ the following holds: $${\\beta_1}(m + 1) > {\\beta_1}(m)\\frac{{m + 2}}{{m+\\frac{1}{2}}}\\left( {1 - \\frac{3}{2}\\frac{1}{{m + 2}}} \\right).$$",
    "plain": "照印刷版写。注意右端的系数 $\\frac{m+2}{m+1/2}\\left(1-\\frac{3}{2(m+2)}\\right)$ 恒等于 $1$：$1-\\frac{3}{2(m+2)}=\\frac{2m+1}{2(m+2)}$，而 $\\frac{m+2}{(2m+1)/2}=\\frac{2(m+2)}{2m+1}$，两者相乘为 $1$。所以这条命题的实际内容是 $\\beta_1$ 严格递增；Lean 先证系数 $=1$（$\\texttt{field\\_simp}$ + $\\texttt{ring}$），再证逐项比较。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3009,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163778,7 +165452,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3009.claim_4": {
    "id": "A3009.claim_4",
@@ -163788,8 +165463,17 @@
    "label": "Theorem 1",
    "original": "For the real analytic function: $$f(x) = \\mbox{\\rm arctan}\\,x - \\frac{3x}{2+\\sqrt{1+x^2}}$$ the following inequalities hold for $k \\!\\in\\! N$ and $x \\!\\in\\! \\Big(0, \\dfrac{\\sqrt{3}}{2}\\Big]$: $$\\sum\\limits_{m = 0}^{2k + 1} {{{\\left( { - 1} \\right)}^m}C(m) {x^{2m + 1}}} <f(x) < \\sum\\limits_{m = 0}^{2k} {{{\\left( { - 1} \\right)}^m}C(m) {x^{2m + 1}}},$$ where $C(0)=C(1)=0$, and for $m\\geq2$: $C(m) = \\frac{1}{2m+1} - \\frac{4^{m-1}}{3^{m}}\\Big(1-8\\sum\\limits_{i=2}^{m}{\\frac{(2i-2)!}{(i-1)!\\,i!\\,2^{2i-1}}\\left(\\frac{3}{4}\\right)^{i}}\\Big)$.",
    "plain": "照印刷版写：$f$ 的分母印成 $2+\\sqrt{1+x^2}$（式 (improvement1) 与第 2 节「$f(x)=\\arctan x-\\frac{3x}{2+\\sqrt{1+x^2}}=\\sum(-1)^mC(m)x^{2m+1}$」两处都是 $2+\\sqrt{1+x^2}$）。但同一节的例子、Statement 1 以及 $C(m)$ 的推导都对应 $1+2\\sqrt{1+x^2}$，看起来是笔误；按印刷版这条命题是假的，下面的 refute_claim_4 给出反例 $k=1,\\ x=1/\\sqrt3$。$k\\in N$ 读作正整数 $k\\ge 1$。为什么会假（结构性的理由，不只是某个点碰巧）：若分母是 $2+\\sqrt{1+x^2}$，则 $\\frac{3x}{2+\\sqrt{1+x^2}}=x-\\frac{x^3}{6}+O(x^5)$，而 $\\arctan x=x-\\frac{x^3}{3}+O(x^5)$，故 $f(x)=-\\frac{x^3}{6}+O(x^5)$；而左边部分和 $\\sum_{m=0}^{2k+1}(-1)^mC(m)x^{2m+1}$ 的最低非零项是 $C(2)x^5=\\frac{x^5}{180}=O(x^5)$（$k\\ge1$ 时都一样）。于是 $f(x)<0<\\frac{x^5}{180}$ 对一切足够小的 $x>0$ 成立，左界必然被违反——即任何足够小的 $x$ 都是反例。取 $x=1/\\sqrt3$ 只是为了让 $\\arctan$ 精确取到 $\\pi/6$，便于在 Lean 里用 $\\pi$ 的有理上下界而不必估计 $\\arctan(1/2)$ 之类的超越值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3009,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163808,7 +165492,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3009.claim_5": {
    "id": "A3009.claim_5",
@@ -163818,12 +165503,22 @@
    "label": "Theorem 2",
    "original": "For every $x \\in(0,1]$ and $k \\in N$, it is asserted that $$\\frac{3x  +  \\sum_{m=2}^{2k+1}(-1)^{m} E(m)x^{2m+1}}{1 + 2\\sqrt{1+x^2}} <  \\mbox{\\rm arctan}\\,x  <  \\frac{3x + \\sum_{m=2}^{2k}(-1)^{m} E(m) x^{2m+1}}{1 + 2\\sqrt{1+x^2}},$$ where $E(m)= \\frac{3}{2m+1}-\\sum_{i=0}^{m-1}\\frac{(2m-2i-2)!}{2^{(2m-2i-2)}\\,(2i+1)\\,(m-i-1)!\\,(m-i)!}$.",
    "plain": "照印刷版写。左边有限和取到 $2k+1$（$k=1$ 时是 $m=2,3$），右边取到 $2k$。$k\\in N$ 读作 $k\\ge1$；$x\\in(0,1]$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3009,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证不出，也找不到反例。障碍有两层。(1) 解析层：要证 $(1+2\\sqrt{1+x^2})\\arctan x-3x=\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$。Mathlib 其实有 arctan 的幂级数 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^n x^{2n+1}/(2n+1)=\\arctan x$），但它只在 $\\|x\\|<1$ 成立；本定理的区间 $(0,1]$ 恰好含端点 $x=1$，级数在 $x=1$ 只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理。$\\sqrt{1+x^2}$ 的幂级数同理只在 $|x|<1$ 成立。所以缺的不是「arctan 的级数」而是「端点 $x=1$ 的过渡 + 幂级数乘法的绝对收敛性」。(2) 论文证明本身有实质缺口：它断言 $\\{E(m)\\}$ 从 $m\\ge2$ 起单调下降，据此对 $\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$ 用 Leibniz 交错级数定理。但**这个单调性是假的**：$E(2)=\\frac{1}{60}=0.0166\\ldots$、$E(3)=\\frac{17}{840}=0.0202\\ldots$、$E(4)=\\frac{139}{6720}=0.0206\\ldots$（这三个数正是论文在定理 2 后面 $k=2$ 的例子里写出来的系数），$E$ 先增后减，最大值在 $m=4$。于是 $E(m)x^{2m+1}$ 在 $x$ 接近 1 时也不单调（$E(3)\\!\\cdot\\!x^7>E(2)\\!\\cdot\\!x^5$ 当 $x^2>E(2)/E(3)\\approx0.825$），Leibniz 的余项估计从 $m=2$ 起就用不了；要用它必须换论证（例如对前几个 $k$ 直接验证、$m\\ge m_0$ 才用单调性）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 1 附近与 $10^{-3}$ 量级附近，120 位精度比较 $f$ 与部分和，没有找到反例（命题本身看起来是真的）。"
+   "open": "证不出，也找不到反例。障碍有两层。(1) 解析层：要证 $(1+2\\sqrt{1+x^2})\\arctan x-3x=\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$。Mathlib 其实有 arctan 的幂级数 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^n x^{2n+1}/(2n+1)=\\arctan x$），但它只在 $\\|x\\|<1$ 成立；本定理的区间 $(0,1]$ 恰好含端点 $x=1$，级数在 $x=1$ 只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理。$\\sqrt{1+x^2}$ 的幂级数同理只在 $|x|<1$ 成立。所以缺的不是「arctan 的级数」而是「端点 $x=1$ 的过渡 + 幂级数乘法的绝对收敛性」。(2) 论文证明本身有实质缺口：它断言 $\\{E(m)\\}$ 从 $m\\ge2$ 起单调下降，据此对 $\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$ 用 Leibniz 交错级数定理。但**这个单调性是假的**：$E(2)=\\frac{1}{60}=0.0166\\ldots$、$E(3)=\\frac{17}{840}=0.0202\\ldots$、$E(4)=\\frac{139}{6720}=0.0206\\ldots$（这三个数正是论文在定理 2 后面 $k=2$ 的例子里写出来的系数），$E$ 先增后减，最大值在 $m=4$。于是 $E(m)x^{2m+1}$ 在 $x$ 接近 1 时也不单调（$E(3)\\!\\cdot\\!x^7>E(2)\\!\\cdot\\!x^5$ 当 $x^2>E(2)/E(3)\\approx0.825$），Leibniz 的余项估计从 $m=2$ 起就用不了；要用它必须换论证（例如对前几个 $k$ 直接验证、$m\\ge m_0$ 才用单调性）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 1 附近与 $10^{-3}$ 量级附近，120 位精度比较 $f$ 与部分和，没有找到反例（命题本身看起来是真的）。",
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3009.claim_6": {
    "id": "A3009.claim_6",
@@ -163833,12 +165528,22 @@
    "label": "Theorem 3",
    "original": "For every $x \\in(0,1]$ and $k \\in N$, it is asserted that $$\\sum_{m=1}^{2k-1}(-1)^{m} C(m)x^{2m+1} \\!<\\! \\mbox{\\rm arctan}\\,x - \\frac{2x }{\\,1 + \\sqrt{1+x^{2}}\\,} \\!<\\! \\sum_{m=1}^{2k}(-1)^{m} C(m) x^{2m+1},$$ where $C(m)= \\frac{1}{2m+1}- \\frac{(\\,2 m-1\\, )!!}{(m+1)! \\, 2^{m} }$.",
    "plain": "照印刷版写（定理本身的分母是 $1+\\sqrt{1+x^2}$，正确；但紧随其后的 Examples 里两次印成 $1+\\sqrt{1-x^2}$，那是笔误，不属于本命题）。$k\\in N$ 读作 $k\\ge1$，$x\\in(0,1]$。$k=1$ 时左边和只有 $m=1$ 一项，就是 Statement 3 的 $-\\frac{1}{12}x^3$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3009,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。"
+   "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。",
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3021.claim_1": {
    "id": "A3021.claim_1",
@@ -163848,11 +165553,33 @@
    "label": "Lemma 4.5",
    "original": "Let $\\mathfrak{g}$ be a finite dimensional simple Lie algebra and $\\mathfrak{h}$ a Cartan subalgebra. Fix a non-degenerate symmetric invariant bilinear form $(,)$ on $\\mathfrak{g}$ so that $(\\theta, \\theta)=2$ where $\\theta$ is the maximal root of $\\mathfrak{g}$. Let $\\omega_0$ be the compact involution of $\\mathfrak{g}$ which is the anti-linear automorphism determined by $\\omega_0(e_i)=-f_i$, $\\omega_0(f_i)=-e_i$, $\\omega_0(h_i)=-h_i$, where $\\{h_i, e_i, f_i\\}$ are the Chevalley generators of $\\mathfrak{g}$. For any $x, y\\in \\mathfrak{g},$ we have $\\overline{(\\omega_0(x), \\omega_0(y))}=(x, y)$.",
    "plain": "设 g 为有限维复单李代数，h 为其 Cartan 子代数，{h_i, e_i, f_i} 为 g 的一组 Chevalley 生成元（由 LieAlgebra.Basis ι H 给出），B 为 g 上的非退化对称不变双线性型，其诱导到 h^* 上的对偶双线性型满足最高根 theta 处的归一化条件 (theta, theta) = 2。设 omega_0 为 g 的紧对合（满足 omega_0(e_i) = -f_i、omega_0(f_i) = -e_i、omega_0(h_i) = -h_i 的反线性李代数自同构）。则对任意 x, y in g，有 conj(B(omega_0(x), omega_0(y))) = B(x, y)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3021,
+     "verdict": "ok",
+     "note": "The printed result fixes a non-degenerate symmetric invariant bilinear form with (theta,theta)=2 for the maximal root theta and, for the compact involution omega_0, says 'For any x, y in g, overline((omega_0(x), omega_0(y)))=(x,y).' The Lean statement uses the induced dual Cartan form for the normalization and expresses the compact involution by the same Chevalley-generator conditions. I see no change in quantifiers, bounds, hypotheses, or printed conventions.",
+     "readback": "claim_1 states that for every finite-dimensional complex simple Lie algebra g, every Cartan subalgebra H and Chevalley basis b, every non-degenerate symmetric invariant complex-bilinear form B on g, every maximal root θ normalized so that the induced bilinear form dualCartanBilinForm H B on H^* satisfies θ(θ)=2, and every star-linear Lie automorphism ω0 acting by ω0(e_i)=-f_i, ω0(f_i)=-e_i, ω0(h_i)=-h_i, one has conjugation(B(ω0 x, ω0 y)) = B(x,y) for all x,y in g.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3021,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3021",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -163866,7 +165593,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3023.claim_1": {
    "id": "A3023.claim_1",
@@ -163876,11 +165604,35 @@
    "label": "Proposition 3.1",
    "original": "Suppose that we can construct sequences of pairs of rational numbers $a_n, b_n$ with the following properties: (1) There is a small number $0<\\varepsilon<1$ such that $$0<\\left|a_n\\alpha-b_n\\right|<\\varepsilon^n$$ for all sufficiently large $n$. (2) Let $d_n\\in\\mathbb{N}$ be the common denominator of $a_n,b_n$: $$d_na_n\\in\\mathbb{Z},\\quad d_nb_n\\in\\mathbb{Z}.$$ Assume that $d_n<D^n$ for some $D\\in\\mathbb{R}$. (3) $D$ is not too big: $$D\\varepsilon<1.$$ Then $\\alpha$ is irrational.",
    "plain": "采用正文的全部三项前提：误差为正且最终严格小于 epsilon 的 n 次幂；每个正整数 n 处都有正的整数公分母 d_n，且 d_n 严格小于 D 的 n 次幂；(3) D epsilon 小于 1。按正文反证法，把非零误差放大为非零整数，再利用几何收敛使该整数的绝对值小于 1。关于 d_n>0：原文写 d_n 属于 N 且是 a_n、b_n 的公分母，公分母必为正；这个条件不能省——若允许 d_n=0，取 alpha=1/2、a_n=1+1/n!、b_n=1/2、d_n=0，则三项前提全部成立（0*a_n、0*b_n 都是整数，0<D^n），但 alpha 是有理数，命题为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3023,
+     "verdict": "ok",
+     "note": "The paper states: 'There is a small number 0<epsilon<1 such that ... for all sufficiently large n', 'Assume that d_n<D^n for some D in R', and 'D epsilon<1'. The Lean uses eventual quantification for the approximation, positivity and denominator-clearing conditions for d_n, and the same strict bound D^n, so it matches the printed Proposition 3.1.",
+     "readback": "For any real alpha, rational sequences a,b, natural-number sequence d, and real parameters epsilon,D, if 0<epsilon<1, D epsilon<1, eventually 0<|a(n) alpha-b(n)|<epsilon^n, and for every n>0 the number d(n) is positive, satisfies d(n)<D^n, and clears the denominators of a(n) and b(n), then alpha is irrational.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3023,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3023",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -163896,7 +165648,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3023.claim_2": {
    "id": "A3023.claim_2",
@@ -163906,8 +165659,17 @@
    "label": "Section 2, note's assertion (existence of solutions to Eq. (47) of [6])",
    "original": "Suman claims that the linear Diophantine equation [6, Eq. (47)] has no integer solution, which he uses to derive the irrationality of $\\zeta(5)$. However, we show that [6, Eq. (47)] indeed admits integer solutions, invalidating his conclusion.",
    "plain": "这是本文自己的断言（不是引文块里的内容）。核对独立的丢番图方程及 [6, Eq. (47)] 的限制，包括正分母 b、n >= b、1 <= k <= d_n-1 以及 d_n 整除 k b。注意：原文第 2 节没有给出 d_n 的定义（它来自 [6]），这里按 [6] 中 d_n = lcm(1,...,n) 重建，Lean 的 commonLCM n 就是这个最小公倍数；本条陈述的是该取法下方程确有整数解。Lean 见证为 n=4、a=7、b=4、k=3（lcm(1..4)=12，12*7-2*12*4=-12=-3*4）。此条只陈述方程可解性，和第 2 节讨论的 zeta(5) 有理性问题分开。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3023,
+     "verdict": "problem",
+     "note": "The printed note only says: 'However, we show that [Eq. (47)] indeed admits integer solutions, invalidating his conclusion.' It quotes the condition with d_n but does not define d_n as commonLCM n=lcm(1,...,n), and it does not explicitly require b>0. The Lean therefore adds an external definition of d_n and an extra positivity hypothesis, so it is not a faithful printed-paper proposition.",
+     "readback": "There exist a natural number n and integers a,b,k such that b is positive and b<=n, k lies between 1 and L-1 where L is the integer lcm(1,...,n), L divides k b, and the equation L a-2L b=-k b holds.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -163926,7 +165688,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3023.claim_3": {
    "id": "A3023.claim_3",
@@ -163936,11 +165699,35 @@
    "label": "Section 2, note's assertion (base case n=1 of Eq. (48) of [6])",
    "original": "For $n=1$, the equation becomes: $$a-2b=-k_ib,\\quad \\text{where } 0\\leq k_i\\leq 1 \\text{ and } 1\\mid k_ib.$$ Solving this, Suman correctly concludes that the possible solutions are: $$a-2b=0\\quad\\text{or}\\quad a-2b=-b.$$ This implies that $a=2b$ or $a=b$, both of which are valid integer solutions.",
    "plain": "这是本文自己的断言（第 2 节正文，不是引文块）。n=1 时 d_n=lcm(1)=1（任何合理的 d_1 都等于 1，所以这一条不依赖 claim_2 里对 d_n 的重建）。对正分母 b，存在符合原文 0<=k<=1 和整除前提的整数 k 使方程成立，当且仅当 a=2b 或 a=b。证明按 k 的两个可能值分类。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3023,
+     "verdict": "ok",
+     "note": "The paper states for n=1: 'the equation becomes a-2b=-k_i b, where 0<=k_i<=1 and 1|k_i b', and the possible solutions are 'a=2b or a=b'. The Lean fixes n=1, hence d_1=1 as printed, and gives exactly the k=0 or k=1 dichotomy.",
+     "readback": "For all integers a,b with b>0, there exists an integer k with 0<=k<=1 and 1 divides k b satisfying a-2b=-k b if and only if a=2b or a=b.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3023,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3023",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -163956,7 +165743,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_1": {
    "id": "A3024.claim_1",
@@ -163966,11 +165754,33 @@
    "label": "Main Theorem (Title / Section 1)",
    "original": "The chromatic number of the plane is at least 5. We present a family of finite unit-distance graphs in the plane that are not 4-colourable, thereby improving the lower bound of the Hadwiger-Nelson problem.",
    "plain": "平面的单位距离图色数至少为 5：不存在用 4 种颜色对二维欧几里得平面 ℝ² 的所有点进行着色且使任意距离恰好为 1 的两点不同色的方案。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper states that the construction completes the demonstration that the CNP is at least 5. The Lean proposition exactly negates existence of a proper 4-colouring of the full plane using the usual Euclidean distance.",
+     "readback": "There is no assignment of four colours to all points of the Euclidean plane such that every pair of points at distance exactly 1 has different colours; equivalently, the chromatic number of the plane is at least 5.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -163984,7 +165794,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_2": {
    "id": "A3024.claim_2",
@@ -163994,11 +165805,33 @@
    "label": "Section 2 (4-colourings of H)",
    "original": "Figure 1 shows the four essentially distinct (i.e., up to rotation, reflection and colour transposition) colourings of H with at most four colours. The top two colourings possess, and the bottom two lack, a triple of vertices all the same colour.",
    "plain": "由边长为 1 的正六边形的中心与 6 个顶点构成的 7 顶点单位距离图 H，在平面等距对称（旋转、反射）与颜色置换意义下恰好有 4 种本质不同的至多 4 色正常着色，其中 2 种含同色三元组、2 种不含同色三元组。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper says Figure 1 shows the four essentially distinct colourings of H with at most four colours and that the top two possess and the bottom two lack a monochromatic triple. ColEquivOn captures rotation/reflection and colour permutation, and the exhaustive clause matches 'the four essentially distinct ways'.",
+     "readback": "There are four proper 4-colourings of the 7-vertex hexagonal unit-distance graph H, pairwise inequivalent under isometries preserving H and permutations of the four colours; every proper colouring is equivalent to one of them, the first two contain a monochromatic triple of distinct vertices, and the latter two do not.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164012,7 +165845,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_3": {
    "id": "A3024.claim_3",
@@ -164022,11 +165856,33 @@
    "label": "Section 3.2 (6 triple-free 4-colourings of J)",
    "original": "Figure 3 shows six essentially distinct such colourings up to rotation, reflection, colour transposition and the colours of the vertices coloured black in Figure 3 (which will not concern us hereafter).",
    "plain": "由 13 个 H 拷贝构成的 31 顶点单位距离图 J，在忽略距原点距离大于 2 的 12 个黑色顶点颜色、并模去 J 的等距对称与颜色置换后，恰好有 6 种本质不同的正常 4-着色使得 J 中全部 13 个 H 拷贝均不含同色三元组。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper says Figure 3 shows six essentially distinct such colourings up to symmetry and colour transposition, and that these are the only such colourings. The use of J_nonblack implements the statement that the colours of black vertices will not concern us; no default-value trap affects the finite set definitions.",
+     "readback": "There are six proper colourings of J in which every one of its thirteen copies of H is triple-free; they are pairwise distinct when one ignores only the colours of black vertices (vertices farther than 2 from the centre) and allows rotations/reflections of J and colour permutations, and every triple-free colouring of J is equivalent to one of them in that sense.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164040,7 +165896,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_4": {
    "id": "A3024.claim_4",
@@ -164050,11 +165907,33 @@
    "label": "Section 3.2 (Linking-vertex trichotomy of J)",
    "original": "The aspect of the colourings in Figure 3 that will be our focus below is that they feature only three essentially distinct colourings of the vertices at distance 2 from the centre, which we shall hereafter term the linking vertices. Either (a) the linking vertices are all the same colour as the centre (left-hand cases in Figure 3), or (b) four consecutive ones (when enumerated going clockwise around the centre) are the same colour as the centre and the other two are a second colour (middle cases), or (c) two opposite ones are the same colour as the centre and all the other four are a second colour (right-hand cases).",
    "plain": "在 J 的任意使全部 13 个 H 拷贝无同色三元组的正常 4-着色中，距中心距离为 2 的 6 个连接顶点的着色必属于以下三种情形之一，且三种情形均可实现：(a) 全部与中心同色；(b) 沿圆周连续 4 个与中心同色、其余 2 个同为另一色；(c) 相对的 2 个与中心同色、其余 4 个同为另一色。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper describes exactly cases (a), (b), and (c) for the linking vertices and says all colourings in Figure 3 fall under them. The three existence clauses are justified by the displayed colourings; quantification over colourings of the whole plane is harmless because the property only uses J.",
+     "readback": "Every proper 4-colouring of J with no monochromatic triple in any copy of H forces the six linking vertices at distance 2 from the centre into one of three patterns: all link colours equal the centre; four consecutive links equal the centre and the remaining two equal one second colour; or two opposite links equal the centre and the other four equal one second colour. Each pattern is realised by some triple-free colouring.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164068,7 +165947,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_5": {
    "id": "A3024.claim_5",
@@ -164078,11 +165958,33 @@
    "label": "Section 3.3 (Linking diagonals of K)",
    "original": "We now construct K as the union of J with a copy of J rotated clockwise around the origin by 2 arcsin(1/4). This rotation causes corresponding linking vertices to lie at distance 1 from each other; see Figure 4. We now note that, in any 4-colouring of K in which none of the 26 copies of H contains a monochromatic triple, both copies of J must have their linking vertices coloured according to option (c) above. This is of interest because in option (c) each of the three linking diagonals of J is monochromatic. Thus, in all 4-colourings of K where no copy of H contains a monochromatic triple, all six linking diagonals are monochromatic.",
    "plain": "将 J 与绕原点顺时针旋转 2 arcsin(1/4) 所得拷贝取并得到 61 顶点图 K；在 K 的任意使全部 26 个 H 拷贝均无同色三元组的正常 4-着色中，两个 J 拷贝的连接顶点都必须满足情形 (c)，从而全部 6 条连接对角线都是同色的。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper says that in any 4-colouring of K with no monochromatic H triple, both copies of J must have linking vertices coloured according to option (c), and that this makes all six linking diagonals monochromatic. rotK is clockwise by 2*arcsin(1/4), matching the construction.",
+     "readback": "For every proper 4-colouring of K in which none of its copies of H has a monochromatic triple, the original copy of J and the rotated copy of J each have their linking vertices in option (c), and consequently each of the six linking diagonals in the two copies is monochromatic.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164096,7 +165998,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_6": {
    "id": "A3024.claim_6",
@@ -164106,11 +166009,33 @@
    "label": "Section 3.4 (Forced monochromatic triple in L)",
    "original": "Finally, we construct L as the union of K with a copy of K rotated around A by 2 arcsin(1/8). This rotation causes the counterpart of B (denoted B') to lie at distance 1 from B ... The property noted above for K guarantees that in no 4-colouring of L do all of its 52 constituent copies of H lack a monochromatic triple.",
    "plain": "将 K 与绕点 A=(-2,0) 旋转 2 arcsin(1/8) 所得拷贝取并得到 121 顶点图 L（注：按原文顺/逆时针旋转所得两个 L 彼此镜面对称，结论一致）；不存在使 L 中全部 52 个 H 拷贝均不含同色三元组的正常 4-着色。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper states that in no 4-colouring of L do all of its 52 constituent copies of H lack a monochromatic triple. L_set is built from K and its rotated copy about A, and IsTripleFreeOn formalises 'all copies of H lack a triple' together with proper colouring.",
+     "readback": "There is no proper 4-colouring of the graph L in which every one of its copies of H lacks a monochromatic triple.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164124,7 +166049,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_7": {
    "id": "A3024.claim_7",
@@ -164134,11 +166060,33 @@
    "label": "Section 4.1 (Graphs T and U)",
    "original": "we begin by noting two attractive features of the 9-vertex unit-distance graph T that is obtained by adding two particular vertices to a spindle (see Figure 6, left). These vertices, P and Q: 1. form an equilateral triangle with the tip X of the spindle 2. lie on (the extension of) the line forming the base YZ of the spindle. We can thus construct a 15-vertex unit-distance graph U (Figure 6, right) that contains three spindles and possesses rotational and reflectional triangular symmetry.",
    "plain": "存在 9 顶点单位距离图 T，由一个 Moser 纺锤加两点 P, Q 得到，使得 P, Q 与纺锤尖端 X 构成等边三角形且 P, Q 位于底边 YZ 所在直线上（并与纺锤相应顶点保持单位距离）；进而存在 15 顶点单位距离图 U，包含 3 个不同尖端的 Moser 纺锤，并在绕某中心旋转 2π/3 及某一轴反射下均保持不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper describes T as a 9-vertex graph obtained from a spindle by adding P and Q with the two listed geometric properties, and describes U as a 15-vertex graph containing three spindles with triangular rotational and reflectional symmetry. The formal statement records those conditions; the extra spindle-edge distances are part of the pictured unit-distance graph T used in the construction of U.",
+     "readback": "There exists a 9-vertex unit-distance configuration T consisting of a Moser spindle plus two vertices P and Q that form an equilateral triangle with the spindle tip X and lie on the base line YZ, with the indicated unit distances from P to A,D and from Q to B,C; and there exists a 15-vertex finite set U closed under a 120-degree rotation and a nontrivial reflection, containing three Moser spindles with distinct tips.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164152,7 +166100,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_8": {
    "id": "A3024.claim_8",
@@ -164162,11 +166111,33 @@
    "label": "Section 4.2 (No mono triple in central H of M)",
    "original": "The angles of the edges relative to the vector (1,0) are i arcsin(sqrt(3)/2) + j arcsin(1/sqrt(12)), i in 0..5, j in -2..2. Let W be the 301-vertex graph consisting of all points at distance <= sqrt(3) from the origin that are the sum of two edges of V (interpreted as vectors). The 1345-vertex graph shown in Figure 8 is the union of W with six translates of it in which the origin is mapped to a vertex of H. Our program did not find any 4-colouring of this latter graph in which the central H contains a monochromatic triple, so it can serve as our M.",
    "plain": "由 30 条单位向量构成图 V（注：原文公式末尾多了一个多余的右花括号，不影响含义），取两条 V 中向量之和且距原点距离 ≤ √3 的全体点得 301 顶点图 W，再将 W 与平移至 H 外圈 6 顶点的 6 个拷贝取并得 1345 顶点图 M；不存在 M 的正常 4-着色使其中心 H 含有同色三元组。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper says that the graph M (the union of W and six translates) admits no 4-colouring in which the central H contains a monochromatic triple. M_set is built exactly from W and translates by the six vertices of H, and HasMonoTriple on H_set is transported into M.",
+     "readback": "No proper 4-colouring of the point set M gives a monochromatic triple of distinct vertices on the central copy of H.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164180,7 +166151,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_9": {
    "id": "A3024.claim_9",
@@ -164190,11 +166162,33 @@
    "label": "Section 4.2 (Non-4-colourability of N)",
    "original": "We can, in other words, create a non-4-colourable unit-distance graph N as the union of 52 copies of M, translated and rotated so that each instance of H in L coincides with the central H of a copy of M.",
    "plain": "将 52 个 M 拷贝经刚体变换分别对齐到 L 中的 52 个 H 拷贝上取并得到单位距离图 N，该图 N 不存在正常 4-着色。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper states that arranging 52 copies of M so that their counterparts of H form L gives a graph N that is not 4-colourable. N_set is the union over the 52 isometries f in L_isos of f(M_set), and IsProperCol formalises non-4-colourability of the resulting unit-distance point set.",
+     "readback": "There is no proper 4-colouring of the union N of the copies of M arranged so that their central copies of H reproduce a copy of L.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164208,7 +166202,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_10": {
    "id": "A3024.claim_10",
@@ -164218,12 +166213,22 @@
    "label": "Section 5.1 (5-chromatic 1581-vertex graph G)",
    "original": "our current record being the 1581-vertex graph G ... [Steps 1-7 defining S, S_a (with a total of 397 vertices), S_b, Y, Y_a, Y_b, G] ... Happily, G has turned out to be within the reach of standard SAT solvers, with which others have now confirmed its chromatic number to be 5 without the need to resort to using custom code or checking weaker properties of subgraphs. (Figure 9 caption: The 1581-vertex, non-4-colourable unit-distance graph G.)",
    "plain": "按第 5.1 节步骤 1–7 由显式 39 点集合 S 经 D_6 对称闭包得到 397 顶点图 S_a、逆时针旋转 2 arcsin(1/4) 得 S_b、删去 (±1/3,0) 得 Y、再绕 (-2,0) 逆时针分别旋转 π/2 ± arcsin(1/8) 取并构成的单位距离图 G 恰有 1581 个顶点，且其色数恰好为 5（不可 4-着色且可 5-着色）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper lists the set S, says S_a has 397 vertices, says G has 1581 vertices and is non-4-colourable, and says SAT solvers confirmed G's chromatic number is 5. The Lean construction of Sa_set, Sb_set, Y_set, Ya_set, Yb_set, and G_set matches the printed steps.",
+     "readback": "The auxiliary set S_a has exactly 397 points; the resulting graph G has exactly 1581 points, is not properly colourable with four colours, and is properly colourable with five colours, hence has chromatic number five as a finite unit-distance graph.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "经 Python/CaDiCaL 与 Glucose4 数值验证，S_a 确为 397 顶点、G 确为 1581 顶点 7877 边、存在 5-着色且不存在 4-着色（反例已排除）；但直接证明核心子图 Y（791 顶点）强制 (-2,0) 与 (2,0) 同色在现代 CDCL 求解器中需约 59.6 万次冲突（S_a 子图亦需数万次冲突），由此产生的纯内核 RUP 证明远超 2 MiB 文件大小与禁止 native_decide 的验证限制，而本文主定理（claim_1）已通过无任何外部公理的完整内核证明经由 M 与 N（claim_8、claim_9）直接证毕。"
+   "open": "经 Python/CaDiCaL 与 Glucose4 数值验证，S_a 确为 397 顶点、G 确为 1581 顶点 7877 边、存在 5-着色且不存在 4-着色（反例已排除）；但直接证明核心子图 Y（791 顶点）强制 (-2,0) 与 (2,0) 同色在现代 CDCL 求解器中需约 59.6 万次冲突（S_a 子图亦需数万次冲突），由此产生的纯内核 RUP 证明远超 2 MiB 文件大小与禁止 native_decide 的验证限制，而本文主定理（claim_1）已通过无任何外部公理的完整内核证明经由 M 与 N（claim_8、claim_9）直接证毕。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3024.claim_11": {
    "id": "A3024.claim_11",
@@ -164233,12 +166238,22 @@
    "label": "Section 4.2 (Unshown 97-vertex graph with 78 spindles)",
    "original": "The speculation just mentioned turns out to be true; for example, we have found a 97-vertex graph containing 78 spindles (not shown).",
    "plain": "存在一个由平面中 97 个点构成的单位距离图，其包含 78 个互不相同的 Moser 纺锤子图。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3024,
+     "verdict": "ok",
+     "note": "The paper says it found a 97-vertex graph containing 78 spindles (not shown). The Lean statement formalises this as existence of a 97-point graph and a displayed collection of 78 spindle vertex-sets; this matches the existential 'containing 78 spindles' reading used for the lower-bound motivation.",
+     "readback": "There exists a finite set of 97 points in the plane together with a collection of 78 distinct 7-point subsets, each subset being the vertex set of a Moser spindle.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "原文第 4.2 节仅陈述存在这样一个 97 顶点、含 78 个 Moser 纺锤的平面单位距离图，明确标注“(not shown)”且未给出该图的顶点坐标或具体选取的平移/60°旋转集合，故此处忠实形式化其存在性命题而将显式构造与核验留为 open。"
+   "open": "原文第 4.2 节仅陈述存在这样一个 97 顶点、含 78 个 Moser 纺锤的平面单位距离图，明确标注“(not shown)”且未给出该图的顶点坐标或具体选取的平移/60°旋转集合，故此处忠实形式化其存在性命题而将显式构造与核验留为 open。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3022.claim_1": {
    "id": "A3022.claim_1",
@@ -164248,11 +166263,33 @@
    "label": "Lemma 2.1",
    "original": "Lemma 2.1. $\\mathrm{e}_0(I) = \\ell_R(R/Q)$ and $0 \\le \\mathrm{e}_1(I) = \\ell_R(I^r/Q^r) = \\ell_R(S/R) \\le \\ell_R(\\overline{R}/R)$.",
    "plain": "设 (R, m) 是一维 Cohen-Macaulay 局部环（即 Noether 局部环且 Krull 维数与深度均为 1），I 为 m-准素理想，a ∈ I 使 Q = (a) 是 I 的约化（存在 r ≥ 0 使 I^{r+1} = Q I^r），r = red_Q(I) 为最小这样的非负整数，S = R[I/a] ⊆ Q(R)，R̄ 为 R 在全商环 Q(R) 中的整闭包。则 I 的 Hilbert 系数 e_0(I), e_1(I) 满足 e_0(I) = ℓ_R(R/Q) 以及 0 ≤ e_1(I) = ℓ_R(I^r/Q^r) = ℓ_R(S/R) ≤ ℓ_R(R̄/R)（长度在 ℕ∞ 中比较，以兼容 R̄/R 长度可能为无穷的情形）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3022,
+     "verdict": "ok",
+     "note": "The paper says, in Lemma 2.1, 'e_0(I) = ell_R(R/Q) and 0 <= e_1(I)=ell_R(I^r/Q^r)=ell_R(S/R) <= ell_R(overline R/R).' The Lean formulation explicitly quantifies over arbitrary Hilbert coefficients e0,e1 satisfying the asymptotic length formula, uses the least r, and identifies S with the localized adjunction R[I/a] and overline R with the integral closure. I find no mismatch in quantifiers, bounds, or the stated equalities.",
+     "readback": "For a one-dimensional Cohen-Macaulay Noetherian local ring R, an m-primary ideal I, an element a in I such that (a) is a reduction of I, and r the least reduction number, the Lean statement says that if e0,e1 are Hilbert coefficients of I then the length of R/(a) is e0, e1 is nonnegative, the length of I^r/(a)^r equals e1, the length of S/R equals e1 where S=R[I/a] inside the total quotient ring, and this length is bounded by the length of the integral closure of R in the total quotient ring modulo R.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3022,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3022",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164266,7 +166303,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3022.claim_2": {
    "id": "A3022.claim_2",
@@ -164276,11 +166314,33 @@
    "label": "Proposition 2.2",
    "original": "Proposition 2.2. $r \\le \\mathrm{e}_1(I)$ and $\\mu_R(I/Q) = \\mu_R(I) - 1 \\le \\ell_R(I/Q) = \\mathrm{e}_0(I) - \\ell_R(R/I) \\le \\mathrm{e}_1(I)$. We furthermore have: (1) $\\mu_R(I/Q) = \\ell_R(I/Q)$ iff $\\mathfrak{m}I \\subseteq Q$, i.e., $\\mathfrak{m}I = \\mathfrak{m}Q$; (2) $\\ell_R(I/Q) = \\mathrm{e}_1(I)$ iff $I^2 = QI$.",
    "plain": "在 Lemma 2.1 相同的 Section 2 假设下（(R, m) 是一维 Cohen-Macaulay 局部环，I 为 m-准素理想，Q = (a) 是 I 的约化，r = red_Q(I)）：有 r ≤ e_1(I) 及 μ_R(I/Q) = μ_R(I) - 1 ≤ ℓ_R(I/Q) = e_0(I) - ℓ_R(R/I) ≤ e_1(I)；且 (1) μ_R(I/Q) = ℓ_R(I/Q) 当且仅当 m I ⊆ Q，亦等价于 m I = m Q；(2) ℓ_R(I/Q) = e_1(I) 当且仅当 I^2 = Q I。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3022,
+     "verdict": "ok",
+     "note": "The paper says, 'r <= e_1(I) and mu_R(I/Q) = mu_R(I) - 1 <= ell_R(I/Q) = e_0(I) - ell_R(R/I) <= e_1(I)', together with assertions (1) and (2). The Lean statement captures the chain and the two equivalences, using minGenNum for mu_R and explicit finite natural numbers for the length equalities. It adds 0 <= e1 inside the last equivalence, but under the hypotheses e1 is the nonnegative first Hilbert coefficient, so this is redundant rather than a substantive change.",
+     "readback": "For the same one-dimensional Cohen-Macaulay local-ring setup and Hilbert coefficients e0,e1 of I, the Lean statement asserts r <= e1, the minimal number of generators of I/(a) equals mu(I)-1 and is at most the length of I/(a), the length of I/(a) equals e0 minus the length of R/I and is at most e1, and the further equivalences mu(I/(a))=length(I/(a)) iff mI is contained in (a), mI contained in (a) iff mI=m(a), and (0<=e1 together with length(I/(a))=e1) iff I^2=(a)I.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3022,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3022",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164294,7 +166354,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3022.claim_3": {
    "id": "A3022.claim_3",
@@ -164304,11 +166365,33 @@
    "label": "Corollary 2.5",
    "original": "Corollary 2.5. (1) Let $I$ and $J$ be $\\mathfrak{m}$-primary ideals of $R$ and suppose that $I$ contains a reduction $Q=(a)$. If $I \\subseteq J \\subseteq \\overline{I}$, then $\\mathrm{e}_1(I) \\le \\mathrm{e}_1(J)$. (2) Suppose that $R$ is not a discrete valuation ring. Then $\\mathrm{e}_1(Q :_R \\mathfrak{m}) = \\mathrm{r}(R)$ for every parameter ideal $Q=(a)$ of $R$, where $\\mathrm{r}(R)$ denotes the Cohen-Macaulay type of $R$.",
    "plain": "设 (R, m) 是一维 Cohen-Macaulay 局部环。(1) 若 I, J 为 m-准素理想，I 含主约化 Q = (a) 且 I ⊆ J ⊆ Ī（Ī 为理想 I 的整闭包），则 e_1(I) ≤ e_1(J)。(2) 若 R 不是离散赋值环，则对每个参数理想 Q = (a)（即主 m-准素理想），I = Q :_R m 满足 e_1(Q :_R m) = r(R) = ℓ_R(Ext_R^1(R/m, R))（在 WithTop ℤ 中相等）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3022,
+     "verdict": "ok",
+     "note": "The paper states, 'If I subset J subset overline I, then e_1(I) <= e_1(J)' and 'Suppose that R is not a discrete valuation ring. Then e_1(Q:_R m) = r(R) for every parameter ideal Q=(a) of R.' The Lean formalization encodes m-primary by radical=m, integral closure by the corresponding ideal-integral-closure set, DVR exclusion by the absence of a discrete-valuation-ring structure, and r(R) by the length of the first Ext module. The formal quantification over Hilbert coefficients is faithful to the intrinsic Hilbert coefficients in the printed corollary.",
+     "readback": "For a one-dimensional Cohen-Macaulay Noetherian local ring R, the Lean statement contains two parts: if I and J are m-primary, I has a principal reduction (a), and I is contained in J and J in the integral closure of I, then every Hilbert coefficient e1 of I is at most every Hilbert coefficient e1 of J; and if R is not a discrete valuation ring, then for every parameter ideal (a) the Hilbert coefficient e1 of the colon ideal I=(a):m equals the Cohen-Macaulay type r(R), expressed as the length of Ext_R^1(R/m,R).",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3022,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3022",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -164322,7 +166405,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3022.claim_4": {
    "id": "A3022.claim_4",
@@ -164332,12 +166416,22 @@
    "label": "Lemma 2.11",
    "original": "Lemma 2.11 ([Bo, AC IX, p. 41, Corollaire]). Let $(R, \\mathfrak{m})$ be a Noetherian local ring with $k = R/\\mathfrak{m}$. Then for each extension $k_1/k$ of fields, there exists a flat local homomorphism $(R, \\mathfrak{m}) \\to (R_1, \\mathfrak{m}_1)$ of Noetherian local rings such that (a) $\\mathfrak{m}_1 = \\mathfrak{m} R_1$, (b) $R_1/\\mathfrak{m}_1 \\cong k_1$ as $k$-algebras.",
    "plain": "设 (R, m) 为 Noether 局部环，k = R/m 为剩余域，k_1/k 为任意域扩张，则存在 Noether 局部环的平坦局部同态 φ : (R, m) → (R_1, m_1)，使得 (a) m_1 = m R_1，且 (b) R_1/m_1 作为 k-代数同构于 k_1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3022,
+     "verdict": "ok",
+     "note": "The paper states, 'there exists a flat local homomorphism (R, m) -> (R_1, m_1) of Noetherian local rings which satisfies ... m_1 = m R_1' and 'R_1 / m_1 is isomorphic to k_1 as k-algebras'. The Lean statement quantifies over R and the field extension via an algebra structure from the residue field of R, asserts flatness and localness of phi, the equality of the extended maximal ideals, and the required residue-field algebraic equivalence. I find no mismatch with the printed lemma.",
+     "readback": "The Lean statement says that for every Noetherian local ring R with residue field k and every field extension k1/k, there is a Noetherian local ring R1 and a flat local ring homomorphism phi:R->R1 such that the maximal ideal of R1 is the extension of the maximal ideal of R and the residue field of R1 is algebraically isomorphic to k1 over k.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该引理为 Bourbaki (AC IX, p. 41, Corollaire) 的经典局部环剩余域扩张（gonflement）构造，需要 Cohen 结构定理/完备局部环上超越基与超限归纳构造平坦局部扩张，Mathlib v4.36.0 缺少相关构造基础设施；已核验有限单扩张与纯超越扩张情形均成立，无反例。"
+   "open": "该引理为 Bourbaki (AC IX, p. 41, Corollaire) 的经典局部环剩余域扩张（gonflement）构造，需要 Cohen 结构定理/完备局部环上超越基与超限归纳构造平坦局部扩张，Mathlib v4.36.0 缺少相关构造基础设施；已核验有限单扩张与纯超越扩张情形均成立，无反例。",
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3029.claim_1": {
    "id": "A3029.claim_1",
@@ -164347,12 +166441,22 @@
    "label": "Theorem 2.1",
    "original": "For every $k,n\\in\\mathbb{N}$, $\\varphi_k(n) = \\varphi(n)^k \\prod_{p\\mid n} \\left(1- \\frac1{p-1}+\\frac1{(p-1)^2}-\\cdots +(-1)^{k-1} \\frac1{(p-1)^{k-1}}\\right) = n^k \\prod_{p\\mid n} \\left(1-\\frac1{p} \\right) \\left(\\left(1-\\frac{1}{p}\\right)^k - \\frac{(-1)^{k}}{p^k} \\right)$.",
    "plain": "对任意正整数 k,n（论文的 ℕ 指正整数，故带假设 1≤k）：φ_k(n) 等于两个乘积公式。φ_k(n) 是满足 1≤a_i≤n、(a_1⋯a_k,n)=1、(a_1+⋯+a_k,n)=1 的 k 元组个数——原文 (3) 式对 φ_k 的定义已经在 Lean 里编码成 phiK k n = #{a : Fin k → Fin n | Nat.Coprime (∏ i, (a i).val+1) n ∧ Nat.Coprime (∑ i, (a i).val+1) n}（Fin n 的元素 x 代表 [1,n] 中的 x.val+1），所以 (3) 式不是被跳过，而是作为定义进了 phiK。乘积取遍 n 的所有不同素因子 p：第一式是 φ(n)^k∏(1−1/(p−1)+1/(p−1)^2−⋯+(−1)^{k−1}/(p−1)^{k−1})（第 i 项分母 (p−1)^i，共 k 项），第二式是 n^k∏(1−1/p)((1−1/p)^k−(−1)^k/p^k)。两式都在 ℚ 中表述（两边本来都是整数；n=0 时取空积，两边都是 0）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3029,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 3.3、Lemma 4.1、Lemma 4.2）；这条本身也有问题：The paper states 'For every k,n in N' in Theorem 2.1, which normally ranges over positive n (the sum 1 ≤ a_i ≤ n and p|n/Euler products are not intended for n=0). The Lean proposition quantifies over all n : Nat and only adds 1 ≤ k, so it also asserts the n=0 case using Mathlib conventions for Nat.t",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "命题按原文完整写出（两个乘积公式都在，∀ k n 且 1≤k），但没给出 Lean 证明。卡在两处具体缺口：(1) φ_k 关于 n 的乘性——要把模 n 的 k 元组按中国剩余定理分解到各素数幂，并证明「乘积互素」与「和互素」这两个条件都逐素数分解，Mathlib 有 ZMod.chineseRemainder，但没有这种「同时约束乘积与和」的计数乘性引理；(2) 素数幂处的局部计数 φ_k(p^ν) = φ(p^ν)^k·(1−1/(p−1)+⋯)，等价于在 ZMod p 上数「所有分量非零且和不为零」的 k 元组，其值为 Σ_{i=0}^{k−1}(−1)^i(p−1)^{k−i}，需要容斥或对「和为零」的 k 元组个数做递推。反例没有：命题在数值上核对过（k=1 退化为 φ(n)，k=2 与引言中 X(n)=n^2∏(1−1/p)(1−2/p) 一致），不应证伪。"
+   "open": "命题按原文完整写出（两个乘积公式都在，∀ k n 且 1≤k），但没给出 Lean 证明。卡在两处具体缺口：(1) φ_k 关于 n 的乘性——要把模 n 的 k 元组按中国剩余定理分解到各素数幂，并证明「乘积互素」与「和互素」这两个条件都逐素数分解，Mathlib 有 ZMod.chineseRemainder，但没有这种「同时约束乘积与和」的计数乘性引理；(2) 素数幂处的局部计数 φ_k(p^ν) = φ(p^ν)^k·(1−1/(p−1)+⋯)，等价于在 ZMod p 上数「所有分量非零且和不为零」的 k 元组，其值为 Σ_{i=0}^{k−1}(−1)^i(p−1)^{k−i}，需要容斥或对「和为零」的 k 元组个数做递推。反例没有：命题在数值上核对过（k=1 退化为 φ(n)，k=2 与引言中 X(n)=n^2∏(1−1/p)(1−2/p) 一致），不应证伪。",
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3029.claim_4": {
    "id": "A3029.claim_4",
@@ -164362,8 +166466,17 @@
    "label": "Theorem 2.4",
    "original": "Let $f$ be an arbitrary arithmetic function. Then for every $k,n\\in\\mathbb{N}$, $\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n f((a_1+\\cdots +a_k-1,n)) = \\varphi_k(n)\\sum_{d\\mid n} \\frac{(\\mu \\ast f)(d)}{\\varphi(d)}$.",
    "plain": "对任意算术函数 f 和任意正整数 k,n（1≤k）：左边是满足 (a_1⋯a_k,n)=1 与 (a_1+⋯+a_k,n)=1 的所有 k 元组（1≤a_i≤n）上 f(gcd(a_1+⋯+a_k−1,n)) 的和；右边是 φ_k(n)·Σ_{d|n}(μ*f)(d)/φ(d)，其中 μ 是 Möbius 函数（ArithmeticFunction.moebius），(μ*f) 是 Dirichlet 卷积，Lean 里写成反对角形式 (μ*f)(d)=Σ_{x·y=d} μ(x)•f(y)（与论文 Σ_{e|d}μ(e)f(d/e) 相同）。**取值域**：原文「arbitrary arithmetic function」在文献里通常是复值；本形式化取 f : ℕ → ℚ（两边都是有理数、分母 φ(d)≥1），即印刷版在有理值算术函数上的情形，ℂ 值版本需要把同一论证的标量换成 ℂ（尚未做）。整式在 ℚ 中理解。n=0 时两边都是 0，命题对 n=0 也成立。证明走了一条不依赖论文 N_k 引理的路线：令 T 为模 n 的满足「各分量是单位、和是单位」的 k 元组集合，用单位群 (ℤ/n)^* 在 T 上的乘法作用证明：对每个 d|n，T 中「和 ≡1 (mod d)」的元组个数乘 φ(d) 等于 |T|（乘法作用把 φ(d) 个纤维变成同一大小，而它们填满 T）；再对每个元组用 Möbius 反演 f(m)=Σ_{d|m}(μ*f)(d) 展开 f(gcd(...))，交换求和即得。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3029,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 3.3、Lemma 4.1、Lemma 4.2）；这条本身也有问题：The printed theorem says 'Let f be an arbitrary arithmetic function. Then for every k,n in N' (with arithmetic functions usually complex-valued, or at least not specified as rational-valued). Lean restricts f to Nat -> Rat, so it is not the arbitrary-arithmetic-function statement, and it also omits ",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -164382,7 +166495,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3029.claim_5": {
    "id": "A3029.claim_5",
@@ -164392,8 +166506,17 @@
    "label": "Corollary 2.5",
    "original": "($f(n)=n$) For every $k,n\\in\\mathbb{N}$, $\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n (a_1+\\cdots +a_k-1,n) = \\varphi_k(n)\\tau(n)$.",
    "plain": "取 f(n)=n 的特例：满足两个互素条件的 k 元组上 gcd(a_1+⋯+a_k−1,n) 的和等于 φ_k(n)·τ(n)，其中 τ(n) 是 n 的正因子个数（Lean 中 n.divisors.card）。命题按原文写成自然数等式（corSum k n = phiK k n * n.divisors.card，其中 corSum k n = Σ_{a : Fin k → Fin n, 好元组} gcd(Σ(a_i.val+1)−1,n)）。证明：在定理 2.4 中取 f(n)=n，由 Möbius 反演 Σ_{d|n}φ(d)=n 得 (μ*id)(d)=φ(d)，故右端 Σ_{d|n}φ(d)/φ(d)=τ(n)；两边先在 ℚ 中相等，再用 ℕ→ℚ 的单射得自然数等式。n=0 时两边都是 0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3029,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 3.3、Lemma 4.1、Lemma 4.2）；这条本身也有问题：The paper states Corollary 2.5 'For every k,n in N' with tau(n) the number of positive divisors of n. The Lean statement only assumes k ≥ 1, so it also includes n=0 and uses the Mathlib convention Nat.divisors 0 and phiK k 0, which is outside the printed positive-integer domain. For positive n the s",
+     "readback": "",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -164412,7 +166535,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T08:10:31Z"
   },
   "A3030.claim_1": {
    "id": "A3030.claim_1",
@@ -164422,11 +166546,35 @@
    "label": "Theorem",
    "original": "If $n$ is a positive integer, then $\\sum_{k=1}^n k\\binom{n}{k}^2\\binom{n+k}{k}^2(\\frac1{2k}+\\sum_{i=1}^{n+k}\\frac1i+\\sum_{i=1}^{n-k}\\frac1i-2\\sum_{i=1}^k\\frac1i)=0$.",
    "plain": "对每个正整数 $n$，按印刷版求 $k$ 从 $1$ 到 $n$ 的有理数加权和，结果为零。Lean 里的对应：`harmonicValue m = $H_m=\\sum_{i=1}^m 1/i$`（`harmonicValue 0 = 0`，对应原文 $\\sum_{i=1}^{n-k}$ 在 $k=n$ 时的空和）；`binomialWeight n k = $\\binom{n}{k}^2\\binom{n+k}{k}^2$`；求和下标做了一次重编号：Lean 用 `k ∈ Finset.range n`（即 $k=0,\\dots,n-1$）配 $(k+1)$ 对应原文的 $k=1,\\dots,n$，于是权重为 $(k+1)\\binom{n}{k+1}^2\\binom{n+k+1}{k+1}^2$、括号内为 $\\frac{1}{2(k+1)}+H_{n+k+1}+H_{n-(k+1)}-2H_{k+1}$，与原文逐项一致（注意 $k+1\\le n$ 恒成立，所以 `n - (k+1)` 的自然数减法不会截断）。原文通过 WZ 递推论证；这里独立证明的是同一个恒等式：取极点集 `positivePoles n = {0,1,…,n}`（Lean 里是 `(Finset.range (n+1)).image (↑·)`）、`negativePoles n = {−1,…,−n}`，令 `beukersNumerator n = X · ∏_{a∈negativePoles n}(X−a)²`，在 `positivePoles n` 的每一点用函数值与一阶导数（Hermite 双重插值）确定该有理函数的首项系数，再用阶乘恒等式与调和和恒等式把这些约束化简，得到 $\\sum_{a\\in\\text{positivePoles}}\\text{rationalSlope}(a)=1$，其中 `rationalSlope n k = $\\binom{n}{k}^2\\binom{n+k}{k}^2(1+2k(H_{n+k}+H_{n-k}-2H_k))$`；减去 $k=0$ 项后恰好是 $2\\cdot$ 原文的那个和，故和为零。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3030,
+     "verdict": "ok",
+     "note": "The paper says: \"If n is a positive integer, then \\sum_{k=1}^{n}k{n\\choose k}^2{n+k \\choose k}^2 { ... }=0.\" The Lean proposition states the same identity for all positive n, using 0 < n, and the shifted summation index k+1 reproduces the printed sum over k=1,...,n. No silent correction or finite restriction is present.",
+     "readback": "For every natural number n with 0 < n, the Lean term beukersSum n is zero. Expanding the definition, beukersSum n sums over k in {0,...,n-1}; writing j = k+1, this is exactly the printed finite sum from j=1 to n of j * binom(n,j)^2 * binom(n+j,j)^2 * (1/(2j) + H_{n+j} + H_{n-j} - 2H_j), where H_m is the m-th harmonic number.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3030,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3030",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -164442,7 +166590,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   },
   "A3030.claim_2": {
    "id": "A3030.claim_2",
@@ -164452,11 +166601,35 @@
    "label": "Remark (initial values n=1,2,3)",
    "original": "This identity is easily verified using the WZ method, in a generalized form [Z] that applies when the summand is a hypergeometric term times a WZ potential function. It holds for all positive $n$, since it holds for $n=1,2,3$ (check!), and since the sequence defined by the sum satisfies a certain (homog.) third order linear recurrence equation.",
    "plain": "这条 Remark 有三个断言，本提交把它们拆成三处、一一对应：(a)「It holds for all positive $n$」——由 claim_1（Theorem，对所有正整数 $n$ 的等式）完整覆盖；(b)「it holds for $n=1,2,3$ (check!)」——就是本命题 claim_2，三个初值的精确计算 $\\text{beukersSum}(1)=\\text{beukersSum}(2)=\\text{beukersSum}(3)=0$；(c)「the sequence defined by the sum satisfies a certain (homog.) third order linear recurrence equation」（以及前面那句 WZ / `zeilWZP` 的验证方式）——印刷版没有给出递推的系数或 WZ 证书，只指向外部 Maple 程序的调用，见 skipped 里的 Remark (specific WZ recurrence)。本条只形式化 (b) 那半句：(b) 本身是 Remark 明确要求读者核对的初值，和 (a) 一起才能给出「所有 $n$」的完整论证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3030,
+     "verdict": "ok",
+     "note": "The Remark says: \"It holds for all positive n, since it holds for n=1,2,3 (check!), ...\" This claim is labeled only for the initial-value assertion, and the Lean proposition exactly states the three equalities for n=1,2,3. The all-positive-n assertion is represented by claim_1; the recurrence assertion is separately handled by the translator's skip.",
+     "readback": "The conjunction states that beukersSum 1, beukersSum 2, and beukersSum 3 are all equal to 0. Equivalently, it verifies the displayed theorem identity in the three specific positive-integer cases n=1,2,3.",
+     "at": "2026-12-13T08:10:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3030,
+    "at": "2026-12-13T08:10:31Z",
+    "module": "Audit.A3030",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -164472,7 +166645,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T08:10:31Z"
   }
  }
 }

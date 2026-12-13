@@ -247,12 +247,25 @@
   "year": 2026,
   "field": "math.NT",
   "topic": "nt",
-  "abstract": "For a nontrivial finite abelian group $G$, $\\mathsf N(G)$ is the least integer $\\ell$ such that every sequence $S$ over $G$ with $|S|\\ge\\ell$ and multiplicities $\\mathsf v_g(S)\\le\\operatorname{ord}(g)$ for all $g\\in G$ has a nonempty zero-sum subsequence $T$ with $\\mathsf v_g(T)=\\mathsf v_g(S)&gt;0$ for some $g$. Gao et al.\\ introduced $\\mathsf N(G)$ in 2021 to study the universal zero-sum invariant. Yang determined $\\mathsf N(C_n)$ for $3\\le n\\le10^8$ and for four infinite families in the set $\\mathcal E$ of orders where the known bounds differ, leaving the general case open. For all $n\\ge3$, we prove that $\\mathsf N(C_n)$ equals $2n-\\lceil2\\sqrt{n+1}\\rceil$ if $n=(6t-3)^2-3$ for some integer $t\\ge1$, and is one larger otherwise. We also show that infinitely many squares $c$ satisfy $d^2-c\\in\\mathcal E$ for infinitely many integers $d\\ge c$, and obtain explicit bounds for the leading constant in Newton's asymptotic count of orders in $\\mathcal E$.",
   "note": "值得核对的结论：对任意 n≥3，有限循环群 C_n 的弱正则零和不变数 N(C_n) 有闭式——当 n=(6t-3)^2-3 (t≥1) 时 N(C_n)=2n-⌈2√(n+1)⌉，否则再大 1；循环群、序列重数、零和子序列都可用 ZMod/Finset 忠实表达。",
   "user": "Zinczinc67",
   "issue": 3011,
   "at": "2026-12-13T07:13:06Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "可用 ZMod 表示 C_n，用 Multiset 的计数、子多重集与零和表示序列及零和子序列，用 addOrderOf 表示元素阶；核心对象可在少量定义内忠实形式化。",
+  "claim": "对所有 n≥3，循环群 C_n 的弱正则零和不变量 N(C_n) 有闭式：若 n=(6t-3)^2-3（t≥1）则 N(C_n)=2n-⌈2√(n+1)⌉，否则为该值加 1。",
+  "mathlib": [
+   "ZMod",
+   "addOrderOf",
+   "Multiset",
+   "Multiset.count",
+   "Multiset.card",
+   "Multiset.sum",
+   "Int.ceil",
+   "Real.sqrt"
+  ],
+  "decided_at": "2026-12-13T08:10:31Z"
  },
  {
   "id": "2612.11578",
@@ -260,12 +273,25 @@
   "year": 2026,
   "field": "cs.IT",
   "topic": "seq",
-  "abstract": "We prove the symmetric $q$-stability conjecture for Boolean functions at both critical endpoints $q = 1/2$ and $q = 9$ for all correlations $ρ\\in [-1, 1]$, with exact characterization of extremizers. For all $n \\ge 1$, $ρ\\in [-1, 1]$, and balanced Boolean functions $g : \\{-1,1\\}^n \\to \\{0,1\\}$ ($\\mathbb{E}[g] = 1/2$), we prove $\\mathbb{E}[\\sqrt{T_ρg} + \\sqrt{1 - T_ρg}] \\ge \\sqrt{(1-ρ)/2} + \\sqrt{(1+ρ)/2}$ and $\\mathbb{E}[(T_ρg)^9 + (1 - T_ρg)^9] \\le ((1-ρ)/2)^9 + ((1+ρ)/2)^9$, where $T_ρ$ is the Bonami-Beckner noise operator. For $0 &lt; |ρ| &lt; 1$, equality holds in either inequality if and only if $g$ is a dictator or anti-dictator; both inequalities extend to balanced $g : \\{-1,1\\}^n \\to [0,1]$, strictly on non-Boolean inputs when $ρ\\ne 0$. Via $[a,b]$ interval interpolation, these endpoints resolve the symmetric $q$-stability conjecture (Yu, 2026) for all $q \\in [1/2, 1) \\cup (1, 9]$ and $ρ\\in [-1, 1]$, recovering the balanced Courtade-Kumar inequality as $q \\to 1$. Both endpoints are sharp: odd Majority violates dictator optimality for every $0 &lt; q &lt; 1/2$, while in the integer-order Mossel-O'Donnell correlation distillation problem (previously known up to $q = 5$; Yu, 2023), three-bit majority beats dictators at $q = 10$ (Mossel and O'Donnell, 2005), making $q = 9$ the sharp integer ceiling. We also prove the unbalanced order-$1/2$ Tsallis mutual information inequality for $|ρ| \\in [9/10, 1]$. All $q = 1/2$ and $q = 9$ theorems, balanced consequences on $[1/2, 9]$, and numerical certificates are formally verified in Lean 4 (no sorry, no native_decide, standard axioms only; available at the GitHub repository), with $q = 9$ certificates independently cross-checked in exact rational and flint.arb arithmetic.",
   "note": "值得核对的结论：对任意 n≥1、ρ∈[-1,1] 与平衡布尔函数 g:{−1,1}^n→{0,1}，有 E[√(T_ρg)+√(1−T_ρg)] ≥ √((1−ρ)/2)+√((1+ρ)/2) 及 E[(T_ρg)^9+(1−T_ρg)^9] ≤ ((1−ρ)/2)^9+((1+ρ)/2)^9；有限布尔立方上的确定不等式。",
   "user": "Zinczinc67",
   "issue": 3014,
   "at": "2026-12-13T07:13:12Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "主要端点结论是有限函数空间上的实数求和/乘积不等式，噪声算子与期望可自包含定义，核心对象可由 Mathlib 的有限集合、实数与 sqrt 表达，不依赖大型缺失理论。",
+  "claim": "对任意正整数 n、实数 ρ∈[-1,1] 和平衡 Boolean 函数 g，在有限布尔立方上定义平均与 Bonami-Beckner 噪声算子后，论文给出的 q=1/2 与 q=9 两个端点不等式成立。",
+  "mathlib": [
+   "Fin",
+   "Finset.univ",
+   "Finset.sum",
+   "Finset.prod",
+   "Fintype.card",
+   "Nat.cast",
+   "Real",
+   "Real.sqrt"
+  ],
+  "decided_at": "2026-12-13T08:10:31Z"
  },
  {
   "id": "2612.15972",
@@ -273,12 +299,24 @@
   "year": 2026,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "Signed rooted forests were used by Higashitani and Kurimoto to study the diffeomorphism classification of Fano Bott manifolds and subsequently by Cho, Lee, Masuda, and Park to classify these manifolds up to toric isomorphism. We prove that the ratios considered by the latter authors are bounded above by \\(4\\), as they asked, and are eventually increasing. We then extend the forest--tree inequality to locally \\(m\\)-colored rooted forests, where the colors of edges from each parent to its children may be permuted independently at each parent. We show that, for \\(m\\geq 2\\) and \\(n\\geq 3\\), the number of forest classes on \\(n\\) vertices is less than twice the number of tree classes. For each fixed \\(m\\geq 2\\), both counting sequences are eventually log-convex. We also establish a bijection between locally \\(m\\)-colored rooted forests and the toric isomorphism classes of forest-type Fano generalized Bott manifolds with common fiber dimension \\((m-1)\\).",
   "note": "值得核对的结论：对局部 m-染色有根森林（m≥2, n≥3），n 个顶点的森林类数严格小于树类数的两倍，且比值上界为 4 并最终单调；有根森林/染色/计数都是有限对象，可用 Finset 与辅助定义忠实表达。",
   "user": "Zinczinc67",
   "issue": 3012,
   "at": "2026-12-13T07:13:21Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "推荐结论的核心对象是有限递归树/多重集/商类型及其计数，不等式、最终单调性和最终对数凸性可用 Nat、Rat、Fintype.card 等表达；不纳入 generalized Bott manifold 的 toric 同构几何部分。",
+  "claim": "形式化局部 m-染色有根森林/有根树的等价类计数，证明 m≥2、n≥3 时森林类数小于两倍树类数，相关比值不超过 4 且最终单调，并证明对每个固定 m≥2 两类计数序列最终对数凸。",
+  "mathlib": [
+   "Nat",
+   "Fin",
+   "Multiset",
+   "Finset",
+   "Fintype",
+   "Fintype.card",
+   "Rat"
+  ],
+  "decided_at": "2026-12-13T08:10:31Z"
  },
  {
   "id": "2612.10552",
@@ -286,12 +324,16 @@
   "year": 2026,
   "field": "math.GR",
   "topic": "nt",
-  "abstract": "Harada's conjecture II asks whether the product of the irreducible complex character degrees of a finite group divides the product of its conjugacy class sizes. We prove that, for a group of order N with k conjugacy classes, the geometric mean of its class sizes is at least sqrt(N/k), with equality exactly for abelian groups. The proof counts ordered commuting pairs and resolves a class-size inequality proposed by Hida and Kiyota. The character degree-sum formula then gives Harada's conjecture II for all finite nilpotent groups. An entropy identity expresses the two gaps in the product bounds.",
   "note": "值得核对的结论：有限群 G 若阶为 N、有 k 个共轭类，则其共轭类大小的几何平均 ≥ √(N/k)，且等号当且仅当 G 是阿贝尔群；共轭类、类大小、有限群阶在 Mathlib 中都有基础，命题是确定的有限不等式。",
   "user": "Zinczinc67",
   "issue": 3013,
   "at": "2026-12-13T07:13:32Z",
-  "status": "pending"
+  "status": "rejected",
+  "tries": 1,
+  "why": "Harada 猜想部分依赖有限群复表示、不可约特征标及其次数、特征标和公式等理论，Mathlib 目前缺少可忠实形式化的完整特征标前置理论。",
+  "claim": "",
+  "mathlib": [],
+  "decided_at": "2026-12-13T08:10:32Z"
  },
  {
   "id": "1707.00481",
@@ -299,12 +341,16 @@
   "year": 2017,
   "field": "cs.DM",
   "topic": "graph",
-  "abstract": "We consider integer programming problems in standard form $\\max \\{c^Tx : Ax = b, \\, x\\geq 0, \\, x \\in Z^n\\}$ where $A \\in Z^{m \\times n}$, $b \\in Z^m$ and $c \\in Z^n$. We show that such an integer program can be solved in time $(m Δ)^{O(m)} \\cdot \\|b\\|_\\infty^2$, where $Δ$ is an upper bound on each absolute value of an entry in $A$. This improves upon the longstanding best bound of Papadimitriou (1981) of $(m\\cdot Δ)^{O(m^2)}$, where in addition, the absolute values of the entries of $b$ also need to be bounded by $Δ$. Our result relies on a lemma of Steinitz that states that a set of vectors in $R^m$ that is contained in the unit ball of a norm and that sum up to zero can be ordered such that all partial sums are of norm bounded by $m$. We also use the Steinitz lemma to show that the $\\ell_1$-distance of an optimal integer and fractional solution, also under the presence of upper bounds on the variables, is bounded by $m \\cdot (2\\,m \\cdot Δ+1)^m$. Here $Δ$ is again an upper bound on the absolute values of the entries of $A$. The novel strength of our bound is that it is independent of $n$. We provide evidence for the significance of our bound by applying it to general knapsack problems where we obtain structural and algorithmic results that improve upon the recent literature.",
   "note": "补充 #2752，Theorem 7 的邻近性界已在 Lean 4.36 写成命题并通过类型检查，具体以 liftZ(z)ᵢ=(zᵢ:ℝ) 让整数解与 LP 解共享式 (10) 的可行谓词和目标函数，以存在可行整数向量为前提，对每个最优 LP 顶点 x 要求存在整数最优解 z 使 ∑ᵢ|liftZ(z)ᵢ−xᵢ|≤m(2mΔ+1)^m，其中 A 有 m 行且各项绝对值≤Δ，显式求和避免误用函数空间的上确界范数。",
   "user": "KEYLUNdhdh",
   "issue": 3032,
   "at": "2026-12-13T07:33:23Z",
-  "status": "pending"
+  "status": "rejected",
+  "tries": 1,
+  "why": "主结论的核心不仅是有限矩阵上的不等式，还涉及算法运行时的大 O 界和线性规划最优顶点/整数规划最优解等优化概念；忠实表述需要机器模型、输入规模、可行集/顶点/上界与目标函数定义，Mathlib 没有现成且难以在 5–30 行内完成。",
+  "claim": "",
+  "mathlib": [],
+  "decided_at": "2026-12-13T08:10:32Z"
  },
  {
   "id": "1107.1630",
@@ -312,11 +358,26 @@
   "year": 2011,
   "field": "cs.DS",
   "topic": "alg",
-  "abstract": "In this paper, we study the integrality gap of the subtour LP relaxation for the traveling salesman problem in the special case when all edge costs are either 1 or 2. For the general case of symmetric costs that obey triangle inequality, a famous conjecture is that the integrality gap is 4/3. Little progress towards resolving this conjecture has been made in thirty years. We conjecture that when all edge costs $c_{ij}\\in \\{1,2\\}$, the integrality gap is $10/9$. We show that this conjecture is true when the optimal subtour LP solution has a certain structure. Under a weaker assumption, which is an analog of a recent conjecture by Schalekamp, Williamson and van Zuylen, we show that the integrality gap is at most $7/6$. When we do not make any assumptions on the structure of the optimal subtour LP solution, we can show that integrality gap is at most $5/4$; this is the first bound on the integrality gap of the subtour LP strictly less than $4/3$ known for an interesting special case of the TSP. We show computationally that the integrality gap is at most $10/9$ for all instances with at most 12 cities.",
   "note": "补充 #2753，Theorem 4.4 的 1,2-TSP 子回路 LP 整数间隙上界 5/4 已在 Lean 4.36 写成命题并通过类型检查，具体将边权和分数解写成对称零对角矩阵，对 n≥3 的顶点集用 3≤S.card 且 S.card+3≤n 精确表示式 (2) 的割范围以避免自然数截断，对满足式 (1)–(3) 的任意 x 要求存在排列 p 使 8·∑ᵢ c(p i,p(i+1)) ≤ 5·∑ᵢ∑ⱼ cᵢⱼxᵢⱼ，双重求和恰好计每条无向边两次。",
   "user": "KEYLUNdhdh",
   "issue": 3031,
   "at": "2026-12-13T07:33:27Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是有限维组合优化定理，LP 可行集、边权、环游和双重计数都能用 Matrix、Finset、Equiv.Perm 和 Real 直接表达，不依赖 Mathlib 缺失的大型理论。",
+  "claim": "对所有 n≥3 的 1/2-TSP 完全图，subtour LP 的整数间隙不超过 5/4，即最小环游成本至多为 5/4 倍 LP 最优值（可写成对最优 LP 可行矩阵与某个排列 p 的有限和不等式）。",
+  "mathlib": [
+   "ZMod",
+   "Matrix",
+   "Finset",
+   "Finset.sum",
+   "Finset.univ",
+   "Finset.card",
+   "Finset.filter",
+   "Equiv.Perm",
+   "Fintype",
+   "Real"
+  ],
+  "decided_at": "2026-12-13T08:10:32Z"
  }
 ]
