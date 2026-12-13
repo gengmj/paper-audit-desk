@@ -4666,5 +4666,12 @@
   "at": "2026-12-13T05:28:22Z",
   "issue": 2865,
   "version": "v1"
+ },
+ "1012.2381": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T05:32:05Z",
+  "issue": 2869,
+  "version": "v4"
  }
 }
