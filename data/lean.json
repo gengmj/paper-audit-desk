@@ -30757,6 +30757,27 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2908": {
+   "id": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "issue": 2908,
+   "at": "2026-12-13T06:04:14Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 19",
+     "why": "Theorem 19 的印刷陈述左端写作三元记号 $T(n,k;\\lambda^2)$，但全文仅在第 2 节式 (CT-1) 定义了二元中心阶乘数 $T(n,k)$、在第 5 节式 (caC0) 定义了三元 $\\lambda$-中心阶乘数 $C(n,k;\\lambda)$，从未定义三元记号 $T(n,k;\\lambda)$（其证明第 1705–1718 行实际推导的是 $C(n,k;\\lambda^2)$）。因印刷版左端符号未定义且按规则不可擅自篡改为 $C(n,k;\\lambda^2)$，无法忠实形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -141669,6 +141690,790 @@
     "at": "2026-12-13T06:04:08Z",
     "module": "Audit.A2917",
     "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_1": {
+   "id": "A2908.claim_1",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "Let $n$ be a positive integer. Then we have $y_{1}(n,k;\\lambda )=\\frac{1}{k!}\\sum_{j=0}^{k}\\binom{k}{j}j^{n}\\lambda ^{j}$.",
+   "plain": "由式 (ay1) 定义指数生成函数 $F_{y_1}(t,k;\\lambda)=\\frac{1}{k!}(\\lambda e^t+1)^k=\\sum_{n=0}^\\infty y_1(n,k;\\lambda)\\frac{t^n}{n!}$。对任意正整数 $n$、非负整数 $k$ 及 $\\lambda\\in\\mathbb{C}$，有 $y_1(n,k;\\lambda)=\\frac{1}{k!}\\sum_{j=0}^k \\binom{k}{j} j^n \\lambda^j$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_2": {
+   "id": "A2908.claim_2",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "$k^{n}\\lambda ^{k}=\\sum_{l=0}^{k}(-1)^{k-l}\\binom{k}{l}l!y_{1}(n,l;\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，有 $k^n \\lambda^k = \\sum_{l=0}^k (-1)^{k-l}\\binom{k}{l} l! y_1(n,l;\\lambda)$（按文中约定 $0^0=1$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_3": {
+   "id": "A2908.claim_3",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 3",
+   "original": "$S_{2}(n,k;\\lambda ^{2})=\\frac{k!}{2^{n}}\\sum_{l=0}^{n}\\binom{n}{l}S_{2}(l,k;\\lambda )y_{1}(n-l,k;\\lambda )$.",
+   "plain": "设 $S_2(n,v;\\lambda)$ 由式 (SN-1) 的生成函数 $\\frac{(\\lambda e^t-1)^v}{v!}=\\sum_{n=0}^\\infty S_2(n,v;\\lambda)\\frac{t^n}{n!}$ 定义。对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，有 $S_2(n,k;\\lambda^2)=\\frac{k!}{2^n}\\sum_{l=0}^n \\binom{n}{l} S_2(l,k;\\lambda) y_1(n-l,k;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_4": {
+   "id": "A2908.claim_4",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 4",
+   "original": "$S_{2}(n,k;\\lambda ^{3})=\\sum_{l=0}^{n}\\sum_{j=0}^{k}\\binom{n}{l}\\binom{k}{j}\\frac{\\lambda ^{2k-2j}j!}{3^{n}}y_{1}(l,j;\\lambda )S_{k}^{n-l}(2k-2j;\\lambda )$.",
+   "plain": "设 $\\lambda$-阵列多项式 $S_v^n(x;\\lambda)$ 由式 (ARY-1) 的生成函数 $\\frac{(\\lambda e^t-1)^v}{v!}e^{tx}=\\sum_{n=0}^\\infty S_v^n(x;\\lambda)\\frac{t^n}{n!}$ 定义。对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，有 $S_2(n,k;\\lambda^3)=\\sum_{l=0}^n\\sum_{j=0}^k \\binom{n}{l}\\binom{k}{j}\\frac{\\lambda^{2k-2j}j!}{3^n} y_1(l,j;\\lambda) S_k^{n-l}(2k-2j;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_5": {
+   "id": "A2908.claim_5",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 5",
+   "original": "Let $d$ be a positive integer and $m_{0},m_{1},m_{2},...,m_{d}\\in \\mathbb{Q}$. Let $m_{0}\\neq 0$. Thus we have $\\sum_{v=0}^{d-1}m_{v}B(d-v,k)=2^{k-d}\\binom{k}{d}$.",
+   "plain": "按印刷版陈述：设 $d$ 为正整数，$m_0,m_1,\\dots,m_d\\in\\mathbb{Q}$ 且 $m_0\\neq 0$，其中 $B(n,k)=k!y_1(n,k;1)$（式 (CC2)），则对任意 $k\\in\\mathbb{N}_0$ 有 $\\sum_{v=0}^{d-1} m_v B(d-v,k)=2^{k-d}\\binom{k}{d}$。注：印刷版定理陈述遗漏了 $m_v$ 须为多项式 $\\binom{j}{d}=\\sum_{v=0}^{d-1} m_v j^{d-v}$ 系数的前提（该定义仅在证明第 857–863 行出现），因此按印刷版对一般 $m_v$ 不成立（反例 $d=1,k=1,m_0=2$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_6": {
+   "id": "A2908.claim_6",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 6",
+   "original": "Let $k$ be a positive integer. Then we have $y_{1}(n+1,k;\\lambda )=ky_{1}(n,k;\\lambda )-y_{1}(n,k-1;\\lambda )$.",
+   "plain": "对任意正整数 $k$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，有递推关系 $y_1(n+1,k;\\lambda)=k y_1(n,k;\\lambda)-y_1(n,k-1;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_7": {
+   "id": "A2908.claim_7",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 7",
+   "original": "Let $k$ be a positive integer. Then we have $\\frac{\\partial }{\\partial \\lambda }y_{1}(n,k;\\lambda )=\\sum_{j=0}^{n}\\binom{n}{j}y_{1}(j,k-1;\\lambda )$.",
+   "plain": "对任意正整数 $k$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，$y_1(n,k;\\lambda)$ 关于复变量 $\\lambda$ 的导数满足 $\\frac{\\partial}{\\partial\\lambda}y_1(n,k;\\lambda)=\\sum_{j=0}^n \\binom{n}{j} y_1(j,k-1;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_8": {
+   "id": "A2908.claim_8",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 8",
+   "original": "Let $k$ be a positive integer. Then we have $\\lambda \\frac{\\partial }{\\partial \\lambda }y_{1}(n,k;\\lambda )=ky_{1}(n,k;\\lambda )-y_{1}(n,k-1;\\lambda )$.",
+   "plain": "对任意正整数 $k$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，有 $\\lambda\\frac{\\partial}{\\partial\\lambda}y_1(n,k;\\lambda)=k y_1(n,k;\\lambda)-y_1(n,k-1;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_9": {
+   "id": "A2908.claim_9",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 9",
+   "original": "$y_{2}(n,k;\\lambda )=\\frac{1}{(2k)!}\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{n}\\lambda ^{2l-j}$.",
+   "plain": "由式 (C1) 定义 $F_{y_2}(t,k;\\lambda)=\\frac{1}{(2k)!}(\\lambda e^t+\\lambda^{-1}e^{-t}+2)^k=\\sum_{n=0}^\\infty y_2(n,k;\\lambda)\\frac{t^n}{n!}$（隐含 $\\lambda\\neq 0$ 使 $\\lambda^{-1}$ 有定义）。对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{1}{(2k)!}\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^n\\lambda^{2l-j}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_10": {
+   "id": "A2908.claim_10",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 10",
+   "original": "$y_{2}(n,k;\\lambda )=\\frac{k!}{(2k)!}\\sum_{j=0}^{k}\\sum_{l=0}^{n}(-1)^{n-l}\\binom{n}{l}y_{1}(l,j;\\lambda )y_{1}(n-l,k-j;\\lambda ^{-1})$.",
+   "plain": "对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{k!}{(2k)!}\\sum_{j=0}^k\\sum_{l=0}^n(-1)^{n-l}\\binom{n}{l}y_1(l,j;\\lambda)y_1(n-l,k-j;\\lambda^{-1})$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_11": {
+   "id": "A2908.claim_11",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 11",
+   "original": "$y_{1}(n,2k;\\lambda )=\\lambda ^{k}\\sum_{j=0}^{n}\\binom{n}{j}k^{n-j}y_{2}(j,k;\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_1(n,2k;\\lambda)=\\lambda^k\\sum_{j=0}^n\\binom{n}{j}k^{n-j}y_2(j,k;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_12": {
+   "id": "A2908.claim_12",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Corollary 1",
+   "original": "$y_{2}(n,k)=\\frac{1}{(2k)!}\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{n}$.",
+   "plain": "记 $y_2(n,k)=y_2(n,k;1)$。对任意非负整数 $n,k$，有 $y_2(n,k)=\\frac{1}{(2k)!}\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^n$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_13": {
+   "id": "A2908.claim_13",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 12",
+   "original": "$y_{2}(n,k;1)=\\frac{1}{(2k)!}\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{2n}$ and also $\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{2n+1}=0$.",
+   "plain": "按印刷版陈述：对任意非负整数 $n,k$，同时有 $y_2(n,k;1)=\\frac{1}{(2k)!}\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^{2n}$ 与 $\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^{2n+1}=0$。注：第一式左端印刷为 $y_2(n,k;1)$（正确应为 $y_2(2n,k;1)$），在 $n=1,k=1$ 时左端为 $0$、右端为 $1$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_14": {
+   "id": "A2908.claim_14",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 13",
+   "original": "$\\sum_{j=0}^{n}\\binom{n}{j}(-k)^{n-j}y_{1}(j,2k;1)=\\frac{k!}{(2k)!}\\sum_{j=0}^{n}(-1)^{n-j}\\binom{n}{j}\\sum_{v=0}^{k}y_{1}(j,v;1)y_{1}(n-j,k-v;1)$.",
+   "plain": "对任意非负整数 $n,k$，有 $\\sum_{j=0}^n\\binom{n}{j}(-k)^{n-j}y_1(j,2k;1)=\\frac{k!}{(2k)!}\\sum_{j=0}^n(-1)^{n-j}\\binom{n}{j}\\sum_{v=0}^k y_1(j,v;1)y_1(n-j,k-v;1)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_15": {
+   "id": "A2908.claim_15",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "$\\sum_{n=0}^{\\infty }\\sum_{k=0}^{\\infty }A(n,k)=\\sum_{n=0}^{\\infty }\\sum_{k=0}^{[n/2]}A(n,n-2k)$, where $[x]$ denotes the greatest integer function.",
+   "plain": "按印刷版陈述（补充绝对可和条件以避免无收敛时的默认零值）：对任意绝对可和的二重序列 $A:\\mathbb{N}_0\\times\\mathbb{N}_0\\to\\mathbb{C}$，有 $\\sum_{n=0}^\\infty\\sum_{k=0}^\\infty A(n,k)=\\sum_{n=0}^\\infty\\sum_{k=0}^{\\lfloor n/2\\rfloor} A(n,n-2k)$。注：此处引述 Rainville 引理时将 $A(n-2k,k)$ 错印为 $A(n,n-2k)$，取有限支集 $A(0,1)=1$（其余为 $0$）即得左端为 $1$、右端为 $0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_16": {
+   "id": "A2908.claim_16",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 14",
+   "original": "$y_{1}(n,2k;1)=\\sum_{j=0}^{[n/2]}\\binom{n}{2j}k^{n-2j}y_{2}(j,k;1)$.",
+   "plain": "按印刷版陈述：对任意非负整数 $n,k$，有 $y_1(n,2k;1)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}k^{n-2j}y_2(j,k;1)$。注：右端印刷为 $y_2(j,k;1)$（正确应为 $y_2(2j,k;1)$），在 $n=2,k=1$ 时左端为 $3$、右端为 $2$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_17": {
+   "id": "A2908.claim_17",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 15",
+   "original": "Let $a+b=1$, $ab=-1$ and $\\frac{a-b}{2}=c=\\frac{\\sqrt{5}}{2}$. Then we have $L_{n}^{(k)}=\\sum_{j=0}^{k}\\binom{k}{j}(2j)!(-2)^{k-j}\\sum_{m=0}^{[n/2]}\\binom{n}{2m}c^{2m}y_{2}(m,j;1)(\\frac{k}{2})^{n-2m}$, where $L_{n}^{(k)}$ denotes the Lucas numbers of order $k$.",
+   "plain": "设 $a,b,c\\in\\mathbb{R}$ 满足 $a+b=1,ab=-1,(a-b)/2=c=\\sqrt{5}/2$，$k$ 阶 Lucas 数 $L_n^{(k)}$ 由式 (Lu) 的生成函数 $(e^{at}+e^{bt})^k=\\sum_{n=0}^\\infty L_n^{(k)}\\frac{t^n}{n!}$ 定义。按印刷版陈述对任意 $n,k\\in\\mathbb{N}_0$ 上式成立。注：右端印刷为 $y_2(m,j;1)$（正确应为 $y_2(2m,j;1)$），在 $n=2,k=1$ 时左端为 $L_2^{(1)}=3$、右端为 $1/2$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_18": {
+   "id": "A2908.claim_18",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 16",
+   "original": "Let $a+b=1$, $ab=-1$ and $\\frac{a-b}{2}=c=\\frac{\\sqrt{5}}{2}$. Then we have $L_{n}^{(k)}=k!\\sum_{j=0}^{n}\\binom{n}{j}(2c)^{n-j}y_{1}(n-j,k;1)(f_{j}(a-2ck^{j})+f_{j-1})$.",
+   "plain": "设 $a,b,c\\in\\mathbb{R}$ 同 Theorem 15，Fibonacci 数 $f_m=(a^m-b^m)/(a-b)$（对所有 $m\\in\\mathbb{Z}$ 定义，使 $m\\ge 0$ 与生成函数 $\\frac{e^{at}-e^{bt}}{a-b}$ 一致且 $f_{-1}=1$）。按印刷版陈述对任意 $n,k\\in\\mathbb{N}_0$ 有 $L_n^{(k)}=k!\\sum_{j=0}^n\\binom{n}{j}(2c)^{n-j}y_1(n-j,k;1)(f_j(a-2ck^j)+f_{j-1})$。注：证明第 1584 行展开 $e^{akt}$ 时漏乘 $k^j$，导致 $n=1,k=2$ 时左端为 $4$、右端为 $2-2\\sqrt{5}$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_19": {
+   "id": "A2908.claim_19",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 17",
+   "original": "Let $k$ be a positive integer. Then we have $y_{2}(n+1,k;\\lambda )=ky_{2}(n,k;\\lambda )-y_{2}(n,k-1;\\lambda )-\\lambda ^{-1}\\sum_{j=0}^{n}\\binom{n}{j}(-1)^{n-j}y_{2}(j,k-1;\\lambda )$.",
+   "plain": "按印刷版陈述：对任意正整数 $k$、非负整数 $n$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n+1,k;\\lambda)=k y_2(n,k;\\lambda)-y_2(n,k-1;\\lambda)-\\lambda^{-1}\\sum_{j=0}^n\\binom{n}{j}(-1)^{n-j}y_2(j,k-1;\\lambda)$。注：证明第 1620 行对 $(2k)!$ 求导时遗漏因子 $\\frac{1}{2k-1}$，在 $n=0,k=2,\\lambda=1$ 时左端为 $0$、右端为 $-8/3$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_20": {
+   "id": "A2908.claim_20",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 18",
+   "original": "Let $k$ be a positive integer. Then we have $\\frac{\\partial }{\\partial t}y_{2}(n,k;\\lambda )=\\lambda y_{2}(n,k;\\lambda )-\\frac{\\lambda }{k(2k-1)}y_{2}(n,k-1;\\lambda )$.",
+   "plain": "按印刷版陈述：对任意正整数 $k$、非负整数 $n$、非零 $\\lambda\\in\\mathbb{C}$ 及 $t\\in\\mathbb{C}$，有 $\\frac{\\partial}{\\partial t}y_2(n,k;\\lambda)=\\lambda y_2(n,k;\\lambda)-\\frac{\\lambda}{k(2k-1)}y_2(n,k-1;\\lambda)$。注：印刷版左端对无关变量 $t$ 求导恒为 $0$（且即使改为证明中的 $\\frac{\\partial}{\\partial\\lambda}$，在 $n=2,k=1,\\lambda=1$ 时仍为 $0\\neq 1$），故在 $n=2,k=1,\\lambda=1$ 处证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_21": {
+   "id": "A2908.claim_21",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 20",
+   "original": "$T(n,k)=2^{-n}(2k)!\\sum_{j=0}^{n}\\binom{n}{j}y_{2}(j,k;1)T(n-j,k)$.",
+   "plain": "中心阶乘数 $T(n,k)$ 由第 2 节式 (CT-1) 的生成函数 $F_T(t,k)=\\frac{1}{(2k)!}(e^t+e^{-t}-2)^k=\\sum_{n=0}^\\infty T(n,k)\\frac{t^{2n}}{(2n)!}$ 定义（亦满足文中给出的 $T(n,1)=1$）。按印刷版陈述对任意非负整数 $n,k$ 有 $T(n,k)=2^{-n}(2k)!\\sum_{j=0}^n\\binom{n}{j}y_2(j,k;1)T(n-j,k)$。注：证明第 1730 行误将 $\\frac{t^{2n}}{(2n)!}$ 写成 $\\frac{t^n}{n!}$，在 $n=1,k=1$ 时左端为 $T(1,1)=1$、右端为 $2$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_22": {
+   "id": "A2908.claim_22",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 21",
+   "original": "Let $n\\geq 2$. Let $r$ be a positive integer with $r>1$. Then we have $y_{1}(r,n)=\\frac{2^{n}}{n!}E(S_{n}(\\frac{1}{2}))^{r}$.",
+   "plain": "按式 (ay3) 定义二项分布 $r$ 阶矩 $E(S_n(x))^r=\\sum_{k=0}^n\\binom{n}{k}k^r x^k(1-x)^{n-k}$，并记 $y_1(r,n)=y_1(r,n;1)$。对任意整数 $n\\ge 2$ 与 $r>1$，有 $y_1(r,n)=\\frac{2^n}{n!}E(S_n(\\frac{1}{2}))^r$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_23": {
+   "id": "A2908.claim_23",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 22",
+   "original": "$\\int_{0}^{1}E(S_{n}(x))^{r}dx=\\frac{B_{r+1}(n+1)-B_{r+1}(0)}{(n+1)(r+1)}$.",
+   "plain": "设 $E(S_n(x))^r$ 如式 (ay3) 定义，$B_m(x)$ 为第 2 节定义的 Bernoulli 多项式（生成函数 $\\frac{t}{e^t-1}e^{tx}=\\sum B_m(x)\\frac{t^m}{m!}$）。对任意非负整数 $n,r$，有 $\\int_0^1 E(S_n(x))^r dx = \\frac{B_{r+1}(n+1)-B_{r+1}(0)}{(n+1)(r+1)}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_24": {
+   "id": "A2908.claim_24",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 23",
+   "original": "$E_{n}^{\\ast (-k)}(\\lambda )\\frac{t^{n}}{n!}=\\sum_{j=0}^{k}\\binom{k}{j}\\sum_{l=0}^{n-k+j}(-1)^{n+j-k-l}\\binom{n-k+j}{l}2^{j-k}(n)_{k-j}E_{l}^{(-j)}(\\lambda )B_{n+j-k-l}^{(-k+j)}(\\lambda ^{-1})$.",
+   "plain": "按式 (ae-1)、(Cac3) 定义 $E_n^{(-k)}(\\lambda)$ 与 $E_n^{*(-k)}(\\lambda)$，并按第 1921 行以形式幂级数方程 $(\\lambda^{-1}e^t-1)^m=t^m\\sum_{r=0}^\\infty B_r^{(-m)}(\\lambda^{-1})\\frac{t^r}{r!}$ 刻画负阶 Apostol-Bernoulli 数 $B_r^{(-m)}(\\lambda^{-1})$（当 $n+j<k$ 时内层和为空和 $0$）。按印刷版陈述对任意 $n,k\\in\\mathbb{N}_0$、非零 $\\lambda\\in\\mathbb{C}$、$t\\in\\mathbb{C}$ 上式成立。注：不仅左端多出未消去的因子 $\\frac{t^n}{n!}$，而且推导依据的第 1917 行函数方程本身符号有误；在 $n=1,k=1,\\lambda=1,t=0$ 处该定义方程满足且左端为 $0$、右端为 $1$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_25": {
+   "id": "A2908.claim_25",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 24",
+   "original": "Let $k$ be nonnegative integer. Then we have $E_{n}^{(-k)}(\\lambda )=k!2^{-k}y_{1}(n,k;\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，第一类负阶 Apostol-Euler 数满足 $E_n^{(-k)}(\\lambda)=k!2^{-k}y_1(n,k;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_26": {
+   "id": "A2908.claim_26",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 25",
+   "original": "Let $k$ be nonnegative integer. Then we have $y_{2}(n,k;\\lambda )=\\frac{2^{k}}{(2k)!}\\sum_{l=0}^{k}\\binom{k}{l}E_{n}^{\\ast (-l)}(\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{2^k}{(2k)!}\\sum_{l=0}^k\\binom{k}{l}E_n^{*(-l)}(\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_27": {
+   "id": "A2908.claim_27",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 26",
+   "original": "Let $k$ be nonnegative integer. Then we have $y_{2}(n,k;\\lambda )=\\frac{(-1)^{n}2^{n+k}}{(2k)!}\\sum_{l=0}^{k}\\binom{k}{l}\\lambda ^{-l}E_{n}^{(-l)}(-\\frac{l}{2};\\lambda ^{2})$.",
+   "plain": "设 $E_n^{(-l)}(x;\\lambda)$ 由式 (Cad3) 令阶数为 $-l$ 的生成函数 $(\\frac{\\lambda e^t+1}{2})^l e^{tx}=\\sum_{n=0}^\\infty E_n^{(-l)}(x;\\lambda)\\frac{t^n}{n!}$ 定义。按印刷版陈述对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{(-1)^n 2^{n+k}}{(2k)!}\\sum_{l=0}^k\\binom{k}{l}\\lambda^{-l}E_n^{(-l)}(-\\frac{l}{2};\\lambda^2)$。注：定理陈述多出错误的符号因子 $(-1)^n$（证明第 2117–2124 行并无此因子），在 $n=1,k=1,\\lambda=2$ 时左端为 $3/4$、右端为 $-3/4$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2908.claim_28": {
+   "id": "A2908.claim_28",
+   "form": "A2908",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 27",
+   "original": "Let $k\\geq 2$. Then we have $y_{1}(n+2,k;\\lambda )=ky_{1}(n,k;\\lambda )+y_{1}(n,k-2;\\lambda )-y_{1}(n,k-1;\\lambda )+2k\\sum_{l=0}^{n}\\binom{n}{l}E_{l}^{(-1)}(\\lambda )y_{1}(n-l,k;\\lambda )$.",
+   "plain": "按印刷版陈述：对任意整数 $k\\ge 2$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，有 $y_1(n+2,k;\\lambda)=k y_1(n,k;\\lambda)+y_1(n,k-2;\\lambda)-y_1(n,k-1;\\lambda)+2k\\sum_{l=0}^n\\binom{n}{l}E_l^{(-1)}(\\lambda)y_1(n-l,k;\\lambda)$。注：证明第 2152 行的二阶偏微分方程有误，在 $n=1,k=2,\\lambda=1$ 时左端为 $y_1(3,2;1)=5$、右端为 $15$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2908,
+    "at": "2026-12-13T06:04:14Z",
+    "module": "Audit.A2908",
+    "name": "refute_claim_28",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
