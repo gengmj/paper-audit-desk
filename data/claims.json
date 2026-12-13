@@ -4611,5 +4611,79 @@
   "at": "2026-12-13T05:15:49Z",
   "issue": 2849,
   "version": "v2"
+ },
+ "1108.3887": {
+  "status": "done",
+  "auditors": [
+   "ZXHYCZX",
+   "ff66ccff"
+  ],
+  "user": "ZXHYCZX",
+  "at": "2026-12-10T03:08:07Z",
+  "leads": [
+   {
+    "label": "Examples after Theorem thm-quadra (lines 995-1003)",
+    "severity": "轻微"
+   },
+   {
+    "label": "Theorem thm-ccc4 (gcd=4 case, lines 919-936), p=3 mod 4 branch",
+    "severity": "轻微"
+   },
+   {
+    "label": "Theorem thm-wdivisibility (iii) (lines 599-608) and Theorem thm-bounds (lines 1135-1149)",
+    "severity": "轻微"
+   },
+   {
+    "label": "Theorem thm-2wt1111 (gcd=3, p=1 mod 3, lines 801-815), example N=18 (lines 854-857)",
+    "severity": "笔误"
+   },
+   {
+    "label": "Theorem thm-nwt0 (n a prime power, lines 1009-1028), second case j>ell-d",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1401.3665": {
+  "status": "done",
+  "auditors": [
+   "qyssz",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T03:40:01Z"
+ },
+ "1410.1333": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "qyssz"
+  ],
+  "user": "qyssz",
+  "at": "2026-12-10T03:52:48Z",
+  "leads": [
+   {
+    "label": "Sec.5 Example Table: values of n_4(3x4,r,h)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1702.08033": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T04:49:08Z",
+  "leads": [
+   {
+    "label": "Lemma q+2 (lines 750-755, proof lines 760-795): [2^m+2,3,2^m] and [2^m+2,2^m-1,4] LCD MDS for m>1",
+    "severity": "轻微"
+   },
+   {
+    "label": "Lemma 2k proof (lines 887 and 907): det(GG^T) formulas for [2k,k] constructions",
+    "severity": "笔误"
+   }
+  ]
  }
 }
