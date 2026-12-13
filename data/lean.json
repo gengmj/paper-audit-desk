@@ -31137,6 +31137,208 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A2928": {
+   "id": "A2928",
+   "paper": "1308.2361",
+   "user": "lizaixi01",
+   "issue": 2928,
+   "at": "2026-12-13T06:12:05Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 2.5",
+     "why": "陈述涉及顶点算子代数（VOA）V 及其有限阶自同构 g 的酉 g-扭曲 V-模 M 的完全可约性与 L(0) 作用性质；Mathlib v4.36.0 的 Mathlib.Algebra.Vertex 仅含 VertexOperator 与 HVertexOperator 抽象算子定义，缺乏顶点算子代数、g-扭曲 VOA 模及酉 VOA 模的形式化定义。"
+    },
+    {
+     "label": "Proposition 2.6",
+     "why": "陈述关于酉顶点算子代数 (V, phi) 的 phi-不变顶点算子子代数 U 的酉性；Mathlib v4.36.0 缺乏顶点算子代数、Virasoro 元及顶点算子子代数的定义。"
+    },
+    {
+     "label": "Corollary 2.7",
+     "why": "陈述关于酉顶点算子代数 (V, phi) 在有限阶自同构 g 下的不动点子代数（轨形 VOA）V^g 的酉性；Mathlib v4.36.0 缺乏顶点算子代数及轨形不动点子代数的定义。"
+    },
+    {
+     "label": "Corollary 2.8",
+     "why": "陈述关于酉顶点算子代数 (V, phi) 中子代数 U 的换位子（陪集）顶点算子子代数 U^c 的酉性；Mathlib v4.36.0 缺乏顶点算子代数及陪集子代数的定义。"
+    },
+    {
+     "label": "Proposition 2.9",
+     "why": "陈述多个酉顶点算子代数的张量积 V^1 ⊗ ... ⊗ V^p 的酉性；Mathlib v4.36.0 缺乏顶点算子代数及其张量积结构的定义。"
+    },
+    {
+     "label": "Proposition 2.10",
+     "why": "陈述酉 VOA 模张量积 M^1 ⊗ ... ⊗ M^p 作为张量积 VOA 模的酉性；Mathlib v4.36.0 缺乏顶点算子代数及其模与张量积的定义。"
+    },
+    {
+     "label": "Proposition 2.11",
+     "why": "陈述由生成子集 S 生成的顶点算子代数 V 上正定埃尔米特型满足不变性的生成元判别准则；Mathlib v4.36.0 缺乏顶点算子代数、模式算子 u_n 及不变埃尔米特型的定义。"
+    },
+    {
+     "label": "Proposition 2.12",
+     "why": "陈述有限阶自同构 g 下普通 g-扭曲 V-模 M 上埃尔米特型满足不变性的生成元判别准则；Mathlib v4.36.0 缺乏顶点算子代数与普通 g-扭曲 V-模的定义。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "陈述由弱 V-模间交织算子 Y 构造的算子 Y'(., z) 仍为 (V; M, M) 型交织算子；Mathlib v4.36.0 缺乏弱 VOA 模与交织算子（intertwining operator）的定义。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "陈述有理、C_2-余有限、自对偶酉顶点算子代数 V 经单流（simple current）不可约酉模 M 的简单流扩张的酉性；Mathlib v4.36.0 缺乏顶点算子代数、有理性、C_2-余有限性及单流扩张的定义。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "陈述中心荷 c ∈ R 时在泛 Virasoro 顶点算子代数 V(c, 0) 及其单商 L(c, 0) 上诱导的反线性对合；Mathlib v4.36.0 缺乏 Virasoro 李代数及其关联的 Virasoro 顶点算子代数定义。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "陈述 Virasoro 顶点算子代数 (L(c, 0), phi) 为酉 VOA 当且仅当 c >= 1 或 c = c_m (m >= 2)（注：原文陈述亦含 L(c_m, 0) 与 L(c, 0) 混写笔误）；Mathlib v4.36.0 缺乏 Virasoro 顶点算子代数及其酉性的定义。"
+    },
+    {
+     "label": "Theorem 4.4",
+     "why": "陈述不可约 Virasoro 模 L(c, h) 为 L(c, 0) 的酉模当且仅当 c >= 1, h >= 0 或 c = c_m, h = h^m_{r,s}；Mathlib v4.36.0 缺乏 Virasoro 顶点算子代数与最高权模 L(c, h) 的定义。"
+    },
+    {
+     "label": "Lemma 4.6",
+     "why": "陈述实水平 k（注：原文印刷为 k != h^vee 而非 -h^vee）下仿射顶点算子代数 V_g(k) 与单商 L_g(k, 0) 上反线性对合的存在性；Mathlib v4.36.0 缺乏仿射 Kac-Moody 代数及仿射顶点算子代数的定义。"
+    },
+    {
+     "label": "Theorem 4.7",
+     "why": "陈述单仿射顶点算子代数 (L_g(k, 0), phi) 为酉 VOA 当且仅当 k ∈ Z^+（原文印刷条件为 k != h^vee）；Mathlib v4.36.0 缺乏仿射顶点算子代数 L_g(k, 0) 及酉 VOA 的定义。"
+    },
+    {
+     "label": "Theorem 4.8",
+     "why": "陈述正整数水平 k 下仿射最高权模 L_g(k, lambda) 为 L_g(k, 0) 的酉模当且仅当 lambda 为整支配权且 (lambda, theta) <= k；Mathlib v4.36.0 缺乏仿射顶点算子代数及其最高权模的定义。"
+    },
+    {
+     "label": "Proposition 4.9",
+     "why": "陈述秩 1 海森堡顶点算子代数 (M(1, 0), phi) 及其模 M(1, lambda) 的酉性；Mathlib v4.36.0 缺乏仿射海森堡李代数与海森堡顶点算子代数的定义。"
+    },
+    {
+     "label": "Proposition 4.10",
+     "why": "陈述 d 维空间 h 对应的海森堡顶点算子代数 M_h(1, 0) 及其模 M_h(1, lambda) 的酉性；Mathlib v4.36.0 缺乏海森堡顶点算子代数及其模的定义。"
+    },
+    {
+     "label": "Lemma 4.11",
+     "why": "陈述偶正定格对偶空间 V_{L^circ} 上正定埃尔米特型关于算子 e_alpha 与 z^alpha 的伴随恒等式；Mathlib v4.36.0 缺乏格顶点算子代数 V_L 及其扭曲群代数算子 e_alpha, z^alpha 的定义。"
+    },
+    {
+     "label": "Theorem 4.12",
+     "why": "陈述正定偶格 L 对应的格顶点算子代数 (V_L, phi) 及其不可约模 V_{L+lambda_i} 的酉性；Mathlib v4.36.0 缺乏格顶点算子代数 V_L 及格 VOA 模的定义。"
+    },
+    {
+     "label": "Lemma 4.13",
+     "why": "陈述格顶点算子代数 theta-扭曲模 V_L^{T_chi} 上正定埃尔米特型关于算子 e_alpha 的伴随恒等式；Mathlib v4.36.0 缺乏格顶点算子代数及其 theta-扭曲模的定义。"
+    },
+    {
+     "label": "Theorem 4.14",
+     "why": "陈述对任意中心特征 chi，V_L^{T_chi} 为格顶点算子代数 V_L 的酉 theta-扭曲模；Mathlib v4.36.0 缺乏格顶点算子代数及 theta-扭曲模的定义。"
+    },
+    {
+     "label": "Theorem 4.15",
+     "why": "陈述月光顶点算子代数 (V^natural, phi_{V^natural}) 为酉顶点算子代数；Mathlib v4.36.0 缺乏 Leech 格格顶点算子代数及月光顶点算子代数 V^natural 的构造与定义。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "陈述中心荷 c < 1 的酉顶点算子代数 V 中由 Virasoro 元生成的子代数同构于 L(c_m, 0) (m >= 2)；Mathlib v4.36.0 缺乏顶点算子代数、中心荷与 Virasoro 极小模型 VOA 的定义。"
+    },
+    {
+     "label": "Proposition 5.2",
+     "why": "陈述中心荷 c = 1 的 CFT 型单酉顶点算子代数 V 在存在满足条件的 1 维阿贝尔子代数时同构于 M_h(1, 0) 或秩 1 正定偶格 VOA V_L；Mathlib v4.36.0 缺乏 CFT 型顶点算子代数、海森堡 VOA 及格 VOA 的定义。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A2929": {
+   "id": "A2929",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "issue": 2929,
+   "at": "2026-12-13T06:12:12Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem (§ supervised approach): E_{s~d_pi*}[ℓ(s,π)] = ε ⇒ J(π) ≤ J(π*) + T²ε",
+     "why": "依赖策略诱导状态分布 d_π、代价泛函 J 与期望损失 ℓ 的严格定义；论文借自 Ross10 未在本文化，Mathlib 无这些学习理论概念，无法写出可内核检查的命题与证明。"
+    },
+    {
+     "label": "Theorem (thmforward): E_{s~d_pi}[ℓ]=ε 且 Q^{π*}_{T−t+1}(s,a)−Q^{π*}(s,π*) ≤ u ⇒ J(π) ≤ J(π*) + uTε",
+     "why": "依赖 Q 函数、状态分布 d^t_π、代价泛函 J、0-1 损失上界约定；这些在 Mathlib 中均无定义，且证明引用 Ross10，无法忠实形式化。"
+    },
+    {
+     "label": "Theorem (thmDagger): N 为 õ(T) ⇒ ∃π̂∈π̂_{1:N}, E_{s~d_π̂}[ℓ(s,π̂)] ≤ ε_N + O(1/T)",
+     "why": "依赖 õ(·)/O(·) 渐近记号、策略分布下期望、无穷样本假设；渐近记号在此非标准可判定对象，Mathlib 无对应定义。"
+    },
+    {
+     "label": "Theorem (thmDaggerCost): N 为 õ(uT) ⇒ J(π̂) ≤ J(π*) + uT ε_N + O(1)",
+     "why": "依赖代价泛函 J、O(1) 渐近界与 ε_N；J 无定义且渐近界无法忠实写成具体不等式。"
+    },
+    {
+     "label": "Theorem (thmDaggerGen): N 为 O(T²log(1/δ)), m 为 O(1) ⇒ 以概率 ≥1−δ ∃π̂, E_{s~d_π̂}[ℓ] ≤ ε̂_N + O(1/T)",
+     "why": "依赖采样分布 D_i、概率 ≥1−δ、Azuma–Hoeffding 与 O(·)；需构建轨迹采样概率空间，Mathlib 无此框架。"
+    },
+    {
+     "label": "Theorem (thmDaggerGenCost): N 为 O(u²T²log(1/δ)) ⇒ 以概率 ≥1−δ J(π̂) ≤ J(π*) + uT ε̂_N + O(1)",
+     "why": "同时依赖 J、概率界、O(·) 与采样分布；无法忠实形式化。"
+    },
+    {
+     "label": "Lemma §DATASET AGGREGATION: ||d_{π_i} − d_{π̂_i}||_1 ≤ 2T β_i",
+     "why": "依赖策略诱导状态分布 d_π 及其 L1 距离、参数 β_i；d_π 由 MDP 动力学归纳定义，论文未给严格对象，Mathlib 无定义。"
+    },
+    {
+     "label": "Theorem (thmDagger2): ∃π̂∈π̂_{1:N}, E_{s~d_π̂}[ℓ] ≤ ε_N + γ_N + (2ℓ_max/N)[n_β + T∑_{i>n_β}β_i]",
+     "why": "依赖状态分布期望、regret γ_N、n_β、ℓ_max；这些量论文在框架内定义但无对应 Lean 对象，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (finite sample, §THEORETICAL ANALYSIS): 以概率 ≥1−δ ∃π̂, E[ℓ] ≤ ε̂_N + γ_N + (2ℓ_max/N)[...] + ℓ_max√(2log(1/δ)/(mN))",
+     "why": "依赖鞅差、Azuma–Hoeffding、采样分布与概率 ≥1−δ；证明引用 CesaBianchi04，Mathlib 无相应学习理论框架。"
+    },
+    {
+     "label": "Corollary (no regret): 若 π̂_{1:∞} 无 regret、β̄_N→0、ℓ_i(π*)≤C，则 DAgger 无 regret",
+     "why": "「无 regret」即 regret 随 N→∞ 趋于 0 的渐近陈述，依赖极限与未形式化的策略/损失框架，无法忠实写成具体不等式。"
+    },
+    {
+     "label": "Theorem (§NO REGRET ALGORITHMS GUARANTEES): ∃π∈π_{1:N}, E_{s~d_π}[ℓ(s,π)] ≤ ε_N + γ_N",
+     "why": "依赖状态分布期望与 regret γ_N；证明用 min ≤ 均值 ≤ γ_N + min 的链式不等式，但核心对象 E_{s~d_π}、ε_N 在 Mathlib 无定义。"
+    },
+    {
+     "label": "Corollary: ∃π∈π_{1:N}, J(π) ≤ J(π*) + uT(ε_N + γ_N)",
+     "why": "依赖代价泛函 J 与 regret；J 无定义。"
+    },
+    {
+     "label": "Lemma (Appendix, duplicate): ||d_{π_i} − d_{π̂_i}||_1 ≤ 2T β_i",
+     "why": "与上一条 Lemma 相同，依赖未定义的 d_π 与 L1 距离。"
+    },
+    {
+     "label": "Theorem (Appendix thmDagger, duplicate): ∃π̂∈π̂_{1:N}, E[ℓ] ≤ ε_N + γ_N + (2ℓ_max/N)[n_β + T∑β_i]",
+     "why": "依赖状态分布期望、γ_N、n_β、ℓ_max，均无 Lean 对象。"
+    },
+    {
+     "label": "Theorem (Appendix finite sample): 以概率 ≥1−δ ∃π∈π_{1:N}, E_{s~d_π}[ℓ] ≤ ε̂_N + γ_N + ℓ_max√(2log(1/δ)/(mN))",
+     "why": "依赖 Hoeffding 不等式、采样分布与概率界；证明引用外部结果，Mathlib 无对应框架。"
+    },
+    {
+     "label": "Theorem (Appendix DAgger finite sample): 以概率 ≥1−δ ∃π̂∈π̂_{1:N}, E[ℓ] ≤ ε̂_N + γ_N + (2ℓ_max/N)[...] + ℓ_max√(2log(1/δ)/(mN))",
+     "why": "依赖采样分布、鞅差、Azuma–Hoeffding 与概率界，无法忠实形式化。"
+    },
+    {
+     "label": "Corollary (Appendix final): N 为 O(u²T²log(1/δ)) ⇒ J(π̂) ≤ J(π*) + uT ε̂_N + O(1) 以概率 ≥1−δ",
+     "why": "依赖 J、O(·)、概率界与采样复杂度，无法忠实形式化。"
+    }
+   ],
+   "agent": {
+    "model": "minimax-m4",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -144417,6 +144619,62 @@
     "name": "prove_claim_8",
     "agent": {
      "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2928.claim_1": {
+   "id": "A2928.claim_1",
+   "form": "A2928",
+   "paper": "1308.2361",
+   "user": "lizaixi01",
+   "label": "Lemma 4.5",
+   "original": "Let $\\mathfrak{g}$ be a finite dimensional simple Lie algebra and $\\mathfrak{h}$ a Cartan subalgebra. Fix a non-degenerate symmetric invariant bilinear form $(,)$ on $\\mathfrak{g}$ so that $(\\theta, \\theta)=2$ where $\\theta$ is the maximal root of $\\mathfrak{g}$. Let $\\omega_0$ be the compact involution of $\\mathfrak{g}$ which is the anti-linear automorphism determined by $\\omega_0(e_i)=-f_i$, $\\omega_0(f_i)=-e_i$, $\\omega_0(h_i)=-h_i$, where $\\{h_i, e_i, f_i\\}$ are the Chevalley generators of $\\mathfrak{g}$. For any $x, y\\in \\mathfrak{g},$ we have $\\overline{(\\omega_0(x), \\omega_0(y))}=(x, y)$.",
+   "plain": "设 g 为有限维复单李代数，h 为其 Cartan 子代数，{h_i, e_i, f_i} 为 g 的一组 Chevalley 生成元（由 LieAlgebra.Basis ι H 给出），B 为 g 上的非退化对称不变双线性型，并按最高根 theta 满足 (theta, theta) = 2 归一化（即存在 t in h 使对所有 h' in h 有 B(t, h') = theta(h') 且 B(t, t) = 2）。设 omega_0 为 g 的紧对合，即满足 omega_0(e_i) = -f_i、omega_0(f_i) = -e_i、omega_0(h_i) = -h_i 的反线性李代数自同构。则对任意 x, y in g，有 conj(B(omega_0(x), omega_0(y))) = B(x, y)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2928,
+    "at": "2026-12-13T06:12:05Z",
+    "module": "Audit.A2928",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2929.claim_1": {
+   "id": "A2929.claim_1",
+   "form": "A2929",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "label": "Theorem (Appendix: DAgger as an Online Learning Algorithm) — regret bound for convex losses",
+   "original": "Given a sequence of convex loss functions {ℓ_i}, let γ_N be the average regret of the policies π̂_{1:N}, and ℓ_i(π*) ≤ C for all i. Then the corresponding sequence of policies π_{1:N} produced by DAgger guarantees (1/N)∑_{i=1}^N ℓ_i(π_i) − min_{π∈Π} (1/N)∑_{i=1}^N ℓ_i(π) ≤ γ_N + C β̄_N.",
+   "plain": "设策略空间 P 为实向量空间，ℓ_i 为 P 上的凸函数且取非负值（论文约定 ℓ 是 0-1 损失或其上界），π* 为专家，β_i∈[0,1]，DAgger 混合策略 π_i = β_i π* + (1−β_i) π̂_i，且 ℓ_i(π*) ≤ C。记 γ_N 为 π̂_{1:N} 的平均 regret、β̄_N 为 β_i 的均值，则 DAgger 序列的平均 regret ≤ γ_N + C β̄_N。证明正是论文那一步：由凸性 ℓ_i(π_i) ≤ β_i ℓ_i(π*) + (1−β_i) ℓ_i(π̂_i)，再用 ℓ_i(π*) ≤ C、ℓ_i ≥ 0 与 1−β_i ≤ 1 得 ℓ_i(π_i) ≤ C β_i + ℓ_i(π̂_i)，对 i 求和即得。min 用「存在最优策略 pmin」这一论文 min 符号隐含的前提表达。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2929,
+    "at": "2026-12-13T06:12:12Z",
+    "module": "Audit.A2929",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "minimax-m4",
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "high"
