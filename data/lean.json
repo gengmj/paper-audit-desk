@@ -29058,6 +29058,127 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A2887": {
+   "id": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "issue": 2887,
+   "at": "2026-12-13T05:42:59Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "Mathlib v4.36.0 缺少无穷维希尔伯特空间上的迹类算子空间 $\\mathcal{T}(L^2(\\mathbb{R}))$、$L^1(\\mathbb{R}) \\otimes \\mathcal{T}(L^2(\\mathbb{R}))$ 上的完全正保迹映射（量子信道）以及谐振子位移热平衡态的 Weyl 位移算子理论。"
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "该引理表述在一般 von Neumann 代数 $\\mathcal{A}, \\mathcal{B}$、正规态前对偶 $\\mathcal{A}_*, \\mathcal{B}_*$、正规完全正映射（量子信道）以及取值于 von Neumann 代数的 POVM 测量 $M: L^\\infty(\\mathcal{X}, \\Sigma_{\\mathcal{X}}, P) \\to \\mathcal{A}$ 上，Mathlib v4.36.0 不含 von Neumann 代数及其前对偶与完全正映射理论。"
+    },
+    {
+     "label": "Theorem 3.1",
+     "why": "经典 Le Cam 强局部渐近正态性定理需要一般可测空间上的随机化/随机算子（Markov 算子对偶）、Le Cam 距离、二次均值可微统计实验以及一般协方差矩阵 $I_{\\theta_0}^{-1}$ 的多元正态分布全变差收敛理论，Mathlib v4.36.0 尚无这些理论。"
+    },
+    {
+     "label": "Theorem 4.1",
+     "why": "Schur-Weyl 对偶定理需要 $SU(d)$ 与对称群 $S(n)$ 按杨图分类的不可约表示理论（Specht 模 $\\mathcal{K}_\\lambda$、Schur 函子 $\\mathcal{H}_\\lambda$ 及二重换位定理），Mathlib v4.36.0 仅含基础 YoungDiagram 组合定义而缺少这些表示论模块。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "主定理（$d$ 维量子局部渐近正态性）需要多模 Fock 空间 $\\mathcal{F} = \\bigotimes_{j<k} L^2(\\mathbb{R})$ 上的迹类算子 $\\mathcal{T}_1(\\mathcal{F})$、$M((\\mathbb{C}^d)^{\\otimes n})$ 与 $L^1(\\mathbb{R}^{d-1}) \\otimes \\mathcal{T}_1(\\mathcal{F})$ 之间的完全正保迹量子信道、多元位移热平衡态以及量子 Le Cam 距离，Mathlib v4.36.0 缺失这些算子代数与量子通道基础。"
+    },
+    {
+     "label": "Theorem 4.4",
+     "why": "量子中心极限定理依赖典范对易关系 $C^*$-代数 $CCR(L^2(\\rho), \\sigma)$、Weyl 算子生成的正则表示、无界场算子 $B(A)$ 与准自由态 $\\phi$，Mathlib v4.36.0 尚无 CCR $C^*$-代数及无界自伴场算子理论。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "该引理涉及 $CCR(L^2(\\rho_0), \\sigma)$ 的正则 GNS 表示、von Neumann 完备化 $L^\\infty(\\mathbb{R}^{d-1}) \\otimes \\mathcal{B}(\\mathcal{F})$ 上的正规态以及对称对数导数诱导的平移态，Mathlib v4.36.0 缺少 CCR 代数与 von Neumann 代数正规态理论。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "该定理断定杨对称化子 $Y_\\lambda$ 在群代数 $\\mathcal{A}(S(n))$ 中（差常数因子）是极小投影且 $y_\\lambda$ 投射到定理 4.1 中 $SU(d)$ 不可约表示 $\\mathcal{H}_\\lambda$ 的一个副本，依赖 Mathlib v4.36.0 缺失的群代数半单极小幂等元及 Schur-Weyl 不可约分解理论。"
+    },
+    {
+     "label": "Lemma 6.1",
+     "why": "该引理涉及 Schur-Weyl 分块概率分布 $p_\\lambda^{\\theta,n}$ 经平滑核 $\\tau_\\lambda^n$ 得到的密度与 $(d-1)$ 维正态密度 $\\mathcal{N}(\\vec{u}, V_\\mu)$ 的 $L^1(\\mathbb{R}^{d-1})$ 一致收敛速率（证明依赖 KMT 强逼近及未明示的依赖于维数与 $\\epsilon$ 的一致 $O(\\cdot)$ 常数），Mathlib v4.36.0 缺少多元高斯密度 $L^1$ 估计与 KMT 耦合理论。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "该引理估计典型杨图集合 $\\Lambda_{n,\\alpha}$ 之外的 Schur-Weyl 块权重和 $\\sum_{\\lambda \\notin \\Lambda_{n,\\alpha}} \\|b_\\lambda^{\\theta,n}\\|_1 = O(n^{d^2} \\exp(-n^{2\\alpha-1}/2))$，依赖定理 4.1 的 Schur-Weyl 分块分布 $p_\\lambda^{\\theta,n}$ 定义及多参数一致大 O 阈值条件（文中已注释掉 $n$ 的显式下界）。"
+    },
+    {
+     "label": "Lemma 6.3",
+     "why": "该引理估计多模 Fock 空间 $\\mathcal{F}$ 上迹范数 $\\|\\phi^{\\vec{0}} - T_\\lambda(\\rho_\\lambda^{\\vec{0},\\vec{u},n})\\|_1$，依赖无穷维迹类算子范数 $\\|\\cdot\\|_1$、多模热平衡态 $\\Phi^{\\vec{0}}$ 及依赖引理 5.4 的通道 $T_\\lambda$，Mathlib v4.36.0 缺少无穷维迹类算子理论。"
+    },
+    {
+     "label": "Lemma 6.4",
+     "why": "该引理估计多模 Fock 空间上迹类算子范数 $\\|[D^{\\vec{\\zeta}+\\vec{z}} - T_\\lambda \\Delta_\\lambda^{\\vec{\\zeta}+\\vec{z},\\vec{\\xi},n} T_\\lambda^*](|\\mathbf{0}\\rangle\\langle\\mathbf{0}|)\\|_1$，依赖无穷维迹范数、Weyl 位移超算子 $D^{\\vec{\\zeta}}$ 以及多模相干态，Mathlib v4.36.0 缺少无穷维迹类算子与 Weyl 位移理论。"
+    },
+    {
+     "label": "Lemma 6.5",
+     "why": "该引理估计有限维不可约表示块 $\\mathcal{H}_\\lambda$ 上算子迹范数 $\\|[\\Delta_\\lambda^{\\vec{\\zeta}+\\vec{z},n} - \\Delta_\\lambda^{\\vec{\\zeta},n}\\Delta_\\lambda^{\\vec{z},n}](|\\mathbf{0},\\lambda\\rangle\\langle\\mathbf{0},\\lambda|)\\|_1$ 并以引理 6.4 的余项 $R(n)$ 界定，依赖 Schur-Weyl 块作用 $\\Delta_\\lambda$、矩阵迹范数以及引理 6.4 的多参数一致 $O(\\cdot)$ 常数体系。"
+    },
+    {
+     "label": "Lemma 6.6",
+     "why": "该引理结合引理 6.3–6.5 在多模 Fock 空间 $\\mathcal{F}$ 上给出 $\\|\\phi^{\\vec{\\zeta}} - \\phi_\\lambda^{\\theta,n}\\|_1$ 的一致收敛界，依赖无穷维迹类算子范数 $\\|\\cdot\\|_1$ 及位移热态 $\\phi^{\\vec{\\zeta}}$，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Theorem 6.7",
+     "why": "该定理给出量子通道 $T_n : M((\\mathbb{C}^d)^{\\otimes n}) \\to L^1(\\mathbb{R}^{d-1}) \\otimes \\mathcal{T}_1(\\mathcal{F})$ 的显式多项式收敛阶，依赖无穷维迹类算子空间 $\\mathcal{T}_1(\\mathcal{F})$ 与量子通道的 $L^1$-迹范数，Mathlib v4.36.0 缺少该算子代数框架。"
+    },
+    {
+     "label": "Lemma 6.8",
+     "why": "该引理涉及逆向 Markov 核 $\\sigma^n$ 作用于 $(d-1)$ 维正态分布 $\\mathcal{N}(\\vec{u}, V_\\mu)$ 与 Schur-Weyl 分布 $p^{\\vec{u},n}$ 之间的 $\\ell^1$ 距离，依赖引理 6.1 的多元正态 $L^1$ 逼近、Schur-Weyl 块概率 $p^{\\vec{u},n}$ 以及未明示的多参数一致大 O 常数。"
+    },
+    {
+     "label": "Lemma 7.1(2)",
+     "why": "该子项在多参数假设 (7.5) 下给出 $\\#\\mathcal{V}^0(\\mathbf{m})$ 对特征值 $\\mu_\\bullet$ 一致的渐近公式 $1 + O(n^{-1+2\\eta}/\\delta)$，原文未给出均匀大 O 常数的精确量词范围与隐含的 $n$ 下界。"
+    },
+    {
+     "label": "Lemma 7.1(3)",
+     "why": "该子项依赖文中算法描述的列修饰符多重集映射 $E(f_{\\mathbf{a}}) = \\{m_\\kappa\\}$ 及在假设 (7.5) 下的组合计数上界；原文算法定义列修饰符集合的方式为非形式化自然语言描述，缺乏精确的集合论规范以供严格等价性复核。"
+    },
+    {
+     "label": "Lemma 7.1(4)",
+     "why": "该子项在多参数假设 (7.5) 下给出 $\\#\\mathcal{V}^\\Gamma(\\mathbf{m})$ 含未指定维数常数 $C = C(d)$ 的上界，依赖非形式化的列修饰符计数算法与引理 7.1(3)。"
+    },
+    {
+     "label": "Lemma 7.1(5)",
+     "why": "该子项在多参数假设 (7.5) 下给出含未指定维数常数 $C = C(d)$ 的内积上界 $(C|\\mathbf{m}|)^{\\Gamma^b}$，依赖第 7.1 节的非形式化列修饰符与签名集 $S(\\kappa)$ 计数论证。"
+    },
+    {
+     "label": "Lemma 7.1(6)",
+     "why": "该子项列在多参数假设 (7.5)（含未定义的局部规范范数与未明确量词的常数 $C$）之下，涉及 $\\mathcal{V}^0(\\mathbf{m})$ 与行置换轨道 $\\mathcal{O}_\\lambda(\\mathbf{m})$，为避免删改或猜测假设 (7.5) 的隐含条件而跳过。"
+    },
+    {
+     "label": "Lemma 7.1(7)",
+     "why": "该子项在假设 (7.5) 下给出 $SU(d)$ 矩阵指数 $U(\\vec{\\zeta}, \\vec{\\xi}, n)^{\\otimes n}$ 矩阵元的渐近展开，含多变量一致大 O 余项 $r(n)$ 与未明示的 $n$ 阈值，且依赖 Mathlib v4.36.0 缺少的 $\\mathfrak{su}(d)$ 矩阵指数高阶泰勒余项估计库。"
+    },
+    {
+     "label": "Lemma 7.1(8)",
+     "why": "该子项在假设 (7.5) 下给出非初等列修饰符情形的矩阵元上界，且原文式 (7.10) 右端对复数 $\\zeta_{i,j}$ 漏写模号 $|\\cdot|$ 导致实不等式按印刷版不合类型，同时依赖引理 7.1(7) 的多参数一致大 O 余项 $r(n)$。"
+    },
+    {
+     "label": "Lemma 7.1(9)",
+     "why": "该子项在假设 (7.5) 及附加条件（原文已注释掉关键阈值 $n^{-1/2+3\\beta+2\\epsilon} \\le C\\delta^{-3/2}/2$）下给出行轨道求和的矩阵元渐近展开，依赖引理 7.1(2)–(8) 的多变量一致大 O 常数体系。"
+    },
+    {
+     "label": "Lemma 7.1(10)",
+     "why": "该子项在假设 (7.5) 及含未指定常数 $C = C(d)$ 的阈值 $n^{1-3\\eta} > 2C/\\delta^2$ 下给出双轨道内积上界，依赖引理 7.1(4)–(5) 及列签名移动的组合下界 $\\Gamma^a_{\\min}(\\mathbf{l}, \\mathbf{m})$。"
+    },
+    {
+     "label": "Lemma 7.1(11)",
+     "why": "该子项在假设 (7.5)（原文注释掉了收敛所需的阈值 $n^{1-3\\eta} > 2C/\\delta^2$）下给出对角轨道内积的渐近公式 $1 + O(n^{3\\eta-1}/\\delta)$，依赖引理 7.1(2)、(6)、(10) 的多参数一致大 O 估计。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -131898,6 +132019,275 @@
      "effort": "max"
     }
    }
+  },
+  "A2887.claim_1": {
+   "id": "A2887.claim_1",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Lemma 5.4",
+   "original": "Let $\\eta < 2/9$. Suppose that $\\lambda _i - \\lambda _{i+1} \\geq \\delta n$ for all $1\\leq i\\leq d$, with the convention $\\lambda _{d+1} = 0$. Then for $n>n_{0}(\\eta,\\delta,d)$ there exists an isometry $V_{\\lambda}: \\mathcal{H}_{\\lambda}\\to \\mathcal{F}$ such that, $V|{\\bf 0},\\lambda \\rangle = |{\\bf 0}\\rangle $ and for $|\\mathbf{m}| \\leq n^{\\eta}$, $\\left\\langle \\mathbf{m} \\right| V_{\\lambda} = \\frac1{\\sqrt{1 + (\\tilde{C}n)^{(9\\eta -2) / 12}/\\delta ^{1/3}}} \\left\\langle \\mathbf{m}, \\lambda \\right|$ where $\\tilde{C}= \\tilde{C}(\\eta,d)$ is a particular constant. More precisely, $n_{0}$ can be taken of the form $(C(d)/\\delta^{2})^{1/(1-3\\eta)}$.",
+   "plain": "对任意维数 $d \\ge 2$，存在正常数 $C(d) > 0$，使得对任意 $\\eta < 2/9$，存在正常数 $\\tilde{C}(\\eta, d) > 0$，使得对任意 $\\delta > 0$、任意满足 $n > (C(d)/\\delta^2)^{1/(1-3\\eta)}$ 的正整数 $n$ 及任意满足 $\\lambda_i - \\lambda_{i+1} \\ge \\delta n$（$\\lambda_{d+1}=0$）的 $d$ 行 $n$ 格杨图 $\\lambda$，存在从 $\\mathcal{H}_\\lambda = \\mathrm{range}(y_\\lambda)$ 到多模 Fock 空间 $\\mathcal{F} \\cong \\ell^2(\\mathbb{N}^{d(d-1)/2})$ 的线性等距 $V_\\lambda$，同时满足 $V_\\lambda |\\mathbf{0}, \\lambda\\rangle = |\\mathbf{0}\\rangle$ 以及对所有 $|\\mathbf{m}| \\le n^\\eta$ 的半标准杨表都有 $\\langle \\mathbf{m} | V_\\lambda = (1 + (\\tilde{C} n)^{(9\\eta - 2)/12} / \\delta^{1/3})^{-1/2} \\langle \\mathbf{m}, \\lambda |$。按印刷版写：这两个条件在 $\\mathbf{m} = \\mathbf{0}$（$|\\mathbf{0}| = 0 \\le n^\\eta$）处直接矛盾，因为前者给出 $\\langle \\mathbf{0} | V_\\lambda | \\mathbf{0}, \\lambda \\rangle = 1$，而后者给出严格小于 $1$ 的因子，故印刷版命题为假（论文第 7.2 节实际构造的 $V_\\lambda = A_\\lambda + R_\\lambda$ 并不满足 $V_\\lambda |\\mathbf{0}, \\lambda\\rangle = |\\mathbf{0}\\rangle$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_2": {
+   "id": "A2887.claim_2",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Lemma 7.1(1)",
+   "original": "For any unitary operator $U\\in M(\\mathbb{C}^{d})$, for any basis vectors $f_{\\bf a}$ and $f_{\\bf b}$, we have $\\langle f_{\\bf a}\\vert q_{\\lambda } U^{\\otimes n} f_{\\bf b} \\rangle = \\prod_{1\\leq c \\leq \\lambda _1} \\det(U^{t_{\\bf a}^c,t_{\\bf b}^c})$, where $U^{t_{\\bf a}^c,t_{\\bf b}^c}$ is the $l(c) \\times l(c)$ minor of $U$ given by $[U^{t_{\\bf a}^c,t_{\\bf b}^c}]_{i,j} = U_{t_{\\bf a}^c(i),t_{\\bf b}^c(j)}$.",
+   "plain": "对任意维数 $d \\ge 1$、张量幂次 $n$、$d$ 行 $n$ 格杨图 $\\lambda$、酉矩阵 $U \\in U(d)$ 以及任意标准基向量 $f_{\\mathbf{a}}, f_{\\mathbf{b}} \\in (\\mathbb{C}^d)^{\\otimes n}$，内积 $\\langle f_{\\mathbf{a}} | q_\\lambda U^{\\otimes n} f_{\\mathbf{b}} \\rangle$ 等于杨图所有列 $1 \\le c \\le \\lambda_1$ 上 $l(c) \\times l(c)$ 子矩阵 $U^{t_{\\mathbf{a}}^c, t_{\\mathbf{b}}^c}$（第 $(i,j)$ 元为 $U_{t_{\\mathbf{a}}^c(i), t_{\\mathbf{b}}^c(j)}$）的行列式之积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_3": {
+   "id": "A2887.claim_3",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Lemma 7.2",
+   "original": "If $x_{n}= O(n^{1/2-\\epsilon})$, then $\\left(1+\\frac{x_{n}}{n}\\right)^n = \\exp(x_{n})(1+ O(n^{-\\epsilon}))$.",
+   "plain": "对任意 $\\epsilon > 0$ 与复数列 $x_n \\in \\mathbb{C}$（涵盖论文第 7.1 节中对复数 $\\upsilon(l)$ 的调用及实数列情形），若 $x_n = O(n^{1/2-\\epsilon})$，则存在复数列 $r_n = O(n^{-\\epsilon})$ 使得对一切 $n$ 有 $(1 + x_n / n)^n = \\exp(x_n)(1 + r_n)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_4": {
+   "id": "A2887.claim_4",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Lemma 7.3 (orthogonality part)",
+   "original": "Let $(\\mathbf{m}, \\lambda)$ and $(\\mathbf{l}, \\lambda)$ be semistandard Young tableaux with diagram $\\lambda$ and define $|{\\bf m}|:=\\sum_{i<j}m_{ij}$ and $|{\\bf l}-{\\bf m}| := \\sum_{i<j} | l_{i,j}-m_{ij}|$. If $\\sum_{j > i} m_{i,j} - \\sum_{j < i} m_{j,i} \\neq \\sum_{j > i} l_{i,j} - \\sum_{j < i} l_{j,i}$ for some $1\\leq i \\leq d$, then $\\langle \\mathbf{m}, \\lambda | \\mathbf{l}, \\lambda \\rangle = 0$.",
+   "plain": "对任意 $d \\ge 1$、$n$、$d$ 行 $n$ 格杨图 $\\lambda$ 以及两个形状为 $\\lambda$ 的半标准杨表 $t_{\\mathbf{a}}, t_{\\mathbf{b}}$（对应多重数向量 $\\mathbf{m}, \\mathbf{l}$），若存在某行指标 $1 \\le i \\le d$ 使得 $\\sum_{j>i} m_{i,j} - \\sum_{j<i} m_{j,i} \\neq \\sum_{j>i} l_{i,j} - \\sum_{j<i} l_{j,i}$，则归一化基向量满足正交关系 $\\langle \\mathbf{m}, \\lambda | \\mathbf{l}, \\lambda \\rangle = 0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_5": {
+   "id": "A2887.claim_5",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Lemma 7.5",
+   "original": "Let $A$ be a contraction (i.e. $A^* A \\leq \\mathbf{1}$) from a finite space $\\mathcal{H}$ to an infinite space $\\mathcal{K}$. Then there is an $R:\\mathcal{H}\\to \\mathcal{K}$ such that $A + R$ is an isometry and ${\\rm Range}(A) \\perp {\\rm Range}(R)$. As a consequence, for any unit vector $\\phi$, we have $\\| R \\phi \\|^2 = 1 - \\| A \\phi \\|^2$.",
+   "plain": "设 $A : \\mathcal{H} \\to \\mathcal{K}$ 是从有限维复希尔伯特空间 $\\mathcal{H}$ 到无穷维复希尔伯特空间 $\\mathcal{K}$ 的压缩算子（即对所有 $x \\in \\mathcal{H}$ 有 $\\|Ax\\| \\le \\|x\\|$，等价于 $A^* A \\le \\mathbf{1}$）。则存在有界线性算子 $R : \\mathcal{H} \\to \\mathcal{K}$，使得 $A + R$ 是等距且 $\\mathrm{Range}(A) \\perp \\mathrm{Range}(R)$；并且作为推论，对任意满足这两条性质的 $R$ 及任意单位向量 $\\phi \\in \\mathcal{H}$，均有 $\\|R\\phi\\|^2 = 1 - \\|A\\phi\\|^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_6": {
+   "id": "A2887.claim_6",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Equation (5.3)",
+   "original": "Using (5.1) we have $\\langle y_{\\lambda} f_{\\bf a} | y_{\\lambda} f_{\\bf b} \\rangle = \\langle q_{\\lambda}p_{\\lambda} f_{\\bf a} | q_{\\lambda} p_{\\lambda} f_{\\bf b} \\rangle = \\langle p_{\\lambda} f_{\\bf a} | q_{\\lambda}^{2} p_{\\lambda} f_{\\bf b}\\rangle = (\\prod_{i=1}^d i^{\\lambda_i - \\lambda_{i+1}}) \\langle p_{\\lambda}f_{\\bf a} | y_{\\lambda} f_{\\bf b} \\rangle$.",
+   "plain": "照印刷版形式化式 (5.3)（\\label{csq1}）：对任意 $d \\ge 1$、$n$、$d$ 行 $n$ 格杨图 $\\lambda$ 及任意基向量 $f_{\\mathbf{a}}, f_{\\mathbf{b}}$，有 $\\langle y_\\lambda f_{\\mathbf{a}} | y_\\lambda f_{\\mathbf{b}} \\rangle = (\\prod_{i=1}^d i^{\\lambda_i - \\lambda_{i+1}}) \\langle p_\\lambda f_{\\mathbf{a}} | y_\\lambda f_{\\mathbf{b}} \\rangle$。按印刷版该式为假：原文式 (5.1) 将列置换群阶 $|\\mathcal{C}_\\lambda| = \\prod_{i=1}^d (i!)^{\\lambda_i - \\lambda_{i+1}}$ 漏写阶乘误印为 $\\prod_{i=1}^d i^{\\lambda_i - \\lambda_{i+1}}$，并传入式 (5.3)；取 $d = 3, \\lambda = (1, 1, 1)$ 及 $f_{\\mathbf{0}} = f_1 \\otimes f_2 \\otimes f_3$ 时，左端为 $3! = 6$ 而右端为 $3 \\times 1 = 3$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_7": {
+   "id": "A2887.claim_7",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Equation (5.4)",
+   "original": "$p_{\\lambda}| f_{\\bf 0} \\rangle = (\\prod_{i=1}^{d} \\lambda_i!) |f_{\\bf 0}\\rangle$.",
+   "plain": "对任意 $d \\ge 1$、$n$ 与 $d$ 行 $n$ 格杨图 $\\lambda$，行对称化算子 $p_\\lambda$ 作用在最高权基础向量 $f_{\\mathbf{0}}$（第 $i$ 行全填 $i$）上满足特征方程 $p_\\lambda f_{\\mathbf{0}} = (\\prod_{i=1}^d \\lambda_i!) f_{\\mathbf{0}}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_8": {
+   "id": "A2887.claim_8",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Equation (5.5)",
+   "original": "$|{\\bf 0}, \\lambda\\rangle = \\frac1{\\prod_{i=1}^{d} \\lambda_i! \\sqrt{i^{\\lambda_i - \\lambda_{i+1}}}} y_{\\lambda} |f_{\\bf 0}\\rangle$.",
+   "plain": "照印刷版形式化式 (5.5)（\\label{eq.norm.0.lambda}）：对任意 $d \\ge 1$、$n$ 与 $d$ 行 $n$ 格杨图 $\\lambda$，归一化最高权向量 $|\\mathbf{0}, \\lambda\\rangle = y_\\lambda f_{\\mathbf{0}} / \\|y_\\lambda f_{\\mathbf{0}}\\|$ 等于 $(\\prod_{i=1}^d \\lambda_i! \\sqrt{i^{\\lambda_i - \\lambda_{i+1}}})^{-1} y_\\lambda f_{\\mathbf{0}}$。按印刷版该式为假：因漏写阶乘（应为 $\\sqrt{(i!)^{\\lambda_i - \\lambda_{i+1}}}$），取 $d = 3, \\lambda = (1, 1, 1)$ 时左端范数为 $1$，而右端范数为 $\\sqrt{6}/\\sqrt{3} = \\sqrt{2} \\neq 1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2887,
+    "at": "2026-12-13T05:42:59Z",
+    "module": "Audit.A2887",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2887.claim_9": {
+   "id": "A2887.claim_9",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Theorem 5.2",
+   "original": "The vectors $y_{\\lambda}f_{\\bf a}$ for which $t_{\\bf a}$ is a semistandard Young tableau form a (non-orthogonal) basis of the irreducible representation $(\\pi_{\\lambda}, \\mathcal{H}_{\\lambda})$.",
+   "plain": "对任意 $d \\ge 1$、$n$ 与 $d$ 行 $n$ 格杨图 $\\lambda$，对应于所有半标准杨表 $t_{\\mathbf{a}}$ 的向量族 $\\{y_\\lambda f_{\\mathbf{a}}\\}$ 线性无关且张成杨对称化子像空间 $\\mathcal{H}_\\lambda = \\mathrm{range}(y_\\lambda)$（即构成 $\\mathcal{H}_\\lambda$ 的一组基）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理为经典 Weyl 构造与 Garnir 拉直定理（straightening law），从零证明需建立杨表的 Garnir 关系、字典序归纳拉直算法以及反对称列置换的线性无关性（Mathlib v4.36.0 尚无半标准杨表基与 Garnir 关系库）。已检验 $n=0$、$d=1$ 及小杨图 $(2,1)$、$(1,1,1)$，未发现反例。"
+  },
+  "A2887.claim_10": {
+   "id": "A2887.claim_10",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Lemma 7.3 (upper bound part)",
+   "original": "We assume that $\\lambda_i - \\lambda _{i+1} > \\delta n $ for all $1\\leq i \\leq d-1$ and $\\lambda _d > \\delta n$, for some $\\delta > 0$. Furthermore we assume $|\\mathbf{l}| \\leq |\\mathbf{m}| \\leq n^{\\eta}$ for some $\\eta < 1/ 3$ and that $Cn^{3\\eta - 1}/\\delta^{2} <1$ where $C=C(d)$ is a constant. Then $|\\langle \\mathbf{m}, {\\lambda} | \\mathbf{l}, {\\lambda} \\rangle| \\leq (C^{\\prime}n)^{-\\eta( |{\\bf m}|-|{\\bf l}|)/4} (C^{\\prime}n)^{(9\\eta-2)|{\\bf m} -{\\bf l}|/12} \\delta^{ (|\\mathbf{m}| -|\\mathbf{l}|)/2 - |{\\bf m} - \\mathbf{l}| / 3} (1+O(n^{-1+3\\eta} /\\delta))$, where $C^{\\prime}=C^{\\prime}(d,\\eta)$ and the constant in the remainder term depends only on $d$.",
+   "plain": "对任意维数 $d \\ge 1$，存在常数 $C(d) > 0, K(d) \\ge 0$，使得对任意 $\\eta < 1/3$，存在常数 $C'(d, \\eta) > 0$，使得对任意 $\\delta > 0$、任意满足 $C n^{3\\eta - 1}/\\delta^2 < 1$ 的 $n$、任意满足 $\\lambda_i - \\lambda_{i+1} > \\delta n$（$\\lambda_{d+1}=0$）的杨图 $\\lambda$ 以及任意满足 $|\\mathbf{l}| \\le |\\mathbf{m}| \\le n^\\eta$ 的半标准杨表 $a, b$，均有 $|\\langle \\mathbf{m}, \\lambda | \\mathbf{l}, \\lambda \\rangle| \\le (C' n)^{-\\eta(|\\mathbf{m}| - |\\mathbf{l}|)/4} (C' n)^{(9\\eta - 2)|\\mathbf{m} - \\mathbf{l}|/12} \\delta^{(|\\mathbf{m}| - |\\mathbf{l}|)/2 - |\\mathbf{m} - \\mathbf{l}|/3} (1 + K n^{-1+3\\eta}/\\delta)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文第 7.2 节的证明依赖引理 7.1(2)–(6)、(10)–(11) 中整套列修饰符组合计数与行轨道渐近展开（需数百行精细多参数组合渐近分析及超几何轨道计数，Mathlib v4.36.0 无现成接口）。已检验 $\\mathbf{m}=\\mathbf{l}$、$d=1$、$d=2$ 及 $\\eta \\le 0$ 等边界，未发现反例。"
+  },
+  "A2887.claim_11": {
+   "id": "A2887.claim_11",
+   "form": "A2887",
+   "paper": "0804.3876",
+   "user": "lizaixi01",
+   "label": "Corollary 7.4",
+   "original": "Let $\\eta < 2 / 9$ and let $(\\mathbf{m},{\\lambda})$ be such that $|\\mathbf{m}| \\leq n^{\\eta}$. Assume as in Lemma 7.3 that $\\lambda_i - \\lambda _{i+1} > \\delta n $ for all $1\\leq i \\leq d-1$ and $\\lambda _d > \\delta n$, for some $\\delta > 0$, and that $Cn^{3\\eta - 1}/\\delta^{2} <1$ where $C=C(d)$ is a constant. Then there exists a constant $C^{\\prime\\prime}= C^{\\prime\\prime}(d,\\eta)$ such that $\\sum_{|\\mathbf{l}| \\leq n^{\\eta}, \\mathbf{l} \\neq \\mathbf{m}} | \\langle \\mathbf{m},{\\lambda} | \\mathbf{l},{\\lambda} \\rangle | \\leq (C^{\\prime\\prime} n)^{(9 \\eta - 2) / 12}\\delta^{-1/3}$.",
+   "plain": "对任意维数 $d \\ge 1$，存在常数 $C(d) > 0$，使得对任意 $\\eta < 2/9$，存在常数 $C''(d, \\eta) > 0$，使得对任意 $\\delta > 0$、满足 $C n^{3\\eta-1}/\\delta^2 < 1$ 的 $n$、满足 $\\lambda_i - \\lambda_{i+1} > \\delta n$（$\\lambda_{d+1}=0$）的杨图 $\\lambda$ 及任意满足 $|\\mathbf{m}| \\le n^\\eta$ 的半标准杨表 $a$，对所有满足 $|\\mathbf{l}| \\le n^\\eta$ 且 $\\mathbf{l} \\neq \\mathbf{m}$ 的半标准杨表 $b$ 求和有 $\\sum |\\langle \\mathbf{m}, \\lambda | \\mathbf{l}, \\lambda \\rangle| \\le (C'' n)^{(9\\eta-2)/12} \\delta^{-1/3}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文第 7.2 节通过将引理 7.3 第二部分（claim_10）按距离 $k = |\\mathbf{m} - \\mathbf{l}| \\ge 1$ 分组并用几何级数求和推出该推论，实质依赖尚未形式化证明的引理 7.3 第二部分及引理 7.1 的列修饰符渐近计数体系。已检验 $d=1, 2$ 及 $\\eta < 0$ 情形，未发现反例。"
   }
  }
 }

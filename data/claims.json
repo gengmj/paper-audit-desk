@@ -4073,13 +4073,6 @@
   "issue": 2647,
   "version": "v2"
  },
- "0804.3876": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:29:58Z",
-  "issue": 2653,
-  "version": "v1"
- },
  "1107.1219": {
   "status": "done",
   "auditors": [
