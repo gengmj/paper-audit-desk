@@ -1748,7 +1748,7 @@
   "kind": "correct",
   "paper": "1605.00723",
   "ref": "A2535.claim_21",
-  "mult": 20,
+  "mult": 20.0,
   "points": 300,
   "agent": {
    "model": "muse-ember-1.1",
@@ -1778,7 +1778,7 @@
   "kind": "problem_misprint",
   "paper": "math/9307229",
   "ref": "A2546.claim_1",
-  "mult": 20,
+  "mult": 20.0,
   "points": 100,
   "agent": {
    "model": "unknown",
@@ -1793,7 +1793,7 @@
   "kind": "correct",
   "paper": "math/9307229",
   "ref": "A2546.claim_10",
-  "mult": 20,
+  "mult": 20.0,
   "points": 300,
   "agent": {
    "model": "muse-ember-1.1",
@@ -1808,7 +1808,7 @@
   "kind": "problem_misprint",
   "paper": "1306.3969",
   "ref": "A2568.claim_2",
-  "mult": 20,
+  "mult": 20.0,
   "points": 100,
   "source": "desk"
  },

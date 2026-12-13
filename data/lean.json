@@ -33746,6 +33746,231 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3004": {
+   "id": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "issue": 3004,
+   "at": "2026-12-13T07:23:26Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Crucial Fact ℵ_0",
+     "why": "Crucial Fact ℵ_0 刻画多元有理函数 P(x)/(x_1^{γ_1}...x_k^{γ_k} Q(x))（Q(0) ≠ 0）存在多元形式 Laurent 级数展开；Mathlib v4.36.0 仅有 MvPowerSeries，缺乏多元形式 Laurent 级数环（MvLaurentSeries）及其与 Frac(MvPolynomial) 的典范嵌入。"
+    },
+    {
+     "label": "Crucial Fact ℵ_1",
+     "why": "Crucial Fact ℵ_1 断言存在多元形式 Laurent 级数展开且关于两变量反对称的多元有理函数满足 CT_{x_1,...,x_k} f = 0；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Crucial Fact ℵ_3",
+     "why": "Crucial Fact ℵ_3 建立多元移位差分算子 Laurent 多项式 P(A_1^{-1},...,A_k^{-1}) 与迭代常数项 CT_{x_1,...,x_k}[f/(x_1^{a_1}...x_k^{a_k})] 的对应关系；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Crucial Fact ℵ_4",
+     "why": "Crucial Fact ℵ_4（Stanton-Stembridge 技巧）断言存在多元形式 Laurent 级数的有理函数其迭代常数项 CT_{x_1,...,x_k} 在置换变量次序下不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Trivial (Yet Crucial) Fact ℵ_6",
+     "why": "Trivial (Yet Crucial) Fact ℵ_6 给出多元迭代常数项 CT_{x_1,...,x_k} f 与多元迭代留数 Res_{x_1,...,x_k}[f/(x_1...x_k)] 的恒等关系；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Crucial Fact ℵ_4'",
+     "why": "Crucial Fact ℵ_4'（留数版 Stanton-Stembridge 技巧）断言存在多元形式 Laurent 级数的有理函数其迭代留数 Res_{x_1,...,x_k} 在置换变量次序下不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.1",
+     "why": "Sublemma 1.1 将 n×k-Magog 梯形总数 b_k(n) 表示为多元有理函数的迭代常数项 CT_{x_1,...,x_k}（Eq. MagogTotal）；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsublemma 1.1.1",
+     "why": "Subsublemma 1.1.1 将指定右边界的 Magog 梯形计数 B_k(n; a_1,...,a_k) 表示为多元迭代常数项 C_k(n; a_1,...,a_k)；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.1.1.2",
+     "why": "Subsubsublemma 1.1.1.2 断言由多元迭代常数项定义的 C_k(n; a_1,...,a_k) 满足偏差分方程 (PΔE(C_k)) 与边界条件 (C1)-(C4)；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.1.1.2.1",
+     "why": "Subsubsubsublemma 1.1.1.2.1 断言残数项 F_{k;a_1,...,a_k}(x) 在任意 g ∈ W(B_k) 作用下的多元迭代留数 Res_{x_1,...,x_k} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsublemma 1.1.2",
+     "why": "Subsublemma 1.1.2 将 Magog 梯形总数 b_k(n) 表示为 Eq. (George) 中的多元迭代常数项 CT_{x_1,...,x_k}；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.2",
+     "why": "Sublemma 1.2 将 n×k-Gog 梯形总数 m_k(n) 表示为 Eq. (GogTotal) 中的多元迭代常数项 CT_{x_1,...,x_k}；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsublemma 1.2.1",
+     "why": "Subsublemma 1.2.1 将辅助 Gog 计数函数 \\tilde M_k(n; a_1,...,a_k) 表示为多元迭代常数项 H_k(n; a_1,...,a_k)；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.2.1.2",
+     "why": "Subsubsublemma 1.2.1.2 断言由多元迭代常数项定义的 H_k(n; a_1,...,a_k) 满足偏差分方程 (PΔE(H_k)) 及边界条件 (H1)-(H4)；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.2.1.2.1",
+     "why": "Subsubsubsublemma 1.2.1.2.1 断言多元迭代常数项函数 H_k(n; a_1,...,a_k) 满足偏差分方程 (PΔE(H_k))；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.2.1.2.2",
+     "why": "Subsubsubsublemma 1.2.1.2.2 断言多元迭代常数项函数 H_k(n; a_1,...,a_k) 在边界 a_i = k - i 上恒为 0；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.2.1.2.3",
+     "why": "Subsubsubsublemma 1.2.1.2.3 断言多元迭代常数项函数 H_k(n; n+1, a_2,...,a_k) = 0；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsubsublemma 1.2.1.2.3.1",
+     "why": "Subsubsubsubsublemma 1.2.1.2.3.1 断言多元迭代常数项 F_k(n; a_2,...,a_k) = CT_{x_1,...,x_k}[...] 恒为 0；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsubsubsublemma 1.2.1.2.3.1.1",
+     "why": "Subsubsubsubsubsublemma 1.2.1.2.3.1.1 给出 1.2.1.2.3.1 证明中部分分式展开 (H2d) 的留数系数 B_i 的表达式；Mathlib v4.36.0 缺乏将多元有理函数视作单变量有理函数（系数为其余 k-1 个变量的有理函数域）进行部分分式分解（partial fractions）的标准接口，且原文结论依赖证明内部公式编号及非形式占位记号 POL(\\hat x_R) / POLRAT(x_i; \\hat x_R)。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.2.1.2.4",
+     "why": "Subsubsubsublemma 1.2.1.2.4 断言多元迭代常数项函数满足降维边界条件 H_k(k; k, a_2,...,a_k) = H_{k-1}(k; a_2,...,a_k)；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.2.1.2.5",
+     "why": "Subsubsubsublemma 1.2.1.2.5 断言多元迭代常数项函数 H_k 满足初值条件 (H4) 即 H_1(1;1) = 1（作为 H_k 族的特例）；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.1'",
+     "why": "Sublemma 1.1' 将 Magog 梯形总数 b_k(n) 改写为多元迭代留数 Res_{x_1,...,x_k} 表达式 (MagogTotal')；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.2'",
+     "why": "Sublemma 1.2' 将 Gog 梯形总数 m_k(n) 改写为多元迭代留数 Res_{x_1,...,x_k} 表达式 (GogTotal')；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.3",
+     "why": "Sublemma 1.3 断言 (MagogTotal') 的被积有理函数 f_{n,k}(x) 在任意 g ∈ W(B_k) 作用下的多元迭代留数 Res_{x_1,...,x_k} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.3'",
+     "why": "Sublemma 1.3' 断言按任意变量置换次序取多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}}[f_{n,k}(ε_1(x_1),...,ε_k(x_k))] 等于原迭代留数；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsublemma 1.3.1",
+     "why": "Subsublemma 1.3.1 为 1.3' 的归纳步，断言可将首个负符号坐标 x_{π(u)} 替换为 \\bar x_{π(u)} 而不改变多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}}；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.3.1.1",
+     "why": "Subsubsublemma 1.3.1.1 给出 ±Δ_k(x) / ∏_{i≠R}(1 - z_i x_R) 关于单变量 x_R 的部分分式展开 (Tamar) 及系数 B_i；Mathlib v4.36.0 缺乏将多元有理函数视作单变量有理函数（系数为其余 k-1 个变量的有理函数域）进行部分分式分解（partial fractions）的标准接口，且原文结论依赖证明内部公式编号及非形式占位记号 POL(\\hat x_R) / POLRAT(x_i; \\hat x_R)。"
+    },
+    {
+     "label": "Subsubsublemma 1.3.1.2",
+     "why": "Subsubsublemma 1.3.1.2 给出 f_{n,k}(ε_1(x_1),...,x_R,...,ε_k(x_k)) 关于 x_R 的部分分式展开 (Celia) 及系数 \\tilde B_i 的结构 (\\tilde Bi)；Mathlib v4.36.0 缺乏将多元有理函数视作单变量有理函数（系数为其余 k-1 个变量的有理函数域）进行部分分式分解（partial fractions）的标准接口，且原文结论依赖证明内部公式编号及非形式占位记号 POL(\\hat x_R) / POLRAT(x_i; \\hat x_R)。"
+    },
+    {
+     "label": "Subsubsublemma 1.3.1.3",
+     "why": "Subsubsublemma 1.3.1.3 断言部分分式多项式项 \\tilde P_R / (x_R^{n+k-R} \\bar x_R^{n+k+1}) 在 x_R → \\bar x_R 下多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.3.1.4",
+     "why": "Subsubsublemma 1.3.1.4 断言极点项 \\tilde B_i / (1 - z_i x_R) 在 x_R → \\bar x_R 下多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.4",
+     "why": "Sublemma 1.4 断言 (GogTotal') 的被积有理函数 F_{n,k}(x) 在任意 g ∈ W(B_k) 作用下的多元迭代留数 Res_{x_1,...,x_k} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.4'",
+     "why": "Sublemma 1.4' 断言按任意变量置换次序取多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}}[F_{n,k}(ε_1(x_1),...,ε_k(x_k))] 等于原迭代留数；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsublemma 1.4.1",
+     "why": "Subsublemma 1.4.1 为 1.4' 的归纳步，断言可将首个负符号坐标 x_{π(u)} 替换为 \\bar x_{π(u)} 而不改变 F_{n,k} 的多元迭代留数；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.4.1.1",
+     "why": "Subsubsublemma 1.4.1.1 给出 ±Φ_k(x) 除以含 x_R 与 \\bar x_R 因子的分母关于单变量 x_R 的部分分式展开 (Tamar) 及 A_i, B_i；Mathlib v4.36.0 缺乏将多元有理函数视作单变量有理函数（系数为其余 k-1 个变量的有理函数域）进行部分分式分解（partial fractions）的标准接口，且原文结论依赖证明内部公式编号及非形式占位记号 POL(\\hat x_R) / POLRAT(x_i; \\hat x_R)。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.4.1.1.1",
+     "why": "Subsubsubsublemma 1.4.1.1.1 给出多元反对称化多项式 Φ_k(x) 在代入倒数坐标 x_R = 1/z_i 后的因式分解式（含非显式 ± 符号与移去两变量后的 Φ_{k-2}），需在 1.5.2 节商多项式 Ω_k = Φ_k/Δ_k 特化体系下配合有理函数重标号建立，Mathlib 缺乏对应多元反对称化特化工具。"
+    },
+    {
+     "label": "Subsubsublemma 1.4.1.2",
+     "why": "Subsubsublemma 1.4.1.2 给出 F_{n,k}(ε_1(x_1),...,x_R,...,ε_k(x_k)) 关于 x_R 的部分分式展开 (Celia) 及系数 \\tilde A_i, \\tilde B_i 的 POLRAT 模板形式；Mathlib v4.36.0 缺乏将多元有理函数视作单变量有理函数（系数为其余 k-1 个变量的有理函数域）进行部分分式分解（partial fractions）的标准接口，且原文结论依赖证明内部公式编号及非形式占位记号 POL(\\hat x_R) / POLRAT(x_i; \\hat x_R)。"
+    },
+    {
+     "label": "Subsubsublemma 1.4.1.3",
+     "why": "Subsubsublemma 1.4.1.3 断言 \\tilde P_R / (x_R^{n+1} \\bar x_R^{n+R+1}) 在 x_R → \\bar x_R 下多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.4.1.4",
+     "why": "Subsubsublemma 1.4.1.4 断言 \\tilde A_i / (1 - z_i x_R) 在 x_R → \\bar x_R 下多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.4.1.4.1",
+     "why": "Subsubsubsublemma 1.4.1.4.1 断言在多元迭代留数中可交换 x_i 与 x_R 的取留数次序（Eq. Noam 与 \\overline{Noam}）；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsubsublemma 1.4.1.4.1.1",
+     "why": "Subsubsubsubsublemma 1.4.1.4.1.1 刻画部分迭代留数 Res_{x_{π(w+1)},...,x_{π(k)}}[\\tilde A_i / (1 - x_i x_R)] 的有理函数分母结构；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.4.1.5",
+     "why": "Subsubsublemma 1.4.1.5 断言当 1 ≤ i < R 时 \\tilde B_i / (1 - \\bar z_i x_R) 在 x_R → \\bar x_R 下多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsubsublemma 1.4.1.5.1",
+     "why": "Subsubsubsublemma 1.4.1.5.1 断言在多元迭代留数下可将 \\tilde B_i/(1 - \\bar x_i x_R) 中 x_i 替换为 \\bar x_i（Eq. Michal 与 Michal'）；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsubsublemma 1.4.1.6",
+     "why": "Subsubsublemma 1.4.1.6 断言当 R < i ≤ k 时 \\tilde B_i / (1 - z_i \\bar x_R) 在 x_R → \\bar x_R 下多元迭代留数 Res_{x_{π(1)},...,x_{π(k)}} 不变；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.1''",
+     "why": "Sublemma 1.1'' 用对称核 T_{k,n}(x) 将 Magog 梯形总数 b_k(n) 写成多元迭代留数 Res_{x_1,...,x_k} 形式 (MagogTotal'')；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.2''",
+     "why": "Sublemma 1.2'' 用对称核 T_{k,n}(x) 将 Gog 梯形总数 m_k(n) 写成多元迭代留数 Res_{x_1,...,x_k} 形式 (GogTotal'')；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.1'''",
+     "why": "Sublemma 1.1''' 对 (MagogTotal'') 关于 W(B_k) 取平均，得到 b_k(n) 的对称化多元迭代留数公式 (MagogTotal''')；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Sublemma 1.2'''",
+     "why": "Sublemma 1.2''' 对 (GogTotal'') 关于 W(B_k) 取平均，得到 m_k(n) = ((-1)^k / (2^k k!)) Res_{x_1,...,x_k}[T_{k,n}(x) Φ_k(x)^2]；Mathlib v4.36.0 仅有一元形式 Laurent 级数（LaurentSeries / HahnSeries ℤ）与多元幂级数（MvPowerSeries），缺乏多元形式 Laurent 级数环及多元有理函数域 Frac(ℚ[x_1,...,x_k]) 上的迭代常数项 CT_{x_1,...,x_k} 与迭代留数 Res_{x_1,...,x_k} 理论，无法直接忠实形式化该结论。"
+    },
+    {
+     "label": "Subsublemma 1.5.1",
+     "why": "Subsublemma 1.5.1 给出 L_k(x)（Gog=Magog 左侧除以 Δ_k(x)^2 所得商）在 x_1 = x_i^{-1}, \\bar x_i^{-1}, 0 处的降维递推公式 (1.5.1a-c)；该结论把商多项式/有理函数 Ω_k(x) = Φ_k(x)/Δ_k(x) 或 L_k(x) 视作系数为其余变量有理函数域上的单变量有理函数或单变量 Laurent 多项式，并在奇异/倒数坐标 x_1 = x_i^{-1}, \\bar x_i^{-1}, 0, 1 处求值及度量单变量 Laurent 次数/低次，Mathlib v4.36.0 缺乏多元有理函数按单变量重排与奇点可去延拓求值的标准基础设施。"
+    },
+    {
+     "label": "Subsublemma 1.5.2",
+     "why": "Subsublemma 1.5.2 给出商多项式 Ω_k(x) = Φ_k(x) / Δ_k(x) 在 x_1 = x_i^{-1}, \\bar x_i^{-1}, 0 处的降维递推公式 (1.5.2a-c)；该结论把商多项式/有理函数 Ω_k(x) = Φ_k(x)/Δ_k(x) 或 L_k(x) 视作系数为其余变量有理函数域上的单变量有理函数或单变量 Laurent 多项式，并在奇异/倒数坐标 x_1 = x_i^{-1}, \\bar x_i^{-1}, 0, 1 处求值及度量单变量 Laurent 次数/低次，Mathlib v4.36.0 缺乏多元有理函数按单变量重排与奇点可去延拓求值的标准基础设施。"
+    },
+    {
+     "label": "Subsubsublemma 1.5.2.1",
+     "why": "Subsubsublemma 1.5.2.1 断言 Ω_k(x_1,...,x_k)|_{x_1 = x_2^{-1}} 作为 x_2 的 Laurent 多项式次数 ≤ k - 2 且低次 ≥ -(k - 2)；该结论把商多项式/有理函数 Ω_k(x) = Φ_k(x)/Δ_k(x) 或 L_k(x) 视作系数为其余变量有理函数域上的单变量有理函数或单变量 Laurent 多项式，并在奇异/倒数坐标 x_1 = x_i^{-1}, \\bar x_i^{-1}, 0, 1 处求值及度量单变量 Laurent 次数/低次，Mathlib v4.36.0 缺乏多元有理函数按单变量重排与奇点可去延拓求值的标准基础设施。"
+    },
+    {
+     "label": "Subsubsublemma 1.5.2.2",
+     "why": "Subsubsublemma 1.5.2.2 断言 x_2^{k-2} Ω_k(x)|_{x_1 = x_2^{-1}} 视作 \\bar x_2 的多项式在 2(k-2) 个倒数点 \\bar x_2 = x_j^{-1}, \\bar x_j^{-1} (j=3..k) 处为零；该结论把商多项式/有理函数 Ω_k(x) = Φ_k(x)/Δ_k(x) 或 L_k(x) 视作系数为其余变量有理函数域上的单变量有理函数或单变量 Laurent 多项式，并在奇异/倒数坐标 x_1 = x_i^{-1}, \\bar x_i^{-1}, 0, 1 处求值及度量单变量 Laurent 次数/低次，Mathlib v4.36.0 缺乏多元有理函数按单变量重排与奇点可去延拓求值的标准基础设施。"
+    },
+    {
+     "label": "Subsubsublemma 1.5.2.3",
+     "why": "Subsubsublemma 1.5.2.3 断言商多项式 Ω_k(x) = Φ_k(x) / Δ_k(x) 满足边界降维恒等式 Ω_k(x_1,...,x_{k-1}, 0) = Ω_{k-1} 与 Ω_k(x_1,...,x_{k-1}, 1) = Ω_{k-1}；该结论把商多项式/有理函数 Ω_k(x) = Φ_k(x)/Δ_k(x) 或 L_k(x) 视作系数为其余变量有理函数域上的单变量有理函数或单变量 Laurent 多项式，并在奇异/倒数坐标 x_1 = x_i^{-1}, \\bar x_i^{-1}, 0, 1 处求值及度量单变量 Laurent 次数/低次，Mathlib v4.36.0 缺乏多元有理函数按单变量重排与奇点可去延拓求值的标准基础设施。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -157731,6 +157956,641 @@
     "at": "2026-12-13T07:20:51Z",
     "module": "Audit.A3003",
     "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_1": {
+   "id": "A3004.claim_1",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "For $n \\geq k \\geq 1$, the number of $n \\times k$-Gog trapezoids equals the number of $n \\times k$-Magog trapezoids.",
+   "plain": "对任意满足 n ≥ k ≥ 1 的正整数，n×k-Gog 梯形（由 n-Gog 单调三角形截去 j > k 的列所得）的个数等于 n×k-Magog 梯形（1 ≤ i ≤ k, 1 ≤ j ≤ n-i+1，满足 1 ≤ c_{i,j} ≤ j、沿列不增、沿行不减）的个数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "整篇 84 页论文的主体都是 Lemma 1 的证明，需要建立多元有理函数迭代常数项与迭代留数理论、五幕约化与 Act V 多项式恒等式；已在 Python 中对所有 1 ≤ k ≤ n ≤ 5 数值验证全部相等（如 n=5, k=3 时两侧均为 387），未发现反例。"
+  },
+  "A3004.claim_2": {
+   "id": "A3004.claim_2",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Corollary 1'",
+   "original": "For $n \\geq 1$, the number of $n$-Gog triangles equals the number of $n$-Magog triangles.",
+   "plain": "对任意 n ≥ 1，n-Gog 三角形（即大小为 n 的单调三角形）的个数等于 n-Magog 三角形的个数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "在论文中本推论直接取 Lemma 1 的 n = k 情形得到，证明瓶颈与 Lemma 1 相同（需完整的五幕迭代留数约化）；已在 Python 中对 n = 1, 2, 3, 4, 5 验证个数分别为 1, 2, 7, 42, 429，未发现反例。"
+  },
+  "A3004.claim_3": {
+   "id": "A3004.claim_3",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "The Alternating Sign Matrix Theorem",
+   "original": "The number of $n \\times n$ alternating sign matrices, for $n \\geq 1$, is $\\prod_{i=0}^{n-1} \\frac{(3i+1)!}{(n+i)!}$.",
+   "plain": "对任意 n ≥ 1，n×n 交错符号矩阵（元素取自 {-1, 0, 1}、每行每列和为 1、每行每列非零元素正负交替）的个数等于乘积 ∏_{i=0}^{n-1} (3i+1)! / (n+i)!（在 ℚ 中求值避免整除截断）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "本定理为论文主定理，证明依赖 Lemma 1、Gog 三角形与 ASM 双射、Magog 三角形与 TSSCPP 双射及 Andrews (1994) 的 TSSCPP 计数定理；已对 n = 1..5 核验个数 1, 2, 7, 42, 429 均吻合公式，未发现反例。"
+  },
+  "A3004.claim_4": {
+   "id": "A3004.claim_4",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Crucial Fact ℵ_2",
+   "original": "Let $P(x)$ be a polynomial of degree $\\leq 2A$, in (the single variable) $x$, that is anti-symmetric w.r.t. to the operation $x \\rightarrow 1-x$ (i.e. $P(1-x) = -P(x)$). Then $CT_x [ P(x) / ((1-x)^{A+1} x^A) ] = 0$.",
+   "plain": "设 A 为非负整数，P(x) ∈ ℚ[x] 是次数不超过 2A 且满足 P(1-x) = -P(x) 的一元多项式，则有理函数 P(x) / ((1-x)^{A+1} x^A) 的形式 Laurent 级数常数项（x^0 系数）为 0。已通过 Crucial Fact ℵ_5 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_5": {
+   "id": "A3004.claim_5",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Crucial Fact ℵ_5",
+   "original": "Let $A$ be a non-negative integer, and let $P(x)$ be a Laurent polynomial in $x$ of degree $\\leq 2A$, then $CT_x [ P(x) / ((1-x)^{A+1} x^A) ] = CT_x [ P(1-x) / ((1-x)^{A+1} x^A) ]$.",
+   "plain": "设 A 为非负整数，P(x) ∈ ℚ[x, x^{-1}] 是最高次幂不超过 2A 的一元 Laurent 多项式，则 P(x) / ((1-x)^{A+1} x^A) 与 P(1-x) / ((1-x)^{A+1} x^A) 的形式 Laurent 级数常数项相等。已按原文对单项式 x^b 分 b ≤ A 与 A < b ≤ 2A 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_6": {
+   "id": "A3004.claim_6",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Vandermonde's Determinant Identity",
+   "original": "$\\sum_{\\pi \\in \\S_k} \\sgn(\\pi) \\cdot \\pi (\\prod_{i=1}^k x_i^{i-1}) = \\prod_{1 \\leq i < j \\leq k} (x_j - x_i)$.",
+   "plain": "对任意 k ∈ ℕ，在多元多项式环 ℚ[x_1, ..., x_k] 中，对置换群 S_k 求反对称和 ∑_{π ∈ S_k} sgn(π) · π(∏_{i=1}^k x_i^{i-1}) 等于 Vandermonde 乘积 ∏_{1 ≤ i < j ≤ k} (x_j - x_i)。已通过 Mathlib 的 Matrix.det_vandermonde 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_7": {
+   "id": "A3004.claim_7",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Crucial Fact ℵ_5'",
+   "original": "Let $A$ be a non-negative integer, and let $P(x)$ be a Laurent polynomial in $x$ of degree $\\leq 2A$, then $Res_x [ P(x) / ((1-x)^{A+1} x^{A+1}) ] = Res_x [ P(1-x) / ((1-x)^{A+1} x^{A+1}) ]$.",
+   "plain": "设 A 为非负整数，P(x) ∈ ℚ[x, x^{-1}] 是最高次幂不超过 2A 的一元 Laurent 多项式，则 P(x) / ((1-x)^{A+1} x^{A+1}) 与 P(1-x) / ((1-x)^{A+1} x^{A+1}) 的形式留数（x^{-1} 系数）相等。已由 Crucial Fact ℵ_5 直接证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_8": {
+   "id": "A3004.claim_8",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Crucial Fact ℵ_7",
+   "original": "For any rational function $f(x_1 , \\ldots , x_k)$, its antisymmetrizer w.r.t. $\\S_k$: $\\sum_{\\pi \\in \\S_k} \\sgn(\\pi) \\cdot \\pi f(x_1 , \\ldots , x_k)$, is an $\\S_k$-antisymmetric function.",
+   "plain": "对任意 k ∈ ℕ 及有理函数 f ∈ Frac(ℚ[x_1, ..., x_k])，其关于 S_k 的反对称化子 ∑_{π ∈ S_k} sgn(π) · π f 是 S_k-反对称函数（即任给 σ ∈ S_k，作用后等于 sgn(σ) 倍自身）。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_9": {
+   "id": "A3004.claim_9",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Crucial Fact ℵ_7'",
+   "original": "For any rational function $f(x_1 , \\ldots , x_k)$, its antisymmetrizer w.r.t. $W(\\B_k)$: $\\sum_{g \\in W(\\B_k)} \\sgn(g) \\cdot g f(x_1 , \\ldots , x_k)$, is a $W(\\B_k)$-anti-symmetric function.",
+   "plain": "对任意 k ∈ ℕ 及有理函数 f ∈ Frac(ℚ[x_1, ..., x_k])，其关于带符号置换群 W(B_k) 的反对称化子 ∑_{g ∈ W(B_k)} sgn(g) · g f 是 W(B_k)-反对称函数（其中 (π, ε) f = ε(π f) 且 ε_i = -1 时将 x_i 替换为 1 - x_i）。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_10": {
+   "id": "A3004.claim_10",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Crucial Fact ℵ_8",
+   "original": "Any $S_k$-antisymmetric polynomial is divisible by $\\prod_{1 \\leq i < j \\leq k} (x_j - x_i)$.",
+   "plain": "任意 S_k-反对称多项式 P ∈ ℚ[x_1, ..., x_k] 均可被 ∏_{1 ≤ i < j ≤ k} (x_j - x_i) 整除。已在唯一分解整环 ℚ[x_1, ..., x_k] 中按两两非相伴一次素因子完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_11": {
+   "id": "A3004.claim_11",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Crucial Fact ℵ_8'",
+   "original": "Any $W(\\B_k)$-antisymmetric polynomial is divisible by $\\Delta_k(x_1, \\dots, x_k) := \\prod_{i=1}^k (1-2x_i) \\prod_{1 \\leq i < j \\leq k} (x_j - x_i)(x_j + x_i - 1)$.",
+   "plain": "任意 W(B_k)-反对称多项式 P ∈ ℚ[x_1, ..., x_k] 均可被 Δ_k(x) = ∏_{i=1}^k (1 - 2 x_i) ∏_{1 ≤ i < j ≤ k} (x_j - x_i)(x_j + x_i - 1) 整除。已在 ℚ[x_1, ..., x_k] 中完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_12": {
+   "id": "A3004.claim_12",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsubsublemma 1.1.1.2.2",
+   "original": "Let $F_{k;a_1,\\dots,a_k}(x_1,\\dots,x_k) := ([\\prod_{i=1}^k x_i^{k-a_i+i}] \\Delta_k(x_1,\\dots,x_k)) / (\\prod_{i=1}^k x_i^{2k} \\bar x_i^{2k})$, where $k \\geq a_1 \\geq a_2 \\dots \\geq a_k \\geq 2$. Then $\\sum_{g \\in W(\\B_k)} g[F_{k;a_1,\\dots,a_k}(x)] = 0$.",
+   "plain": "设 k ≥ 1 且整数序列满足 k ≥ a_1 ≥ ... ≥ a_k ≥ 2，定义有理函数 F_{k;a}(x) = (∏_{i=1}^k x_i^{k - a_i + i}) Δ_k(x) / ∏_{i=1}^k (x_i^{2k} (1 - x_i)^{2k})，则 ∑_{g ∈ W(B_k)} g[F_{k;a}(x)] = 0。已按原文用 Crucial Fact ℵ_7'、ℵ_8' 及关于 x_1 的次数比较 2k - 2 < 2k - 1 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_13": {
+   "id": "A3004.claim_13",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsublemma 1.1.1.3",
+   "original": "There is a unique sequence of discrete functions $X_k(n; a_1, \\dots, a_k)$, defined for $k \\geq 1$ and $(n; a_1, \\dots, a_k) \\in \\overline{Land\\_Of\\_Magog_k}$, satisfying $(P\\Delta E(X_k))$ for $n > k$ and $n \\geq a_1 \\geq \\dots \\geq a_k \\geq 1$, together with boundary/initial conditions $(X1_i)$, $(X1_k)$, $(X2)$, $(X3)$, and $(X4)$.",
+   "plain": "在扩充区域 \\overline{Land_Of_Magog_k} 上（k ≥ 1，取整数值 ℤ），满足偏差分方程 ∏_{i=1}^k (I - A_i^{-1}) X_k(n; a) = X_k(n-1; a) 以及边界/初值条件 (X1_i)、(X1_k)、(X2)、(X3)（k ≥ 2）与 (X4)（X_1(1; a_1) = δ(1, a_1)）的离散函数序列 X_k 存在且在 \\overline{Land_Of_Magog_k} 上唯一。已通过良基构造与对 (k, n, ∑ a_i) 归纳完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_14": {
+   "id": "A3004.claim_14",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsublemma 1.1.3",
+   "original": "$\\sum_{\\pi \\in \\S_k} \\sgn(\\pi) \\cdot \\pi [ (x_1 x_2^2 \\cdots x_k^k) / ((1-x_k)(1-x_k x_{k-1}) \\cdots (1-x_k x_{k-1} \\cdots x_1)) ] = (x_1 \\cdots x_k \\prod_{1 \\leq i < j \\leq k} (x_j - x_i)) / (\\prod_{i=1}^k (1-x_i) \\prod_{1 \\leq i < j \\leq k} (1-x_i x_j))$.",
+   "plain": "对任意 k ∈ ℕ，在多元有理函数域 Frac(ℚ[x_1, ..., x_k]) 中，对称群反对称和 ∑_{π ∈ S_k} sgn(π) · π[(∏_{i=1}^k x_i^i) / ∏_{i=1}^k (1 - ∏_{j=i}^k x_j)] 等于 (∏ x_i · ∏_{i<j}(x_j - x_i)) / (∏(1 - x_i) · ∏_{i<j}(1 - x_i x_j))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文中仅引用 Pólya-Szegő [PS] VII.47 与 Macdonald Schur 函数求和恒等式而未给独立证明，形式化需建立对称函数/Schur 展开或 Cauchy-Binet 归纳；已在 Python 中对 k = 1, 2, 3, 4 精确有理数验证全部成立，未发现反例。"
+  },
+  "A3004.claim_15": {
+   "id": "A3004.claim_15",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsubsubsublemma 1.2.1.2.1.1",
+   "original": "Let $Jamie(x_1, \\dots, x_k) := \\prod_{j=1}^l \\bar x_{r_j} - (\\prod_{i=1}^k \\bar x_i)(\\prod_{j=1}^l \\prod_{i=r_{j-1}+2}^{r_j} x_i)$. Then $Jamie(x_1, \\dots, x_k) = \\sum_{p=2, p \\notin \\{r_1+1,\\dots,r_{l-1}+1\\}}^k POL(\\hat x_{p-1}, \\hat x_p) \\cdot \\bar x_p (1 - \\bar x_{p-1} x_p)$.",
+   "plain": "设 k, l ≥ 1 且 0 = r_0 < r_1 < ... < r_l = k 为严格递增整数列，则多项式 Jamie(x) 可写成对所有 p ∈ {2..k} \\ {r_1+1, ..., r_{l-1}+1} 的和 ∑ POL_p · (1 - x_p) · (1 - (1 - x_{p-1}) x_p)，其中每个 POL_p 不含变量 x_{p-1} 和 x_p。已按原文用 1.2.1.2.1.1.1 和 1.2.1.2.1.1.2 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_16": {
+   "id": "A3004.claim_16",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsubsubsubsublemma 1.2.1.2.1.1.1",
+   "original": "Let $U_j$, $j=1, \\dots, l$, be quantities in an associative algebra, then $1 - \\prod_{j=1}^l U_j = \\sum_{j=1}^l \\{ \\prod_{h=1}^{j-1} U_h \\} (1 - U_j)$.",
+   "plain": "对任意结合含幺环 R（不要求交换）、任意 l ∈ ℕ 及序列 U : ℕ → R，有序乘积满足裂项恒等式 1 - ∏_{j=1}^l U_j = ∑_{j=1}^l (∏_{h=1}^{j-1} U_h)(1 - U_j)。已对 l 归纳完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_17": {
+   "id": "A3004.claim_17",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsubsubsubsublemma 1.2.1.2.1.1.2",
+   "original": "Let $U_j$, ($j=K, \\dots, L$), be quantities in an associative algebra, then $1 - \\prod_{i=K}^L U_i = \\sum_{p=K}^L (1 - U_p) \\{ \\prod_{h=p+1}^L U_h \\}$.",
+   "plain": "对任意结合含幺环 R（不要求交换）、任意自然数 K, L 及序列 U : ℕ → R，有序乘积满足反向裂项恒等式 1 - ∏_{i=K}^L U_i = ∑_{p=K}^L (1 - U_p)(∏_{h=p+1}^L U_h)。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_18": {
+   "id": "A3004.claim_18",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsublemma 1.2.1.3",
+   "original": "There is a unique sequence of discrete functions $Y_k(n; a_1, \\dots, a_k)$, defined on $\\overline{Land\\_Of\\_Gog_k}$ that satisfies $(P\\Delta E(Y_k))$ valid for $n > k$ and $(n; a_1, \\dots, a_k) \\in Land\\_Of\\_Gog_k$, and initial/boundary conditions $(Y1_i)$, $(Y2)$, $(Y3)$, and $(Y4)$.",
+   "plain": "在扩充区域 \\overline{Land_Of_Gog_k} 上（k ≥ 1，取整数值 ℤ），满足偏差分方程 P^{(a)}(A_1, ..., A_k) Y_k(n; a) = Y_k(n-1; a_1, min(a_1-1, a_2), ..., min(a_{k-1}-1, a_k)) 以及边界/初值条件 (Y1_i)、(Y2)、(Y3)（k ≥ 2）与 (Y4)（Y_1(1;1) = 1）的离散函数序列 Y_k 存在且在 \\overline{Land_Of_Gog_k} 上唯一。已通过良基构造与归纳完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_19": {
+   "id": "A3004.claim_19",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsubsublemma 1.3.1.1.1",
+   "original": "$\\Delta_k(x_1, x_2, \\dots, x_k)|_{x_R = 1/z_i} = \\pm ((z_i - 2)(1 - 2z_i)(1 - z_i^2)(1 - z_i \\bar z_i) \\cdot \\Delta_{k-2}(x_1, \\dots, \\hat x_i, \\dots, \\hat x_R, \\dots, x_k) / z_i^{2k-1}) \\cdot \\prod_{j=1, j \\neq i, R}^k \\{ (1 - z_i z_j)(1 - z_i \\bar z_j)(z_j - z_i)(z_j + z_i - 1) \\}$.",
+   "plain": "对任意域 K、任意 k 及两异指标 R ≠ i、符号赋值 ε 与变量值 x（设 z_j = ε_j(x_j) 且 z_i ≠ 0），将 Δ_k(x) 的第 R 个坐标替换为 z_i^{-1} 后，在相差一个正负号 ±1 的意义下等于 ((z_i - 2)(1 - 2 z_i)(1 - z_i^2)(1 - z_i(1 - z_i)) Δ_{k-2}(x_{\\hat i, \\hat R}) / z_i^{2k-1}) · ∏_{j ≠ i, R} (1 - z_i z_j)(1 - z_i(1 - z_j))(z_j - z_i)(z_j + z_i - 1)。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_20": {
+   "id": "A3004.claim_20",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Sublemma 1.5",
+   "original": "$\\Delta_k(x_1, \\dots, x_k) \\sum_{g \\in W(\\B_k)} \\sgn(g) \\cdot g [ \\prod_{i=1}^k x_i^{i+1} \\prod_{1 \\leq i < j \\leq k} (1 - \\bar x_i x_j)(1 - x_i \\bar x_j)(1 - \\bar x_i \\bar x_j) ] = (-1)^k \\Phi_k(x_1, \\dots, x_k)^2$.",
+   "plain": "对任意 k ∈ ℕ，在多元多项式环 ℚ[x_1, ..., x_k] 中，Δ_k(x) 乘以 ∏_{i=1}^k x_i^{i+1} ∏_{1 ≤ i < j ≤ k} (1 - (1-x_i)x_j)(1 - x_i(1-x_j))(1 - (1-x_i)(1-x_j)) 关于 W(B_k) 的反对称化子，等于 (-1)^k Φ_k(x)^2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "本引理为 Act V 的核心多项式恒等式，其证明依赖商多项式 Ω_k = Φ_k / Δ_k 和 L_k 在 2k-3 个特化点处的递推赋值（Subsublemmas 1.5.1 与 1.5.2）及多项式插值唯一性；已在 Python 中对 k = 1, 2, 3 精确有理数验证全部成立，未发现反例。"
+  },
+  "A3004.claim_21": {
+   "id": "A3004.claim_21",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsublemma 1.5.1.1",
+   "original": "$((1 - \\overline{x_2^{-1}} t)(1 - x_2^{-1} \\bar t)(1 - \\overline{x_2^{-1}} \\bar t) / (t + x_2^{-1} - 1)) \\cdot ((1 - \\bar x_2 t)(1 - x_2 \\bar t)(1 - \\bar x_2 \\bar t) / (t + x_2 - 1)) = ((1 - \\bar x_2 \\bar t)(1 - \\bar x_2 t) / x_2)^2$.",
+   "plain": "对任意域 K 中满足 x_2 ≠ 0、t + x_2^{-1} - 1 ≠ 0、t + x_2 - 1 ≠ 0 的元素 x_2, t，有理函数恒等式 (1.5.1.1) 成立（其中 \\bar u := 1 - u）。已用 field_simp 与 ring 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_22": {
+   "id": "A3004.claim_22",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsublemma 1.5.1.2",
+   "original": "$((x_2^{-1})^2 / (1 - 2x_2^{-1})) \\cdot (x_2^2 / (1 - 2x_2)) \\cdot ((1 - \\overline{x_2^{-1}} x_2)(1 - x_2^{-1} \\bar x_2)(1 - \\overline{x_2^{-1}} \\bar x_2) / (x_2 + x_2^{-1} - 1)) = 1$.",
+   "plain": "对任意域 K 中满足 x_2 ≠ 0、1 - 2 x_2^{-1} ≠ 0、1 - 2 x_2 ≠ 0、x_2 + x_2^{-1} - 1 ≠ 0 的元素 x_2，有理函数恒等式 (1.5.1.2) 恒等于 1。已用 field_simp 与 ring 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_23": {
+   "id": "A3004.claim_23",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsubsublemma 1.5.2.2.1",
+   "original": "For each signed permutation $(\\sigma, \\epsilon')$ of $W(\\B_3)$, $(\\sigma, \\epsilon')[(1 - x_1 \\bar x_2)(1 - \\bar x_1 \\bar x_2)(1 - x_1 \\bar x_3)(1 - \\bar x_1 \\bar x_3)(1 - x_2 \\bar x_3)(1 - \\bar x_2 \\bar x_3)]$ vanishes when $x_3 = (\\bar x_2)^{-1}$ and $x_1 = (x_2)^{-1}$.",
+   "plain": "对任意域 K 中满足 x_2 ≠ 0 且 1 - x_2 ≠ 0 的元素 x_2 及 W(B_3) 中全部 48 个带符号置换 (σ, ε')，将 (σ, ε') 作用在 (1-x_1 \\bar x_2)(1-\\bar x_1 \\bar x_2)(1-x_1 \\bar x_3)(1-\\bar x_1 \\bar x_3)(1-x_2 \\bar x_3)(1-\\bar x_2 \\bar x_3) 上并在 x_1 = x_2^{-1}, x_3 = (1-x_2)^{-1} 处求值，结果恒为 0。已穷尽所有 48 种情形完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_24": {
+   "id": "A3004.claim_24",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsublemma 1.1.1.1",
+   "original": "Let $k \\geq 1$. The following partial recurrence holds in the subset of $\\overline{Land\\_Of\\_Magog_k}$ of points $(n; a_1, \\dots, a_k)$ for which $n > k$, and $n \\geq a_1 \\geq a_2 \\geq \\dots \\geq a_k \\geq 1$: $\\{\\prod_{i=1}^k (I - A_i^{-1})\\} B_k(n; a_1, \\dots, a_k) = B_k(n-1; a_1, \\dots, a_k)$. $B_k(n; a_1, \\dots, a_k)$ also satisfies the initial/boundary conditions in $(n; a_1, \\dots, a_k) \\in \\overline{Land\\_Of\\_Magog_k}$: $(B1_i)$ $B_k=0$ on $a_i - a_{i+1} = -1$; $(B1_k)$ $B_k=0$ on $a_k = 0$; $(B2)$ $B_k(n; n+1, a_2, \\dots, a_k) = 0$; $(B3)$ $B_k(k; a_1, \\dots, a_k) = B_{k-1}(k; a_1, \\dots, a_{k-1})\\delta(a_k, 1)$; and $(B4)$ $B_1(1; a_1) = \\delta(a_1, 1)$.",
+   "plain": "右边界为 a_1,...,a_k 的 n×k Magog 梯形计数函数 B_k（在扩充区域 \\overline{Land_Of_Magog_k} \\setminus Land_Of_Magog_k 上自然取 0）满足完整偏差分方程系统 MagogRecSystem：n>k 时 ∏_{i=1}^k (I - A_i^{-1}) B_k(n; a) = B_k(n-1; a)，以及边界/初值条件 (B1_i)、(B1_k)、(B2)、(B3)（k≥2）和 (B4)（B_1(1; a_1) = δ(a_1, 1)）。已从组合定义完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3004.claim_25": {
+   "id": "A3004.claim_25",
+   "form": "A3004",
+   "paper": "math/9407211",
+   "user": "lizaixi01",
+   "label": "Subsubsublemma 1.2.1.1",
+   "original": "Let $k \\geq 1$ and for any non-increasing vector of non-negative integers $a=(a_1,\\dots,a_k)$, define $P^{(a)}(A_1,\\dots,A_k) := \\prod_{\\{i \\mid a_i - a_{i+1} > 0\\}}(I - A_i^{-1})$ (with $a_{k+1}=0$). $\\tilde M_k$ satisfies the partial recurrence $P^{(a)}(A_1,\\dots,A_k)\\tilde M_k(n; a_1,\\dots,a_k) = \\tilde M_k(n-1; a_1, \\min(a_1-1,a_2), \\dots, \\min(a_{k-1}-1,a_k))$ whenever $n > k$ and $(n; a_1,\\dots,a_k) \\in Land\\_Of\\_Gog_k$, together with the initial/boundary conditions on $\\overline{Land\\_Of\\_Gog_k}$: $(M1_i)$ $\\tilde M_k = 0$ on $a_i = k-i$; $(M2)$ $\\tilde M_k(n; n+1, a_2, \\dots, a_k) = 0$; $(M3)$ $\\tilde M_k(k; k, a_2, \\dots, a_k) = \\tilde M_{k-1}(k; a_2, \\dots, a_k)$; and $(M4)$ $\\tilde M_1(1; 1) = 1$.",
+   "plain": "由 n×k Gog 梯形边界计数 M_k 经对角线求和定义的辅助计数函数 \\tilde M_k（在 \\overline{Land_Of_Gog_k} \\setminus Land_Of_Gog_k 上取 0）满足完整偏差分方程系统 GogRecSystem：n>k 且 (n; a) ∈ Land_Of_Gog_k 时 P^{(a)} \\tilde M_k(n; a) = \\tilde M_k(n-1; a_1, min(a_1-1, a_2), ..., min(a_{k-1}-1, a_k))，以及边界/初值条件 (M1_i)、(M2)、(M3)（k≥2）和 (M4)（\\tilde M_1(1; 1) = 1）。已从 Gog 梯形组合定义完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3004,
+    "at": "2026-12-13T07:23:26Z",
+    "module": "Audit.A3004",
+    "name": "prove_claim_25",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
