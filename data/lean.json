@@ -24276,6 +24276,323 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2789": {
+   "id": "A2789",
+   "paper": "1011.3699",
+   "user": "lizaixi01",
+   "issue": 2789,
+   "at": "2026-12-13T04:03:27Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem A",
+     "why": "Mathlib 缺少光滑簇渐近对数典范阈值 lct(a_bullet)、中心赋值空间 Val_X 及对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Conjecture B",
+     "why": "原文为猜想（非已证结论），且依赖 Mathlib 缺失的拟单项赋值与 lct(a_bullet) 定义。"
+    },
+    {
+     "label": "Conjecture C",
+     "why": "原文为猜想（非已证结论），且依赖 Mathlib 缺失的拟单项赋值与高阶跳跃数 lct^q 定义。"
+    },
+    {
+     "label": "Theorem D",
+     "why": "依赖 Mathlib 缺失的拟单项赋值、高阶跳跃数 lct^q(a_bullet) 及对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Lemma 1.2",
+     "why": "Mathlib 缺少优良正则概形、正则态射及相对微分层 Fitting 理想 Fitt_0(Omega_{Y/X}) 定义。"
+    },
+    {
+     "label": "Corollary 1.3",
+     "why": "Mathlib 缺少优良概形完备化基变换、局部正则参数系及层的 Fitting 理想定义。"
+    },
+    {
+     "label": "Corollary 1.4",
+     "why": "Mathlib 缺少优良正则概形与相对微分层 Fitting 理想 Fitt_0(Omega_{Y/X}) 定义。"
+    },
+    {
+     "label": "Lemma 1.5",
+     "why": "Mathlib 缺少优良正则概形双有理态射的相对典范除子与除子对数差异 A_Y(ord_{D'_j}) 定义。"
+    },
+    {
+     "label": "Lemma 1.7",
+     "why": "Mathlib 缺少理想的对数消解、相对典范除子 K_{Y/X}、乘子理想与 Arn^q 定义。"
+    },
+    {
+     "label": "Corollary 1.8",
+     "why": "Mathlib 缺少恰当双有理态射的相对典范除子 K_{X'/X}、乘子理想与 Arn^q 定义。"
+    },
+    {
+     "label": "Proposition 1.9",
+     "why": "Mathlib 缺少正则概形态射、乘子理想 J(a^t) 及 lct^q(a) 定义。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "Mathlib 缺少优良正则概形上的中心实赋值空间 Val_X^* 与凝聚理想层赋值理想体系。"
+    },
+    {
+     "label": "Proposition 2.5",
+     "why": "Mathlib 缺少渐近 Arnold 重数 Arn^q(a_bullet) 与相对典范除子 K_{X'/X} 定义。"
+    },
+    {
+     "label": "Proposition 2.8",
+     "why": "Mathlib 缺少次可加理想系的 Arn^q(b_bullet) 与除子赋值对数差异 A(ord_E) 定义。"
+    },
+    {
+     "label": "Lemma 2.10",
+     "why": "Mathlib 缺少受控增长次可加理想系（Definition 2.9）、Arn^q 与 A(ord_E) 定义。"
+    },
+    {
+     "label": "Corollary 2.11",
+     "why": "依赖 Mathlib 缺失的受控增长定义与渐近 Arnold 重数 Arn^q(b_bullet)。"
+    },
+    {
+     "label": "Proposition 2.12",
+     "why": "Mathlib 缺少渐近乘子理想系 J(a_bullet^t) 与 lct^q(a_bullet) 定义。"
+    },
+    {
+     "label": "Proposition 2.13",
+     "why": "Mathlib 缺少渐近乘子理想系、受控增长及除子阶 ord_E 定义。"
+    },
+    {
+     "label": "Proposition 2.14",
+     "why": "Mathlib 缺少渐近乘子理想系与渐近 Arnold 重数 Arn^q 定义。"
+    },
+    {
+     "label": "Lemma 2.15",
+     "why": "Mathlib 缺少乘子理想 J(a^lambda) 与 Arnold 重数 Arn^q 定义。"
+    },
+    {
+     "label": "Corollary 2.16",
+     "why": "Mathlib 缺少除子赋值、对数差异 A(ord_E) 与 Arn^q(a_bullet) 定义。"
+    },
+    {
+     "label": "Proposition 3.1",
+     "why": "Mathlib 缺少优良正则概形双有理模型上由局部代数坐标构造的拟单项赋值 val_alpha。"
+    },
+    {
+     "label": "Lemma 3.6",
+     "why": "Mathlib 缺少对数光滑对 (Y,D)、良适配对（good pair）及环面双有理修改定义。"
+    },
+    {
+     "label": "Proposition 3.7",
+     "why": "Mathlib 缺少对数光滑对与拟单项赋值（Abhyankar 赋值等价刻画）定义。"
+    },
+    {
+     "label": "Lemma 3.10",
+     "why": "Mathlib 缺少优良正则概形完备化下的 Val_X 与拟单项赋值定义。"
+    },
+    {
+     "label": "Lemma 3.11",
+     "why": "结论含拟单项赋值在代数域扩张下的不变性，依赖 Mathlib 缺失的拟单项赋值定义。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "Mathlib 缺少优良正则概形赋值空间 Val_X 及其上的凝聚理想层拓扑定义。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "Mathlib 缺少概形上的赋值中心与 Val_X 上偏序关系的定义。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "Mathlib 缺少对数光滑对的拟单项赋值锥 QM_eta(Y,D) 与 Val_X 拓扑定义。"
+    },
+    {
+     "label": "Lemma 4.6",
+     "why": "Mathlib 缺少对数光滑对间的收缩映射 r_{Y,D} 与 QM 整线性结构定义。"
+    },
+    {
+     "label": "Lemma 4.7",
+     "why": "Mathlib 缺少对数光滑对、收缩映射 r_{Y,D} 与 Val_X 定义。"
+    },
+    {
+     "label": "Corollary 4.8",
+     "why": "Mathlib 缺少对数消解、Val_X 偏序及收缩映射 r_{Y,D} 定义。"
+    },
+    {
+     "label": "Theorem 4.9",
+     "why": "Mathlib 缺少对数光滑对偏序集、单形锥复形 QM(Y,D) 与 Val_X 拓扑定义。"
+    },
+    {
+     "label": "Corollary 4.10",
+     "why": "Mathlib 缺少对数光滑对、收缩映射与 Val_X 拓扑定义。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "Mathlib 缺少拟单项赋值的对数差异延拓 A_X(v) 与相对典范除子定义。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "Mathlib 缺少对数光滑对收缩映射 r_{Y,D}、QM 与对数差异 A 定义。"
+    },
+    {
+     "label": "Corollary 5.4",
+     "why": "Mathlib 缺少收缩映射 r_{Y,D} 与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Lemma 5.7",
+     "why": "Mathlib 缺少 Val_X 拓扑与一般赋值对数差异函数 A(v) 定义。"
+    },
+    {
+     "label": "Corollary 5.8",
+     "why": "Mathlib 缺少对数光滑对与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Proposition 5.9",
+     "why": "Mathlib 缺少 Val_X 拓扑与对数差异有界子空间 V_M 定义。"
+    },
+    {
+     "label": "Proposition 5.10",
+     "why": "Mathlib 缺少 Val_X 偏序、中心阶赋值 ord_xi 与对数差异 A(v)（Izumi 不等式）。"
+    },
+    {
+     "label": "Corollary 5.11",
+     "why": "Mathlib 缺少 Val_X、局部环完备化赋值延拓与对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Proposition 5.13",
+     "why": "Mathlib 缺少正则态射与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Lemma 6.1",
+     "why": "Mathlib 缺少 Val_X 拓扑与概形上凝聚理想层分次/次可加序列定义。"
+    },
+    {
+     "label": "Proposition 6.2",
+     "why": "Mathlib 缺少渐近乘子理想系与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Corollary 6.4",
+     "why": "Mathlib 缺少 Val_X 拓扑与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Proposition 6.5",
+     "why": "Mathlib 缺少受控增长次可加理想系与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Corollary 6.6",
+     "why": "Mathlib 缺少 Val_X 拓扑、QM(Y,D) 与对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Lemma 6.7",
+     "why": "Mathlib 缺少 Arn^q(a)、对数消解、QM(Y,D) 与对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Corollary 6.8",
+     "why": "Mathlib 缺少次可加理想系 Arn^q(b_bullet) 与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Corollary 6.9",
+     "why": "Mathlib 缺少分次理想序列 Arn^q(a_bullet) 与一般赋值对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Corollary 6.10",
+     "why": "Mathlib 缺少 Arn^q(a_bullet)、除子赋值与对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Theorem 7.3",
+     "why": "主定理：依赖 Mathlib 缺失的渐近乘子理想、Arn^q(a_bullet)、Val_X 与 A(v) 定义。"
+    },
+    {
+     "label": "Conjecture 7.4",
+     "why": "原文为猜想（非已证结论），且依赖 Mathlib 缺失的拟单项赋值与 Arn^q 定义。"
+    },
+    {
+     "label": "Conjecture 7.5",
+     "why": "原文为猜想（非已证结论），且依赖 Mathlib 缺失的拟单项赋值与 Arn^q 定义。"
+    },
+    {
+     "label": "Theorem 7.6",
+     "why": "主定理：依赖 Mathlib 缺失的拟单项赋值、Arn^q 与 A(v) 定义。"
+    },
+    {
+     "label": "Theorem 7.7",
+     "why": "将 Conjecture 7.4 约化到赋值理想序列，依赖 Mathlib 缺失的拟单项赋值与 Arn^q。"
+    },
+    {
+     "label": "Theorem 7.8",
+     "why": "刻画计算 Arn^q > 0 的赋值，依赖 Mathlib 缺失的 Arn^q、Val_X 偏序与 A(v)。"
+    },
+    {
+     "label": "Corollary 7.9",
+     "why": "依赖 Mathlib 缺失的 Arn^q(a_bullet) 与计算赋值定义。"
+    },
+    {
+     "label": "Proposition 7.10",
+     "why": "依赖 Mathlib 缺失的 Arn^q(a_bullet) 与概形赋值理想序列定义。"
+    },
+    {
+     "label": "Lemma 7.11",
+     "why": "依赖 Mathlib 缺失的 Arn^q、相对典范除子与 Val_X（且原文 iff 两侧有重复印错）。"
+    },
+    {
+     "label": "Proposition 7.12",
+     "why": "依赖 Mathlib 缺失的渐近乘子理想、Arn^q 与完备化基变换定义。"
+    },
+    {
+     "label": "Proposition 7.13",
+     "why": "依赖 Mathlib 缺失的 Arn^q、一般赋值对数差异 A(v) 与 Val_X 定义。"
+    },
+    {
+     "label": "Proposition 7.14",
+     "why": "依赖 Mathlib 缺失的渐近乘子理想、lct^q(a_bullet) 与 Val_X 定义。"
+    },
+    {
+     "label": "Proposition 7.15",
+     "why": "依赖 Mathlib 缺失的 Arn^q(a_bullet) 与 Val_X 定义。"
+    },
+    {
+     "label": "Proposition 8.1",
+     "why": "依赖 Mathlib 缺失的 Arn^q(a_bullet) 及一般赋值对数差异 A(v)（用于任意非单项赋值）。"
+    },
+    {
+     "label": "Proposition 8.4",
+     "why": "Howald 公式：依赖 Mathlib 缺失的渐近乘子理想 J(a_bullet^lambda) 与 Arn^{(x^u)} 定义。"
+    },
+    {
+     "label": "Example 8.5 (Arn and computing valuations)",
+     "why": "除赋值公式（claim_4）外的其余断言依赖 Mathlib 缺失的 Arn^{O_X} 定义（且原文 alpha 有记号冲突）。"
+    },
+    {
+     "label": "Lemma 9.1",
+     "why": "Mathlib 缺少 A^2 原点爆破、例外除子与爆破点处局部代数坐标定义。"
+    },
+    {
+     "label": "Lemma 9.2",
+     "why": "Mathlib 缺少代数曲面爆破、有效除子严格变换与相交数理论。"
+    },
+    {
+     "label": "Lemma 9.3",
+     "why": "Mathlib 缺少曲面迭代爆破诱导赋值列、Val_X 拓扑与对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Lemma 9.4",
+     "why": "Mathlib 缺少曲面迭代爆破、严格变换与对数差异 A(v) 定义。"
+    },
+    {
+     "label": "Theorem A.1",
+     "why": "附录限制定理：Mathlib 缺少优良正则概形与乘子理想定义。"
+    },
+    {
+     "label": "Theorem A.2",
+     "why": "附录次可加定理：Mathlib 缺少优良正则概形与乘子理想定义。"
+    },
+    {
+     "label": "Lemma A.3",
+     "why": "Mathlib 缺少形式幂级数环谱上的乘子理想 J(a^{t-}) 定义。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -107667,6 +107984,146 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2789.claim_1": {
+   "id": "A2789.claim_1",
+   "form": "A2789",
+   "paper": "1011.3699",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "Let $(\\alpha_m)_{m\\geq 1}$ be a sequence of elements in $\\RR_{\\geq 0}\\cup\\{\\infty\\}$, that satisfies $\\alpha_{p+q}\\leq\\alpha_p+\\alpha_q$ for all $p$ and $q$. If the set $S:=\\{m\\mid \\alpha_m<\\infty\\}$ is nonempty, then $S$ is a subsemigroup of $\\ZZ_{>0}$, and $\\lim_{m\\to\\infty, m\\in S}\\frac{\\alpha_m}{m}=\\inf_{m\\geq1}\\frac{\\alpha_m}{m}$.",
+   "plain": "对取值于 $[0,\\infty]$ 的次可加序列 $(\\alpha_m)_{m\\ge 1}$，若 $S=\\{m\\ge 1\\mid \\alpha_m<\\infty\\}$ 非空，则 $S$ 为 $\\ZZ_{>0}$ 的加法子半群，且沿 $m\\in S, m\\to\\infty$ 有 $\\alpha_m/m\\to\\inf_{m\\ge 1}\\alpha_m/m$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2789,
+    "at": "2026-12-13T04:03:27Z",
+    "module": "Audit.A2789",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2789.claim_2": {
+   "id": "A2789.claim_2",
+   "form": "A2789",
+   "paper": "1011.3699",
+   "user": "lizaixi01",
+   "label": "Lemma 2.6",
+   "original": "If $\\phi\\colon\\RR_{>0}\\to \\RR_{\\geq 0}$ is an increasing function such that $\\phi(mt)\\geq m\\phi(t)$ for every $t\\in\\RR_{>0}$ and $m\\in\\ZZ_{>0}$, then $\\lim_{t\\to\\infty}\\frac{\\phi(t)}{t}$ exists in $\\RR_{\\geq0}\\cup\\{\\infty\\}$, and equals $\\sup_{t>0}\\frac{\\phi(t)}{t}$.",
+   "plain": "若 $\\phi:\\RR_{>0}\\to\\RR_{\\ge 0}$ 单调不减（按 2.2 节用法为非严格递增）且对所有 $t>0$ 与正整数 $m\\ge 1$ 有 $\\phi(mt)\\ge m\\phi(t)$，则 $\\lim_{t\\to\\infty}\\phi(t)/t$ 在 $[0,\\infty]$ 中存在且等于 $\\sup_{t>0}\\phi(t)/t$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2789,
+    "at": "2026-12-13T04:03:27Z",
+    "module": "Audit.A2789",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2789.claim_3": {
+   "id": "A2789.claim_3",
+   "form": "A2789",
+   "paper": "1011.3699",
+   "user": "lizaixi01",
+   "label": "Lemma 8.3",
+   "original": "If $\\fra_{\\bullet}$ is a sequence of monomial ideals on ${\\mathbf A}_k^n$, then $\\val_\\alpha(\\fra_{\\bullet})=\\inf\\{\\langle u,\\alpha\\rangle\\mid u\\in P(\\fra_{\\bullet})\\}$ for $\\alpha\\in\\RR_{\\geq 0}^n$. Conversely, we have $P(\\fra_\\bullet)=\\{u\\in\\RR_{\\ge0}^n\\mid \\langle u,\\alpha\\rangle \\ge \\val_\\alpha(\\fra_\\bullet)\\ \\text{for all}\\ \\alpha\\in\\RR_{\\ge0}^n\\}$.",
+   "plain": "按第 8 节全局约定，$k$ 为特征零域，$\\fra_\\bullet$ 为 $k[x_1,\\dots,x_n]$ 上非零分次单项理想序列，其牛顿凸体为 $P(\\fra_\\bullet)=\\overline{\\bigcup_{m\\ge 1}\\frac{1}{m}P(\\fra_m)}$。则对一切 $\\alpha\\in\\RR_{\\ge 0}^n$ 有 $\\val_\\alpha(\\fra_\\bullet)=\\inf_{u\\in P(\\fra_\\bullet)}\\langle u,\\alpha\\rangle$，且 $P(\\fra_\\bullet)=\\{u\\in\\RR_{\\ge 0}^n\\mid \\forall \\alpha\\in\\RR_{\\ge 0}^n,\\ \\langle u,\\alpha\\rangle\\ge \\val_\\alpha(\\fra_\\bullet)\\}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2789,
+    "at": "2026-12-13T04:03:27Z",
+    "module": "Audit.A2789",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2789.claim_4": {
+   "id": "A2789.claim_4",
+   "form": "A2789",
+   "paper": "1011.3699",
+   "user": "lizaixi01",
+   "label": "Example 8.5 (valuation formula)",
+   "original": "If we put $P=\\{(x,y)\\in\\RR_{\\geq 0}^2\\mid (x+1)y\\geq 1\\}$, we get a graded sequence of ideals $\\fra_{\\bullet}$ [...]. Furthermore, if $\\alpha=\\val_{(a,b)}$, then $\\alpha(\\fra_{\\bullet})=2\\sqrt{ab}-a$.",
+   "plain": "按印刷版形式化 Example 8.5（\\label{rem_divisorial}）的赋值公式：取 $P=\\{(x,y)\\in\\RR_{\\ge 0}^2\\mid (x+1)y\\ge 1\\}$，由 Remark 8.2 得满足 $P(\\fra_\\bullet)=P$ 的分次单项理想序列 $\\fra_\\bullet$，原文断言对单项赋值 $\\alpha=\\val_{(a,b)}$（$(a,b)\\in\\RR_{\\ge 0}^2$）有 $\\alpha(\\fra_\\bullet)=2\\sqrt{ab}-a$。印刷版不成立：该公式仅在 $a\\le b$ 时成立，而当 $a>b$ 时下确界在边界 $(0,1)$ 处取到值 $b$（如取 $(a,b)=(9,1)$ 时 $2\\sqrt{ab}-a=-3<0\\le \\val_{(9,1)}(\\fra_\\bullet)$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2789,
+    "at": "2026-12-13T04:03:27Z",
+    "module": "Audit.A2789",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2789.claim_5": {
+   "id": "A2789.claim_5",
+   "form": "A2789",
+   "paper": "1011.3699",
+   "user": "lizaixi01",
+   "label": "Lemma A.5",
+   "original": "Let $(R,\\frm)$ be a complete local Noetherian ring, and $(I_N)_{N\\geq 1}$ and $(J_N)_{N\\geq 1}$ be sequences of ideals in $R$ with $I_{N+1}\\subseteq I_N$ and $J_{N+1}\\subseteq J_N$ for all $N$. Write $I=\\bigcap_{N\\geq 1}I_N$ and $J=\\bigcap_{N\\geq 1}J_N$. (i) We have $IJ=\\bigcap_{N\\geq 1}I_NJ_N$. (ii) For every ideal $I'$ in $R$, we have $\\bigcap_{N\\geq 1}(I'+I_N)=I'+I$.",
+   "plain": "设 $(R,\\frm)$ 为关于极大理想完备的局部诺特交换环，$(I_N)_{N\\ge 1},(J_N)_{N\\ge 1}$ 为递减理想列，$I=\\bigcap_{N\\ge 1}I_N$，$J=\\bigcap_{N\\ge 1}J_N$。则 (i) $IJ=\\bigcap_{N\\ge 1}I_NJ_N$；(ii) 对任意理想 $I'$ 有 $\\bigcap_{N\\ge 1}(I'+I_N)=I'+I$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2789,
+    "at": "2026-12-13T04:03:27Z",
+    "module": "Audit.A2789",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }

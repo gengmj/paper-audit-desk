@@ -2450,19 +2450,6 @@
    }
   ]
  },
- "1011.3699": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:13:22Z",
-  "issue": 2635,
-  "version": "v3",
-  "lead_for": [
-   {
-    "label": "Example (rem_divisorial)",
-    "severity": "轻微"
-   }
-  ]
- },
  "1008.1946": {
   "user": "lizaixi01",
   "status": "claimed",
@@ -4619,5 +4606,12 @@
     "severity": "笔误"
    }
   ]
+ },
+ "1008.4431": {
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-13T04:04:03Z",
+  "issue": 2791,
+  "version": "v1"
  }
 }
