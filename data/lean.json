@@ -33480,6 +33480,57 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A2989": {
+   "id": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "issue": 2989,
+   "at": "2026-12-13T07:02:11Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1",
+     "why": "这是引言中转述的 Saks–Winkler 猜想（π(P) 存在且等于 e(P)），本文既没有证明也没有证伪，只作为背景动机；按印刷版它也不是本文已建立的结论，无法给出证明或反例。"
+    },
+    {
+     "label": "Theorem 1.2 (Methuku–Pálvölgyi)",
+     "why": "这是引用 [methukupav] 的他人定理（|f| ≤ c(P)C(n,⌊n/2⌋)），本文只声明「Theorem 1.3 可推出它」而没有展开该推导；它不是本文证明的结论，本文也没给出可照搬的证明细节，故无法形式化。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "why": "这是转引自 Janson–Łuczak–Ruciński《Random graphs》Theorem 2.10 的超几何分布 Hoeffding 型尾界 P(Z ≥ E(Z)+t) ≤ exp(-2t²/m)，本文未给证明；Mathlib 没有超几何分布（从 [n] 中均匀取 m-子集诱导的分布）及其尾界，无法形式化。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "印刷版陈述类型不成立：`|s| ≥ (1-η(ε,h)){n choose r}` 里的 η 是引理 5.2 给出的二元函数 η(ε,r)（第二参数是自然数），这里却代入了实数 h = h(ε,r)；而且 η(ε,·) 的第二参数只能是 ℕ。按印刷版无法写成 Lean 命题，改写成 η(ε,r) 就不是印刷版原文了。"
+    },
+    {
+     "label": "Lemma 6.1",
+     "why": "印刷版陈述类型不成立：假设 `s_i is (ε_{2m+2-d},[n]^{(r_i)})-fat`，但 (ε,S)-fat 的定义要求第一个参数 X ⊆ [n] 并对 X 的 r-子集计数；这里第一个参数是 s_i ⊆ [n]^{(r_i)}，其元素是 r_i-子集，s_i^{(r_i)} 无定义。按印刷版无法写成 Lean 命题。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "印刷版陈述不自洽：条件 3 写了 `b_i = b_{i+1}+1`（下标越界，且与条件 2「b_i 每次只可能加 1」矛盾），条件 1 写 `B_i ⊆ F ⊆ A_i for all F ∈ f`（按字面要求所有 F ∈ f 都落在区间 [B_i,A_i] 内，原文应为 F ∈ f_i）。按印刷版无法写成自洽的 Lean 命题。"
+    },
+    {
+     "label": "Claim 6.3",
+     "why": "这是主定理证明内部的一步，引用了证明过程中临时构造的集合 V = ∪_{k}V_k、W = ∪_k W_k、双射 ψ 以及序列 (f_i),(A_i),(B_i),(s_i)；脱离上下文不是独立命题，无法单独写成 Lean 命题。"
+    },
+    {
+     "label": "Claim 6.4",
+     "why": "同 Claim 6.3：主定理证明内部的对称情形，引用了临时构造的 V'、W'、ψ' 与前面的序列，脱离上下文不是独立命题。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -154366,6 +154417,186 @@
      "harness_confidence": "high"
     }
    }
+  },
+  "A2989.claim_1": {
+   "id": "A2989.claim_1",
+   "form": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.1",
+   "original": "Let $P$ be a partially ordered set. Then $P$ is an induced subposet of $Q_{|P|}^+$.",
+   "plain": "P 是有限偏序集（Lean 中取 P : Type，带 PartialOrder、Fintype、DecidableEq）。结论：存在单射 φ : P → 𝒫(P)，使得对任意 x,y ∈ P，φ(x) ⊆ φ(y) 当且仅当 x ≤ y。这里 Q^+_{|P|} 的底集取成 P 本身（恰有 |P| 个元素），元素是 P 的子集、按包含排序，所以这正是「P 与 Q^+_{|P|} 的某个诱导子偏序集同构」。证明取 ψ(x) = {z ∈ P : z ≤ x}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2989,
+    "at": "2026-12-13T07:02:11Z",
+    "module": "Audit.A2989",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2989.claim_2": {
+   "id": "A2989.claim_2",
+   "form": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "label": "Observation 3.1",
+   "original": "Let $A\\subseteq [n]$ and let $X\\in A^{(r)}$ be an $r$-pivot of $A$ with witness $B$. Then for any $F\\subseteq A$, $F\\subseteq B$ if and only if $F\\cap X = \\emptyset$. Likewise, if $Y\\in ([n]\\backslash A)^{(r)}$ is an $r$-anti-pivot of $A$ with witness $B$, then for any $F\\supseteq A$, $B\\subseteq F$ if and only if $Y\\subseteq F$.",
+   "plain": "照第 3 节的定义编码：「B 是 X 为 A 的 r-pivot 的见证」= X.card = r、X ⊆ A、B ∈ f，且存在 Y 满足 Y.card = r、Y ∩ A = ∅、B = (A\\X) ∪ Y；「B 是 Y 为 A 的 r-anti-pivot 的见证」= Y.card = r、Y ∩ A = ∅、B ∈ f，且存在 X 满足 X.card = r、X ⊆ A、B = (A\\X) ∪ Y。第一条：对任意 F ⊆ A，F ⊆ B ↔ F ∩ X = ∅（Lean 写成 Disjoint F X）。第二条：对任意 F ⊇ A，B ⊆ F ↔ Y ⊆ F。r = 0 时原文把 ∅ 视为任何 A ∈ f 的 0-pivot，与这里的编码一致（X = Y = ∅，B = A）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2989,
+    "at": "2026-12-13T07:02:11Z",
+    "module": "Audit.A2989",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2989.claim_3": {
+   "id": "A2989.claim_3",
+   "form": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.2",
+   "original": "Let $m\\in \\N$. There exists $\\epsilon >0$ such that for all $n\\geq 2m$, every $U\\in \\U(n,m,\\epsilon)$ contains an induced copy of $Q_m^+$, and every $D\\in \\D(n,m,\\epsilon)$ contains an induced copy of $Q_m^-$.",
+   "plain": "按第 2 节的定义：𝒰(n,m,ε) 的元素是 𝒰(n,m) 的诱导子偏序集，即一族 U ⊆ [n]^{(≤m)}，且每一层 i ≤ m 满足 |U ∩ [n]^{(i)}| ≥ (1-ε)C(n,i)（同样读法用于 𝒟）。「U 含 Q_m^+ 的诱导拷贝」写成：存在单射 φ : 𝒫([m]) → [n]^{(≤m)}，使 φ(a) ∈ U 且对任意 a,b 有 φ(a) ⊆ φ(b) ↔ a ⊆ b；Q_m^- 则把右边的包含反向（φ(a) ⊆ φ(b) ↔ b ⊆ a）。原文只说「存在 ε > 0」，Lean 里取 ε = 1/(2m+2)^{m+1}：它对 m = 0 也满足 ε·2^m < 1，而原文证明里取的 1/(2m)^{m+1} 在 m = 0 时等于 1、不足以让删除论证成立（但结论对 m = 0 仍真）。这是「存在某个 ε」的取法差异，不改变命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2989,
+    "at": "2026-12-13T07:02:11Z",
+    "module": "Audit.A2989",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2989.claim_4": {
+   "id": "A2989.claim_4",
+   "form": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "label": "Lemma 4.1",
+   "original": "There exist $A, B \\in \\f$ such that $l_{\\emptyset,A}(\\f)\\geq l(\\f)$ and $l_{B,[n]}(\\f)\\geq l(\\f)$.",
+   "plain": "照原文的证明（随机极大链 + 条件期望）只能对非空族成立：若 f = ∅ 则 l(f) = 0 而「存在 A ∈ f」不成立，所以原文隐含 f 非空。这里按作者本意（也是原文证明实际建立的）陈述为 f.Nonempty → 存在 A ∈ f 与 B ∈ f 使 l_{∅,A}(f) ≥ l(f) 且 l_{B,[n]}(f) ≥ l(f)，其中 l_{∅,A}(f) = Σ_{F∈f, F⊆A} 1/C(|A|,|F|)、l_{B,[n]}(f) = Σ_{F∈f, F⊇B} 1/C(n-|B|,|F|-|B|)；Lubell 质量与这些条件质量都取实数值。印刷版没有写 f ≠ ∅，按印刷版是全称命题且为假（n=0, f=∅ 即反例）。证明照原文的极大链论证形式化：任意排列 σ 的前 k 个值之集 pref σ k 满足 #{σ : pref σ k = F} = k!(n-k)!；按「链上最大 f-元素 A」把纤维分拆，得 n!·l(f) = Σ_A N_A·l_{∅,A}(f)（N_A = 最大元为 A 的排列数），且 Σ_A N_A ≤ n!，故某个 A 的 centred mass 不小于 l(f)；第二半对补集族用对称性得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2989,
+    "at": "2026-12-13T07:02:11Z",
+    "module": "Audit.A2989",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2989.claim_5": {
+   "id": "A2989.claim_5",
+   "form": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "label": "Lemma 3.2",
+   "original": "Let $r,n\\in \\N$, let $\\gamma \\in (0,1]$. Let $\\f \\subseteq \\p[n]$ be a family not containing any $(\\gamma, r)$-flexible set and not containing any set of size more than $n/2$. Then $l(\\f)\\leq f(\\gamma,r)$, where $f(\\gamma,r) = r + 2r^2\\gamma^{-1}$.",
+   "plain": "(γ,r)-flexible 按第 3 节：存在 A ∈ f，使 A 的 r-pivot 个数至少 (1-γ)C(|A|,r)；「不含任何 (γ,r)-flexible 集合」即其否定。γ 按原文取实数，0 < γ ≤ 1。「不含大小超过 n/2 的集合」写成 ∀ A ∈ f, A.card ≤ n/2（n/2 取自然数除法，即 |A| ≤ ⌊n/2⌋，与「size more than n/2」的实数读法一致）。结论 l(f) ≤ r + 2r²/γ，两边都取实数值。r-pivot 的编码同 claim_2。证明照原文第 3 节的二部图双重计数全部做完；r = 0 时验证假设迫使 f = ∅，结论 0 ≤ 0 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2989,
+    "at": "2026-12-13T07:02:11Z",
+    "module": "Audit.A2989",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2989.claim_6": {
+   "id": "A2989.claim_6",
+   "form": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "label": "Theorem 1.3",
+   "original": "For every poset $P$ there exists $c(P)$ such that if $\\f\\subseteq \\p[n]$ for some $n\\in \\N$ and $\\f$ does not contain $P$ as an induced subposet, then $l(\\f)\\leq c(P)$.",
+   "plain": "「f 不含 P 作为诱导子偏序集」写成：不存在单射 φ : P → 𝒫([n])，使 φ(x) ∈ f 且对任意 x,y ∈ P 有 φ(x) ⊆ φ(y) ↔ x ≤ y（即 f 不强含 P）。结论：对每个有限偏序集 P 存在只依赖 P 的实常数 c，使任何这样的 f 满足 l(f) ≤ c。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证不出也找不到反例：这是全文主定理，原文证明需要第 2–6 节的整套机器（引理 2.2 的 ε、引理 3.2 的 f(γ,r)、引理 5.2/5.3 的常数迭代、引理 6.1 的一步迭代与引理 6.2 的 2m+1 步序列构造，最后用 Claim 6.3/6.4 抽出 D(|X|,m,ε) 或 U(|X|,m,ε) 的诱导拷贝）。其中引理 5.2 依赖超几何分布的 Hoeffding 型尾界（Mathlib 没有），引理 6.1/6.2 的印刷版陈述本身还有类型/下标错误。反例试过：P 为空偏序集（此时 f 一定强含 P，前提恒假）、P 为单点、P 为链，均不构成反例。"
+  },
+  "A2989.claim_7": {
+   "id": "A2989.claim_7",
+   "form": "A2989",
+   "paper": "1506.07056",
+   "user": "ZJYUESTC",
+   "label": "Lemma 5.2",
+   "original": "Let $\\epsilon\\in (0,1]$. Let $r\\in \\N$. There exists $c(\\epsilon,r)>0$, $\\eta(\\epsilon,r)>0$ and $m_0(\\epsilon,r)$ such that, for each $n\\geq m\\geq m_0(\\epsilon,r)$, if $\\T\\subseteq [n]^{(r)}$ satisfies $|\\T|\\leq \\eta(\\epsilon,r){n\\choose r}$ then $$\\pr\\left(|X^{(r)}\\cap \\T|> \\epsilon{m\\choose r}\\right)\\leq \\exp(-c(\\epsilon,r)m),$$ where $X$ is chosen uniformly at random in $[n]^{(m)}$.",
+   "plain": "把「X 在 [n]^{(m)} 中均匀随机」写成计数形式：不等号两边乘上 C(n,m)，即 #{X ∈ [n]^{(m)} : |X^{(r)} ∩ T| > εC(m,r)} ≤ exp(-c m)·C(n,m)，在实数里陈述；T ⊆ [n]^{(r)} 写成 ∀ S ∈ T, S.card = r，|T| ≤ ηC(n,r) 写成实数不等式。c, η 是正实数、m₀ 是自然数，都只依赖 (ε,r)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证不出：这条是超几何分布（从 [n] 均匀取 m-子集诱导的分布）的 Hoeffding 型尾界，原文自己没证、直接引用 Janson–Łuczak–Ruciński《Random graphs》Theorem 2.10（即引理 5.1）。Mathlib 没有超几何分布、也没有无放回抽样的集中不等式；要证它需要先形式化引理 5.1（用 Hoeffding 引理或超几何分布的 mgf 界），再对 r 做原文的归纳（V₁/V₂ 分解 + union bound），本轮时间不够。反例方向：ε 接近 0 或 η 很小时右边指数衰减、左边可任意小，试过 ε=1、r=0、m=m₀ 等边界都没有反例。"
   }
  }
 }
