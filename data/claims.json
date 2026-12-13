@@ -3032,14 +3032,12 @@
   ]
  },
  "1512.08942": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T08:42:21Z",
-  "leads": [
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-13T01:13:06Z",
+  "issue": 2722,
+  "version": "v3",
+  "lead_for": [
    {
     "label": "Example 4.10",
     "severity": "笔误"

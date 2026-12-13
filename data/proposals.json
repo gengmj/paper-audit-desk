@@ -180,7 +180,7 @@
   "issue": 2718,
   "at": "2026-12-13T00:55:57Z",
   "status": "pending",
-  "tries": 1,
+  "tries": 2,
   "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
  }
 ]
