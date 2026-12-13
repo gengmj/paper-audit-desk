@@ -154044,7 +154044,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T06:51:44Z"
+   "notified": "2026-12-13T06:51:44Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3028,
+    "at": "2026-12-13T07:24:14Z",
+    "status": "open"
+   }
   },
   "A2953.claim_1": {
    "id": "A2953.claim_1",
