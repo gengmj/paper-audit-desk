@@ -24977,6 +24977,139 @@
     "tries": 0,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2798": {
+   "id": "A2798",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "issue": 2798,
+   "at": "2026-12-13T04:25:36Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "Boros-Furedi 定理（$\\ge (2/9-o(1))\\binom{n}{3}$ 个闭三角形共点）：论文第 2 节证明依赖未在 Mathlib 中形式化的集值 Brouwer 不动点定理（Lemma 2.3）与基本群 $\\pi_1(S^1)=\\mathbb{Z}$ 理论。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "Pach 选择定理（引用外部文献 [Pa]，正文无证明）：涉及高维彩色 Tverberg/Pach 几何选择常量 $c'_d$，Mathlib 尚无高维组合几何选择定理库。"
+    },
+    {
+     "label": "Theorem 1.3",
+     "why": "2 维有界度 $2/9-\\varepsilon$ 重叠 $3$-一致超图主定理：证明依赖外部 Ceder 六分线引理（Lemma 3.2）及负相关随机变量 Chernoff 界（Lemma 3.1）或无限族无四圈 Ramanujan 图存在性，均超出 Mathlib 现有库。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "高维有界度高重叠 $(d+1)$-一致超图主定理：证明依赖未证的 Pach 定理（Theorem 1.2）以及 Lemma 3.1 或高维 Ramanujan 扩张图族存在性。"
+    },
+    {
+     "label": "Theorem 1.5",
+     "why": "基于 $PGL_r(\\mathbb{F}_{p^m})$ 凯莱团超图的显式高重叠构造：依赖 [LSV05-exp] 的 Ramanujan 复形构造、$PGL_r(F)$ 的 Bruhat-Tits 建筑及 Hee Oh 定量 Kazhdan 性质 (T)，Mathlib 无相应建筑与表示论库。"
+    },
+    {
+     "label": "Theorem 1.6",
+     "why": "有界度超图重叠数上界 $c(H) \\le c(d)+\\varepsilon$：由 Theorem 9.1 推出，需超图随机双射 Doob 鞅 Azuma 不等式（Lemma 9.2）及极值重叠数极限 $c(d)$ 理论，且依赖有误的 Lemma 9.3。"
+    },
+    {
+     "label": "Theorem 1.7",
+     "why": "有界度正则超图达到 $c(H) \\ge c(d)-\\varepsilon$：第 8 节证明依赖 Corollary 1.9（进而依赖火腿三明治定理）以及正文中未加证明的随机 $r$-正则 $(d+1)$-一致超图均匀分布性结论（第 930 行）。"
+    },
+    {
+     "label": "Theorem 1.8",
+     "why": "关于 $\\mathbb{R}^d$ 有限 Borel 测度的几何齐次划分定理：证明依赖无穷超图 Szemeredi 正则定理（Theorem 6.1，需 Sierpinski 非原子测度定理）与火腿三明治定理（Lemma 7.3，需 Borsuk-Ulam 定理），Mathlib 均缺失。"
+    },
+    {
+     "label": "Corollary 1.9",
+     "why": "Theorem 1.8 的离散等分推论：正文未单独给证明，依赖 Theorem 1.8 及其背后的非原子测度正则引理与 Borsuk-Ulam 拓扑工具。"
+    },
+    {
+     "label": "Proposition 2.1",
+     "why": "平面点集无暴露射线中心存在性命题：证明通过反证法依赖 Claim 2.2 与集值 Brouwer 不动点引理 Lemma 2.3（使用圆周基本群 $\\pi_1(S^1)=\\mathbb{Z}$），Mathlib 缺失相应代数拓扑库。"
+    },
+    {
+     "label": "Claim 2.2",
+     "why": "第 2 节反证法内部关于子集 $I \\subseteq D \\times S^1$ 的局部性质声明（依赖反证假设“每点均有暴露射线”及平面射线角区域几何构造），非独立全局命题且属拓扑证明中间步骤。"
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "圆盘 $D \\times S^1$ 上的集值 Brouwer 不动点引理：证明依赖纤维化空间与基本群同构 $\\pi_1(S^1)=\\mathbb{Z}$、$\\pi_1(J)=0$ 及同伦不变性，Mathlib 尚无圆周基本群与 Brouwer 不动点定理。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "随机等划分存在性引理：依赖负相关随机变量的 Chernoff 集中不等式（Mathlib 尚无负相关性与随机划分集中不等式库），且按第 210 行约定略去了 $b=\\delta^{-3}, r, t$ 的取整符号。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "Ceder 三线共点六等分引理（外部引用 [Ce]，正文无证明）：需要平面射影/拓扑三线共点连续划分定理，Mathlib 尚无该平面组合几何定理。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "关于非阿基米德局部域 $F$ 上 $PGL_r(F)$ 建筑有限商 $X=\\Gamma\\backslash G/K$ 面集 $X_I$ 的比例下界：Mathlib 缺失局部域 Bruhat-Tits 建筑、面型分解 $X_I$ 与 Hecke 算子谱理论。"
+    },
+    {
+     "label": "Lemma 5.2",
+     "why": "建筑商 $X_I$ 上平均算子 $T: \\ell^2(X_{\\{i\\}}) \\to \\ell^2(X_{I'})$ 的一步混合引理：依赖 Hee Oh 的定量 Kazhdan 性质 (T)（[hee-oh] Theorem 1.1）、$PGL_r(F)$ 酉表示论及有限域 Grassmann 计数，Mathlib 均无。"
+    },
+    {
+     "label": "Corollary 5.3",
+     "why": "建筑商 $|I|$-一致超图 $\\mathcal{X}_I$ 的重叠数正下界推论：依赖 Proposition 5.1 以及外部文献 [Pa] 的彩色 Pach 定理强化版。"
+    },
+    {
+     "label": "Lemma 5.4",
+     "why": "任意非阿基米德局部域上 $G_0 \\subset PGL_r(F)$ 中满足条件 (C) 的余紧格存在性引理：依赖 Borel-Harder 算术子群存在定理、函数域除环与数域酉群理论，Mathlib 均缺失。"
+    },
+    {
+     "label": "Theorem 6.1",
+     "why": "带非原子测度的无穷 $h$-一致超图 Szemeredi 正则定理：依赖 Sierpinski 非原子测度介值定理（Mathlib 的 MeasureTheory.NoAtoms 尚无该定理）及 Lemma 6.2–Corollary 6.6。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "非原子测度超图 $h$-等分稠密子超图引理：证明依赖 Sierpinski 非原子测度等分定理（Mathlib 尚无）及对 $t$ 份均分随机分组的概率期望论证。"
+    },
+    {
+     "label": "Lemma 6.4",
+     "why": "稠密非原子测度超图存在 $(\\gamma,\\delta)$-超正则 $h$-元组引理：依赖 Lemma 6.2（Sierpinski 定理）以及印刷版参数反写的 Lemma 6.3 的迭代密度递增。"
+    },
+    {
+     "label": "Lemma 6.5",
+     "why": "$(c,\\mu)$-结构超图可被至多 $L$ 个齐次 $h$-元组覆盖至密度 $1-\\varepsilon$：依赖 Lemma 6.4 的迭代删边构造，且涉及非原子测度乘积空间上的超图密度体系。"
+    },
+    {
+     "label": "Corollary 6.6",
+     "why": "由 Lemma 6.5 推出的公共加细划分（至多 $M=(h+1)^L$ 块）齐次密度下界推论，直接依赖未证 Lemma 6.5。"
+    },
+    {
+     "label": "Proposition 7.1",
+     "why": "$\\mathbb{R}^2$ 上有限 Borel 测度极角等分命题：印刷版存在未绑定变量笔误（$q \\in \\mathbb{R}^d$ 误代 $\\mathbb{R}^2$），且证明需非原子平面测度的极角连续等分构造。"
+    },
+    {
+     "label": "Lemma 7.2",
+     "why": "由 Radon 定理刻画点 $q$ 属于单纯形 $\\mathrm{conv}(V)$ 的超平面分离充要条件：正文“分离”未区分严格/弱分离且未显式写明一般位置条件（弱分离在退化边界外共线点如 $q=(2,0)$ 失效，严格分离在单纯形顶点处失效），存在定义与全局约定歧义。"
+    },
+    {
+     "label": "Lemma 7.3",
+     "why": "过定点 $q$ 的 $d-1$ 测度火腿三明治定理（引用 [Ma]，正文无证明）：需要 Borsuk-Ulam 对径映射定理，Mathlib 尚无 Borsuk-Ulam 定理。"
+    },
+    {
+     "label": "Lemma 7.4",
+     "why": "$\\mathbb{R}^d$ 上有限 Borel 测度构造齐次子集 $Y_i \\subseteq S_i$ 的引理：证明依赖对所有 $2^{d+1}-2$ 个非空真子集迭代应用未证的火腿三明治定理 Lemma 7.3 及 Lemma 7.2。"
+    },
+    {
+     "label": "Theorem 9.1",
+     "why": "寻找双射 $f: V(H) \\to P$ 使单纯形最大重叠率 $\\le c+\\varepsilon$ 的定理：证明依赖随机双射 Azuma 鞅不等式 Lemma 9.2 以及印刷版上界有误的 Lemma 9.3。"
+    },
+    {
+     "label": "Lemma 9.2",
+     "why": "随机双射下超边重合数 $m_f$ 集中不等式：依赖 Doob 暴露鞅与 Azuma-Hoeffding 不等式（Mathlib 尚无超图双射暴露鞅集中工具，且印刷版未排除 $\\Delta=0$ 的除零情形）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -110242,6 +110375,62 @@
    "reports": [],
    "result": null,
    "open": "证不出也找不到反例：这是全文主定理，原文证明需要第 2–6 节的整套机器（引理 2.2 的 ε、引理 3.2 的 f(γ,r)、引理 5.2/5.3 的常数迭代、引理 6.1 的一步迭代与引理 6.2 的 2m+1 步序列构造，最后用 Claim 6.3/6.4 抽出 D(|X|,m,ε) 或 U(|X|,m,ε) 的诱导拷贝）。其中引理 5.2 依赖超几何分布的 Hoeffding 型尾界（Mathlib 没有），引理 6.1/6.2 的印刷版陈述本身还有类型/下标错误。反例试过：P 为空偏序集（此时 f 一定强含 P，前提恒假）、P 为单点（此时只排除 f = ∅ 的情形，l(f) ≤ 1 取 c=1）、P 为链（与 Erdős 的 ex(n,P_k) 一致），均不构成反例。"
+  },
+  "A2798.claim_1": {
+   "id": "A2798.claim_1",
+   "form": "A2798",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 6.3",
+   "original": "Let $G=(V,E)$ be an $h$-uniform hypergraph and $\\mu$ a finite non-atomic measure on $V$. If a collection of $h$ measurable vertex subsets $(W_1,\\ldots,W_h)$ with $d(W_1,\\ldots,W_h) = c$ is not $(\\delta,\\gamma)$-superregular, then there are subsets $Z_i \\subseteq W_i$ for $1 \\leq i \\leq h$ such that $\\mu(Z_1)\\ldots\\mu(Z_h) \\geq \\frac{\\delta\\gamma}{2^h} \\mu(W_1)\\cdots\\mu(W_h)$ and $d(Z_1,\\ldots,Z_h) \\geq c+(c-2\\delta)\\frac{\\gamma}{1-\\gamma}$.",
+   "plain": "按印刷版形式化 Lemma 6.3：根据第 763 行定义，不交可测子集组 $(X_1,\\dots,X_h)$ 是 $(\\gamma,\\delta)$-superregular 指任意可测子集 $Y_i \\subseteq X_i$ 若满足 $\\prod \\mu(Y_i) \\ge \\gamma \\prod \\mu(X_i)$ 则 $d(Y_1,\\dots,Y_h) \\ge \\delta$。印刷版 Lemma 6.3 在前提中把参数次序写反成“不是 $(\\delta,\\gamma)$-superregular”（从而测度阈值为 $\\delta$、密度下界为 $\\gamma$），但结论仍要求 $d(Z_1,\\dots,Z_h) \\ge c + (c - 2\\delta)\\frac{\\gamma}{1-\\gamma}$。取 $h=2, V=\\mathbb{R}$ 上限制在 $[0,2]$ 的勒贝格测度，$W_1=[0,1), W_2=[1,2]$，边集为 $[0,1/2)\\times[1,2]$ 对应无序对（$c=1/2$），$\\delta=1/10, \\gamma=9/10$，则 $(W_1,W_2)$ 非 $(\\delta,\\gamma)$-superregular（取 $Y_i=W_i$ 得 $d=1/2<9/10$），但结论右侧高达 $3.2 > 1$，与边密度恒 $\\le 1$ 矛盾，故印刷版命题不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2798,
+    "at": "2026-12-13T04:25:36Z",
+    "module": "Audit.A2798",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2798.claim_2": {
+   "id": "A2798.claim_2",
+   "form": "A2798",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 9.3",
+   "original": "Any set $P$ of $n$ points in $\\mathbb{R}^d$ determine at most $n^{d^2}$ regions, such that any two points in the same region are in the same collection of simplices with vertices in $P$.",
+   "plain": "按印刷版形式化 Lemma 9.3：对任意 $d, n \\in \\mathbb{N}$ 及 $\\mathbb{R}^d$ 中任意 $n$ 点集 $P$，存在至多 $k \\le n^{d^2}$ 个区域覆盖 $\\mathbb{R}^d$，使得落在同一区域中的任意两点属于完全相同的由 $P$ 中 $(d+1)$ 元子集张成的闭单纯形集合。该上界对闭单纯形不成立：取 $d=1, n=3$ 及一般位置三点集 $P=\\{0,1,2\\} \\subseteq \\mathbb{R}^1$，此时 $n^{d^2}=3$，但四个点 $-1, 1/2, 1, 3/2$ 所属的闭区间（$1$-单纯形）集合两两互异（分别关于 $[0,1]$ 与 $[1,2]$ 的从属模式为 FF、TF、TT、FT），故至少需要 $4 > 3$ 个区域，证伪印刷版陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2798,
+    "at": "2026-12-13T04:25:36Z",
+    "module": "Audit.A2798",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
