@@ -29508,6 +29508,31 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2892": {
+   "id": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "issue": 2892,
+   "at": "2026-12-13T05:48:54Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Integral McKay-Thompson covariance",
+     "why": "第35页从单不可约模的有理 VOA 写到扭曲迹的协变律，但只称选取共轭类的一个子集、中心化子的一个子群。哪些 (g,h) 允许、扭曲模及相位如何选择没有定下。Dong–Li–Mason 的定理还涉及额外有限性条件。预设所有允许对的变换律相当于先假设部分结论。只将该假设下的后续推论存作 maOnlyGivenCovariance，未计入完整陈述或已证结果。"
+    },
+    {
+     "label": "Order-24 necessary condition for larger groups",
+     "why": "第36页要求更大的群 G 的三阶上同调含阶 24 元。未定义“acts here”指哪一空间上的作用、哪些扭曲扇区及三上闭链须相容。限制到 M24 为阶 12 只要求原阶为 12 的倍数。后续文献计算了具体 Co₀ 的情形，不能据此为任意 G 补入足以推出因子 2 的作用条件。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -133508,6 +133533,3118 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A2892.claim_1": {
+   "id": "A2892.claim_1",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem A",
+   "original": "\\medskip\\noindent\\textbf{Theorem A.} \\textit{Each $H_n$ ($n\\ge 1$) is a true character of $M_{24}$\n(i.e. a sum of irreducible characters of $M_{24}$).}",
+   "plain": "每个 n≥1 的 Hₙ 在全部 26 类上等于非负整数不可约特征组合。H₀=−2 不是该定理的起点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "全阶整性和全部重数非负尚缺统一证明。"
+  },
+  "A2892.claim_2": {
+   "id": "A2892.claim_2",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Table 1",
+   "original": "\\centerline {{\\bf Table 1.} Character table  of $M_{24}$}\n$${\\scriptsize\\vbox{\\tabskip=0pt\\offinterlineskip\n  \\def\\tablerule{\\noalign{\\hrule}}\n  \\halign to 6.9in{\n  \\strut#& \\vrule#&\n\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#&\n\\hfil#&\\hfil#&\\hfil#&\\hfil#&\\hfil#\\tabskip=0pt\\cr$K_g$&\\,\\,1A\\,\\,&\\,\\,2A\\,\\,&\\,\\,2B\\,\\,&\\,\\,3A\\,\\,&\\,\\,3B\\,\\,&\\,\\,4A\\,\\,&\\,\\,4B\\,\\,&\\,\\,4C\\,\\,&\\,\\,5A\\,\\,&\\,\\,6A\\,\\,&\\,\\,6B\\,\\,&\\,\\,7A\\,\\,&\\,\\,7B\\,\\,&\\,\\,8A\\,\\,&\\,10A\\,&\\,11A\\,&\\,12A\\,&\\,12B\\,&\\,\\,14A\\,\\,&\\,\\,14B\\,\\,&\\,\\,15A\\,\\,&\\,\\,15B\\,\\,&\\,\\,21A\\,\\,&\\,\\,21B\\,\\,&\\,\\,23A\\,\\,&\\,\\,23B\\cr\\tablerule\n$1$&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\cr $\\rho_1$\n&\\,\\,23\\,\\,&\\,\\,7\\,\\,&\\,\\,-1\\,\\,&\\,\\,5\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,3\\,\\,&\\,\\,-1\\,\\,&\\,\\,3\\,\\,&\\,\\,1\\,\\,&\\,\\,-1\\,\\,&\\,\\,2\\,\\,&\\,\\,2\\,\\,&\\,\\,1\\,\\,&\\,\\,-1\\,\\,&\\,\\,1\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\cr$\\rho_2$\n&\\,\\,45\\,\\,&\\,\\,-3\\,\\,&\\,\\,5\\,\\,&\\,\\,0\\,\\,&\\,\\,3\\,\\,&\\,\\,-3\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,$\\alpha_+^-$\\,\\,&\\,\\,$\\alpha_-^-$\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,$\\alpha_-^+$\\,\\,&\\,\\,$\\alpha_+^+$\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,$\\alpha_+^-$\\,\\,&\\,\\,$\\alpha_-^-$\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\cr$\\overline{\\rho_2}$\n&\\,\\,45\\,\\,&\\,\\,-3\\,\\,&\\,\\,5\\,\\,&\\,\\,0\\,\\,&\\,\\,3\\,\\,&\\,\\,-3\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,$\\alpha_-^-$\\,\\,&\\,\\,$\\alpha_+^-$\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,$\\alpha_+^+$\\,\\,&\\,\\,$\\alpha_-^+$\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,$\\alpha_-^-$\\,\\,&\\,\\,$\\alpha_+^-$\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\cr$\\rho_3$\n&\\,\\,231\\,\\,&\\,\\,7\\,\\,&\\,\\,-9\\,\\,&\\,\\,-3\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,3\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,$\\beta_{+}^-$\\,\\,&\\,\\,$\\beta_{-}^-$\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\cr$\\overline{\\rho_3}$\n&\\,\\,231\\,\\,&\\,\\,7\\,\\,&\\,\\,-9\\,\\,&\\,\\,-3\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,3\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,$\\beta_{-}^-$\\,\\,&\\,\\,$\\beta_{+}^-$\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\cr$\\rho_4$\n&\\,\\,252\\,\\,&\\,\\,28\\,\\,&\\,\\,12\\,\\,&\\,\\,9\\,\\,&\\,\\,0\\,\\,&\\,\\,4\\,\\,&\\,\\,4\\,\\,&\\,\\,0\\,\\,&\\,\\,2\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,2\\,\\,&\\,\\,-1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\cr$\\rho_5$\n&\\,\\,253\\,\\,&\\,\\,13\\,\\,&\\,\\,-11\\,\\,&\\,\\,10\\,\\,&\\,\\,1\\,\\,&\\,\\,-3\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,3\\,\\,&\\,\\,-2\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,-1\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\cr$\\rho_6$\n&\\,\\,483\\,\\,&\\,\\,35\\,\\,&\\,\\,3\\,\\,&\\,\\,6\\,\\,&\\,\\,0\\,\\,&\\,\\,3\\,\\,&\\,\\,3\\,\\,&\\,\\,3\\,\\,&\\,\\,-2\\,\\,&\\,\\,2\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,-2\\,\\,&\\,\\,-1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\cr$\\rho_7$\n&\\,\\,770\\,\\,&\\,\\,-14\\,\\,&\\,\\,10\\,\\,&\\,\\,5\\,\\,&\\,\\,-7\\,\\,&\\,\\,2\\,\\,&\\,\\,-2\\,\\,&\\,\\,-2\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,$\\gamma_{+}^-$\\,\\,&\\,\\,$\\gamma_{-}^-$\\cr$\\overline{\\rho_7}$\n&\\,\\,770\\,\\,&\\,\\,-14\\,\\,&\\,\\,10\\,\\,&\\,\\,5\\,\\,&\\,\\,-7\\,\\,&\\,\\,2\\,\\,&\\,\\,-2\\,\\,&\\,\\,-2\\,\\,&\\,\\,0\\,\\,&\\,\\,1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,-1\\,\\,&\\,\\,1\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,0\\,\\,&\\,\\,$\\gamma_{-}^-$\\,\\,&\\,\\,$\\gamma_{+}^-$\\cr$\\rho_8$\n&\\,\\,990\\,\\,&\\,\\,-18\\,\\,&\\",
+   "plain": "表1含共轭行列在内的 26×26 个特征值与外部表相等。α、β、γ 分别使用 7、15、23 的平方根，按印版选共轭。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_3": {
+   "id": "A2892.claim_3",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem B",
+   "original": "\\medskip\\noindent\\textbf{Theorem B.} \\textit{Each head character $H_n$ is a sum of}\n\\begin{eqnarray}&&\\{2, 2\\rho_1,\\rho_2+\\overline{\\rho_2}, \\rho_3+\\overline{\\rho_3},2\\rho_4,2\\rho_5,2\\rho_6,\\rho_7+\\overline{\\rho_7},\\rho_8+\n\\overline{\\rho_8},2\\rho_9,\\nonumber\\\\\n&&\\qquad\\quad\\,\\,\\rho_{10}+\\overline{\\rho_{10}},2\\rho_{11},2\\rho_{12},2\\rho_{13},2\\rho_{14},2\\rho_{15},2\\rho_{16},2\\rho_{17},2\\rho_{18},2\\rho_{19},2\\rho_{20}\\}\\nonumber\\end{eqnarray}",
+   "plain": "正阶 H 的非负分解中实行重数偶，五对非实共轭重数相等。实、非实行均按 p4 列表，H₀ 在 T11 单列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需对所有正次数验证偶性及非负整分解。"
+  },
+  "A2892.claim_4": {
+   "id": "A2892.claim_4",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem C",
+   "original": "\\medskip\\noindent\\textbf{Theorem C.} \\textit{All $H_n$, as well as $H_{00}$, are\nrestrictions of virtual representations of Co$_0$.}\\medskip",
+   "plain": "H₀₀ 以及 n≥0 的每个 Hₙ 都能从 Co₀ 虚特征限制得到。允许使用 Co₀ 全表其余不可约行的限制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证明前32行的像判据，仍须验证 H 的全阶可提升性。"
+  },
+  "A2892.claim_5": {
+   "id": "A2892.claim_5",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Table 2",
+   "original": "\\centerline {{\\bf Table 2.} Data for $M_{24}$ conjugacy classes}\n$${\\scriptsize\\vbox{\\tabskip=0pt\\offinterlineskip\n  \\def\\tablerule{\\noalign{\\hrule}}\n  \\halign to 6.9in{\n    \\strut#&\n    \\hfil#&\\vrule#&\\vrule#&\\hfil#&\\vrule#&\n\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#\n\\tabskip=0pt\\cr\n&$K_g\\,\\,$&\\,&&\\,\\,\\,\\,\\,1A\\,\\,\\,\\,&&\\,\\,\\,\\,\\,2A\\,\\,\\,\\,\\,&&\\,\\,\\,\\,2B\\,\\,\\,\\,&&\\,\\,\\,3A\\,\\,\\,&&\\,\\,3B\\,\\,&&\\,\\,4A\\,\\,&&\\,\\,4B\\,\\,&&\\,\\,4C\\,\\,&&\\,\\,5A\\,\\,&&\\,\\,6A\\,\\,&&\\,\\,6B\\,\\,&&\\,7AB\\,&&\\,\\,8A\\,\\,&&\\,\\,10A\\,\\,&&\\,\\,11A\\,\\,&&\\,\\,12A\\,\\,&&\\,\\,12B\\,\\,&&\\,14AB\\,&&\\,15AB\\,&&\\,21AB\\,&&\\,23AB\\cr\n\\tablerule&$h_g\\,\\,$&\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,2\\,\\,&&\\,\\,1\\,\\,&&\\,\\,3\\,\\,&&\\,\\,2\\,\\,&&\\,\\,1\\,\\,&&\\,\\,4\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,6\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,2\\,\\,&&\\,\\,1\\,\\,&&\\,\\,2\\,\\,&&\\,\\,12\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,3\\,\\,&&\\,\\,1\\,\\,\\,\\cr\n\\tablerule&$w_g\\,\\,$&\\,&&\\,\\,24\\,\\,&&\\,\\,8\\,\\,&&\\,\\,0\\,\\,&&\\,\\,6\\,\\,&&\\,\\,0\\,\\,&&\\,\\,0\\,\\,&&\\,\\,4\\,\\,&&\\,\\,0\\,\\,&&\\,\\,4\\,\\,&&\\,\\,2\\,\\,&&\\,\\,0\\,\\,&&\\,\\,3\\,\\,&&\\,\\,2\\,\\,&&\\,\\,0\\,\\,&&\\,\\,2\\,\\,&&\\,\\,0\\,\\,&&\\,\\,0\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,0\\,\\,&&\\,\\,1\\,\\,\\,\\cr\n\\tablerule&$|C(g)|$&\\,&&$|M_{24}|\\,$&&21504\\,&&7680\\,&&1080\\,&&504\\,&&384\\,&&128\\,&&96\\,&&60\\,&&24\\,&&24\\,&&42\\,&&16\\,&&20\\,&&11\\,&&12\\,&&12\\,&&14\\,&&15\\,&&21\\,&&23\\,\\,\\,\\cr\n\\tablerule&index\\,&\\,&&\\,\\,1\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,4\\,\\,&&\\,\\,4\\,\\,&&\\,\\,6\\,\\,&&\\,\\,6\\,\\,&&\\,\\,6\\,\\,&&\\,\\,6\\,\\,&&\\,\\,12\\,\\,&&\\,\\,12\\,\\,&&\\,\\,8\\,\\,&&\\,\\,12\\,\\,&&\\,\\,18\\,\\,&&\\,\\,12\\,\\,&&\\,\\,24\\,\\,&&\\,\\,24\\,\\,&&\\,\\,24\\,\\,&&\\,\\,24\\,\\,&&\\,\\,32\\,\\,&&\\,\\,24\\,\\,\\,\\cr\n\\tablerule&$a\\!\\times\\! 10^b$&\\,&&3\\,\\,6\\,\\,&&5.7\\,6\\,\\,&&2.1\\,9\\,&&4.6\\,7\\,&&\\,2.3\\,12&&\\,2.9\\,11&&\\,2.1\\,8\\,&&5.1\\,14&&\\,6.8\\,8\\,&&\\,2.9\\,9\\,&&\\,1.5\\,18\\,&&7.5\\,9\\,&&\\,2.2\\,10\\,&&\\,3.5\\,14\\,&&\\,2.6\\,11&&\\,1.5\\,15\\,&&\\,5.8\\,23\\,&&1.7\\,12\\,&&2.9\\,12\\,&&8.7\\,18\\,&&\\,8.2\\,13\\,\\cr\n\\noalign{\\smallskip}}}}$$",
+   "plain": "表2中各类的阶、中心化子、圈参数、指数与末行 a,b 在显式估计中的取值。14、15、21、23 的共轭类共享数值，常数分行对齐。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "有限数据已核，k≥150 所有类的有效上界仍待证明。"
+  },
+  "A2892.claim_6": {
+   "id": "A2892.claim_6",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 1",
+   "original": " \\medskip\\noindent\\textbf{Lemma 1.} \\cite{GHV2} \\textit{Let $g\\in M_{24}$ have order $|g|$, with\n parameter $h$ given in Table 2. Then the twining character $\\phi_g(\\tau,z)$ is a Jacobi\n form of index 1 and weight 0 under $\\Gamma_0(|g|)$ with multiplier defined by}\n\\begin{equation}\n\\phi_g\\left(\\frac{a\\tau+b}{c\\tau+d},\\frac{z}{c\\tau+d}\\right) =e^{2\\pi\\I cd/(|g|\\,h)}e^{2\\pi\\I cz^2/(c\\tau+d)}\n\\phi_g(\\tau,z)\\,.\n\\label{phin}\\end{equation}\n\\textit{The function $f_g(\\tau)$is a holomorphic modular form of weight 2  for $\\Gamma_0(|g|)$\n with multiplier $e^{2\\pi\\I cd/(|g|\\,h)}$, i.e. $f_g\\left(\\frac{a\\tau+b}{c\\tau+d}\\right)=(c\\tau+d)^2e^{2\\pi\\I cd/(|g|\\,h)}f_g(\\tau)$ $\\forall \\left({a\\atop c}{b\\atop d}\\right)\\in\\Gamma_0(|g|)$.}\\medskip",
+   "plain": "每类的 φ 在 Γ₀(阶) 是指定乘子的权0指数1 Jacobi 形式，f 为权2全纯模形式。椭圆平移保留印出的指数及 e 约定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺全体变换、上半平面全纯及尖点估计。"
+  },
+  "A2892.claim_7": {
+   "id": "A2892.claim_7",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Table 3",
+   "original": "Let $G$ be any finite group. Let $\\cP_G$ be the set of all pairs $(p,K_g)$ where $p$ is a prime\ndividing the order $|G|$, $K_g$ is a \\textit{$p$-regular} conjugacy class in $G$ (i.e. the order\n$|\\langle g\\rangle|$ of $g$ is coprime to $p$), and $p$ divides the order $|C_G(g)|$ of\nthe centraliser. There are precisely 22 pairs in $\\cP_G$ for $G=M_{24}$, which we list in Table 3.\nFor reasons to become clear shortly, we include the highest power $p^\\pi$ of $p$ dividing\n$|C_G(g)|$, and the \\textit{$p'$-section} $S$ which we define next paragraph.\n \\medskip\n\\centerline {{\\bf Table 3.} Data for virtual character proof}\n$${\\scriptsize\\vbox{\\tabskip=0pt\\offinterlineskip\n  \\def\\tablerule{\\noalign{\\hrule}}\n  \\halign to 6.5in{\n    \\strut#&\n    \\hfil#&\\vrule#&\\vrule#&\\hfil#&\\vrule#&\n\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#\n\\tabskip=0pt\\cr\n&$p\\,\\,$&\\,&&\\,\\,2\\,\\,&&\\,\\,2\\,\\,&&\\,\\,2\\,\\,&&\\,\\,2\\,\\,&&\\,\\,2\\,\\,&&\\,\\,2\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,5\\,\\,&&\\,\\,5\\,\\,&&\\,\\,5\\,\\,&&\\,\\,7\\,\\,&&\\,\\,7\\,\\,&&\\,\\,7\\,\\,&&\\,\\,11\\,\\,&&\\,\\,23\\cr\\tablerule\n&$K_g\\,\\,$&\\,&&\\,\\,1A\\,\\,&&\\,\\,3A\\,\\,&&\\,\\,3B\\,\\,&&\\,\\,5A\\,\\,&&\\,\\,7A\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,2A\\,\\,&&\\,\\,2B\\,\\,&&\\,\\,4A\\,\\,&&\\,\\,4C\\,\\,&&\\,\\,5A\\,\\,&&\\,\\,7A\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,2B\\,\\,&&\\,\\,3A\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,2A\\,\\,&&\\,\\,3B\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,1A\\cr\\tablerule \\tablerule\n&$\\pi\\,\\,$&\\,&&\\,\\,10\\,\\,&&\\,\\,3\\,\\,&&\\,\\,3\\,\\,&&\\,\\,2\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,3\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\,\\,&&\\,\\,1\\cr \\tablerule\n&$S\\,\\,$&\\,&&\\,\\,1A,2AB\\,\\,&&\\,\\,3A\\,\\,&&\\,\\,3B\\,\\,&&\\,\\,5A\\,\\,&&\\,\\,7A\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,2A\\,\\,&&\\,\\,2B\\,\\,&&\\,\\,4A\\,\\,&&\\,\\,4C\\,\\,&&\\,\\,5A\\,\\,&&\\,\\,7A\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,2B\\,\\,&&\\,\\,3A\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,2A\\,\\,&&\\,\\,3B\\,\\,&&\\,\\,1A\\,\\,&&\\,\\,1A\\cr\n&&\\,&&\\,\\,4ABC\\,\\,&&\\,\\,6A\\,\\,&&\\,\\,6B\\,\\,&&\\,\\,10A\\,\\,&&\\,\\,14A\\,\\,&&\\,\\,14B\\,\\,&&\\,\\,3A\\,\\,&&\\,\\,6A\\,\\,&&\\,\\,6B\\,\\,&&\\,\\,12A\\,\\,&&\\,\\,12B\\,\\,&&\\,\\,15A\\,\\,&&\\,\\,21A\\,\\,&&\\,\\,21B\\,\\,&&\\,\\,5A\\,\\,&&\\,\\,10A\\,\\,&&\\,\\,15A\\,\\,&&\\,\\,7A\\,\\,&&\\,\\,14A\\,\\,&&\\,\\,21A\\,\\,&&\\,\\,11A\\,\\,&&\\,\\,23A\\cr\n&&\\,&&\\,\\,8A\\,\\,&&\\,\\,12A\\,\\,&&\\,\\,12B\\,\\,&&&&&&&&\\,\\,3B\\,\\,&&&&&&&&&&\\,\\,15B\\,\\,&&&&&&&&&&\\,\\,15B\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,14B\\,\\,&&\\,\\,21B\\,\\,&&&&\\,\\,23B\\cr \\tablerule\n&$q^n\\,\\,$&\\,&&\\,\\,$q^4$\\,\\,&&\\,\\,$q^8$\\,\\,&&\\,\\,$q^{48}$\\,\\,&&\\,\\,$q^6$\\,\\,&&\\,\\,$q^4$\\,\\,&&\\,\\,\n$q^4$\\,\\,&&\\,\\,$q^2$\\,\\,&&\\,\\,$q^2$\\,\\,&&\\,\\,$q^2$\\,\\,&&\\,\\,$q^4$\\,\\,&&\\,\\,$q^6$\\,\\,&&\\,\\,$q^4$\\,\\,&&\n\\,\\,$q^{16}$\\,\\,&&\\,\\,$q^{16}$\\,\\,&&\\,\\,$q^1$\\,\\,&&\\,\\,$q^3$\\,\\,&&\\,\\,$q^4$\\,\\,&&\\,\\,$q^1$\\,\\,&&\\,\\,$q^4$\\,\n\\,&&\\,\\,$q^5$\\,\\,&&\\,\\,$q^2$\\,\\,&&\\,\\,$q^4$\\cr\n \\noalign{\\smallskip}}}}$$",
+   "plain": "表3列出全部22对、相应截面与中心化子素因子次数，逐列的有限 q 阈值足以检验所有次数。末行是充分检查范围，未声称为最小值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "截面和次数已核，尚需逐列推导有限检查的充分性。"
+  },
+  "A2892.claim_8": {
+   "id": "A2892.claim_8",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2",
+   "original": "\\medskip\\noindent\\textbf{Lemma 2.} \\cite{Sm} \\textit{Let $R_p$ and $\\cM_{(p,K_g)}$ be as above.\nLet $c:G\\rightarrow \\bbZ$ be an integer-valued class function of $G$. Then $c$ is a virtual\ncharacter of $G$, i.e.\na linear combination over $\\bbZ$ of irreducibles, if $\\sum_{i=1}^k \\ell_ic(K_i)\\in\np^\\pi R_p$ for all $(\\ell_1,\\ldots,\\ell_k)\\in\\cM_{(p,K_g)}$ and all $(p,K_g)\\in\\cP_G$.}\\medskip",
+   "plain": "有限群上整数值类函数满足全部 p 局部模条件时是整数虚特征。所有不可约复表示均纳入，p 依中心化子选取。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺从圆分整数局部判据到全局表示的证明。"
+  },
+  "A2892.claim_9": {
+   "id": "A2892.claim_9",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3",
+   "original": "\\medskip\\noindent\\textbf{Lemma 3.} \\textit{Suppose $f(\\tau)=\\sum_{l\\ge 0} f_lq^l\\in\\bbQ[[q^{1/N}]]$\nand $g(\\tau)\n=\\sum_{l\\ge 0} g_lq^l\\in\\bbQ[[q^{1/N}]]$ are holomorphic modular forms of rational weight $k\\in\\bbQ$ and\nwith some multiplier $\\mu$ for some subgroup $\\Gamma$\nof SL$_2(\\bbZ)$. Let $m:=\\|\\mathrm{SL}_2(\\bbZ)/\\Gamma\\|$ be the index. We require  that $\\mu$ has finite order,\ni.e. that all values $\\mu(\\gamma)$ for $\\gamma\\in\\Gamma$ are $M$th roots of 1 for some\n$M$.}\n\\smallskip\\noindent\\textbf{(a)} \\textit{Suppose the Fourier coefficients $f_l$ and $g_l$ are integral for all $l$.\nSuppose we have an integer $n>0$ such that  $f_l\\equiv g_l$ (mod $n$) for all $l\\le km/12$.\nThen $f_l\\equiv g_l$ (mod $p$) for all $l$.}\n\\smallskip\\noindent\\textbf{(b)} \\textit{Suppose now that the weight $k$ is integral and that the kernel of $\\mu$\nis a congruence  subgroup, i.e. contains $\\Gamma(N')$ for\nsome $N'$. If the coefficients $f_l$ are integral for all $0\\le l\\le km/12$,\nthen $f_l\\in\\bbZ$ for all $l$.}",
+   "plain": "有理权、同有限阶乘子、有限指数群上 f,g 的两项截断同余判据，包括整系数与有理系数分支。使用原文证明中 p∣n 的素数，结论仍为模 p。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺分数 q 幂和各尖点条件下的模形式判据证明。"
+  },
+  "A2892.claim_10": {
+   "id": "A2892.claim_10",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1",
+   "original": "\\medskip\\noindent\\textbf{Theorem 1.} \\textit{Each $H_n$ ($n\\ge 1$) is a virtual character of $M_{24}$\n(i.e. a linear combination over $\\bbZ$ of irreducible characters of $M_{24}$).}\\medskip",
+   "plain": "正阶 H 均为 26 行的整数线性组合。允许负重数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺所有次数同时满足局部整性条件的证明。"
+  },
+  "A2892.claim_11": {
+   "id": "A2892.claim_11",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2",
+   "original": "\\medskip\\noindent\\textbf{Theorem 2.} \\textit{Each head character $H_n$ is a linear combination over\n$\\bbZ$ of }\n\\begin{eqnarray}&&\\{ 2,2\\rho_1,\\rho_2+\\overline{\\rho_2}, \\rho_3+\\overline{\\rho_3},2\\rho_4,2\\rho_5,2\\rho_6,\\rho_7+\\overline{\\rho_7},\\rho_8+\n\\overline{\\rho_8},2\\rho_9,\\nonumber\\\\\n&&\\qquad\\quad\\,\\,\\rho_{10}+\\overline{\\rho_{10}},2\\rho_{11},2\\rho_{12},2\\rho_{13},2\\rho_{14},2\\rho_{15},2\\rho_{16},2\\rho_{17},2\\rho_{18},2\\rho_{19},2\\rho_{20}\\}\\nonumber\\end{eqnarray}",
+   "plain": "Hₙ 的整数分解中实重数是偶数，共轭成对，含 n=0。不要求重数为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺全阶偶性和整数分解的证明，首项仅用于核对。"
+  },
+  "A2892.claim_12": {
+   "id": "A2892.claim_12",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Table 4 · p.17 · TeX 903-920 · 末列同时印 2⁴ 和 48。maTable4Last 保留两格并按 Γ₀(16) 的指数公式验算。",
+   "original": "\\centerline {{\\bf Table 4.} Data for Theorem B proof}\n$${\\scriptsize\\vbox{\\tabskip=0pt\\offinterlineskip\n  \\def\\tablerule{\\noalign{\\hrule}}\n  \\halign to 5.87in{\n    \\strut#&\\vrule# &\n    \\hfil#&\\vrule#&\\vrule#&\\hfil#&\\vrule#&\n\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#\\tabskip=0pt\\cr\\tablerule\n&&$\\,\\,\\rho\\,\\,$&\\,&&\\,\\,1\\,\\,&&\\,\\,$\\rho_1$\\,&&\\,\\,$\\rho_4$\\,\\,&&\\,\\,$\\rho_5$\\,\\,&&\\,\\,$\\rho_6$\\,\\,&&\\,\\,$\\rho_9$\\,\\,&&\\,\\,$\\rho_{11}$\\,\\,&&\\,\\,$\\rho_{12}$\\,\\,&&\\,\\,$\\rho_{13}$\\,\\,&&\\,\\,$\\rho_{14}$\\,\\,&&\\,\\,$\\rho_{15}$\\,\\,&&\\,\\,$\\rho_{16}$\\,\\,&&\\,\\,$\\rho_{17}$\\,\\,&&\\,\\,$\\rho_{18}$\\,\\,&&\\,\\,$\\rho_{19}$\\,\\,&&\\,\\,$\\rho_{20}$\\,\\,&\\cr\\tablerule\\tablerule\n&&$\\,\\,N_\\rho\\,$&\\,&&\\,\\,$2^43^25$\\,\\,&&\\,\\,$2^43^25$\\,\\,&&\\,\\,$2^33\\,5$\\,\\,&&\\,\\,$2^43^25$\\,\\,&&\\,\\,$2^43\\,5$\\,\\,&&\\,\\,$2^43^2$\\,\\,&&\\,\\,$2^43^2$\\,\\,&&\\,\\,$2^43^25$\\,\\,&&\\,\\,$2^33^25$\\,\\,&&\\,\\,$2^43^25$\\,\\,&&\\,\\,$2^23^25$\\,\\,&&\\,\\,$2\\,3^2$\\,\\,&&\\,\\,$2^43\\,5$\\,\\,&&\\,\\,$2^33\\,5$\\,\\,&&\\,\\,$2^33\\,5$\\,\\,&&\\,\\,$2^4$\\,\\,&\\cr\\tablerule\n&&$\\,\\,m_\\rho/6\\,\\,$&\\,&&\\,\\,288\\,\\,&&\\,\\,288\\,\\,&&\\,\\,48\\,\\,&&\\,\\,288\\,\\,&&\\,\\,96\\,\\,&&\\,\\,48\\,\\,&&\\,\\,48\\,\\,&&\\,\\,288\\,\\,&&\\,\\,144\\,\\,&&\\,\\,288\\,\\,&&\\,\\,72\\,\\,&&\\,\\,6\\,\\,&&\\,\\,96\\,\\,&&\\,\\,48\\,\\,&&\\,\\,48\\,\\,&&\\,\\,48\\,\\,&\\cr \\tablerule\n \\noalign{\\smallskip}}}}$$",
+   "plain": "表4的 16 列分别按支撑集取 hN 最小公倍数，再核对 m/6。maCorrected4 单独核对改为4的列表。局部核验所得为末列 N=16 时指数为24，故 m/6=4，印为48。 末列同时印 2⁴ 和 48。maTable4Last 保留两格并按 Γ₀(16) 的指数公式验算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_13": {
+   "id": "A2892.claim_13",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4 · p.19 · TeX 1023-1027 · 印版 (4.12) 根和无交错符号。后续 B 的交错号另行核验。",
+   "original": "\\medskip\\noindent\\textbf{Lemma 4.} \\textit{Let $c\\in\\bbZ_{>0}$, $k\\in\\bbZ$, $h|n$. Then}\n\\begin{equation}\nS(k,nc,\\epsilon^{-3}\\rho_{n;h})=\\frac{-\\I\n\\sqrt{nc}}{2}\\sum_{0\\le m<4nc\\atop m^2\\equiv_{8nc}1-8k+8c^2n/h}e\\left(\\frac{m}{4nc}\\right)\\,.",
+   "plain": "所有 c>0、k∈ℤ 及正 h∣n，按 (4.5) 将 d=1..nc 互素项求和。mxRoot 的 false 枝只保留 m² ≡1−8k+8c²n/h 与 e(m/(4nc))。p19 证明的 B 含交替号，p24 (4.26) 仍保留。修订一般式未由此例证明。局部核验所得为取 n=h=c=k=1，S=1，两个根 1、3 的相位相消，右值 0。同例带交替号的 true 枝取值 1。 印版 (4.12) 根和无交错符号。后续 B 的交错号另行核验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_14": {
+   "id": "A2892.claim_14",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5 · p.21 · TeX 1136-1142 · 第21页两个定义写 nC 和 C，保留两种值。共轭坐标 y=hs 后除以 h，第二式仍要求 h 乘变换后取值等于 C。",
+   "original": "\\medskip\\noindent\\textbf{Lemma 5(a)} \\textit{Let $D\\in\\bbZ_{<0}$, $C\\in\\bbZ_{>0}$. There is\na one-to-one correspondence between the set of integers $m$, $0\\le m<2nC$, satisfying\n$m^2\\equiv D$ (mod $4nC$), and $\\Gamma_0(n)$-orbits in $\\mathcal{Q}_n(C,D)$.}\\medskip\n\\noindent\\textbf{(b)} \\textit{There is\na one-to-one correspondence between the set of integers $m$, $0\\le m<2nC$, satisfying\n$m^2\\equiv D+4C^2n'$ (mod $4nC$), and $\\Gamma_0(n;h)$-orbits in $\\mathcal{Q}_{n;h}(C,D)$.}\\medskip",
+   "plain": "两分支分别量化 n,C>0,D<0 及 h>0,h∣gcd(n,24),gcd(n/h−1,h)=1。mxMarked 用 y=hs′ 坐标并把多项式除 h，故取值等式为 h*mxVal=C。根和轨道用等价类型。若照证明改取 nC，不沿用本反例。a 未单独判伪。局部核验所得为b 取 n=2,h=C=1,D=−7，m=1 满足根式，标记向量的值必被 2 整除。 第21页两个定义写 nC 和 C，保留两种值。共轭坐标 y=hs 后除以 h，第二式仍要求 h 乘变换后取值等于 C。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_15": {
+   "id": "A2892.claim_15",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3 · p.23 · TeX 1264-1275 · 原下标 n/2 由 n=2u 指定。exactHalfLevel 从印版互素条件推出 u 存在。",
+   "original": "\\medskip\\noindent\\textbf{Theorem 3.} \\textit{Choose any $k,n\\in\\bbZ_{>0}$, $k\\ge 5$, and\nany $h$ dividing gcd$(n,24)$ such that gcd($n/h-1,2h)=1$.  Then for $n\\ne 2$,}\n\\begin{align}\n\\left|Z_{n/2;h}(3/4)\\right|&\\le \\left(\\prod_{p|(nh)}\\frac{p+1}{p}\\right)\\left(1+2.13|D|^{1/8}\\log\\,|D|\\right)\n\\times\\nonumber\\\\ &\n\\left((6.124n^{35/6}h^{47/6}\n-3.09n^{23/4}h^{31/4}+64.32n^{29/6}h^7-23n^{19/4}h^7){|D|}\\right.\\nonumber\\\\\n&\\left.+(.146n^{47/6}h^{65/6}-.114n^{31/4}h^{43/4}+2.51n^{35/6}h^{10}-.74n^{23/4}h^{10})|D|^{3/2}\\right)\\,.\\nonumber\n\\end{align}\n\\textit{where we write $D=1-8k$. For $n=2$, this bound on the right-side should be replaced with\n$(3872|D|+213|D|^{3/2})(1+2.13|D|^{1/8}\\log|D|)$.}",
+   "plain": "任意 k≥5 及正 n,h 满足 h∣gcd(n,24) 和 gcd(n/h−1,2h)=1，存在正 u 使 n=2u，h∣u。有序级数 Z_{u;h}(3/4) 收敛，范数满足第23页全部幂次和常数的上界，n=2 用下一页的替换分支。 原下标 n/2 由 n=2u 指定。exactHalfLevel 从印版互素条件推出 u 存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "条件收敛的 Kloosterman zeta 及显式常数的联合上界仍缺完整推导。"
+  },
+  "A2892.claim_16": {
+   "id": "A2892.claim_16",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6",
+   "original": "\\medskip\\noindent\\textbf{Lemma 6.} \\textit{For any  integers $k,u,h_1,h_2$ with $h_1\\le h_2$, we have}\n\\begin{equation}\\left|\\sum_{{h_1\\le h\\le h_2}}\\!\\!\\!\\!\\!{}'\\,\\,e\\left(\\frac{uh'}{k}\\right)\n\\right|< \\left(\\frac{k+h_2-h_1}{k}+2+2\\ln(k)\\right)\\sqrt{k}\\sqrt{\\mathrm{gcd}(u,k)}\\,d(k)\\,,\\label{lemma6}\\end{equation}\n\\textit{where $h'$ denotes the inverse of $h$ (mod $k$) and the prime over the summation\nmeans to restrict to {gcd}$(h,k)=1$.}",
+   "plain": "任意整数 u,h₁,h₂，h₁≤h₂，对实对数与分母有定义的整数 k>0。区间闭端点，以扩展欧几里得的 gcdA 为逆元，只求 gcd=1，保留严格小于、除数计数及根号。原文写整数 k，ln(k) 和分母排除 k≤0。若要求将其也按字面纳入，表达式无实数值，不能借总化对数判假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺一般参数下的 Weil 界和截断傅里叶误差证明。"
+  },
+  "A2892.claim_17": {
+   "id": "A2892.claim_17",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4",
+   "original": "\\medskip\\noindent\\textbf{Theorem 4.} \\textit{Choose any $M_{24}$-irrep $\\rho$. Then the\nmultiplicity mult$_\\rho(H_n)$ of $\\rho$ in $H_n$ tends to $\\infty$ as $n\\rightarrow\\infty$.\nMoreover, mult$_\\rho(H_n)>0$ for all $n\\ge 25$.}\\medskip",
+   "plain": "任意不可约行的重数趋于正无穷，且每个 n≥25 均为正。maMult 为特征内积实部，T62 另证虚部消去。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺渐近证明以及起点到渐近区间的全检。"
+  },
+  "A2892.claim_18": {
+   "id": "A2892.claim_18",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Table 5 · p.30 · TeX 1585-1596 · 表5按印出的 14A、14B 两列分别保留。maTable5BothImages 给出两列与 CTblLib 融合的比较。",
+   "original": "\\centerline {{\\bf Table 5.} Matching of conjugacy classes}\n$${\\scriptsize\\vbox{\\tabskip=0pt\\offinterlineskip\n  \\def\\tablerule{\\noalign{\\hrule}}\n  \\halign to 7in{\n    \\strut#&\n    \\hfil#&\\vrule#&\\vrule#&\\hfil#&\\vrule#&\n\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\n\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#\n\\tabskip=0pt\\cr\n&$M_{24}\\,\\,$&\\,&&\\,\\,1A\\,\\,&&\\,\\,2A\\,\\,&&\\,\\,2B\\,\\,&&\\,\\,3A\\,\\,&&\\,\\,3B\\,\\,&&\\,\\,4A\\,\\,&&\\,\\,4B\\,\\,&&\\,\\,4C\\,\\,&&\\,\\,5A\\,\\,&&\\,\\,6A\\,\\,&&\\,\\,6B\\,\\,&&\\,\\,7A\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,8A\\,\\,&&\\,\\,10A\\,\\,&&\\,\\,11A\\,\\,&&\\,\\,12A\\,\\,&&\\,\\,12B\\,\\,&&\\,\\,14A\\,\\,&&\\,\\,14B\\,\\,&&\\,\\,15A\\,\\,&&\\,\\,15B\\,\\,&&\\,\\,21A\\,\\,&&\\,\\,21B\\,\\,&&\\,\\,23A\\,\\,&&\\,\\,23B\\,\\,\\cr\n\\tablerule&Co$_1\\,\\,$&\\,&&\\,\\,1A\\,\\,&&\\,\\,2A\\,\\,&&\\,\\,2C\\,\\,&&\\,\\,3B\\,\\,&&\\,\\,3D\\,\\,&&\\,\\,4D\\,\\,&&\\,\\,4C\\,\\,&&\\,\\,4F\\,\\,&&\\,\\,5B\\,\\,&&\\,\\,6E\\,\\,&&\\,\\,6I\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,7B\\,\\,&&\\,\\,8E\\,\\,&&\\,\\,10F\\,\\,&&\\,\\,11A\\,\\,&&\\,\\,12J\\,\\,&&\\,\\,12M\\,\\,&&\\,\\,14A\\,\\,&&\\,\\,14B\\,\\,&&\\,\\,15D\\,\\,&&\\,\\,15D\\,\\,&&\\,\\,21C\\,\\,&&\\,\\,21C\\,\\,&&\\,23A\\,\\,&&\\,\\,23B\\,\\,\\cr\\noalign{}}}}$$",
+   "plain": "表5各类融合按给定嵌入与参考表逐项比较。差异为融合标签，不能据此否定嵌入。局部核验所得为外部表中两种14阶类在商中同像，首个14A与印表不同。 表5按印出的 14A、14B 两列分别保留。maTable5BothImages 给出两列与 CTblLib 融合的比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_19": {
+   "id": "A2892.claim_19",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Table 6",
+   "original": "\\centerline {{\\bf Table 6.} The 32 smallest Conway irreps}\n\\begin{align}&&{\\scriptsize\\vbox{\\tabskip=0pt\\offinterlineskip\n  \\def\\tablerule{\\noalign{\\hrule}}\n  \\halign to 6.18in{\n    \\strut#&\n    \\hfil#&\\vrule#&\\hfil#&\\vrule#&\n\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#\n\\tabskip=0pt\\cr\n&$\\tsi_1\\,\\,$&&$\\,\\,\\si_1\\,\\,$&&\\,\\,$\\si_2$\\,\\,&&\\,\\,$\\si_3$\\ \\,&&\\,\\,$\\tsi_2$\\ \\,&&\\,\\,$\\tsi_3$\\ \\,&&\\,\\,$\\tsi_4$\\ \\,&&\\,\\,$\\si_4$\\ \\,\\,&&\\,\\,$\\si_5$\\ \\,\\,&&\\,\\,$\\si_6$\\ \\,\\,&&\\,\\,$\\si_7$\\ \\,\\,&&\\,\\,$\\tsi_5$\\ \\,\\,&&\\,\\,$\\si_8$\\ \\,\\,&&\\,\\,$\\si_9$\\ \\,\\,&&\\,\\,$\\si_{10}$\\ \\,\\,&&\\,\\,$\\tsi_6$\\ \\,\\,&&\\,\\,$\\tsi_7$\\ \\,\\,&&\\,\\,$\\tsi_8\\ \\,\\,$\\cr\n\\tablerule&$24\\,\\,$&&$\\,\\,276\\,\\,$&&\\,\\,299\\,\\,&&\\,\\,1771\\,\\,&&\\,\\,2024\\,\\,&&\\,\\,2576\\,\\,&&\\,\\,4576\\,\\,&&\\,\\,8855\\,\\,&&\\,\\,17250\\,\\,&&\\,\\,27300\\,\\,&&\\,\\,37674\\,\\,&&\\,\\,40480\\,\\,&&\\,\\,44275\\,\\,&&\\,\\,80730\\,\\,&&\\,\\,94875\\,\\,&&\\,\\,95680\\,\\,&&\\,\\,170016\\,\\,&&\\,\\,299000\\cr\n\\noalign{}}}}\\nonumber\\\\\n&&{\\scriptsize\\vbox{\\tabskip=0pt\\offinterlineskip\n  \\def\\tablerule{\\noalign{\\hrule}}\n  \\halign to 5.6in{\n    \\strut#&\n    \\hfil#&\\vrule#&\\hfil#&\\vrule#&\n\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#&\\vrule#&\\hfil#\\tabskip=0pt\\cr\n&$\\si_{11}$\\ \\,&&\\,\\,$\\tsi_9$\\ \\,\\,&&\\,\\,$\\si_{12}$\\ \\,&&\\,\\,$\\tsi_{10}$\\ \\,&&\\,\\,$\\si_{13}$\\ \\,&&\\,\\,$\\tsi_{11}$\\ \\,\\,&&\\,\\,$\\si_{14}$\\ \\,\\,&&\\,\\,$\\si_{15}$\\ \\,\\,&&\\,\\,$\\si_{16}$\\ \\,\\,&&\\,\\,$\\si_{17}$\\ \\,\\,&&\\,\\,$\\tsi_{12}$\\ \\,\\,&&\\,\\,\\,$\\si_{18}$\\ \\,\\,&&\\,\\,$\\si_{19}\\ \\,\\,$\\cr\n\\tablerule&313950\\,\\,&&\\,\\,315744\\,\\,&&\\,\\,345345\\,\\,&&\\,\\,351624\\,\\,&&\\,\\,376740\\,\\,&&\\,\\,388080\\,\\,&&\\,\\,483000\\,\\,&&\\,\\,644644\\,\\,&&\\,\\,673750\\,\\,&&\\,\\,673750\\,\\,&&\\,\\,789360\\,\\,&&\\,\\,822250\\,\\,&&\\,\\,871884\\cr\n\\noalign{}}}}\\nonumber\\end{align}",
+   "plain": "核对包括平凡行的32个最小维数以及各行是否为旋量表示。同维时保留重数与类型，σ₁₆ 和 σ₁₇ 分开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_20": {
+   "id": "A2892.claim_20",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Asymptotic (1.1)",
+   "original": "$n>N$ for some  $N$ (the coefficients for $n\\le N$ are then checked explicitly).\nThanks to \\cite{CD} we know\n\\begin{equation}\nH_n(g)=\\cO\\left(\\frac{e^{\\pi\\sqrt{8n-1}/2|g|}}{\\sqrt{8n-1}}\\right)\\end{equation}\nwhere $|g|$ denotes the order of $g$, so for all  $n>N$, where $N$ is sufficiently large, $H_n(1)$ will dwarf $H_n(g)$",
+   "plain": "每类各有正常数和阈值，对所有充分大的 n 保留带阶的指数界与分母 √(8n−1)。常数允许依赖类，绝对值作用于 H。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需证明对所有充分大次数有效的估计。"
+  },
+  "A2892.claim_21": {
+   "id": "A2892.claim_21",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Enriques consequence",
+   "original": "Theorems A and B also imply that the elliptic genus of Enriques surfaces can be decomposed\ninto true characters of $M_{12}$ \\cite{EHc} (their elliptic genus is half that of K3 surfaces,\nso positivity comes from Theorem A and integrality from Theorem B). The VOA or string\ntheoretic interpretation of this observation seems quite obscure.",
+   "plain": "每个 n≥1，Hₙ 限制至 M12 后的一半有非负整重数。复数用两整数表示，故比较时交叉乘4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "有限融合数据不能代替所有次数的非负整数证明。"
+  },
+  "A2892.claim_22": {
+   "id": "A2892.claim_22",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Intermediate groups consequence",
+   "original": "to extend to Co$_0$. Of course Theorem C implies that the same conclusion necessarily\nholds when Co$_0$ is replaced there with any subgroup between $M_{24}$ and Co$_0$.",
+   "plain": "给定两个单射群同态，若每个头特征经复合从大群限制而来，也能从中间群限制。不要求中间群为正规子群。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_23": {
+   "id": "A2892.claim_23",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Full translations restrict Gamma",
+   "original": "Note that because we have insisted here on the full group $\\bbZ^2$ of translations,\n$\\Gamma$ must be a subgroup of SL$_2(\\bbZ)$ because it must act on that\ngroup of translations. This is significant because it means we\nwill lose the genus-0 property which played so important a role in Monstrous Moonshine\n--- recall that many of the Monstrous Moonshine Fuchsian groups aren't subgroups of\nSL$_2(\\bbZ)$.",
+   "plain": "行列式1的实矩阵若保持全部整数平移，则四个分量都是整数。只需正向保持即可推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_24": {
+   "id": "A2892.claim_24",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "First head characters through H9",
+   "original": " $A_{00}=20$ is the dimension of the virtual representation $H_{00}=\n \\rho_1-3\\rho_0=\\rho_1-3$,  and $A_n$ is the dimension\n of $H_n$, where $H_0$ is the virtual representation $-2$,  and the next few are\n{\\small\\begin{eqnarray}\n&&H_1=\\rho_2+\\overline{\\rho_2}\\,,\\ \\  H_2=\\rho_3+\\overline{\\rho_3}\\,,\\ \\  H_3=\\rho_7+\\overline{\\rho_7}\\,,\\ \\  H_4=2\\rho_{14}\\,,\\ \\ H_5=2\\rho_{19}\\,,\\nonumber\\\\\n&&H_6=2 \\rho_{20}+2\\rho_{ 16}\\,,\\ \\ H_7=2\\rho_{20}+2\\rho_{19}+2\\rho_{18}+2\\rho_{17}+2\\rho_{13}+2\\rho_{12}\\,,\\nonumber\\\\&&H_8=6 \\rho_{20} +2 \\rho_{19}+2\\rho_{ 18}+4 \\rho_{17}+2 \\rho_{16}+2 \\rho_{15}+2 \\rho_{14}\n+2\\rho_{ 11}+\\rho_{10}+\\overline{\\rho_{10}}+\\rho_8+\\overline{\\rho_8}\\,,\\nonumber\\\\\n&&H_9=10\\rho_{ 20}+8 \\rho_{19}+8 \\rho_{18}+4 \\rho_{17}+4 \\rho_{16}+4 \\rho_{15}+2 \\rho_{14}\n+2 \\rho_{13}+2 \\rho_{12}+ 2\\rho_{10}+2\\overline{\\rho_{10}}\\nonumber\\\\\n&&\\qquad\\qquad +2 \\rho_9+2 \\rho_7+2\\overline{\\rho_7}+ 2 \\rho_6\\,.\\nonumber\n\\end{eqnarray}}",
+   "plain": "H₀₀ 维数20，H₀ 至 H₉ 的印版首项分解按全部类成立。用 maDen 清分母。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_25": {
+   "id": "A2892.claim_25",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Witten fixed points and shortest cycles",
+   "original": "$w_g$ equals the character value of $\\rho_1+1$\nat $g$; note that it vanishes iff $K_g$ doesn't intersect $M_{23}$ --- this isn't  deep: $\\rho_1+1$\nis the permutation representation, so $K_g$ intersects $M_{23}$ iff $\\rho_1+1$ has a fixed point,\niff its character value (which equals the number of fixed-points) is nonzero. $h_g$ is the length of\nthe shortest cycle in the cycle shape of $g$.\nNote that in all cases, $h_g|\\mathrm{gcd}(N,12)$ (where $N$ is the order of the element), and $h_g=1$ iff the conjugacy class $K_g$\nintersects $M_{23}$.  We include for later use the order of the centraliser $C_{M24}(g)$",
+   "plain": "w 对应 1+ρ₁ 及不动点数，h 为最短圈长，整除阶与12，保留与 M23 相交的充要关系。共轭对逐类检查。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_26": {
+   "id": "A2892.claim_26",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Eisenstein identity and modularity (2.12) · p.9 · TeX 520-526 · 左定义和右级数均照印版。maEisensteinDisagreementAtTwo 同时核对两端及外部标准式。",
+   "original": "are given explicitly (i.e. independently of knowing the $H_n(g)$) for all $g\\in M_{24}$ in \\cite{GHV3,EH} (see also Table 2 of \\cite{CD}). Indeed, recall the Eisenstein series $E_2(\\tau)\n=1-24q-72q^2-\\cdots$, a quasi-modular form for SL$_2(\\bbZ)$. Then for each integer $n>1$,\n\\begin{equation} \\label{E2n}\nE_2^{(n)}(\\tau):=\\frac{1}{n-1}(E_2(n\\tau)-E_2(\\tau))=1+\\frac{24}{n-1}\\sum_{k=1}^\\infty\n\\sigma_1(k)\\left(q^k-q^{nk}\\right)\\end{equation}\n is a holomorphic modular form of weight 2\nfor $\\Gamma_0(n)$ with trivial multiplier ($\\sigma_1(k)=\\sum_{d|k}d$). Writing $\\eta(n):=\\eta(n\\tau)$ and $\\eta=\\eta(\\tau)$,",
+   "plain": "所有 d>1，(2.12) 左定义与右级数逐项相等且为权2模形式。左定义保持缺失的 d，不把标准归一化代回原断言。局部核验所得为d=2 的常数项左0右1。 左定义和右级数均照印版。maEisensteinDisagreementAtTwo 同时核对两端及外部标准式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_27": {
+   "id": "A2892.claim_27",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_1A",
+   "original": "we have: $f_{1A}=0$,",
+   "plain": "f_1A 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_28": {
+   "id": "A2892.claim_28",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_2A · p.9 · TeX 529-529 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs28。",
+   "original": "f_{2A}&=&\\frac{4}{3}E_2^{(2)}=\\frac{4}{3}+32q+32q^2+128q^3+32q^4+192q^5+128q^6 +256q^7+32q^8+416q^9\\cdots   \\,,\\nonumber\\\\",
+   "plain": "f_2A 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs28。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_29": {
+   "id": "A2892.claim_29",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_2B",
+   "original": "f_{2B}&=&2\\frac{\\eta^8}{\\eta(2)^4}= 2-16q+48q^2-64q^3+48q^4-96q^5+192q^6 -128q^7 +48q^8- 208 q^9 +\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_2B 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_30": {
+   "id": "A2892.claim_30",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_3A · p.9 · TeX 531-531 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs30。",
+   "original": "f_{3A}&=&\\frac{3}{2}E_2^{(3)}=\\frac{3}{2}+18q+54q^2+18q^3+126q^4+108q^5+54q^6 +144q^7+270q^8 + 18 q^9+\\cdots  \\,,\\nonumber\\\\",
+   "plain": "f_3A 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs30。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_31": {
+   "id": "A2892.claim_31",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_3B",
+   "original": "f_{3B}&=& 2\\frac{\\eta^6}{\\eta(3)^2}=2 - 12 q  + 18q^2 + 24q^3  - 84q^4  + 36q^5  + 72q^6-96q^7+90q^8+ 24 q^9+\\cdots  \\,,\\nonumber\\\\",
+   "plain": "f_3B 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_32": {
+   "id": "A2892.claim_32",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_4A",
+   "original": "f_{4A}&=&2\\frac{\\eta(2)^8}{\\eta(4)^4}=2 - 16q^2 + 48q^4 - 64q^6  +48q^8 +0q^9+\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_4A 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_33": {
+   "id": "A2892.claim_33",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_4B · p.9 · TeX 534-534 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs33。",
+   "original": "f_{4B}&=&  2E_2^{(4)}-\\frac{1}{3}E_2^{(2)}=\\frac{5}{3} + 8q+ 40q^2+ 32q^3+ 40q^4+ 48q^5+ 160q^6 +64q^7+40q^8+ 104 q^9+\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_4B 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs33。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_34": {
+   "id": "A2892.claim_34",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_4C",
+   "original": "f_{4C}&=& 2\\frac{\\eta^4\\eta(2)^2}{\\eta(4)^2}=2 - 8q + 32q^3- 16 q^4- 48q^5 +64q^7 +48q^8- 104 q^9+\\cdots \\,,\\nonumber",
+   "plain": "f_4C 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_35": {
+   "id": "A2892.claim_35",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_5A · p.10 · TeX 537-537 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs35。",
+   "original": "f_{5A}&=& \\frac{5}{3}E_2^{(5)}=\\frac{5}{3} + 10q+ 30q^2+ 40q^3+ 70q^4+ 10q^5+ 120 q^6+80q^7+150q^8 + 130 q^9 +\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_5A 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs35。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_36": {
+   "id": "A2892.claim_36",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_6A · p.10 · TeX 538-538 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs36。",
+   "original": "f_{6A}&=&\\frac{5}{2}E_2^{(6)}-\\frac{1}{2}E_2^{(3)}-\\frac{1}{6}E_2^{(2)}=   \\frac{11}{6 }+ 2q+ 14q^2+ 26q^3+ 38q^4+ 12q^5+ 38 q^6+16q^7+86q^8 + 98 q^9+\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_6A 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs36。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_37": {
+   "id": "A2892.claim_37",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_6B",
+   "original": "f_{6B}&=& 2\\frac{\\eta^2\\eta(2)^2\\eta(3)^2}{\\eta(6)^2}=2 - 4q- 6q^2+ 8q^3+ 12q^4+ 12q^5- 24q^6 -32q^7-6q^8 + 8 q^9+\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_6B 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_38": {
+   "id": "A2892.claim_38",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_7AB · p.10 · TeX 540-540 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs38。",
+   "original": "f_{7AB}&=& \\frac{7}{4}E_2^{(7)}=\\frac{7}{4} + 7q+ 21q^2+ 28q^3+ 49q^4+ 42q^5 + 84q^6+7q^7+105q^8 + 91 q^9  +\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_7AB 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs38。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_39": {
+   "id": "A2892.claim_39",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_8A · p.10 · TeX 541-541 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs39。",
+   "original": "f_{8A}&=& \\frac{7}{3}E_2^{(8)}-\\frac{1}{2}E_2^{(4)}=\\frac{ 11}{6} + 4q+ 12q^2+ 16q^3+ 44q^4+ 24q^5+ 48q^6+32q^7+44q^8+ 52 q^9 +\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_8A 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs39。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_40": {
+   "id": "A2892.claim_40",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_10A",
+   "original": "f_{10A}&=&  2\\frac{\\eta^3\\eta(2)\\eta(5)}{\\eta(10)}=2 - 6q- 2q^2+ 16q^3- 2q^4- 6 q^5- 8q^6-8q^7-2q^8+ 2 q^9 +\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_10A 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_41": {
+   "id": "A2892.claim_41",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_11A · p.10 · TeX 543-543 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs41。",
+   "original": "f_{11A}&=&\\frac{11}{6}E_2^{(11)}-\\frac{22}{5}\\eta^2\\eta(11)^2=\\frac{11}{6} + 22q^2+ 22q^3+ 22q^4+ 22q^5+ 44 q^6 +44q^7+66q^8+ 66 q^9  +\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_11A 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs41。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_42": {
+   "id": "A2892.claim_42",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_12A",
+   "original": "f_{12A}&=& 2\\frac{\\eta^3\\eta(4)^2\\eta(6)^3}{\\eta(2)\\eta(3)\\eta(12)^2}=2 - 6q+ 2q^2+ 6q^3- 6q^4 + 12q^5 - 10 q^6-6q^8 - 6 q^9 +\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_12A 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_43": {
+   "id": "A2892.claim_43",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_12B",
+   "original": "f_{12B}&=& 2\\frac{\\eta^4\\eta(4)\\eta(6)}{\\eta(2)\\eta(12)}=  2 - 8q+ 6q^2+ 8q^3- 4q^4- 24q^6+16q^7-6q^8+ 16 q^9+\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_12B 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_44": {
+   "id": "A2892.claim_44",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_14AB · p.10 · TeX 546-546 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs44。",
+   "original": "f_{14AB}&=&  \\frac{91}{36}E_2^{(14)}-\\frac{7}{12}E_2^{(7)}-\\frac{1}{36}E_2^{(2)}-\\frac{14}{3}\\eta\\eta(2)\\eta(7)\\eta(14)\\nonumber\\\\&=&\\frac{23}{12}- 3q+ 11q^2+ 16q^3+ 11q^4+ 10 q^5+ 16q^6+25q^7+39q^8 + 17 q^9+\\cdots \\,,\\nonumber \\\\",
+   "plain": "f_14AB 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs44。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_45": {
+   "id": "A2892.claim_45",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_15AB · p.10 · TeX 547-547 · 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs45。",
+   "original": "f_{15AB}&=&  \\frac{35}{16}E_2^{(15)}-\\frac{5}{24}E_2^{(5)}-\\frac{1}{16}E_2^{(3)}-\\frac{15}{4}\\eta\\eta(3)\\eta(5)\\eta(15)\\nonumber\\\\&=& \\frac{23}{12} - 2q+ 9q^2+ 13q^3 + 16q^4+ 13q^5+ 24q^6+ 14q^7+15q^8+ 28 q^9+\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_15AB 在引用 [20] 的标准记号下按全部系数核对原印的线性组合，另验 q⁰ 至 q⁹ 十个印出版系数。maEHnormalize 用除数和证明两种参考展开逐项相等。 保留原显示式各因子与首项。将 (2.12) 左端原样代入的另一读法单列在 maSubstitutePrintedLhs45。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_46": {
+   "id": "A2892.claim_46",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_21AB",
+   "original": "f_{21AB}&=&  \\frac{7}{3}\\frac{\\eta^3\\eta(7)^3}{\\eta(3)\\eta(21)}-\\frac{1}{3}\\frac{\\eta^6}{\\eta(3)^2}\n=2 - 5q- 3q^2+ 10q^3 + 7q^4- 6q^5- 12q^6- 5 q^7+6q^8 + 10 q^9+\\cdots \\,,\\nonumber\\\\",
+   "plain": "f_21AB 的独立级数所有系数等于印出表达式，且从常数至 q⁹ 的十项与印版相符。保留印出系数。此行不依赖 (2.12) 的错位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_47": {
+   "id": "A2892.claim_47",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit Fourier expansion f_23AB · p.10 · TeX 550-552 · 保留 23AB 行的 −69、+92、+92、+23。独立级数与印版 q 一次项另验。",
+   "original": "f_{23AB}&=&  \\frac{23}{12}E_2^{(23)}-69\\eta^2\\eta(23)^2+\n92\\eta(2)^2\\eta(46)^2+92\\eta\\eta(2)\\eta(23)\\eta(46)+23\\frac{\\eta^3\\eta(23)^3}{\\eta(2)\\eta(46)}\n\\nonumber\\\\&=& \\frac{23}{12}+ 23q^3+ 23q^4 + 23q^6 + 46q^8+ 23 q^9+\\cdots \\,.\\nonumber\\end{eqnarray} }",
+   "plain": "对标准归一化下的全部系数检验 f₂₃AB 的显示公式及十个前项。原印 η³η(23)³/(η(2)η(46)) 项保留正号，q 项合计 276/11，而紧随其后的级数该项为零。未据此否定独立列出的十项。 保留 23AB 行的 −69、+92、+92、+23。独立级数与印版 q 一次项另验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_48": {
+   "id": "A2892.claim_48",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Eisenstein congruence (2.14) · p.10 · TeX 558-560",
+   "original": "We read off from \\eqref{E2n} and \\eqref{dmz} that\n\\begin{align}\\label{E22}\nE^{(2)}_2&\\equiv 1\\ \\ (\\mathrm{mod}\\ 24)\\,,\\\\",
+   "plain": "按 [20] 式(2.3) 给出的 E₂⁽²⁾，常数项同余 1，其余所有系数被24整除。直接代入第9页错位定义的结果单列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_49": {
+   "id": "A2892.claim_49",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Eisenstein congruence (2.15) · p.10 · TeX 561-561",
+   "original": "E^{(3)}_2&\\equiv 1\\ \\ (\\mathrm{mod}\\ 12)\\,,\\label{E23}\\\\",
+   "plain": "按 [20] 式(2.3) 给出的 E₂⁽³⁾，常数项同余 1，其余所有系数被12整除。分子清分母 2 后检验模24。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_50": {
+   "id": "A2892.claim_50",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Head congruence (2.16)",
+   "original": "\\label{3.2}\n\\eta^3q^{-1/8}\\sum_{n=0}^\\infty H_n(1)\\,q^n&\\equiv -2\\qquad (\\mathrm{mod}\\ 48)\\,.\n\\end{align}",
+   "plain": "η³q^(-1/8) 乘恒等类头级数逐项模48同余−2。常数独立处理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_51": {
+   "id": "A2892.claim_51",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Head check through n=500 including parity (p16 lines 881-883)",
+   "original": " Again, reversing the logic, we can use these\n conjectured expressions for $\\phi_g$ to define class functions $H_{00}(g)$ and $H_n(g)$.\n It\nwas checked by brute force that these class functions are in fact true characters, for\nall $n\\le 500$ (except $H_0$ and $H_{00}$ which are merely virtual).\nThis is our Theorem A.\nThe evenness of these multiplicities mult$_\\rho(H_n)$ has been verified for all $n\\le 500$\nand all real $\\rho$, by Gaberdiel-Hohenegger-Volpato (private communication; see also\n\\cite{GHV2}), which is far more than is necessary.",
+   "plain": "核对 1 至 500 次每个真特征及偶性，另标 H₀、H₀₀ 的虚特征负项。头十项核对不替代 500 项全称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未在内核中完成 500 阶全部重数的精确复核。"
+  },
+  "A2892.claim_52": {
+   "id": "A2892.claim_52",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Power element congruence",
+   "original": "theorem of Brauer. It is a refinement of the following basic idea, which the reader can\nverify for himself: If $\\chi$ is an integer-valued character and $g$ is an element of order a prime\npower $p^\\pi$, then $\\chi(g)\\equiv \\chi(e)$ (mod $p$).",
+   "plain": "任意有限群的整数值表示特征在 p 幂阶元与单位元处同余模 p。维数任意，p 为素数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需对任意有限群的矩阵表示证明迹的模 p 性质。"
+  },
+  "A2892.claim_53": {
+   "id": "A2892.claim_53",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Valence and five coefficients",
+   "original": "as we will see.\nSuppose $f(\\tau)=\\sum_{n=0}^\\infty f_n q^n,g(\\tau)=\\sum_{n=0}^\\infty g_nq^n$ are holomorphic\nmodular forms of weight $k\\in\\bbZ$ for some finite-index subgroup $\\Gamma$ and\n multiplier $\\mu:\\Gamma\n\\rightarrow \\bbC^\\times$, and $\\mu$ has finite\norder $M$. If the Fourier coefficients $f_n,g_n$ are equal for all $n\\le k\\|\\mathrm{SL}_2(\\bbZ)/\\Gamma\\|\n/12$, then $f=g$. This is an immediate consequence of the classical valence formula for\n$\\Gamma$ applied to $(f-g)^M$. Incidentally, because of this and Lemma 1, the $q$-expansions\nprovided earlier are more than enough to uniquely specify $f_g$\n (and hence $\\phi_g$)  --- in fact the coefficients\n$n\\le 5$ suffice. What is much more surprising is that this also applies to the modular",
+   "plain": "有限指数群、整数权、同有限阶乘子、逐阶至 km/12 相等推出模形式相等；各类指定权2情形至 q⁵ 即可。系数从0开始，包含端点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "仍缺零点计数及各类指数上界的联合证明。"
+  },
+  "A2892.claim_54": {
+   "id": "A2892.claim_54",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Theta and head integrality · p.13 · TeX 739-759 · 第13页既写 θ₃⁴+θ₄⁴≡1 (mod 3)，又写常数 2。两式并列，局部矛盾不涉及 H 的整数性。",
+   "original": "\\noindent\\textit{Proof.}  First, we need to show the class functions $H_n$ are integer-valued.\nWe will do this by studying the $f_g$'s.\nOne complication is that the coefficients of $f_g(\\tau)$ are not quite integers, as can be seen\nby the displayed values in Section 2. The problem is the constant term $\\frac{1}{4}$ in\nthe middle term  of \\eqref{eq:fg}, and the\n12 in the denominator of its first term. In fact only the constant term of $w_g\\,(\\theta_3^4\n+\\theta_4^4)/{12}-w_g\\theta_3\\theta_4/{4}$ can\nfail to be integral. To see this, it suffices to show that $\\theta_3\\theta_4\\in 1+4q\\bbZ[[q]]$\nand $\\theta_3^4+\\theta_4^4\\in 2+12q\\bbZ[[q]]$. That these both hold modulo 4 follows\nfrom $\\theta_3=1+2\\sum+2\\sum'$ and $\\theta_4=1+2\\sum-2\\sum'$, using obvious notation.\nThat $\\theta_3^4+\\theta_4^4\\equiv 1$ (modulo 3) follows from  comparing $(\\theta_3^4+\n\\theta_4^4)^2$ and $E_4$ modulo 3, using Lemma 3 with $\\Gamma=\\Gamma(2)$.\nFrom Lemma 3(b) and checking the integrality of the first few coefficients of $f_g$ we learn now\nthat all coefficients of $f_g-w_g\\,(\\theta_3^4\n+\\theta_4^4)/{12}+w_g\\theta_3^2\\theta_4^2/{4}$ are integral (the theta function contribution\nkills the fractional part of the constant term). This means that all coefficients of each $f_g$ are\nintegral except possibly for the constant term, and also (from the first equality in \\eqref{eq:fg})\nthat all coefficients of\n$\\eta^3q^{-1/8}\\sum H_n(g)q^n$ are integral. Since $\\eta^3q^{-1/8}$ is invertible in the ring\n$\\bbZ[[q]]$, we find that $H_n(g)\\in\\bbZ$ for all $n\\ge 0$ and all $g\\in M_{24}$.",
+   "plain": "半次 q 格上保留 θ 的幂次、模3、4、12、奇项消失及据此关于 f 和 H 的各项整性。合取式的首项失败，未据此否认 H 的整性。局部核验所得为θ₃⁴+θ₄⁴ 常数项为2，模3并非1。 第13页既写 θ₃⁴+θ₄⁴≡1 (mod 3)，又写常数 2。两式并列，局部矛盾不涉及 H 的整数性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_54",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_55": {
+   "id": "A2892.claim_55",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Implication (3.1)",
+   "original": "This invertibility of $\\eta^3q^{-1/8}$ directly gives us the useful implication:\n\\begin{equation}\\label{3.2b}\nlf_g\\in m\\bbZ[[q]]\\,\\Rightarrow\\, lH_n(g)\\equiv l\\frac{w_g}{24}H_n(1)\\ \\ (\\mathrm{mod}\\ m)\n\\end{equation}\nfor all $n\\ge 0$, for any choice of $l,m\\in\\bbZ$ and all $g\\in M_{24}$.",
+   "plain": "对每一类以及整数 l,m，lf 各项是 m 的倍数，则相应 l 倍 H 差逐项也为 m 的倍数。先清公共分母，零整除也按等式处理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_56": {
+   "id": "A2892.claim_56",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Pair (3,2A)",
+   "original": "A typical example is the pair $(3,2A)$. From\nTable 3 we see that $S=K_{2A}\\cup K_{6A}$. Note that $\\chi(2A)\\equiv_3 \\chi(6A)$,\nfor all irreducible $\\chi$, so  we need to show $H_n(2A)\\equiv_3\nH_n(6A)$ for all $n$.\nWe claim that $f_{2A}-4f_{6A}\\in3\\bbZ[[q]]$. To see this, first note that $f_{2A}-4f_{6A}$ is a modular form\nfor $\\Gamma_0(6)$ with integer $q$-expansion and trivial multiplier, so by Lemma 3(a) it suffices to check that\n3 divides the $q^l$-coefficient of $f_{2A}-4f_{6A}$ for all $0\\le l\\le 2$, which is trivial\nto do from the expansions collected in Section 2. By \\eqref{3.2b} or otherwise, this implies\n$H_n(2A)\\equiv_3 H_n(6A)$ for all $n$ and we're done.",
+   "plain": "对 (3,2A) 的两列，所有不可约角色与 H 的模3关系，以及 f₂A−4f₆A 的全系数模3整除及 Γ₀(6) 模性。截面和截止 q² 见 T7。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺 Γ₀(6) 权2模性与全阶同余的联合证明。"
+  },
+  "A2892.claim_57": {
+   "id": "A2892.claim_57",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Pair (3,5A) · p.14 · TeX 786-789 · 在 (3,5A) 段照印保留 H 的下标 5 及 f 的下标 3。依 (3.2b) 的 mℤ[[q]] 读同余。依 (3.2b) 的 mℤ[[q]] 读同",
+   "original": "The pair $(3,5A)$ is also easy. Here $S=5A\\cup 15A\\cup 15B$, and we find $\\cM_{(3,5A)}\n=R_3$-span$\\{(0,1,-1),(1,-1,0)\\}$ using obvious notation. $H_n(15A)=H_n(15B)$ for all $n$ follows from\n$f_{15A}=f_{15B}$; $H_n(5A)\\equiv_5 H_n(15A)$ follows from $f_{5A}\\equiv_3\n4f_{15A}$, proved in the usual manner using $\\Gamma_0(15)$. The pairs",
+   "plain": "核 (3,5A) 的 R₃ 生成元、两种 15 类的 H 相等、与 5A 同余模5及 f 同余模3。按印版保留模5，不据此排除模3。局部核验所得为n=2 时 H(5A)=2，H(15A)=−1，差3。 在 (3,5A) 段照印保留 H 的下标 5 及 f 的下标 3。依 (3.2b) 的 mℤ[[q]] 读同余。依 (3.2b) 的 mℤ[[q]] 读同余。15A 与 15B 的 f 相同，差式保留 Γ₀(15) 模性。maPair35AtTwo 分别计算两个余数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_58": {
+   "id": "A2892.claim_58",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Pair (3,7AB) · p.14 · TeX 791-794 · E₂⁽³⁾ 按引用 [20] 的常数 1 计。原来代入 (2.12) 左式得到的常数项检验不足以决定本条。",
+   "original": "For $(3,7AB)$, we need $H_n(7AB)\\equiv_3 H_n(21AB)$ for all $n$. Using \\eqref{eq:fg}, as well as the congruences\n\\eqref{3.2},\\eqref{E23}, this is equivalent to verifying that  $4f_{7AB}- f_{21AB}\\equiv_3 2E_2^{(3)}$,\nwhich by Lemma 3 for $\\Gamma=\\Gamma_0(63)$ requires checking up to $q^{16}$.",
+   "plain": "全部 n 和所有 7A、7B 对 21A、21B 的 H 同余，与 4f₇AB−f₂₁AB≡2E₂⁽³⁾ (mod 3) 的等价及 Γ₀(63) 的 q¹⁶ 阈值。 E₂⁽³⁾ 按引用 [20] 的常数 1 计。原来代入 (2.12) 左式得到的常数项检验不足以决定本条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "标准归一化下仍需逐阶验证 H 与 f 的同余及其双向推导。"
+  },
+  "A2892.claim_59": {
+   "id": "A2892.claim_59",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Pair (2,3A) · p.14 · TeX 795-800 · 第11页 M 为逐不可约角色正交模。第14页所列生成元含 (1,1,1)，照印检查其与平凡行的点积。",
+   "original": "For $(2,3A)$, $S=3A\\cup 6A\\cup 12A$ and $\\cM_{(2,3A)}=R_2$-span$\\{(2,-2,0),(1,1,1)\\}$,\nso we need to verify that $H_n(3A)\\equiv_2 H_n(6A)$ and $H_n(3A)+H_n(6A)\n\\equiv_8 2H_n(12A)$, for all $n$. Using now \\eqref{E22}, this is equivalent to verifying that  $f_{3A}\\equiv_2 f_{6A}$\nand $f_{3A}+9f_{6A}-2f_{12A}\\equiv_8 -2E_2^{(2)}$. The former requires checking up\nto $q^2$ (use $\\Gamma_0(6)$), while the latter requires checking up to\n$q^8$ (use $\\Gamma_0(24)$). The pair $(2,3B)$ is handled similarly.",
+   "plain": "按 3A、6A、12A 顺序保留两行 R₂ 生成元、H 及 f 模2和模8条件及对应阈值。只反驳张成式，后续同余须另论。局部核验所得为全1向量与平凡角色内积和为3，不被8整除。 第11页 M 为逐不可约角色正交模。第14页所列生成元含 (1,1,1)，照印检查其与平凡行的点积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_60": {
+   "id": "A2892.claim_60",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Pair (3,1A) · p.14 · TeX 801-805 · 第14页的 M 仍用第11页未加权定义，模 3³。全1生成元不作对偶替换。",
+   "original": "The pair $(3,1A)$ has $S=1A\\cup 3A\\cup 3B$ and $\\cM_{(3,1A)}=R_3$-span$\\{(1,1,1),(0,9,3),\n(0,0,9)\\}$, so we need to establish $H_n(1A)\\equiv_3 H_n(3B)$ and\n$H_n(3A)\\equiv_{27} 3H_n(3B)-2H_n(1A)$ for all $n$. These are equivalent to\n$f_{3B}\\equiv_3 2E_2^{(3)}$ and $4f_{3A}-12f_{3B}\\equiv_{27} 9E_2^{(3)}$.",
+   "plain": "按 1A、3A、3B 排列的三个 R₃ 生成元及模3、27下 H 与 f 的条件。保留原顺序，不变换对偶。局部核验所得为全1向量与平凡角色点积为3，不被27整除。 第14页的 M 仍用第11页未加权定义，模 3³。全1生成元不作对偶替换。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_61": {
+   "id": "A2892.claim_61",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Pair (2,1A) · p.14 · TeX 807-824 · 照印保留七列六个向量及六条配对同余，Γ₀(16) 模性含 E₂⁽²⁾。全1行在平凡角色处的检验只针对生成元断言。",
+   "original": "Finally, $\\cM_{(2,1A)}$ is the span of $(1,1,1,1,1,1,1)$, $(-22,-6,2,2,-2,2,0)$,\n$(44,12,28,4,4,0,0)$, $(-24,8,24,8,0,0,0)$, $(-208,-16,16,0,0,0,0)$, $(448,64,0,0,0,0,0)$, using\nobvious notation. Therefore we need to verify\n\\begin{align*}&H_n(4C)\\equiv H_n(8A)\\ \\ (\\mathrm{mod}\\ 2)\\,,\\\\\n&H_n(4B)\\equiv 2H_n(8A)-H_n(4C)\\ \\    (\\mathrm{mod}\\ 4)\\,,\\\\\n&H_n(4A)\\equiv H_n(4B)+2 H_n(4C) -2H_n(8A)\\ \\   (\\mathrm{mod}\\ 8)\\,,\\\\\n&H_n(2B)\\equiv 3H_n(4A)+4H_n(4B)+2H_n(4C)+8H_n(8A)\\ \\  (\\mathrm{mod}\\ 16)\\,,\\\\\n&H_n(2A)\\equiv -H_n(2B)+4H_n(4A)+6H_n(4B)-8H_n(8A)\\ \\  (\\mathrm{mod}\\ 64)\\,,\\\\\n&H_n(1A)\\equiv 7H_n(2A)-6H_n(2B)+8H_n(4A)+24H_n(4B)+32H_n(4C)-64H_n(8A)\\ \\ (\\mathrm{mod}\\ 1024)\\end{align*}\nfor all $n$. These are equivalent to\n\\begin{align*}\n&2f_{4C}\\equiv 2f_{8A}+E_2^{(2)}\\ \\  (\\mathrm{mod}\\ 4)\\,,\\\\\n&f_{4B}\\equiv 2f_{8A}-f_{4C}\\ \\  (\\mathrm{mod}\\ 4)\\,,\\\\\n&f_{4A}\\equiv f_{4B}+2f_{4C}-2f_{8A}\\ \\  (\\mathrm{mod}\\ 8)\\,,\\\\\n&f_{2B}\\equiv 3f_{4A}+4f_{4B}+2f_{4C}+8f_{8A}+8E_2^{(2)}\\ \\  (\\mathrm{mod}\\ 16)\\,,\\\\\n&f_{2A}\\equiv -f_{2B}+4f_{4A}+6f_{4B}-8f_{8A}\\ \\  (\\mathrm{mod}\\ 64)\\,,\\\\\n&7f_{2A}-6f_{2B}+8f_{4A}+24f_{4B}+32f_{4C}-64f_{8A}\\equiv 0\\ \\  (\\mathrm{mod}\\ 1024)\\,,\\end{align*}\nrespectively, where all of these are modular forms for $\\Gamma_0(16)$.\\qquad\\textit{QED}\\medskip",
+   "plain": "按 1A 至 8A 指定七列的六行 R₂ 生成元、六组 H 与 f 同余及 Γ₀(16) 条件。不从生成元错误推出 H 的任一同余为假。局部核验所得为全1向量与平凡角色点积为7，不被1024整除。 照印保留七列六个向量及六条配对同余，Γ₀(16) 模性含 E₂⁽²⁾。全1行在平凡角色处的检验只针对生成元断言。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_61",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_62": {
+   "id": "A2892.claim_62",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Multiplicity bound (4.1)",
+   "original": " Let's begin with an elementary observation. By the triangle inequality,\n\\begin{equation}\n\\mathrm{mult}_{H_k}(\\rho)=\\sum_g\\frac{H_k(g)}{|C_{M24}(g)|}\\overline{\\rho(g)}\\ge\n \\frac{H_k(1)}{|{M24}|}{\\rho(1)}-\\sum_{g\\ne 1}\\frac{|H_k(g)|}{|C_{M24}(g)|}|{\\rho(g)}|\n\\label{posbound}\\end{equation}\nwhere the sum is over all conjugacy classes of $M_{24}$. Since there always is the trivial bound\n$\\rho(1)\\ge|\\rho(g)|$ (which itself follows immediately from the triangle inequality), our strategy to show $\\mathrm{mult}_{H_k}(\\rho)>0$\nis to show $H_k(1)$ is much larger in modulus than the other character values $H_k(g)$,",
+   "plain": "每个正次数与不可约行，角色内积为实，保留单位元贡献减其余25项的下界以及单个特征值的维数界。mxHeadC 为 maHead 除去公共尺度的按合并类取值表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_63": {
+   "id": "A2892.claim_63",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Eta multiplier and equivalent omega formulas (4.2–3)",
+   "original": "$f_g$ is $\\rho_{|g|;h_g}$, where $\\rho_{n;h}$ sends $\\left({a\\atop c}{b\\atop d}\\right)\\in\\Gamma_0(n)$ to $e\\left(\\frac{ cd}{nh}\\right)$.\nThe multiplier $\\eps$ of $\\eta$ sends $\\left({a\\atop c}{b\\atop d}\\right)\\in\\mathrm{SL}_2(\\bbZ)$ (with $c>0$)\n to\n\\begin{equation}\n\\frac{1-\\I}{\\sqrt{2}} \\omega_{-d,c}e\\left(\\frac{a+d}{24c}\\right)\\,,\\end{equation}\nwhere\n\\begin{align}\n\\omega_{d,c}=&\\prod_{\\mu=1}^k\\exp(\\pi\\I\\,\\left(\\left(\\frac{h\\mu}{k}\\right)\\right)\\,\\left(\\left(\\frac{\\mu}{k}\\right)\\right)\\,)\n\\nonumber\\\\ =&\\left\\{\\begin{matrix}\\left(\\frac{-d}{c}\\right)\\,e\\left(\\frac{-1}{8}(c-1)+\\frac{-1}{24}(c-\\frac{1}{c})(\n2d+d'-d^2d')\\right)&\\mathrm{if}\\ c\\ \\mathrm{is\\ odd}\\\\\n\\left(\\frac{-c}{d}\\right)\\,e\\left(\\frac{-1}{8}(2-cd-d)+\\frac{-1}{24}(c-\\frac{1}{c})(\n2d+d'-d^2d')\\right)&\\mathrm{if}\\ c\\ \\mathrm{is\\ even}\\end{matrix}\\right.\\,.\\label{sdc}\\end{align}\nHere, $((x))=x-\\lfloor x\\rfloor-1/2$ unless $x\\in\\bbZ$ in which case $((x))=0$.\nWe write here $d'$ for any solution to $dd'\\equiv_c 1$.\n$\\left(\\frac{d}{c}\\right)$ denotes the Jacobi symbol.\n The first expression for $\\omega_{d,c}$ is the most familiar; the second  (due to Rademacher \\cite{Rad}) is more useful for us.",
+   "plain": "所有 SL₂(ℤ) 矩阵 c>0 及上半平面变量，η 用原乘积、平方根取主支，等式并列所有 dd′≡1 的奇偶 Jacobi 公式。p17 首行 h,k 为 Dedekind 和的形参，按 ω(d,c) 代入。偶 c 负 d 的符号按 Kronecker 延拓，若仅允许 Jacobi 正分母需另记这部分歧义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需证明 Dedekind 乘积的变换律与两种奇偶公式。"
+  },
+  "A2892.claim_64": {
+   "id": "A2892.claim_64",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Rademacher formula and convergence (4.4)",
+   "original": "We learn in eq.(6.1) of \\cite{CD} (see also \\cite{EHa} for the special case $g=1$) that\n\\begin{equation}H_k(g)=\\frac{4\\pi}{(8k-1)^{1/4}}\\sum_{c=1}^\\infty\\frac{1}{|g|\\,c}I_{1/2}\\left(\\frac{\\pi}{2c\\,|g|}\\sqrt{8k-1}\\right)\\,S(k,|g|\\,c,\\epsilon^{-3}\\rho_{|g|;h_g})\\,,\\label{Hk}\\end{equation}\nwhere $I_{1/2}(x)=\\sqrt{\\frac{2}{\\pi x}}\\sinh(x)$ and $S$ is (up to a constant) a generalised Kloosterman sum\nfor $\\Gamma_0(|g|)$:\n\\begin{equation}  \\label{kloos}\nS(k,nc,\\epsilon^{-3}\\rho_{n;h})=\\sum_{{0<d\\le nc\\atop \\mathrm{gcd}(d,nc)=1}}\n\\omega_{d,nc}^{-3}e\\left(\\frac{-cd}{h}\\right)\\,e\\left(\\frac{kd }{nc}\\right)\\end{equation}",
+   "plain": "全26类、k>0，以原式的阶与最短圈长取 Bessel 加权级数，从 c=1 依序收敛且和给出 H。H 用独立卷积定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺 Rademacher 级数的有序收敛及求值证明。"
+  },
+  "A2892.claim_65": {
+   "id": "A2892.claim_65",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Small argument Bessel (4.6)",
+   "original": "Fix integers $n,h,k>0$ and define $L=\\frac{\\pi}{n}\\sqrt{2k-1}$ (so $\\pi \\sqrt{2k-1}/(2nc)<1$\nif $c>L$).  We have the elementary bounds:\n\\begin{align}\n&\\left|I_{1/2}(x)-\\sqrt{\\frac{2x}{\\pi}}\\right|\\le\\frac{1}{5}\\sqrt{\\frac{2x^5}{\\pi}}\\qquad\\mathrm{for}\\\n0<x<1\\,;\\label{smallx}\\\\",
+   "plain": "所有实数 0<x<1，I_{1/2} 定义为 √(2/(πx))sinh(x)，保留 1/5 和 x⁵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_65",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_66": {
+   "id": "A2892.claim_66",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Large argument Bessel (4.7)",
+   "original": "&|I_{1/2}(x)|<\\frac{e^x}{\\sqrt{2\\pi x}}\\qquad\\mathrm{for\\ all}\\ 0<x\\,;\\label{bigx}\\\\",
+   "plain": "所有实数 x>0，绝对值严格小于 exp(x)/√(2πx)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_66",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_67": {
+   "id": "A2892.claim_67",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Uniform Kloosterman (4.8) · p.18 · TeX 989-989 · (4.5) 对全部互素 d 直接相加。反例 n=h=1 已满足乘子限制，未另除以项数。",
+   "original": "&|S(k,nc,\\epsilon^{-3}\\rho_{n;h})|\\le 1\\qquad\\mathrm{for\\ all}\\ c\\in\\bbZ_{>0}\\,\\label{naive}\\end{align}",
+   "plain": "对 h∣gcd(n,24) 的所有正 n,h,k,c 主张原 Kloosterman 和的模至多1。取 n=h=1、k=c=3 实为 √3。mxUnrestrictedNaive 另证自由正参数原句亦不成立。 (4.5) 对全部互素 d 直接相加。反例 n=h=1 已满足乘子限制，未另除以项数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_67",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_68": {
+   "id": "A2892.claim_68",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Claimed Weil growth for S · p.18 · TeX 990-991 · 在引文 [6] 的乘子域 h∣gcd(n,24) 保留所有正 k 和渐近常数。另存第18页未限制 h 的读法。",
+   "original": "(in fact Lemma 6 below will give us the Weil bound $|S|\\le O(\\sqrt{c})$, but \\eqref{naive}\nis adequate). These inequalities immediately imply  the crude bounds",
+   "plain": "固定 n,h,k>0，h∣gcd(n,24)，存在 C>0 和正整数阈值，对所有超过或等于此阈值的 c，原和模至多 C√c。mxFreeParameters68 另列自由参数原式。 在引文 [6] 的乘子域 h∣gcd(n,24) 保留所有正 k 和渐近常数。另存第18页未限制 h 的读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺对全部充分大模数有效的原阶界证明。"
+  },
+  "A2892.claim_69": {
+   "id": "A2892.claim_69",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Initial segment (4.9) · p.18 · TeX 992-996 · “These inequalities immediately imply”明确引用 (4.8)。mxWithoutUniform69 另列同一乘子域的无",
+   "original": "\\begin{align}\n&\\left|\\frac{1}{(8k-1)^{1/4}}\\sum^{\\lfloor L\\rfloor}_{c=2}\\frac{1}{c}I_{1/2}\\left(\\frac{\\pi\\sqrt{8k-1}}{2nc}\\right)\n\\,S(k,nc,\\epsilon^{-3}\\rho_{n;h})\\right|\\nonumber\\\\\n&\\ \\ \\ \\ \\le \\frac{\\sqrt{n}}{\\pi\\sqrt{8k-1}}\\sum_{c=2}^{\\lfloor L\\rfloor}\n\\frac{1}{\\sqrt{c}}e^{\\pi\\sqrt{8k-1}/(2nc)}<\\frac{1}{\\sqrt{2n}}e^{\\pi\\sqrt{8k-1}/(4n)}\\,,\\\\",
+   "plain": "在原文乘子范围和 (4.8) 下，c 从2到 ⌊L⌋ 的初段使用 1/c，先弱后严格比较两个原印上界。mxUnconditionalInitial 保留原不带前提式与检验。 “These inequalities immediately imply”明确引用 (4.8)。mxWithoutUniform69 另列同一乘子域的无条件断言。原来无条件的检验仅适用于忽略该依赖的读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "仍需从印出的初等界推导完整初段比较，不能沿用违反前提的无条件反例。"
+  },
+  "A2892.claim_70": {
+   "id": "A2892.claim_70",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Tail (4.10) · p.18 · TeX 997-1004 · 保留 h∣gcd(n,24) 及 (4.8) 的依赖，尾和从上取整开始，原两步不等式同时保留。",
+   "original": "&\\left|\\frac{1}{(8k-1)^{1/4}}\\sum_{c=\\lceil L\\rceil}^\\infty \\frac{1}{nc}I_{1/2}\\left(\\frac{\\pi\\sqrt{8k-1}}{2nc}\\right)\n\\,S(k,nc,\\epsilon^{-3}\\rho_{n;h})\\right|\\nonumber\\\\\n&\\ \\ \\ \\ \\le \\left|\\sum_{c=\\lceil L\\rceil}^\\infty (nc)^{-3/2}S(k,nc,\\epsilon^{-3}\\rho_{n;h})\\right|+\\frac{\\pi^2(8k-1)}{20n^{7/2}}\\sum_{c=\\lceil L\\rceil}^\\infty c^{-7/2}\\nonumber\\\\\n&\\ \\ \\ \\\n\\le |Z_{n;h}(3/4)|+\\frac{\\pi\\sqrt{8k-1}}{n^{5/2}}+\\frac{7\\pi^2(8k-1)}{80n^{7/2}}\\,,\\end{align}\nwhere $Z_{n;h}$ is the Selberg-Kloosterman zeta function\n\\begin{equation} \\label{zeta}\nZ_{n;h}(s)=\\sum_{c=1}^\\infty S(k,nc,\\epsilon^{-3}\\rho_{n;h})\\,(nc)^{-2s}\\,.\\end{equation}",
+   "plain": "正 n,h,k 满足乘子条件，(4.8) 成立时从 ⌈L⌉ 起按原序求三个复级数和一个实幂和，保留 1/(nc)、两步弱上界、各幂及常数。mxWithoutUniform70 和 mxFreeParameters70 单列同参数和扩域无条件式。 保留 h∣gcd(n,24) 及 (4.8) 的依赖，尾和从上取整开始，原两步不等式同时保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未在原乘子范围和引用界下完成收敛性与两步尾和上界，未用不相容条件证明。"
+  },
+  "A2892.claim_71": {
+   "id": "A2892.claim_71",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Conditional convergence at s=3/4 · p.19 · TeX 1009-1011 · [6] Theorem 9.1 的收敛范围 h∣gcd(n,24) 与本文另称不绝对收敛分开列出。",
+   "original": "We know from \\cite{CD} that the defining series \\eqref{zeta} converges there, but it follows from\nLemma 4 below that this convergence is not absolute, and in any event it seems difficult to use\nthe analysis of \\cite{CD} to obtain an explicit bound  (as a function in $k$).",
+   "plain": "任意正 k,n 及 h∣gcd(n,24) 的正 h，有序部分和在 s=3/4 收敛而范数级数不收敛。mxFreeParameters71 另存未加引文限制的全称读法。 [6] Theorem 9.1 的收敛范围 h∣gcd(n,24) 与本文另称不绝对收敛分开列出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "待验证所引收敛定理对给定 n,h 的范围以及不绝对收敛。"
+  },
+  "A2892.claim_72": {
+   "id": "A2892.claim_72",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Twist shift",
+   "original": "Replacing $c$ everywhere with $nc$ establishes the $h=1$ case of Lemma 4. Arbitrary $h|n$ is handled through the elementary\nobservation that $S(k,nc,\\epsilon^{-3}\\rho_{n;h})=S(k-c^2n/h,nc,\\epsilon^{-3}\\rho_{n;1})$.",
+   "plain": "所有 k 整数及正 n,h,c，h∣n，比较 S(k,nc,h) 与 S(k−c²n/h,nc,1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_72",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_73": {
+   "id": "A2892.claim_73",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "SL2 discriminant and value invariants",
+   "original": "triples $(Q;r,s)$, where $Q$ is integral and positive-definite with discriminant $D$ and\nwhere $r,s$ are coprime integers satisfying $Q(r,s)=C$. Any $\\left(\\begin{matrix} a&b\\\\ c&d\\end{matrix}\\right)\\in\\mathrm{SL}_2(\\bbZ)$ acts on $(Q;r,s)\\in\\mathcal{Q}(C,D)$ by sending\n$Q(x,y)$ to  $Q(ax+by,cx+dy)$ and  $(r,s)$ to $(dr-bs,-cr+as)$. In particular, it is easy to\nverify that if $(Q;r,s)$ and $(Q';\\tilde{r},\\tilde{s})$\nare in the same SL$_2(\\bbZ)$-orbit then\n$Q,Q'$ have the same discriminant and $Q(r,s)=Q'(\\tilde{r},\\tilde{s})$. Then Hooley",
+   "plain": "所有 C>0,D<0、整系数正定原始标记三元组和行列式 1 矩阵，代换 Q 与标记逆变换保持判别式及表示值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_73",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_74": {
+   "id": "A2892.claim_74",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Hooley root correspondence as quoted · p.21 · TeX 1099-1101 · 原印条件是 m²≡1 (mod 4C)，未用 D 改写 1。此处仅核所引文字。",
+   "original": "$Q,Q'$ have the same discriminant and $Q(r,s)=Q'(\\tilde{r},\\tilde{s})$. Then Hooley\nobserves that there is a bijection between the integers $0\\le m<2C$ satisfying $m^2\\equiv_{4C} 1$,\nand SL$_2(\\bbZ)$-orbits in $\\mathcal{Q}(C,D)$.",
+   "plain": "C>0,D<0，根 m 在 0≤m<2C 且 m²≡1 mod 4C，对应 SL₂ 整轨道。仅核本文引述，非对 Hooley 原定理归错。局部核验所得为C=2,D=−3，根 1 存在。原始标记可延拓为行列式 1 的首列，变换后首系数为 2，判别式条件迫使某整数平方模 8 为 5。 原印条件是 m²≡1 (mod 4C)，未用 D 改写 1。此处仅核所引文字。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_74",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_75": {
+   "id": "A2892.claim_75",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Q equals Qn · p.21 · TeX 1103-1106 · 原印 Q(C,D)=Q_n(C,D)，此前已选任意 n≥1，未把右侧换成 Q₁。",
+   "original": "We need to generalise this in two ways. First, choose any integer $n\\ge 1$. Write\n$\\mathcal{Q}_n(C,D)$ denote the set of all triples $(Q;r,ns)$, where $Q=[n\\alpha,\\beta,\\gamma]$\nis positive-definite and of discriminant $D$, $\\alpha,\\beta,\\gamma,r,s\\in\\bbZ$, gcd$(r,ns)=1$,\nand $Q(r,ns)=nC$. For example, $\\mathcal{Q}(C,D)=\\mathcal{Q}_n(C,D)$.",
+   "plain": "任意 n,C 正及 D<0，mxOrd 1 表示 Q，mxOrd n 强制首系数、第二坐标被 n 整除且值为 nC。n=1 读法另行区分。局部核验所得为n=2,C=1,D=−4，三元组 [1,0,1];(1,0) 只属于前者。 原印 Q(C,D)=Q_n(C,D)，此前已选任意 n≥1，未把右侧换成 Q₁。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_75",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_76": {
+   "id": "A2892.claim_76",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Gamma0 action",
+   "original": "We need to generalise this in two ways. First, choose any integer $n\\ge 1$. Write\n$\\mathcal{Q}_n(C,D)$ denote the set of all triples $(Q;r,ns)$, where $Q=[n\\alpha,\\beta,\\gamma]$\nis positive-definite and of discriminant $D$, $\\alpha,\\beta,\\gamma,r,s\\in\\bbZ$, gcd$(r,ns)=1$,\nand $Q(r,ns)=nC$. For example, $\\mathcal{Q}(C,D)=\\mathcal{Q}_n(C,D)$.\nIt is elementary to show that the group $\\Gamma_0(n)$ acts on $\\mathcal{Q}_n(C,D)$.",
+   "plain": "Γ₀(n) 按 p20 代换定义右作用，验证单位、封闭、复合，含正性、系数和向量整除、原始性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_76",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_77": {
+   "id": "A2892.claim_77",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Qn;1 equals Qn · p.21 · TeX 1109-1112 · 第21页此句写 h=1。前条取值为 nC，本条定义仍写 C，分别代入。",
+   "original": "Secondly, suppose  that $h$ divides gcd$(n,24)$ and that gcd($n/h-1,h)=1$.  Write $n'=n/h$. Let\n$\\mathcal{Q}_{n;h}(C,D)$ denote the set of all triples $(Q;r,ns)$ where $Q=[n\\alpha,\\beta,\\gamma/h]$ is positive-definite and of discriminant $D$, $\\alpha,\\beta,\\gamma,r,s\\in \\bbZ$,\n$\\gamma\\equiv_h\\alpha$, gcd$(r,n's)=1$, and $Q(r,ns)=C$. Of course $\\mathcal{Q}_{n;1}(C,D)\n=\\mathcal{Q}_n(C,D)$. Recall the group $\\Gamma_0(n|h)$, which can be defined equivalently",
+   "plain": "所有 n,C 正及 D<0，h=1 时比较取值 C 与取值 nC 两定义。若将 Qn;h 定义改回 nC 则此例消失。局部核验所得为[2,1,1];(1,0), n=2,C=1,D=−7 正好取值 2，不能同时等于 1。 第21页此句写 h=1。前条取值为 nC，本条定义仍写 C，分别代入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_77",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_78": {
+   "id": "A2892.claim_78",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Twisted Gamma group and action",
+   "original": "$\\mathcal{Q}_{n;h}(C,D)$ denote the set of all triples $(Q;r,ns)$ where $Q=[n\\alpha,\\beta,\\gamma/h]$ is positive-definite and of discriminant $D$, $\\alpha,\\beta,\\gamma,r,s\\in \\bbZ$,\n$\\gamma\\equiv_h\\alpha$, gcd$(r,n's)=1$, and $Q(r,ns)=C$. Of course $\\mathcal{Q}_{n;1}(C,D)\n=\\mathcal{Q}_n(C,D)$. Recall the group $\\Gamma_0(n|h)$, which can be defined equivalently\nas either the conjugate of $\\Gamma_0(n')$ by $\\left({h\\atop 0}{0\\atop 1}\\right)$,\nor as the set of all determinant-1 matrices of the form $\\left({a\\atop nc}{b/h\\atop d}\\right)$\nfor $a,b,c,d\\in\\bbZ$. Let  $\\Gamma_0(n;h)$ denote the set of all  $\\left({a\\atop nc}{b/h\\atop d}\\right)\n\\in\\Gamma_0(n|h)$ for which $ac\\equiv_h bd$. Then it is easy to verify $\\Gamma_0(n;h)$\nis a group, and we see shortly that it\nacts on $\\mathcal{Q}_{n;h}(C,D)$.",
+   "plain": "令 n′=n/h，按 y→hy 共轭矩阵，右上角 b，左下 n′c。保留 ac≡bd、单位、逆和合成闭性及所有作用公理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "待证群封闭及标记向量在变换下保持全部条件。"
+  },
+  "A2892.claim_79": {
+   "id": "A2892.claim_79",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Unit square property",
+   "original": "The reason 24\narises here (and elsewhere) is because, for any divisor $d$ of 24, any integer $\\ell$ coprime\nto $d$ satisfies $\\ell^2\\equiv_d1$.",
+   "plain": "任意整数 d∣24，l 与 d 互素则 d∣l²−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_79",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_80": {
+   "id": "A2892.claim_80",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Congruence criterion with ell · p.21 · TeX 1123-1125 · 印版是 b≡ℓ，未补 c。A.c 是共轭后的 n′c，取商恢复 c 再检验。",
+   "original": "The defining condition $ac\\equiv_h bd$ of $\\Gamma_0(n;h)$ is equivalent to requiring that there\nis  some $\\ell$ (depending on $a,b,c,d$) coprime to $h$\nwith $a\\equiv_h\\ell d$ and $b\\equiv_h \\ell$. To see this equivalence, run through each prime power $p^\\nu$",
+   "plain": "在 n,h 约束及 Γ₀(n∣h) 下，ac≡bd 当且仅当存在模 h 单位 ℓ 满足 a≡ℓd 且 b≡ℓ。p22 改写为 b≡ℓc，另存该读法。局部核验所得为n=4,h=2 的单位矩阵满足左式，但 b=0 不可能是单位。 印版是 b≡ℓ，未补 c。A.c 是共轭后的 n′c，取商恢复 c 再检验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_80",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_81": {
+   "id": "A2892.claim_81",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Automorphisms for two representations · p.22 · TeX 1210-1212 · 原句下标写 k，D=1−8k。反例取 k=h 同时满足两种下标解释。",
+   "original": "Note that if both $(Q;r,ns),(Q;\\tilde{r},n\\tilde{s})$ (same $Q$) lie in $\\mathcal{Q}_{n;k}(C,D)$, then there is an\nautomorphism $g\\in\\Gamma_0(n;k)$ of $Q$ sending $(r,ns)$ to $(\\tilde{r},n\\tilde{s})$. For $D<0$\n(the case we are interested in), each such automorphism $g$ must have finite order (since completing",
+   "plain": "D=1−8k，同一形式两种标记要求由有限阶自同构相连。取两个重名下标相等，避开读法差异，坐标为除 h 后的坐标。局部核验所得为取 n=12、k=h=6、D=−47、C=756，形式 [2,3,7] 的 (1,4) 和 (7,−4) 由稳定子判据不可相连。 原句下标写 k，D=1−8k。反例取 k=h 同时满足两种下标解释。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_81",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_82": {
+   "id": "A2892.claim_82",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Finite orders · p.22 · TeX 1212-1216 · 含子群包含及共轭式，按共轭后整数矩阵检查负判别式自同构的有限性。含子群包含及共轭式，按共轭后整数矩阵检查负判别式自同构的有限性。原文写 all of it",
+   "original": "(the case we are interested in), each such automorphism $g$ must have finite order (since completing\nsquares in $\\alpha=\\alpha a^2+\\beta ac+n'\\gamma c^2$ and $\\gamma=n'\\alpha b^2+\\beta bd\n+\\gamma d^2$ bounds the matrix entries $a,b,c,d$ of $g$). Now, $\\Gamma_0(n|h)$ (which\ncontains $\\Gamma_0(n;h)$) is conjugate to $\\Gamma_0(n')$, so all of its elements of finite\norder have orders 2, 4, 6. In fact for us, the stabiliser stab$([n\\alpha,\\beta,\\gamma/h];\\Gamma_0",
+   "plain": "对 Γ₀(n∣h) 的负判别式稳定元有限阶，并且所有有限阶元素的阶为 2,4 或 6。若约定直接省略单位元，仅第二句的字面问题。局部核验所得为单位矩阵有阶 1，字面列表不含。 含子群包含及共轭式，按共轭后整数矩阵检查负判别式自同构的有限性。含子群包含及共轭式，按共轭后整数矩阵检查负判别式自同构的有限性。原文写 all of its elements of finite order，照字面含单位元。若约定非平凡有限阶元素，本反例不适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_82",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_83": {
+   "id": "A2892.claim_83",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Stabilizer when D is 1 modulo 8",
+   "original": "order have orders 2, 4, 6. In fact for us, the stabiliser stab$([n\\alpha,\\beta,\\gamma/h];\\Gamma_0\n(n;h))$  of $[n\\alpha,\\beta,\\gamma/h]$ in $\\Gamma_0(n;h)$ will always be $\\pm 1$. To see this,\nfirst note stab$([n\\alpha,\\beta,\\gamma/h];\\Gamma_0(n;h))$ is a subgroup of stab$([n\\alpha,\\beta,\n\\gamma/h];\\Gamma_0(n|h))$, which is isomorphic to stab$([n'\\alpha,\\beta,\\gamma];\\Gamma_0\n(n;h))$, which is in turn a subgroup of stab$([n'\\alpha,\\beta,\\gamma];\\mathrm{SL}_2(\\bbZ))$.\nFor a \\textit{primitive} form $[n'\\alpha,\\beta,\\gamma]$ (i.e. when $n'\\alpha,\\beta,\n\\gamma$ don't have a common factor), nontrivial stabilisers occur only for discriminant $D=-3,-4$.\nBut our discriminant satisfies $D\\equiv 1$ (mod 8), so even if  $[n'\\alpha,\\beta,\\gamma]$ is\nimprimitive, it can never have a nontrivial stabiliser in SL$_2(\\bbZ)$.",
+   "plain": "D<0 且 D≡1 mod8 的受限正定形式在 Γ₀(n;h) 的稳定子恰为 ±I。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_83",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_84": {
+   "id": "A2892.claim_84",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Gamma0(N) cosets and size of entries",
+   "original": "\\gamma/h]$. For this purpose, observe that $\\Gamma_0(n;h)$ contains $\\Gamma_0(nh)$, which has finite index\n$nh\\prod_p(1+1/p)$ in SL$_2(\\bbZ)$. The cosets\nfor $\\Gamma_0(N)\\backslash\\mathrm{SL}_2(\\bbZ)$ are in bijection with pairs $(c,d)\\in\n\\bbZ_{>0}^2$ where $c|N$ and $1\\le d\\le N/c$ satisfies gcd$(d,c,N/c)=1$. To any such pair\n$(c,d)$, a representative of that coset is $\\left({a\\atop c}{b\\atop d'}\\right)$ where $d'$ is\ncoprime to $c$ and satisfies $d'\\equiv_{N/c}d$, and $a,b$ are any  integers satisfying\n$ad'-bc=1$. Now, $c=N$ corresponds to the identity coset, so for it take $c=0$ instead; then in all\ncases we have $c\\le N/2$. We can\nalways choose $|a|\\le c/2$ by adjusting $b$ appropriately (at least when $c\\ne 0$), hence $|a|\\le N/4$ (true even for $c=0$\nunless $N<4$).",
+   "plain": "Γ₀(nh) 包含关系和正 N 的全部左陪集、指数、参数对、任意代表元和大小界，保留 c=N 特判与 N<4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺全部陪集代表的构造、双射与指数的统一证明。"
+  },
+  "A2892.claim_85": {
+   "id": "A2892.claim_85",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Bounds for quadratic forms (4.22–24) · p.23 · TeX 1237-1255 · (4.22) 同时保留 2h≤n、2∣n、|D|≥39。D=−39 来自 k=5。代表仍要求 γ≡α 和 |β|≤nα，未删中间严格比较。",
+   "original": "Now, over SL$_2(\\bbZ)$, any positive-definite discriminant $D$ quadratic form (with coefficients\nin $h^{-1}\\bbZ$) is equivalent to some $[\\alpha',\\beta',\\gamma']$\n(namely Gauss' reduced form) with  $|\\beta'|\\le\\alpha'\\le\\gamma'$, where\n$\\alpha'\\le\\sqrt{|D|/3}$ and $\\gamma'\\le 11h|D|/39$. Combining with \\eqref{qf}, and noting that\nwe can always force $|\\beta|\\le n\\alpha$ by applying multiples of $\\left({1\\atop 0}{1\\atop 1}\\right)\n\\in\\Gamma_0(nh)$,\nwe see that any such quadratic form is equivalent over $\\Gamma_0(nh)$, hence over\n$\\Gamma_0(n;h)$, to some $[n\\alpha,\\beta,\\gamma/h]$ satisfying the (crude but adequate)\nbounds\n\\begin{align}\n&0<\\alpha\\le{n^2h^2\\over 16n}\\left( 3\\sqrt{{|D|\\over 3}}+44h|D|/39\\right)<\\frac{1}{12}{nh^3}\\,|D|\\,,\\\\\n&\\ \\ \\  \\  \\ |\\beta|\n<n^2h^3\\,|D|/12\\,,\\\\ &0<\\gamma\\le\n(|D|+\\beta^2)/(4n'\\alpha)<\\left\\{\\begin{matrix}|D|/7&\\mathrm{if}\\ n=2\\\\ n^2h^4\\,|D|/44&\\mathrm{otherwise}\\end{matrix}\\right.\\,.\n\\label{qfbound}\\end{align}\n(The given bound on $\\alpha$, hence $\\beta$, is also true for the identity coset $c=0$.)\nImplicit in these derivations are $2h\\le n$, $n$ even, and $|D|\\ge 39$.",
+   "plain": "n 偶、n≥2h、D≤−39，h 分母的高斯约化及 Γ₀(nh) 代表元三式，保留 (4.22) 两个不等号。未判断去除中间常数后的更弱命题。局部核验所得为n=2,h=1,D=−39，[2,1,5] 合法。中间常数 (3√13+44)/8 大于 39/6，严格比较失败。 (4.22) 同时保留 2h≤n、2∣n、|D|≥39。D=−39 来自 k=5。代表仍要求 γ≡α 和 |β|≤nα，未删中间严格比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_85",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_86": {
+   "id": "A2892.claim_86",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit divisor estimate and constants",
+   "original": "Effective bounds for the divisor function $d(n)=\\sigma_0(n)$ are $d(n)\\le C_\\epsilon n^\\epsilon$,\nfor any $\\epsilon>0$, where\n\\begin{equation}\\label{dnbound}\nC_\\epsilon=\\prod_{p<2^{1/\\epsilon}}\\frac{1}{\\epsilon\\,\\ln(p)\\,e^{1-\\epsilon\\ln(p)}}\\,,\\end{equation}\nwhere the product runs over all primes $p<2^{1/\\epsilon}$.\nTo see this, recall $d(n)=\\prod_p(a_p+1)$ when $n=\\prod_pp^{a_p}$ is the prime decomposition,\nso $d(n)/n^\\epsilon=\\prod_p\\frac{a_p+1}{p^{\\epsilon a_p}}$. The primes appearing in\n\\eqref{dnbound} are precisely those for which $\\frac{a_p+1}{p^{\\epsilon a_p}}$ can be $>1$;\nthe power $a_p$ is then chosen to maximise this factor. Any $\\epsilon<1/2$ works for us,\ne.g. $C_{1/4}\\approx 9.11...$ (in fact a slightly more refined analysis shows $C_{1/4}$ can be taken to\nbe 8.55). Also, from $\\ln\\,y\\le y-1$ we obtain $\\ln(k)<12\\,k^{1/12}-12$. Therefore we obtain as a bound on \\eqref{parsum}:",
+   "plain": "任意 ε>0、整数 n≥1 的除数界与素因子出现判据，列出 C₁/₄ 的印刷前缀和另选8.55的界。9.11… 按十进制显示前缀 [9.11,9.12) 理解，估值9.111837，不添加精确等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺普遍素因子优化和常数的严格有理夹逼。"
+  },
+  "A2892.claim_87": {
+   "id": "A2892.claim_87",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Logarithmic estimate · p.27 · TeX 1440-1440",
+   "original": "be 8.55). Also, from $\\ln\\,y\\le y-1$ we obtain $\\ln(k)<12\\,k^{1/12}-12$. Therefore we obtain as a bound on \\eqref{parsum}:",
+   "plain": "定理3证明中，任意整数 k≥5 时 ln k < 12 k^(1/12)−12。由严格对数不等式证明。k=1 边界只在另立的扩域命题中检验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_87",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_88": {
+   "id": "A2892.claim_88",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Imprimitive class number and subgroup bounds",
+   "original": "number of those (not necessarily primitive) equivalence classes. Note that our sum is now independent\nof $\\alpha,\\beta,\\gamma$, so a bound for $|Z_{n/2;h}(3/4)|$ will be the sum of our bounds for\n$\\sum_>$ and $\\sum_<$, multiplied by $h'_{n;h}(D)/2$ (the 2 here compensates for the overcounting,\nas mentioned earlier). Now, since all stabilisers here are $\\pm I$, $h'_{n;h}(D)$ will equal the\nnumber of $\\Gamma_0(n')$-equivalence classes of forms $[n'\\alpha,\\beta,\\gamma]$, times\nthe index of $\\Gamma_0(n;h)$ in $\\Gamma_0(n|h)$, and so we obtain the (crude) bound\n\\begin{equation}\nh'_{n;h}(D)\\le h'(D)\\,\\left|\\frac{\\mathrm{SL}_2(\\bbZ)}{\\Gamma(n,h)}\\right|\\label{hpbound1}\\end{equation}\nwhere $h'(D)$ is the total number of SL$_2(\\bbZ)$-equivalence classes of integral forms\n(not necessarily primitive) of discriminant $D$, and where $\\Gamma(n,h)$ consists of all\nmatrices $\\left({a\\atop c}{b\\atop d}\\right)$ where $n$ divides $c$ and $h$ divides $b$\n(this clearly forms a group). In deriving \\eqref{hpbound1}, we are conjugating everything by\n$\\left({h\\atop 0}{0\\atop 1}\\right)$; $\\Gamma(n,h)$ arises as the conjugate of the subgroup\n$\\Gamma_0(nh)$ of $\\Gamma_0(n;h)$. Now, the index of $\\Gamma(n,h)$ in SL$_2(\\bbZ)$\nequals that of its conjugate $\\Gamma_0(nh)$, since indices of Fuchsian groups can be expressed as a ratio of\nareas of fundamental domains and conjugating by SL$_2(\\bbR)$ preserves those areas.\nLet $h(D)$ denote the class number of $D$, i.e. the number of SL$_2(\\bbZ)$-equivalence\nclasses of \\textit{primitive} integral quadratic forms of discriminant $D$. Then we\nhave the bound\n\\begin{equation} h(D)< \\frac{\\sqrt{|D|}}{\\pi}\\,(2+\\log|D|)\\,\\end{equation}\n(see Theorems 12.14.3 and 12.10.1 in \\cite{Hua}). Hence\n\\begin{align}\n\\frac{h'(D)}{2}&=\\frac{1}{2}\\sum_{m^2|D}h(D/m^2)<\\frac{\\sqrt{|D|}}{2\\pi}\\sum_{m^2|D}\\frac{2-\\log\\,m}{m}+\\sqrt{|D|}\\frac{\\log{|D|}}{4\\pi}\n\\sum_{m^2|D}1\\nonumber\\\\&<0.32\\sqrt{|D|}+.681|D|^{5/8}\\log\\,|D|\\,,\\end{align}\nusing our earlier bound for the divisor function $d(n)$. Putting this all together, we obtain\n\\begin{equation}h'_{n;h}(D)/2<(0.32\\sqrt{|D|}+.681|D|^{5/8}\\log\\,|D|)nh\\prod_{p|(nh)}\\frac{p+1}{p}\\,,\\end{equation}",
+   "plain": "定理参数 k≥5，保留 imprimitive 各类计数、共轭指数、平方因子求和及 (4.52)–(4.55) 常数和幂次。h′n;h 计入 γ≡α 的限制；变换 Γ₀(n′) 全部轨道是否仍可按指数作等号待核。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺各类轨道数比较及非本原形式的统一界。"
+  },
+  "A2892.claim_89": {
+   "id": "A2892.claim_89",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Log-power majorant",
+   "original": "We can approximate the $2.13|D|^{1/8}\\log|D|$ with the upper bound $120(|D|^{1/7}-|D|^{1/8})$\nby the usual reasoning.",
+   "plain": "对全部负整数 D，传递 2.13 和 120 及两分数指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_89",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_90": {
+   "id": "A2892.claim_90",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Effective character bounds (4.56–57)",
+   "original": "Putting this all together, we obtain the following (very crude) bounds for the character values\nfor each $g\\in M_{24}$ and $k\\ge 150$:\n\\begin{align}H_k(1)&>\\frac{4}{K}e^{\\pi K/2}-\\frac{4\\pi}{\\sqrt{2}}e^{\\pi K/4}-2.5\\times 10^4K^{23/7}\\,,\\label{boundg1}\\\\  \\label{boundgne1}\n|H_k(g)|&<\\frac{4}{K\\sqrt{n_g}}e^{\\pi K/(2n_g)}+{\\sqrt{8}\\pi}\\,e^{\\pi K/(4n_g)}+a_g\\times 10^{b_g}K^{23/7}\\,,\\end{align}\nwhere $n_g=|g|$ is the order of $g$, $K=\\sqrt{8k-1}$, and the values $a_g,b_g$ are computed\nfrom Theorem 3 and are collected in Table 2. We find that when $k\\ge 390$, the ratio",
+   "plain": "任意 k≥150 的恒等类下界及每类绝对值上界，保留 K、a、b、23/7 和全部严格号。上界与表2共享同一估计。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺全部类数误差控制及显式常数推导。"
+  },
+  "A2892.claim_91": {
+   "id": "A2892.claim_91",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Ratios and positivity (4.58)",
+   "original": "from Theorem 3 and are collected in Table 2. We find that when $k\\ge 390$, the ratio\n$(H_k(1)/|M_{24}|)/(|H_k(g)|/|C_{M24}(g)|)$ exceeds $1.6\\times 10^5$ for all elements $g\\ne 1$ except for\n$g$ in conjugacy class 12B, where the ratio is $>1.3$. In particular we find that\n\\begin{equation}\\frac{H_k(1)}{|M_{24}|}>\\sum_{g\\ne 1}\\frac{|H_k(g)|}{|C_{M24}(g)|}\\,,\\label{thebound}\\end{equation}\nfor all $k\\ge 390$, where the sum is over all conjugacy classes in $M_{24}$.\nAs explained in \\eqref{posbound}, this is sufficient to deduce positivity of the multiplicities\nof all $M_{24}$-irreps in these class functions $H_k$.\nAgain, positivity (or rather nonnegativity) has been obtained experimentally for $n$ up to 500, far more than we need.",
+   "plain": "k≥390，12B 与其余非恒等类分别用1.3及160000，保留加权和支配及所有正重数。交叉乘中心化子加权项，0 项无须除零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺全部阶数有效的统一比较以及支配不等式。"
+  },
+  "A2892.claim_92": {
+   "id": "A2892.claim_92",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "12B index and improvement · p.30 · TeX 1540-1545 · 固定 n=24、h=12。共轭坐标下 Γ₀(288) 的下左元为 24 的倍数，上右元为 12 的倍数。",
+   "original": "since it is so easy to calculate these character multiplicities. The reader interested in reducing\n390 should focus on improving the bound for the case 12B (i.e. fix $n=24,h=12$ from the\nstart, and restrict to $k>100$ say; the index of $\\Gamma_0(nh)$ in $\\Gamma_0(n;h)$ here is 12, so the Theorem 3\nbound can be improved immediately by that factor 12).\nThe bounds \\eqref{boundg1},\\eqref{boundgne1} imply:",
+   "plain": "12B 段固定 n=24、h=12，子群指数为12且 k>100 的相应界可除以12。不据此判定另行改进解析界是否可行。局部核验所得为在同一坐标下显式给出13个两两不同的陪集。 固定 n=24、h=12。共轭坐标下 Γ₀(288) 的下左元为 24 的倍数，上右元为 12 的倍数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_92",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_93": {
+   "id": "A2892.claim_93",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Virtual restriction criterion",
+   "original": "We find that any  \\textit{virtual character} $\\rho=m_0+m_1\\rho_1+\\cdots+\nm_{20}\\rho_{20}$ of $M_{24}$, i.e. any linear combination with integer coefficients $m_i$\nof $M_{24}$ irreps, is the restriction of a virtual Co$_0$-representation\ninvolving  the first 32 irreps of Co$_0$, iff the multiplicities obey $m_2=m_{\\overline{2}}$, $m_3=m_{\\bar{3}}$,\n$m_8=m_{\\overline{8}}$, $m_{10}=m_{\\overline{10}}$, as well as the relation\n$m_9+m_{14}\\equiv_2m_{15}$. Thus it is hard for an $M_{24}$-representation to be\na restriction of a virtual Co$_0$-representation (0\\%\nwill be). Although the restriction map is not\nsurjective, Theorem B tells us the Mathieu-Moonshine characters $H_n$  lie in the image\nof that restriction. This is the content of Theorem C given earlier. In particular we have:",
+   "plain": "所有整数虚特征为 Co₀ 前32行的限制当且仅当四对重数相等并满足末项奇偶条件。ρ₇ 和其共轭不强制相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_93",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_94": {
+   "id": "A2892.claim_94",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 1",
+   "original": "&&\\rho_1=\\tsi_1 - 1\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_94",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_95": {
+   "id": "A2892.claim_95",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 2",
+   "original": "&&\\rho_2+\\overline{\\rho_2}=  37 \\si_{14} + 39 \\si_{13} + 28 \\tsi_{10 }+ \\si_{12}+ 12 \\si_{11}  + 23 \\tsi_8 + \\si_{10}+ 25 \\si_9 + 2\\si_5    + 194 \\tsi_4 + 24 \\tsi_3+ 18 \\si_3 \\nonumber\\\\&&\\qquad + 269 \\tsi_1- 28 \\si_{18} - 11 \\tsi_{12}  - 42 \\tsi_9- 44 \\tsi_6 - 9 \\si_8  - 100 \\tsi_5- 18 \\si_7  - 78 \\si_6 - 144 \\si_2 - 218 \\si_1- 155\n\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₂+共轭 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_95",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_96": {
+   "id": "A2892.claim_96",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 3",
+   "original": "&&\\rho_3+\\overline{\\rho_3}=  14\\si_{13} + 11\\tsi_{10}+ 15\\si_{12}    +4\\si_{11}+ 6\\tsi_8 + 15 \\si_{10} + 8\\si_9  + 105\\tsi_4 + 14\\tsi_3+ 64 \\si_3 + 121\\tsi_1 \\nonumber\\\\ &&\\qquad\n- 10\\si_{18}- 4\\tsi_{12}- 15\\tsi_9 - 15\\tsi_6 - 20 \\si_8- 12\\tsi_5- 20\\si_7 - 13\\si_6 - 97\\si_2 - 49\\si_1 - 27 \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₃+共轭 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_96",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_97": {
+   "id": "A2892.claim_97",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 4",
+   "original": "&&\\rho_4= \\si_2+1-2\\tsi_1\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₄ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_97",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_98": {
+   "id": "A2892.claim_98",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 5",
+   "original": "&&\\rho_5= \\si_1+ 1 -\\tsi_1 \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₅ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_98",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_99": {
+   "id": "A2892.claim_99",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 6 · p.31 · TeX 1639-1642 · 第31页 ρ₆ 行正部含 4σ₁₁ 与 6σ̃₈，负部末项 −51。按表6在单位元交叉核对。",
+   "original": "&&\\rho_6=   8 \\si_{14}   + 14 \\si_{13}+ 11 \\tsi_{10} + 7 \\si_{12}+ 4 \\si_{11}+ 6 \\tsi_8\n + 7 \\si_{10}   + 8 \\si_9+ 89\\tsi_4  + 14 \\tsi_3+32\\si_3 + 121\\tsi_1\\nonumber\\\\ &&\\qquad\n - 10 \\si_{18} -4 \\tsi_{12} - 15 \\tsi_9   - 15\\tsi_6\n - 12 \\si_8- 28 \\tsi_5- 12 \\si_7- 21\\si_6    - 81 \\si_2- 73 \\si_1- 51  \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₆ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。局部核验所得为单位元处左483右462。 第31页 ρ₆ 行正部含 4σ₁₁ 与 6σ̃₈，负部末项 −51。按表6在单位元交叉核对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_99",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_100": {
+   "id": "A2892.claim_100",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 7",
+   "original": "&&\\rho_7=36\\si_{14}   + 41\\si_{13}+ 33 \\tsi_{10} + 6\\si_{12} + 12\\si_{11}\n + 25\\tsi_8  + 6\\si_{10}+ 25\\si_9 + 258\\tsi_4+ 50\\tsi_3 +55\\si_3  + 353 \\tsi_1\n   \\nonumber\\\\ &&\\qquad - 30\\si_{18}- 12\\tsi_{12} - \\si_{17}\n  - 43 \\tsi_9 - 45\\tsi_6 - 29\\si_8- 100\\tsi_5 - 32\\si_7 - 86\\si_6 - 2\\si_5- 226\\si_2- 256 \\si_1- 182 \\, ,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₇ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_100",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_101": {
+   "id": "A2892.claim_101",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 8 · p.31 · TeX 1647-1649 · 第31页共轭 ρ₇ 行照印保留两个 σ̃₉ 项 +25 与 −41，两项未合并。",
+   "original": "&&\\overline{\\rho_7}= \\si_{17}+ \\si_{14}   + 41\\si_{13} + 39\\si_{12}  + 25 \\tsi_{9}  + 12\\si_{11} + 23 \\tsi_8\n + 39 \\si_{10} + 27\\si_9+ 2 \\si_5 + 307 \\tsi_4 + 40 \\tsi_3+181\\si_3\\nonumber\\\\ &&\\qquad+ 343\\tsi_1- 28\\si_{18}- 12 \\tsi_{12}- 41 \\tsi_9 - 47 \\tsi_6- 52 \\si_8  - 31\\tsi_5\n  - 61\\si_7   - 49 \\si_6 - 278 \\si_2- 155\\si_1-85\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₇的共轭 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。局部核验所得为单位元处左770右−896230。 第31页共轭 ρ₇ 行照印保留两个 σ̃₉ 项 +25 与 −41，两项未合并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_101",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_102": {
+   "id": "A2892.claim_102",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 9",
+   "original": "&&\\rho_8+\\overline{\\rho_8}=5 \\si_{14} + 6 \\si_{13}+ 4\\tsi_{10}  + 2\\si_{12} + 2\\si_{11} + 2 \\tsi_8\n     + 3\\si_{10} + 4\\si_9 +\\si_5  + 44 \\tsi_4+ 7\\tsi_3+12\\si_3 + 66\\tsi_1  \\nonumber\\\\ &&\\qquad\n - 4\\si_8 - 4\\si_{18}- 2\\tsi_{12} - 6\\tsi_9 - 7\\tsi_6 - 16\\tsi_5- 6\\si_7 - 13\\si_6- 44\\si_2- 46\\si_1  - 33 \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₈+共轭 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_102",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_103": {
+   "id": "A2892.claim_103",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 10",
+   "original": "&&\\rho_9+\\rho_{15}= 12\\si_{18}+ 5\\tsi_{12}+ 17\\tsi_9+ 20\\tsi_6  + 22\\si_8 + 18\\tsi_5+ 25\\si_7+ 25\\si_6  + 125 \\si_2 + 82\\si_1 + 51\n \\nonumber\\\\ &&\\qquad   - 3\\si_{14}  - 17\\si_{13}- 12\\tsi_{10} - 14\\si_{12}\n   - 5\\si_{11}- 10\\tsi_8  - 14\\si_{10}- 11\\si_9- 133\\tsi_4- 23\\tsi_3-69 \\si_3- 159 \\tsi_1\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₉+ρ₁₅ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_103",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_104": {
+   "id": "A2892.claim_104",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 11",
+   "original": "&&\\rho_{10}+\\overline{\\rho_{10}}=22\\si_{18}+ 10 \\tsi_{12}+ 31\\tsi_9+ 36\\tsi_6 + 53\\si_8+ 24\\tsi_5 + 55\\si_7+ 44\\si_6\n          +\\si_5\n+ 270\\si_2+ 150\\si_1+ 87\\nonumber\\\\ &&\\qquad- 32\\si_{13}- 22\\tsi_{10} - 33\\si_{12}- 10\\si_{11}  - 17\\tsi_8- 34\\si_{10}- 20\\si_9- 278\n\\tsi_4 - 50\\tsi_3-161\\si_3- 321\\tsi_1 \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₀+共轭 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_104",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_105": {
+   "id": "A2892.claim_105",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 12",
+   "original": "&&\\rho_{11}= 12\\si_{18}+ 5\\tsi_{12}+ 17\\tsi_9 + 19\\tsi_6  + 19 \\si_8+ 28\\tsi_5+ 20\\si_7+ \\si_5 + 30\\si_6\n     + 116\\si_2+ 94\\si_1+ 63\\nonumber\\\\ &&\\qquad- 8\\si_{14} - 17\\si_{13}- 12\\tsi_{10}- 9\\si_{12}     - 10\\tsi_8- 5\\si_{11}- 9\\si_{10}- 11\\si_9\n- 125\\tsi_4 - 23\\tsi_3      -51\\si_3- 158 \\tsi_1 \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₁ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_105",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_106": {
+   "id": "A2892.claim_106",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 13",
+   "original": "&&\\rho_{12}=\\si_3\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₂ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_106",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_107": {
+   "id": "A2892.claim_107",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 14",
+   "original": "&&\\rho_{13}=14\\si_{13}+ 10\\tsi_{10}  + 14\\si_{12}+ 4 \\si_{11}\n     + 8\\tsi_8+ 14\\si_{10}+ 9\\si_9+ 110\\tsi_4+ 18 \\tsi_3+65 \\si_3+ 124\\tsi_1\\nonumber\\\\ &&\\qquad- 10\\si_{18}\n     - 4\\tsi_{12}- 14\\tsi_9 - 16\\tsi_6 - 21\\si_8- 10\\tsi_5- 22\\si_7 - 16\\si_6-\\si_5 - 102\\si_2- 53\\si_1- 30 \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₃ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_107",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_108": {
+   "id": "A2892.claim_108",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 15",
+   "original": "&&\\rho_{14}+\\rho_{15}=  12\\si_{18}+ 5\\tsi_{12} + 18\\tsi_9 + 19\\tsi_6 + 21\\si_8+ 16\\tsi_5+ 23\\si_7 + 21\\si_6+ 111\\si_2+ 65\\si_1+ 38\\nonumber\\\\ &&\\qquad\n- 2\\si_{14}- 17\\si_{13}- 12\\tsi_{10}- 15\\si_{12}- 5\\si_{11}- 10 \\tsi_8 - 15\\si_{10} - 11\\si_9- 124 \\tsi_4\n- 17\\tsi_3 -69\\si_3- 141\\tsi_1\n\\,,\\nonumber\n\\end{eqnarray}}\n{\\small\\begin{eqnarray}",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₄+ρ₁₅ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_108",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_109": {
+   "id": "A2892.claim_109",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 16",
+   "original": "&&2\\rho_{15}=  30\\si_{14}+ 39\\si_{13}+ 28\\tsi_{10}+ 11\\si_{12}+ 12\\si_{11}+ 22\\tsi_8+ 11\\si_{10}+ 25 \\si_9 + 244\\tsi_4+ 40\\tsi_3 + 67\\si_3\\nonumber\\\\ &&\\qquad + 326\\tsi_1\n - 28\\si_{18} - 12\\tsi_{12}- 40\\tsi_9 - 44\\tsi_6- 26\\si_8- 90\\tsi_5-33\\si_7- 76\\si_6   - 211\\si_2- 229\\si_1- 158\n\\,,\\nonumber \\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对2ρ₁₅ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_109",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_110": {
+   "id": "A2892.claim_110",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 17",
+   "original": "&&\\rho_{16}=\\tsi_4+4\\tsi_1 -2\\si_2-2\\si_1-2\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₆ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_110",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_111": {
+   "id": "A2892.claim_111",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 18",
+   "original": "&&\\rho_{17}=5\\si_{18} + 2\\tsi_{12} + 7\\tsi_9 + 7\\tsi_6  + 12\\si_8+ 5\\tsi_5+11\\si_7+ 8\\si_6 +\\si_5\n   + 54\\si_2+ 27\\si_1 + 15\\nonumber\\\\ &&\\qquad- 7\\si_{13}- 5\\tsi_{10}- 7\\si_{12}- 2\\si_{11}- 4\\tsi_8- 7\\si_{10}- 4\\si_9\n     - 57\\tsi_4- 10\\tsi_3 - 34\\si_3 - 64\\tsi_1\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₇ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_111",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_112": {
+   "id": "A2892.claim_112",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 19",
+   "original": "&&\\rho_{18}=\\si_{14}+ 6\\si_{13}+ 4\\tsi_{10}+ 6\\si_{12}+ 2\\si_{11}+ 2\\tsi_8+ 6\\si_{10}+ 4\\si_9\n     + 46\\tsi_4+ 7\\tsi_3  + 24\\si_3+ 58\\tsi_1\\nonumber\\\\ &&\\qquad - 4\\si_{18} - 2\\tsi_{12}- 6\\tsi_9 - 7\\tsi_6- 7\\si_8\n     - 8\\tsi_5-8\\si_7- 8\\si_6- 44\\si_2- 30\\si_1- 19\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₈ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_112",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_113": {
+   "id": "A2892.claim_113",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 20",
+   "original": "&&\\rho_{19}=8\\si_{14}+ 10\\si_{13}+ 7\\tsi_{10}+ 2\\si_{12}+ 3\\si_{11}+ 6\\tsi_8 + 2\\si_{10}+ 6\\si_9\n     + 68\\tsi_4+ 14\\tsi_3 + 18\\si_3+ 95\\tsi_1\\nonumber\\\\ &&\\qquad- 7\\si_{18}- 3\\tsi_{12}    - 10\\tsi_9- 11\\tsi_6- 8\\si_8- 23\\tsi_5-9\\si_7 - 21\\si_6\n  - 64\\si_2- 67\\si_1- 48\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₁₉ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_113",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_114": {
+   "id": "A2892.claim_114",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Restriction identity 21",
+   "original": "&&\\rho_{20}= 41\\si_{13}+ 29\\tsi_{10}+ 41\\si_{12}+ 12\\si_{11}+ 24\\tsi_8+ 41\\si_{10} + 26\\si_9+ 318\\tsi_4   + 45\\tsi_3 + 191\\si_3+ 346\\tsi_1\\nonumber\\\\ &&\\qquad\n   - 29\\si_{18} - 12\\tsi_{12}- 42\\tsi_9- 46\\tsi_6 - 59\\si_8- 29\\tsi_5-64\\si_7- 49\\si_6\n - 287\\si_2- 149\\si_1- 78\\,.\\nonumber",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对ρ₂₀ 的提升等式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_114",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_115": {
+   "id": "A2892.claim_115",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 1",
+   "original": "&&\\tsi_2 +\\tsi_1 =\\si_3 +\\si_1+1      \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第1式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_115",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_116": {
+   "id": "A2892.claim_116",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 2",
+   "original": "&&\\tsi_5+\\tsi_4+\\si_3+1=\\si_7+\\si_4+\\si_2 \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第2式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_116",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_117": {
+   "id": "A2892.claim_117",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 3",
+   "original": "&& \\tsi_{11} +\\tsi_3=\\tsi_8 +\\tsi_5   +\\si_7+\\si_4+ 2\\tsi_2+\\si_2+\\si_1+\\tsi_1\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第3式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_117",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_118": {
+   "id": "A2892.claim_118",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 4",
+   "original": "&& \\si_{14}+\\si_8=\\tsi_8 +\\tsi_7 +\\si_7 + 2\\si_4+\\tsi_2+\\si_2+ 2\\si_1\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第4式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_118",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_119": {
+   "id": "A2892.claim_119",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 5",
+   "original": "&& \\tsi_8 +\\tsi_7+\\si_2=\\si_{12} +\\si_{10}+\\si_6+\\si_3+\\tsi_1  \\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第5式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_119",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_120": {
+   "id": "A2892.claim_120",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 6",
+   "original": "&&  \\si_{19} +\\si_8= \\si_{18}+ 2\\si_7+ 2\\si_4+\\si_2+2\\si_1\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第6式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_120",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_121": {
+   "id": "A2892.claim_121",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 7",
+   "original": "&&\\tsi_6 +4\\tsi_4+ 3\\tsi_3 + 24535\n\\tsi_2   + 24541\\tsi_1=   2\\si_8+2\\si_5 + 24533\\si_3+6\\si_2+ 24537\\si_1+ 24537\\,,\\nonumber\\\\",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第7式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_121",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_122": {
+   "id": "A2892.claim_122",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Additional relation 8",
+   "original": "&& 85\\si_{14}+ 88\\si_{13}+ 62\\tsi_{10}+ 4\\si_{12}+ 26\\si_{11}+ 50\\tsi_8+ 4\\si_{10}+ 56\\si_9 + 516\\tsi_4+ 97\\tsi_3 + 72\\si_3 + 754\\tsi_1 \\nonumber\\\\ &&\\qquad=62\\si_{18}+ 26\\tsi_{12}+90\\tsi_9\n+ 99\\tsi_6+ 41\\si_8 + 234\\tsi_5+53\\si_7 + 190\\si_6  + 453\\si_2+ 582\\si_1+ 428\\,.\\nonumber\\end{eqnarray}}",
+   "plain": "将右侧有符号 Co₀ 虚特征限制至 M24，核对附加关系第8式的全部26类。mas 是无波号行，mat 是旋量，mas0 是平凡行；保留原列系数和符号。两侧按原文逐项取带符号系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_122",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_123": {
+   "id": "A2892.claim_123",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Infinitely many lifts of every liftable character",
+   "original": " For any $M_{24}$ representation,\nif there is any Co$_0$-virtual\nrepresentation which restricts to it, there will be infinitely many (just add to it any of the above\nrelations). For each basic combination\nof $M_{24}$-irreps, we have selected above the Co$_0$-virtual representation of smallest total",
+   "plain": "每个重数非负且有虚提升的 M24 表示都有无限多个两两不同的 Co₀ 虚提升。不强求原像非负，容许其余不可约行。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_123",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_124": {
+   "id": "A2892.claim_124",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Small irreps containing a 45 and total dimension example · p.32 · TeX 1727-1732 · 第32页说明上面已展示所选代表，第33页首句给出总维数。只核对该展示例，不评价作者的搜索过程。",
+   "original": "For example,  of all Co$_0$-irreps of dimension less than 1 million, only 2 of them contain $\\rho_2$\nor $\\overline{\\rho_2}$ as a summand: namely,\na Co$_1$-irrep of dim 313950, and a spinor irrep of dim 789360.\nThe smallest virtual Co$_0$-representation we could find which restricts to $\\rho_2+\\overline{\\rho_2}$ (a 90-dimensional representation of $M_{24}$)\nhas total dimension over 100 billion.",
+   "plain": "不足百万维的含任一45维行者恰为两种，并核对前文展示的 90 维限制代表总维数超过千亿的说法。p32 明称已在上文展示所选最小代表，故核 T95，不判其搜索过程或全局最小性。局部核验所得为候选维数为313950及789360；所列正负部分56534604与56534514，总113069118，净90。 第32页说明上面已展示所选代表，第33页首句给出总维数。只核对该展示例，不评价作者的搜索过程。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "refute_claim_124",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_125": {
+   "id": "A2892.claim_125",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Order 9 obstruction to Witten identification",
+   "original": "In fact more is true. Suppose for contradiction the natural identification of the Witten index\n$w_g$ with $\\widetilde{\\sigma}_1$ (the only Co$_0$-rep which restricts to $1+\\rho_1$).\nNow,  \\cite{GHV3} compute (among other things) the\n twining characters for  the automorphism of the Gepner model $(1)^6$; they found two symmetries of order 9 (the bottom two rows of their Table 1), both of whose Witten indices\n equal 3, and whose twining elliptic genera are nonetheless different.\n However, Co$_0$ has only one conjugacy class\n(namely class 9C) of order 9 with $\\widetilde{\\sigma}_1=3$, and this would imply those\ntwining genera should be equal. (We thank Roberto Volpato\nfor sharing this observation.) This contradiction means that $w_g$ cannot equal $\\widetilde{\\sigma}_1(g)$, and so the Witten genus too will be virtual, having total dimension\nmuch greater than 24. These large total dimensions\n make the proposed extension to the Conway groups seem unlikely.",
+   "plain": "三种9阶类中恰一类自然迹为3，两种互异 twining 函数不能同时由此类给出，且保留自然表示的唯一性。两例函数互异是引用的输入，未推导 CFT 谱。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_125",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2892.claim_126": {
+   "id": "A2892.claim_126",
+   "form": "A2892",
+   "paper": "1211.5531",
+   "user": "wanghaoyu-hue",
+   "label": "Ramond specialization and generic F=0 implication · p.34 · TeX 1780-1798 · 对双级数的全部 (i,j) 项收缩右角色，再对 26 个不可约角色的重数逐一检验条件结论。",
+   "original": " \\begin{align}\\label{partfunc}\n Z_{RR}=&|ch^s_{0,0}|^2+h|ch_{1/4,0}^s|^2+\\epsilon\\,(ch^s_{0,0}ch_{1/4,0}^{s*}+c.c.)\n +Fch^l_{1/4,1/2}ch^{s*}_{0,0}+F'ch^s_{0,0}ch^{l*}_{1/4,1/2}\\nonumber\\\\ &+Gch^l_{1/4,1/2}ch^{s*}_{1/4,0}+G'ch^s_{1/4,0}ch^{l*}_{1/4,1/2}+H|ch^l_{1/4,1/2}|^2\\,,\\end{align}\n using the same conventions for $N=4$ superconformal characters as \\eqref{ellgenN4}, where $h,\\epsilon$ are nonnegative integers\n and $F,F',G,G',H$ are functions of $\\tau,z$ with only nonnegative integer coefficients\n in $q,\\overline{q}$. The elliptic genus is\n \\begin{equation}\n \\phi=(\\epsilon-2)ch^s_{0,0}+(h-2\\epsilon)ch^s_{1/4,0}+(G-2F)ch^l_{1/4,1/2}\\,.\\end{equation}\nFor the K3 component of moduli space, $\\epsilon=0$ and $h=h^{1,1}=20$.\nIn particular note\nthat the function $F$ counts holomorphic fields which exist in that theory but which are\nnot  contained in the $N=4$ vacuum representation. We can think of holomorphic fields, very roughly, as\nadditional symmetries of the theory; since we would expect that generically the chiral algebra\nof the K3 sigma model is simply $N=4$ superconformal,\nwe should have generically $F=0$. This would mean the non-BPS part of the elliptic\ngenus is (generically) this function $G$  which has only non-negative coefficients.\nFrom this the conjectured non-negativity would follow. This argument also applies to the\ncharacter-valued elliptic genus, so all multiplicities should be nonnegative. A similar\nargument can be found in Ooguri \\cite{Oo}. (We thank Katrin Wendland for discussions",
+   "plain": "任意非负整数重数 h、ε 和五组非负整数双级数，在任意一对有理指数处，右侧权 −2,1,0 收缩后得到两个短项及长项 G−2F。若 F 全零，长项级数等于 G 且每个系数非负。K3 的 ε=0、h=20 单列。角色版对任意有限标号的全部重数成立，包含 26 个不可约行。未主张已证明一般点上 F=0。 对双级数的全部 (i,j) 项收缩右角色，再对 26 个不可约角色的重数逐一检验条件结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2892,
+    "at": "2026-12-13T05:48:54Z",
+    "module": "Audit.A2892",
+    "name": "prove_claim_126",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
