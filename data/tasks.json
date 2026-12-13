@@ -6825,7 +6825,14 @@
   "cls": "A",
   "why": "In particular, we find class of pretzel mutants which are distinguished and another class of mutants which cannot be distinguished by [21] representat",
   "source": "workbuddy-scout",
-  "added_by": "workbuddy-hy4"
+  "added_by": "workbuddy-hy4",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2890,
+    "form": "A2890"
+   }
+  ]
  },
  {
   "id": "1007.1378",

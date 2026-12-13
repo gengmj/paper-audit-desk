@@ -29208,6 +29208,37 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2890": {
+   "id": "A2890",
+   "paper": "1504.00371",
+   "user": "lizaixi01",
+   "issue": 2890,
+   "at": "2026-12-13T05:45:03Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Conjecture eq.(basic) (boxed formula for colored HOMFLY of double fat tree diagrams, Section 1)",
+     "why": "全文没有任何带编号的 Theorem/Lemma/Proposition/Corollary 环境（源文件未定义 newtheorem）；核心结论是公式 (basic) 的猜想：双胖树图的 R-着色 HOMFLY 多项式等于对 R⊗R 或 R⊗R̄ 不可约分量求和的量子维数与 Racah（fusion）矩阵、braiding 矩阵乘积。Mathlib v4.36.0 没有 U_q(sl_N) 量子群表示、Reshetikhin-Turaev 纽结不变量、着色 HOMFLY 多项式、WZNW 共形块或 Racah/6j 矩阵的定义，无法忠实写出该等式。"
+    },
+    {
+     "label": "Claim eq.(mutdiff) (universal prefactor of [21]-colored HOMFLY difference of mutants, Section 7.1)",
+     "why": "断言任意一对互为突变的纽结的 [21]-着色约化 HOMFLY 之差等于 {q}^11 D_3^2 D_2 D_0 D_{-2} D_{-3}^2 A^γ M(q^2)；论文自述仅为在算例中观察到的现象（非编号结论）。Mathlib v4.36.0 缺少纽结突变、非矩形表示 [21] 的着色 HOMFLY 多项式及其多重度 Racah 矩阵的定义，无法表述。"
+    },
+    {
+     "label": "Statement (Section 7.3 / Conclusion): [21]-colored HOMFLY does not distinguish pretzel mutants made from antiparallel fingers of odd lengths",
+     "why": "该断言涉及 pretzel 纽结的反平行奇数长度手指、纽结突变以及 [21]-着色 HOMFLY 多项式的显式计算；Mathlib v4.36.0 没有纽结图、pretzel 纽结、HOMFLY/着色 HOMFLY 多项式或量子群 Racah 矩阵的形式化，无法写出该命题。"
+    },
+    {
+     "label": "Statement (Section 7.4 / Conclusion): the Kinoshita-Terasaka and Conway mutant pair (11n42, 11n34) is distinguished by [21]-colored HOMFLY",
+     "why": "该断言是对两个具体纽结 11n42、11n34 计算 [21]-着色 HOMFLY 多项式后比较不同；Mathlib v4.36.0 没有纽结、纽结表或着色 HOMFLY 多项式（需 U_q(sl_N) 表示论与 Gu-Jockers Racah 矩阵）的定义，无法形式化。"
+    },
+    {
+     "label": "Appendix tables (Section 11): explicit [21]-colored HOMFLY polynomials of knots up to 10 crossings, thin/thick knots and mutant pairs",
+     "why": "附录是对大量具体纽结列出的 [21]-着色 HOMFLY 多项式计算结果（非编号结论）；验证需要着色 HOMFLY 多项式的定义及 Racah 矩阵数据，Mathlib v4.36.0 均不具备，无法忠实形式化。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
