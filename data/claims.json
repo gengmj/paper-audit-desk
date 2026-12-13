@@ -341,19 +341,6 @@
    }
   ]
  },
- "1806.08855": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:27:49Z",
-  "issue": 2651,
-  "version": "v3",
-  "lead_for": [
-   {
-    "label": "Appendix item B numerical consistency",
-    "severity": "轻微"
-   }
-  ]
- },
  "1909.10294": {
   "status": "done",
   "auditors": [
@@ -1354,27 +1341,6 @@
   ],
   "user": "ff66ccff",
   "at": "2026-12-10T03:38:35Z"
- },
- "1507.07855": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T06:11:12Z",
-  "issue": 2939,
-  "version": "v3",
-  "lead_for": [
-   {
-    "label": "Theorem 4.4 (eta=theta=0 case)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Theorem th:restriction (lines 201-202, iff as printed)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Proposition prop:adjoint as printed, eta=0 case (lines 243-245)",
-    "severity": "笔误"
-   }
-  ]
  },
  "2005.14466": {
   "status": "done",

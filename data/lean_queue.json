@@ -1482,7 +1482,10 @@
    "Theorem 4.4 (eta=theta=0 case)"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A3075.claim_5"
+   ]
   }
  },
  {

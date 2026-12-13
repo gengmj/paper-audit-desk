@@ -38957,6 +38957,101 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3064": {
+   "id": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "issue": 3064,
+   "at": "2026-12-13T08:54:31Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 19",
+     "why": "Theorem 19 的印刷陈述左端写作三元记号 $T(n,k;\\lambda^2)$，但全文仅在第 2 节式 (CT-1) 定义了二元中心阶乘数 $T(n,k)$、在第 5 节式 (caC0) 定义了三元 $\\lambda$-中心阶乘数 $C(n,k;\\lambda)$，从未定义三元记号 $T(n,k;\\lambda)$（其证明第 1705–1718 行实际推导的是 $C(n,k;\\lambda^2)$）。因印刷版左端符号未定义且按规则不可擅自篡改为 $C(n,k;\\lambda^2)$，无法忠实形式化。"
+    },
+    {
+     "label": "Theorem 23",
+     "why": "Theorem 23 依赖第 1921 行对负阶 Apostol-Bernoulli 数 $B_n^{(-k)}(\\lambda)$ 的生成函数定义 $H_B(t,-k;\\lambda)=((\\lambda e^t-1)/t)^k=\\sum_{n=0}^\\infty B_n^{(-k)}(\\lambda)t^n/n!$；但对任意 $\\lambda\\neq 1$ 与 $k\\ge 1$，分子 $\\lambda e^t-1$ 在 $t=0$ 处非零，因此 $H_B(t,-k;\\lambda)$ 在 $t=0$ 处具有 $k$ 阶极点，根本不存在以 $t^n/n!$ 展开的 Taylor 幂级数（也不能在 Lean 4 的 PowerSeries 中定义），同时左端还含有未绑定的自由变量 $t$，故无法在整个参数域上忠实定义 $B_n^{(-k)}(\\lambda)$ 并形式化该印刷陈述。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3074": {
+   "id": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "issue": 3074,
+   "at": "2026-12-13T08:55:19Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 16",
+     "why": "原文 Lemma 16（lemtobeta）在声明中直接令 n = s + (c+ε)s(k-1)（原文明确注释省略了取整符号），对非整数 n 无法作为精确自然数参数；同时假设 q'|∂F(∅)| = |F(∅)| 与 λ,β > 0 未排除 |∂F(∅)| = 0 的退化情形，且结论仅写“Then the EMC is true”实指针对该特定集族 F 成立 |F| ≤ |A|，表述不自足。"
+    },
+    {
+     "label": "Lemma 17",
+     "why": "原文 Lemma 17（lembeta）全文仅一句“For c = 1.666 either (19) or (20) is valid”，未重复任何量词、参数范围（n, k, s, ε, F, λ, β, q'），且其证明在附录中隐含依赖“EMC 对 k-1 成立”的归纳假设与 Lemma 16 的非整数 n 设定，脱离上下文无法作为独立命题形式化。"
+    },
+    {
+     "label": "Lemma 19",
+     "why": "原文 Lemma 19（prop66）在前提中对所有 n ≥ n₀ 写 m(n,k,xn)/C(n,k) ≤ α 却未限定 xn ∈ ℕ 或指明取整方式（而结论中却显式要求 yn ∈ ℕ），且源码第 484 行注释明确承认忽略了整除问题（实际需要附加 o(1) 误差项），导致印刷版前提与整除语义不明确。"
+    },
+    {
+     "label": "Theorem 21",
+     "why": "系引用自 Alon 等人 [aletal] 与 Treglown-Zhao [TZ16] 的外部背景定理，且其后半句“Moreover, if c* < 1/2 then there exists n₀, such that m_d(n,k) is determined exactly for all n ≥ n₀”为未给出具体公式的元陈述（“is determined exactly”在形式逻辑中无明确命题对应）。"
+    },
+    {
+     "label": "Proposition 25",
+     "why": "原文 Proposition 25（prop33）省略了对 k, d, γ 的量词范围、隐含要求 k 整除 n，且包含未给出公式的元陈述“Moreover, we know the exact value of m_d(n,k) for all n ≥ n₀”，无法忠实形式化为单一确定命题。"
+    },
+    {
+     "label": "Corollary 26",
+     "why": "原文 Corollary 26 断言 p_k(x) = max{1-(1-x)^k, (kx)^k} 对 x ≤ 3/(5k-2) 成立，其中 p_k(x) = sup_X Pr[X₁+...+X_k ≥ 1] 对任意概率空间上期望为 x 的非负独立同分布随机变量取上确界（涉及跨宇宙概率空间测度上确界与外部 Łuczak-Mieczkowska-Šileikis 等价定理），Mathlib 缺少该跨空间概率极值基础设施。"
+    },
+    {
+     "label": "Claim 28",
+     "why": "系引用自 Alon 等人 [aletal] 的外部随机分解引理，陈述直接使用非整数指标 n^{1.1}、n^{0.2}、n^{0.1} 与未绑定量词的渐近记号 (1+o(1))，缺少精确有限界定义。"
+    },
+    {
+     "label": "Theorem 31",
+     "why": "系引用自 Pippenger-Spencer (1989) 的外部经典定理，且印刷版存在未绑定变量笔误（开头量化 k ∈ ℕ，后文却写“an n-vertex r-uniform hypergraph”未绑定 r，且匹配划分数 (1+δ)Δ(H) 未取整）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3075": {
+   "id": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "issue": 3075,
+   "at": "2026-12-13T08:56:23Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Proposition 4.3",
+     "why": "As printed (lines 243-245 of v3), Proposition 4.3 asserts that the adjoint code of H_{k,s}(η, h) is equivalent to H_{k,s}(1/η, sk - h) without assuming η ≠ 0, even though Theorem 3.3 and line 219 explicitly include η = 0 (since N(0) = 0 ≠ (-1)^{nk}). At η = 0, 1/η is mathematically undefined (a printed typo), whereas in Lean 4 totalized field division evaluates 1 / 0 = 0 and would vacuously make H_{k,s}(0, h)^∧ ~ H_{k,s}(0, sk - h) provable via the junk value 1 / 0 = 0; conversely, adding η ≠ 0 would silently alter the printed statement and hide the typo. Hence Proposition 4.3 cannot be faithfully formalized as printed without either falling into Lean's division-by-zero junk-value trap or altering the printed statement."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -182516,6 +182611,1851 @@
      "effort": "high",
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3064.claim_1": {
+   "id": "A3064.claim_1",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "Let $n$ be a positive integer. Then we have $y_{1}(n,k;\\lambda )=\\frac{1}{k!}\\sum_{j=0}^{k}\\binom{k}{j}j^{n}\\lambda ^{j}$.",
+   "plain": "由式 (ay1) 定义指数生成函数 $F_{y_1}(t,k;\\lambda)=\\frac{1}{k!}(\\lambda e^t+1)^k=\\sum_{n=0}^\\infty y_1(n,k;\\lambda)\\frac{t^n}{n!}$。对任意正整数 $n$、非负整数 $k$ 及 $\\lambda\\in\\mathbb{C}$，有 $y_1(n,k;\\lambda)=\\frac{1}{k!}\\sum_{j=0}^k \\binom{k}{j} j^n \\lambda^j$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_2": {
+   "id": "A3064.claim_2",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "$k^{n}\\lambda ^{k}=\\sum_{l=0}^{k}(-1)^{k-l}\\binom{k}{l}l!y_{1}(n,l;\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，有 $k^n \\lambda^k = \\sum_{l=0}^k (-1)^{k-l}\\binom{k}{l} l! y_1(n,l;\\lambda)$（按文中约定 $0^0=1$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_3": {
+   "id": "A3064.claim_3",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 3",
+   "original": "$S_{2}(n,k;\\lambda ^{2})=\\frac{k!}{2^{n}}\\sum_{l=0}^{n}\\binom{n}{l}S_{2}(l,k;\\lambda )y_{1}(n-l,k;\\lambda )$.",
+   "plain": "设 $S_2(n,v;\\lambda)$ 由式 (SN-1) 的生成函数 $\\frac{(\\lambda e^t-1)^v}{v!}=\\sum_{n=0}^\\infty S_2(n,v;\\lambda)\\frac{t^n}{n!}$ 定义。对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，有 $S_2(n,k;\\lambda^2)=\\frac{k!}{2^n}\\sum_{l=0}^n \\binom{n}{l} S_2(l,k;\\lambda) y_1(n-l,k;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_4": {
+   "id": "A3064.claim_4",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 4",
+   "original": "$S_{2}(n,k;\\lambda ^{3})=\\sum_{l=0}^{n}\\sum_{j=0}^{k}\\binom{n}{l}\\binom{k}{j}\\frac{\\lambda ^{2k-2j}j!}{3^{n}}y_{1}(l,j;\\lambda )S_{k}^{n-l}(2k-2j;\\lambda )$.",
+   "plain": "设 $\\lambda$-阵列多项式 $S_v^n(x;\\lambda)$ 由式 (ARY-1) 的生成函数 $\\frac{(\\lambda e^t-1)^v}{v!}e^{tx}=\\sum_{n=0}^\\infty S_v^n(x;\\lambda)\\frac{t^n}{n!}$ 定义。对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，有 $S_2(n,k;\\lambda^3)=\\sum_{l=0}^n\\sum_{j=0}^k \\binom{n}{l}\\binom{k}{j}\\frac{\\lambda^{2k-2j}j!}{3^n} y_1(l,j;\\lambda) S_k^{n-l}(2k-2j;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_5": {
+   "id": "A3064.claim_5",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 5",
+   "original": "Let $d$ be a positive integer and $m_{0},m_{1},m_{2},...,m_{d}\\in \\mathbb{Q}$. Let $m_{0}\\neq 0$. Thus we have $\\sum_{v=0}^{d-1}m_{v}B(d-v,k)=2^{k-d}\\binom{k}{d}$.",
+   "plain": "按印刷版陈述：设 $d$ 为正整数，$m_0,m_1,\\dots,m_d\\in\\mathbb{Q}$ 且 $m_0\\neq 0$，其中 $B(n,k)=k!y_1(n,k;1)$（式 (CC2)），则对任意 $k\\in\\mathbb{N}_0$ 有 $\\sum_{v=0}^{d-1} m_v B(d-v,k)=2^{k-d}\\binom{k}{d}$。注：印刷版定理陈述遗漏了 $m_v$ 须为多项式 $\\binom{j}{d}=\\sum_{v=0}^{d-1} m_v j^{d-v}$ 系数的前提（该定义仅在证明第 857–863 行出现），因此按印刷版对一般 $m_v$ 不成立（反例 $d=1,k=1,m_0=2$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_6": {
+   "id": "A3064.claim_6",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 6",
+   "original": "Let $k$ be a positive integer. Then we have $y_{1}(n+1,k;\\lambda )=ky_{1}(n,k;\\lambda )-y_{1}(n,k-1;\\lambda )$.",
+   "plain": "对任意正整数 $k$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，有递推关系 $y_1(n+1,k;\\lambda)=k y_1(n,k;\\lambda)-y_1(n,k-1;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_7": {
+   "id": "A3064.claim_7",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 7",
+   "original": "Let $k$ be a positive integer. Then we have $\\frac{\\partial }{\\partial \\lambda }y_{1}(n,k;\\lambda )=\\sum_{j=0}^{n}\\binom{n}{j}y_{1}(j,k-1;\\lambda )$.",
+   "plain": "对任意正整数 $k$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，$y_1(n,k;\\lambda)$ 关于复变量 $\\lambda$ 的导数满足 $\\frac{\\partial}{\\partial\\lambda}y_1(n,k;\\lambda)=\\sum_{j=0}^n \\binom{n}{j} y_1(j,k-1;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_8": {
+   "id": "A3064.claim_8",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 8",
+   "original": "Let $k$ be a positive integer. Then we have $\\lambda \\frac{\\partial }{\\partial \\lambda }y_{1}(n,k;\\lambda )=ky_{1}(n,k;\\lambda )-y_{1}(n,k-1;\\lambda )$.",
+   "plain": "对任意正整数 $k$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，有 $\\lambda\\frac{\\partial}{\\partial\\lambda}y_1(n,k;\\lambda)=k y_1(n,k;\\lambda)-y_1(n,k-1;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_9": {
+   "id": "A3064.claim_9",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 9",
+   "original": "$y_{2}(n,k;\\lambda )=\\frac{1}{(2k)!}\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{n}\\lambda ^{2l-j}$.",
+   "plain": "由式 (C1) 定义 $F_{y_2}(t,k;\\lambda)=\\frac{1}{(2k)!}(\\lambda e^t+\\lambda^{-1}e^{-t}+2)^k=\\sum_{n=0}^\\infty y_2(n,k;\\lambda)\\frac{t^n}{n!}$（隐含 $\\lambda\\neq 0$ 使 $\\lambda^{-1}$ 有定义）。对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{1}{(2k)!}\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^n\\lambda^{2l-j}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_10": {
+   "id": "A3064.claim_10",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 10",
+   "original": "$y_{2}(n,k;\\lambda )=\\frac{k!}{(2k)!}\\sum_{j=0}^{k}\\sum_{l=0}^{n}(-1)^{n-l}\\binom{n}{l}y_{1}(l,j;\\lambda )y_{1}(n-l,k-j;\\lambda ^{-1})$.",
+   "plain": "对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{k!}{(2k)!}\\sum_{j=0}^k\\sum_{l=0}^n(-1)^{n-l}\\binom{n}{l}y_1(l,j;\\lambda)y_1(n-l,k-j;\\lambda^{-1})$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_11": {
+   "id": "A3064.claim_11",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 11",
+   "original": "$y_{1}(n,2k;\\lambda )=\\lambda ^{k}\\sum_{j=0}^{n}\\binom{n}{j}k^{n-j}y_{2}(j,k;\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_1(n,2k;\\lambda)=\\lambda^k\\sum_{j=0}^n\\binom{n}{j}k^{n-j}y_2(j,k;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_12": {
+   "id": "A3064.claim_12",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Corollary 1",
+   "original": "$y_{2}(n,k)=\\frac{1}{(2k)!}\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{n}$.",
+   "plain": "记 $y_2(n,k)=y_2(n,k;1)$。对任意非负整数 $n,k$，有 $y_2(n,k)=\\frac{1}{(2k)!}\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^n$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_13": {
+   "id": "A3064.claim_13",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 12",
+   "original": "$y_{2}(n,k;1)=\\frac{1}{(2k)!}\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{2n}$ and also $\\sum_{j=0}^{k}\\binom{k}{j}2^{k-j}\\sum_{l=0}^{j}\\binom{j}{l}(2l-j)^{2n+1}=0$.",
+   "plain": "按印刷版陈述：对任意非负整数 $n,k$，同时有 $y_2(n,k;1)=\\frac{1}{(2k)!}\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^{2n}$ 与 $\\sum_{j=0}^k\\binom{k}{j}2^{k-j}\\sum_{l=0}^j\\binom{j}{l}(2l-j)^{2n+1}=0$。注：第一式左端印刷为 $y_2(n,k;1)$（正确应为 $y_2(2n,k;1)$），在 $n=1,k=1$ 时左端为 $0$、右端为 $1$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_14": {
+   "id": "A3064.claim_14",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 13",
+   "original": "$\\sum_{j=0}^{n}\\binom{n}{j}(-k)^{n-j}y_{1}(j,2k;1)=\\frac{k!}{(2k)!}\\sum_{j=0}^{n}(-1)^{n-j}\\binom{n}{j}\\sum_{v=0}^{k}y_{1}(j,v;1)y_{1}(n-j,k-v;1)$.",
+   "plain": "对任意非负整数 $n,k$，有 $\\sum_{j=0}^n\\binom{n}{j}(-k)^{n-j}y_1(j,2k;1)=\\frac{k!}{(2k)!}\\sum_{j=0}^n(-1)^{n-j}\\binom{n}{j}\\sum_{v=0}^k y_1(j,v;1)y_1(n-j,k-v;1)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_15": {
+   "id": "A3064.claim_15",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "$\\sum_{n=0}^{\\infty }\\sum_{k=0}^{\\infty }A(n,k)=\\sum_{n=0}^{\\infty }\\sum_{k=0}^{[n/2]}A(n,n-2k)$, where $[x]$ denotes the greatest integer function.",
+   "plain": "按印刷版陈述（补充绝对可和条件以避免无收敛时的默认零值）：对任意绝对可和的二重序列 $A:\\mathbb{N}_0\\times\\mathbb{N}_0\\to\\mathbb{C}$，有 $\\sum_{n=0}^\\infty\\sum_{k=0}^\\infty A(n,k)=\\sum_{n=0}^\\infty\\sum_{k=0}^{\\lfloor n/2\\rfloor} A(n,n-2k)$。注：此处引述 Rainville 引理时将 $A(n-2k,k)$ 错印为 $A(n,n-2k)$，取有限支集 $A(0,1)=1$（其余为 $0$）即得左端为 $1$、右端为 $0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_16": {
+   "id": "A3064.claim_16",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 14",
+   "original": "$y_{1}(n,2k;1)=\\sum_{j=0}^{[n/2]}\\binom{n}{2j}k^{n-2j}y_{2}(j,k;1)$.",
+   "plain": "按印刷版陈述：对任意非负整数 $n,k$，有 $y_1(n,2k;1)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}k^{n-2j}y_2(j,k;1)$。注：右端印刷为 $y_2(j,k;1)$（正确应为 $y_2(2j,k;1)$），在 $n=2,k=1$ 时左端为 $3$、右端为 $2$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_17": {
+   "id": "A3064.claim_17",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 15",
+   "original": "Let $a+b=1$, $ab=-1$ and $\\frac{a-b}{2}=c=\\frac{\\sqrt{5}}{2}$. Then we have $L_{n}^{(k)}=\\sum_{j=0}^{k}\\binom{k}{j}(2j)!(-2)^{k-j}\\sum_{m=0}^{[n/2]}\\binom{n}{2m}c^{2m}y_{2}(m,j;1)(\\frac{k}{2})^{n-2m}$, where $L_{n}^{(k)}$ denotes the Lucas numbers of order $k$.",
+   "plain": "设 $a,b,c\\in\\mathbb{R}$ 满足 $a+b=1,ab=-1,(a-b)/2=c=\\sqrt{5}/2$，$k$ 阶 Lucas 数 $L_n^{(k)}$ 由式 (Lu) 的生成函数 $(e^{at}+e^{bt})^k=\\sum_{n=0}^\\infty L_n^{(k)}\\frac{t^n}{n!}$ 定义。按印刷版陈述对任意 $n,k\\in\\mathbb{N}_0$ 上式成立。注：右端印刷为 $y_2(m,j;1)$（正确应为 $y_2(2m,j;1)$），在 $n=2,k=1$ 时左端为 $L_2^{(1)}=3$、右端为 $1/2$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_18": {
+   "id": "A3064.claim_18",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 16",
+   "original": "Let $a+b=1$, $ab=-1$ and $\\frac{a-b}{2}=c=\\frac{\\sqrt{5}}{2}$. Then we have $L_{n}^{(k)}=k!\\sum_{j=0}^{n}\\binom{n}{j}(2c)^{n-j}y_{1}(n-j,k;1)(f_{j}(a-2ck^{j})+f_{j-1})$.",
+   "plain": "设 $a,b,c\\in\\mathbb{R}$ 同 Theorem 15，Fibonacci 数 $f_m=(a^m-b^m)/(a-b)$（对所有 $m\\in\\mathbb{Z}$ 定义，使 $m\\ge 0$ 与生成函数 $\\frac{e^{at}-e^{bt}}{a-b}$ 一致且 $f_{-1}=1$）。按印刷版陈述对任意 $n,k\\in\\mathbb{N}_0$ 有 $L_n^{(k)}=k!\\sum_{j=0}^n\\binom{n}{j}(2c)^{n-j}y_1(n-j,k;1)(f_j(a-2ck^j)+f_{j-1})$。注：证明第 1584 行展开 $e^{akt}$ 时漏乘 $k^j$，导致 $n=1,k=2$ 时左端为 $4$、右端为 $2-2\\sqrt{5}$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_19": {
+   "id": "A3064.claim_19",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 17",
+   "original": "Let $k$ be a positive integer. Then we have $y_{2}(n+1,k;\\lambda )=ky_{2}(n,k;\\lambda )-y_{2}(n,k-1;\\lambda )-\\lambda ^{-1}\\sum_{j=0}^{n}\\binom{n}{j}(-1)^{n-j}y_{2}(j,k-1;\\lambda )$.",
+   "plain": "按印刷版陈述：对任意正整数 $k$、非负整数 $n$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n+1,k;\\lambda)=k y_2(n,k;\\lambda)-y_2(n,k-1;\\lambda)-\\lambda^{-1}\\sum_{j=0}^n\\binom{n}{j}(-1)^{n-j}y_2(j,k-1;\\lambda)$。注：证明第 1620 行对 $(2k)!$ 求导时遗漏因子 $\\frac{1}{2k-1}$，在 $n=0,k=2,\\lambda=1$ 时左端为 $0$、右端为 $-8/3$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_20": {
+   "id": "A3064.claim_20",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 18",
+   "original": "Let $k$ be a positive integer. Then we have $\\frac{\\partial }{\\partial t}y_{2}(n,k;\\lambda )=\\lambda y_{2}(n,k;\\lambda )-\\frac{\\lambda }{k(2k-1)}y_{2}(n,k-1;\\lambda )$.",
+   "plain": "按印刷版陈述：对任意正整数 $k$、非负整数 $n$、非零 $\\lambda\\in\\mathbb{C}$ 及 $t\\in\\mathbb{C}$，有 $\\frac{\\partial}{\\partial t}y_2(n,k;\\lambda)=\\lambda y_2(n,k;\\lambda)-\\frac{\\lambda}{k(2k-1)}y_2(n,k-1;\\lambda)$。注：印刷版左端对无关变量 $t$ 求导恒为 $0$（且即使改为证明中的 $\\frac{\\partial}{\\partial\\lambda}$，在 $n=2,k=1,\\lambda=1$ 时仍为 $0\\neq 1$），故在 $n=2,k=1,\\lambda=1$ 处证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_21": {
+   "id": "A3064.claim_21",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 20",
+   "original": "$T(n,k)=2^{-n}(2k)!\\sum_{j=0}^{n}\\binom{n}{j}y_{2}(j,k;1)T(n-j,k)$.",
+   "plain": "中心阶乘数 $T(n,k)$ 由第 2 节式 (CT-1) 的生成函数 $F_T(t,k)=\\frac{1}{(2k)!}(e^t+e^{-t}-2)^k=\\sum_{n=0}^\\infty T(n,k)\\frac{t^{2n}}{(2n)!}$ 定义（亦满足文中给出的 $T(n,1)=1$）。按印刷版陈述对任意非负整数 $n,k$ 有 $T(n,k)=2^{-n}(2k)!\\sum_{j=0}^n\\binom{n}{j}y_2(j,k;1)T(n-j,k)$。注：证明第 1730 行误将 $\\frac{t^{2n}}{(2n)!}$ 写成 $\\frac{t^n}{n!}$，在 $n=1,k=1$ 时左端为 $T(1,1)=1$、右端为 $2$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_22": {
+   "id": "A3064.claim_22",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 21",
+   "original": "Let $n\\geq 2$. Let $r$ be a positive integer with $r>1$. Then we have $y_{1}(r,n)=\\frac{2^{n}}{n!}E(S_{n}(\\frac{1}{2}))^{r}$.",
+   "plain": "按式 (ay3) 定义二项分布 $r$ 阶矩 $E(S_n(x))^r=\\sum_{k=0}^n\\binom{n}{k}k^r x^k(1-x)^{n-k}$，并记 $y_1(r,n)=y_1(r,n;1)$。对任意整数 $n\\ge 2$ 与 $r>1$，有 $y_1(r,n)=\\frac{2^n}{n!}E(S_n(\\frac{1}{2}))^r$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_23": {
+   "id": "A3064.claim_23",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 22",
+   "original": "$\\int_{0}^{1}E(S_{n}(x))^{r}dx=\\frac{B_{r+1}(n+1)-B_{r+1}(0)}{(n+1)(r+1)}$.",
+   "plain": "设 $E(S_n(x))^r$ 如式 (ay3) 定义，$B_m(x)$ 为第 2 节定义的 Bernoulli 多项式（生成函数 $\\frac{t}{e^t-1}e^{tx}=\\sum B_m(x)\\frac{t^m}{m!}$）。对任意非负整数 $n,r$，有 $\\int_0^1 E(S_n(x))^r dx = \\frac{B_{r+1}(n+1)-B_{r+1}(0)}{(n+1)(r+1)}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_24": {
+   "id": "A3064.claim_24",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 24",
+   "original": "Let $k$ be nonnegative integer. Then we have $E_{n}^{(-k)}(\\lambda )=k!2^{-k}y_{1}(n,k;\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及 $\\lambda\\in\\mathbb{C}$，第一类负阶 Apostol-Euler 数满足 $E_n^{(-k)}(\\lambda)=k!2^{-k}y_1(n,k;\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_25": {
+   "id": "A3064.claim_25",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 25",
+   "original": "Let $k$ be nonnegative integer. Then we have $y_{2}(n,k;\\lambda )=\\frac{2^{k}}{(2k)!}\\sum_{l=0}^{k}\\binom{k}{l}E_{n}^{\\ast (-l)}(\\lambda )$.",
+   "plain": "对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{2^k}{(2k)!}\\sum_{l=0}^k\\binom{k}{l}E_n^{*(-l)}(\\lambda)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_26": {
+   "id": "A3064.claim_26",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 26",
+   "original": "Let $k$ be nonnegative integer. Then we have $y_{2}(n,k;\\lambda )=\\frac{(-1)^{n}2^{n+k}}{(2k)!}\\sum_{l=0}^{k}\\binom{k}{l}\\lambda ^{-l}E_{n}^{(-l)}(-\\frac{l}{2};\\lambda ^{2})$.",
+   "plain": "设 $E_n^{(-l)}(x;\\lambda)$ 由式 (Cad3) 令阶数为 $-l$ 的生成函数 $(\\frac{\\lambda e^t+1}{2})^l e^{tx}=\\sum_{n=0}^\\infty E_n^{(-l)}(x;\\lambda)\\frac{t^n}{n!}$ 定义。按印刷版陈述对任意非负整数 $n,k$ 及非零 $\\lambda\\in\\mathbb{C}$，有 $y_2(n,k;\\lambda)=\\frac{(-1)^n 2^{n+k}}{(2k)!}\\sum_{l=0}^k\\binom{k}{l}\\lambda^{-l}E_n^{(-l)}(-\\frac{l}{2};\\lambda^2)$。注：定理陈述多出错误的符号因子 $(-1)^n$（证明第 2117–2124 行并无此因子），在 $n=1,k=1,\\lambda=2$ 时左端为 $3/4$、右端为 $-3/4$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3064.claim_27": {
+   "id": "A3064.claim_27",
+   "form": "A3064",
+   "paper": "1604.05601",
+   "user": "lizaixi01",
+   "label": "Theorem 27",
+   "original": "Let $k\\geq 2$. Then we have $y_{1}(n+2,k;\\lambda )=ky_{1}(n,k;\\lambda )+y_{1}(n,k-2;\\lambda )-y_{1}(n,k-1;\\lambda )+2k\\sum_{l=0}^{n}\\binom{n}{l}E_{l}^{(-1)}(\\lambda )y_{1}(n-l,k;\\lambda )$.",
+   "plain": "按印刷版陈述：对任意整数 $k\\ge 2$、非负整数 $n$ 及 $\\lambda\\in\\mathbb{C}$，有 $y_1(n+2,k;\\lambda)=k y_1(n,k;\\lambda)+y_1(n,k-2;\\lambda)-y_1(n,k-1;\\lambda)+2k\\sum_{l=0}^n\\binom{n}{l}E_l^{(-1)}(\\lambda)y_1(n-l,k;\\lambda)$。注：证明第 2152 行的二阶偏微分方程有误，在 $n=1,k=2,\\lambda=1$ 时左端为 $y_1(3,2;1)=5$、右端为 $15$，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T08:54:31Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_1": {
+   "id": "A3074.claim_1",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "There exists an absolute constant $s_0$, such that $m(n,k,s)= {n\\choose k}-{n-s\\choose k}$ holds if $n\\ge \\frac 53 sk-\\frac 23s$ and $s\\ge s_0$.",
+   "plain": "本文主定理：存在绝对常数 s₀，使得对所有满足第 1 节全局约定（n,k,s ≥ 1 且 n ≥ k(s+1)）且 s ≥ s₀、n ≥ (5/3)sk - (2/3)s 的正整数 n,k,s，无 (s+1)-匹配的 k-均匀集族最大规模 m(n,k,s) 等于 C(n,k) - C(n-s,k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 Theorem 14（k 上归纳 + Frankl 2017 对 k=3 的外部结果）以及 Lemma 15（依赖 Theorem 12 的 2-Lipschitz 鞅浓度界，而 Theorem 12 原文第 280 行的条件期望加权等式存在证明缺口）和 Appendix 的大 k 数值稳定性估计（其中 Item B 在 k=11 处存在 0.028 常数笔误）；已对小参数范围（k ≤ 5, s ≤ 4）检验未发现主定理本身的反例。"
+  },
+  "A3074.claim_2": {
+   "id": "A3074.claim_2",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "Fix some $1<\\gamma\\le \\frac 53$. Then there exists $s_0$, such that the following holds for any $s\\ge s_0$. If $n\\ge \\gamma sk-(\\gamma-1)s$ then $m(n,k,s)\\le {n\\choose k}-\\frac{\\gamma-1}2\\cdot\\frac{5k-2}{\\gamma k-(\\gamma-1)}{n-s\\choose k}$.",
+   "plain": "对任意固定的 1 < γ ≤ 5/3，存在 s₀ 使得对一切满足 n,k,s ≥ 1、n ≥ k(s+1)、s ≥ s₀ 且 n ≥ γsk - (γ-1)s 的正整数，有 m(n,k,s) ≤ C(n,k) - ((γ-1)/2)·((5k-2)/(γk-(γ-1)))·C(n-s,k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明直接以主定理 Theorem 1 为黑箱并结合 Lemma 19（基于 Kneser 图 Alon-Chung 引理的凸组合递推，原文忽略了整除取整带来的 o(1) 误差项）；因依赖 Theorem 1 尚无法直接封闭证明，已对 k ∈ {1,2,3} 及若干 γ ∈ (1, 5/3] 数值检验未发现反例。"
+  },
+  "A3074.claim_3": {
+   "id": "A3074.claim_3",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "For any $\\ff\\subset {[m]\\choose k}$ there exists an initial family $\\ff'\\subset {[m]\\choose k}$ with $|\\ff'|=|\\ff|$ and $\\nu(\\ff')\\le \\nu(\\ff)$.",
+   "plain": "对任意 k-均匀集族 F₀ ⊆ C([m], k)，存在初始（移位闭）集族 F ⊆ C([m], k) 使得 |F| = |F₀| 且匹配数 ν(F) ≤ ν(F₀)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_4": {
+   "id": "A3074.claim_4",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Proposition 4",
+   "original": "If $\\ff\\subset{[m]\\choose k}$ is initial and $\\nu(\\ff)\\le s$ then $\\ff$ does not contain the set $\\{s+1,2(s+1),\\ldots,k(s+1)\\}$, and consequently for any $A\\in\\ff$ there exists $i\\in[k]$ such that $|A\\cap [i(s+1)-1]|\\ge i$.",
+   "plain": "若初始集族 F ⊆ C([m], k)（k, s ≥ 1）满足 ν(F) ≤ s，则 {s+1, 2(s+1), ..., k(s+1)} ∉ F，且对每个 A ∈ F 存在 1 ≤ i ≤ k 使得 |A ∩ [i(s+1)-1]| ≥ i。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_5": {
+   "id": "A3074.claim_5",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "If $\\ff\\subset {[n]\\choose k}$ is initial and $\\nu(\\ff)\\le s$, then $s|\\partial \\ff(\\emptyset)|\\ge |\\ff(\\emptyset)|$.",
+   "plain": "若初始集族 F ⊆ C([n], k)（k, s ≥ 1）满足 ν(F) ≤ s，则切片 F(∅) 满足 |F(∅)| ≤ s·|∂F(∅)|。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_6": {
+   "id": "A3074.claim_6",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Proposition 6",
+   "original": "If $\\ff$ is initial and $\\nu(\\ff)\\le s$ then $\\nu(\\partial\\ff(\\emptyset))\\le s$.",
+   "plain": "若初始集族 F ⊆ C([n], k)（k, s ≥ 1）满足 ν(F) ≤ s，则切片影子 ∂F(∅) 的匹配数不超过 s。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_7": {
+   "id": "A3074.claim_7",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Corollary 7",
+   "original": "For every initial $\\G\\subset {[m]\\choose k}$ such that $\\nu(\\partial\\G)\\le s$ and every $F\\in\\G$ there exists $i\\in [k-1]$ such that $|F\\cap [i(s+1)-1]|\\ge i+1$.",
+   "plain": "按原文印刷版形式化：对任意初始集族 G ⊆ C([m], k)（k, s ≥ 1）若 ν(∂G) ≤ s，则对每个 F ∈ G 存在 1 ≤ i < k 使得 |F ∩ [i(s+1)-1]| ≥ i+1。按印刷版该结论不成立（已证伪）：当 k=1 时 [k-1]=∅，取 m=1, k=1, s=1, G={{1}} 时 ∂G={∅} 满足 ν(∂G)=1 ≤ s，但不存在 1 ≤ i < 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_8": {
+   "id": "A3074.claim_8",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Lemma 8",
+   "original": "If $\\G\\subset {[m]\\choose k}$ satisfies $\\nu(\\partial \\G)\\le s$ and is initial, then for the partition $\\G = \\bigsqcup_{i=1}^{k-1} \\G_i$ we have $|\\partial_{res}\\G_i|\\ge \\frac{i+1}{is}|\\G_i|$ for each $i\\in[k-1]$, and the sets $\\partial_{res}\\G_i$ are pairwise disjoint.",
+   "plain": "若初始集族 G ⊆ C([m], k)（k, s ≥ 1）满足 ν(∂G) ≤ s，则按 i_F 划分的子族 G_i（1 ≤ i < k）满足 |∂_res G_i| ≥ ((i+1)/(is))·|G_i|，且各限制影子 ∂_res G_i 两两不相交。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_9": {
+   "id": "A3074.claim_9",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Claim 9",
+   "original": "We have $\\partial_{res}\\G_+[T]\\cap \\partial_{res}\\G_+[T']=\\emptyset$ for any distinct $T,T'\\subset [m]$.",
+   "plain": "在 Lemma 8 的设定下（G 初始且 ν(∂G) ≤ s），对任意两个不同的尾部集合 T, T' ⊆ [m]，限制影子 ∂_res G_+[T] 与 ∂_res G_+[T'] 不相交。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_10": {
+   "id": "A3074.claim_10",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Lemma 10",
+   "original": "Suppose that $m,l,t$ are integers and $m\\ge tl$. Let $\\G\\subset {[m]\\choose l}$ be a family, and $\\alpha:=|\\G|/{m\\choose l}$. Let $\\eta$ be the random variable equal to the size of the intersection of $\\G$ with a $t$-matching $\\bb$ of $l$-sets, chosen uniformly at random. Then $\\E[\\eta]=\\alpha t$ and, for any positive $\\beta$, we have $\\Pr[|\\eta-\\alpha t|\\ge \\beta t]\\le \\frac{2\\alpha(1-\\alpha)}{\\beta^2 t}$.",
+   "plain": "对正整数 l, t 与满足 m ≥ tl 的 m 及任意集族 G ⊆ C([m], l)，记 α = |G|/C(m,l)，在所有有序 t-匹配上均匀抽样得随机变量 η = |G ∩ B|，则 E[η] = αt，且对任意 β > 0 有 Pr[|η - αt| ≥ βt] ≤ 2α(1-α)/(β²t)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_11": {
+   "id": "A3074.claim_11",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Proposition 11",
+   "original": "For any $i,j\\in [t]$, where $i\\ne j$, we have $|\\mathrm{Cov}[\\eta_i, \\eta_j]|\\le \\frac{\\alpha(1-\\alpha)}{t-1}$.",
+   "plain": "在 Lemma 10 的设定下（m ≥ tl），对任意不同的指标 i, j ∈ [t]，示性变量 η_i, η_j 的协方差满足 |Cov[η_i, η_j]| ≤ α(1-α)/(t-1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_12": {
+   "id": "A3074.claim_12",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Theorem 12",
+   "original": "In the setting of Lemma 10, we have $\\Pr[|\\eta - \\alpha t|\\ge 2\\beta \\sqrt t]\\le 2 e^{-\\beta^2/2}$.",
+   "plain": "在 Lemma 10 的设定下（l, t ≥ 1, m ≥ tl, G ⊆ C([m], l), α = |G|/C(m,l)），对任意 β > 0 有 Pr[|η - αt| ≥ 2β√t] ≤ 2·exp(-β²/2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原文证明第 280 行存在严重逻辑缺口：作者写出 ∑_B Pr[B | η_{i-1},...,η_1](E[η | η_i, B] - E[η | B]) = E[η | η_i,...,η_1] - E[η | η_{i-1},...,η_1]，但由贝叶斯公式 E[η | η_i,...,η_1] 应对 B 按 Pr[B | η_i, η_{i-1},...,η_1] 而非 Pr[B | η_{i-1},...,η_1] 加权，因此无法由 |E[η | η_i, B] - E[η | B]| ≤ 2 直接推出曝光鞅 X_i = E[η | η_1,...,η_{i-1}] 满足 2-Lipschitz 条件；此外 Mathlib 亦无现成 Azuma-Hoeffding 不等式。对小规模 Kneser 参数（m ≤ 12, l ≤ 3, t ≤ 4）数值遍历随机集族暂未找到结论本身的反例。"
+  },
+  "A3074.claim_13": {
+   "id": "A3074.claim_13",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Proposition 13",
+   "original": "In the notations above, assume that $\\E[\\eta]=\\alpha t$. Fix a constant $0<C\\le 1/2$ such that $C\\ge \\alpha$ and $C^2t\\ge 16$. Then $\\Pr[\\eta\\ge 4C t]\\le 2e^{-\\frac{C^2t}{2}}\\Pr[|\\eta-2Ct|\\le Ct]$.",
+   "plain": "在 Lemma 10 与 Theorem 12 的记号下，对任意满足 0 < C ≤ 1/2、α ≤ C 且 C²t ≥ 16 的常数 C，有 Pr[η ≥ 4Ct] ≤ 2·exp(-C²t/2)·Pr[|η - 2Ct| ≤ Ct]。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明直接依赖 Theorem 12 中曝光鞅 X_0,...,X_t 的 2-Lipschitz 性质（见 claim_12 处原文第 280 行条件期望加权缺口）以及停时条件下的 Azuma-Hoeffding 集中不等式；由于条件 C²t ≥ 16 且 C ≤ 1/2 强制 t ≥ 64（从而 m ≥ 64l），有限穷举反例计算量过大，在二项近似与小抽样模拟下未发现结论本身的反例。"
+  },
+  "A3074.claim_14": {
+   "id": "A3074.claim_14",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Theorem 14",
+   "original": "For any $\\eps>0$ there exists $s_0=s_0(\\eps)$, such that for any $s\\ge s_0$ and $n\\ge s+(1.666+\\eps)s(k-1)$ the conclusion of Theorem 1 is valid.",
+   "plain": "对任意 ε > 0，存在 s₀ = s₀(ε)，使得对所有满足 n,k,s ≥ 1、n ≥ k(s+1)、s ≥ s₀ 且 n ≥ s + (1.666 + ε)s(k-1) 的正整数，有 m(n,k,s) = C(n,k) - C(n-s,k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 k=3 的外部结果（Frankl 2017）、Lemma 15（经由 Theorem 12 与 Proposition 13）以及 Appendix 中对大 k 的一致数值验证（其中 Item B 的 0.028 常数在 k=11 处不成立，需修复为更小边距如 0.006 才能走通）；已对小参数（k ≤ 5, s ≤ 4）检验未发现结论本身的反例。"
+  },
+  "A3074.claim_15": {
+   "id": "A3074.claim_15",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Lemma 15",
+   "original": "For any $\\epsilon>0$ there exists $s_0\\in \\mathbb N$, such that the following holds for any $s\\ge s_0$. Let $\\ff_1,\\ldots, \\ff_{s+1}\\subset {Y\\choose l}$ be cross-dependent and nested, and suppose that $|Y|\\ge tl$ for some $t\\in \\mathbb N$. If for some $x,q$ with $x,q\\le s+1$ and $\\alpha\\in[0,1]$ we have $|\\ff_{s+1}|=\\alpha {|Y|\\choose l}$, $(\\alpha+\\epsilon) t\\le \\frac{sx}q$, and $t\\ge s+x+1$, then $|\\ff_1|+|\\ff_2|+\\ldots+|\\ff_s|+q|\\ff_{s+1}|\\le s{|Y|\\choose l}$.",
+   "plain": "对任意 ε > 0，存在 s₀ 使得对一切 s ≥ s₀、l ≥ 1，若交叉相关且嵌套的集族 F₁ ⊇ ... ⊇ F_{s+1} ⊆ C(Y, l) 满足 |Y| ≥ tl，且对正实数 x, q ≤ s+1 和 α ∈ [0,1] 有 |F_{s+1}| = α·C(|Y|, l)、(α+ε)t ≤ sx/q 以及 t ≥ s+x+1，则 |F₁|+...+|F_s|+q|F_{s+1}| ≤ s·C(|Y|, l)（注：为避免分母为零的垃圾值，取 x, q > 0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明在已完成的确定性匹配界 Lemma 18（claim_16）基础上，对随机 t-匹配取期望并分别在 α ≥ 3ε 与 α < 3ε 两种情形调用 Theorem 12（claim_12）与 Proposition 13（claim_13）；因依赖这两个尚未封闭且证明存在缺口的概率集中界，暂无法在 Lean 中证明；已对小参数（l ≤ 3, s ≤ 4）测试极端交叉相关集族未发现反例。"
+  },
+  "A3074.claim_16": {
+   "id": "A3074.claim_16",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Lemma 18",
+   "original": "Let $1\\le x,q\\le s+1$ and $t\\ge s+x+1$, $t\\in \\mathbb N$. Let the families $\\ff_1,\\ldots,\\ff_{s+1}\\subset {Y\\choose l}$ be cross-dependent and nested, and let $\\bb$ be a $t$-matching of $l$-sets in $Y$. Put $q_2:=|\\bb\\cap \\ff_{s+1}|$. Then (15) if $q_2\\ge x$, $|\\bb\\cap\\ff_1|+\\ldots+|\\bb\\cap\\ff_s|+q|\\bb\\cap\\ff_{s+1}|\\le st+qq_2-sx$; (16) if $q_2\\le x$, $|\\bb\\cap\\ff_1|+\\ldots+|\\bb\\cap\\ff_s|+q|\\bb\\cap\\ff_{s+1}|\\le st-q_2(x-\\frac{qq_2}{s+1})$.",
+   "plain": "对 1 ≤ x, q ≤ s+1、t ≥ s+x+1、交叉相关且嵌套的 l-集族 F₁ ⊇ ... ⊇ F_{s+1} ⊆ C(Y, l) 及任意 t-匹配 B，令 q₂ = |B ∩ F_{s+1}|：当 q₂ ≥ x 时有 ∑_{i=1}^s |B ∩ F_i| + q·q₂ ≤ st + q·q₂ - sx；当 q₂ ≤ x 时有 ∑_{i=1}^s |B ∩ F_i| + q·q₂ ≤ st - q₂(x - q·q₂/(s+1))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_17": {
+   "id": "A3074.claim_17",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Proposition 20",
+   "original": "We have $m_d^*(n,k,s)\\le m^*(n-d,k-d,s)$.",
+   "plain": "在全局约定（1 ≤ k, 1 ≤ s, 0 ≤ d < k, k(s+1) ≤ n）下，分数匹配 Dirac 阈值满足 m_d^*(n, k, s) ≤ m^*(n-d, k-d, s)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_18": {
+   "id": "A3074.claim_18",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Theorem 22",
+   "original": "Fix $k,d\\in \\mathbb N$ with $0\\le d\\le k-1$ and $x<1/k$. Then $\\limsup_{n\\to\\infty} m^*_d(n,k,xn)/{n-d\\choose k-d}=\\limsup_{n\\to\\infty} m_d(n,k,xn)/{n-d\\choose k-d}$.",
+   "plain": "对任意正整数 k、满足 0 ≤ d ≤ k-1 的 d 与 0 ≤ x < 1/k，分数与整数 Dirac 阈值的渐近上极限相等：limsup_{n→∞} m_d^*(n,k,xn)/C(n-d,k-d) = limsup_{n→∞} m_d(n,k,xn)/C(n-d,k-d)（本文中第 7 节给出新证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "本文第 7 节的证明在已证明的连续性引理 Lemma 30（claim_23）之外，还依赖外部随机集族分解 Claim 28（Alon 等人）与推广的 Pippenger-Spencer 咬合定理 Theorem 29（claim_22，依赖 Pippenger-Spencer 1989 及 Kim-Kühn-Kupavskii-Osthus 正则化构造），Mathlib 缺少超图咬合与弱正则引理基础设施；该定理为 Kühn-Osthus-Townsend 已知真命题，无反例。"
+  },
+  "A3074.claim_19": {
+   "id": "A3074.claim_19",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Corollary 23",
+   "original": "There exist $s_0$, such that the following holds for any $s\\ge s_0$. For any $n,k,s,d$ satisfying $1\\le d\\le k-1$, $s\\le n/k$ and $n-d\\ge \\frac 53 (k-d)s-\\frac 23 s$ we have $m^*_d(n,k,s) = {n-d\\choose k-d}-{n-s-d\\choose k-d}$.",
+   "plain": "按原文印刷版形式化：存在 s₀ 使得对所有 s ≥ s₀、1 ≤ d ≤ k-1、s ≤ n/k 且 n-d ≥ (5/3)(k-d)s - (2/3)s，有 m_d^*(n,k,s) = C(n-d,k-d) - C(n-s-d,k-d)。按印刷版该结论不成立（已证伪）：因原文写 s ≤ n/k 而非 k(s+1) ≤ n（或 s ≤ n/k - 1），取 k=2, d=1, n=2s（对任意 s ≥ s₀ 且 s ≥ 2）时完全图 K_{2s} 满足 ν*(K_{2s}) = s < s+1，故 m_1^*(2s,2,s) = 2s - 1 > s = C(2s-1,1) - C(s-1,1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_20": {
+   "id": "A3074.claim_20",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Corollary 24",
+   "original": "Fix $k\\in \\mathbb N$ and some positive $x<1/k$. Then for any $d$ satisfying $1\\le d\\le k-1$ and $\\frac 53 (k-d)x-\\frac 23 x<1$ we have $\\limsup_{n\\to\\infty} m_d(n,k,xn)/{n-d\\choose k-d} = 1- (1-x)^{k-d}$.",
+   "plain": "对固定正整数 k 与 0 < x < 1/k，若 1 ≤ d ≤ k-1 且 (5/3)(k-d)x - (2/3)x < 1，则渐近整数 Dirac 阈值满足 limsup_{n→∞} m_d(n,k,xn)/C(n-d,k-d) = 1 - (1-x)^{k-d}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明直接组合主定理 Theorem 1（claim_1）、Proposition 20（claim_17）与分数-整数等价定理 Theorem 22（claim_18）；因依赖尚未封闭证明的 claim_1 与 claim_18 暂无法在 Lean 中证明；注意此处严格不等式 x < 1/k 规避了 Corollary 23 中 s = n/k 的边界反例，对 (k,d)=(2,1),(3,1),(4,2) 检验极值构造密度均与 1-(1-x)^{k-d} 一致，未发现反例。"
+  },
+  "A3074.claim_21": {
+   "id": "A3074.claim_21",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Corollary 27",
+   "original": "The equalities (13) and (14) hold for $k=4$, $x\\le 1/5$.",
+   "plain": "对 k = 4 和任意 0 < x ≤ 1/5，渐近整数与分数 Erdős 匹配猜想（式 (13) 与 (14)）成立：lim_{n→∞} m(n,4,xn)/C(n,4) = lim_{n→∞} m*(n,4,xn)/C(n,4) = max{1 - (1-x)^4, (4x)^4}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明结合 Samuels (1966, 1968) 对 k ≤ 4 随机变量和偏差界、Łuczak-Mieczkowska-Šileikis (2017) 与渐近分数 EMC 的等价定理以及 Theorem 22（claim_18），均属超出 Mathlib 范围的外部结果或依赖 claim_18；在 0 < x ≤ 1/5 区间上 1 - (1-x)^4 ≥ (4x)^4，与已知 EMC 理论一致，未发现反例。"
+  },
+  "A3074.claim_22": {
+   "id": "A3074.claim_22",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Theorem 29",
+   "original": "For any $k\\in \\mathbb N$ and $\\delta>0$ there exists $n_0$ and $\\eps>0$, such that the following holds for any $n\\ge n_0$. Let $\\h$ be an $n$-vertex $k$-uniform hypergraph. If $d(\\h)/\\Delta(\\h)=c>0$ and the codegree of any two vertices $v,w$ in $\\h$ is at most $\\eps \\Delta(\\h)$, then there exists a matching $\\mathcal M\\subset \\h$ covering at least a $c-\\delta$-proportion of vertices of $[n]$.",
+   "plain": "对任意正整数 k 与 δ > 0，存在 n₀ 与 ε > 0 使得对一切 n ≥ n₀ 及 n 顶点 k-均匀多重超图 H，若平均度与最大度之比 d(H)/Δ(H) = c > 0 且任意两不同顶点的共度不超过 ε·Δ(H)，则 H 中存在匹配 M 覆盖至少 (c - δ) 比例的顶点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖外部定理 Theorem 31（Pippenger-Spencer 1989 近似边染色定理）及 Kim-Kühn-Kupavskii-Osthus (Theorem 2.13) 的近正则嵌入超图构造，Mathlib 尚无 Rödl 咬合方法与 Pippenger-Spencer 定理基础设施；已检验 k=1、正则超图及不交并特例均满足结论，未发现反例。"
+  },
+  "A3074.claim_23": {
+   "id": "A3074.claim_23",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Lemma 30",
+   "original": "The function $c_x^*$ is a monotone continuous function of $x$ on $[0,1/k)$.",
+   "plain": "对任意 1 ≤ k 与 0 ≤ d < k，渐近分数 Dirac 阈值函数 c_x^* = limsup_{n→∞} m_d^*(n,k,xn)/C(n-d,k-d) 在区间 [0, 1/k) 上关于 x 单调递增且连续。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_24": {
+   "id": "A3074.claim_24",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Theorem 32",
+   "original": "The EMC is true for all $s\\ge s_0$ and $n\\ge c_k(k-1)s+s$, where $c_4=1.58$, $c_5=1.6$, $c_6,c_7=1.61$, $c_8,c_9=1.62$.",
+   "plain": "存在 s₀ 使得对 k ∈ {4, 5, 6, 7, 8, 9} 及满足 n,s ≥ 1、k(s+1) ≤ n、s ≥ s₀ 且 n ≥ c_k(k-1)s + s（其中 c_4=1.58, c_5=1.6, c_6=c_7=1.61, c_8=c_9=1.62）的所有正整数，Erdős 匹配猜想 m(n,k,s) = max{C(n,k)-C(n-s,k), C(k(s+1)-1,k)} 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "正文仅以一句注释给出该优化版本，未给出完整证明（需将 Appendix 中 c=1.666 替换为更精细的脚注指数界与分 k 参数优化，且同样依赖 Theorem 12、Proposition 13 与 Lemma 15）；在所述范围内 (k+1)s < n，与 EMC 猜想一致，小参数测试未发现反例。"
+  },
+  "A3074.claim_25": {
+   "id": "A3074.claim_25",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Section 1, Eq. (1)-(3)",
+   "original": "Each of the following families has matching number $s$: $\\mathcal A_i(n,k,s):=\\{A\\in {[n]\\choose k}: |A\\cap [i(s+1)-1]|\\ge i\\}$. Note that $|\\aaa| = {n\\choose k}-{n-s\\choose k}={n-1\\choose k-1}+\\ldots +{n-s\\choose k-1}$ and $|\\aaa_k| = {k(s+1)-1\\choose k}$.",
+   "plain": "对任意满足 1 ≤ k, 1 ≤ s, k(s+1) ≤ n 的正整数，极值族 A_i(n,k,s)（1 ≤ i ≤ k）的匹配数均恰为 s，且 |A_1| = C(n,k) - C(n-s,k) = ∑_{j=1}^s C(n-j, k-1)，|A_k| = C(k(s+1)-1, k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_26": {
+   "id": "A3074.claim_26",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Section 1, Eq. (4)",
+   "original": "$m(n,k,s)\\le s{n-1\\choose k-1}$.",
+   "plain": "对任意满足 1 ≤ k, 1 ≤ s, k(s+1) ≤ n 的正整数，成立通用上界 m(n,k,s) ≤ s·C(n-1, k-1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_27": {
+   "id": "A3074.claim_27",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Section 4 recursion",
+   "original": "Using shiftedness, it is easy to obtain the formula $m(n,k,s)\\le m(n-1,k,s)+m(n-1,k-1,s)$, valid for any $n\\ge (s+1)k$.",
+   "plain": "对任意满足 1 ≤ k, 1 ≤ s, k(s+1) ≤ n 的正整数，成立递推不等式 m(n,k,s) ≤ m(n-1,k,s) + m(n-1,k-1,s)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_28": {
+   "id": "A3074.claim_28",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Section 5.1 (line 514)",
+   "original": "For such $x$ [fixed positive $x\\le 1/k$], it is not difficult to see that one has $\\lim_{n\\to\\infty} |\\aaa(n,k,xn)|/{n\\choose k}=1-(1-x)^k$ and $\\lim_{n\\to\\infty} |\\aaa_0(k,xn)|/{n\\choose k}=(kx)^k$.",
+   "plain": "对任意固定正整数 k ≥ 1 与 0 < x ≤ 1/k，取 s = ⌊xn⌋，极值族密度极限满足 lim_{n→∞} |A(n,k,⌊xn⌋)|/C(n,k) = 1 - (1-x)^k 且 lim_{n→∞} |A_k(n,k,⌊xn⌋)|/C(n,k) = (kx)^k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_29": {
+   "id": "A3074.claim_29",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Appendix, Eq. (24)",
+   "original": "Valid for any $a,b>0$ and $k_1,k_2\\in \\mathbb N$, satisfying $k_1< a$ and $k_2<b$: $\\frac{\\prod_{i=1}^{k_1}(a-i)\\prod_{i=1}^{k_2}(b-i)}{\\prod_{i=1}^{k_1+k_2}(a+b-i)}=\\frac{a^{k_1}b^{k_2}}{(a+b)^{k_1+k_2}}\\cdot\\frac{\\prod_{i=1}^{k_1}(a+b-\\frac{a+b}ai)\\prod_{i=1}^{k_2}(a+b-\\frac{a+b}bi)}{\\prod_{i=1}^{k_1+k_2}(a+b-i)}\\le \\frac{a^{k_1}b^{k_2}}{(a+b)^{k_1+k_2}}$.",
+   "plain": "对任意实数 a, b > 0 及满足 k₁ < a, k₂ < b 的自然数 k₁, k₂，成立附录式 (24) 的连乘恒等式及上界不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_30": {
+   "id": "A3074.claim_30",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Appendix, Section 9.1 (phi monotonicity)",
+   "original": "Taking the derivative in $c'$, it is easy to see that, as long as $c'>k/(k-1)$, the value $\\varphi(k,i,c')$ decreases as $c'$ increases.",
+   "plain": "对任意 k ≥ 2 与 1 ≤ i ≤ k-1，附录式 (25) 中定义的函数 φ(k, i, c') 在区间 (k/(k-1), ∞) 上关于 c' 严格递减。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_31": {
+   "id": "A3074.claim_31",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Appendix, Section 9.2, Item A",
+   "original": "For $4\\le k\\le 10$, $\\rho_1=\\rho_2=0$, $\\rho_3=0.6$ and $\\rho_j=1$ for $4\\le j\\le k-1$, the equations (26) and (27) are $0.007$-consistent. Moreover, (28) is $0.08$-robust.",
+   "plain": "取 c = 1.666、δ = 10⁻⁶，对所有 4 ≤ k ≤ 10 及 ρ₁=ρ₂=0, ρ₃=0.6, ρ_j=1 (4 ≤ j ≤ k-1)，式 (26)-(27) 满足 0.007-相容性（最大 q'/s 之差 ≥ 0.007），且式 (28) 满足 0.08-稳健性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_32": {
+   "id": "A3074.claim_32",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Appendix, Section 9.2, Item B",
+   "original": "For $10<k\\le 2\\cdot 10^4$, $\\rho_1=\\rho_2=0$, $\\rho_3=\\frac 18$ and $\\rho_j=1$ for $4\\le j\\le k-1$, the equations (26) and (27) are $0.028$-consistent. Moreover, (28) is $0.004$-robust, even with the right hand side replaced by $\\frac{c-1}{c^2}-\\delta$.",
+   "plain": "按原文印刷版形式化：取 c = 1.666、δ = 10⁻⁶，对 10 < k ≤ 20000 及 ρ₁=ρ₂=0, ρ₃=1/8, ρ_j=1 (4 ≤ j ≤ k-1)，式 (26)-(27) 满足 0.028-相容性且修改右端后的式 (28) 满足 0.004-稳健性。按印刷版该结论不成立（已证伪）：在 k = 11 处式 (26)-(27) 的相容边距仅约 0.00686（经严格多项式上界证得 ≤ 0.00830 < 0.028）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "refute_claim_32",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3074.claim_33": {
+   "id": "A3074.claim_33",
+   "form": "A3074",
+   "paper": "1806.08855",
+   "user": "lizaixi01",
+   "label": "Appendix, Section 9.2 (phi upper bound)",
+   "original": "For $i\\ge 2$ we have $\\varphi(k,i,c) = {k\\choose i+1}\\frac{i^{i+1}(c(k-1)-i-1)^{k-i-1}}{(c(k-1))^k} \\le \\frac{i^{i+1}e^{-\\frac{(i+1)(k-i-1)}{c(k-1)}}}{(i+1)!c^{i+1}} \\le (\\frac{e^{1-(k-i)/kc}}{c})^{i+1}$.",
+   "plain": "对任意 k ≥ 3、2 ≤ i ≤ k-1 与满足 c > 1 且 i+1 ≤ c(k-1) 的实数 c，成立附录第 9.2 节中对 φ(k, i, c) 的两步指数上界不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3074,
+    "at": "2026-12-13T08:55:19Z",
+    "module": "Audit.A3074",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_1": {
+   "id": "A3075.claim_1",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "Let $q$ be a prime power, and $\\delta, s$ and $n \\in \\mathbb{Z}^+$ such that $\\gcd(n, s) = 1$ and $\\delta < n$. Let $U$ be an $\\mathbb{F}_{q^s}$-subspace of $\\mathbb{F}_{q^{sn}}$ and $\\dim_{\\mathbb{F}_{q^s}}(U) = \\delta$. Then $\\dim_{\\mathbb{F}_q}(U \\cap \\mathbb{F}_{q^n}) \\le \\delta$.",
+   "plain": "设 q 为素数幂，δ, s, n 为正整数且 gcd(n, s) = 1、δ < n。若 U 是 F_{q^{sn}} 的 δ 维 F_{q^s}-子空间，则 U ∩ F_{q^n} 作为 F_q-向量空间的维数不超过 δ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_2": {
+   "id": "A3075.claim_2",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 3.2",
+   "original": "Let $q$ be a prime power, and $s, n \\in \\mathbb{Z}^+$ such that $\\gcd(n, s) = 1$. Let $\\mathcal{M}$ be an $\\mathbb{F}_{q^s}$-linear MRD code as a set of $q^s$-polynomials over $\\mathbb{F}_{q^{sn}}$, and the dimension of $\\mathcal{M}$ is $k$ where $k < n$. Let $\\widetilde{\\mathcal{M}}$ be the intersection of $\\mathcal{M}$ and the set of $q$-polynomials over $\\mathbb{F}_{q^n}$. Then $\\widetilde{\\mathcal{M}}$ is an $\\mathbb{F}_q$-linear MRD code as a set of $q$-polynomials over $\\mathbb{F}_{q^n}$ if and only if $\\#\\widetilde{\\mathcal{M}} = q^{nk}$.",
+   "plain": "设 q 为素数幂，s, n, k 为正整数，gcd(n, s) = 1 且 k < n。设 M 是 F_{q^{sn}} 上由 q^s-线性化多项式组成的 F_{q^s}-线性 MRD 码，最小秩距为 n - k + 1、大小为 q^{snk}（文中称其秩距维数为 k）；设 M̃ 是 M 与 F_{q^n} 上 q-线性化多项式集合的交。原文断言 M̃ 是 F_{q^n} 上 F_q-线性 MRD 码当且仅当 #M̃ = q^{nk}。此充要条件的必要性不成立：当 q=2, n=3, s=2, k=2 时，取 M = {a_0 x + a_1 x^4 + η a_0 x^{16} : a_0, a_1 ∈ F_{64}}（η ∈ F_{64} \\ F_8 且 N_{64/4}(η) ≠ 1），则 M̃ = {a_1 x^4 : a_1 ∈ F_8} 是最小距为 3、大小为 8 = 2^3 的 F_2-线性 MRD 码，但 #M̃ = 8 ≠ 64 = 2^{3·2}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_3": {
+   "id": "A3075.claim_3",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 3.3",
+   "original": "Let $n, k, s, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = 1$ and $k < n$. Let $\\eta$ be in $\\mathbb{F}_{q^n}$ such that $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$. Then the set $\\mathcal{H}_{k,s}(\\eta, h) = \\{a_0 x + a_1 x^{q^s} + \\dots + a_{k-1} x^{q^{s(k-1)}} + \\eta a_0^{q^h} x^{q^{sk}} : a_0, a_1, \\dots, a_{k-1} \\in \\mathbb{F}_{q^n}\\}$ is an $\\mathbb{F}_q$-linear MRD code of size $q^{nk}$.",
+   "plain": "设 n, k, s, h 为正整数，gcd(n, s) = 1 且 k < n；设 η ∈ F_{q^n} 满足 N_{q^{sn}/q^s}(η) ≠ (-1)^{nk}。则广义扭曲 Gabidulin 码 H_{k,s}(η, h) 是 F_{q^n} 上大小为 q^{nk} 的 F_q-线性 MRD 码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_4": {
+   "id": "A3075.claim_4",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "The Delsarte dual code of $\\mathcal{H}_{k,s}(\\eta, h)$ is equivalent to the code $\\mathcal{H}_{n-k,s}(-\\eta, n-h)$.",
+   "plain": "在定理 3.3 的参数条件下（n, k, s, h ∈ Z^+，gcd(n, s) = 1，k < n，η ∈ F_{q^n} 满足 N_{q^{sn}/q^s}(η) ≠ (-1)^{nk}），H_{k,s}(η, h) 的 Delsarte 对偶码等价于 H_{n-k,s}(-η, n-h)（指数按模 n 理解，即 Frobenius 幂次 n - h ∈ Z）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_5": {
+   "id": "A3075.claim_5",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.4",
+   "original": "Let $n, k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = \\gcd(n, t) = 1$ and $2 \\le k \\le n - 2$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^n}$ satisfying $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$ and $N_{q^{tn}/q^t}(\\theta) \\neq (-1)^{nk}$. The codes $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are equivalent if and only if one of the following collections of conditions are satisfied: (a) $s \\equiv t \\pmod{n}$, $g \\equiv h \\pmod{n}$ and there exist $c, d \\in \\mathbb{F}_{q^n}^*$, $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$ and an integer $r$ such that $\\theta c^{q^h - 1} d^{q^{r+h} - q^{r+sk}} = \\eta^{\\rho q^r}$; (b) $s \\equiv -t \\pmod{n}$, $g \\equiv -h \\pmod{n}$ and there exist $c, d \\in \\mathbb{F}_{q^n}^*$, $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$ and an integer $r$ such that $c^{q^g - 1} d^{q^{r+g} - q^{r+sk}} = \\eta^{\\rho q^r} \\theta^{q^{sk}}$.",
+   "plain": "设 n, k, s, t, g, h 为正整数，gcd(n, s) = gcd(n, t) = 1，2 ≤ k ≤ n - 2，且 η, θ ∈ F_{q^n} 满足范数条件。原文断言 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 等价当且仅当满足 (a) 或 (b)。由于未排除 η = θ = 0，该充要条件按印刷版不成立：取 q = 2, n = 4, k = 2, s = t = 1, g = 1, h = 2, η = θ = 0，则 H_{2,1}(0, 1) 与 H_{2,1}(0, 2) 完全相同因而等价，但 g ≢ ±h (mod 4) 使 (a) 和 (b) 均不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_6": {
+   "id": "A3075.claim_6",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 4.5",
+   "original": "Let $L_1, L_2$ be two $q$-polynomials over $\\mathbb{F}_{q^n}$ and $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$. For $k \\in \\{0, \\dots, n-1\\}$, we define $\\mathcal{M}_k = \\{a x^{q^k} : a \\in \\mathbb{F}_{q^n}\\}$ and $I_k = \\{i : \\text{the } q^i\\text{-th coefficient of } L_1 \\circ g^\\rho \\circ L_2 \\text{ is not zero for some } g \\in \\mathcal{M}_k\\}$. Then $I_{\\bar{k}} = I_k + \\bar{k} - k = \\{i + \\bar{k} - k \\pmod{n} : i \\in I_k\\}$ for any $k, \\bar{k} \\in \\{0, \\dots, n-1\\}$.",
+   "plain": "设 L_1, L_2 为 F_{q^n} 上的 q-多项式，ρ 为 F_{q^n} 的域自同构（涵盖 Aut(F_q) 的延拓）。对任意 k, k̄ ∈ Z/nZ，令 I_k 为存在 g ∈ M_k 使 L_1 ∘ g^ρ ∘ L_2 的 x^{q^i} 系数非零的指标 i 的集合，则 I_{k̄} = {i + k̄ - k : i ∈ I_k}（在 Z/nZ 中）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_7": {
+   "id": "A3075.claim_7",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 4.6",
+   "original": "Let $\\mathcal{C}_1$ and $\\mathcal{C}_2$ be two set of $q$-polynomials. Assume that $\\mathcal{C}_1$ and $\\mathcal{C}_2$ are equivalent by $\\tau$. Let $A$ be the universal support of $\\{\\tau(ax) : a \\in \\mathbb{F}_{q^n}\\}$. Then $A^B \\subseteq \\mathcal{S}(\\mathcal{C}_2)$, for every independent support $B$ of $\\mathcal{C}_1$.",
+   "plain": "设 C_1, C_2 是 F_{q^n} 上 q-多项式的集合，通过等价映射 τ(f) = L_1 ∘ f^ρ ∘ L_2 满足 C_2 = τ(C_1)；设 A 是 {τ(ax) : a ∈ F_{q^n}} 的万有支集。则对 C_1 的任意独立支集 B，唯一和集 A^B 包含于 C_2 的万有支集 S(C_2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_8": {
+   "id": "A3075.claim_8",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 4.7",
+   "original": "Let $L_1, L_2$ be two permutation $q$-polynomials over $\\mathbb{F}_{q^n}$ and $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$. If $\\{bx : b \\in \\mathbb{F}_{q^n}\\} = \\{L_1(a^\\rho L_2(x)) : a \\in \\mathbb{F}_{q^n}\\}$, then $L_1(x) = c x^{q^r}$ and $L_2(x) = d x^{q^{n-r}}$ for some integer $r$ and for $c, d \\in \\mathbb{F}_{q^n}^*$.",
+   "plain": "设 L_1, L_2 是 F_{q^n} 上的置换 q-多项式，ρ 为域自同构。若 {L_1(a^ρ L_2(x)) : a ∈ F_{q^n}} = {bx : b ∈ F_{q^n}}，则存在 r ∈ Z/nZ 及非零元素 c, d ∈ F_{q^n}^* 使得 L_1(x) = c x^{q^r} 且 L_2(x) = d x^{q^{-r}}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_9": {
+   "id": "A3075.claim_9",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.8",
+   "original": "Let $n, k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = \\gcd(n, t) = 1$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^n}$ satisfying $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$ and $N_{q^{tn}/q^t}(\\theta) \\neq (-1)^{nk}$. Assume that $s \\not\\equiv \\pm t \\pmod{n}$. (a) If $\\eta = \\theta = 0$ and $1 < k < n - 1$, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent. (b) If $\\eta = 0$, $\\theta \\neq 0$ and $2 < k < n - 2$, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent. (c) If both $\\eta$ and $\\theta$ are nonzero and $2 < k < n - 2$, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent.",
+   "plain": "设 n, k, s, t, g, h 为正整数，gcd(n, s) = gcd(n, t) = 1，s ≢ ±t (mod n)，η, θ ∈ F_{q^n} 满足相应范数条件。则：(a) 若 η = θ = 0 且 1 < k < n - 1；(b) 若 η = 0, θ ≠ 0 且 2 < k < n - 2；(c) 若 η ≠ 0, θ ≠ 0 且 2 < k < n - 2，均有 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 不等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_10": {
+   "id": "A3075.claim_10",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.9",
+   "original": "Let $n, k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = \\gcd(n, t) = 1$ and $k = 2$ or $n - 2$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^n}$ satisfying $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$ and $N_{q^{tn}/q^t}(\\theta) \\neq (-1)^{nk}$. Assume that $s \\not\\equiv \\pm t \\pmod{n}$. If at most one of $\\eta$ and $\\theta$ is nonzero, or $n \\neq 5$ and $\\eta, \\theta$ are both nonzero, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent.",
+   "plain": "设 n, k, s, t, g, h 为正整数，gcd(n, s) = gcd(n, t) = 1，k = 2 或 n - 2，s ≢ ±t (mod n)，η, θ ∈ F_{q^n} 满足范数条件。若 η, θ 至多有一个非零，或两者均非零且 n ≠ 5，则 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 不等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_11": {
+   "id": "A3075.claim_11",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.10",
+   "original": "Let $k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(5, s) = \\gcd(5, t) = 1$ and $k = 2$ or $3$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^5}^*$ satisfying $N_{q^{5s}/q^s}(\\eta) \\neq (-1)^{5k}$ and $N_{q^{5t}/q^t}(\\theta) \\neq (-1)^{5k}$. Assume that $s \\not\\equiv \\pm t \\pmod{5}$. Then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent.",
+   "plain": "设 k, s, t, g, h 为正整数，gcd(5, s) = gcd(5, t) = 1，k = 2 或 3，s ≢ ±t (mod 5)，η, θ ∈ F_{q^5}^* 满足范数条件。则 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 不等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
