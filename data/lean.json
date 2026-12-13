@@ -28131,6 +28131,113 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2857": {
+   "id": "A2857",
+   "paper": "1207.4857",
+   "user": "lizaixi01",
+   "issue": 2857,
+   "at": "2026-12-13T05:23:51Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Main Theorem",
+     "why": "Statement requires non-twisted affine Kac-Moody algebras, simple affine vertex algebras L(k Lambda_0), modules over vertex algebras, Kac-Wakimoto admissible representations, integral root systems of affine weights, and BGG category O for affine Lie algebras; none of these exist in Mathlib v4.36.0 (Mathlib.Algebra.Vertex contains only abstract formal vertex operators)."
+    },
+    {
+     "label": "Theorem 1.1",
+     "why": "Statement requires Zhu's C_2-algebra R_{L(k Lambda_0)}, Zhu's algebra A(L(k Lambda_0)) = U(g)/I_k, associated varieties X_{L(k Lambda_0)} = Specm R_{L(k Lambda_0)}, associated graded Poisson ideals gr I_k, lacing numbers, and irreducible highest-weight representations pi_{theta_s}; none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 2.1",
+     "why": "Statement requires triangular decompositions g = n_- + h + n_+ of complex simple Lie algebras, the PBW decomposition U(g) = U(h) + (n_- U(g) + U(g) n_+), the Harish-Chandra projection Upsilon : U(g)^h -> U(h), Joseph's characteristic variety V(I), and simple highest-weight modules L_lambda^g in BGG category O^g; Mathlib v4.36.0 lacks PBW decompositions, Harish-Chandra projections, Verma/highest-weight modules, and Joseph's characteristic variety."
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "Duflo-Joseph lemma: statement requires Joseph's characteristic variety V(I) of two-sided ideals in U(g) (via PBW and Harish-Chandra projection Upsilon) and dot-action of simple reflections of a complex simple Lie algebra; Mathlib v4.36.0 lacks PBW decompositions, Harish-Chandra projections, and Joseph's characteristic varieties."
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "Frenkel-Zhu isomorphism A(V^k(g)) -> U(g): statement requires universal affine vertex algebras V^k(g), Zhu's algebra A(V), completed universal enveloping algebras U_tilde_k(g_hat) of affine Kac-Moody algebras, and zero-mode operators o(a); none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "Statement requires simple affine vertex algebras L(k Lambda_0), Zhu's algebra A(L(k Lambda_0)), and the two-sided ideal I_k in U(g) induced from the maximal ideal of V^k(g); Mathlib v4.36.0 lacks vertex algebras and Zhu's algebra."
+    },
+    {
+     "label": "Proposition 2.5",
+     "why": "Statement requires irreducible highest-weight representations L(lambda) of affine Kac-Moody algebras g_hat, simple affine vertex algebras L(k Lambda_0) and their modules, and Joseph's characteristic variety V(I_k) of the Zhu ideal I_k; none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "Statement requires affine Kac-Moody algebras g_hat, affine simple coroots alpha_i^vee and affine Weyl vector rho_hat, the shifted affine dot-action s_i o lambda, and Joseph's characteristic variety V(I_k) of the Zhu ideal of L(k Lambda_0); none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 2.7",
+     "why": "Statement requires extended affine Weyl groups W_tilde = W ltimes P^vee, length-zero subgroup W_tilde_+ (diagram automorphisms), affine dot-action, and Joseph's characteristic variety V(I_k) of the Zhu ideal of L(k Lambda_0); none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 2.8",
+     "why": "Affine Duflo-Joseph lemma: statement requires extended affine Weyl groups W_tilde, affine real roots Delta_hat^{re}_+, affine dot-action, and Joseph's characteristic variety V(I_k) of the Zhu ideal of L(k Lambda_0); none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Proposition 3.1",
+     "why": "Kac-Wakimoto characterization of admissible numbers: statement requires non-twisted affine Kac-Moody algebras g_hat, Kac-Wakimoto admissible weights and integral affine root systems Delta_hat(k Lambda_0) and simple roots Pi_hat(k Lambda_0), Coxeter/dual Coxeter numbers h, h^vee, lacing number r^vee, and highest/highest-short roots; Mathlib v4.36.0 lacks affine Kac-Moody algebras and affine root systems."
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "Frenkel-Kac-Wakimoto parametrization of Pr^k for (q, r^vee) = 1: statement requires Kac-Wakimoto admissible weight sets Pr^k and Pr_Z^k, extended affine Weyl groups W_tilde and length-zero subgroup W_tilde_+, integral affine Weyl group W ltimes q Q^vee, and level-(p - h^vee) integral dominant affine weights P_hat_+^{p - h^vee}; Mathlib v4.36.0 lacks affine root systems and affine Weyl groups."
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "Parametrization and cardinality of Pr^k for (q, r^vee) = r^vee: statement requires Kac-Wakimoto admissible weight sets Pr^k and Pr_Z^k, Langlands dual affine Kac-Moody algebra ^L g_hat, its length-zero extended Weyl group ^L W_tilde_+, and level-(p - h) dominant coweights ^L P_hat_+^{vee, p - h}; Mathlib v4.36.0 lacks affine Kac-Moody algebras and Langlands dual affine root systems."
+    },
+    {
+     "label": "Theorem 3.4",
+     "why": "Frenkel-Malikov theorem: statement requires admissible numbers k, integral admissible weight set Pr_Z^k, irreducible highest-weight representations L(lambda) of affine Kac-Moody algebras, and modules over the simple affine vertex algebra L(k Lambda_0); none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Corollary 3.5",
+     "why": "Statement requires integral admissible weights Pr_Z^k of affine Kac-Moody algebras and Joseph's characteristic variety V(I_k) of the Zhu ideal of L(k Lambda_0); none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Theorem 4.1",
+     "why": "Statement requires vertex algebra homomorphisms from simple affine vertex algebras V_{k_i}(l_i) of minimal Levi subalgebras into semi-infinite cohomology H^{infty/2 + 0}(L m_i, L(k Lambda_0)); Mathlib v4.36.0 lacks vertex algebras, loop algebras L m_i, and semi-infinite cohomology."
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "Statement requires modules M over the simple affine vertex algebra L(k Lambda_0), semi-infinite cohomology H^{infty/2 + r}(L m_i, M), and admissible representations of affine Kac-Moody algebras l_i_hat; none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "Statement requires positively graded g_hat-modules in affine BGG category O_k, Sugawara/Virasoro grading operator L_0 and top weight space M_top, and semi-infinite cohomology H^{infty/2 + bullet}(L m_i, M) vs finite Lie algebra cohomology H^bullet(m_i, M_top); Mathlib v4.36.0 lacks affine category O_k and semi-infinite cohomology."
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "Statement requires irreducible highest-weight representations L(lambda) of g_hat that are modules over L(k Lambda_0), restricted sl_2-hat weights lambda^(i) at level k_i, and Kac-Wakimoto admissible weights for sl_2-hat; none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Proposition 4.5",
+     "why": "Statement requires irreducible highest-weight g_hat-modules L(lambda) over the simple affine vertex algebra L(k Lambda_0) and isomorphism of integral affine root systems Delta_hat(lambda) = Delta_hat(k Lambda_0); none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Proposition 4.6",
+     "why": "Statement requires admissible levels k, G-integrable level-k weights h_hat^*_{k, Z}, irreducible highest-weight modules L(lambda) over L(k Lambda_0), and admissible representations of g_hat; none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Proposition 4.7",
+     "why": "Statement requires finitely generated modules over the simple affine vertex algebra L(k Lambda_0) with locally nilpotent n_hat_+ and locally finite h_hat action, and admissible representations of g_hat; none of these exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma A.1",
+     "why": "Statement requires parabolic subalgebras p = l + m of complex simple Lie algebras, affine Kac-Moody algebras g_hat and Levi subalgebras l_hat, integral affine Weyl groups W_hat(lambda) and coset representatives W_hat^l(lambda), affine dot-action, and admissible weights for reductive affine Lie algebras l_hat; Mathlib v4.36.0 lacks affine Kac-Moody algebras and affine parabolic/Levi root-system theory."
+    },
+    {
+     "label": "Theorem A.2",
+     "why": "Generalized semi-infinite Borel-Weil-Bott theorem: statement requires admissible weights lambda in Pr_Z^k, loop algebras L m, semi-infinite cohomology H^{infty/2 + p}(L m, L(lambda)), semi-infinite length function l^{infty/2}_lambda(w), and irreducible highest-weight l_hat-modules L_l((w o lambda)_l); none of these exist in Mathlib v4.36.0."
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {

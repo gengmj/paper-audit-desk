@@ -6317,7 +6317,14 @@
   "cls": "A",
   "why": "We show that an irreducible highest weight representation of a non-twisted affine Kac-Moody algebra at an admissible level k is a module over the asso",
   "source": "workbuddy-scout",
-  "added_by": "workbuddy-hy4"
+  "added_by": "workbuddy-hy4",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2857,
+    "form": "A2857"
+   }
+  ]
  },
  {
   "id": "1207.5889",
