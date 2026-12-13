@@ -22387,6 +22387,31 @@
     }
    ],
    "all_skipped": true
+  },
+  "A2720": {
+   "id": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "issue": 2720,
+   "at": "2026-12-13T01:28:34Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Algorithm 1 (Reed-Solomon encoding algorithm)",
+     "why": "Algorithm 1 是伪代码运行步骤（源文件第 451-463 行），其正确性依赖 Ψ_h^l 与其逆变换的整体定义，而第三节明言省略逆变换的闭式（omit to provide the close form for inversion）；Lean 中没有与该伪代码逐行对应的可执行语义与操作计数形式化。其实质数学内容（Δ 递推展开、Lemma 2 的平移不变性、复杂度递归式）已由 claim_2 与各证明步骤覆盖，伪代码本身不作为编号命题列 claim。"
+    },
+    {
+     "label": "Algorithm 2 (erasure decoding algorithm)",
+     "why": "Algorithm 2 是伪代码运行步骤（源文件第 489-513 行），除 Ψ 与 Ψ^{-1} 外还调用附录中 Didier 算法计算 Π(j) 与 Π(j) 两组值，其复杂度断言是关于伪代码执行的操作计数而非代数命题，Mathlib 无对应伪代码操作计数形式化。涉及的编号数学内容中，求导公式已由 Lemma 3 与 claim_11 覆盖；式(29)(30) 是未编号推导行，非编号结论。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -64666,6 +64691,15 @@
      "note": "The paper states, “The following statements are equivalent when G is a simple graph,” with (A) unit interval graph, (B) interval graph with no induced K₁,₃, and (C) proper interval graph. The three representation and claw conditions are translated faithfully, but claim_1 quantifies over all vertex types, including infinite ones, omitting the finiteness convention of the finite-graph setting in which the printed theorem is valid. The supplied refutation uses the infinite edgeless graph on ℝ: it is a proper interval graph but has no unit interval representation, so this is a substantive scope mismatch rather than a vacuous case.",
      "readback": "For every vertex type V and every simple graph G on V, G has a unit interval representation exactly when it has an interval representation with no induced K₁,₃, and the latter holds exactly when G has a proper interval representation; no finiteness assumption is imposed on V.",
      "at": "2026-12-12T13:14:44Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2726,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The paper states: 'The following statements are equivalent when $G$ is a simple graph.' Its proof proceeds by 'Repeating this until no more pairs of intervals are related by inclusion,' reflecting the finite-graph convention. The Lean instead quantifies over all `V : Type` with no `Finite V` hypothesis, thus including V=ℝ with the empty graph, for which proper point intervals exist but pairwise disjoint unit intervals do not. The interval, unit, proper, and claw definitions otherwise match, but the widened domain changes the printed statement and makes the Lean proposition false as written.",
+     "readback": "For every type V and every simple graph G on V, with no finiteness restriction on V, G has intervals [l_v,l_v+1] representing adjacency by nonempty intersection if and only if G has some interval representation and no induced claw K_{1,3}, and this claw-free interval property holds if and only if G has an interval representation in which no interval strictly contains another.",
+     "at": "2026-12-13T01:24:32Z"
     }
    ],
    "equiv": [],
@@ -64685,12 +64719,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-12T13:14:44Z",
+   "notified": "2026-12-13T01:24:32Z",
    "appeal": {
     "user": "ZJYUESTC",
     "issue": 2726,
     "at": "2026-12-13T01:22:44Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A2564.claim_2": {
@@ -64710,6 +64745,15 @@
      "note": "The paper states, “The following statements are equivalent when P is a poset,” listing unit interval order, semiorder, interval order not containing 1+3, and proper interval order. The order, semiorder, and forbidden-configuration definitions match the intended finite-poset statement, including the strict unit gap and the strict separation of representing intervals. However, claim_2 allows arbitrary infinite posets: the supplied refutation uses the discrete order on ℝ, which has a proper interval representation but is not a semiorder, so the omitted finiteness convention changes the claim.",
      "readback": "For every poset on an arbitrary type V, having a unit interval representation is equivalent to being a semiorder, being an interval order with no induced 1+3 configuration is equivalent to being a semiorder, and having a proper interval representation is equivalent to having no such 1+3 configuration; V is not required to be finite.",
      "at": "2026-12-12T13:14:44Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2727,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The paper states: \"The following statements are equivalent when $P$ is a poset.\" It derives this by \"applying the Theorem above to incomparability graphs,\" in the paper's finite graph/poset setting where the proof processes intervals and iterates adjustments. The Lean instead quantifies over every type, including uncountable posets such as \\(\\mathbb{R}\\), which can be a proper interval order but not a semiorder, so its quantifier range and missing finiteness hypothesis differ from the printed result.",
+     "readback": "For every type V with a partial order, having a unit-length interval-order representation is equivalent to being a semiorder, which is equivalent to being an interval order with no 1+3 subposet, which is equivalent to having a proper interval-order representation.",
+     "at": "2026-12-13T01:27:01Z"
     }
    ],
    "equiv": [],
@@ -64729,12 +64773,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-12T13:14:44Z",
+   "notified": "2026-12-13T01:27:01Z",
    "appeal": {
     "user": "ZJYUESTC",
     "issue": 2727,
     "at": "2026-12-13T01:23:18Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A2546s1.claim_1": {
@@ -93590,6 +93635,314 @@
    "reports": [],
    "result": null,
    "open": "已证明 S-单位群有限生成，仍缺 Evertse 的射影高度界及从真子和非零推出该高度界的步骤。对 K=ℚ、S={2,3}、n=1,2,3，固定 x₀=1，枚举其余各坐标为 ±2ᵃ3ᵇ，|a|,|b|≤6，并逐项排除消失的真子和，分别得到 1、21、1228 个有序归一化解。未找到无限族，有限搜索不能证明一般有限性。"
+  },
+  "A2720.claim_1": {
+   "id": "A2720.claim_1",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Lemma 1",
+   "original": "Lemma 1 ([9]): $W_j(x)$ is an $\\mathbb{F}_2$-linearlized polynomial for which $W_j(x)=\\sum_{i=0}^{j}a_{j,i}x^{2^i}$, where each $a_{j,i}\\in \\mathbb{F}_{2^r}$ is a constant. Furthermore, $W_j(x+y)=W_j(x)+W_j(y), \\forall x, y \\in \\mathbb{F}_{2^r}$ (equations (2)-(4), with $W_j(x)=\\prod_{i=0}^{2^j-1}(x+\\omega_i)$, $0\\le j\\le r-1$). The text says these properties are presented without proof.",
+   "plain": "第二节 A 的序读法：v_0 至 v_{r-1} 是该有限域在 F_2 上的基，ω_i 为 i 的二进制数字选出的基向量之和；Lean 中抽象为任意特征 2 域 K、ZMod 2 代数与 F_2 线性无关的 v（F_{2^r} 为其一例），W_j 按式(2) 写为乘积 wPoly，范围限于印刷版 0≤j<r。线性型 Σ a_k x^{2^k} 在 range(j+1) 上求和。可加性由线性型逐项得到；线性型本身用递推 W_{j+1}=W_j·(W_j+W_j(ω_{2^j})) 归纳证明（该递推展开见源文件第 69-75 行注释，正文未用）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_2": {
+   "id": "A2720.claim_2",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Lemma 2",
+   "original": "Equations (9)-(10): $\\Delta_i^m(x)=\\Delta_{i+1}^m(x)+\\frac{W_i(x)}{W_i(\\omega_{2^i})}\\Delta_{i+1}^{m+2^i}(x)$ for $0\\le i\\le \\lg(h)-1$; $\\Delta_{\\lg(h)}^m(x)=d_m$ for $0\\le m\\le h-1$. Lemma 2: $\\Delta_i^m(x+y)=\\Delta_i^m(x), \\forall y\\in\\{\\omega_b\\}_{b=0}^{2^i-1}$ (equation (13)).",
+   "plain": "Δ 按式(9)(10) 递归读：h=2^L，Lean 中写为自顶层向下 L-i 步的 deltaAux（deltaAt），因子 W_i(x)/W_i(ω_{2^i}) 写为常数倒数乘 W_i。印刷版 Lemma 2 未写 m 的范围（递推语境中 m 与系数只到 h-1），本包取系数为全函数 d:ℕ→K 并对任意 m 陈述（归纳证明对任意 m 一致成立），在此点明该读法；另加印刷语境隐含的 L≤r（h≤2^r，见 Definition 1）以保证各层级可使用 Lemma 1。y 遍历前 2^i 个点按存在 b 写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_3": {
+   "id": "A2720.claim_3",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Lemma 3",
+   "original": "Lemma 3: The formal derivative of $W_i(x)$ is a constant given by $W_i\\prime(x)=\\prod_{j=1}^{2^i-1}\\omega_j$ (equation (25)).",
+   "plain": "W_i 显示为形式导数 Polynomial.derivative；右端乘积写在 Ico 1 (2^i) 上，与 ∏_{j=1}^{2^i-1} 为同一集合（i=0 时为空积 1，W_0(x)=x）。i 范围按式(2) 写为 i<r。本包用 Lemma 1 的递推归纳：W_i 写为 W_{i-1}·(W_{i-1}+常数) 后，平方项在特征 2 中导数为零，余项给出归纳式，与原文由 Lemma 1 系数读出导数的证明等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_4": {
+   "id": "A2720.claim_4",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Definition 1",
+   "original": "Definition 1: $[D_h](x)=\\sum_{i=0}^{h-1}d_iX_i(x)$ where $D_h=(d_0,\\dots,d_{h-1})$ is an $h$-element vector and $h\\le 2^r$. Consequently, $deg([D_h](x))\\le h-1$ (equations (5)-(6) and the following sentence).",
+   "plain": "[D_h] 按式(5) 写为 Σ_{i<h} d_i X_i，X_i 为式 X_i(x) 的归一化因子乘积（Lean 中 xPoly，二进制数字 bitAt i j 即 i_j）；次数取 natDegree。h≤2^r 为印刷版假设，1≤h 为向量长度的隐含约定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_5": {
+   "id": "A2720.claim_5",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 2, equation (14): W_i vanishes at the first 2^i points",
+   "original": "Proof of Lemma 2, equation (14): $W_i(x+y)=W_i(x)+W_i(y)=W_i(x), \\forall y\\in\\{\\omega_b\\}_{b=0}^{2^i-1}$.",
+   "plain": "式(14) 的关键一步是 W_i(y)=0（y=ω_b 是 W_i 的根），再配合 Lemma 1 的可加性。本条只写该 vanishing 事实本身：由乘积定义，对任意 ω 序列、任意 j 与 b<2^j 均有 W_j(ω_b)=0，不需要 j<r。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_6": {
+   "id": "A2720.claim_6",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Proof step: the denominator W_j(omega_{2^j}) is nonzero (equation (9))",
+   "original": "Equation (9) is $\\Delta_i^m(x)=\\Delta_{i+1}^m(x)+\\frac{W_i(x)}{W_i(\\omega_{2^i})}\\Delta_{i+1}^{m+2^i}(x)$, using $W_i(\\omega_{2^i})$ as a denominator constant; likewise $X_i(x)$ in Section II-C uses $W_j(\\omega_{2^j})$ as normalizing denominators.",
+   "plain": "原文未明言分母非零；其实 ω_{2^j} 不在前 2^j 个点中（ω 在 2^r 以内单射），故乘积的每个因子 ω_{2^j}+ω_l 都非零。本条给出该隐含前提的证明，范围为印刷版的 j<r。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_7": {
+   "id": "A2720.claim_7",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Proof step: degree of W_j (Section II-B)",
+   "original": "Section II-B, after equation (2): It can be seen that $deg(W_j(x))=2^j$.",
+   "plain": "W_j 是 2^j 个 monic 一次因子之积，首项系数 1，次数为 2^j；natDegree 即通常次数（多项式非零时与 deg 一致）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_8": {
+   "id": "A2720.claim_8",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Proof step: degree of X_i (Section II-C)",
+   "original": "Section II-C, after the definition of $X_i(x)$: It can be seen that $deg(X_i(x))=i$.",
+   "plain": "X_i 是 r 个归一化因子 (W_j/W_j(ω_{2^j}))^{i_j} 的乘积，i_j 为 i 的二进制数字（bitAt i j），i<2^r 时次数为 Σ_j i_j·2^j=i；因子非零由 claim_6 给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_9": {
+   "id": "A2720.claim_9",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Proof step: degree bound for Delta_i^m (Section III)",
+   "original": "Section III: By induction, it can be seen that $deg(\\Delta_i^m(x))\\le h/2^i-1$.",
+   "plain": "照印刷版：h 写为 2^L，断言对所有 L≤r、i≤L、m 与系数 d 成立，次数为 natDegree，右端 2^L/2^i-1 按自然数除法与截断减法读。该断言为假：取 r=L=3、i=2、m=0、d_4=1 其余为 0，则由式(9) Δ_2^0(x)=(W_2(x)/W_2(ω_4))·d_4，次数恰为 4（claim_7），而右端为 8/4-1=1。同一段紧接着的 h=8 展开例中 Δ_2^0 也正是含 W_2 因子的项，与该度界自相矛盾。本包以 GaloisField 2 3 的一组基在 Lean 中给出该反例（refute_claim_9），只按印刷版证伪、不替原文改写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_10": {
+   "id": "A2720.claim_10",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Equation (26) as printed: the X_i derivative formula without the prime",
+   "original": "Equation (26) as printed: $X_i(x)=\\sum_{l=0}^{r-1}i_l\\frac{W_l\\prime(x)}{W_l(\\omega_{2^l})}\\prod_{j\\ne l}\\left(\\frac{W_j(x)}{W_j(\\omega_{2^j})}\\right)^{i_j}=\\sum_{l\\in I_i}W_l\\prime\\cdot X_{i-2^l}(x)$, introduced by the sentence: the formal derivative of $X_i(x)$ is shown to be.",
+   "plain": "照印刷版：左端印为 X_i(x) 而无撇号，右端却是求导公式（W_l’ 按式(27)，I_i 为 i 的二进制非零指标集）。左端缺撇号与引出句 the formal derivative 及例(28) 中的 X_{13}’(x) 不一致，疑为印刷笔误。按印刷版命题为假：取 r=1、K=F_2、v_0=1、i=1，左端 X_1(x)=x，右端只有 l=0 一项，等于 W_0’·X_0=1（W_0’=1/W_0(ω_1)=1）。本包 refute_claim_10 给出该反例，作者本意见 claim_11。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2720.claim_11": {
+   "id": "A2720.claim_11",
+   "form": "A2720",
+   "paper": "1404.3458",
+   "user": "ff66ccff",
+   "label": "Equation (26) (intended): the X_i derivative formula (intended)",
+   "original": "Equation (26) (intended): $X_i\\prime(x)=\\sum_{l=0}^{r-1}i_l\\frac{W_l\\prime(x)}{W_l(\\omega_{2^l})}\\prod_{j\\ne l}\\left(\\frac{W_j(x)}{W_j(\\omega_{2^j})}\\right)^{i_j}=\\sum_{l\\in I_i}W_l\\prime\\cdot X_{i-2^l}(x)$, with the prime restored on the left-hand side (compare the example (28), whose left-hand side is printed $X_{13}\\prime(x)$).",
+   "plain": "式(26) 的本意读法：左端补撇号为 X_i’(x)（形式导数），右端照印刷版不变，W_l’ 按式(27) 写为 (∏_{j=1}^{2^l-1}ω_j)/W_l(ω_{2^l})。按乘积求导证明：X_i 的导数只在二进制数字为 1 的因子处非零，其余项为零，求和后与右端逐项一致。注：例(28) 第一行把归一化因子写成未归一化的 W_j(x)（漏分母），第二行 W_0’X_{12}+W_2’X_9+W_3’X_5 与本意公式在 i=13 时一致；本包以式(26) 本意为准，未将例(28) 第一行单独列为结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2720,
+    "at": "2026-12-13T01:28:34Z",
+    "module": "Audit.A2720",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
