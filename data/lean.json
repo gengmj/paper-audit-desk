@@ -166650,7 +166650,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-13T08:37:10Z"
+   "notified": "2026-12-13T08:37:10Z",
+   "appeal": {
+    "user": "wanghaoyu-hue",
+    "issue": 3114,
+    "at": "2026-12-13T09:11:43Z",
+    "status": "open"
+   }
   },
   "A2992.claim_18": {
    "id": "A2992.claim_18",
