@@ -31882,6 +31882,41 @@
     }
    ],
    "all_skipped": true
+  },
+  "A2942": {
+   "id": "A2942",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "issue": 2942,
+   "at": "2026-12-13T06:25:24Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 3.1",
+     "why": "无限样本 DAgger 的 N = Õ(T) 与 O(1/T) 是跨时域的速率。按 Lean 的渐近上界直译，恒取 N=1 也满足前件。正文讨论足够轮数，却未指定是存在某个轮数函数，还是对所有达到某下界的轮数成立。还需把策略类的强凸结构和随 T 一致的遗憾常数联系起来。直接给定该速率会额外假设所需结论的一部分。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "这里把第 2.2 条的动作成本差界 u 带入 Õ(uT) 和 O(1)。前者作渐近上界并不约束最少轮数。u 在各时域及各轮之间如何统一选定、余项常数能否依赖 u 也影响 Lean 的量词次序。固定 u、限定为某个具体 N(T) 或预设所需遗憾率都会改变命题。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "有限样本结论同时用 N = O(T² log(1/δ))、m = O(1) 和概率 1−δ。未能确定其渐近量词是对固定 δ 还是对随 T 改变的 δ 一致成立，以及轮数上界是在说存在一套采样预算还是对所有该阶上界的预算成立。把轮数改成下界以套用第 4.2 条会改变印刷条件。"
+    },
+    {
+     "label": "Theorem 3.4",
+     "why": "有限样本成本界把 u²T² log(1/δ) 写成 N 的 O 上界。要把第 4.2 条的随机损失余项乘 uT 后一致控制在 O(1)，还需确定预算的充分轮数含义、u 对随机学习序列的统一范围及常数对 u、δ 的依赖。原文没有给出这些联合量词，无法有把握地在 Lean 中选择一种并保留原意。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -145574,6 +145609,156 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A2942.claim_1": {
+   "id": "A2942.claim_1",
+   "form": "A2942",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "label": "Theorem 2.1",
+   "original": "E_{s∼d_{π*}}[ℓ(s,π)] = ε  ⟹  J(π) ≤ J(π*) + T² ε.",
+   "plain": "任意正时域 T、可测状态与动作空间、初始分布、转移核及 [0,1] 值任务成本。p 是学习策略，e 是专家，按各自的动作核在同一状态独立取动作，0-1 损失是动作不同的概率。允许确定性标签。若可积代理损失逐点支配这项概率，且在专家的时间平均状态分布上期望为 ε，学习者总成本至多为专家总成本加 T²ε。时刻从 0 起，时间可并入状态。沿专家到达分布展开每一步改用学习策略的成本差，以 T 控制剩余成本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:25:24Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2942.claim_2": {
+   "id": "A2942.claim_2",
+   "form": "A2942",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "label": "Theorem 2.2",
+   "original": "E_{s∼d_π}[ℓ(s,π)] = ε,  Q^{π*}_{T−t+1}(s,a) − Q^{π*}_{T−t+1}(s,π*) ≤ u  (∀a, 1 ≤ t ≤ T, d^t_π(s)>0)  ⟹  J(π) ≤ J(π*) + uTε.",
+   "plain": "按算法 1 的 (s,π*(s)) 将专家动作读成给定状态的确定标签，学习策略可随机。代理损失支配标签错误概率，在学习者自己的平均状态分布上期望为 ε。每个时刻在学习者到达分布几乎处处，对所有动作，先执行该动作再用专家的剩余成本比直接用专家至多多 u。离散情形即所有正概率状态。用从 0 开始的 t 时，剩余步数为 T−t。逐步换入学习策略并望远镜求和，总成本增加至多 uTε。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:25:24Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2942.claim_3": {
+   "id": "A2942.claim_3",
+   "form": "A2942",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "label": "Lemma 4.1",
+   "original": "‖d_{π_i} − d_{π̂_i}‖₁ ≤ 2 T β_i.",
+   "plain": "固定任一轮。混合策略 m 在每一步按概率 β 选专家 e、按 1−β 选学习策略 p。两种时间平均状态分布的 L¹ 距离，用所有可测 [0,1] 值测试函数的期望差绝对值之上确界的两倍表示。逐步分解混合核，保留从未调用专家的概率 (1−β)^t，再用伯努利不等式得到 2Tβ。包括 β 为 0 或 1 的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:25:24Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2942.claim_4": {
+   "id": "A2942.claim_4",
+   "form": "A2942",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "label": "Theorem 4.1",
+   "original": "∃ π̂ ∈ π̂_{1:N},  E_{s∼d_{π̂}}[ℓ(s,π̂)] ≤ ε_N + γ_N + (2ℓ_max/N)[n_β + T∑_{i=n_β+1}^N β_i].",
+   "plain": "第 4 节按通用在线学习器的遗憾保证分析 DAgger。每轮 p i 属于候选类，m i 是逐步混入专家的采集策略。ε 是在这些采集分布上同一候选策略跨 N 轮的平均损失最小值，γ 按式 (3) 上界学习序列的平均遗憾，可取实际值。β 非增，n 是严格超过 1/T 的轮数，无则为 0。下标从 0 起，尾和为 [n,N)。非负损失仅要求在各学习策略自己的到达分布上几乎处处不超过 L。截断后比较期望，再由最小值不超过均值选出一轮，保留原式的系数 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:25:24Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2942.claim_5": {
+   "id": "A2942.claim_5",
+   "form": "A2942",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "label": "Theorem 4.2",
+   "original": "Pr[∃ π̂ ∈ π̂_{1:N},  E_{s∼d_{π̂}}[ℓ(s,π̂)] ≤ ε̂_N + γ_N + (2ℓ_max/N)[n_β + T∑_{i=n_β+1}^N β_i] + ℓ_max √(2 log(1/δ)/(mN))] ≥ 1−δ.",
+   "plain": "r 是原文每轮的 m 条轨迹，D 按轮和轨迹顺序排成 N r 条，每条取 T 步均值。给定先前信息 F k，当前学习策略的损失已知。SampleLaw 用任意有界非负历史权重及可测测试函数表达新轨迹的条件平均状态分布为采集策略的 d，不要求轨迹内各步独立。ε 为样本上事后最佳固定策略的平均损失。定理前一段的遗憾式写 π_i，定理末句和证明写 π̂_i，此处按定理末句和证明对学习策略序列计经验遗憾，采样仍用混合策略。以截断损失构造鞅差并证明指数矩界，再用原始经验损失上界截断经验损失。对 0<δ<1，在概率至少 1−δ 的事件上存在一轮满足所示上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2942,
+    "at": "2026-12-13T06:25:24Z",
+    "module": "Audit.A2942",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
     }
    }
   }
