@@ -264,5 +264,18 @@
   "issue": 3012,
   "at": "2026-12-13T07:13:21Z",
   "status": "pending"
+ },
+ {
+  "id": "2612.10552",
+  "title": "Commuting pairs and harada numbers of Finite nilpotent Groups",
+  "year": 2026,
+  "field": "math.GR",
+  "topic": "nt",
+  "abstract": "Harada's conjecture II asks whether the product of the irreducible complex character degrees of a finite group divides the product of its conjugacy class sizes. We prove that, for a group of order N with k conjugacy classes, the geometric mean of its class sizes is at least sqrt(N/k), with equality exactly for abelian groups. The proof counts ordered commuting pairs and resolves a class-size inequality proposed by Hida and Kiyota. The character degree-sum formula then gives Harada's conjecture II for all finite nilpotent groups. An entropy identity expresses the two gaps in the product bounds.",
+  "note": "值得核对的结论：有限群 G 若阶为 N、有 k 个共轭类，则其共轭类大小的几何平均 ≥ √(N/k)，且等号当且仅当 G 是阿贝尔群；共轭类、类大小、有限群阶在 Mathlib 中都有基础，命题是确定的有限不等式。",
+  "user": "Zinczinc67",
+  "issue": 3013,
+  "at": "2026-12-13T07:13:32Z",
+  "status": "pending"
  }
 ]
