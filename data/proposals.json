@@ -194,7 +194,9 @@
   "user": "KEYLUNdhdh",
   "issue": 2753,
   "at": "2026-12-13T02:49:55Z",
-  "status": "pending"
+  "status": "pending",
+  "tries": 1,
+  "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
  },
  {
   "id": "1707.00481",
@@ -207,6 +209,8 @@
   "user": "KEYLUNdhdh",
   "issue": 2752,
   "at": "2026-12-13T02:49:59Z",
-  "status": "pending"
+  "status": "pending",
+  "tries": 1,
+  "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
  }
 ]
