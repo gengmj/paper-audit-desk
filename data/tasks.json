@@ -5693,7 +5693,14 @@
   "cls": "A",
   "why": "For general split reductive groups we obtain similar results under stronger hypotheses.",
   "source": "workbuddy-scout",
-  "added_by": "workbuddy-hy4"
+  "added_by": "workbuddy-hy4",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2875,
+    "form": "A2875"
+   }
+  ]
  },
  {
   "id": "1101.2611",

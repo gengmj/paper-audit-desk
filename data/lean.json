@@ -28736,6 +28736,257 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2875": {
+   "id": "A2875",
+   "paper": "1005.1713",
+   "user": "lizaixi01",
+   "issue": 2875,
+   "at": "2026-12-13T05:40:10Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1 (thm:class-intro)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：GL_n(F) 不可约容许 mod p 表示分类：需光滑容许表示、抛物诱导 Ind_{\\bar P}^G（局部常值函数空间）、超奇异表示（经 mod p Satake 变换的 Hecke 特征值定义）及广义 Steinberg 表示，均无 Mathlib 定义。"
+    },
+    {
+     "label": "Corollary 1.2 (cor:class-intro)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：分类参数唯一性需不可约容许表示同构类、抛物诱导与超奇异性的定义，Mathlib 均缺。"
+    },
+    {
+     "label": "Proposition 2.2 (prop:wts)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：需有限约化群 G(k) 的不可约表示（weights）由最高权 F(ν) 参数化的理论（有限 Lie 型群模表示论），Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.3 (lm:wts-invts)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：涉及 weight 的 N(k)-不变量/余不变量仍为 M(k) 的 weight，需有限 Lie 型群表示论与标准抛物子群，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.5 (lm:lift-to-m-reg-wt)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：M-正则 weight 与 M 的 weight 的双射需有限 Lie 型群最高权理论，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 2.6 (thm:satake)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：mod p Satake 变换 S_G: H_G(V)→H_T(V^{U(k)}) 需球 Hecke 代数 H_G(V)=End_G(ind_K^G V) 与紧诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.11 (lm:satake-duality)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Satake 变换与部分 Satake 变换的交换图需 Hecke 代数 H_G(V)、H_M(V^{N(k)})，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 2.12 (prop:partial-satake)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：部分 Satake 变换为局部化需 Hecke 代数与其交换环结构，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.14 (lm:hecke-parab-ind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Hecke 作用与抛物诱导自然映射 (6) 的等变性需紧诱导、抛物诱导与 Hecke 代数，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 2.15 (prop:buildings-lemma)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：red(K ∩ K^t)=P_λ(k) 需 Bruhat-Tits 建筑与约化映射 red: G(O)→G(k)，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.16 (lm:iwahori-decomp)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：抛物 Iwahori 子群的 Iwahori 分解需约化群整模型与根子群，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.17 (lm:support)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Hecke 算子支集描述需 Cartan 分解 G=⊔K λ(ϖ) K 与紧诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 2.18 (cor:support)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：依赖 Cartan 分解与 Hecke 算子支集，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 2.19 (cor:smg-equals-psmg)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：需导出子群单连通的约化群与 Satake 变换比较，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.20 (lm:shrink-support)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：G = \\bar P T K（Iwasawa 分解）对一般约化群需结构理论，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.21 (lm:hecke-compat-m-p)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：抛物 Hecke 代数 H'_M、H'_P 的子代数性需 Hecke 代数定义，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 2.22 (lm:i_P)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：代数同构 i^P: H'_G(V)→… 需抛物/球 Hecke 代数，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 2.23 (prop:comp-betw-hecke)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Hecke 算子交换图需各类 Hecke 代数，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 2.25 (cor:parahoric-and-spherical-inductions)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：抛物（parahoric）诱导与球诱导比较需紧诱导与 Hecke 代数，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 3.1 (thm:cptind-parabind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：紧诱导商与抛物诱导同构 ind_K^G V⊗_{H_G}χ ≅ Ind_{\\bar P}^G(…) 需光滑表示的紧诱导/抛物诱导与 Hecke 代数，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 3.6 (cor:parab-ind-cpt-ind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：同上，需紧诱导、抛物诱导与 Hecke 特征，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 4.1 (prop:param-hecke-evals)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Hom_{k-alg}(H_G,k) 由 (M,χ_M) 参数化需 Satake 变换像的描述，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 4.2 (cor:param-hecke-evals)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：依赖 Prop 4.1 的 Hecke 特征参数化，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 4.3 (lm:factor-through-hm)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：特征经 H_M 分解需部分 Satake 变换，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 4.4 (lm:hecke-evals-supersing)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：带中心特征的光滑表示 Hecke 特征值需光滑表示与 Hecke 作用，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 4.5 (lm:hecke-evals-parab-ind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：抛物诱导的 Hecke 特征值需抛物诱导与 Hecke 作用，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 4.6 (lm:hecke-evals-twist)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：光滑表示扭转后的 Hecke 特征向量需 Hecke 代数作用，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 5.1 (prop:lusztig-kato)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：mod p Lusztig-Kato 公式 τ_μ = Σ S_G(T_λ) 需 Satake 变换与余特征格 X_*(T)_- 上偏序，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 6.2 (prop:maps-betw-cpt-ind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：H_G(V_1,V_2)=Hom_G(ind V_1, ind V_2) 非零判据需紧诱导与 Hecke 双模，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 6.3 (prop:maps-betw-cpt-ind-satake)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：两 weight 间 Satake 变换单射性需 Hecke 双模与 Satake 变换，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 6.6",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：ind_K^G V 为无挠 H_G(V)-模需紧诱导与 Hecke 代数，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 6.8 (prop:minu-case)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：极小余特征情形 S_G(φ^-_λ * φ^+_λ) 支集计算需 Hecke 卷积与 Satake 变换，Mathlib 缺。"
+    },
+    {
+     "label": "Sublemma 6.9 (sublm:minuscule)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：K ∩ ^tK = red^{-1}(P_{-λ}(k)) 需约化映射与 Bruhat-Tits 理论，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 6.11 (cor:minu-case-criterion)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：紧诱导特征商同构判据需紧诱导、Hecke 代数及其特征，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 6.14",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：S_G(φ^+_λ) 支集计算需 Hecke 代数与 Satake 变换，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 7.2 (thm:steinb-irred)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：广义 Steinberg 表示 Sp_P 的不可约性与容许性需抛物诱导商的定义及光滑容许表示，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 7.3 (cor:steinb-irred-constit)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Sp_P 两两不同构且为 Ind_{\\bar B}^G 1 的合成因子需合成列（Jordan-Hölder 于光滑表示范畴），Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 7.4 (prop:steinb-wts)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Sp_P 中唯一 weight 及其 Hecke 特征需 K-socle 与 Hecke 作用，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 7.6 (prop:opind-spq)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Ind_{\\bar P}^G Sp_Q 合成因子需光滑表示合成列与抛物诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 8.1 (thm:irred-parab-ind-gln)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：GL_n(F) 由超奇异表示抛物诱导的不可约性需超奇异表示与抛物诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 8.2 (lm:product-decomp)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：约化群乘积的不可约容许表示为外张量积需光滑容许表示（且需 \\bar F_p 上无穷维 Schur 引理），Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 8.5 (thm:finite-length)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：抛物诱导有限长度需光滑表示范畴中的长度概念与超奇异性，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 8.6 (thm:irred-parab-ind-gln-2)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：带 Steinberg 因子抛物诱导的不可约性判据需超奇异与广义 Steinberg 表示，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 8.7 (thm:decomp-parab-ind-gln)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：抛物诱导合成因子描述需光滑表示合成列，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 8.8 (thm:irred-parab-ind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：一般约化群抛物诱导不可约性判据需 Ord_P 与 Hecke 特征，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 8.10",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：主序列表示 Ind_{\\bar B}^G χ 不可约性判据需光滑特征的抛物诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 9.1 (prop:triv-wt-hecke-evals)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：含平凡 weight 的光滑表示满足 Ord_P π≠0 需 Emerton 常态部分函子 Ord_P，Mathlib 缺。"
+    },
+    {
+     "label": "Sublemma 9.3 (lm:commutation)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：S_i 为 GL_n Iwahori-Hecke 代数 H_I(1) 中由单反射双陪集 [I s_i I] 定义的特定算子；Mathlib 无 Iwahori 子群与 Iwahori-Hecke 代数，若改写为任意满足辫关系的幺半群则换了对象（as_printed/definitions 不符），故不写。"
+    },
+    {
+     "label": "Sublemma 9.4 (lm:kill-v)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：S_{n-1}Π^2 v = 0 中 v ∈ π^K 为光滑表示的 K-不变向量，需 Iwahori-Hecke 代数作用于光滑表示，Mathlib 缺。"
+    },
+    {
+     "label": "Sublemma 9.5 (lm:U_i)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：U_i = (S_{i…(n-1)}Π)^i 为 Iwahori-Hecke 代数双陪集乘积等式，需 Iwahori 子群双陪集代数，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 9.8 (thm:classification)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：GL_n(F) 不可约容许表示分类定理需光滑容许表示、抛物诱导、超奇异与广义 Steinberg 表示，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 9.9 (lm:quotient-of-parab-ind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：抛物诱导满射的唯一性需光滑表示与抛物诱导的伴随性（Emerton Ord_P），Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 9.10 (cor:uniqueness)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：分类参数唯一性需 Hecke 特征与抛物诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 9.11 (cor:characterise-steinberg)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Steinberg 型表示刻画需广义 Steinberg 表示与 Hecke 特征，Mathlib 缺。"
+    },
+    {
+     "label": "Corollary 9.13 (cor:supercuspidal)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：超奇异与超尖点等价需 Jacquet/Ord 函子与超尖点表示定义，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 9.14 (prop:weights-of-ord-p)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Hom 同构 (12) 需 Emerton 常态部分函子 Ord_P 与 Hecke 代数，Mathlib 缺。"
+    },
+    {
+     "label": "Lemma 9.16 (lm:irr-rep-as-quot-of-ss)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：不可约表示为超奇异抛物诱导之商需 Def 超奇异（三元组 (K',T',B') 的 weights）与抛物诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Theorem 9.17 (thm:irr-rep-as-ind-of-ss)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：条件 (*') 下不可约表示为超奇异抛物诱导需 K'-socle、超奇异性与抛物诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 10.1 (prop:submod-obind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Ind_{\\bar B}^G 1 子模格同构于标准抛物子群下集格需光滑表示子模格与抛物诱导，Mathlib 缺。"
+    },
+    {
+     "label": "Proposition 10.2 (prop:submod-parabind)",
+     "why": "Mathlib v4.36.0 没有非阿基米德局部域 F 上的分裂连通约化群 G（无约化群概形、根数据下的标准抛物/Levi 子群、Iwahori/超特殊极大紧子群 K=G(O)）以及 \\bar F_p 系数光滑/容许表示理论；本条：Ind_{\\bar P}^G σ 子模格同构于 (X,≤_X) 下集格需光滑表示子模格与抛物诱导，Mathlib 缺。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
