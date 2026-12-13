@@ -23074,7 +23074,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -69367,7 +69367,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-12T13:54:16Z"
+   "notified": "2026-12-12T13:54:16Z",
+   "appeal": {
+    "user": "ZJYUESTC",
+    "issue": 2746,
+    "at": "2026-12-13T02:40:08Z",
+    "status": "open"
+   }
   },
   "A2573.claim_1": {
    "id": "A2573.claim_1",
