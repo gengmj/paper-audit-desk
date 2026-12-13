@@ -4223,13 +4223,6 @@
    }
   ]
  },
- "1106.1301": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T03:15:51Z",
-  "issue": 2761,
-  "version": "v2"
- },
  "1107.1121": {
   "status": "done",
   "auditors": [
@@ -4618,5 +4611,12 @@
   "at": "2026-12-13T06:10:11Z",
   "issue": 2938,
   "version": "v2"
+ },
+ "1501.01014": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T06:13:10Z",
+  "issue": 2941,
+  "version": "v3"
  }
 }
