@@ -4553,5 +4553,12 @@
   "at": "2026-12-13T01:38:12Z",
   "issue": 2732,
   "version": "v2"
+ },
+ "1701.06266": {
+  "user": "ZJYUESTC",
+  "status": "claimed",
+  "at": "2026-12-13T01:51:11Z",
+  "issue": 2735,
+  "version": "v1"
  }
 }
