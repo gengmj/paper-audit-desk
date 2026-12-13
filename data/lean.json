@@ -22436,6 +22436,35 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2728": {
+   "id": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "issue": 2728,
+   "at": "2026-12-13T01:46:48Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Table of 14 b values",
+     "why": "第11页的14个 b_q 值涉及实数尾上确界 M_q。期刊第11页也只列数值，未说明这些格是用真实上确界、可计算上界还是取整后的估计。第7页明确的四位有效数字只指 μ 表。按精确等号会违反 5 与 7 处 b_q/μ_q 的单调性。代入第7页上界再舍入会改变计算对象。保留逐格精确、舍入和上界三类辅助陈述，不将其中一种当作已确定原意。"
+    },
+    {
+     "label": "Bovey lower estimate and beta construction (5.6)",
+     "why": "第16页写 β 的定义域为 Nᵤ，取像却用 Nᵥ，再要求并集包含 Nᵤ。期刊第15页式(32)附近保留这一交叉下标。命题5.5只给逐参数存在的满密度集，未绑定 u，也未规定两个集合包含关系。交集上取像、要求 Nᵥ⊆Nᵤ 或改成同一指标会改变断言，有限改动可保留渐近而破坏包含。已另写可选解释和依赖 v 的正下界，未私改下标。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
    "package": true
   }
  },
@@ -94082,6 +94111,1495 @@
     "agent": {
      "model": "gpt-6.2-sol",
      "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_1": {
+   "id": "A2728.claim_1",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 1.1",
+   "original": "\\begin{conjecture}[Erd\\H{o}s primitive set conjecture] \\label{conj:EPS}\nFor any primitive set $A$, \\\n$f(A) \\le f(\\mathcal P)$.\n\\end{conjecture}",
+   "plain": "对任意原始集 A，以 1/(a log a) 加权的级数收敛，和不超过全部素数的相应级数。保留猜想标签。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_2": {
+   "id": "A2728.claim_2",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.2",
+   "original": "\\begin{theorem}\\label{thm:EPS}\nFor any primitive set $A$, we have\n$f(A) \\le f(\\mathcal P)$.\n\\end{theorem}",
+   "plain": "对每个不含 1 的原始集 A，f(A)≤f(全部素数)。与猜想1.1同式。本项以论文后发表的 von Mangoldt 链证明另证其结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_3": {
+   "id": "A2728.claim_3",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.3",
+   "original": "\\begin{theorem}\\label{thm:Estrongodd}\nFor any primitive set $A$ and any prime $p>2$, we have $f(A_p) \\le f(p)$.\n\\end{theorem}",
+   "plain": "任意原始集 A 与任意奇素数 p，按最小素因子等于 p 截取的子集有收敛的权和且不超过 f(p)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "全局原始集上界不能直接推出每个奇素数的最小素因子分组上界。分组所需的独立估计仍未闭合。"
+  },
+  "A2728.claim_4": {
+   "id": "A2728.claim_4",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 1.4",
+   "original": "\\begin{conjecture}[Erd\\H{o}s--S\\'ark\\\"ozy--Szemer\\'edi] \\label{conj:ESS}\nWe have\n\\begin{align*}\n\\lim_{x\\to\\infty}\\sup_{\\substack{A\\subset[x,\\infty)\\\\A\\textnormal{ primitive}}}f(A) \\ \\le \\ 1.\n\\end{align*}\n\\end{conjecture}",
+   "plain": "当实数 x 趋向正无穷时，支撑在闭尾区间 [x,∞) 中所有原始集权和的上确界有极限且不超过 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_5": {
+   "id": "A2728.claim_5",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.5",
+   "original": "\\begin{theorem}\\label{thm:ESS}\nWe have\n\\begin{align*}\n\\lim_{x\\to\\infty}\\sup_{\\substack{A\\subset[x,\\infty)\\\\A\\textnormal{ primitive}}}f(A) \\ \\le \\ e^\\gamma\\frac{\\pi}{4} \\approx 1.399.\n\\end{align*}\n\\end{theorem}",
+   "plain": "同一族尾上确界有极限，且不超过 exp(γ)π/4。保留原常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_6": {
+   "id": "A2728.claim_6",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.8",
+   "original": "\\begin{theorem}\\label{thm:LDavenErdos}\nIf a set $A\\subset \\N$ has upper $\\log$ density $\\overline{\\delta}(A)>0$, then $A$ contains an infinite {\\rm L}-divisibility chain.\n\\end{theorem}",
+   "plain": "正上对数密度的正整数集合包含一条严格递增的无限 L 整除链。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_7": {
+   "id": "A2728.claim_7",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.9",
+   "original": "\\begin{theorem}[Erd\\H{o}s--S\\'ark\\\"ozy--Szemer\\'edi] \\label{thm:ESSchain}\nIf $A\\subset \\N$ has upper $\\log\\log$ density $\\overline{\\Delta}(A)>0$, then there is an infinite divisibility chain $D\\subset A$ of growth\n\\begin{align}\\label{eq:ESSloglog}\n\\limsup_{y\\to\\infty}\\sum_{\\substack{d\\in D\\\\d\\le y}}\\frac{1}{\\log\\log y} \\ \\ge \\ \\frac{\\overline{\\Delta}(A)}{e^\\gamma}.\n\\end{align}\n\\end{theorem}",
+   "plain": "任意正上双对数密度的集合包含无限整除链。其截至 y 的项数除以 log log y 的上极限至少为原上密度除以 exp(γ)。对任意误差和阈值给出见证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_8": {
+   "id": "A2728.claim_8",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.10",
+   "original": "\\begin{theorem}\\label{thm:ESSLchain}\nIf $A\\subset \\N$ has upper $\\log\\log$ density $\\overline{\\Delta}(A)>0$, then there is an infinite {\\rm L}-divisibility chain $D\\subset A$ of growth\n\\begin{align*}\n\\limsup_{y\\to\\infty}\\sum_{\\substack{d\\in D\\\\d\\le y}}\\frac{1}{\\log\\log y} \\ \\ge \\ \\frac{\\overline{\\Delta}(A)}{e^\\gamma}.\n\\end{align*}\n\\end{theorem}",
+   "plain": "第7项同一增长下界要求整条链每一步都为 L 整除，即新引入的素因子不小于上一步的最大素因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "本稿已得到普通整除链的更强增长下界，但普通链无法保证每一步新增素因子都不小于此前最大素因子。"
+  },
+  "A2728.claim_9": {
+   "id": "A2728.claim_9",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.1",
+   "original": "\\begin{lemma}\\label{lem:trichot}\nFor any integers $a,a'>1$, if ${\\rm L}_a\\cap {\\rm L}_{a'}\\neq\\emptyset$ then $a\\in {\\rm L}_{a'}$ or $a'\\in {\\rm L}_a$. Thus ${\\rm L}_a\\cap {\\rm L}_{a'}=\\emptyset$ or ${\\rm L}_a\\subset {\\rm L}_{a'}$ or ${\\rm L}_a\\supset {\\rm L}_{a'}$.\n\\end{lemma}",
+   "plain": "任意 a,b>1 的 L 倍数集相交即有一方为另一方的 L 倍数，两集合不交或一方包含另一方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_10": {
+   "id": "A2728.claim_10",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 2.2",
+   "original": "\\begin{corollary}\\label{cor:Lsplit}\nIf $A$ is an {\\rm L}-primitive set, then ${\\rm L}_a$ and ${\\rm L}_{a'}$ are disjoint for distinct $a,a'\\in A$.\n\\end{corollary}",
+   "plain": "任意 L 原始集中两个不同元素生成的 L 倍数集不交。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_11": {
+   "id": "A2728.claim_11",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.3",
+   "original": "\\begin{lemma}\\label{lem:LMertfA}\nFor an {\\rm L}-primitive set $A$ and an integer $1<n\\notin A$, we have $f(A_n) < e^\\gamma\\,{\\rm d}({\\rm L}_n)$.\n\\end{lemma}",
+   "plain": "任意 L 原始集 A 与不属于 A 的 n>1，f(Aₙ) 严格小于 exp(γ) 乘 Lₙ 的自然密度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还需对任意复合 L 倍数建立严格的 Mertens 乘积比较，并将逐项的严格节余传递到无穷和。"
+  },
+  "A2728.claim_12": {
+   "id": "A2728.claim_12",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.4",
+   "original": "\\begin{lemma}[Monotonic bounds] \\label{lem:monotonic}\nFor $q\\in\\mathcal P$ and $x\\in \\R$, define\n\\begin{align*}\nm_q := \\inf_{\\substack{p\\ge q\\\\ p\\in \\mathcal P}}\\mu_p, \\quad\\text{and}\\quad\nM_x := \\sup_{\\substack{y\\ge x\\\\ y\\in \\R}}\\mu_y.\n\\end{align*}\nThen we have\n\\[m_q \\ge \\begin{cases}\n\\mu_7 = 0.9242\\cdots & q \\le 7\\\\\n\\mu_{19} = 0.9467\\cdots & 7< q \\le 300\\\\\n1- \\frac{1}{2(\\log q)^2} & q> 300.\n\\end{cases}\n\\quad\\text{and}\\quad\nM_x \\le \\begin{cases}\n\\mu_2 = 1.235\\cdots & x \\le 2\\\\\n1 + \\frac{1}{2\\log(2\\cdot10^9)^2} & 2< x \\le 2\\cdot10^9\\\\\n1 + \\frac{1}{2(\\log x)^2} & x> 2\\cdot10^9.\n\\end{cases}\n\\]\n\\end{lemma}",
+   "plain": "任意素数 q 和实数 x，按引理的分段给出 m_q 下界及 M_x 上界。取素数尾的下确界和正实数尾的上确界。保留 7、300、2 和 20 亿各端点的归属。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核有限表格及素数间区间的单调性，尚未把大参数的显式 Mertens 误差界及其衔接全部形式化。"
+  },
+  "A2728.claim_13": {
+   "id": "A2728.claim_13",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.5",
+   "original": "\\begin{lemma}\\label{lem:fMertPnu}\nLet $A$ be an {\\rm L}-primitive set. Take $v\\ge0$, an integer $n\\notin A$, and denote $q=P(n)$. If $P(a)^{1+v}\\le a$ for all $a\\in A_n$, then\n\\begin{align*}\nf(A_n) = \\sum_{a\\in A_n}\\frac{1}{a\\log a} \\ &\\le \\ \\frac{e^{\\gamma}}{m_q}\\,\\frac{{\\rm d}({\\rm L}_{A_n})}{1+v}.\n\\end{align*}\n\\end{lemma}",
+   "plain": "任意 L 原始集和 v≥0，若 Aₙ 中各 a 都满足 P(a)^(1+v)≤a，n>1 且不在 A，则 L_{Aₙ} 具有自然密度且 f(Aₙ) 不超过该密度乘 exp(γ)/(m_q(1+v))，q=P(n)。局部反例在 n=2、v=0。将稀疏块构造的 L 原始集乘 2 后，该纤维的 L 并集在两列任意大的截断点上分别有占比至少 3/8 和至多 1/20，故自然密度不存在。反例只针对未限有限集的自然密度存在性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_14": {
+   "id": "A2728.claim_14",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.1",
+   "original": "\\begin{lemma}\\label{lem:disjointLac}\nLet $A$ be a primitive set of composite numbers, and take $v\\in (0,1)$. If $P(a)^{1+v}>a$ for all $a\\in A$, then the collection of sets ${\\rm L}_{ac}$, ranging over $a\\in A, c\\in C_a^v$, are pairwise disjoint.\n\\end{lemma}",
+   "plain": "对仅含合数的原始集，0<v<1，所有 a 满足 a<P(a)^(1+v) 时，所有不同的 (a,c) 生成的 L_{ac} 两两不交，c 取自式(3.1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_15": {
+   "id": "A2728.claim_15",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 3.2",
+   "original": "\\begin{remark}\nThe exponent $1/\\sqrt{v}$ in the definition of $C_a^v$ in \\eqref{eq:defCa} is chosen as large as possible, constrained by the final steps \\eqref{eq:qPastar1}, \\eqref{eq:qPastar2} above. If one established a larger exponent in Lemma \\ref{lem:disjointLac}, this would improve the final savings factor $\\int_0^1\\frac{\\dd}{\\dd v}[v^{1/2}]\\frac{\\dd{v}}{1+v} = \\pi/4$.\n\\end{remark}",
+   "plain": "在式(3.2)、(3.3)以及 c′=1 情形的指数比较中，最大兼容指数为 1/√v。积分等于 π/4，若某个 v 能扩大指数并保留不交性，按同一求和方法可降低该因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_16": {
+   "id": "A2728.claim_16",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3.3",
+   "original": "\\begin{proposition}\\label{prop:maindensity}\nLet $A$ be a finite primitive set. Take $v\\in (0,1)$, an integer $n>1$ with $n\\notin A$, and denote $q=P(n)$. If $P(a)^{1+v}>a$ for all $a\\in A_n$ then\n\\begin{align}\\label{eq:maindensity}\n{\\rm d}({\\rm L}_{A_n}) \\ \\le \\ \\sqrt{v}\\; r_q\\;{\\rm d}({\\rm L}_n)\n\\end{align}\nfor the ratio $r_q := M_q/m_q$ when $q\\ge3$, and $r_2:=r_3$.\n\\end{proposition}",
+   "plain": "对有限原始集、0<v<1、n>1 且 n 不在 A，若 Aₙ 中各 a 都小于 P(a)^(1+v)，其 L 并集自然密度不超过 √v·r_q·d(Lₙ)，其中 q=P(n)，r₂=r₃。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "无穷多个允许乘子的乘积估计和 L 并集密度在该分解下的精确计算仍未完成。"
+  },
+  "A2728.claim_17": {
+   "id": "A2728.claim_17",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.1",
+   "original": "\\begin{lemma}\\label{lem:mass}\nFor $k\\ge1$, let $c_0\\ge c_1\\ge\\cdots\\ge c_k\\ge 0$ and $0=D_0\\le D_1\\le \\cdots \\le D_k$. If $d_1,\\ldots,d_k\\ge0$ satisfy $\\sum_{j\\le i}d_j \\le D_i$ for all $i\\le k$, then we have\n\\begin{align*}\n\\sum_{i\\le k}c_i d_i \\ \\le \\ \\sum_{i\\le k}c_i(D_i - D_{i-1}).\n\\end{align*}\n\\end{lemma}",
+   "plain": "任意正整数 k，非负递减权 c，非减 D 且 D₀=0，非负质量 d 的各前缀和不超过相应 D，故加权和不超过以 D 的相邻差代替 d 的加权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_18": {
+   "id": "A2728.claim_18",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4.2",
+   "original": "\\begin{proposition}\\label{prop:oddstrongdLn}\nFor any primitive set $A$, and any integer $n\\notin A$ with $q=P(n)\\ge3$,\n\\begin{align*}\nf(A_n) \\ \\le \\ \\frac{\\pi}{4}\\frac{M_q}{m_q^2}\\;e^\\gamma {\\rm d}({\\rm L}_n).\n\\end{align*}\n\\end{proposition}",
+   "plain": "任意原始集 A，n>1 不在 A，q=P(n)≥3 时 f(Aₙ) 不超过 (π/4)(M_q/m_q²)exp(γ)d(Lₙ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚待把有限截断的密度节约界与分部求和结合，再对每个允许的 n 取极限。"
+  },
+  "A2728.claim_19": {
+   "id": "A2728.claim_19",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 4.3",
+   "original": "\\begin{corollary}\nLet $A$ be a primitive set, and take an odd prime $p$. If $p\\notin A$ then we have $f(A_p) <.901\\,f(p)$, and moreover $f(A_p) \\le (\\frac{\\pi}{4}+o(1))f(p)$ as $p\\to\\infty$. In addition, if $p>23$ and $2p\\notin A$ then $f(A_{2p}) < f(2p)$.\n\\end{corollary}",
+   "plain": "原始集不含奇素数 p 时 f(Aₚ)<0.901f(p)，并给出 p 充分大时对每个正误差成立的 π/4 渐近上界。另对 p>23 且 2p 不在 A 给出 f(A₂ₚ)<f(2p)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未在 Lean 中统一核实所有小奇素数常数、无穷尾估计及 2p 处分组的严格不等式。"
+  },
+  "A2728.claim_20": {
+   "id": "A2728.claim_20",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.4",
+   "original": "\\begin{theorem}\\label{thm:evenPS}\nFor any primitive set $A$ with $2\\notin A$, we have $f(A) < 1.60$.\n\\end{theorem}",
+   "plain": "不含 2 的原始集的全部权和严格小于 1.60。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "仅证得全部素数和给出的全局上界。排除 2 后得到严格的 1.60 需要更精细的分组估计。"
+  },
+  "A2728.claim_21": {
+   "id": "A2728.claim_21",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 4.5",
+   "original": "\\begin{remark}\nA similar argument as in Theorem \\ref{thm:evenPS} shows $f(A_2) < C_1+C_2 < 0.80$ when $2\\notin A$. We leave this to the interested reader. Note this bound improves on $f(A_2) < e^\\gamma/2\\approx 0.89$ from \\cite[Proposition 2.1]{LPprim}, but unfortunately still exceeds $f(2) \\approx 0.72$.\n\\end{remark}",
+   "plain": "不含 2 的原始集的偶数部分权和严格小于 C₁+C₂，常数按文中定义，由 0.80 和 exp(γ)/2 从上控制且严格超过 f(2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "偶数部分须按 2 的幂次分解，并证明两个常数的级数收敛及全部严格比较，当前缺这些估计。"
+  },
+  "A2728.claim_22": {
+   "id": "A2728.claim_22",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.1",
+   "original": "\\begin{proposition}[Erd\\H{o}s, 1936] \\label{prop:ErdBes}\nLet $\\varepsilon(x)$ be any function with $\\varepsilon(x)\\to 0$ as $x\\to\\infty$. Then the upper density of ${\\rm M}_{(x^{1-\\varepsilon(x)},x]}$ tends to zero as $x\\to\\infty$.\n\\end{proposition}",
+   "plain": "任意趋零实函数 ε，区间 (x^(1−ε(x)),x] 内所有正整数的普通倍数并集，其上自然密度趋于零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "区间端点随任意趋零函数移动。固定端点的自然密度结论不足以给出所需的一致趋零界。"
+  },
+  "A2728.claim_23": {
+   "id": "A2728.claim_23",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.2",
+   "original": "\\begin{proposition}\\label{prop:LBesicovitch}\nWe have $\\sup_A \\overline{\\rm d}(A) = 1$ over {\\rm L}-primitive sets $A$.\n\\end{proposition}",
+   "plain": "L 原始集上自然密度的上确界为 1，包含对每个正误差的逼近断言。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_24": {
+   "id": "A2728.claim_24",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.3",
+   "original": "\\begin{proposition}\\label{prop:Lprimsup}\nWe have\n\\begin{align}\\label{eq:Lprimsupmax}\n\\sup_{A\\textnormal{ L-primitive}} f(A) \\ &= \\ \\sum_p\\max\\{f(p),e^\\gamma{\\rm d}({\\rm L}_p)\\},\n\\quad \\text{and} \\qquad\n\\lim_{x\\to\\infty}\\sup_{\\substack{A\\subset [x,\\infty)\\\\A\\textnormal{ L-primitive}}} f(A) \\ = \\ e^\\gamma.\n\\end{align}\n\\end{proposition}",
+   "plain": "全部 L 原始集权和的上确界是逐素数的最大权之和，支撑在 [x,∞) 的同类集合权和的上确界在 x 趋向正无穷时趋于 exp(γ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证最大权级数严格超过素数和。一般 L 原始集的上界与同时逼近的集合构造仍待证明。"
+  },
+  "A2728.claim_25": {
+   "id": "A2728.claim_25",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.4",
+   "original": "\\begin{lemma}\\label{lem:genset}\nEvery set $S\\subset \\N$ has a unique {\\rm L}-primitive subset $\\langle S\\rangle$ with ${\\rm L}_{\\langle S\\rangle} = {\\rm L}_S$. In particular $\\langle S\\rangle=S$ if $S$ is {\\rm L}-primitive.\n\\end{lemma}",
+   "plain": "对任意正整数集 S 声称存在唯一 L 原始子集生成同一 L 并集，并给出自身生成的特例。允许 1 属于 S，L 原始集仍按定义1.6要求所有元素大于1。取 S={1}，任意赋给 P(1) 的门槛都允许乘子 1，故 1 属于原并集。按第4页定义1.6，合格子集只能为空，无法生成该并集。另证了将 S 限制在大于1的整数中时的版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_26": {
+   "id": "A2728.claim_26",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.5",
+   "original": "\\begin{proposition}[Bovey, 1977] \\label{prop:Bovey}\nFor each $v>0$ there is a set $N_v\\subset \\N$ of full density with\n\\begin{align}\\label{eq:Dickman}\n\\frac{|D_v(n)|}{\\log\\log n} \\ \\to \\ e^{-\\gamma}\\int_0^{v} \\rho(x)\\dd{x}\n\\end{align}\nas $n\\to\\infty$ on $N_v$. Here $\\rho$ is the Dickman--de Bruijn function.\n\\end{proposition}",
+   "plain": "对每个 v>0，存在自然密度 1 的 Nᵥ，使 |Dᵥ(n)|/log log n 沿 Nᵥ 趋于 exp(−γ) 乘 Dickman 函数在 [0,v] 的积分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺对典型整数的素因子分布定理，以及将该分布转化成一条满密度子集上的极限的论证。"
+  },
+  "A2728.claim_27": {
+   "id": "A2728.claim_27",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.7",
+   "original": "\\begin{proposition}\\label{prop:limsupLfAq}\nFor each prime $q$, we have\n\\begin{align*}\n\\lim_{y\\to\\infty}\\sup_{\\substack{A\\subset[y,\\infty)\\\\\\textnormal{L-primitive }A\\not\\ni q}}f(A_q) \\ = \\ \\sup_{\\textnormal{L-primitive }A\\not\\ni q}f(A_q) \\ = \\ e^\\gamma {\\rm d}({\\rm L}_q).\n\\end{align*}\n\\end{proposition}",
+   "plain": "每个素数 q，考察不含 q 的 L 原始集。f(A_q) 的上确界和另加支撑下界后取极限均为 exp(γ)d(L_q)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核对 q 不属于集合的限制，未完成对每个固定 q 在任意大支撑下逼近上界的构造。"
+  },
+  "A2728.claim_28": {
+   "id": "A2728.claim_28",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6.1",
+   "original": "\\begin{lemma}\\label{lem:densitysumdLa}\nFor any {\\rm L}-primitive $A\\subset \\N$, we have $\\underline{{\\rm d}}({\\rm L}_A)\\ge \\sum_{a\\in A}{\\rm d}({\\rm L}_a)$. Moreover if $\\sum_{a\\in A}1/a < \\infty$ then the natural density ${\\rm d}({\\rm L}_A)$ exists and equals $\\sum_{a\\in A}{\\rm d}({\\rm L}_a)$.\n\\end{lemma}",
+   "plain": "L 原始集各 L 倍数集的自然密度之和收敛且不超过并集的下自然密度。原集合倒数和收敛时，并集自然密度存在并等于该和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_29": {
+   "id": "A2728.claim_29",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6.2",
+   "original": "\\begin{lemma}\nFor any {\\rm L}-primitive $A\\subset \\N$, the $\\log$ density $\\delta({\\rm L}_A)$ exists and equals $\\sum_{a\\in A}{\\rm d}({\\rm L}_a)$.\n\\end{lemma}",
+   "plain": "任意 L 原始集，其 L 并集的对数密度存在，等于逐元素 L 倍数集的自然密度之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_30": {
+   "id": "A2728.claim_30",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 7.1",
+   "original": "\\begin{conjecture}[odd Banks--Martin] \\label{conj:BM}\nLet $k\\ge1$ and suppose $A$ is a primitive set with $\\Omega(n)\\ge k$ for all $n\\in A$. Then for any set of odd primes $\\mathcal Q$, we have\n\\begin{align}\\label{eq:BMAQ}\nf(A(\\mathcal Q)) \\ \\le \\ f\\big(\\mathbb{N}_k(\\mathcal Q)\\big).\n\\end{align}\nHere $A(\\mathcal Q)$ denotes the set of members of $A$ composed of primes in $\\mathcal Q$.\n\\end{conjecture}",
+   "plain": "对每个整数 k≥1，原始集每项至少有 k 个含重素因子。只保留素因子均在任意给定奇素数集 Q 中的数时，权和不超过同样限制下恰有 k 个含重素因子的集合。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_31": {
+   "id": "A2728.claim_31",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Dyadic interval example",
+   "original": "A set of integers $A\\subset \\mathbb{Z}_{>1}$ is {\\it primitive} if no member in $A$ divides another. For example, the integers in a dyadic interval $(x,2x]$ form a primitive set. Similarly the set of primes is primitive, along with the set $\\mathbb{N}_k$ of numbers with exactly $k$ prime factors (with multiplicity), for each $k\\ge1$. Another well-known example is the set of perfect numbers.\\footnote{",
+   "plain": "任意 x≥1，区间 (x,2x] 内的整数构成原始集，端点依次为开和闭。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_32": {
+   "id": "A2728.claim_32",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Primes example",
+   "original": "A set of integers $A\\subset \\mathbb{Z}_{>1}$ is {\\it primitive} if no member in $A$ divides another. For example, the integers in a dyadic interval $(x,2x]$ form a primitive set. Similarly the set of primes is primitive, along with the set $\\mathbb{N}_k$ of numbers with exactly $k$ prime factors (with multiplicity), for each $k\\ge1$. Another well-known example is the set of perfect numbers.\\footnote{",
+   "plain": "全部素数构成原始集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_33": {
+   "id": "A2728.claim_33",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Exactly k prime factors example",
+   "original": "A set of integers $A\\subset \\mathbb{Z}_{>1}$ is {\\it primitive} if no member in $A$ divides another. For example, the integers in a dyadic interval $(x,2x]$ form a primitive set. Similarly the set of primes is primitive, along with the set $\\mathbb{N}_k$ of numbers with exactly $k$ prime factors (with multiplicity), for each $k\\ge1$. Another well-known example is the set of perfect numbers.\\footnote{",
+   "plain": "对每个 k≥1，恰有 k 个含重素因子的整数构成原始集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_34": {
+   "id": "A2728.claim_34",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Perfect numbers example",
+   "original": "A set of integers $A\\subset \\mathbb{Z}_{>1}$ is {\\it primitive} if no member in $A$ divides another. For example, the integers in a dyadic interval $(x,2x]$ form a primitive set. Similarly the set of primes is primitive, along with the set $\\mathbb{N}_k$ of numbers with exactly $k$ prime factors (with multiplicity), for each $k\\ge1$. Another well-known example is the set of perfect numbers.\\footnote{\nSince Ancient Greece, a number $n$ is classified as `perfect,' `abundant,' or `deficient,' depending on whether the sum of its proper divisors equals $n$, is greater than $n$, or is less than $n$, respectively.}",
+   "plain": "所有正完全数构成原始集，完全数由真因子和定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_35": {
+   "id": "A2728.claim_35",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Prime sum decimal and tail estimate",
+   "original": "The prime sum is $f(\\mathcal{P}) = \\sum_p 1/(p\\log p)=1.6366\\cdots$ after computations of Cohen \\cite{Cohen}. In 1993, Erd\\H{o}s and Zhang \\cite{EZ} proved the bound $f(A) < 1.84$ for all primitive $A$. Recently in 2019, Lichtman and Pomerance \\cite{LPprim} improved the bound to $f(A) < e^\\gamma=1.781\\cdots$, where $\\gamma$ is the Euler-Mascheroni constant. Note the tail of the series for $f(\\mathcal{P})$ converges quite slowly $O(1/\\log x)$, and moreover there are sets $A\\subset[x,\\infty)$ for which $f(A)\\sim 1$ as $x\\to\\infty$ (in this connection see Conjecture \\ref{conj:ESS} below). As such, Conjecture \\ref{conj:EPS} is not susceptible to direct attack by computing partial sums up to $x$.",
+   "plain": "全部素数的 f 和小数前缀为 1.6366。素数尾 p>x 的权和绝对值由 C/|log x| 控制，存在正 C 及实阈值 X>1，对所有 x≥X 成立。另有 A(x) 支撑在 [x,∞)，权和趋于1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证素数权和收敛。尚缺小数前缀的严格验证、显式尾项阶及所需集合族的联合证明。"
+  },
+  "A2728.claim_36": {
+   "id": "A2728.claim_36",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Integral representation and sufficient condition (1.1)",
+   "original": "One potential strategy to approach Conjecture \\ref{conj:EPS} is via integration. Namely,\n\\begin{align*}\nf(A) = \\sum_{a\\in A}\\frac{1}{a\\log a} = \\sum_{a\\in A}\\int_1^\\infty a^{-t}\\dd{t} = \\int_1^\\infty f_t(A)\\dd{t},\n\\end{align*}\nletting $f_t(A) = \\sum_{a\\in A} a^{-t}$. So Conjecture 1 would follow if for any $t>1$, primitive set $A$,\n\\begin{align}\\label{eq:ftA}\nf_t(A) \\ \\le \\ f_t(\\mathcal P).\n\\end{align}",
+   "plain": "每个原始集的 t 次幂倒数和在 t>1 收敛，在 (1,∞) 积分等于 f(A)，包含逐项积分与交换求和。若逐 t 比较对所有原始集成立则得猜想1.1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_37": {
+   "id": "A2728.claim_37",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Strong-prime decomposition implies Conjecture 1.1",
+   "original": "A separate strategy for the problem is to split up $A$ according to the smallest prime factor. That is, for each prime $p$ let\n$$A_p = \\{ n\\in A : n \\text{ has least prime factor }p\\}.$$\nAs in \\cite{LPprim}, we say $p$ is {\\it Erd\\H{o}s strong} if the singleton set $\\{p\\}$ maximizes $f(A)$ among all primitive sets $A$ all of whose elements have least prime factor $p$. That is, $f(A_p)\\le f(\\{p\\})=:f(p)$ for all primitive $A$. Conjecture \\ref{conj:EPS} would follow if every prime is Erd\\H{o}s strong, since then $f(A) = \\sum_p f(A_p) \\le f(\\mathcal{P})$.",
+   "plain": "全部素数均为强素数这一条件蕴含按最小素因子重排求和的等式和猜想1.1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_38": {
+   "id": "A2728.claim_38",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Mertens condition (1.2) computational range and failure at 2",
+   "original": "By a short argument in \\cite{LPprim} (also see Lemma \\ref{lem:LMertfA}), a sufficient condition for a prime $p$ to be Erd\\H{o}s strong is that\n\\begin{align}\\label{eq:Mertprim}\ne^{\\gamma}\\prod_{q<p}\\Big(1-\\frac{1}{q}\\Big) \\ \\le \\ \\frac{1}{\\log p}.\n\\end{align}\nHere $q$ runs over primes. Note the two sides of this inequality are asymptotically equal by Mertens' prime product theorem. By direct computation, \\eqref{eq:Mertprim} is satisfied by the first $10^8$ odd primes, but fails for $p=2$ since $\\log 2> e^{-\\gamma}$.",
+   "plain": "对任意素数 p，式(1.2)是强素数的充分条件。保留首一亿个奇素数的适用范围以及 2 处失败的不等式。 式(1.2)两边的比值 μ_p 沿素数趋于 1，按任意正误差和相应阈值陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺遍及首一亿个奇素数的可复核计算证明，以及相应的无穷乘积渐近比较。"
+  },
+  "A2728.claim_39": {
+   "id": "A2728.claim_39",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Support of N_k and equality implication for Conjecture 1.4",
+   "original": "Not much has been proven in this direction until very recently. Recall the set $\\mathbb{N}_k$ of numbers with exactly $k$ prime factors (with multiplicity) lies in $[2^k,\\infty)$. Lichtman and Pomerance \\cite{LPprim} proved $f(\\N_k)\\gg 1$, and in \\cite{Lalmost} it was shown $f(\\N_k)\\sim 1$ as $k\\to\\infty$. This means that if Conjecture \\ref{conj:ESS} holds, then the limit must attain an {\\it equality} of 1. We note \\cite[Theorem 4.1]{Lalmost} gives for all $\\eps>0$,\n\\begin{align}\\label{eq:fNksim1}\nf(\\N_k) = 1 + O_\\eps(k^{\\eps-1/2}).\n\\end{align}",
+   "plain": "恰有 k≥1 个含重素因子的数至少为 2^k。在正文引用的下界、极限和误差估计下，猜想1.4蕴含极限恰为1。误差常数及阈值均可依赖 ε。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_40": {
+   "id": "A2728.claim_40",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "L-multiple density and disjoint mass",
+   "original": "Let us recall the rough argument of \\cite{LPprim} (suppressing details for primes and small numbers). By Mertens' product theorem,\n\\begin{align}\\label{eq:sumofden}\nf(A)=\\sum_{a\\in A}\\frac{1}{a\\log{a}} < \\sum_{a\\in A}\\frac{1}{a\\log P(a)}\\approx  e^\\gamma\\sum_{a\\in A}\\frac{1}{a}\\prod_{p<P(a)}\\Big(1-\\frac{1}{p}\\Big).\n\\end{align}\nBut $a^{-1}\\prod_{p<P(a)}(1-p^{-1})$ is the natural density of ${\\rm L}_a=\\{ba\\;:\\;p\\mid b \\Rightarrow p\\ge P(a)\\}$, and these sets turn out to be disjoint by primitivity of $A$ (Lemma \\ref{lem:trichot}). So the sum of densities in \\eqref{eq:sumofden} is trivially at most 1, leading to the bound $f(A)<e^\\gamma$ for primitive $A$. This is inspired by the original 1935 argument of Erd\\H{o}s \\cite{Erdos35}.",
+   "plain": "每个 a>1 的 L 倍数集的自然密度等于文中有限乘积除以 a。原始集对应的这些集合两两不交，密度和至多为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_41": {
+   "id": "A2728.claim_41",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Primitive implies L-primitive",
+   "original": "\\begin{definition}\nA set $A\\subset \\Z_{>1}$ is {\\it {\\rm L}-primitive} if $a'\\notin {\\rm L}_a$ for all distinct $a,a'\\in A$.\n\\end{definition}\nThat is, $A$ is {\\rm L}-primitive if no member of $A$ is an {\\rm L}-multiple of another. In particular this definition is weaker than primitive.",
+   "plain": "每个原始集均为 L 原始集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_42": {
+   "id": "A2728.claim_42",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Upper and lower density existence",
+   "original": "Recall the natural (asymptotic) density ${\\rm d}(S)=\\lim_{x\\to\\infty} |S\\cap [1,x]|/x$ of a set $S\\subset \\N$. We also consider $\\log$ density $\\delta(S)$ and $\\log\\log$ density $\\Delta(S)$, given by\n\\begin{align}\\label{eq:densitydefs}\n\\delta(S) & = \\lim_{x\\to\\infty} \\frac{1}{\\log x}\\sum_{n\\in S, n\\le x}\\frac{1}{n},\\qquad\\text{and}\\quad\n&\\Delta(S)  = \\lim_{x\\to\\infty} \\frac{1}{\\log\\log x}\\sum_{n\\in S, 1<n\\le x}\\frac{1}{n\\log n},\n\\end{align}\nprovided these limits exist. Recall the corresponding upper densities $\\overline{\\rm d}(S)$, $\\overline{\\delta}(S)$, $\\overline{\\Delta}(S)$ always exist, by replacing $\\lim_{x\\to\\infty}$ with $\\limsup_{x\\to\\infty}$ (and similarly $\\liminf_{x\\to\\infty}$ for lower densities).",
+   "plain": "对每个正整数集合，自然、对数、双对数三种密度比值的上、下极限分别存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_43": {
+   "id": "A2728.claim_43",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "L-chains imply divisibility chains",
+   "original": "\\begin{definition}\nAn infinite sequence of integers $1<d_1<d_2<\\cdots$ is an {\\it{\\rm L}-divisibility chain} if $d_{j+1}\\in {\\rm L}_{d_j}$ for all $j\\ge1$.\n\\end{definition}\nThat is, $d_{j+1}$ is an {\\rm L}-multiple of $d_j$ for all $j\\ge1$. In particular this definition is stronger than a (mere) divisibility chain.",
+   "plain": "从大于1的数开始的任意无限严格递增 L 整除链也是普通整除链。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_44": {
+   "id": "A2728.claim_44",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "L-multiple reflexivity and quotient prime bound",
+   "original": "Recall the set of {\\rm L}-multiples ${\\rm L}_a:=\\{ba\\in\\N \\,:\\,p\\mid b \\Rightarrow p\\ge P(a)\\}$ from \\eqref{eq:defLa}. In particular $a\\in {\\rm L}_a$ for $b=1$, and $p(b) \\ge P(a)$ for $b>1$. For $A\\subset \\N$ define ${\\rm L}_A :=\\bigcup_{a\\in A}{\\rm L}_a$. Also let $A_a =A\\cap {\\rm L}_a$ so that $\\N_a={\\rm L}_a$ and $A_q = \\{a\\in A : p(a)=q\\}$ for prime $q$.\\footnote{Note the notation for $A_q$ differs slightly from what is used in \\cite{EZ}, \\cite{LPprim}}",
+   "plain": "每个 a>1 都属于自己的 L 倍数集。若 b>1 且 ba 是 a 的 L 倍数，b 的最小素因子不小于 a 的任意素因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_45": {
+   "id": "A2728.claim_45",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Least prime fibre formula",
+   "original": "Recall the set of {\\rm L}-multiples ${\\rm L}_a:=\\{ba\\in\\N \\,:\\,p\\mid b \\Rightarrow p\\ge P(a)\\}$ from \\eqref{eq:defLa}. In particular $a\\in {\\rm L}_a$ for $b=1$, and $p(b) \\ge P(a)$ for $b>1$. For $A\\subset \\N$ define ${\\rm L}_A :=\\bigcup_{a\\in A}{\\rm L}_a$. Also let $A_a =A\\cap {\\rm L}_a$ so that $\\N_a={\\rm L}_a$ and $A_q = \\{a\\in A : p(a)=q\\}$ for prime $q$.\\footnote{Note the notation for $A_q$ differs slightly from what is used in \\cite{EZ}, \\cite{LPprim}}",
+   "plain": "任意元素大于1的集合 A 与素数 q，A_q 恰为 A 中最小素因子是 q 的数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_46": {
+   "id": "A2728.claim_46",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Containment criterion for L-multiples",
+   "original": "Observe that $a\\in {\\rm L}_{a'}$ if and only if ${\\rm L}_a\\subset {\\rm L}_{a'}$, as well as the following trichotomy.",
+   "plain": "对 a,b>1，a 为 b 的 L 倍数当且仅当 Lₐ 包含于 L_b。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_47": {
+   "id": "A2728.claim_47",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Prime identity (2.2)",
+   "original": "In particular, for a prime $q$ we have\n\\begin{align}\\label{eq:fqdLq}\nf(q) = \\frac{1}{q\\log q} = \\frac{1}{q}\\frac{e^\\gamma}{\\mu_q}\\prod_{p<q}\\Big(1-\\frac{1}{p}\\Big) =\\frac{e^\\gamma}{\\mu_q}{\\rm d}({\\rm L}_q).\n\\end{align}",
+   "plain": "对所有素数 q，f(q) 等于有限素数乘积的原式，亦等于 exp(γ)d(L_q)/μ_q，保留连续等号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_48": {
+   "id": "A2728.claim_48",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Mertens product monotonicity between consecutive primes",
+   "original": "Note $\\mu_x$ is increasing on $x\\in(p,p']$ for consecutive primes $p,p'$. So the upper bound follows by computing $\\mu_p<1$ for the first $10^8$ odd primes $p$ (note $p_{10^8} \\ge 2\\cdot10^9$). Hence $\\mu_x<1$ for real $2< x\\le 2\\cdot10^9$. Below we display $\\mu_q$ for the first few primes $q$, rounded to 4 significant digits.",
+   "plain": "在任意一对相邻素数的左开右闭区间上，μ 严格增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_49": {
+   "id": "A2728.claim_49",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Mertens product real interval bound up to 2 billion",
+   "original": "Note $\\mu_x$ is increasing on $x\\in(p,p']$ for consecutive primes $p,p'$. So the upper bound follows by computing $\\mu_p<1$ for the first $10^8$ odd primes $p$ (note $p_{10^8} \\ge 2\\cdot10^9$). Hence $\\mu_x<1$ for real $2< x\\le 2\\cdot10^9$. Below we display $\\mu_q$ for the first few primes $q$, rounded to 4 significant digits.",
+   "plain": "2<x≤20亿 时 μ_x<1，并且至多20亿的素数少于一亿个。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "素数间的严格单调性已证。还要在整个计算区间核实所有右端点和素数计数界。"
+  },
+  "A2728.claim_50": {
+   "id": "A2728.claim_50",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Table of 46 mu values and bold tail minima",
+   "original": "Note $\\mu_x$ is increasing on $x\\in(p,p']$ for consecutive primes $p,p'$. So the upper bound follows by computing $\\mu_p<1$ for the first $10^8$ odd primes $p$ (note $p_{10^8} \\ge 2\\cdot10^9$). Hence $\\mu_x<1$ for real $2< x\\le 2\\cdot10^9$. Below we display $\\mu_q$ for the first few primes $q$, rounded to 4 significant digits.\n\\[\\begin{array}{cc|cc|cc|cc|cc}\nq & \\mu_q & q & \\mu_q & q & \\mu_q & q & \\mu_q & q & \\mu_q\\\\\n\\hline\n2  &  1.235  & 31  &{\\bf0.9660}& 73  &  0.9766  & 127  &  0.9902  & 179  &  0.9909  \\\\\n3  &  0.9784  & 37  &  0.9831  & 79  &  0.9809  & 131  &  0.9887  & 181  &  0.9874  \\\\\n5  &  0.9555  & 41  &  0.9836  & 83  &  0.9795  & 137  &  0.9902  & 191  &  0.9921  \\\\\n7 &{\\bf0.9242}& 43  &  0.9720  & 89  &  0.9829  & 139  &  0.9858  & 193  &  0.9889  \\\\\n11  &  0.9762 & 47  &{\\bf0.9718}  & 97  &  0.9906  & 149  &  0.9925  & 197  &  0.9876  \\\\\n13  &  0.9492 & 53  &  0.9808  & 101  &  0.9890  & 151  &  0.9885  & 199  &{\\bf 0.9844}  \\\\\n17  &  0.9679 & 59  &  0.9883  & 103  &  0.9834  & 157  &  0.9896  & &  \\\\\n19  &{\\bf0.9467} & 61  &  0.9795  & 107  &  0.9818  & 163  &  0.9906  & & \\\\\n23 &{\\bf0.9551}& 67 &  0.9854  & 109  &  0.9765  & 167  &  0.9892  &  & \\\\\n29  &  0.9811 & 71  &  0.9841  & 113 &{\\bf0.9749}& 173  &  0.9900  &  &\n\\end{array}\\]\nThe lower bound follows by identifying the primes $q$ for which $\\mu_q = \\inf_{p\\ge q} \\mu_p$ (in bold above), and then computing $\\mu_{199} < \\mu_p$ for $199<p\\le 300$, as well as checking $\\mu_{199} < 0.9846 < 1-\\frac{1}{2(\\log x)^2}$ for $x>300$. (In practice we shall only need $\\mu_q$ for $q=7,19$.)",
+   "plain": "第7页的全部46个 μ 值按四位有效数字逐格核验，包含粗体标记的后段极小值、199 后到300的比较和大于300的辅助界。q=3 和 13 两格按原文的四位有效数字规则不能同时成立。消去公共指数因子，用整数幂 3^565<13^242 比较对数，未将整表每格都判错。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "refute_claim_50",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_51": {
+   "id": "A2728.claim_51",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Elements of C and factor bounds",
+   "original": "Given $v\\in(0,1)$, we shall be interested in elements $a\\in A$ for which $P(a)^{1+v}>a$, and their multiples $ac$, where $c\\in C_a^v$ for\n\\begin{align}\\label{eq:defCa}\nC_a^v \\ := \\ \\big\\{c\\in\\N \\;: \\;  p\\mid c \\implies p\\in [P(a^*), P(a^*)^{1/\\sqrt{v}})\\big\\}.\n\\end{align}\nNote $c=1\\in C_a^v$. Recall $a^*=a/P(a)$, so $P(a^*)$ is the second largest prime of $a$. Also if $1<c\\in C_a^v$ then $P(c)\\le P(a^*)^{1/\\sqrt{v}}$ is markedly smaller than $P(a) \\ge P(a^*)^{1/v}$.",
+   "plain": "对每个合数 a 和 0<v<1，1 属于 C。若 a<P(a)^(1+v)，对每个较大的 c∈C 保留最大素因子与第二大素因子的两个幂界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_52": {
+   "id": "A2728.claim_52",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "L-primitive enlargement",
+   "original": "The following key lemma provides an upgrade to Corollary \\ref{cor:Lsplit} in the case when $A$ is primitive, not just ${\\rm L}$-primitive. Namely, the ${\\rm L}_{ac}$ are disjoint, and so the larger set $\\{ac : a\\in A, c\\in C_a^v\\}$ is ${\\rm L}$-primitive.\n\\begin{lemma}\\label{lem:disjointLac}\nLet $A$ be a primitive set of composite numbers, and take $v\\in (0,1)$. If $P(a)^{1+v}>a$ for all $a\\in A$, then the collection of sets ${\\rm L}_{ac}$, ranging over $a\\in A, c\\in C_a^v$, are pairwise disjoint.\n\\end{lemma}",
+   "plain": "满足引理3.1假设的合数原始集，经所有允许的 c 扩大为 ac 后得到 L 原始集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_54": {
+   "id": "A2728.claim_54",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Odd prime comparison (4.3)",
+   "original": "Finally, we note $f(A_{2q}) < f(2q)$ whenever $b_q < \\frac{\\log q}{\\log(2q)}$. The result then follows since\n\\begin{align}\\label{eq:logp2p}\nb_q = \\frac{\\pi}{4}\\frac{M_q}{m_q^2} \\mu_q \\ > \\ \\frac{\\log q}{\\log(2q)}  \\quad\\qquad\\text{iff} \\quad q\\le 23.\n\\end{align}\nIndeed, this may be checked directly for $q< 47$. And for $q\\ge47$ we observe that $\\log q/\\log(2q)\\ge\\log47/\\log94\\ge.847$ exceeds $b_q \\le \\frac{\\pi}{4}(M_{2\\cdot 10^9}/m_{47})^2 \\le .834$.",
+   "plain": "对奇素数 q，式(4.3)的严格大于恰在 q≤23 成立。q≥47 时保留 0.847 和 0.834 的比较链。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "分界点 23 及 47 后的统一比较都需要验证 M 和 m 的精确上下界。有限小数表不替代这些全称比较。"
+  },
+  "A2728.claim_55": {
+   "id": "A2728.claim_55",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Explicit M, C2, C1, intermediate subtotal and final bound (4.6)–(4.8)",
+   "original": "Now we compute the constants $C_1,C_2$. First, let $M=M_{2\\cdot10^9}=1.001\\cdots$. Recalling $\\mu_p f(p) = e^\\gamma {\\rm d}({\\rm L}_p)$,\n\\begin{align}\\label{eq:C2}\nC_2 :=\\sum_{p>23}b_p f(p) = \\frac{\\pi}{4} e^\\gamma \\sum_{p> 23}\\frac{M_p}{m_p^2}{\\rm d}({\\rm L}_p) \\le \\frac{\\pi}{4}\\frac{Me^\\gamma}{\\mu_{23}^2} \\prod_{p\\le 23}\\big(1-\\tfrac{1}{p}\\big) = 0.251135\\cdots,\n\\end{align}\nsince $\\sum_{p> q}{\\rm d}({\\rm L}_{p}) = \\prod_{p\\le q}(1-\\frac{1}{p})$. Similarly we have\n\\begin{align}\\label{eq:C1}\nC_1 :=\\sum_{2<p\\le 23}b_p f(p)= \\sum_{2< p\\le 23} \\frac{\\pi}{4}\\frac{M}{m_p^2} e^\\gamma{\\rm d}({\\rm L}_p) = \\frac{\\pi}{4}\\,M e^\\gamma\\cdot 0.39012\\cdots = 0.5463\\cdots\n\\end{align}\nHere we computed\n\\begin{align*}\n\\sum_{2< p\\le 23} \\frac{1}{m_p^2} {\\rm d}({\\rm L}_{p}) & = \\frac{1}{\\mu_7^2}\\sum_{2< p\\le 7}{\\rm d}({\\rm L}_{p}) + \\frac{1}{\\mu_{19}^2}\\sum_{7< p\\le 19}{\\rm d}({\\rm L}_{p}) + \\frac{1}{\\mu_{23}^2} {\\rm d}({\\rm L}_{23})\n= 0.390126\\cdots,\n\\end{align*}\nusing $\\sum_{q< p\\le q'}{\\rm d}({\\rm L}_{p}) = \\prod_{p\\le q}(1-\\frac{1}{p})-\\prod_{p\\le q'}(1-\\frac{1}{p})$.\nHence plugging \\eqref{eq:C2} and \\eqref{eq:C1} back into \\eqref{eq:fAC12},\n\\begin{align}\nf(A) & \\le f(2^K) + (2-2^{1-K})C_1 + 2C_2 \\nonumber\\\\\n& \\le 2^{-K}\\Big(\\frac{1}{\\log 4} - 2C_1\\Big) + 2(C_1 + C_2)\n\\le 2(C_1 + C_2) \\le 1.595.\n\\end{align}\nHere we used $2C_1 > .722 > 1/\\log 4$. This completes the proof.",
+   "plain": "第13页用 M、C₁、C₂ 原定义，保留式(4.6)到(4.8)的素数和、两个小计显示精度、有限及无穷 K 两种情形和最终上界。省略号表示十进制展开的前缀，四舍五入读法另验。按小数前缀读法，Lean 以调和数余项界证 exp(γ)≥1.7810724，再用三个对数下界证分组表达式小于0.390126。若全作四舍五入，0.39012 与0.390126的两个区间也不相交。这不排除混合精度记法，不否定定理4.4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "refute_claim_55",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_56": {
+   "id": "A2728.claim_56",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "L-primitive analogue of Conjecture 1.1 fails",
+   "original": "As such it is natural to pose the {\\rm L}-primitive analogue of Conjecture \\ref{conj:EPS}, namely that $f(A) \\le f(\\mathcal P)$ for all {\\rm L}-primitive sets $A$.\nHowever, this conjecture turns out to be false.",
+   "plain": "存在 L 原始集的权和严格大于全部素数权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "最大权级数超过素数和不能单独给出 L 原始集见证。仍需证明其上确界等式或独立构造集合。"
+  },
+  "A2728.claim_57": {
+   "id": "A2728.claim_57",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Prime sum comparison after (5.2)",
+   "original": "Note the prime sum in \\eqref{eq:Lprimsupmax} above is at least (and well-approximated by) $f(\\mathcal P)-f(2) + e^\\gamma/2 \\approx 1.805$. In particular it exceeds $f(\\mathcal P) \\approx 1.636$. As such Proposition \\ref{prop:Lprimsup}, along with Conjecture \\ref{conj:BM} and related work in the literature, highlights how the Erd\\H{o}s primitive set conjecture is quite fragile under certain seemingly natural directions of generalization.",
+   "plain": "逐素数取最大权的和至少为素数和减 f(2) 加 exp(γ)/2，严格超过素数和。原文约数不加无依据的误差界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_59": {
+   "id": "A2728.claim_59",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Union by least prime and contrast with ordinary primitivity",
+   "original": "by Mertens' theorem, and noting $\\sum_p {\\rm d}({\\rm L}_p)=1$. Thus $\\lim_x\\sup_{A\\subset[x,\\infty)}f(A) \\le e^\\gamma$. Equality in the limsup holds for the choice of $B = \\bigcup_{q} B(v)_q$ and taking $v\\to0$ as in Proposition \\ref{prop:limsupLfAq}. Observe such $B$ inherits {\\rm L}-primitivity from the $B(v)_q$. Note in general, a union $B=\\bigcup_q B_q$ is {\\rm L}-primitive if each $B_q$ is {\\rm L}-primitive. (By contrast $B=\\bigcup_q B_q$ is not necessarily primitive even if each $B_q$ is primitive, e.g. $B=\\{3,6\\}$.)",
+   "plain": "若每个素数纤维都是 L 原始集，则整个集合也是 L 原始集。集合 {3,6} 表明换作普通原始性时此推理不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_60": {
+   "id": "A2728.claim_60",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Strict local maximum inequality for L-primitive sets",
+   "original": "Next, consider the primes $\\mathcal Q = \\{q : f(q) > e^\\gamma {\\rm d}({\\rm L}_q)\\} = \\{q : 1/\\log q > e^\\gamma\\prod_{p<q}(1-\\frac{1}{p})\\}$. By Lemma \\ref{lem:LMertfA} $f(A_q) < e^\\gamma {\\rm d}({\\rm L}_q)$ when $q\\notin A$, so in general $f(A_q) < \\max\\{f(q),e^\\gamma {\\rm d}({\\rm L}_q)\\}$ for all {\\rm L}-primitive $A$ and all primes $q$. Hence",
+   "plain": "每个 L 原始集 A 和每个素数 q，f(A_q) 严格小于 f(q) 与 exp(γ)d(L_q) 的最大值。A={7}，q=7，左侧等于 f(7)，正好达到右侧最大值。只涉及该分句对所有 q 的严格不等号，前句限定 q 不属于 A 的上界不受此例影响。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "refute_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_61": {
+   "id": "A2728.claim_61",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Positive upper log density fibre claim",
+   "original": "We claim all such $A\\subset \\N$ contain an element $a\\in A$ such that $A\\cap {\\rm L}_a$ has positive upper $\\log$ density. (In other words, if $\\overline{\\delta}(A) > 0$ then there exists an element $a\\in A$ such that $\\overline{\\delta}(A\\cap {\\rm L}_a)>0$.)",
+   "plain": "正上对数密度的正整数集含某个 a>1，其对应的 Aₐ 也有正上对数密度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_62": {
+   "id": "A2728.claim_62",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Odd prime comparison up to k=20",
+   "original": "Banks and Martin managed to show \\eqref{eq:BMAQ} in the special case when the set of primes $\\mathcal Q$ is quite sparse, namely $\\sum_{p\\in \\mathcal Q}1/p <1.74$ (even when $2\\in \\mathcal Q$). We note the original formulation of Conjecture \\ref{conj:BM} included the cases $2\\in \\mathcal Q$, but this turns out to be false. Indeed, when $\\mathcal Q=\\mathcal P$ it was shown $f(\\mathbb{N}_k) > f(\\mathbb{N}_6)$ for each $k\\neq6$ \\cite{Lalmost}. In fact, numerical evidence suggests that in fact the reverse holds $f(\\mathbb{N}_k)>f(\\mathbb{N}_{k-1})$ for $k>6$. Nevertheless for $\\mathcal Q=\\mathcal P\\setminus \\{2\\}$, the desired inequality $f(\\mathbb{N}_k(\\mathcal Q))<f(\\mathbb{N}_{k-1}(\\mathcal Q))$ holds up to at least $k=20$.",
+   "plain": "Q 取全部奇素数，逐个整数 2≤k≤20，恰有 k 个含重素因子的一层的权和严格小于上一层的权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "奇素数层的非严格上界已有依据，尚缺每一层严格小于前一层的证明，未用数值吻合替代。"
+  },
+  "A2728.claim_63": {
+   "id": "A2728.claim_63",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.3 implies Conjecture 7.1 at k=1",
+   "original": "Observe that Theorem \\ref{thm:Estrongodd} implies Conjecture \\ref{conj:BM} in the special case $k=1$. Indeed, if $p\\notin \\mathcal Q$ then $A(\\mathcal Q)_p=\\emptyset$, so we deduce $f(A(\\mathcal Q)) = \\sum_{p\\in \\mathcal Q}f(A(\\mathcal Q)_p) \\le \\sum_{p\\in \\mathcal Q}f(p) = f(\\mathcal Q)$.",
+   "plain": "定理1.3蕴含猜想7.1对 k=1 及每个奇素数集 Q 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_63",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2728.claim_64": {
+   "id": "A2728.claim_64",
+   "form": "A2728",
+   "paper": "2202.02384",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 7.1 implies Conjecture 1.4",
+   "original": "Moreover, if true, Conjecture \\ref{conj:BM} implies Conjecture \\ref{conj:ESS} of Erd\\H{o}s--S\\'ark\\\"ozy--Szemer\\'edi. This follows by an argument similar to Theorem \\ref{thm:ESS}, and using $f(\\N_k(\\mathcal Q))\\to 1/2$ as $k\\to\\infty$ when $\\mathcal Q=\\mathcal P\\setminus \\{2\\}$, see \\cite[Corollary 4.2]{Lalmost}. We leave this to the interested reader.",
+   "plain": "猜想7.1蕴含猜想1.4的完整尾上确界极限上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2728,
+    "at": "2026-12-13T01:46:48Z",
+    "module": "Audit.A2728",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
     }
