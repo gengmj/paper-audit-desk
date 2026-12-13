@@ -43089,6 +43089,79 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3116": {
+   "id": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "issue": 3116,
+   "at": "2026-12-13T09:57:02Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "No numbered Theorem/Lemma/Proposition/Corollary environments in the paper",
+     "why": "This mathematical-physics survey contains zero numbered Theorem, Lemma, Proposition, or Corollary environments; all cleanly statable combinatorial/integral identities and printed Watson/hypergeometric errors are formalized in claims 1-10, and remaining equation groups are accounted for below."
+    },
+    {
+     "label": "Appendix A, Eqs. (52)-(53) (Appell symmetric square ODE reduction)",
+     "why": "Cited 1880 background ODE result recalled informally without specifying the domain (in Section 1.3 Eq. (19) the paper applies it to meromorphic Fuchsian ODEs with singular points such as x = 0, 1, 9, not global functions on R), base field (R vs C), or regularity class (C^1/C^3 vs analytic/meromorphic); formalizing it in Lean requires adding unstated global domain and differentiability hypotheses that alter the printed statement, and Mathlib v4.36.0 lacks meromorphic Fuchsian ODE solution-space theory."
+    },
+    {
+     "label": "Eqs. (1)-(2), (8), (13), (34), (36), (40), (42) (LGF and generating function definitions)",
+     "why": "These equations are definitions of lattice Green functions P(l;z), P(0;z), return-number expansions a_n, and multinomial generating functions Z_d(x^2), rather than mathematical propositions to be proved or refuted."
+    },
+    {
+     "label": "Eqs. (3)-(7), (12), Section 1.2 elliptic-integral LGF evaluations, and Section 4 Joyce R(xi) relations",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks complete elliptic integrals K(k) and their analytic continuation, and line 58 prints K(k)=(pi/2)*2F1(1/2,1/2;1;k) (parameter convention) while Eqs. (3)-(5) and (12) use modulus k, making K(k) ambiguous without fixing conventions."
+    },
+    {
+     "label": "Eqs. (11), (15)-(17), (35), (37), (47), lines 471-473, lines 615-618, Section 3 constant-term formulas",
+     "why": "Eq. (15) repeats Eq. (9) times C(2n,n); Eq. (37) repeats Eq. (39) times C(2n,n); line 471 prints ill-typed 2F1 with 3 upper parameters; Eq. (35) uses undefined [(2dz)^{2n}]; Section 3 constant-term formulas and Eqs. (11),(16),(17),(47) rely on unformalized lattice walk enumeration."
+    },
+    {
+     "label": "Eqs. (18)-(20), (22)-(23), (31)-(33), (54)-(58), Section 2.1-2.5 Calabi-Yau ODEs and Appendix A-B",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks Heun functions, Fuchsian ODE theory (indicial equations, MUM, monodromy), Calabi-Yau mirror maps, Yukawa couplings, instanton numbers, Picard-Fuchs operators, and Yifan-Yang Wronskians; Eq. (33) has unbound n vs d."
+    },
+    {
+     "label": "Eqs. (24)-(30) (Ramanujan-type 1/pi series) and Section 1.1 s.c. Watson integral (lines 123, 128)",
+     "why": "Cited background evaluations from [R09, R14, BB87, Z07, GZ77, BZ92] rather than paper proofs; Eq. (30) states an informal template with unspecified algebraic numbers and Fuchsian ODEs, and the remaining series/s.c. integral depend on modular forms and Mahler measure absent from Mathlib."
+    },
+    {
+     "label": "Eqs. (38), (41), (46) (Modified Bessel function I_0, K_0 integral identities)",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks definitions and integral theory for the modified Bessel functions I_0(z) and K_0(z) and Bessel function J_0(z)."
+    },
+    {
+     "label": "Eqs. (43)-(45) and line 622 (Abel transform and printed improper integrals)",
+     "why": "Eq. (43) prints upper integration limits infinity instead of pi (divergent integral; Bochner integral in Lean returns junk value 0), and line 622 likewise prints int_0^infty cos^{2n}(x) dx; Eqs. (44)-(45) depend on Eq. (43) and unspecified domain of analyticity for Z_d and P_d."
+    },
+    {
+     "label": "Eqs. (48)-(51) and Section 3.1 (Mahler measure, elliptic curve L-functions, Rogers 3F2 identities)",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks multivariate logarithmic Mahler measure contour integrals on T^3, elliptic curve L-functions L(E,s) of conductor 15, and generalized hypergeometric 3F2/5F4 analytic transformation theory."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3109": {
+   "id": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "issue": 3109,
+   "at": "2026-12-13T09:57:44Z",
+   "version": "v3",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -217181,6 +217254,693 @@
    "reports": [],
    "result": null,
    "open": "尚需证明分块列向量独立选择的计数以及每个模 p 矩阵的提升数。核对 p=2，指数列 (1)、(2)、(1,1) 分别得 1、2、6。"
+  },
+  "A3116.claim_1": {
+   "id": "A3116.claim_1",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (9) (Section 1, honeycomb lattice a_{2n} binomial identity)",
+   "original": "For the honeycomb lattice, $a_{2n} = \\sum_{j+k+l=n} \\left(\\frac{n!}{j!k!l!}\\right)^2 = \\sum_{j=0}^n \\binom{n}{j}^2 \\binom{2j}{j}$.",
+   "plain": "对任意自然数 n，三项式系数平方和 ∑_{j+k+l=n} (n! / (j! k! l!))² 等于 ∑_{j=0}^n C(n, j)² C(2j, j)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_2": {
+   "id": "A3116.claim_2",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (10) (Section 1, square lattice a_{2n} binomial identity)",
+   "original": "For the square lattice, $a_{2n} = \\binom{2n}{n} \\sum_{j+k=n} \\left(\\frac{n!}{j!k!}\\right)^2 = \\binom{2n}{n}^2$.",
+   "plain": "对任意自然数 n，C(2n, n) · ∑_{j+k=n} (n! / (j! k!))² 等于 C(2n, n)²。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_3": {
+   "id": "A3116.claim_3",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (14) (Section 1.2, 3D diamond lattice a_{2n}^{(d)} binomial identity)",
+   "original": "For the diamond lattice, $a_{2n}^{(d)} = \\sum_{j+k+l+m=n} \\left(\\frac{n!}{j!k!l!m!}\\right)^2 = \\sum_{j=0}^n \\binom{n}{j}^2 \\binom{2j}{j} \\binom{2n-2j}{n-j}$.",
+   "plain": "对任意自然数 n，四项式系数平方和 ∑_{j+k+l+m=n} (n! / (j! k! l! m!))² 等于 ∑_{j=0}^n C(n, j)² C(2j, j) C(2n - 2j, n - j)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_4": {
+   "id": "A3116.claim_4",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 2.2, multinomial square-sum recurrence (line 475)",
+   "original": "However in [GP93] I give the recurrence $S_n^{(d)} = \\sum_{m=0}^n \\binom{n}{m}^2 S_m^{(d-1)}$, where $S_n^{(d)} = \\sum_{k_1+k_2+\\ldots+k_d=n} \\left(\\frac{n!}{k_1!k_2!\\ldots k_d!}\\right)^2$.",
+   "plain": "对任意维数 d ≥ 2 与任意自然数 n，d 元多项式系数平方和 S_n^{(d)} = ∑_{k_1+...+k_d=n} (n! / (k_1!...k_d!))² 满足递推式 S_n^{(d)} = ∑_{m=0}^n C(n, m)² S_m^{(d-1)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_5": {
+   "id": "A3116.claim_5",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (39) (Section 2.3, 5D multinomial double-sum identity)",
+   "original": "$a_n = \\sum_{k_1+k_2+\\ldots+k_5=n} \\left(\\frac{n!}{k_1!k_2!\\ldots k_5!}\\right)^2 = \\sum_{k_1=0}^n \\sum_{k_2=0}^{n-k_1} \\left(\\frac{n!}{k_1!k_2!(n-k_1-k_2)!}\\right)^2 \\binom{2k_1}{k_1} \\binom{2k_2}{k_2}$.",
+   "plain": "对任意自然数 n，五元多项式系数平方和 ∑_{k_1+...+k_5=n} (n! / (k_1!...k_5!))² 等于双重和 ∑_{k_1=0}^n ∑_{k_2=0}^{n-k_1} (n! / (k_1! k_2! (n-k_1-k_2)!))² C(2k_1, k_1) C(2k_2, k_2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_6": {
+   "id": "A3116.claim_6",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 2.4, Wallis integral identity (line 570)",
+   "original": "$\\frac{2}{\\pi} \\int_0^1 \\frac{t^{2n}}{\\sqrt{1-t^2}} dt = \\frac{1}{4^n} \\binom{2n}{n}$.",
+   "plain": "对任意自然数 n，(2 / π) ∫_0^1 t^{2n} / √(1 - t²) dt 等于 (1 / 4^n) C(2n, n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_7": {
+   "id": "A3116.claim_7",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (21) (Section 1.3, 3D b.c.c. LGF hypergeometric formula)",
+   "original": "For the body-centred cubic lattice one has $P(\\vec{0};z) = \\frac{1}{\\pi^3} \\int_0^\\pi \\int_0^\\pi \\int_0^\\pi \\frac{dk_1 dk_2 dk_3}{1 - z(\\cos k_1 \\cos k_2 \\cos k_3)}$ (Section 1.2). For the b.c.c. lattice the reduction to a second order ODE results in the simpler solution in terms of the hypergeometric function, $P_{bcc}(z)=[{}_2F_1(1/4,-1/4;1;z^2)]^2$ (Eq. 21).",
+   "plain": "对任意满足 |z| < 1 的实数 z，三维体心立方晶格格林函数 P_{bcc}(z) = (1/π³) ∫_0^π ∫_0^π ∫_0^π (1 - z cos k₁ cos k₂ cos k₃)⁻¹ dk₁ dk₂ dk₃ 等于超几何级数 [{}_2F_1(1/4, -1/4; 1; z²)]²。印刷版将第二个参数 1/4 误印为 -1/4，导致该等式不成立（例如 z = 1/2 时左端 ≥ 1，而右端因所有高阶项为负而满足 < (63/64)² < 1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_8": {
+   "id": "A3116.claim_8",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 1.1, 3D b.c.c. Watson integral (line 124)",
+   "original": "$P(\\vec{0};1)_{bcc} = \\frac{1}{(2\\pi)^3} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2 dk_3}{1 - \\cos k_1 \\cos k_2 \\cos k_3} = \\frac{1}{2^{14/3}\\pi^4}[\\Gamma(1/4)]^4$.",
+   "plain": "三维体心立方晶格 Watson 积分 (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (1 - cos k₁ cos k₂ cos k₃)⁻¹ dk₁ dk₂ dk₃ 等于 (1 / (2^{14/3} π⁴)) Γ(1/4)⁴。按印刷版系数 1/(2^{14/3} π⁴)（应为 1/(4π³)），右端约 0.0698 < 16/81 < 1，而左端可积且 ≥ 1，故印刷版等式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_9": {
+   "id": "A3116.claim_9",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 1.1, 3D f.c.c. Watson integral (line 125)",
+   "original": "$P(\\vec{0};1)_{fcc} = \\frac{1}{(2\\pi)^3} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2 dk_3}{1 - \\frac{1}{3}(\\cos k_1 \\cos k_2 + \\cos k_2 \\cos k_3 + \\cos k_1 \\cos k_3)} = \\frac{9}{4\\pi^3}[\\Gamma(1/3)]^6$.",
+   "plain": "三维面心立方晶格 Watson 积分 (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (1 - (1/3)(cos k₁ cos k₂ + cos k₂ cos k₃ + cos k₁ cos k₃))⁻¹ dk₁ dk₂ dk₃ 等于 (9 / (4 π³)) Γ(1/3)⁶。印刷版遗漏了因子 1/(2^{14/3} π) 等常数导致右端约 26.82 > 17.5，而左端可积且 ≤ 16，故印刷版等式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3116.claim_10": {
+   "id": "A3116.claim_10",
+   "form": "A3116",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 1.1, 3D diamond Watson integral (line 122)",
+   "original": "$P(\\vec{0};1)_{diamond} = \\frac{1}{(2\\pi)^3} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2 dk_3}{1 - \\frac{1}{4}(1 + \\cos k_1 \\cos k_2 + \\cos k_2 \\cos k_3 + \\cos k_1 \\cos k_3)} = \\frac{3}{\\pi^3}[\\Gamma(1/3)]^6$.",
+   "plain": "三维金刚石晶格 Watson 积分 (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (1 - (1/4)(1 + cos k₁ cos k₂ + cos k₂ cos k₃ + cos k₁ cos k₃))⁻¹ dk₁ dk₂ dk₃ 等于 (3 / π³) Γ(1/3)⁶。印刷版右端约 35.76 > 23.3，而左端等于 (4/3) P(0;1)_{fcc} ≤ 64/3 < 21.4，故印刷版等式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3116,
+    "at": "2026-12-13T09:57:02Z",
+    "module": "Audit.A3116",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3109.claim_1": {
+   "id": "A3109.claim_1",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Theorem 2.1",
+   "original": "{\\bf (\\cite{Dragomir01})}    \nFor $t >0$ and $0 \\leq v \\leq 1$, \n\\begin{equation} \n\\frac{(1-v) + vt}{t^v} \\leq \\exp\\left( v(1-v) \\frac{(t-1)^2}{t} \\right)\n\\end{equation}",
+   "plain": "正数 t 和单位区间权重 v 的加权算术几何均值比满足 Dragomir 指数上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_2": {
+   "id": "A3109.claim_2",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Lemma 2.2",
+   "original": "For $t >0$ and $0 \\leq v \\leq 1$, \nwe have\n$$\nt^{v-1}(t+1) \\exp\\left( v(1-v) \\frac{(t-1)^2}{t} \\right)  \\geq 1.\n$$",
+   "plain": "指数因子乘 t 的 v−1 次方和 t+1 后至少为一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_3": {
+   "id": "A3109.claim_3",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Theorem 2.4",
+   "original": "{\\bf (\\cite{Dragomir02})} \nLet $t > 0$ and $0 \\leq v \\leq 1$.\n\\begin{itemize}\n\\item[(i)] If $0 < t \\leq 1$, then \n\\begin{equation} \n  \\exp\\left( \\frac{v(1-v)}{2}(t-1)^2\\right) \\leq \\frac{(1-v) + v t}{t^v} \\leq  \\exp\\left( \\frac{v(1-v)}{2}\\left(\\frac{1}{t}-1\\right)^2\\right) \n\\end{equation}\n\\item[(ii)] If $t \\geq 1$, then\n\\begin{equation} \n \\exp\\left( \\frac{v(1-v)}{2}\\left(\\frac{1}{t}-1\\right)^2\\right)  \\leq \\frac{(1-v) + v t}{t^v} \\leq  \\exp\\left( \\frac{v(1-v)}{2}\\left(t-1\\right)^2\\right)\n\\end{equation}\n\\end{itemize}",
+   "plain": "按 t 在 1 的哪一侧，交换两个指数界中 t 和倒数的位置。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_4": {
+   "id": "A3109.claim_4",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Lemma 2.5",
+   "original": "For $0 < t \\leq 1$ and $0 \\leq v \\leq 1$, we  have\n\\begin{equation} \nt^{v+1}\\exp \\left( \\frac{v(1-v)}{2} (t-1)^2\\right) \\leq 1.\n\\end{equation}",
+   "plain": "当 t 不超过一时，乘上 t 的 v+1 次方后指数项至多为一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_5": {
+   "id": "A3109.claim_5",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Proposition 2.7",
+   "original": "{\\bf (\\cite{FM})} \nFor $0 \\leq v \\leq 1$ and $0< t \\leq 1$, we have\n$$\nm_v(t)  \\leq  \\frac{(1-v) + vt}{t^v} \\leq  M_v(t),\n$$\nwhere\n$$\nm_v(t) \\equiv 1+\\frac{v(1-v)(t-1)^2}{2}\\left(\\frac{t+1}{2}\\right)^{-v-1}, \\quad M_v(t) \\equiv 1+\\frac{v(1-v)(t-1)^2}{2}t^{-v-1}.\n$$",
+   "plain": "在左半区间以原文定义展开的 m_v 和 M_v 夹住均值比。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_6": {
+   "id": "A3109.claim_6",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Proposition 2.9",
+   "original": "For $0 \\leq v \\leq 1$ and $0< t \\leq 1$, we have\n\\begin{equation} \n M_v(t) \\leq \\exp\\left( \\frac{v(1-v)}{2} \\left( \\frac{1}{t} -1\\right)^2 \\right)\n\\end{equation}\nand\n\\begin{equation} \n\\exp\\left( \\frac{v(1-v)}{2} \\left( t -1\\right)^2 \\right) \\leq m_v(t)\n\\end{equation}",
+   "plain": "上界 M_v 不超过旧指数上界，下界 m_v 不低于旧指数下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_7": {
+   "id": "A3109.claim_7",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Lemma 2.10",
+   "original": "For $0 \\leq v \\leq 1$, we have \n$$\n\\frac{v+1}{2^{v+1}} \\geq v(1-v).\n$$",
+   "plain": "单位区间上 v(1−v) 不超过 (v+1)/2^(v+1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_8": {
+   "id": "A3109.claim_8",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Theorem 3.1",
+   "original": "For $t >0$ and $0 \\leq v \\leq 1$, \n\\begin{equation} \n\\frac{(1-v) + vt}{t^v} \\leq 1+ v(1-v) \\frac{(t-1)^2}{t} \n\\end{equation}",
+   "plain": "以一加二次修正项作为均值比的上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_9": {
+   "id": "A3109.claim_9",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Lemma 3.2",
+   "original": "The function $\\exp_r(x)$ defined for $x >0$ and $0 < r \\leq 1$, is monotone decreasing in $r.$",
+   "plain": "对正 x，广义指数在正参数区间上单调不增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_10": {
+   "id": "A3109.claim_10",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Corollary 3.3",
+   "original": "For $t >0$, $0 \\leq v \\leq 1$ and $0<r \\leq 1$, \n\\begin{equation} \n\\frac{(1-v) + vt}{t^v} \\leq \\exp_r\\left( v(1-v)\\frac{(t-1)^2}{t}\\right).\n\\end{equation}",
+   "plain": "广义指数给出的均值比上界，参数从零到一，排除零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_11": {
+   "id": "A3109.claim_11",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Theorem 3.8",
+   "original": "Let $t > 0$ and $0 \\leq v \\leq 1$.\n\\begin{itemize}\n\\item[(i)] If $0 < t \\leq 1$, then\n$$\n\\frac{1}{1-\\frac{v(1-v)}{2}(t-1)^2} \\leq \\frac{(1-v)+vt}{t^v} \\leq 1+ \\frac{v(1-v)}{2}\\left(\\frac{1}{t} -1\\right)^2\n$$\n\\item[(ii)] If $t \\geq 1$, then\n$$\n\\frac{1}{1-\\frac{v(1-v)}{2}(\\frac{1}{t}-1)^2} \\leq \\frac{(1-v)+vt}{t^v} \\leq 1+ \\frac{v(1-v)}{2}\\left(t -1\\right)^2\n$$\n\\end{itemize}",
+   "plain": "分两段给出有理式下界和二次式上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_12": {
+   "id": "A3109.claim_12",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Lemma 3.9",
+   "original": "The function $\\exp_r(x)$ defined for $0\\leq x \\leq 1$ and $-1 \\leq r <0$, is monotone decreasing in $r.$",
+   "plain": "对 0≤x≤1 及负参数，按实值函数自然定义域理解。唯一奇点 x=1、r=−1 涉及零的负次幂，原文未定义其值，故只比较底数为正的点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_13": {
+   "id": "A3109.claim_13",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Corollary 3.10",
+   "original": "Let $t >0$, $0 \\leq v \\leq 1$, $-1 \\leq r_1 <0$ and $0< r_2 \\leq 1$.\n\\begin{itemize}\n\\item[(i)] If $0 < t \\leq 1$, then\n$$\n\\exp_{r_1}\\left(\\frac{v(1-v)}{2}(t-1)^2 \\right) \\leq \\frac{(1-v)+vt}{t^v} \\leq \\exp_{r_2}\\left(\\frac{v(1-v)}{2}\\left(\\frac{1}{t}-1\\right)^2 \\right).\n$$\n\\item[(ii)] If $t \\geq 1$, then\n$$\n\\exp_{r_1}\\left(\\frac{v(1-v)}{2}\\left(\\frac{1}{t}-1\\right)^2 \\right)\\leq \\frac{(1-v)+vt}{t^v} \\leq\n\\exp_{r_2}\\left(\\frac{v(1-v)}{2}(t-1)^2 \\right).\n$$\n\\end{itemize}",
+   "plain": "在两段分别以负参数和正参数的广义指数夹住均值比。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3109.claim_14": {
+   "id": "A3109.claim_14",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Corollary 3.14",
+   "original": "Let $0\\leq v \\leq 1$, $0< r \\leq 1$ and let $A$ and $B$ be strictly positive operators satisfying (i) $0<m \\leq A \\leq m' < M' \\leq B \\leq M$ or (ii) $0 < m \\leq B \\leq m' < M' \\leq A \\leq M$ with $h =\\frac{M}{m}$ and $h'=\\frac{M'}{m'}$.\nThen\n$$\nA \\nabla_v B \\leq \\exp_r\\left(4v(1-v)(K(h)-1) \\right) A\\#_vB,\n$$\nwhere $K(h) \\equiv \\frac{(h+1)^2}{4h}$ is Kantrovich constant.",
+   "plain": "严格正算子用含幺 C 星代数中的正可逆元表示，l、u 分别代表内界 m′、M′。用外界之比的 Kantorovich 常数给出算术均值上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "标量情形已由推论 3.3 覆盖，另核对 A=1、B=4、内界 1 和 2 的情形。尚缺共轭算子谱区间与连续函数演算保序的衔接。"
+  },
+  "A3109.claim_15": {
+   "id": "A3109.claim_15",
+   "form": "A3109",
+   "paper": "1706.03333",
+   "user": "ZXHYCZX",
+   "label": "Corollary 3.15",
+   "original": "Let $0\\leq v \\leq 1$, $-1\\leq r_1 <0$, $0< r_2 \\leq 1$ and let $A$ and $B$ be strictly positive operators satisfying (i) $0<m \\leq A \\leq m' < M' \\leq B \\leq M$ or (ii) $0 < m \\leq B \\leq m' < M' \\leq A \\leq M$ with $h =\\frac{M}{m}$ and $h'=\\frac{M'}{m'}$.\nThen\n$$\n\\exp_{r_1}\\left( \\frac{v(1-v)}{2} \\left(\\frac{h-1}{h}\\right)^2 \\right)A\\#_vB \\leq A\\nabla_v B \\leq \\exp_{r_2}\\left( \\frac{v(1-v)}{2} \\left(h'-1\\right)^2 \\right)A\\#_vB \n$$",
+   "plain": "保持印刷的下界用外比、上界用内比。复数上的一维算子 1 和 4，内界 1 和 2，权重一半、参数负一和一使上界不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ZXHYCZX",
+    "issue": 3109,
+    "at": "2026-12-13T09:57:44Z",
+    "module": "Audit.A3109",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
