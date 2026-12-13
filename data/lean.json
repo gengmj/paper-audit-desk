@@ -22113,7 +22113,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -22246,7 +22246,147 @@
     "harness_signal": "CODEX_THREAD_ID",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 2,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2719": {
+   "id": "A2719",
+   "paper": "math/0411095",
+   "user": "Zinczinc67",
+   "issue": 2719,
+   "at": "2026-12-13T01:20:12Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "original": "$$\\BP (|\\det M_n| \\geq  \\sqrt {n!} \\exp( -29 n^{1/2} \\ln^{1/2} n ) )  = 1-o(1). $$",
+     "why": "主定理之一。需要把随机 Bernoulli 矩阵、行列式事件和 o(1) 用 Mathlib 的测度/概率与渐近记号忠实写出；论文证明依赖 Lemma 2.2 的 Talagrand 凸集中不等式和 Lemma 3.1 的随机子空间估计，Mathlib 没有 Talagrand 不等式或相应随机矩阵模型定理，无法在包内给出内核可查的证明。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "original": "$\\BP (\\det M_n =0) = o(1)$.",
+     "why": "论文明确引用 Komlós [7] 的外部结果，正文未给证明；Mathlib 无该定理，也无法从论文中抽出一个可核对的证明。"
+    },
+    {
+     "label": "Conjecture 1.3",
+     "original": "$$ \\BP (\\det M_n =0) = (1 -o(1)) n^2 2^{1-n}. $$",
+     "why": "这是一条未解决的猜想，论文没有证明也没有反例；不能写成 prove 或 refute，只能跳过。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "original": "$\\BP (\\det M_n =0) \\leq (1-\\eps+o(1))^n$, where $\\eps := .001$.",
+     "why": "论文引用 Kahn–Komlós–Szemerédi [6] 的外部结果，正文未给证明；Mathlib 无对应定理。"
+    },
+    {
+     "label": "Theorem 1.5",
+     "original": "$\\BP (\\det M_n =0) \\leq (1-\\eps+o(1))^n$, where $\\eps := .06191 \\dots$.",
+     "why": "主定理之二。ε 由熵方程 h(ε)+ε/log₂(16/15)=1 的唯一解定义，证明需要 Halász 傅里叶分析、超图覆盖论证与离散余维计数；Mathlib 缺少这些引理，无法忠实形式化并证明一般 n 的渐近上界。"
+    },
+    {
+     "label": "Lemma 2.1",
+     "original": "$\\P (\\dist(X,W)=0)\\le 2^{d-n}$.",
+     "why": "论文引用 Odlyzko [10] 的观察，正文给出的论证用到任意 d 维实子空间可由 d 个坐标决定的线性代数事实；Mathlib 没有把均匀 Bernoulli 向量与任意实子空间概率直接对应的现成引理，且此条是外部结果，跳过。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "original": "$\\E (\\dist(X,W)^2)=n-d$ 且 $\\P(|\\dist(X,W)-\\sqrt{n-d}|\\ge t+2)\\le 4\\exp(-t^2/16)$.",
+     "why": "第二部分依赖 Talagrand 对立方体上凸 1-Lipschitz 函数的集中不等式（论文只引用 [12]），Mathlib 无该不等式；第一部分需正交投影矩阵与二次型期望的完整形式化，缺少可复用引理。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "original": "$\\P(\\dist(X,W)\\le \\frac{1}{4n})=O(1/\\sqrt{\\ln n})$.",
+     "why": "W 由随机 ±1 向量张成，证明用 ℓ-典型性、Erdős Littlewood–Offord 引理和二项式计数；Mathlib 缺少随机子空间与 Littlewood–Offord 的现成结果，无法给出忠实证明。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "original": "$\\P(\\dist(X,W)\\le \\frac{1}{4n})\\le O(1/\\sqrt{l})$ for an $l$-typical $W$.",
+     "why": "ℓ-典型子空间的定义和证明依赖 Erdős 的 Littlewood–Offord 反集中估计与条件概率对剩余坐标的取上确界；Mathlib 无相应引理。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "original": "$\\P(\\sum_{i=1}^k a_i\\epsilon_i\\in I)=O(1/\\sqrt{k})$ for $|a_i|>1$ and intervals of length at most one.",
+     "why": "论文引用 Erdős [3] 的外部 Littlewood–Offord 引理（Sperner 引理证明），Mathlib 无该定理；Remark 7.2 的替代傅里叶论证也需 Esséen 不等式，Mathlib 同样缺失。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "original": "$\\P(X_1,\\dots,X_n\\ \\text{linearly dependent})\\le N^{o(1)}\\P(X_1,\\dots,X_n\\ \\text{span a hyperplane})$.",
+     "why": "论文引用 KKS [6] 的外部结果；证明用 Bayes 条件概率链与 Lemma 2.1，N^{o(1)} 的渐近需要将 n=2^{o(n)} 形式化，Mathlib 无对应定理。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "original": "The number of degenerate non-trivial hyperplanes is at most $N^{o(1)}$.",
+     "why": "需要定义退化/非平凡超平面并对稀疏整数法向量的支集计数；结论中的 N^{o(1)} 是渐近界，Mathlib 无该计数定理，论文证明中的组合枚举也无法直接复用。"
+    },
+    {
+     "label": "Lemma 5.4",
+     "original": "$\\sum_{V\\in\\Omega_d}\\P(X_1,\\dots,X_n\\ \\text{span }V)\\le N^{-\\eps+o(1)}$ for $1\\le d\\le(\\eps-o(1))n$.",
+     "why": "核心覆盖论证：用 X^(1/16) 替换、熵函数计数与独立事件分解；需要超平面离散余维、Halász 引理及条件概率不等式，Mathlib 缺少这些框架。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "original": "$\\P(X\\in V)\\le (\\frac{1}{2}+o(1))\\P(X^{(1/16)}\\in V)$ for non-degenerate non-trivial hyperplanes.",
+     "why": "傅里叶/ Halász 型结果；证明需要把概率写成 ∫₀¹∏((1-μ)+μ cos(2πξv_j))dξ，并用 Mann–Kneser–Macbeath 和集不等式，Mathlib 无相应积分表示和加性组合定理。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "original": "$F(\\xi)\\le G(\\xi)^4$, $F(\\xi)F(\\xi')\\le G(\\xi+\\xi')^2$, and $\\int_0^1 G(\\xi)d\\xi\\le o(1)$.",
+     "why": "前两个是三角不等式，但第三条积分 o(1) 需要 Hölder 不等式与 K≥log log n 时的指数衰减估计；且整条引理依赖 Mann–Kneser–Macbeath 和集不等式，Mathlib 无该定理，不能把引理写成完整忠实命题并证明。"
+    },
+    {
+     "label": "Theorem 8.2",
+     "original": "$\\P(\\det M_n=0)=o(1)$ for i.i.d.-free entries with the $(c,\\rho)$-property.",
+     "why": "论文只给证明梗概；需要一般独立（非同分布）实值随机变量的概率空间、线性相关事件与 (c,ρ)-性质，Mathlib 缺少可直接复用的非同分布随机矩阵反集中框架。"
+    },
+    {
+     "label": "Lemma 8.3",
+     "original": "$\\P(X_j\\in W)\\le (1-\\rho)^{n-k}$ for a $k$-dimensional $W$ and $(c,\\rho)$-property entries.",
+     "why": "推广的 Odlyzko 界；需要把子空间成员事件与每个坐标取值概率 ≤1-ρ 的一般随机变量联系起来，Mathlib 无对应不等式，论文只说证明同 Lemma 2.1。"
+    },
+    {
+     "label": "Lemma 8.4",
+     "original": "$\\P(X_j\\in W_{j-1})=O(1/\\sqrt{\\ln n})$ for $n/2\\le j\\le n$.",
+     "why": "需要 k-universality 与 (c,ρ) 非同分布行向量的概率估计，证明在论文中只给了 j=n 的梗概；Mathlib 缺少相应框架。"
+    },
+    {
+     "label": "Lemma 8.5",
+     "original": "With probability $1-o(1/n)$, $X_1,\\dots,X_n$ is $l$-universal.",
+     "why": "需要 l=ln n/10 的普适性事件及非同分布 Bernoulli 型变量的联合概率估计；o(1/n) 的渐近和该组合事件在 Mathlib 中无现成定义或定理。"
+    },
+    {
+     "label": "Corollary 8.6",
+     "original": "With probability $1-o(1/n)$, any unit vector perpendicular to $H$ has at least $l+1$ coordinates of magnitude at least $1/(Kn)$.",
+     "why": "依赖 Lemma 8.5 的普适性和常数 K 的存在；需要随机超平面法向量的坐标估计，Mathlib 缺少相应概率几何框架。"
+    },
+    {
+     "label": "Lemma 8.7",
+     "original": "$\\P(\\sum_{i=1}^k a_i\\epsilon_i\\in I)=O(1/\\sqrt{k})$ under the $(c,\\rho)$-property.",
+     "why": "推广的 Littlewood–Offord 引理；论文只说可用 Remark 7.2 的 Esséen/傅里叶论证证明，Mathlib 无 Esséen 浓度不等式及相应反集中定理。"
+    },
+    {
+     "label": "Theorem 8.9",
+     "original": "$|\\det M_n|\\ge \\sqrt{n!}\\exp(-n^{1/2+\\epsilon})$ with probability $1-o(1)$ for bounded mean-zero variance-one entries.",
+     "why": "需要 Chernoff 界、Bourgain 引理（Lemma 8.10）与 Talagrand 不等式的非 Bernoulli 版本；Mathlib 缺少这些定理，无法忠实写出一般 n 与任意 ε>0 的结论并证明。"
+    },
+    {
+     "label": "Lemma 8.10",
+     "original": "There are constants $a>0,1>b>0$ with $\\P(\\dist(X,W)\\le a/\\sqrt{n})\\le b^{d-n}$.",
+     "why": "Bourgain 的私人通信结果；证明依赖反集中性质与正交补中单位向量的构造，且 a、b 为存在性常数，Mathlib 无对应引理，无法在包内给出完整证明。"
+    },
+    {
+     "label": "Theorem 8.11",
+     "original": "$|\\det M_n|\\ge n^{(1/2-o(1))n}$ with probability $1-o(1)$ for i.i.d. mean-zero variance-one finite-fourth-moment entries.",
+     "why": "证明用 Bai–Yin [1] 的最小奇异值外部结果（论文引用未证明）替代 Lemma 2.2；Mathlib 无该谱理论定理，无法忠实形式化并证明。"
+    },
+    {
+     "label": "Equation (1) (second moment, unnumbered)",
+     "original": "$\\E((\\det M_n)^2)=n!$.",
+     "why": "正文未编号的 Turán 二阶矩公式；证明需对 n! 个行列式项按协方差配对，Mathlib 无随机行列式二阶矩的现成定理，作为额外条目一并说明。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {

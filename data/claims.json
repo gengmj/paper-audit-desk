@@ -4199,13 +4199,6 @@
   "issue": 2554,
   "version": "v1"
  },
- "math/0411095": {
-  "user": "Zinczinc67",
-  "status": "claimed",
-  "at": "2026-12-12T12:29:31Z",
-  "issue": 2555,
-  "version": "v5"
- },
  "2206.05660": {
   "status": "done",
   "auditors": [
