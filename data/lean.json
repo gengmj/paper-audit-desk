@@ -24149,7 +24149,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -24190,7 +24190,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -24219,7 +24219,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -63684,7 +63684,7 @@
    "label": "Lemma 9.7",
    "original": "E(ν)=1+o(1), for ν of Definition 9.3.",
    "plain": "Definition 9.3 权重在整个素数剩余类环上的归一化平均趋于 1。",
-   "status": "frozen",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -63697,7 +63697,19 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 2551,
+    "at": "2026-12-13T04:00:11Z",
+    "module": "Sub.S2551",
+    "agent": {
+     "model": "unknown",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "open": "论文以 Proposition 9.5 的一变量情形控制窗口内均值，窗口外恒 1。尚缺一变量 Goldston–Yıldırım 二次均值的无条件 Lean 证明；未把它加入假设来冒充证明。",
    "frozen_at": "2026-12-12T11:03:55Z",
    "ai_hunt": {
