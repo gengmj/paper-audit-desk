@@ -34346,6 +34346,123 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3021": {
+   "id": "A3021",
+   "paper": "1308.2361",
+   "user": "lizaixi01",
+   "issue": 3021,
+   "at": "2026-12-13T07:33:49Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 2.5",
+     "why": "陈述涉及顶点算子代数（VOA）V 及其有限阶自同构 g 的酉 g-扭曲 V-模 M 的完全可约性与 L(0) 作用性质；Mathlib v4.36.0 的 Mathlib.Algebra.Vertex 仅含 VertexOperator 与 HVertexOperator 抽象算子定义，缺乏顶点算子代数、g-扭曲 VOA 模及酉 VOA 模的形式化定义。"
+    },
+    {
+     "label": "Proposition 2.6",
+     "why": "陈述关于酉顶点算子代数 (V, phi) 的 phi-不变顶点算子子代数 U 的酉性；Mathlib v4.36.0 缺乏顶点算子代数、Virasoro 元及顶点算子子代数的定义。"
+    },
+    {
+     "label": "Corollary 2.7",
+     "why": "陈述关于酉顶点算子代数 (V, phi) 在有限阶自同构 g 下的不动点子代数（轨形 VOA）V^g 的酉性；Mathlib v4.36.0 缺乏顶点算子代数及轨形不动点子代数的定义。"
+    },
+    {
+     "label": "Corollary 2.8",
+     "why": "陈述关于酉顶点算子代数 (V, phi) 中子代数 U 的换位子（陪集）顶点算子子代数 U^c 的酉性；Mathlib v4.36.0 缺乏顶点算子代数及陪集子代数的定义。"
+    },
+    {
+     "label": "Proposition 2.9",
+     "why": "陈述多个酉顶点算子代数的张量积 V^1 ⊗ ... ⊗ V^p 的酉性；Mathlib v4.36.0 缺乏顶点算子代数及其张量积结构的定义。"
+    },
+    {
+     "label": "Proposition 2.10",
+     "why": "陈述酉 VOA 模张量积 M^1 ⊗ ... ⊗ M^p 作为张量积 VOA 模的酉性；Mathlib v4.36.0 缺乏顶点算子代数及其模与张量积的定义。"
+    },
+    {
+     "label": "Proposition 2.11",
+     "why": "陈述由生成子集 S 生成的顶点算子代数 V 上正定埃尔米特型满足不变性的生成元判别准则；Mathlib v4.36.0 缺乏顶点算子代数、模式算子 u_n 及不变埃尔米特型的定义。"
+    },
+    {
+     "label": "Proposition 2.12",
+     "why": "陈述有限阶自同构 g 下普通 g-扭曲 V-模 M 上埃尔米特型满足不变性的生成元判别准则；Mathlib v4.36.0 缺乏顶点算子代数与普通 g-扭曲 V-模的定义。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "陈述由弱 V-模间交织算子 Y 构造的算子 Y'(., z) 仍为 (V; M, M) 型交织算子；Mathlib v4.36.0 缺乏弱 VOA 模与交织算子（intertwining operator）的定义。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "陈述有理、C_2-余有限、自对偶酉顶点算子代数 V 经单流（simple current）不可约酉模 M 的简单流扩张的酉性；Mathlib v4.36.0 缺乏顶点算子代数、有理性、C_2-余有限性及单流扩张的定义。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "陈述中心荷 c ∈ R 时在泛 Virasoro 顶点算子代数 V(c, 0) 及其单商 L(c, 0) 上诱导的反线性对合；Mathlib v4.36.0 缺乏 Virasoro 李代数及其关联的 Virasoro 顶点算子代数定义。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "陈述 Virasoro 顶点算子代数 (L(c, 0), phi) 为酉 VOA 当且仅当 c >= 1 或 c = c_m (m >= 2)（注：原文陈述亦含 L(c_m, 0) 与 L(c, 0) 混写笔误）；Mathlib v4.36.0 缺乏 Virasoro 顶点算子代数及其酉性的定义。"
+    },
+    {
+     "label": "Theorem 4.4",
+     "why": "陈述不可约 Virasoro 模 L(c, h) 为 L(c, 0) 的酉模当且仅当 c >= 1, h >= 0 或 c = c_m, h = h^m_{r,s}；Mathlib v4.36.0 缺乏 Virasoro 顶点算子代数与最高权模 L(c, h) 的定义。"
+    },
+    {
+     "label": "Lemma 4.6",
+     "why": "陈述实水平 k（注：原文印刷为 k != h^vee 而非 -h^vee）下仿射顶点算子代数 V_g(k) 与单商 L_g(k, 0) 上反线性对合的存在性；Mathlib v4.36.0 缺乏仿射 Kac-Moody 代数及仿射顶点算子代数的定义。"
+    },
+    {
+     "label": "Theorem 4.7",
+     "why": "陈述单仿射顶点算子代数 (L_g(k, 0), phi) 为酉 VOA 当且仅当 k ∈ Z^+（原文印刷条件为 k != h^vee）；Mathlib v4.36.0 缺乏仿射顶点算子代数 L_g(k, 0) 及酉 VOA 的定义。"
+    },
+    {
+     "label": "Theorem 4.8",
+     "why": "陈述正整数水平 k 下仿射最高权模 L_g(k, lambda) 为 L_g(k, 0) 的酉模当且仅当 lambda 为整支配权且 (lambda, theta) <= k；Mathlib v4.36.0 缺乏仿射顶点算子代数及其最高权模的定义。"
+    },
+    {
+     "label": "Proposition 4.9",
+     "why": "陈述秩 1 海森堡顶点算子代数 (M(1, 0), phi) 及其模 M(1, lambda) 的酉性；Mathlib v4.36.0 缺乏仿射海森堡李代数与海森堡顶点算子代数的定义。"
+    },
+    {
+     "label": "Proposition 4.10",
+     "why": "陈述 d 维空间 h 对应的海森堡顶点算子代数 M_h(1, 0) 及其模 M_h(1, lambda) 的酉性；Mathlib v4.36.0 缺乏海森堡顶点算子代数及其模的定义。"
+    },
+    {
+     "label": "Lemma 4.11",
+     "why": "陈述偶正定格对偶空间 V_{L^circ} 上正定埃尔米特型关于算子 e_alpha 与 z^alpha 的伴随恒等式；Mathlib v4.36.0 缺乏格顶点算子代数 V_L 及其扭曲群代数算子 e_alpha, z^alpha 的定义。"
+    },
+    {
+     "label": "Theorem 4.12",
+     "why": "陈述正定偶格 L 对应的格顶点算子代数 (V_L, phi) 及其不可约模 V_{L+lambda_i} 的酉性；Mathlib v4.36.0 缺乏格顶点算子代数 V_L 及格 VOA 模的定义。"
+    },
+    {
+     "label": "Lemma 4.13",
+     "why": "陈述格顶点算子代数 theta-扭曲模 V_L^{T_chi} 上正定埃尔米特型关于算子 e_alpha 的伴随恒等式；Mathlib v4.36.0 缺乏格顶点算子代数及其 theta-扭曲模的定义。"
+    },
+    {
+     "label": "Theorem 4.14",
+     "why": "陈述对任意中心特征 chi，V_L^{T_chi} 为格顶点算子代数 V_L 的酉 theta-扭曲模；Mathlib v4.36.0 缺乏格顶点算子代数及 theta-扭曲模的定义。"
+    },
+    {
+     "label": "Theorem 4.15",
+     "why": "陈述月光顶点算子代数 (V^natural, phi_{V^natural}) 为酉顶点算子代数；Mathlib v4.36.0 缺乏 Leech 格格顶点算子代数及月光顶点算子代数 V^natural 的构造与定义。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "陈述中心荷 c < 1 的酉顶点算子代数 V 中由 Virasoro 元生成的子代数同构于 L(c_m, 0) (m >= 2)；Mathlib v4.36.0 缺乏顶点算子代数、中心荷与 Virasoro 极小模型 VOA 的定义。"
+    },
+    {
+     "label": "Proposition 5.2",
+     "why": "陈述中心荷 c = 1 的 CFT 型单酉顶点算子代数 V 在存在满足条件的 1 维阿贝尔子代数时同构于 M_h(1, 0) 或秩 1 正定偶格 VOA V_L；Mathlib v4.36.0 缺乏 CFT 型顶点算子代数、海森堡 VOA 及格 VOA 的定义。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -160156,6 +160273,34 @@
    "reports": [],
    "result": null,
    "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。"
+  },
+  "A3021.claim_1": {
+   "id": "A3021.claim_1",
+   "form": "A3021",
+   "paper": "1308.2361",
+   "user": "lizaixi01",
+   "label": "Lemma 4.5",
+   "original": "Let $\\mathfrak{g}$ be a finite dimensional simple Lie algebra and $\\mathfrak{h}$ a Cartan subalgebra. Fix a non-degenerate symmetric invariant bilinear form $(,)$ on $\\mathfrak{g}$ so that $(\\theta, \\theta)=2$ where $\\theta$ is the maximal root of $\\mathfrak{g}$. Let $\\omega_0$ be the compact involution of $\\mathfrak{g}$ which is the anti-linear automorphism determined by $\\omega_0(e_i)=-f_i$, $\\omega_0(f_i)=-e_i$, $\\omega_0(h_i)=-h_i$, where $\\{h_i, e_i, f_i\\}$ are the Chevalley generators of $\\mathfrak{g}$. For any $x, y\\in \\mathfrak{g},$ we have $\\overline{(\\omega_0(x), \\omega_0(y))}=(x, y)$.",
+   "plain": "设 g 为有限维复单李代数，h 为其 Cartan 子代数，{h_i, e_i, f_i} 为 g 的一组 Chevalley 生成元（由 LieAlgebra.Basis ι H 给出），B 为 g 上的非退化对称不变双线性型，其诱导到 h^* 上的对偶双线性型满足最高根 theta 处的归一化条件 (theta, theta) = 2。设 omega_0 为 g 的紧对合（满足 omega_0(e_i) = -f_i、omega_0(f_i) = -e_i、omega_0(h_i) = -h_i 的反线性李代数自同构）。则对任意 x, y in g，有 conj(B(omega_0(x), omega_0(y))) = B(x, y)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3021,
+    "at": "2026-12-13T07:33:49Z",
+    "module": "Audit.A3021",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
