@@ -68589,7 +68589,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-12T13:54:16Z"
+   "notified": "2026-12-12T13:54:16Z",
+   "appeal": {
+    "user": "ZJYUESTC",
+    "issue": 2733,
+    "at": "2026-12-13T01:44:45Z",
+    "status": "open"
+   }
   },
   "A2570.claim_2": {
    "id": "A2570.claim_2",
