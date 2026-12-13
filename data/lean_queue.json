@@ -3555,7 +3555,10 @@
    "Lemma 6.1 (Kprops)"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2827.claim_12"
+   ]
   }
  },
  {

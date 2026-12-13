@@ -1391,19 +1391,6 @@
   "user": "ff66ccff",
   "at": "2026-12-10T03:18:55Z"
  },
- "1401.3665": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:17:37Z",
-  "issue": 2639,
-  "version": "v4",
-  "lead_for": [
-   {
-    "label": "Lemma 6.1 (Kprops)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1410.1333": {
   "user": "lizaixi01",
   "status": "claimed",

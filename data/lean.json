@@ -27745,6 +27745,159 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2827": {
+   "id": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "issue": 2827,
+   "at": "2026-12-13T04:55:13Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1.10",
+     "why": "依赖 Definition 1.7 的 $(\\omega, h)$-可扩张性；按印刷版 Definition 1.7，扩张的秩仅限制 $e_E = |H \\setminus H[F]| = h$ 而未限制 $|F|$ 或 $|H[F]|$，取 $|F|=n$、$H[F]=K^r_F$ 并加 $h$ 个新顶点即可造出 $X_E(G)=0 < \\omega n^h$，致使印刷版前提对所有 $n \\ge r, h \\ge 1, \\omega > 0$ 的 $r$-重图均不可满足（空洞成立），直接照印形式化违反 satisfiable 检查，而自行加界又违反 as_printed 规则。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "Freedman 鞅集中不等式：Mathlib v4.36.0 缺少离散时间过滤下的条件方差 $\\mathrm{Var}[A_i \\mid \\mathcal{F}_{i-1}]$ 及 Freedman 停时超鞅指数尾界基础设施；且印刷版未写明 $a, b, v > 0$（导致分母 $2(v+ab)$ 可能为零）及有限步/可积条件。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "依赖 Definition 2.3（过滤下条件期望控制）与 Lemma 2.2 的概率集中不等式；Mathlib v4.36.0 缺少相应离散过滤条件期望支配的 Freedman 推导库，且印刷版遗漏 $c > 0, C > 0, \\mu > 0$ 前提。"
+    },
+    {
+     "label": "Lemma 2.7",
+     "why": "独立随机变量乘积空间上的 $B$-varying（McDiarmid/Azuma）集中不等式；Mathlib v4.36.0 尚未内置多元有界差分函数的 McDiarmid 不等式，且印刷版漏写 $B > 0, a \\ge 0$ 前提。"
+    },
+    {
+     "label": "Lemma 2.9",
+     "why": "对称群 $S_n$ 上对换 Lipschitz 函数的 Maurey 集中不等式；Mathlib v4.36.0 缺少对称群上的鞅耦合与集中不等式库，且印刷版漏写 $n > 0, b > 0$ 前提。"
+    },
+    {
+     "label": "Lemma 2.11",
+     "why": "随机单射乘积空间 $\\Pi(a, a')$ 上的对换 $B$-varying 集中不等式；Mathlib v4.36.0 缺少该组合概率空间的鞅集中理论，且 Definition 2.10 中有印刷变量笔误 $|f(s)-f(s')|$（应为 $\\pi, \\pi'$）并遗漏 $B > 0$。"
+    },
+    {
+     "label": "Theorem 2.13",
+     "why": "Pippenger-Spencer 超图近完美匹配定理（引用外部文献，文中无证明）；其 Rödl nibble 概率分析基础设施在 Mathlib v4.36.0 中完全缺失，且印刷版对度条件 $|A(xy)| < bD$ 未显式限制 $x \\ne y$。"
+    },
+    {
+     "label": "Lemma 2.15",
+     "why": "带留边有界性的量化 Rödl nibble 引理（引用 Grable 等外部文献，文中省略证明）；其多步随机迭代 nibble 概率框架在 Mathlib v4.36.0 中缺失，且印刷版陈述隐去了全局参数 $q, r, Q$ 的量词。"
+    },
+    {
+     "label": "Corollary 2.17",
+     "why": "断言 Theorem 1.10 蕴含 Theorem 1.4；因 Theorem 1.10 所依赖的印刷版 Definition 1.7（$(\\omega, h)$-可扩张性）未限制 $|F|$ 导致前提空洞不可满足（见 Theorem 1.10 跳过原因），忠实按印刷版写会使 Theorem 1.10 退化为真命题，令该推论在形式上等价于直接证明 Theorem 1.4。"
+    },
+    {
+     "label": "Lemma 2.19",
+     "why": "二项随机超图 $L \\sim K^r_n(\\nu)$ 依高概率（w.h.p.）满足 $(n^{-1/9}, s)$-典型性；使用 Section 1.6 的非形式化 w.h.p. 记号（含未显式量化的常数 $c > 0$ 与隐含大阈值 $n > n_0(q)$），且依赖未在 Mathlib v4.36.0 中内置的随机超图 Chernoff/McDiarmid 理论。"
+    },
+    {
+     "label": "Lemma 2.21",
+     "why": "关于二项随机超图 $L \\sim K^r_n(\\nu)$ 的相对有界性高概率引理；包含未形式化量词的 w.h.p. 断言及大 $n$ 隐含约定，并依赖随机超图上的 McDiarmid 集中不等式（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 3.7",
+     "why": "模板边在局部事件原子 $\\mathcal{E}^S$ 下的条件概率估计；依赖 Section 3.1-3.2 的四重耦合随机模板概率空间（激活、$\\pi$、$f$、$T$ 与中止事件）及非形式化定义的局部事件 $\\sigma$-代数 $\\mathcal{F}^S$ 与触及关系，缺乏可直接在 Mathlib v4.36.0 中无歧义表达的精确概率测度构造。"
+    },
+    {
+     "label": "Lemma 3.9",
+     "why": "随机模板底层超图 $G^*$ 的高概率扩张计数下界；依赖 Section 3.1-3.2 的完整随机模板概率空间、局部事件条件概率 Lemma 3.7、非形式化 w.h.p. 记号及隐含全局参数约定（$\\omega, \\rho, z, n_0(q)$），且前置假设依赖印刷版存在空洞缺陷的 Definition 1.7。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "模板外近似分解（nibble）的高概率存在性引理；使用隐含大 $n$ 与未指定衰减常数的 w.h.p. 记号，依赖随机模板 $G^*$ 分布及外部定量 nibble 引理 Lemma 2.15，在 Mathlib v4.36.0 中缺少相应随机超图分解框架。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "留边覆盖（cover）引理：其陈述隐式依赖随机模板 $G^*$ 满足前述所有高概率事件的条件（包括 Lemma 3.9 与全局参数 $c_1, c_2, \\omega, h, Q$）以及随机贪心覆盖过程的鞅分析，缺少自包含确定性陈述及 Mathlib 概率工具。"
+    },
+    {
+     "label": "Lemma 5.10",
+     "why": "完全超图中存在有界生成团族：使用未具体化的渐近阈值 $n > n_0(q)$ 且证明依赖随机稀疏化、高概率集中及 Section 5.1-5.2 的概率构造，Mathlib v4.36.0 缺少配套随机超图生成集理论。"
+    },
+    {
+     "label": "Lemma 5.11",
+     "why": "稀疏 $\\nu$-有界超图 $L$ 支撑的局部有界生成团族：依赖未显式化的阈值 $n_0(q, r), \\nu_0(q, r)$ 并直接作为随机分布引理 Lemma 5.12 的推论给出，缺乏 Mathlib 配套概率组合框架。"
+    },
+    {
+     "label": "Lemma 5.12",
+     "why": "归纳概率分布构造（输出随机团子集 $S$ 满足边际概率界及 w.h.p. 生成性）：包含非形式化 w.h.p. 记号、隐含大 $n$ 与小 $\\nu$ 阈值以及跨越 400 行的多层随机采样归纳证明，Mathlib v4.36.0 缺少相应随机超图概率工具。"
+    },
+    {
+     "label": "Lemma 5.13",
+     "why": "有界整分解主引理：陈述依赖未显式化的阈值 $n > n_0(q)$，且证明综合调用 Lemma 5.11、5.15、5.16、5.17 及二项随机超图典型性 Lemma 2.19 与 2.21，超出当前 Mathlib 随机超图能力。"
+    },
+    {
+     "label": "Lemma 5.15",
+     "why": "高度可整除向量 $J \\in N \\mathbb{Z}^{K^r_n}$ 的有界整分解：陈述使用隐含阈值 $n > n_0(q)$，证明通过随机抽取 $(r+q)$-集对每条边分配随机解码器并用 Lemma 2.4 集中分析，Mathlib v4.36.0 缺少该随机解码概率框架。"
+    },
+    {
+     "label": "Lemma 5.16",
+     "why": "有界整向量平坦化引理：陈述使用隐含阈值 $n > n_0(q)$，证明构造随机团修正并用 Freedman/Azuma 集中不等式（Lemma 2.4/2.7）界定残差，Mathlib v4.36.0 缺少相关概率集中框架。"
+    },
+    {
+     "label": "Lemma 5.17",
+     "why": "将有界整向量压缩至典型子图 $L$ 支撑内的引理：陈述使用隐含阈值 $n > n_0(q)$ 及未写明上界的参数 $c$（仅说 $(c, Q)$-typical），且证明依赖带权随机贪心嵌入与多步概率集中分析。"
+    },
+    {
+     "label": "Lemma 6.1 (iii)",
+     "why": "印刷版公式写作 $a = e_i M_I^{-1} e_I - e_i$，存在明确的矩阵维数不匹配笔误：$e_i \\in \\mathbb{F}_p^{1 \\times q}$ 而 $M_I^{-1} \\in \\mathbb{F}_p^{r \\times r}$（且因 $i \\in [q] \\setminus I$ 必有 $q > r$），两者无法相乘，漏掉了中间的 $q \\times r$ 矩阵因子 $M$（对比 Remark 6.13，正确公式应为 $a = e_i M M_I^{-1} e_I - e_i$）。Lean 强类型系统无法原样键入维数不匹配的矩阵乘积，故第 (iii) 项单列于 skipped，而可忠实形式化的第 (i)-(ii) 项已完整形式化并证明于 claim_12。"
+    },
+    {
+     "label": "Lemma 6.11",
+     "why": "级联边相容二部图引理：其依赖的 Definition 6.10 存在印刷版域笔误（将方程解写作 $w \\in \\mathbb{F}_p^q$ 而非 $w \\in \\mathbb{F}_{p^a}^q$，致使 $a > 1$ 时 $AB^{aI'}_J$ 的邻域并非 $\\mathbb{F}_{p^a}$-仿射空间），且整体依赖随机模板 $G^*_j$ 与级联结构 Definition 6.8 的大量上下文全局记号。"
+    },
+    {
+     "label": "Lemma 6.14",
+     "why": "给定边在级联吸收子中出现次数的计数上界：依赖全局随机模板 $G^*_j$、级联定义 Definition 6.8、$\\Upsilon'$ 固定选取及参数 $r_{a\\phi'}$ 等多层上下文定义，且其证明直接依赖含域笔误的 Definition 6.10 与 Lemma 6.11。"
+    },
+    {
+     "label": "Lemma 6.15",
+     "why": "任意级联团 $Q' \\in \\mathcal{Q}_j$ 存在至少 $\\omega^{p^{q^2}} n^{q(p-1)}$ 个级联：依赖整套随机模板全局高概率条件、Definition 6.8 级联定义、隐含大 $n$ 阈值以及 Lemma 6.17 与 Lemma 6.18 的概率扩张分析。"
+    },
+    {
+     "label": "Lemma 6.17",
+     "why": "彩虹团级联扩张计数的高概率下界：包含非形式化 w.h.p. 记号，依赖 Definition 6.16（带额外非退化约束的级联扩张计数 $X^c_{E(\\phi)}(G^*)$）、随机模板概率空间及 Lemma 6.18 的局部条件概率下界。"
+    },
+    {
+     "label": "Lemma 6.18",
+     "why": "局部事件 $\\mathcal{E}^S$ 条件下 $\\phi(Q) \\in \\mathcal{Q}_j$ 的条件概率下界：直接依赖 Section 3.2 的局部事件原子 $\\mathcal{F}^S$、随机模板耦合空间、中止事件及隐含的 $G$ 的 $(\\omega, h)$-可扩张性（印刷版 Definition 1.7 存在空洞缺陷）。"
+    },
+    {
+     "label": "Lemma 6.22",
+     "why": "消去阶段双团级联扩张计数的高概率下界：包含非形式化 w.h.p. 记号，依赖 Definition 6.20-6.21 的消去扩张构造、随机模板概率空间及 Lemma 6.18 的局部事件条件概率分析。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "why": "带符号分解（signed decomposition）构造引理：依赖全局随机模板 $G^*$ 满足全套高概率性质的隐含前提、全局常数 $c_2, c_4$，其证明综合调用有界整分解 Lemma 5.13 与三个随机贪心算法（Algorithms 7.2, 7.4, 7.6 及 Lemmas 7.3, 7.5, 7.7）。"
+    },
+    {
+     "label": "Lemma 7.3",
+     "why": "分裂阶段（Algorithm 7.2）高概率不中止且输出 $c_3$-有界及线性 $c_3$-有界：涉及随机贪心算法过程（含停时与随机均匀抽样）、非形式化 w.h.p. 记号以及全局模板高概率事件，Mathlib v4.36.0 缺少对应随机算法分析框架。"
+    },
+    {
+     "label": "Lemma 7.5",
+     "why": "单独吸收阶段（Algorithm 7.4）高概率不中止且输出有界性：涉及多步随机贪心算法与停时鞅集中（调用 Lemma 2.4、Lemma 6.17）及非形式化 w.h.p. 记号，无法在 Mathlib v4.36.0 中直接形式化。"
+    },
+    {
+     "label": "Lemma 7.7",
+     "why": "消去阶段（Algorithm 7.6）高概率不中止且输出有界性：涉及随机贪心消去算法、停时条件概率分析（调用 Lemma 2.4、Lemma 6.22）及非形式化 w.h.p. 记号，Mathlib v4.36.0 缺少相关随机过程框架。"
+    },
+    {
+     "label": "Lemma 8.1",
+     "why": "模板挖洞（hole）存在性引理：依赖全局随机模板 $M^*, G^*$ 满足全套高概率事件的隐含前提与全局常数 $c_2$，其证明通过随机贪心级联吸收算法综合调用 Lemma 7.1、6.11、6.14、6.15 与 Freedman 鞅集中 Lemma 2.4。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -124772,6 +124925,441 @@
    "reports": [],
    "result": null,
    "open": "卡在幂级数：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 $\\arctan$ 与 $\\frac{2x}{1+\\sqrt{1+x^2}}$ 的幂级数展开（Mathlib 没有 $\\arctan$ 的级数展开），再配 Leibniz 交错级数定理；这里的 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 我数值验证过确实从 $m=1$ 起正且严格单调下降、趋于 0，所以缺的只是级数与交错级数那套工具，不是命题本身有问题。反例试过：$x$ 在 $(0,1]$ 上取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。"
+  },
+  "A2827.claim_1": {
+   "id": "A2827.claim_1",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Theorem 1.4",
+   "original": "For any $q > r \\ge 1$ there are $c_0, \\alpha > 0$ and $h, n_0 \\in \\mathbb{N}$ such that if $G$ is a $K^r_q$-divisible $(c, h)$-typical $r$-graph on $n > n_0$ vertices, where $d(G) > n^{-\\alpha}$ and $c < c_0 d(G)^{h^2}$, then $G$ has a $K^r_q$-decomposition.",
+   "plain": "对任意满足 $q > r \\ge 1$ 的整数，存在实数 $c_0, \\alpha > 0$ 与自然数 $h, n_0$，使得对任意 $n > n_0$ 顶点上的 $r$-一致超图 $G$，若 $G$ 是 $K^r_q$-可整除且 $(c, h)$-典型的，且密度 $d(G) > n^{-\\alpha}$、$c < c_0 d(G)^{h^2}$，则 $G$ 存在 $K^r_q$-分解（即边集可划分为若干 $K^r_q$ 副本）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "此为本文核心主定理（设计存在性猜想的典型超图推广），完整证明横跨全篇约百页并依赖随机代数模板、Rödl nibble、局部有界整分解以及吸收级联与团交换算法；在有限小参数（如 $r=1$ 与 $G=K^r_n$ 满足整除条件的经典 Steiner 系）上均成立，未发现反例，形式化证明卡在尚未在 Mathlib 中建立的随机模板概率耦合与吸收级联框架。"
+  },
+  "A2827.claim_2": {
+   "id": "A2827.claim_2",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 2.16",
+   "original": "Let $G$ be a $(c, h)$-typical $r$-graph on $[n]$, where $c < h^{-2}$. Suppose $E = (\\phi, F, H)$ is an extension with $|H| \\le h$. Then $X_E(G) = (1 \\pm (e_E + 1)c) d(G)^{e_E} n^{v_E}$.",
+   "plain": "按原文印刷版写：设 $G$ 是 $[n]$ 上的 $(c, h)$-典型 $r$-图且 $c < h^{-2}$，$E=(\\phi, F, H)$ 是满足 $|H| \\le h$ 的扩张（按 Definition 1.7，$H$ 是无孤立顶点的 $r$-图，$F \\subseteq V(H)$，$\\phi: F \\to [n]$ 单射）。则嵌入数 $X_E(G)$ 落在 $[(1-(e_E+1)c)d(G)^{e_E}n^{v_E}, (1+(e_E+1)c)d(G)^{e_E}n^{v_E}]$。原命题印刷版有实质漏设：证明按顺序选取新顶点时忽略了嵌入单射性需避开 $\\phi(F)$ 及先前已选顶点，当 $c$ 接近 $1/n$（无 $c \\gg 1/n$ 下界）时下界失效（例如 $r=2, h=3, c=1/n, G=K^2_n$ 及连通 3 边路 $H$ 搭配 $F$ 为两端点，对所有 $n \\ge 10$ 均有 $(n-2)(n-3) < (1-4/n)n^2$；反例取 $n=10$ 得 $56 < 60$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_3": {
+   "id": "A2827.claim_3",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 2.18",
+   "original": "Let $E = (\\phi, F, H)$ be an extension. Suppose $J \\subseteq K^r_n$ is $c$-bounded. Then $|\\{\\phi^* \\in X_E(K^r_n) : \\phi^*(H \\setminus H[F]) \\cap J \\ne \\emptyset\\}| < c |H \\setminus H[F]| n^{v_E}$.",
+   "plain": "按原文印刷版写：设 $E=(\\phi, F, H)$ 为扩张（按 Definition 1.7 仅要求 $F \\subseteq V(H)$），$J \\subseteq K^r_n$ 为 $c$-有界 $r$-图（按 Definition 2.14，$c > 0$ 且每个 $(r-1)$-子集的邻域大小严格小于 $cn$），则与 $J$ 相交的扩张嵌入个数严格小于 $c|H \\setminus H[F]|n^{v_E}$。印刷版漏掉了 $H \\setminus H[F] \\ne \\emptyset$（或非严格不等号 $\\le$）：取 $F = V(H)$ 时 $H \\setminus H[F] = \\emptyset$，左右两端均为 $0$，严格不等式 $0 < 0$ 不成立；若补上 $H \\setminus H[F] \\ne \\emptyset$ 且 $n \\ge r$ 则结论成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_4": {
+   "id": "A2827.claim_4",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "Let $e \\in Q' = \\phi(Q) \\in K^r_q(G)$ and $y \\in \\mathbb{F}_{p^a}^r$. Suppose $j \\in \\mathcal{T}_e$ and $f_j(\\phi(i)) = (My)_i$ for all $\\phi(i) \\in e$. Then $j \\in \\mathcal{T}_{e'}$ for all $e' \\in Q'$. In particular, $My$ has distinct coordinates.",
+   "plain": "按原文印刷版写：设 $q > r \\ge 1$，素数 $2^{8q} < p < 2^{9q}$，$M \\in \\mathbb{F}_p^{q \\times r}$ 为泛型矩阵（每个方子阵非奇异），$p^{a-2} < n \\le p^{a-1}$，$f_j: [n] \\to \\mathbb{F}_{p^a}$ 单射，$\\phi: [q] \\to [n]$ 单射，$e \\in \\phi(Q)$，$y \\in \\mathbb{F}_{p^a}^r$。若 $\\dim_{\\mathbb{F}_p}(f_j(e)) = r$ 且仅对满足 $\\phi(i) \\in e$ 的 $i$ 有 $f_j(\\phi(i)) = (My)_i$，则对所有 $e' \\in \\phi(Q)$ 均有 $\\dim_{\\mathbb{F}_p}(f_j(e')) = r$ 且 $My$ 各坐标互异。印刷版存在笔误：假设仅限制了 $\\phi(i) \\in e$ 处的 $f_j$ 取值，遗漏了对全部 $i \\in [q]$ 的要求 $f_j(\\phi(i))=(My)_i$（如取 $r=2, q=3, a=2, n=3$ 且 $f_j(\\phi(2))=0$，则含 $\\phi(2)$ 的边维度为 $1 \\ne 2$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_5": {
+   "id": "A2827.claim_5",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 3.4",
+   "original": "$M^*$ is a clique decomposition of $G^*$.",
+   "plain": "按 Definition 3.3 构造的模板 $M^* = \\bigcup_{j \\in [z]} M^*_j$（其中每个 $M^*_j$ 由与 $\\pi$ 和 $j$ 在同一双射 $\\phi$ 下同时相容的激活 $q$-团构成）及其底层 $r$-图 $G^* = \\bigcup M^*$，满足 $M^*$ 是 $G^*$ 的 $K^r_q$-分解（即 $G^*$ 中每条边恰好属于 $M^*$ 中唯一一个 $q$-团）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_6": {
+   "id": "A2827.claim_6",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 4.4",
+   "original": "Suppose $J \\subseteq G^*$ is linearly $\\theta$-bounded. Let $j \\in [z]$, $I \\in Q$ and $A$ be an affine linear subspace of $\\mathbb{F}_{p^a}^I$ with $\\dim A \\ge 1$. Then at most $\\theta |A|$ edges $e \\in J \\cap G^*_j$ have $\\pi_e(e) = I$ and $f_j(e) \\in A$.",
+   "plain": "若 $J \\subseteq G^*$ 线性 $\\theta$-有界（按 Definition 4.2，对任意 $j \\in [z]$、$I \\in \\binom{[q]}{r}$ 及任意 $I$-直线 $L = \\{u + cv : c \\in \\mathbb{F}_{p^a}\\}$（$u, v \\ne 0$），满足 $\\pi_e(e)=I$ 且 $f_j(e) \\in L$ 的边 $e \\in J \\cap G^*_j$ 至多 $\\theta p^a$ 条），则对任意维数 $\\ge 1$ 的 $\\mathbb{F}_{p^a}$-仿射子空间 $A \\subseteq \\mathbb{F}_{p^a}^I$，满足 $\\pi_e(e)=I$ 且 $f_j(e) \\in A$ 的边 $e \\in J \\cap G^*_j$ 至多 $\\theta |A|$ 条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_7": {
+   "id": "A2827.claim_7",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 5.2",
+   "original": "Suppose $n \\ge q + r$ and $J \\in \\mathbb{Z}^{K^r_n}$ is $K^r_q$-divisible. Then there is $\\Phi \\in \\mathbb{Z}^{K^r_q(K^r_n)}$ such that $\\partial \\Phi = J$.",
+   "plain": "Graver-Jurkat-Wilson 整分解定理：对任意 $q > r \\ge 1$ 与 $n \\ge q + r$，若整向量 $J \\in \\mathbb{Z}^{K^r_n}$ 是 $K^r_q$-可整除的（按 Definition 1.9），则存在整权 $q$-团向量 $\\Phi \\in \\mathbb{Z}^{K^r_q(K^r_n)}$ 使得其 $r$-影 $\\partial \\Phi = J$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_8": {
+   "id": "A2827.claim_8",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 5.5",
+   "original": "$\\langle \\mathcal{O}_j \\rangle = \\mathcal{N}_j$.",
+   "plain": "对任意 $j \\ge 1$ 与 $n \\in \\mathbb{N}$，$K^j_n$ 中全体 $j$-八面体向量 $\\mathcal{O}_j$ 的整线性张成 $\\langle \\mathcal{O}_j \\rangle$ 恰好等于全体零和向量（null 向量，即对每个 $(j-1)$-子集 $f$ 满足 $\\sum_{e \\supseteq f} J_e = 0$）构成的集合 $\\mathcal{N}_j$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_9": {
+   "id": "A2827.claim_9",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 5.6",
+   "original": "$\\partial_j (\\phi(O_j) * Y) = \\phi(O_j)$.",
+   "plain": "对任意 $q \\ge j \\ge 1$、$n \\in \\mathbb{N}$、$K^j_n$ 中任意 $j$-八面体 $\\phi(O_j) \\in \\mathcal{O}_j$ 以及任意与 $V(\\phi(O_j))$ 不交的 $(q-j)$-子集 $Y \\subseteq [n] \\setminus V(\\phi(O_j))$（注：原文行 2426 口语解释处误写为 $(q-r)$-set，此处采纳行 2419 正式定义 $|Y|=q-j$），扩张构造 $\\phi(O_j)*Y = \\sum_{e \\in \\phi(O_j)} s(e) Q^{e \\cup Y}$ 的 $j$-影恰好等于 $\\phi(O_j)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_10": {
+   "id": "A2827.claim_10",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 5.9",
+   "original": "$\\langle \\mathcal{O}'_j \\rangle = \\langle \\mathcal{O}_j \\rangle$.",
+   "plain": "对任意 $j \\ge 1$ 与 $n \\in \\mathbb{N}$，在 $[n]$ 上按循环加法定义的全体瘦（thin）$j$-八面体（步长 $\\alpha \\in [2j]^j$）集合 $\\mathcal{O}'_j$ 的整线性张成等于全体 $j$-八面体 $\\mathcal{O}_j$ 的整线性张成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_11": {
+   "id": "A2827.claim_11",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 5.14",
+   "original": "There is $\\Psi^* \\in \\mathbb{Z}^{K^r_q(K^r_{r+q})}$ with $\\partial \\Psi^* = N \\{[r]\\}$ and $|\\Psi^*| < N^2$.",
+   "plain": "对任意 $q > r \\ge 1$，设 $N = ((2q)^q)!$，则存在整权 $q$-团向量 $\\Psi^* \\in \\mathbb{Z}^{K^r_q(K^r_{r+q})}$ 使得 $\\partial \\Psi^* = N \\{[r]\\}$ 且 $\\ell_1$ 范数 $|\\Psi^*| = \\sum |\\Psi^*_{Q'}| < N^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_12": {
+   "id": "A2827.claim_12",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1 (i)-(ii)",
+   "original": "(i) $\\dim(Ker) = q - r$, so $|Ker| = p^{q-r}$, (ii) if $a \\in Ker$ with $a \\ne 0$ then $|\\{i : a_i \\ne 0\\}| > r$.",
+   "plain": "Lemma 6.1 的第 (i) 与第 (ii) 项：对任意 $q > r \\ge 1$、素数 $2^{8q} < p < 2^{9q}$ 与泛型矩阵 $M \\in \\mathbb{F}_p^{q \\times r}$，左核 $Ker = \\{a \\in \\mathbb{F}_p^q : aM = 0\\}$ 满足 $\\dim_{\\mathbb{F}_p}(Ker) = q - r$、$|Ker| = p^{q-r}$，且任意非零 $a \\in Ker$ 至少有 $r + 1$ 个非零坐标。（注：第 (iii) 项印刷版 $a = e_i M_I^{-1} e_I - e_i$ 因漏写因子 $M$ 导致矩阵维数 $1 \\times q$ 与 $r \\times r$ 不匹配无法在 Lean 中原样键入，已单列于 skipped 说明；补齐 $M$ 后的正确公式应为 $a = e_i M M_I^{-1} e_I - e_i$。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_13": {
+   "id": "A2827.claim_13",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 6.3",
+   "original": "Suppose $A^w$ is the absorber of $Q' \\in K^r_q(G^*_j)$. Then each $\\dim(f_j(e^w_a)) = r$.",
+   "plain": "设 $A^w$ 是按 Definition 6.2 给出的 $Q'$ 的吸收子（其中 $w \\in \\mathbb{F}_{p^a}^q$ 满足 $\\dim_{\\mathbb{F}_p}(w) = q$，$f_j(\\phi^w(i, x)) = w_i + x \\cdot w$）。则对任意 $I \\in \\binom{[q]}{r}$ 与 $a \\in Ker^I$，边 $e^w_a$ 在 $f_j$ 下的像在 $\\mathbb{F}_p$ 上张成的子空间维数为 $r$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_14": {
+   "id": "A2827.claim_14",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 6.4",
+   "original": "$\\Psi(\\phi^w)$ and $\\Psi'(\\phi^w)$ are both $K^r_q$-decompositions of $A^{\\phi(Q)}$.",
+   "plain": "对按 Definition 6.2 给出的吸收子 $\\phi^w$（满足条件 (i) $f_j(\\phi^w(i,x)) = w_i + x \\cdot w$ 与条件 (ii) $\\phi^w \\phi^a(Q) \\in M^*_j$，其中 $M^*_j$ 中每个元素均为 $q$-团；注意即便 $r=1$，条件 (ii) 也自动推出 $M$ 各行互异从而 $\\phi^w$ 单射），团族 $\\Psi(\\phi^w) = \\{\\phi^w \\phi^a(Q) : a \\in Ker^r\\}$ 与 $\\Psi'(\\phi^w) = \\{\\phi^w \\phi'^a(Q) : a \\in Ker^r\\}$ 均为吸收子 $A^{\\phi(Q)} = \\phi^w(K^r_q(Ker))$ 的 $K^r_q$-分解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_15": {
+   "id": "A2827.claim_15",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 6.5",
+   "original": "There are $K^r_q$-decompositions $\\Upsilon$ and $\\Upsilon'$ of $\\Omega = K^r_q(p)$ such that (i) $|V(f) \\cap V(f')| \\le r$ for all $f \\in \\Upsilon$ and $f' \\in \\Upsilon'$, (ii) if $f \\in \\Upsilon$ and $\\{f', f''\\} \\subseteq \\Upsilon'$ with $|V(f) \\cap V(f')| = |V(f) \\cap V(f'')| = r$ then $(V(f') \\setminus V(f)) \\cap (V(f'') \\setminus V(f)) = \\emptyset$.",
+   "plain": "对任意 $q > r \\ge 1$ 及素数 $2^{8q} < p < 2^{9q}$，完全 $q$-部 $r$-图 $\\Omega = K^r_q(p)$ 存在两个 $K^r_q$-分解 $\\Upsilon, \\Upsilon'$，使得 (i) 对任意 $f \\in \\Upsilon, f' \\in \\Upsilon'$ 有 $|V(f) \\cap V(f')| \\le r$；(ii) 对任意 $f \\in \\Upsilon$ 及 $\\Upsilon'$ 中任意两个不同团 $f' \\ne f''$（采用原文中 $\\{f', f''\\}$ 表二元子集的组合记法），若 $|V(f) \\cap V(f')| = |V(f) \\cap V(f'')| = r$，则 $(V(f') \\setminus V(f)) \\cap (V(f'') \\setminus V(f)) = \\emptyset$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2827.claim_16": {
+   "id": "A2827.claim_16",
+   "form": "A2827",
+   "paper": "1401.3665",
+   "user": "lizaixi01",
+   "label": "Lemma 6.12",
+   "original": "Let $\\mathbb{F}$ be a field, $A \\in \\mathbb{F}^{a \\times q}$, $B \\in \\mathbb{F}^{b \\times q}$ and $c \\in \\{Bw : w \\in \\mathbb{F}^q\\}$. Then $\\{Aw : Bw = c\\}$ is an affine linear space of dimension $\\operatorname{rank} \\binom{A}{B} - \\operatorname{rank} B$.",
+   "plain": "对任意域 $\\mathbb{F}$、任意自然数 $a, b, q$、矩阵 $A \\in \\mathbb{F}^{a \\times q}$、$B \\in \\mathbb{F}^{b \\times q}$ 以及 $B$ 值域中的向量 $c$，集合 $\\{Aw : Bw = c\\}$ 是 $\\mathbb{F}^a$ 中的仿射线性子空间，且其维数为 $\\operatorname{rank} \\binom{A}{B} - \\operatorname{rank} B$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2827,
+    "at": "2026-12-13T04:55:13Z",
+    "module": "Audit.A2827",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
