@@ -26263,6 +26263,24 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2812": {
+   "id": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "issue": 2812,
+   "at": "2026-12-13T04:39:40Z",
+   "version": "v5",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-hydrogen",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -115163,6 +115181,306 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2812.claim_1": {
+   "id": "A2812.claim_1",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 1",
+   "original": "Let $k$, $p$ and $\\mu$ be integers with $k\\ge 2$, $p\\ge 0$ and $\\mu\\ge 0$. Assume that $\\gcd(a_1,a_2,\\dots,a_k)=1$. We have $s_p^{(\\mu)}(a_1,a_2,\\dots,a_k):=\\sum_{d(n)\\le p}n^\\mu = \\frac{1}{\\mu+1}\\sum_{\\kappa=0}^{\\mu}\\binom{\\mu+1}{\\kappa}B_{\\kappa}a_1^{\\kappa-1}\\sum_{i=0}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^{\\mu+1-\\kappa} + \\frac{B_{\\mu+1}}{\\mu+1}(a_1^{\\mu+1}-1)$, where $B_n$ are Bernoulli numbers, defined in (\\ref{eq:ber}), and $\\{m_0^{(p)},m_1^{(p)},\\dots,m_{a_1-1}^{(p)}\\}$ is the $p$-ap\\'ery set of $A=\\{a_1,a_2,\\dots,a_k\\}$ and $a_1=\\min_{1\\le i\\le k}a_i$.",
+   "plain": "对任意整数 k≥2、p≥0、μ≥0 及满足全为正整数、最大公因数为 1 且 a₁=min aᵢ 的数组 (a₁,…,aₖ)，若 m₀,…,m_{a₁-1} 为 p-Apéry 集（满足 mᵢ≡i (mod a₁)、d(mᵢ)>p 且 mᵢ-a₁∉S_p），则所有表示数 d(n)≤p 的非负整数 n 的 μ 次幂之和（约定 0⁰=1）等于 (1/(μ+1))∑_{κ=0}^μ C(μ+1,κ) B_κ a₁^{κ-1} ∑_{i=0}^{a₁-1} mᵢ^{μ+1-κ} + (B_{μ+1}/(μ+1))(a₁^{μ+1}-1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_2": {
+   "id": "A2812.claim_2",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 1",
+   "original": "Let $k$, $p$ and $\\mu$ be integers with $k\\ge 2$ and $p\\ge 0$. Assume that $\\gcd(a_1,a_2,\\dots,a_k)=1$. We have $g_p(a_1,a_2,\\dots,a_k)=\\max_{0\\le i\\le a_1-1}m_i^{(p)}-a_1$, $n_p(a_1,a_2,\\dots,a_k)=\\frac{1}{a_1}\\sum_{i=0}^{a_1-1}m_i^{(p)}-\\frac{a_1-1}{2}$, $s_p(a_1,a_2,\\dots,a_k)=\\frac{1}{2 a_1}\\sum_{i=0}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^2-\\frac{1}{2}\\sum_{i=0}^{a_1-1}m_i^{(p)}+\\frac{a_1^2-1}{12}$.",
+   "plain": "对任意 k≥2、p≥0 及正整数 a₁,…,aₖ（gcd=1 且 a₁=min aᵢ），设 m₀,…,m_{a₁-1} 为 p-Apéry 集，则 (4) (max mᵢ) - a₁ 是集合 {n∈ℕ₀ | d(n)≤p} 的最大元素（忠实按第 1 节定义 g_p=max_{n∈ℕ₀\\S_p} n；当 a₁=1 且 p=0 时 ℕ₀\\S₀ 为空集，该最大元素不存在，而公式右端为 -1），(5) n_p = (1/a₁)∑mᵢ - (a₁-1)/2，(6) s_p = (1/(2a₁))∑mᵢ² - (1/2)∑mᵢ + (a₁²-1)/12。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_3": {
+   "id": "A2812.claim_3",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 2",
+   "original": "For a non-negative integer $p$, we have $g_p(a,b)=(p+1)a b-a-b$, $n_p(a,b)=\\frac{1}{2}\\bigl((2 p+1)a b-a-b+1\\bigr)$, $s_p(a,b)=\\frac{1}{12}\\bigl(2(3 p^2+3 p+1)a^2 b^2-3(2 p+1)a b(a+b)+a^2+b^2+3 a b-1\\bigr)$.",
+   "plain": "沿用全文两元正整数互素约定（0<a, 0<b, gcd(a,b)=1），对任意 p≥0，(p+1)ab-a-b 是 {n∈ℕ₀ | d(n;a,b)≤p} 的最大元素（按第 1 节 g_p 定义；当 p=0 且 a=1 或 b=1 时该集合为空集，公式给出 -1），且 n_p(a,b)=((2p+1)ab-a-b+1)/2，s_p(a,b)=(2(3p²+3p+1)a²b²-3(2p+1)ab(a+b)+a²+b²+3ab-1)/12。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_4": {
+   "id": "A2812.claim_4",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 2",
+   "original": "Assume that $\\lambda^{a_1}\\ne 1$. Then, for a non-negative integer $\\mu$, $s^{(\\mu)}_{\\lambda,p}(a_1,\\dots,a_k) = \\sum_{n=0}^\\mu\\frac{(-a_1)^n}{(\\lambda^{a_1}-1)^{n+1}}\\binom{\\mu}{n}\\sum_{j=0}^n\\eul{n}{n-j}\\lambda^{j a_1}\\sum_{i=0}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^{\\mu-n}\\lambda^{m_i^{(p)}} + \\frac{(-1)^{\\mu+1}}{(\\lambda-1)^{\\mu+1}}\\sum_{j=0}^\\mu\\eul{\\mu}{\\mu-j}\\lambda^j$.",
+   "plain": "沿用第 1、2 节全局约定（k≥2，a₁,…,aₖ 为正整数，gcd=1，a₁=min aᵢ，p≥0），对任意复数 λ 满足 λ^{a₁}≠1 及任意非负整数 μ（0⁰=1，欧拉数 ⟨n,m⟩ 按正文显式公式定义且 ⟨0,0⟩=1），加权幂和 ∑_{d(n)≤p} λ^n n^μ 等于定理所给含欧拉数与 p-Apéry 集的公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_5": {
+   "id": "A2812.claim_5",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 3",
+   "original": "If $\\lambda^{a_1}\\ne1$, then $s_{\\lambda,p}(a_1,a_2,\\dots,a_k):=s_{\\lambda,p}^{(1)}(a_1,a_2,\\dots,a_k) = \\frac{1}{\\lambda^{a_1}-1}\\sum_{i=0}^{a_1-1}m_i^{(p)}\\lambda^{m_i^{(p)}}-\\frac{a_1\\lambda^{a_1}}{(\\lambda^{a_1}-1)^2}\\sum_{i=0}^{a_1-1}\\lambda^{m_i^{(p)}}+\\frac{\\lambda}{(\\lambda-1)^2}$.",
+   "plain": "沿用第 1、2 节全局约定，若 λ^{a₁}≠1，则 μ=1 的加权和 s_{λ,p}(a₁,…,aₖ) = (1/(λ^{a₁}-1))∑_{i=0}^{a₁-1} mᵢ λ^{mᵢ} - (a₁ λ^{a₁}/(λ^{a₁}-1)²)∑_{i=0}^{a₁-1} λ^{mᵢ} + λ/(λ-1)²。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_6": {
+   "id": "A2812.claim_6",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 3",
+   "original": "Assume that $\\lambda^a\\ne 1$ and $\\lambda^b\\ne 1$. For $p\\ge 0$, we have $s_{\\lambda,p}(a,b):=\\sum_{d(n;a,b)\\le p}\\lambda^{n}n = \\frac{\\lambda}{(\\lambda-1)^2}+\\frac{a b\\lambda^{p a b}\\bigl((p+1)\\lambda^{a b}-p\\bigr)}{(\\lambda^a-1)(\\lambda^b-1)}-\\frac{\\lambda^{p a b}(\\lambda^{a b}-1)\\bigl((a+b)\\lambda^{a+b}-a\\lambda^a-b\\lambda^b\\bigr)}{(\\lambda^a-1)^2(\\lambda^b-1)^2}$.",
+   "plain": "对正整数 a,b（gcd(a,b)=1）、非负整数 p 及复数 λ 满足 λ^a≠1 且 λ^b≠1（由正整数与互素条件自动蕴含 λ≠1），s_{λ,p}(a,b) 等于推论 3 所给有理分式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_7": {
+   "id": "A2812.claim_7",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 4",
+   "original": "If $\\lambda\\ne 0,1$ and $\\lambda^{a_1}=1$, then for $p\\ge 0$, $s_{\\lambda,p}(a_1,a_2,\\dots,a_k)=\\frac{1}{2 a_1}\\sum_{i=0}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^2\\lambda^i-\\frac{1}{2}\\sum_{i=0}^{a_1-1}m_i^{(p)}\\lambda^i+\\frac{\\lambda}{(\\lambda-1)^2}$.",
+   "plain": "沿用第 1、2 节全局约定，若 λ≠0, 1 且 λ^{a₁}=1，则对任意 p≥0，s_{λ,p}(a₁,…,aₖ) = (1/(2a₁))∑_{i=0}^{a₁-1} mᵢ² λ^i - (1/2)∑_{i=0}^{a₁-1} mᵢ λ^i + λ/(λ-1)²。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_8": {
+   "id": "A2812.claim_8",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 4",
+   "original": "When $a_1$ is odd, we have $s_{-1,p}(a_1,a_2,\\dots,a_k)=-\\frac{1}{2}\\sum_{i=0}^{a_1-1}(-1)^{m_i^{(p)}}m_i^{(p)}+\\frac{a_1}{4}\\sum_{i=0}^{a_1-1}(-1)^{m_i^{(p)}}-\\frac{1}{4}$.",
+   "plain": "沿用第 1、2 节全局约定，当 a₁ 为奇数时，对任意 p≥0，s_{-1,p}(a₁,…,aₖ) = -(1/2)∑_{i=0}^{a₁-1} (-1)^{mᵢ} mᵢ + (a₁/4)∑_{i=0}^{a₁-1} (-1)^{mᵢ} - 1/4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_9": {
+   "id": "A2812.claim_9",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Examples subsection: mu=6 specialization display of Theorem th-mp",
+   "original": "When $\\mu=6$ in Theorem \\ref{th-mp}, we have $s_p^{(6)}(a_1,\\dots,a_k) = \\frac{1}{7 a_1}\\sum_{i=1}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^7-\\frac{1}{2}\\sum_{i=1}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^6+\\frac{a_1}{2}\\sum_{i=1}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^5-\\frac{a_1^3}{6}\\sum_{i=1}^{a_1-1}\\bigl(m_i^{(p)}\\bigr)^3 + \\frac{a_1^5}{42}\\sum_{i=1}^{a_1-1}m_i^{(p)}$.",
+   "plain": "沿用第 1、2 节全局约定，例题小节中关于 μ=6 时 Theorem 1 特化的印刷公式将求和下界误写为 i=1（漏掉 i=0 的 m₀^{(p)} 项，该项仅在 p=0 时为 0）。当 p≥1 时（如 (2,3), p=1 或 (5,7,11), p=4）公式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2812.claim_10": {
+   "id": "A2812.claim_10",
+   "form": "A2812",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Eq.(1b1) and zeta_5 example values s_{zeta_5,p}(7,5), p=0..5",
+   "original": "If $\\lambda\\ne 1$ and $\\lambda^b=1$, we have $s_{\\lambda,p}(a,b) = \\frac{a b\\bigl((2 p+1)a-1\\bigr)}{2(\\lambda^{a}-1)}-\\frac{a^2\\lambda^{a}}{(\\lambda^{a}-1)^2}+\\frac{\\lambda}{(\\lambda-1)^2}$. For example, for the primitive $5$th root of unity $\\zeta_5$, from (\\ref{eq:1b1}) we have $s_{\\zeta_5,0}(7,5)=34\\zeta_5+2\\zeta_5^2+65\\zeta_5^3+13\\zeta_5^4$, $s_{\\zeta_5,1}(7,5)=286\\zeta_5+156\\zeta_5^2+366\\zeta_5^3+216\\zeta_5^4+105$, $s_{\\zeta_5,2}(7,5)=784\\zeta_5+555\\zeta_5^2+912\\zeta_5^3+664\\zeta_5^4+455$, $s_{\\zeta_5,3}(7,5)=1525\\zeta_5+1199\\zeta_5^2+1703\\zeta_5^3+1357\\zeta_5^4+1050$, $s_{\\zeta_5,4}(7,5)=2512\\zeta_5+2088\\zeta_5^2+2739\\zeta_5^3+2295\\zeta_5^4+1890$, $s_{\\zeta_5,5}(7,5)=3744\\zeta_5+3222\\zeta_5^2+4020\\zeta_5^3+3478\\zeta_5^4+2975$.",
+   "plain": "包含两部分断言：(1) 式 (12) (\\label{eq:1b1})：对正整数 a,b（gcd(a,b)=1）及复数 λ≠1 满足 λ^b=1，有所给封闭式；(2) 对本原 5 次单位根 ζ₅，s_{ζ₅,p}(7,5) 在 p=0..5 时的 6 个具体展开式。其中 p=2 一式印刷为 784ζ₅+…（正确值应为 783ζ₅+…），故整条合取断言不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2812,
+    "at": "2026-12-13T04:39:40Z",
+    "module": "Audit.A2812",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-hydrogen",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }

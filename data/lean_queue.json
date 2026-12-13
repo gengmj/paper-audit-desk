@@ -5432,7 +5432,8 @@
   "lean": {
    "status": "in_progress",
    "names": [
-    "A2787.claim_10"
+    "A2787.claim_10",
+    "A2812.claim_10"
    ]
   }
  },
@@ -5453,7 +5454,10 @@
    "Examples subsection: mu=6 specialization display of Theorem th-mp"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2812.claim_9"
+   ]
   }
  },
  {

@@ -4520,13 +4520,7 @@
    "zhangsan706"
   ],
   "user": "zhangsan706",
-  "at": "2026-12-09T14:31:42Z",
-  "leads": [
-   {
-    "label": "Examples subsection: mu=6 specialization display of Theorem th-mp",
-    "severity": "笔误"
-   }
-  ]
+  "at": "2026-12-09T14:31:42Z"
  },
  "1011.3699": {
   "status": "done",
