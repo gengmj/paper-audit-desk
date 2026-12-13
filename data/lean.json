@@ -21528,16 +21528,6 @@
    "skipped": [],
    "second_of": "A2678.claim_30"
   },
-  "A2678s11": {
-   "id": "A2678s11",
-   "paper": "1306.3969",
-   "user": "desk-ai",
-   "issue": 2678,
-   "at": "2026-12-12T21:52:13Z",
-   "version": "v4",
-   "skipped": [],
-   "second_of": "A2678.claim_11"
-  },
   "A2678s7": {
    "id": "A2678s7",
    "paper": "1306.3969",
@@ -39673,6 +39663,544 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3077": {
+   "id": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "issue": 3077,
+   "at": "2026-12-13T09:04:06Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 2.2",
+     "why": "φ_k 的平均阶渐近式：$\\sum_{n\\le x}\\varphi_k(n)=\\frac{C_k}{k+1}x^{k+1}+O(x^k(\\log x)^{k+1})$，$C_k=\\prod_p(1+\\frac{1}{p^{k+1}}((1-\\frac1p)((p-1)^k-(-1)^k)-p^k))$。陈述级障碍：(a) $C_k$ 是无穷素数乘积，原文既没有证明它收敛、也没有把它定义成部分乘积的极限，只是当成一个绝对常数并给出数值；Mathlib 的 tprod 对不可乘族返回 0（junk 值），任何忠实写法要么额外加「该乘积收敛」这一原文没有的假设，要么写成 junk 值命题，都不等于印刷版；(b) 证明还依赖 Piltz 除数估计 $\\sum_{d\\le x}\\tau_{k+1}(d)/d\\ll(\\log x)^{k+1}$ 与 $\\sum_{d>x}\\tau_{k+1}(d)/d^2\\ll(\\log x)^k/x$（原文引 [Tot2002] Lemma 3），Mathlib 没有 τ_{k+1} 及这两条估计。弱化成有限和或去掉 O 项都属于改变原意。"
+    },
+    {
+     "label": "Corollary 2.3",
+     "why": "k=2 的特例：$\\sum_{n\\le x}X(n)=\\frac{C_2}{3}x^3+O(x^2(\\log x)^3)$，$C_2=\\prod_p(1-\\frac{3}{p^2}+\\frac{2}{p^3})\\approx0.286747$。陈述级障碍：印刷版里的 $\\approx0.286747$ 是数值近似、不是命题，忠实写必须给出原文没有的误差界（例如 $|C_2-0.286747|<10^{-6}$）；而 $C_2$ 同样是无穷素数乘积（原文未证收敛、未定义成极限，Mathlib 的 tprod 对不可乘族是 junk 0）。此外它整体依赖定理 2.2 的 Piltz 估计。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "外部结果：原文没有证明它，作者原话是「Lemma 3.1 is known in the literature, usually proved by the inclusion-exclusion principle. See, e.g., [Apo1976, Th. 5.32]」。内容是 #{a≤n : (a,n)=1, a≡r (mod d)} = φ(n)/φ(d)（(r,d)=1 时）或 0，等价于「模 n 的单位群到模 d 的单位群的纤维大小为 φ(n)/φ(d)」这条计数结论；Mathlib 只有 ZMod.unitsMap 的满射性，没有纤维大小结论，也没有非互素模数的同余计数。按「本文未证明的转引结果」处理。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "外部结果：原文标明引自作者前作 [Tot2019, Lemma 2.1]，本文未给证明。它要求把两个同余 a≡r (mod d)、a≡s (mod e) 在 (d,e)|(r−s) 时合并为模 lcm(d,e) 的单个同余，并给出计数 φ(n)(d,e)/φ(de)；Mathlib 没有非互素模数的 CRT 计数结论，也没有恒等式 φ(lcm(d,e))·(d,e)=φ(de) 的现成形式。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "（$\\varphi_k(n,m)$ 的递推，原文 \\label{Lemma_recursion_varphi}）陈述本身可写，但证明唯一的输入是 Lemma 3.1：把 k 元组按最后一个坐标拆开后，内层 $\\sum_{a_k}$ 的计数正是 Lemma 3.1 的结论 #{a≤n : (a,n)=1, a≡−a_1−⋯−a_{k−1} (mod d)} = φ(n)/φ(d)（或 0）。而 Lemma 3.1 在本文里没有证明（作者只引 [Apo1976, Th. 5.32]），Mathlib 也没有「模 n 单位群到模 d 单位群的纤维大小 = φ(n)/φ(d)」这条对象（只有 ZMod.unitsMap 的满射性）。缺这个计数对象，这条递推在 Lean 里推不出来。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "（$N_k(n,d,\\delta)$ 的递推）陈述可写，但证明唯一的输入是 Lemma 3.2（引自作者前作 [Tot2019, Lemma 2.1]，本文未证明）：用 (d,δ)=1 把 $a_k$ 的两个同余合并成一个模 lcm(d,δ) 的同余，并给出计数 φ(n)/(φ(d)φ(δ))。Mathlib 没有非互素模数的 CRT 计数，也没有 φ(lcm(d,δ))·(d,δ)=φ(dδ) 这条恒等式的现成形式，缺这两个对象，这条递推在 Lean 里推不出来。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "（$N_k$ 的闭式求值）陈述可写，但证明对 k 归纳、用 Lemma 4.1 的递推与 $\\prod_{p\\mid d}(1-\\frac{\\mu(p)}{\\varphi(p)}(\\cdots))$ 形式的乘积恒等式，因此依赖 Lemma 4.1 → Lemma 3.2（外部转引 [Tot2019]）；Mathlib 缺 Lemma 3.2 那条非互素 CRT 计数，这条闭式同样推不出来。另外 Theorem 2.4 本身已由 claim_4 用不经过 $N_k$ 的独立路线证完。"
+    },
+    {
+     "label": "Quoted identities (1) and (2)",
+     "why": "第 1 节的两个编号恒等式：(1) Nageswara Rao 关于 $J_k$ 的 Menon 型恒等式（原文说 obtained by Nageswara Rao, [Nag1972]），(2) Sita Ramaiah 恒等式（原文说 was deduced by Sita Ramaiah, [Sit1978, Cor. 10.4]）。两者都是本文转引的外部结果、本文未给证明，故不作为本文结论形式化。(3) 式是 $\\varphi_k$ 的定义，已编码进 claim_1 的 phiK。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
+  },
+  "A3079": {
+   "id": "A3079",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "issue": 3079,
+   "at": "2026-12-13T09:04:51Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 3.2",
+     "why": "Delsarte 经典等价定理（度量结合方案 ⇔ P-多项式结合方案 ⇔ 距离正则图的距离矩阵方案）涉及结合方案的特征矩阵 P 及正交多项式序列理论，Mathlib v4.36.0 缺少结合方案特征矩阵与 P-多项式理论。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "该引理断言结合方案中存在完美态转移的图特征值必为整数，其证明直接引用 Godsil (2011) Corollary 3.3 关于周期图的分圆域/代数整数比例条件，Mathlib v4.36.0 缺少周期图与分圆谱特征理论。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "结合方案中图存在完美态转移的充要条件定理（以 2-进赋值 ord_2 刻画）依赖玻色-梅斯纳代数的极小幂等元基 {E_0, ..., E_d}、Perron-Frobenius 定理（0 ∈ I^+）及 Lemma 4.2 的特征值整性定理，Mathlib v4.36.0 缺少结合方案极小幂等元谱分解与 Perron-Frobenius 理论。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "引用 Brouwer-Haemers Proposition 11.6.2，断言纤维大小为 2 的对跖距离正则图满足 A_d E_j = (-1)^j E_j，其证明依赖距离正则图的三项递推正交多项式与 Sturm 交错理论，Mathlib v4.36.0 缺少相关理论。"
+    },
+    {
+     "label": "Corollary 4.5",
+     "why": "距离正则图完美态转移的 2-进赋值充要条件推论，直接依赖 Theorem 4.3 与 Lemma 4.4 的极小幂等元分解和特征值排序性质，Mathlib v4.36.0 缺少相关结合方案谱理论。"
+    },
+    {
+     "label": "Corollary 5.1",
+     "why": "直径为 2 的距离正则图（强正则图）存在完美态转移当且仅当其为偶数个 K_2 并的补图，其必要性依赖 Corollary 4.5 与强正则图对跖性分类，Mathlib v4.36.0 缺少强正则图参数与谱分类理论。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "引用 Godsil-Hensel (1992) Theorem 3.6，断言固定 r 与 δ ∉ {-2, 0, 2} 时 K_n 的距离正则 r-重覆盖仅有有限组可行参数，其证明依赖 Krein 条件与特征值重数整性理论，Mathlib v4.36.0 缺少相关定义与定理。"
+    },
+    {
+     "label": "Theorem 5.3",
+     "why": "断言 δ = 0 的 K_n 距离正则覆盖不存在完美态转移，其证明依赖 Godsil-Hensel 关于覆盖图特征值集合 (5.1) 的显式公式与 Corollary 4.5，Mathlib v4.36.0 缺少距离正则覆盖图的谱公式库。"
+    },
+    {
+     "label": "Theorem 5.5",
+     "why": "断言 δ = -2 的 (n, 2, c) 距离正则覆盖与常对角对称 Hadamard 矩阵之间的一一对应，依赖 Godsil-Hensel (1992) Lemma 8.2（且正文第 361 行 Hadamard 矩阵定义将 HH^T = nI_n 误印为 HH^T = I_n），Mathlib v4.36.0 缺少 Hadamard 矩阵与二图（two-graph）/覆盖图等价理论。"
+    },
+    {
+     "label": "Theorem 5.6",
+     "why": "分类 δ = ±2 的 K_n 距离正则 2-重覆盖的完美态转移及其时间，依赖 Godsil-Hensel 特征值重数整性引理（n 必为偶平方数）、式 (5.1) 谱公式及 Corollary 4.5，Mathlib v4.36.0 缺少相关覆盖图谱理论。"
+    },
+    {
+     "label": "Theorem 5.7",
+     "why": "分类 δ ∉ {0, -2, 2} 的成对 (n, 2, c) 与 (n, 2, n-2-c) 距离正则覆盖的完美态转移，依赖 Godsil-Hensel 特征值重数差公式 m_ρ - m_σ = nδ/√Δ 与 Corollary 4.5，Mathlib v4.36.0 缺少覆盖图谱与重数理论。"
+    },
+    {
+     "label": "Corollary 5.8",
+     "why": "列举 8 类直径大于 3 且存在完美态转移的距离正则图（Hamming 立方体、半立方体、Hadamard 图、Meixner 图及四类二元 Golay 码陪集图），Mathlib v4.36.0 缺少二元 Golay 码、Meixner 图、Hadamard 图等具体图族定义及其谱公式。"
+    },
+    {
+     "label": "Corollary 5.9",
+     "why": "断言 Johnson 图 J(2n, n) (n > 1) 与 2n+1 点上的双奇图（Doubled Odd graphs）均不存在完美态转移，依赖这两类图的谱公式与 Corollary 4.5，Mathlib v4.36.0 缺少 Johnson 图与双奇图的定义及其特征值理论。"
+    },
+    {
+     "label": "Corollary 5.10",
+     "why": "断言 6 个直径大于 3 的偶发对跖距离正则图（Wells 图、双 Hoffman-Singleton 图、双 Gewirtz 图、双 77-图、双 Higman-Sims 图与十二面体图）均无完美态转移，Mathlib v4.36.0 缺少 Brouwer-Cohen-Neumaier 第 14 章这些偶发图的定义与谱数据。"
+    },
+    {
+     "label": "Theorem 6.1",
+     "why": "刻画距离正则图 X 的二部双图 X × K_2 存在完美态转移的 2-进赋值充要条件，依赖结合方案张量积的极小幂等元分解 (I_n ⊗ A(K_2)) E_{±θ_i} = ±E_{±θ_i} 与 Theorem 4.3，Mathlib v4.36.0 缺少结合方案张量积与极小幂等元理论。"
+    },
+    {
+     "label": "Corollary 6.2",
+     "why": "列举广义四边形 GQ(s, t) 点图及其补图、正交阵列图 OA(n, m) 及其补图的二部双图的完美态转移，Mathlib v4.36.0 缺少有限几何中广义四边形与正交阵列图的定义与谱理论。"
+    },
+    {
+     "label": "Corollary 6.3",
+     "why": "列举 11 类具有经典参数的距离正则图（Grassmann 图、Hamming 图、Doob 图、酉/抛物/辛/半对偶极图、Lie 型例外图、仿射 E_6 图、交错型图、Hermite 型图）的二部双图的完美态转移，Mathlib v4.36.0 缺少有限典型群极空间、Lie 型图与经典参数谱公式。"
+    },
+    {
+     "label": "Corollary 6.4",
+     "why": "列举 6 类偶发结合方案（Penttila-Williford 4-类方案、对称设计链接系统的扩展 Q-二部双方案、E_8 根系与 Leech 格紧球面 7-设计、一般紧球面 7-设计与 ℝ^{24} 紧球面 11-设计）中的完美态转移，Mathlib v4.36.0 缺少球面设计、Q-多项式结合方案、E_8 根系与 Leech 格组合方案的定义。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "why": "以结合方案的第一、第二特征矩阵 P, Q 与极小幂等元 E_ℓ 显式表达距离正则图混合矩阵 M(t) = U(t) ∘ Ū(t) 的特征值公式，Mathlib v4.36.0 缺少结合方案对偶特征矩阵 P, Q 与极小幂等元基的理论。"
+    },
+    {
+     "label": "Theorem 7.3",
+     "why": "以 P, Q 矩阵显式等式 (-1)^ℓ = ... 刻画距离正则图完美态转移的充要条件，直接依赖 Lemma 7.1 的 P, Q 特征矩阵框架与 Lemma 4.4（A_d E_ℓ = (-1)^ℓ E_ℓ），Mathlib v4.36.0 缺少结合方案 P, Q 矩阵与极小幂等元理论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A2573s22": {
+   "id": "A2573s22",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_22"
+  },
+  "A2568s11": {
+   "id": "A2568s11",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_11"
+  },
+  "A2568s7": {
+   "id": "A2568s7",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_7"
+  },
+  "A2568s21": {
+   "id": "A2568s21",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_21"
+  },
+  "A2567s3": {
+   "id": "A2567s3",
+   "paper": "2204.07325",
+   "user": "desk-ai",
+   "issue": 2567,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2567.claim_3"
+  },
+  "A2565s5": {
+   "id": "A2565s5",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_5"
+  },
+  "A2565s10": {
+   "id": "A2565s10",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_10"
+  },
+  "A2565s17": {
+   "id": "A2565s17",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_17"
+  },
+  "A2546s11": {
+   "id": "A2546s11",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "issue": 2546,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2546.claim_11"
+  },
+  "A2541s20": {
+   "id": "A2541s20",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2541,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2541.claim_20"
+  },
+  "A2540s5": {
+   "id": "A2540s5",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "issue": 2540,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v6",
+   "skipped": [],
+   "second_of": "A2540.claim_5"
+  },
+  "A2570s1": {
+   "id": "A2570s1",
+   "paper": "math/9811036",
+   "user": "desk-ai",
+   "issue": 2570,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2570.claim_1"
+  },
+  "A2568s13": {
+   "id": "A2568s13",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_13"
+  },
+  "A2568s16": {
+   "id": "A2568s16",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_16"
+  },
+  "A2568s23": {
+   "id": "A2568s23",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_23"
+  },
+  "A2567s7": {
+   "id": "A2567s7",
+   "paper": "2204.07325",
+   "user": "desk-ai",
+   "issue": 2567,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2567.claim_7"
+  },
+  "A2565s6": {
+   "id": "A2565s6",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_6"
+  },
+  "A2565s11": {
+   "id": "A2565s11",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_11"
+  },
+  "A2565s19": {
+   "id": "A2565s19",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_19"
+  },
+  "A2546s6": {
+   "id": "A2546s6",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "issue": 2546,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2546.claim_6"
+  },
+  "A2546s12": {
+   "id": "A2546s12",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "issue": 2546,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2546.claim_12"
+  },
+  "A2541s17": {
+   "id": "A2541s17",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2541,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2541.claim_17"
+  },
+  "A2541s22": {
+   "id": "A2541s22",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2541,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2541.claim_22"
+  },
+  "A2540s6": {
+   "id": "A2540s6",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "issue": 2540,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v6",
+   "skipped": [],
+   "second_of": "A2540.claim_6"
+  },
+  "A2573s19": {
+   "id": "A2573s19",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_19"
+  },
+  "A2570s2": {
+   "id": "A2570s2",
+   "paper": "math/9811036",
+   "user": "desk-ai",
+   "issue": 2570,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2570.claim_2"
+  },
+  "A2568s14": {
+   "id": "A2568s14",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_14"
+  },
+  "A2568s17": {
+   "id": "A2568s17",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_17"
+  },
+  "A2568s4": {
+   "id": "A2568s4",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_4"
+  },
+  "A2568s34": {
+   "id": "A2568s34",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2568,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2568.claim_34"
+  },
+  "A2567s8": {
+   "id": "A2567s8",
+   "paper": "2204.07325",
+   "user": "desk-ai",
+   "issue": 2567,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2567.claim_8"
+  },
+  "A2565s7": {
+   "id": "A2565s7",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_7"
+  },
+  "A2565s12": {
+   "id": "A2565s12",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_12"
+  },
+  "A2565s20": {
+   "id": "A2565s20",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2565,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2565.claim_20"
+  },
+  "A2540s13": {
+   "id": "A2540s13",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "issue": 2540,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v6",
+   "skipped": [],
+   "second_of": "A2540.claim_13"
+  },
+  "A2546s8": {
+   "id": "A2546s8",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "issue": 2546,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2546.claim_8"
+  },
+  "A2541s18": {
+   "id": "A2541s18",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2541,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2541.claim_18"
+  },
+  "A2540s3": {
+   "id": "A2540s3",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "issue": 2540,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v6",
+   "skipped": [],
+   "second_of": "A2540.claim_3"
+  },
+  "A2540s7": {
+   "id": "A2540s7",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "issue": 2540,
+   "at": "2026-12-13T09:07:53Z",
+   "version": "v6",
+   "skipped": [],
+   "second_of": "A2540.claim_7"
   }
  },
  "claims": {
@@ -77651,6 +78179,13 @@
    "frozen_at": "2026-12-12T10:59:12Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2541s5.lean:164:7: Tactic `decide` proved that the proposition",
+     "error: build failed"
+    ]
    }
   },
   "A2541.claim_6": {
@@ -77850,6 +78385,14 @@
    "frozen_at": "2026-12-12T10:59:12Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2541s9.lean:76:29: Tactic `simp` failed with a nested error:",
+     "error: Sub/S2541s9.lean:89:29: Tactic `simp` failed with a nested error:",
+     "error: build failed"
+    ]
    }
   },
   "A2541.claim_10": {
@@ -78236,7 +78779,14 @@
      "at": "2026-12-12T10:59:12Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2541s17.claim_1",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s17"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -78266,7 +78816,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T10:59:12Z"
+   "frozen_at": "2026-12-12T10:59:12Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2541.claim_18": {
    "id": "A2541.claim_18",
@@ -78287,7 +78840,14 @@
      "at": "2026-12-12T10:59:12Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2541s18.claim_1",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s18"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -78317,7 +78877,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T10:59:12Z"
+   "frozen_at": "2026-12-12T10:59:12Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2541.claim_19": {
    "id": "A2541.claim_19",
@@ -78389,7 +78952,14 @@
      "at": "2026-12-12T10:59:12Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2541s20.claim_1",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s20"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -78419,7 +78989,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T10:59:12Z"
+   "frozen_at": "2026-12-12T10:59:12Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2541.claim_21": {
    "id": "A2541.claim_21",
@@ -78478,7 +79051,14 @@
      "at": "2026-12-12T10:59:12Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2541s22.claim_1",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s22"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -78508,7 +79088,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T10:59:12Z"
+   "frozen_at": "2026-12-12T10:59:12Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2540.claim_1": {
    "id": "A2540.claim_1",
@@ -78605,6 +79188,14 @@
    },
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2540s2.lean:16:4: Type mismatch",
+     "error: Sub/S2540s2.lean:44:59: unsolved goals",
+     "error: Sub/S2540s2.lean:103:27: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression"
+    ]
    }
   },
   "A2540.claim_3": {
@@ -78626,7 +79217,14 @@
      "at": "2026-12-12T11:03:55Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2540s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2540,
+     "module": "Sub.S2540s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -78656,7 +79254,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:03:55Z"
+   "frozen_at": "2026-12-12T11:03:55Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2540.claim_4": {
    "id": "A2540.claim_4",
@@ -78758,7 +79359,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:03:55Z"
+   "frozen_at": "2026-12-12T11:03:55Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2540.claim_6": {
    "id": "A2540.claim_6",
@@ -78809,7 +79413,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:03:55Z"
+   "frozen_at": "2026-12-12T11:03:55Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2540.claim_7": {
    "id": "A2540.claim_7",
@@ -78860,7 +79467,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:03:55Z"
+   "frozen_at": "2026-12-12T11:03:55Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2540.claim_8": {
    "id": "A2540.claim_8",
@@ -79007,6 +79617,12 @@
    },
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "模型出错：空回复"
+    ]
    }
   },
   "A2540.claim_11": {
@@ -79138,6 +79754,9 @@
     "tries": 1,
     "holds": true,
     "errors": []
+   },
+   "ai_second": {
+    "tries": 1
    }
   },
   "A2540.claim_14": {
@@ -79225,6 +79844,14 @@
    },
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2540s15.lean:16:19: Application type mismatch: The argument",
+     "error: Sub/S2540s15.lean:22:35: Application type mismatch: The argument",
+     "error: Sub/S2540s15.lean:33:6: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+    ]
    }
   },
   "A2540.claim_16": {
@@ -79270,6 +79897,12 @@
    },
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "模型出错：空回复"
+    ]
    }
   },
   "A2540.claim_17": {
@@ -79315,6 +79948,12 @@
    },
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "模型出错：空回复"
+    ]
    }
   },
   "A2540.claim_18": {
@@ -80742,7 +81381,14 @@
      "at": "2026-12-12T11:46:48Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2546s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2546,
+     "module": "Sub.S2546s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -80772,7 +81418,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:46:48Z"
+   "frozen_at": "2026-12-12T11:46:48Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2546.claim_7": {
    "id": "A2546.claim_7",
@@ -80823,7 +81472,14 @@
      "at": "2026-12-12T11:46:48Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2546s8.claim_1",
+     "user": "desk-ai",
+     "issue": 2546,
+     "module": "Sub.S2546s8"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -80853,7 +81509,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:46:48Z"
+   "frozen_at": "2026-12-12T11:46:48Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2546.claim_9": {
    "id": "A2546.claim_9",
@@ -81039,7 +81698,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:46:48Z"
+   "frozen_at": "2026-12-12T11:46:48Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2546.claim_12": {
    "id": "A2546.claim_12",
@@ -81060,7 +81722,14 @@
      "at": "2026-12-12T11:46:48Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2546s12.claim_1",
+     "user": "desk-ai",
+     "issue": 2546,
+     "module": "Sub.S2546s12"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -81090,7 +81759,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T11:46:48Z"
+   "frozen_at": "2026-12-12T11:46:48Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2546.claim_13": {
    "id": "A2546.claim_13",
@@ -81389,11 +82061,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2548s5.lean:75:8: found a proof, but the corresponding tactic failed:",
-     "error: Sub/S2548s5.lean:127:2: unsolved goals",
-     "error: Sub/S2548s5.lean:143:65: unsolved goals"
+     "模型出错：The read operation timed out"
     ]
    }
   },
@@ -82478,7 +83148,14 @@
      "at": "2026-12-12T13:31:08Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2565s5.claim_1",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s5"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -82508,7 +83185,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_6": {
    "id": "A2565.claim_6",
@@ -82529,7 +83209,14 @@
      "at": "2026-12-12T13:31:08Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2565s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -82559,7 +83246,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_7": {
    "id": "A2565.claim_7",
@@ -82580,7 +83270,14 @@
      "at": "2026-12-12T13:31:08Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2565s7.claim_1",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s7"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -82610,7 +83307,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_8": {
    "id": "A2565.claim_8",
@@ -82742,7 +83442,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_11": {
    "id": "A2565.claim_11",
@@ -82763,7 +83466,14 @@
      "at": "2026-12-12T13:31:08Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2565s11.claim_1",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s11"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -82793,7 +83503,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_12": {
    "id": "A2565.claim_12",
@@ -82814,7 +83527,14 @@
      "at": "2026-12-12T13:31:08Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2565s12.claim_1",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s12"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -82844,7 +83564,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_13": {
    "id": "A2565.claim_13",
@@ -83044,7 +83767,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_18": {
    "id": "A2565.claim_18",
@@ -83103,7 +83829,14 @@
      "at": "2026-12-12T13:31:08Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2565s19.claim_1",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s19"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -83133,7 +83866,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_20": {
    "id": "A2565.claim_20",
@@ -83154,7 +83890,14 @@
      "at": "2026-12-12T13:31:08Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2565s20.claim_1",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s20"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -83184,7 +83927,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:31:08Z"
+   "frozen_at": "2026-12-12T13:31:08Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2565.claim_21": {
    "id": "A2565.claim_21",
@@ -83875,7 +84621,14 @@
      "at": "2026-12-12T13:43:59Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2567s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2567,
+     "module": "Sub.S2567s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -83905,7 +84658,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:43:59Z"
+   "frozen_at": "2026-12-12T13:43:59Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2567.claim_4": {
    "id": "A2567.claim_4",
@@ -84062,7 +84818,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:43:59Z"
+   "frozen_at": "2026-12-12T13:43:59Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2567.claim_8": {
    "id": "A2567.claim_8",
@@ -84113,7 +84872,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:43:59Z"
+   "frozen_at": "2026-12-12T13:43:59Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_8": {
    "id": "A2568.claim_8",
@@ -84335,7 +85097,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_12": {
    "id": "A2568.claim_12",
@@ -84482,7 +85247,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_14": {
    "id": "A2568.claim_14",
@@ -84503,7 +85271,14 @@
      "at": "2026-12-12T13:50:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2568s14.claim_1",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s14"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -84533,7 +85308,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_2": {
    "id": "A2568.claim_2",
@@ -84738,8 +85516,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 3,
+    "tries": 4,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "original",
+    "verdicts": [
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "Essential difference is the point of differentiation. Audit.A2568.claim_15: ∀ (d : ℕ) (A B : Mat d), IsUnit A.det → ∀ t : ℂ, HasDerivAt (fun s : ℂ => (A + s • B).det) (A.det * trace (A⁻¹ * B)) t. Audit.A2568s15.claim_1: ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ), IsUnit A → HasDerivAt (fun t : ℂ => (A + t • B).det) (A.det * Matrix.trace (A⁻¹ * B)) 0. The hypotheses IsUnit A.det and IsUnit A are equivalent for square complex matrices; the failure of equivalence is that the first asserts the same A-only derivative formula at every t, while the second asserts it at t=0.",
+      "why": "The printed Jacobi formula det(A + tB) derivative = det(A)Tr(A^{-1}B) is the derivative/linear term at t=0, as confirmed by the paper's later evaluation at t=0; it is false for arbitrary nonzero t, e.g. A=B=I in dimension 2."
+     },
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "First Audit.A2568.claim_15: 'IsUnit A.det → ∀ t : ℂ, HasDerivAt (fun s : ℂ => (A + s • B).det) (A.det * trace (A⁻¹ * B)) t'; second Audit.A2568s15.claim_1: 'IsUnit A → HasDerivAt (fun t : ℂ => (A + t • B).det) (A.det * Matrix.trace (A⁻¹ * B)) 0'. The first asserts the same t-independent derivative value at every t, the second only at 0 (IsUnit A vs IsUnit A.det is equivalent).",
+      "why": "In Thm 3.11, ∂_t det(A+tB)=det(A)tr(A⁻¹B), the right side is evaluated at the base matrix A, so ∂_t is at t=0, as the paper's applications (substituting the current matrix for A, then setting t=0) confirm. At general t the derivative is det(A+tB)tr((A+tB)⁻¹B), so quantifying over all t is false."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2568.claim_7": {
@@ -84791,7 +85587,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_16": {
    "id": "A2568.claim_16",
@@ -84842,7 +85641,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_17": {
    "id": "A2568.claim_17",
@@ -84863,7 +85665,14 @@
      "at": "2026-12-12T13:50:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2568s17.claim_1",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s17"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -84893,7 +85702,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_18": {
    "id": "A2568.claim_18",
@@ -85055,7 +85867,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_22": {
    "id": "A2568.claim_22",
@@ -85119,8 +85934,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 3,
+    "tries": 4,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "none: Audit.A2568.claim_22 uses a real polynomial and equality of evaluations, while Audit.A2568s22.claim_1 uses the corresponding complex polynomial with a real preimage and polynomial equality; these coincide under embedding ℝ→ℂ, preservation of totalDegree, and polynomial funext",
+      "why": "Both state real stability, total degree exactly d, and ±det(z₁A+z₂B+C) with d×d positive semidefinite A,B and Hermitian C, as in Lemma 5.5. The evaluation and polynomial-identity formulations are equivalent over ℂ."
+     },
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "none",
+      "why": "Both require real stability and totalDegree=d, PSD A and B, Hermitian C, and p=±det(z1A+z2B+C). The first's real-polynomial pointwise formulation and the second's complex polynomial-image formulation describe the same polynomials and equality over ℂ."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2568.claim_23": {
@@ -85172,7 +86005,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_24": {
    "id": "A2568.claim_24",
@@ -85403,7 +86239,14 @@
      "at": "2026-12-12T13:50:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2568s4.claim_1",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s4"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -85433,7 +86276,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_29": {
    "id": "A2568.claim_29",
@@ -85498,8 +86344,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 3,
+    "tries": 4,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "none: both state, for all d and all A : Fin d -> Mat d with no extra hypotheses, that the constant coefficient of the mixed characteristic polynomial equals (prod_i partial_{z_i}) det(sum_i z_i A_i), first as 'mixed A 0 = md (List.ofFn A)' and second as '(auxMixedCharPoly A).coeff 0 = auxMixedDiscriminant A'",
+      "why": "ksconclusion.tex L4-11 says precisely that for m=d the constant coefficient is the mixed discriminant D=(prod_i partial_{z_i})det(sum_i z_i A_i), and both formalizations encode that literal statement; their analytic-derivative and formal-pderiv constructions are pointwise equal, so equivalence attempts failed only on the hard identification of those constructions."
+     },
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both encode exactly ksconclusion L4-11: the constant term of the mixed characteristic polynomial, with mu as defined in ksmixed by prod(1-partial)det(xI+sum z_i A_i) at z=0, equals D=(prod partial)det(sum z_i A_i), first analytically via act/md and second algebraically via MvPolynomial partial derivatives and evaluation; these are extensionally equal for all d and A, so the quantified statements coincide."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2568.claim_30": {
@@ -85602,7 +86466,13 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：The read operation timed out"
+    ]
+   }
   },
   "A2568.claim_32": {
    "id": "A2568.claim_32",
@@ -85653,7 +86523,14 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "error: Audit/A2568s32.lean:21:20: Unknown constant `MvPolynomial.derivative`",
+     "error: build failed"
+    ]
+   }
   },
   "A2568.claim_33": {
    "id": "A2568.claim_33",
@@ -85742,7 +86619,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T13:50:29Z"
+   "frozen_at": "2026-12-12T13:50:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2568.claim_35": {
    "id": "A2568.claim_35",
@@ -85891,7 +86771,10 @@
     "status": "upheld",
     "tries": 1
    },
-   "frozen_at": "2026-12-13T01:48:24Z"
+   "frozen_at": "2026-12-13T01:48:24Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2570.claim_2": {
    "id": "A2570.claim_2",
@@ -85959,7 +86842,10 @@
     "status": "upheld",
     "tries": 1
    },
-   "frozen_at": "2026-12-13T02:44:14Z"
+   "frozen_at": "2026-12-13T02:44:14Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_1": {
    "id": "A2573.claim_1",
@@ -86136,6 +87022,13 @@
     "tries": 2,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2573s4.lean:81:24: Application type mismatch: The argument",
+     "error: build failed"
     ]
    }
   },
@@ -86316,10 +87209,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2573s7.lean:13:4: Tactic `decide` failed to reduce",
-     "error: build failed"
+     "模型出错：The read operation timed out"
     ]
    }
   },
@@ -86793,7 +87685,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s17.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s17"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -86826,6 +87725,10 @@
    "frozen_at": "2026-12-12T14:05:15Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2573.claim_18": {
@@ -86908,7 +87811,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s19.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s19"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -86938,7 +87848,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_20": {
    "id": "A2573.claim_20",
@@ -87035,7 +87948,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s22.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s22"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -87065,7 +87985,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_8": {
    "id": "A2580.claim_8",
@@ -88009,9 +88932,9 @@
    },
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
-    "tries": 3,
+    "tries": 4,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "模型出错：The read operation timed out"
     ]
    }
   },
@@ -88426,11 +89349,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
+    "tries": 4,
     "errors": [
-     "error: Sub/S2580s30.lean:53:100: unsolved goals",
-     "error: Sub/S2580s30.lean:58:4: Type mismatch",
-     "error: Sub/S2580s30.lean:102:4: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -88491,11 +89412,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2580s31.lean:13:13: Unknown constant `Multiset.count_coe`",
-     "error: Sub/S2580s31.lean:13:2: `simp` made no progress",
-     "error: Sub/S2580s31.lean:41:16: unsolved goals"
+     "模型出错：[Errno 104] Connection reset by peer"
     ]
    }
   },
@@ -88613,10 +89532,33 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2580s33.lean:259:4: Type mismatch",
+     "error: Sub/S2580s33.lean:264:45: Application type mismatch: The argument",
+     "error: build failed"
     ]
+   },
+   "ai_differ": {
+    "tries": 1
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": false,
+      "matches": "first",
+      "difference": "First asserts: ∀η>0 ∃R≥1 ∀d A, same-trace/diagonal-PSD/sum=1 → row/col sums=1 ∧ ∃a b (min/max positive weights), 0≤mssBound-(heilmannLieb33 a b)^2≤4a ∧ (R≤d → growingDegree33 A R → |(heilmannLieb33 a b)^2/mssBound33 A i-1|<η). Second asserts: ∀d>0 ∀ε A, diagonal/PSD/sum=1/trace(A i)=ε → graphRegular A ∧ mixedCharPolyDiag A=matchingPoly A ∧ root bound ∧ agreesToFirstOrder, where agreesToFirstOrder is IsLittleO (fun ε=>ourBound ε-heilmannLiebBound ε) (fun ε=>√ε) at 0+, independent of A and d; under its hypotheses ε=1 is forced.",
+      "why": "In the paper's m=d case, equal trace and sum=I force trace=1 and weighted degree=1 on both sides, so first-order agreement cannot be a limit ε→0 in trace; it is agreement as degree grows/minimum positive weight a→0, which the first statement quantifies and the second's disconnected bound-function asymptotics does not."
+     },
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "First, Audit.A2580.claim_33, omits any mixed-equals-matching identity and instead asserts, with invented extrema a,b and R, '0 ≤ mssBound33 A i - (heilmannLieb33 a b)^2 ∧ mssBound33 A i - (heilmannLieb33 a b)^2 ≤ 4 * a ∧ (R ≤ d → growingDegree33 A R → |(heilmannLieb33 a b)^2 / mssBound33 A i - 1| < η)'; second, Audit.A2580s33.claim_1, asserts 'mixedCharPolyDiag A = matchingPoly A ∧ (∀ x : ℝ, (mixedCharPolyDiag A).eval x = 0 → x ≤ ourBound ε) ∧ agreesToFirstOrder' with graphRegular and trace = ε, where agreesToFirstOrder is little-o of ourBound-'(√ε+√(1-ε))^2' versus √ε as ε→0+.",
+      "why": "The paper identifies the mixed polynomial with the Heilmann-Lieb matching polynomial for diagonal matrices, then for equal-trace, sum-I matrices says the graph is regular and the MSS bound agrees to first order with the HL bound; the second formalises exactly those assertions, whereas the first drops the polynomial identity and replaces first-order agreement by a conditional min/max-weight, large-degree η-R estimate not in the paper."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2580.claim_34": {
@@ -88673,6 +89615,13 @@
     "tries": 3,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2580s34.lean:36:46: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "error: build failed"
     ]
    }
   },
@@ -96446,10 +97395,32 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
+    "tries": 4,
     "errors": [
-     "模型出错：空回复"
+     "error: Sub/S2601s5.lean:12:2: `exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+     "error: build failed"
     ]
+   },
+   "ai_differ": {
+    "tries": 1
+   },
+   "differ": {
+    "outcome": "original",
+    "verdicts": [
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "They differ at the exponent and hypotheses. First: \"∀ (r : ℚ) (s m : ℕ), 0 < r → 1 ≤ m → 0 < ((s : ℝ) + 1) - (2 * (r : ℝ) + 1) * (m : ℝ) → ∃! x₀ : ℝ, 0 < x₀ ∧ (((x₀ + (2 * (r : ℝ) + 1)) / x₀) ^ m * ((x₀ + (r : ℝ)) / (x₀ + (r : ℝ) + 1)) ^ (s + 1) = 1) ∧ ...\". Second: \"∃ Cabs : ℝ, ∀ r : ℚ, ∀ s : ℕ, ∀ B : ℝ, 0 < r → Odd s → 0 < s → 0 < B → Cabs < s → Cabs < B → 10 * (2 * (r : ℝ) + 1) * B ^ 2 ≤ (s : ℝ) → ∃! x0 : ℝ, 0 < x0 ∧ fFun r s B x0 = 1 ∧ ...\", where \"def cardFB (B : ℝ) : ℕ := (zeroSet B).ncard\" and \"fFun ... = ((X + 2 * (r : ℝ) + 1) / X) ^ (cardFB B) * ((X + (r : ℝ)) / (X + (r : ℝ) + 1)) ^ (s + 1)\". The first abstracts |F_B| as an arbitrary natural m and only assumes 1 ≤ m and positivity of the denominator; the second ties the exponent to the actual zero-set cardinality cardFB B and includes the paper's uniform large-s/B and odd-s hypotheses.",
+      "why": "Proposition 4.2(1) concerns the function whose first exponent is |F_B| under the paper's standing hypotheses (r positive, s odd and sufficiently large, B sufficiently large, and s ≥ 10(2r+1)B^2); |F_B| is not an arbitrary m, and denominator positivity follows from those hypotheses rather than being a stand-alone assumption."
+     },
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "First: '∀ (r : ℚ) (s m : ℕ), 0 < r → 1 ≤ m → 0 < ((s : ℝ) + 1) - (2 * (r : ℝ) + 1) * (m : ℝ) → ∃! x₀ : ℝ' with arbitrary m as the exponent. Second: '∃ Cabs : ℝ, ∀ r : ℚ, ∀ s : ℕ, ∀ B : ℝ, 0 < r → Odd s → 0 < s → 0 < B → Cabs < (s : ℝ) → Cabs < B → 10 * (2 * (r : ℝ) + 1) * B ^ 2 ≤ (s : ℝ) → ∃! x0 : ℝ' with exponent 'cardFB B'.",
+      "why": "The paper states Proposition 4.2 under the standing assumptions that r is positive rational, s is a positive odd integer, B is positive, both s and B exceed some absolute constant, and s ≥ 10(2r+1)B², with |ℱ_B| in f. The first statement drops oddness, largeness, the B-link and replaces |ℱ_B| by an arbitrary m under only denominator positivity."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2601.claim_6": {
@@ -96658,9 +97629,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
+    "tries": 4,
     "errors": [
-     "模型出错：空回复"
+     "模型出错：[Errno 104] Connection reset by peer"
     ]
    }
   },
@@ -100359,11 +101330,9 @@
    "open": "证明依赖 Theorem 1（四维非退化曲线解耦不等式）、Bourgain-Demeter 平面曲线 L^6 解耦定理 [B-D1] 与波包分解插值，Mathlib v4.36.0 均尚未形式化；已核验对角线项给出下界 Ω(N^6)，与上界 N^{6+ε} 一致，无反例。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2675.claim_8": {
@@ -100391,11 +101360,9 @@
    "open": "由变量替换 y_3 = x_3/(δ N^2), y_4 = x_4/(Δ N) 可直接从 Theorem 2 推出（雅可比行列式恰好为 δ Δ N^3），故证明的唯一瓶颈是 Theorem 2 及底层 Bourgain-Demeter 解耦理论在 Mathlib v4.36.0 中缺失；在 δ=1/N^2, Δ=1/N 处即退化为 Theorem 2，主弧贡献匹配下界，无反例。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2675.claim_9": {
@@ -100423,11 +101390,9 @@
    "open": "证明依赖黎曼 ζ 函数近似函数方程 [T](4.12.4)、Huxley 共振曲线与双大筛法 [H1] Theorem 3、指数对 (1/9, 13/18) 以及由 Corollary 3 推出的 Theorem 4，这些解析数论基础设施在 Mathlib v4.36.0 中均缺失；已核验临界线经典已知界与 Lindelöf 猜想（指数 0+ε），13/84 ≈ 0.15476 成立，无反例。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2676.claim_1": {
@@ -100820,11 +101785,9 @@
    "open": "未完成投影扩张与压缩归约，整数 r 的存在不能从字面非整数等式推出。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2678.claim_6": {
@@ -100852,11 +101815,9 @@
    "open": "确定性正交基下外积和为 I，未见反例。一般支撑情形卡在混合特征多项式的交错族构造和定理 5.1 最大根界。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2678.claim_5": {
@@ -100884,11 +101845,9 @@
    "open": "一维标准基及正交基分组满足界。一般情形需将定理 1.4 应用于 r 重直和并控制各块算子范数，尚缺前者证明。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2678.claim_10": {
@@ -100953,8 +101912,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 3,
+    "tries": 4,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "none: after identifying a factored function k∏(z-aᵢ) with its real polynomial, both require 0<k, the same degree, real-rootedness, positive leading coefficients, a common interlacing by roots of one degree less, and an index whose largest root is at most that of the sum",
+      "why": "Both formalize Lemma lem:interlacing with the same hypotheses and conclusion; the first's degree n+1 and the second's existential common interlacer both force degree at least one, with degree zero vacuous in the second and absent in the first."
+     },
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both formalize the same hypotheses: finitely many same-degree, real-rooted polynomials with positive leading coefficients and a common interlacer of one degree less, whose sorted roots lie between consecutive sorted roots of each polynomial. The monotone factored-function formulation and the sorted Polynomial.roots formulation are translations of the paper's interlacing chain, and both conclude that some f_i has largest root at most that of the sum."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2678.claim_11": {
@@ -101008,23 +101985,9 @@
    },
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_second": {
-    "tries": 2,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 0
    },
-   "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "error: Sub/S2678s11.lean:29:13: Tactic `unfold` failed to unfold `Audit.A2678s11.claim_1` in",
-     "error: Sub/S2678s11.lean:32:13: Tactic `unfold` failed to unfold `Audit.A2678s11.claim_1` in",
-     "error: build failed"
-    ]
-   },
-   "ai_differ": {
-    "tries": 3,
-    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-   }
+   "second_redone": "2026-12-13T09:07:53Z"
   },
   "A2678.claim_12": {
    "id": "A2678.claim_12",
@@ -101504,8 +102467,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 3,
+    "tries": 4,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "none: the first encodes the expectation as the finite product sum over choices with weights p_ij>0 summing to 1, and the second as the Bochner integral over independent finite-range random vectors; both use A_i=E[v_i v_i^*] and apply commuting operators (1-partial_{z_i}) to det(xI+sum_i z_i A_i) at z_i=0",
+      "why": "Both are faithful renderings of Theorem 4.1: the first is its finite-support product-distribution form, the second is its independent random-vector probability-space form. The failed equivalence attempts reflect the heavy formal translation between finite sums/product measures and arbitrary probability spaces, not a mathematical discrepancy."
+     },
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both are faithful: the first is the finite-support expansion, with positive weights as atom probabilities and the product sum encoding independence, while the second is the literal independent probability-space statement; they coincide via finite product atom measures and discarding zero-probability range points."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2678.claim_17": {
@@ -101667,11 +102648,9 @@
    "open": "缺把每一凸组合实现为改变一个边际概率后的实根混合多项式。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2678.claim_20": {
@@ -101699,11 +102678,9 @@
    "open": "缺多次施加屏障平移仍处于根上区域的归纳。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2678.claim_21": {
@@ -101768,8 +102745,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 3,
+    "tries": 4,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both state, for Hermitian positive-semidefinite A_i with sum I (PosSemidef in Lean includes Hermitian), that (prod_i(1-partial_{z_i})det(xI+sum_i z_iA_i)) at z=0 equals (prod_i(1-partial_{y_i})det(sum_i y_iA_i)) at all y_i=x; the first encodes this with analytic deriv operators and the second with polynomial pderiv operators, so the identity is the same and only the deriv/pderiv bridge makes a formal equivalence proof hard."
+     },
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both formalize Lemma 5.2 with Hermitian positive-semidefinite Ai (Mathlib PosSemidef includes IsHermitian, making the second author's extra hypothesis redundant), the hypothesis sum Ai = I, and equality for all x between the mixed characteristic polynomial as in mixed1 and (prod_i (1 - d/dy_i)) det(sum_i y_i A_i) evaluated at y_i = x; the first uses analytic derivatives of the determinant, the second formal pderiv of the corresponding determinant polynomial, which agree on this polynomial."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2678.claim_22": {
@@ -101875,8 +102870,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 3,
+    "tries": 4,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both formalizations express the same conditional statement in the Remark: the second’s extra contrapositive and degree-drop conjuncts are logical consequences of the positive-definiteness conclusion together with the hypothesis totalDegree = d, and the real/complex encodings of a real-stable bivariate polynomial are equivalent."
+     },
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "No semantic difference: Audit.A2678.claim_23 concludes ∀ s t>0, ((s:ℂ)•A+(t:ℂ)•B).PosDef from pencilRep, while Audit.A2678s23.claim_1 gives the same ∀ x y>0 IsPosDefMat conclusion and adds ¬PosDef→common-kernel and common-kernel→totalDegree<d, which follow vacuously/by contradiction from PosDef under the degree=d hypothesis; the real/ℂ polynomial and PosSemidef/PosDef definitions also translate.",
+      "why": "Remark 5.6 asserts positive definiteness for z1,z2>0, with common nullspace and degree drop stated as the contrapositive reason it must hold. Under totalDegree=d, PSD A,B, Hermitian C and the ±det representation, the second formalisation's extra implications have impossible antecedents, so both state the paper's claim."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2678.claim_24": {
@@ -101904,7 +102917,7 @@
    "open": "缺二元限制的行列式表示、正定延拓与逆矩阵迹的凸性。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 4,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -101968,7 +102981,7 @@
    "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 4,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -102038,11 +103051,9 @@
    "open": "一般归约仍缺自伴收缩到二倍维投影扩张及两种压缩分块的乘积细分。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 4,
+    "holds": true,
+    "errors": []
    }
   },
   "A2678.claim_4": {
@@ -102206,8 +103217,26 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": false,
+      "matches": "second",
+      "difference": "First: '∀ (d : ℕ) (A : Mat d), 0 < d → md [A] = trace A'; second: '∀ (d : ℕ) (A1 : Matrix (Fin d) (Fin d) ℂ), 1 < d → mixedDiscriminantOne A1 = Matrix.trace A1'. The quantifier guard differs: 0<d versus 1<d.",
+      "why": "The paper defines the padded mixed discriminant only in the case k<d, and the example D(A1) takes k=1, so it assumes 1<d. The first statement's 0<d admits the excluded case d=1, whereas the second statement's 1<d matches the paper's hypothesis."
+     },
+     {
+      "equivalent": false,
+      "matches": "first",
+      "difference": "First: '∀ (d : ℕ) (A : Mat d), 0 < d → md [A] = trace A' includes d=1. Second: '∀ (d : ℕ) (A1 : Matrix (Fin d) (Fin d) ℂ), 1 < d → mixedDiscriminantOne A1 = Matrix.trace A1' excludes d=1.",
+      "why": "For D(A1), the paper's m=d definition covers d=1 and the k<d extension covers d>1, so D(A1)=trace for all positive d; the second formalisation incorrectly imposes the extension's k<d condition as 1<d."
+     }
+    ],
+    "at": "2026-12-13T09:07:53Z"
    }
   },
   "A2678.claim_31": {
@@ -102267,11 +103296,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 3,
+    "tries": 4,
     "errors": [
-     "error: Sub/S2678s31.lean:16:18: unsolved goals",
-     "error: Sub/S2678s31.lean:33:18: unsolved goals",
-     "error: Sub/S2678s31.lean:59:4: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached"
+     "模型出错：The read operation timed out"
     ]
    },
    "ai_differ": {
@@ -102554,7 +103581,7 @@
    "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 4,
     "holds": false,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
@@ -104511,20 +105538,6 @@
    "user": "desk-ai",
    "label": "PDF p. 18, Example D(A1), ksconclusion.tex L21–21",
    "original": "",
-   "plain": "",
-   "status": "second",
-   "reviews": [],
-   "equiv": [],
-   "reports": [],
-   "result": null
-  },
-  "A2678s11.claim_1": {
-   "id": "A2678s11.claim_1",
-   "form": "A2678s11",
-   "paper": "1306.3969",
-   "user": "desk-ai",
-   "label": "PDF p. 6, Theorem 3.4, kspreliminaries.tex L101–108, thm:interlacing",
-   "original": "Let $S_{1}, \\dots , S_{m}$ be finite sets and let $\\setof{f_{s_{1}, \\dots , s_{m}} }$ be an interlacing family of polynomials. Then, there exists some $s_{1},\\dots , s_{m} \\in S_{1} \\times \\dots \\times S_{m}$ so that the largest root of $f_{s_{1}, \\dots , s_{m}}$ is at most the largest root of $f_{\\emptyset}$.",
    "plain": "",
    "status": "second",
    "reviews": [],
@@ -134722,7 +135735,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_17",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s17"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -167042,7 +168062,13 @@
      "harness_confidence": "high"
     }
    },
-   "notified": "2026-12-13T08:37:10Z"
+   "notified": "2026-12-13T08:37:10Z",
+   "appeal": {
+    "user": "Zinczinc67",
+    "issue": 3112,
+    "at": "2026-12-13T09:05:22Z",
+    "status": "open"
+   }
   },
   "A2998.claim_3": {
    "id": "A2998.claim_3",
@@ -188894,6 +189920,886 @@
    "reports": [],
    "result": null,
    "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。"
+  },
+  "A3077.claim_1": {
+   "id": "A3077.claim_1",
+   "form": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.1",
+   "original": "For every $k,n\\in \\mathbb{N}$, $$\\varphi_k(n) = \\varphi(n)^k \\prod_{p\\mid n} \\left(1- \\frac1{p-1}+\\frac1{(p-1)^2}-\\cdots +(-1)^{k-1} \\frac1{(p-1)^{k-1}}\\right)$$ $$= n^k \\prod_{p\\mid n} \\left(1-\\frac1{p} \\right) \\left(\\left(1-\\frac{1}{p}\\right)^k - \\frac{(-1)^{k}}{p^k} \\right).$$",
+   "plain": "原文是「For every $k,n\\in\\mathbb{N}$」。论文的 ℕ 指正整数，所以 Lean 写 ∀ k n : ℕ，带假设 1 ≤ k 与 0 < n（不含 n = 0；$\\sum_{a_i=1}^{n}$ 与 $\\prod_{p\\mid n}$ 本来只为正 n 定义）。φ_k(n) 是满足 1≤a_i≤n、(a_1⋯a_k,n)=1、(a_1+⋯+a_k,n)=1 的 k 元组个数——原文 (3) 式对 φ_k 的定义已编码成 phiK k n = #{a : Fin k → Fin n | Nat.Coprime (∏ i, (a i).val+1) n ∧ Nat.Coprime (∑ i, (a i).val+1) n}（Fin n 的元素 x 代表 [1,n] 中的 x.val+1）。乘积取遍 n 的所有不同素因子 p：第一式是 φ(n)^k∏(1−1/(p−1)+1/(p−1)^2−⋯+(−1)^{k−1}/(p−1)^{k−1})（第 i 项分母 (p−1)^i，共 k 项），第二式是 n^k∏(1−1/p)((1−1/p)^k−(−1)^k/p^k)。两式都在 ℚ 中表述（两边本来都是整数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "命题按原文完整写出（两个乘积公式都在，∀ k n 且 1≤k、0<n），但没给出 Lean 证明。卡在两处具体缺口：(1) φ_k 关于 n 的乘性——要把模 n 的 k 元组按中国剩余定理分解到各素数幂，并证明「乘积互素」与「和互素」这两个条件都逐素数分解，Mathlib 有 ZMod.chineseRemainder，但没有这种「同时约束乘积与和」的计数乘性引理；(2) 素数幂处的局部计数 φ_k(p^ν) = φ(p^ν)^k·(1−1/(p−1)+⋯)，等价于在 ZMod p 上数「所有分量非零且和不为零」的 k 元组，其值为 Σ_{i=0}^{k−1}(−1)^i(p−1)^{k−i}，需要容斥或对「和为零」的 k 元组个数做递推。反例没有：命题在数值上核对过（k=1 退化为 φ(n)，k=2 与引言中 X(n)=n^2∏(1−1/p)(1−2/p) 一致），不应证伪。"
+  },
+  "A3077.claim_4": {
+   "id": "A3077.claim_4",
+   "form": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.4",
+   "original": "Let $f$ be an arbitrary arithmetic function. Then for every $k,n\\in\\mathbb{N}$, $$\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n f((a_1+\\cdots +a_k-1,n)) = \\varphi_k(n)\\sum_{d\\mid n} \\frac{(\\mu \\ast f)(d)}{\\varphi(d)}.$$",
+   "plain": "原文是「Let $f$ be an arbitrary arithmetic function. Then for every $k,n\\in\\mathbb{N}$」。算术函数按惯例是复值，所以 Lean 取 f : ℕ → ℂ（不是有理值特例），并带假设 1 ≤ k 与 0 < n（论文的 ℕ 指正整数；n = 0 时右边的 $\\sum_{d\\mid n}$ 与 φ(d) 分母不是原文的对象）。左边是满足 (a_1⋯a_k,n)=1 与 (a_1+⋯+a_k,n)=1 的所有 k 元组（1≤a_i≤n）上 f(gcd(a_1+⋯+a_k−1,n)) 的和；右边是 φ_k(n)·Σ_{d|n}(μ*f)(d)/φ(d)，μ 是 ArithmeticFunction.moebius，(μ*f) 是 Dirichlet 卷积，Lean 写成反对角形式 (μ*f)(d)=Σ_{x·y=d} μ(x)•f(y)（与论文 Σ_{e|d}μ(e)f(d/e) 相同）。证明走了一条不依赖论文 N_k 引理的路线：令 T 为模 n 的「各分量是单位、和是单位」的 k 元组集合，用单位群 (ℤ/n)^* 在 T 上的乘法作用证明：对每个 d|n，T 中「和 ≡1 (mod d)」的元组个数乘 φ(d) 等于 |T|（乘法作用把 φ(d) 个纤维变成同一大小、且它们填满 T）；再对每个元组用 Möbius 反演 f(m)=Σ_{d|m}(μ*f)(d) 展开 f(gcd(...))，交换求和即得。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3077,
+    "at": "2026-12-13T09:04:06Z",
+    "module": "Audit.A3077",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3077.claim_5": {
+   "id": "A3077.claim_5",
+   "form": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Corollary 2.5",
+   "original": "($f(n)=n$) For every $k,n\\in\\mathbb{N}$, $$\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n (a_1+\\cdots +a_k-1,n) = \\varphi_k(n)\\tau(n).$$",
+   "plain": "原文是「($f(n)=n$) For every $k,n\\in\\mathbb{N}$」。Lean 写 ∀ k n : ℕ，带假设 1 ≤ k 与 0 < n（论文的 ℕ 指正整数，τ(n) 对 n = 0 不在原文范围）。取 f(n)=n 的特例：满足两个互素条件的 k 元组上 gcd(a_1+⋯+a_k−1,n) 的和等于 φ_k(n)·τ(n)，τ(n) 是 n 的正因子个数（Lean 中 n.divisors.card）。命题按原文写成自然数等式（corSum k n = phiK k n * n.divisors.card，其中 corSum k n = Σ_{a : Fin k → Fin n, 好元组} gcd(Σ(a_i.val+1)−1,n)）。证明：在定理 2.4 中取 f(n)=n，由 Möbius 反演 Σ_{d|n}φ(d)=n 得 (μ*id)(d)=φ(d)，故右端 Σ_{d|n}φ(d)/φ(d)=τ(n)；两边先在 ℂ 中相等，再用 ℕ→ℂ 的单射得自然数等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3077,
+    "at": "2026-12-13T09:04:06Z",
+    "module": "Audit.A3077",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3079.claim_1": {
+   "id": "A3079.claim_1",
+   "form": "A3079",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Proposition 3.1",
+   "original": "If $\\{b_0,b_1,...,b_{d-1} ;\\ c_1,c_2,...,c_d\\}$ is the intersection array of a distance-regular graph, then $b_0 > b_1 \\geq b_2 \\geq ... \\geq b_{d-1} > 0$ and $1 = c_1 \\leq c_2 \\leq ... \\leq c_d \\leq b_0$.",
+   "plain": "对任意直径 d ≥ 1、具有相交数组 {b_0, ..., b_{d-1}; c_1, ..., c_d} 的有限距离正则图 G，均有 b_0 > b_1 ≥ b_2 ≥ ... ≥ b_{d-1} > 0 且 1 = c_1 ≤ c_2 ≤ ... ≤ c_d ≤ b_0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3079,
+    "at": "2026-12-13T09:04:51Z",
+    "module": "Audit.A3079",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3079.claim_2": {
+   "id": "A3079.claim_2",
+   "form": "A3079",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Theorem 4.1",
+   "original": "Let $X$ be a graph that belongs to an association scheme with $d$ classes and with adjacency matrix $A = A(X)$. If $X$ admits perfect state transfer at time $\\tau$, then there is a permutation matrix $T$ with no fixed points and of order two such that $U_A(\\tau) = \\lambda T$ for some $\\lambda \\in \\mathbb{C}$. Moreover, $T$ is a class of the scheme. If the graph is distance-regular of diameter $d$, then it must be antipodal with fibres of size $2$ and $T = A_d$.",
+   "plain": "设图 X 属于一个 d-类对称结合方案 {A_0, ..., A_d}（其邻接矩阵位于玻色-梅斯纳代数中）。若 X 在时刻 τ 存在完美态转移（存在不同顶点 u ≠ v 与复数 λ 使 exp(i τ A) e_u = λ e_v），则存在无不动点的二阶置换矩阵 T 及复数 λ，使得 U_A(τ) = λ T 且 T 是结合方案中的某一类 A_k；进一步，若 X 是直径为 d 的距离正则图，则 X 必为纤维大小为 2 的对跖图（每个顶点恰有唯一距离为 d 的顶点）且 T = A_d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3079,
+    "at": "2026-12-13T09:04:51Z",
+    "module": "Audit.A3079",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3079.claim_3": {
+   "id": "A3079.claim_3",
+   "form": "A3079",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Proposition 5.4",
+   "original": "Suppose $X$ is a distance-regular $2$-fold cover of $K_n$. Then the distance 2 graph $X_2$ is a distance-regular $2$-fold cover of $K_n$, with $\\delta(X_2) = -\\delta(X)$.",
+   "plain": "若 X 是完全图 K_n 的距离正则 (n, 2, c)-覆盖（即 K_n 的 2-重覆盖且为直径 3、相交数组 {n-1, c, 1; 1, c, n-1} 的距离正则图），则其距离 2 图 X_2 也是 K_n 的距离正则 (n, 2, c')-覆盖（直径 3、相交数组 {n-1, c', 1; 1, c', n-1}）且 δ(X_2) = n - 2c' - 2 = -(n - 2c - 2) = -δ(X)。该印刷版命题为假（遗漏了 X 非二部图 / c' > 0 的假设）：取 3-维超立方体 Q_3（8 顶点，为 K_4 的距离正则 (4, 2, 2)-覆盖，相交数组 {3, 2, 1; 1, 2, 3}，δ = -2 ≠ 0），其距离 2 图 (Q_3)_2 同构于两个不交的 K_4（不连通），因此不是直径为 3 的距离正则覆盖图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3079,
+    "at": "2026-12-13T09:04:51Z",
+    "module": "Audit.A3079",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3079.claim_4": {
+   "id": "A3079.claim_4",
+   "form": "A3079",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Lemma 7.2",
+   "original": "If $M$ is a $n\\times n$ matrix such that $M = M^T$; $M$ has row and column sums equal to 1; $M$ has non-negative entries; and, the eigenvalues of $M$ are $1$ and $-1$, then $M$ is a permutation matrix.",
+   "plain": "若 n×n 实矩阵 M 对称（M^T = M）、每行每列元素和均为 1、所有元素非负，且 M 的所有特征值均属于 {1, -1}，则 M 是置换矩阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3079,
+    "at": "2026-12-13T09:04:51Z",
+    "module": "Audit.A3079",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2573s22.claim_1": {
+   "id": "A2573s22.claim_1",
+   "form": "A2573s22",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 13, 6.2 Cube and Conquer, histogram and mean times, Figs. 4–5, arithmetic of reported data",
+   "original": "Notice that the smallest cube has size 12 and the largest cubes have size 49. The average cube, conquer, and validation times for the $10^6$ subproblems are $78.87$, $47.52$, and $60.62$ seconds, respectively.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_22",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s22"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2568s11.claim_1": {
+   "id": "A2568s11.claim_1",
+   "form": "A2568s11",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 6, Theorem 3.4, kspreliminaries.tex L101–108, thm:interlacing",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s7.claim_1": {
+   "id": "A2568s7.claim_1",
+   "form": "A2568s7",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Lemma 3.12, kspreliminaries.tex L278–283, lem:traceProd",
+   "original": "\\begin{lemma}\\label{lem:traceProd}\nIf $A$ and $B$ are positive semidefinite matrices of the same dimension, then\n\\[\n  \\trace{A B} \\geq 0.\n\\]\n\\end{lemma}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s21.claim_1": {
+   "id": "A2568s21.claim_1",
+   "form": "A2568s21",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 11, Lemma 5.2, ksbarriers.tex L19–29, lem:mixedAlt",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2567s3.claim_1": {
+   "id": "A2567s3.claim_1",
+   "form": "A2567s3",
+   "paper": "2204.07325",
+   "user": "desk-ai",
+   "label": "Theorem 2 (th:pw-arith)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2567.claim_3",
+     "user": "desk-ai",
+     "issue": 2567,
+     "module": "Sub.S2567s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2565s5.claim_1": {
+   "id": "A2565s5.claim_1",
+   "form": "A2565s5",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 5, Example 1, Fig. 1, figure:input-formats, 印版 Example 1",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2565.claim_5",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s5"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2565s10.claim_1": {
+   "id": "A2565s10.claim_1",
+   "form": "A2565s10",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 9, Fig. 3, fig:tree, seven cubes, 印版 Fig. 3",
+   "original": "Figure~\\ref{fig:tree} shows such a partitioning as a binary tree with seven leaf nodes (left) and the corresponding list of seven cubes (right). The cubes are shown in the {\\tt inccnf} format that is used for incremental solvers to guide their search. a 5 -3 0; a 5 3 7 0; a 5 3 -7 0; a -5 2 0; a -5 -2 3 -6 0; a -5 -2 3 6 0; a -5 -2 -3 0. \\caption{A binary branching tree (left) with the decision variables in the nodes and the polarity on the edges. The corresponding cube file (right) in the {\\tt inccnf} format. The prefix {\\tt a} denotes {\\em assumptions}. Positive numbers express positive literals, while negative numbers express negative literals. Each cube (line) is terminated with a {\\tt 0}.}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2565s17.claim_1": {
+   "id": "A2565s17.claim_1",
+   "form": "A2565s17",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 3, Resolution and Extended Resolution, extension rule, 印版 Resolution and Extended Resolution, extension rule",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2546s11.claim_1": {
+   "id": "A2546s11.claim_1",
+   "form": "A2546s11",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "label": "PDF p. 2, The construction, partition bound, forbidden minimum intersection, The construction, partition bound",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2541s20.claim_1": {
+   "id": "A2541s20.claim_1",
+   "form": "A2541s20",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 5, DRAT refutations, soundness, Definition 2, def:DRAT, 印版 DRAT refutations",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2541.claim_20",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s20"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2540s5.claim_1": {
+   "id": "A2540s5.claim_1",
+   "form": "A2540s5",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "label": "Lemma 3.4",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2570s1.claim_1": {
+   "id": "A2570s1.claim_1",
+   "form": "A2570s1",
+   "paper": "math/9811036",
+   "user": "desk-ai",
+   "label": "THEOREM (A–C)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s13.claim_1": {
+   "id": "A2568s13.claim_1",
+   "form": "A2568s13",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Theorem 3.7, kspreliminaries.tex L173–181, thm:marden",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s16.claim_1": {
+   "id": "A2568s16.claim_1",
+   "form": "A2568s16",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Theorem 4.1, ksmixed.tex L3–14, thm:mixed",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s23.claim_1": {
+   "id": "A2568s23.claim_1",
+   "form": "A2568s23",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 12, Remark 5.6, ksbarriers.tex L104–110, rem:bivariate",
+   "original": "If $p(z_1,z_2)$ is a bivariate real stable polynomial of degree exactly $d$, then there exist $d$-by-$d$ positive semidefinite matrices $A,B$ and a Hermitian matrix $C$ such that $p(z_1,z_2) = \\pm\\det(z_1 A+z_2 B+C)$. We can also conclude that for every $z_{1}, z_{2} > 0$, $z_{1} A + z_{2} B$ must be positive definite. If this were not the case, then there would be a nonzero vector that is in the nullspace of both $A$ and $B$. This would cause the degree of the polynomial to be lower than $d$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2567s7.claim_1": {
+   "id": "A2567s7.claim_1",
+   "form": "A2567s7",
+   "paper": "2204.07325",
+   "user": "desk-ai",
+   "label": "Theorem 5 (lem-hh-a1)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2565s6.claim_1": {
+   "id": "A2565s6.claim_1",
+   "form": "A2565s6",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 7, 5.1 Encode, 印版 5.1 Encode",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2565.claim_6",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s6"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2565s11.claim_1": {
+   "id": "A2565s11.claim_1",
+   "form": "A2565s11",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 12, 5.6 Tautology Proof, 印版 5.6 Tautology Proof",
+   "original": "A cube partitioning is valid, i.e., covers the complete search space, if the disjunction of cubes is a tautology. This needs to be checked during the validation phase. Checking this can be done by negating the disjunction of cubes and feed the result to a CDCL solver which supports proof logging. If the solver can refute the formula, then the disjunction of cubes is a tautology.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2565.claim_11",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s11"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2565s19.claim_1": {
+   "id": "A2565s19.claim_1",
+   "form": "A2565s19",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 4, RAT clauses, Definition 1, def:rat, 印版 RAT clauses",
+   "original": "Consider a formula $F$, a clause $C$ and a literal $x \\in C$ (the ``pivot''). We say that $C$ has $\\rat$ (``Resolution asymmetric tautology'') on $x$ w.r.t.\\ $F$ if for all $D \\in F$ with $\\bar x \\in D$ holds that $F \\land \\neg (C \\cup (D \\setminus \\{\\bar x\\})) \\upone \\emptys$. By Lemma \\ref{lem:genrat}, addition of RAT-clauses is sat-preserving. Every non-empty asymmetric tautology $C$ for $F$ has RAT on any $x \\in C$ w.r.t.\\ $F$. It is also easy to see that the three extended resolution clauses are RAT clauses (using the new variable for the pivot literals).",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2565.claim_19",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s19"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2546s6.claim_1": {
+   "id": "A2546s6.claim_1",
+   "form": "A2546s6",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "label": "PDF p. 1, Introduction, regular simplex, lower bound, Introduction, regular simplex",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2546.claim_6",
+     "user": "desk-ai",
+     "issue": 2546,
+     "module": "Sub.S2546s6"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2546s12.claim_1": {
+   "id": "A2546s12.claim_1",
+   "form": "A2546s12",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "label": "PDF p. 2, The construction, numerical growth, d=choose(m,2)-1, The construction, numerical growth",
+   "original": "Let $V=\\{1,2,...,m\\}$, and $m=4k$, and $k$ is a prime power. This expression is greater than $(1.203)^{\\sqrt{d}}$ for sufficiently large $d=(^m_2)-1$, where the expression is $\\frac{\\frac{1}{2} {{m} \\choose {m/2}}}{2 \\cdot {{m-1} \\choose {m/4-1}}}$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2546.claim_12",
+     "user": "desk-ai",
+     "issue": 2546,
+     "module": "Sub.S2546s12"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2541s17.claim_1": {
+   "id": "A2541s17.claim_1",
+   "form": "A2541s17",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 3, Resolution and Extended Resolution, extension rule, 印版 Resolution and Extended Resolution, extension rule",
+   "original": "For a given CNF formula $F$, the \\emph{extension rule}~\\cite{Tseitin:complexity} allows one to iteratively add definitions of the form $x := a \\land b$ by adding the {\\em extended resolution clauses} $(x \\lor \\bar a \\lor \\bar b) \\land (\\bar x \\lor a) \\land (\\bar x \\lor b)$ to $F$, where $x$ is a new variable and $a$ and $b$ are literals in the current formula. The addition of these clauses is sat-equivalent.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2541.claim_17",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s17"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2541s22.claim_1": {
+   "id": "A2541s22.claim_1",
+   "form": "A2541s22",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 13, 6.2 Cube and Conquer, histogram and mean times, Figs. 4–5, arithmetic of reported data",
+   "original": "Notice that the smallest cube has size 12 and the largest cubes have size 49. The average cube, conquer, and validation times for the $10^6$ subproblems are $78.87$, $47.52$, and $60.62$ seconds, respectively.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2541.claim_22",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s22"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2540s6.claim_1": {
+   "id": "A2540s6.claim_1",
+   "form": "A2540s6",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "label": "Theorem 3.5",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2573s19.claim_1": {
+   "id": "A2573s19.claim_1",
+   "form": "A2573s19",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 4, RAT clauses, Definition 1, def:rat, 印版 RAT clauses",
+   "original": "Consider a formula $F$, a clause $C$ and a literal $x \\in C$ (the ``pivot''). We say that $C$ has $\\rat$ (``Resolution asymmetric tautology'') on $x$ w.r.t.\\ $F$ if for all $D \\in F$ with $\\bar x \\in D$ holds that $F \\land \\neg (C \\cup (D \\setminus \\{\\bar x\\})) \\upone \\emptys$. By Lemma \\ref{lem:genrat}, addition of RAT-clauses is sat-preserving. Every non-empty asymmetric tautology $C$ for $F$ has RAT on any $x \\in C$ w.r.t.\\ $F$. It is also easy to see that the three extended resolution clauses are RAT clauses (using the new variable for the pivot literals).",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_19",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s19"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2570s2.claim_1": {
+   "id": "A2570s2.claim_1",
+   "form": "A2570s2",
+   "paper": "math/9811036",
+   "user": "desk-ai",
+   "label": "COROLLARY (A–D)",
+   "original": "The following statements are equivalent when $P$ is a poset. \\br A) $P$ is a unit interval order. \\br B) $P$ is a semiorder. \\br C) $P$ is a interval order not containing $\\un1+\\un3$. \\br D) $P$ is a proper interval order.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2568s14.claim_1": {
+   "id": "A2568s14.claim_1",
+   "form": "A2568s14",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 7, Corollary 3.8, kspreliminaries.tex L183–189, cor:partialRealStable",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2568.claim_14",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s14"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2568s17.claim_1": {
+   "id": "A2568s17.claim_1",
+   "form": "A2568s17",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Lemma 4.2, ksmixed.tex L24–30, cor:jameslee",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2568.claim_17",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s17"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2568s4.claim_1": {
+   "id": "A2568s4.claim_1",
+   "form": "A2568s4",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Trace cyclicity, kspreliminaries.tex L273–276",
+   "original": "The first is that for a $k$-by-$n$ matrix $A$ and an $n$-by-$k$ matrix $B$, \\[ \\trace{A B} = \\trace{B A}. \\]",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2568.claim_4",
+     "user": "desk-ai",
+     "issue": 2568,
+     "module": "Sub.S2568s4"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2568s34.claim_1": {
+   "id": "A2568s34.claim_1",
+   "form": "A2568s34",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 18, Associated Laguerre polynomial, ksconclusion.tex L46–47",
+   "original": "We conjecture that among the families of matrices $A_{1}, \\dots , A_{m}$ with $\\sum_{i} A_{i} = I$ and $\\trace{A_{i}} \\leq \\epsilon$, the largest root of the mixed characteristic polynomial is maximized when as many of the matrices as possible equal $\\epsilon I / d$, another is a smaller multiple of the identity, and the rest are zero. When all of the matrices have the same trace, $d/m$, this produces a scaled associated Laguerre polynomial $L_{d}^{m-d} (m x)$. ",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2567s8.claim_1": {
+   "id": "A2567s8.claim_1",
+   "form": "A2567s8",
+   "paper": "2204.07325",
+   "user": "desk-ai",
+   "label": "Theorem 6 (th:wpw-arith-a1)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2565s7.claim_1": {
+   "id": "A2565s7.claim_1",
+   "form": "A2565s7",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 8, 5.2 Transform, BCE repair, 印版 5.2 Transform, BCE repair",
+   "original": "First, blocked clause elimination (BCE)~\\cite{BCE}. BCE on $F_{7824}$ and $F_{7825}$ has the following effect: Remove $\\textsc{NotEqual} (a,b,c)$ if $a$, $b$, or $c$ occurs only in this constraint, and apply this removal until fixpoint. Note that removing a constraint $\\textsc{NotEqual} (a,b,c)$ because e.g.\\ $a$ occurs once, reduces the occurrences of $b$ and $c$ by one, and as a result $b$ or $c$ may occur only once after the removal, allowing further elimination. We remark that a solution for the formula after the transformation may not satisfy the original formula, however this can be easily repaired~\\cite{BCE}.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2565.claim_7",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s7"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2565s12.claim_1": {
+   "id": "A2565s12.claim_1",
+   "form": "A2565s12",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 13, Table 1, tab:heuristics, displayed times, 印版 Table 1",
+   "original": "Solving times for C&C using different look-ahead heuristics and pure CDCL. The top left, bottom left, and right numbers expresses the cube, conquer, and their sum times, respectively. Ptn 3-SAT is 3-SAT heuristics optimized for Pythagorean triple problems; rnd 3-SAT is the 3-SAT heuristics optimized for random 3-SAT (default); #bin is the sum of new binary clauses; and #var is the number of assigned variables. cube #: 104302: Ptn 3-SAT 152.98, 75.50, 228.48; rnd 3-SAT 608.46, 174.94, 783.40; #bin 263.23, 150.71, 413.94; #var 789.43, 263.79, 1053.22; pure CDCL 1372.87. 268551: Ptn 3-SAT 74.03, 33.83, 107.86; rnd 3-SAT 92.09, 48.82, 140.91; #bin 98.93, 55.83, 154.76; #var 487.45, 220.27, 707.72; pure CDCL 150.06. 934589: Ptn 3-SAT 136.94, 74.44, 211.38; rnd 3-SAT 206.28, 121.99, 328.27; #bin 156.78, 107.16, 263.94; #var 529.21, 235.70, 764.91; pure CDCL 631.91. 950025: Ptn 3-SAT 143.69, 74.09, 217.78; rnd 3-SAT 152.49, 99.67, 252.16; #bin 203.18, 138.09, 341.27; #var 550.47, 226.99, 777.46; pure CDCL 330.61. 980757: Ptn 3-SAT 112.22, 30.41, 142.63; rnd 3-SAT 170.34, 53.90, 224.24; #bin 181.14, 60.53, 241.67; #var 685.04, 160.93, 845.97; pure CDCL 155.57.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2565.claim_12",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s12"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2565s20.claim_1": {
+   "id": "A2565s20.claim_1",
+   "form": "A2565s20",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 5, DRAT refutations, soundness, Definition 2, def:DRAT, 印版 DRAT refutations",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2565.claim_20",
+     "user": "desk-ai",
+     "issue": 2565,
+     "module": "Sub.S2565s20"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2540s13.claim_1": {
+   "id": "A2540s13.claim_1",
+   "form": "A2540s13",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "label": "Lemma 9.7",
+   "original": "The measure $\\nu$ constructed in Definition $\\ref{mu-def}$ obeys the estimate $\\mathbb{E}(\\nu) = 1 + o(1)$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2546s8.claim_1": {
+   "id": "A2546s8.claim_1",
+   "form": "A2546s8",
+   "paper": "math/9307229",
+   "user": "desk-ai",
+   "label": "PDF p. 2, The construction, size of cuts, ground set and family, The construction, size of cuts",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2546.claim_8",
+     "user": "desk-ai",
+     "issue": 2546,
+     "module": "Sub.S2546s8"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2541s18.claim_1": {
+   "id": "A2541s18.claim_1",
+   "form": "A2541s18",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 3, Unit Propagation, 印版 Unit Propagation",
+   "original": "For a CNF formula $F$, \\emph{unit propagation} simplifies $F$ based on unit clauses; that is, it repeats the following until fixpoint: if there is a unit clause $\\{l\\} \\in F$, remove all clauses that contain the literal $l$ from the set $F$ and remove the literal $\\bar l$ from the remaining clauses in $F$. This process is sat-equivalent.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2541.claim_18",
+     "user": "desk-ai",
+     "issue": 2541,
+     "module": "Sub.S2541s18"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2540s3.claim_1": {
+   "id": "A2540s3.claim_1",
+   "form": "A2540s3",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "label": "Proposition 2.1",
+   "original": "Let $N$ be a positive integer and let $\\mathbb{Z}_N := \\mathbb{Z}/N\\mathbb{Z}$. We always assume for convenience that $N$ is prime. Let $\\delta > 0$ be a fixed positive real number, and let $k \\geq 3$ be an integer. Then there is a minimal $N_0(\\delta,k) < \\infty$ with the following property. If $N \\geq N_0(\\delta,k)$ and $A \\subseteq \\mathbb{Z}_N$ is any set of cardinality at least $\\delta N$, then $A$ contains an arithmetic progression of length $k$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2540.claim_3",
+     "user": "desk-ai",
+     "issue": 2540,
+     "module": "Sub.S2540s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2540s7.claim_1": {
+   "id": "A2540s7.claim_1",
+   "form": "A2540s7",
+   "paper": "math/0404188",
+   "user": "desk-ai",
+   "label": "Lemma 5.2",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
