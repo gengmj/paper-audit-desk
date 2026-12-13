@@ -9059,5 +9059,57 @@
   "currency": "CNY",
   "cost": 0.0,
   "shards": 3
+ },
+ {
+  "at": "2026-12-13T09:19:41Z",
+  "lane": "fast",
+  "seconds": 434,
+  "limits": {
+   "review": 48,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 160,
+   "proved": 80,
+   "differ": 24,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 48,
+    "seconds": 433
+   }
+  ],
+  "done": {
+   "review": 48,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 123,
+   "free": 1
+  },
+  "backlog": {
+   "review": 62,
+   "judge": 0,
+   "second": 1170,
+   "equiv": 57
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "shards": 6
  }
 ]

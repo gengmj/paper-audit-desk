@@ -5455,7 +5455,7 @@
    "Eq.(1b1) and zeta_5 example values s_{zeta_5,p}(7,5), p=0..5"
   ],
   "lean": {
-   "status": "claim_holds",
+   "status": "formalisations_disagree",
    "names": [
     "A2787.claim_10",
     "A2812.claim_10"
