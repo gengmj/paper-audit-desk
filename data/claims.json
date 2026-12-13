@@ -4581,5 +4581,77 @@
   "at": "2026-12-13T04:53:00Z",
   "issue": 2829,
   "version": "v4"
+ },
+ "1704.08711": {
+  "status": "done",
+  "auditors": [
+   "qyssz",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-09T14:41:30Z",
+  "leads": [
+   {
+    "label": "Appendix A (Discussion of Question A.2)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1011.4310": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T08:27:08Z",
+  "leads": [
+   {
+    "label": "Theorem RelativeSchur 的证明（固定坐标度数）",
+    "severity": "轻微"
+   }
+  ]
+ },
+ "1302.6445": {
+  "status": "done",
+  "auditors": [
+   "jty1379",
+   "qyssz"
+  ],
+  "user": "jty1379",
+  "at": "2026-12-10T11:23:23Z",
+  "leads": [
+   {
+    "label": "Section 3.3, Example onevertex (Closed Form of f_2^{(3)}(z))",
+    "severity": "轻微"
+   },
+   {
+    "label": "Section 4.2, Example (Eq. 4.10, Aexample for P(A_{2m,2n}))",
+    "severity": "轻微"
+   }
+  ]
+ },
+ "1107.5971": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "qyssz"
+  ],
+  "user": "ff66ccff",
+  "at": "2026-12-10T10:15:28Z"
+ },
+ "1008.0828": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T04:54:55Z",
+  "issue": 2831,
+  "version": "v2"
+ },
+ "2108.10624": {
+  "user": "tianhao2316-beep",
+  "status": "claimed",
+  "at": "2026-12-13T04:55:00Z",
+  "issue": 2832,
+  "version": "v3"
  }
 }
