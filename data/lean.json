@@ -21987,9 +21987,19 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2599s11": {
+   "id": "A2599s11",
+   "paper": "math/0305373",
+   "user": "desk-ai",
+   "issue": 2599,
+   "at": "2026-12-13T00:31:38Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2599.claim_11"
   }
  },
  "claims": {
@@ -24094,7 +24104,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -67747,7 +67757,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -76938,6 +76948,14 @@
    "frozen_at": "2026-12-12T16:34:36Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2599s1.lean:142:22: Application type mismatch: The argument",
+     "error: Sub/S2599s1.lean:142:25: failed to solve universe constraint",
+     "error: build failed"
+    ]
    }
   },
   "A2599.claim_2": {
@@ -77304,6 +77322,14 @@
    "frozen_at": "2026-12-12T16:34:36Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2599s9.lean:141:43: Type mismatch",
+     "error: Sub/S2599s9.lean:142:57: unsolved goals",
+     "error: Sub/S2599s9.lean:149:50: Type mismatch"
+    ]
    }
   },
   "A2599.claim_10": {
@@ -77416,7 +77442,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T16:34:36Z"
+   "frozen_at": "2026-12-12T16:34:36Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2599.claim_12": {
    "id": "A2599.claim_12",
@@ -77954,9 +77983,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "模型出错：空回复"
     ]
    }
   },
@@ -78166,9 +78195,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "模型出错：空回复"
     ]
    }
   },
@@ -78226,9 +78255,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "模型出错：空回复"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -78345,6 +78374,14 @@
    "frozen_at": "2026-12-12T16:39:31Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2601s12.lean:21:10: Type mismatch",
+     "error: Sub/S2601s12.lean:22:10: Type mismatch",
+     "error: Sub/S2601s12.lean:23:10: Type mismatch"
+    ]
    }
   },
   "A2602.claim_1": {
@@ -80038,11 +80075,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2657s1.lean:25:15: Unknown constant `Set.ncard_coe_Finset`",
-     "error: Sub/S2657s1.lean:40:15: Unknown constant `Set.ncard_coe_Finset`",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -80289,11 +80324,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2660s4.lean:175:28: Application type mismatch: The argument",
-     "error: Sub/S2660s4.lean:179:57: Application type mismatch: The argument",
-     "error: Sub/S2660s4.lean:228:8: unsolved goals"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -80717,11 +80750,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2668s1.lean:58:6: Type mismatch",
-     "error: Sub/S2668s1.lean:60:6: Type mismatch",
-     "error: Sub/S2668s1.lean:66:27: Application type mismatch: The argument"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -81103,9 +81134,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2670s7.lean:132:26: failed to synthesize instance of type class",
+     "error: Sub/S2670s7.lean:132:50: unsolved goals",
+     "error: Sub/S2670s7.lean:150:10: Unknown constant `Continuous.finset_sum`"
     ]
    }
   },
@@ -81545,11 +81578,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2675s3.lean:19:47: Application type mismatch: The argument",
-     "error: Sub/S2675s3.lean:26:4: Type mismatch",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -81971,11 +82002,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2676s3.lean:114:38: Function expected at",
-     "error: Sub/S2676s3.lean:293:56: Unknown identifier `R`",
-     "error: Sub/S2676s3.lean:294:30: Unknown identifier `R`"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -82071,9 +82100,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2676s5.lean:17:18: Application type mismatch: The argument",
+     "error: Sub/S2676s5.lean:27:8: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_right`",
+     "error: Sub/S2676s5.lean:61:10: linarith failed to find a contradiction"
     ]
    }
   },
@@ -82332,7 +82363,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -82393,9 +82424,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s11.lean:29:13: Tactic `unfold` failed to unfold `Audit.A2678s11.claim_1` in",
+     "error: Sub/S2678s11.lean:32:13: Tactic `unfold` failed to unfold `Audit.A2678s11.claim_1` in",
+     "error: build failed"
     ]
    }
   },
@@ -82999,9 +83032,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s18.lean:73:60: unsolved goals",
+     "error: Sub/S2678s18.lean:86:6: Type mismatch: After simplification, term",
+     "error: Sub/S2678s18.lean:88:56: unsolved goals"
     ]
    }
   },
@@ -83226,9 +83261,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s23.lean:53:34: Application type mismatch: The argument",
+     "error: Sub/S2678s23.lean:55:2: Type mismatch",
+     "error: Sub/S2678s23.lean:70:34: Application type mismatch: The argument"
     ]
    }
   },
@@ -83616,9 +83653,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s31.lean:16:18: unsolved goals",
+     "error: Sub/S2678s31.lean:33:18: unsolved goals",
+     "error: Sub/S2678s31.lean:59:4: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached"
     ]
    }
   },
@@ -83676,9 +83715,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s32.lean:24:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "Full error:",
+     "error: Sub/S2678s32.lean:11:2: unsolved goals"
     ]
    }
   },
@@ -83797,9 +83838,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2678s34.lean:112:12: unsolved goals",
+     "error: Sub/S2678s34.lean:115:6: Type mismatch: After simplification, term",
+     "error: Sub/S2678s34.lean:183:8: unsolved goals"
     ]
    }
   },
@@ -91818,6 +91861,20 @@
      "effort": "max"
     }
    }
+  },
+  "A2599s11.claim_1": {
+   "id": "A2599s11.claim_1",
+   "form": "A2599s11",
+   "paper": "math/0305373",
+   "user": "desk-ai",
+   "label": "Corollary 2",
+   "original": "In the particular case $\\rho =1$, we have the following counterpart of the Cauchy-Buniakowsky-Schwarz inequality. Let $a,A\\in \\mathbb{K}$ $\\left( \\mathbb{K}=\\mathbb{C},\\mathbb{R}\\right)$ and $f,g\\in L_{\\rho }^{2}\\left( \\Omega ,\\mathbb{K}\\right)$. If $\\int_{\\Omega }\\func{Re}\\left[ \\left( Ag\\left( s\\right) -f\\left( s\\right) \\right) \\left( \\overline{f\\left( s\\right) }-\\overline{a}\\text{ }\\overline{g}\\left( s\\right) \\right) \\right] d\\mu \\left( s\\right) \\geq 0,$ (4.4) or, equivalently $\\int_{\\Omega }\\left\\vert f\\left( s\\right) -\\frac{a+A}{2}g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\int_{\\Omega }\\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) ,$ then one has the inequality $0 \\leq \\int_{\\Omega }\\left\\vert f\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\int_{\\Omega }\\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) -\\left\\vert \\int_{\\Omega }f\\left( s\\right) \\overline{g\\left( s\\right) }d\\mu \\left( s\\right) \\right\\vert ^{2} \\leq \\frac{1}{4}\\left\\vert A-a\\right\\vert ^{2}\\left( \\int_{\\Omega }\\left\\vert g\\left( s\\right) \\right\\vert ^{2}d\\mu \\left( s\\right) \\right) ^{2}.$ (4.5)",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
