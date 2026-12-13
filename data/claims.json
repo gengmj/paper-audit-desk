@@ -4643,5 +4643,12 @@
     "severity": "轻微"
    }
   ]
+ },
+ "1507.06276": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T04:08:39Z",
+  "issue": 2793,
+  "version": "v2"
  }
 }
