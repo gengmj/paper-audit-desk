@@ -63751,7 +63751,7 @@
    "label": "Proposition 9.8",
    "original": "ν satisfies the (k·2^{k−1},3k−4,k)-linear forms condition.",
    "plain": "与 Definition 9.3 中相同的权重满足给定规格的线性形式条件，保留任意平移项和相应一致误差。",
-   "status": "frozen",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -63764,7 +63764,19 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 2559,
+    "at": "2026-12-13T04:02:41Z",
+    "module": "Sub.S2559",
+    "agent": {
+     "model": "unknown",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "open": "§9 要划分 Q^t 个盒子并一致估计越过窗口端点的坏盒子，还需 9.5；未获得带这些边界和爬升速度的证明，也未将零平移计算当成一般情形。",
    "frozen_at": "2026-12-12T11:03:55Z",
    "ai_hunt": {
