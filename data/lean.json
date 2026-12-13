@@ -30303,6 +30303,33 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2903": {
+   "id": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "issue": 2903,
+   "at": "2026-12-13T05:58:00Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Remark 1.1 (i) (as printed)",
+     "why": "原文在 p=5 时写 T_p = 11/596232，左边按定义是 4 阶矩阵，右边为域中的标量。论文未指定矩阵与标量之间的转换，同类型等式在 Lean 中无法原样表达。擅自取行列式或把标量嵌入为数量矩阵都会添加原文没有的运算。行列式读法另列于 claim_11 (intended)。"
+    },
+    {
+     "label": "Remark 1.1 (ii) (as printed)",
+     "why": "原文在 p=11 时写 T_p = 393106620416000000/23008992710579652367225919172202284572822491031943，左边按定义是 10 阶矩阵，右边为域中的标量。论文未指定矩阵与标量之间的转换，同类型等式在 Lean 中无法原样表达。擅自取行列式或把标量嵌入为数量矩阵都会添加原文没有的运算。行列式读法另列于 claim_12 (intended)。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -138653,6 +138680,366 @@
    "reports": [],
    "result": null,
    "open": "该定理为本文主定理的核心归约形式，已由 Tao 在本文证明为真；Lean 形式化证明卡在三个 Mathlib v4.36.0 尚缺失的外部深层解析数论定理：(1) Matomäki–Radziwiłł–Tao [mrt, Lemma 2.2, Theorem 2.3] 的短区间傅里叶调制乘性函数均值估计（Proposition 2.4）；(2) 区间 [ε^2 H / 2, ε^2 H] 内素数倒数和的素数定理下界（Proposition 2.6）；(3) Green–Tao [gt-selberg, Proposition 4.2] 的 Selberg 筛法 L^4 限制定理（Lemma 3.7）。作为已发表并经严格审查的真定理，在取典型完全乘性函数（如 Liouville 函数、非伪装特征扰动等）下检验均满足该上界，不存在反例。"
+  },
+  "A2903.claim_1": {
+   "id": "A2903.claim_1",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.1",
+   "original": "Let $\\mathbb{F}_q$ be the finite field of $q$ elements and let $$\\mathbb{F}_q^{\\times}=\\mathbb{F}_q\\setminus\\{0\\}=\\{a_1,a_2,\\cdots,a_{q-1}\\}.$$ Let $q\\equiv 2\\pmod 3$ be an odd prime power and let $$T_q=\\bigg[\\frac{1}{a_i^2-a_ia_j+a_j^2}\\bigg]_{1\\le i,j\\le q-1}.$$ Then $$\\det T_q=(-1)^{\\frac{q+1}{2}}2^{\\frac{q-2}{3}}\\in\\mathbb{F}_p,$$ where $p$ is the characteristic of $\\mathbb{F}_q$.",
+   "plain": "任取奇数阶有限域 K，令 q 为其元素数，且 q 除以 3 余 2。对非零元素的任意无重复完整排列，矩阵 T_q 的分母均非零，行列式等于 (−1)^((q+1)/2)·2^((q−2)/3)，且属于 K 的素子域。有限域的阶自动是素数幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_2": {
+   "id": "A2903.claim_2",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 1.1 (Conjecture 1.1, Zhi-Wei Sun)",
+   "original": "$$T_p=\\bigg[\\frac{1}{i^2-ij+j^2}\\bigg]_{1\\le i,j\\le p-1}.$$ Let $p\\equiv2\\pmod3$ be an odd prime. Then $2\\det T_p$ is a quadratic residue modulo $p$. Conjecture 1.1 holds.",
+   "plain": "对每个除以 3 余 2 的奇素数 p，矩阵行列都用 1 到 p−1 编号。分母模 p 非零，2 倍的行列式在模 p 意义下是非零平方。推论与前述猜想说的是同一件事。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_3": {
+   "id": "A2903.claim_3",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.1",
+   "original": "Given any polynomials $A(T),B(T)\\in\\mathbb{F}_q[T]$, we say that $A(T)$ and $B(T)$ are equivalent (denoted by $A(T)\\sim B(T)$) if $A(x)=B(x)$ for each $x\\in\\mathbb{F}_q$. Let $\\chi_3(\\cdot)=(\\frac{\\cdot}{3})$ be the quadratic character modulo $3$. Let $q\\equiv 2\\pmod 3$ be an odd prime power and let \\begin{equation} G(T)=1+\\frac{1}{3}\\sum_{k=2}^{q-2}\\left(\\chi_3(k)+\\chi_3(1-k)\\right)T^{k-1} +\\frac{1}{3}T^{q-2}-\\frac{2}{3}T^{q-1}. \\end{equation} Then $$(T^2+T+1)^{q-2}\\sim G(T).$$",
+   "plain": "q 是除以 3 余 2 的奇素数幂。在任意 q 元域的每个元素（包括 0）上，(T²+T+1)^(q−2) 与式 (2.1) 的 G 取值相等。χ₃ 是模 3 的勒让德符号，参数 1−k 按整数计算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_4": {
+   "id": "A2903.claim_4",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.2",
+   "original": "Let $R$ be a commutative ring and let $n$ be a positive integer. Set $P(T)=p_{n-1}T^{n-1}+\\cdots+p_1T+p_0\\in R[T]$. Then $$ \\det[P(X_iY_j)]_{1\\le i,j\\le n} =\\prod_{i=0}^{n-1}p_i\\prod_{1\\le i<j\\le n}\\left(X_j-X_i\\right)\\left(Y_j-Y_i\\right). $$",
+   "plain": "任取交换环、正整数 n、n 个系数和两组各 n 个环元素。矩阵第 i 行第 j 列为 P(XᵢYⱼ)，其行列式等于所有系数的乘积乘以两组范德蒙德差积。不要求各点互异。下标在 Lean 中从 0 开始，幂次仍是 0 到 n−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_5": {
+   "id": "A2903.claim_5",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.3 (Lerch)",
+   "original": "Now let $m$ be a positive integer. We introduce some basic facts on the permutations over $\\mathbb{Z}/m\\mathbb{Z}$. Fix an integer $a$ with $(a,m)=1$. Then the map $x\\ {\\rm mod}\\ m \\mapsto ax\\ {\\rm mod}\\ m$ induces a permutation $\\pi_a(m)$ over $\\mathbb{Z}/m\\mathbb{Z}$. Let $\\sgn(\\pi_a(m))$ denote the sign of the permutation $\\pi_a(m)$. Then $$\\sgn(\\pi_a(m))=\\begin{cases}(\\frac{a}{m})&\\mbox{if $m$ is odd},\\\\1&\\mbox{if}\\ m\\equiv2\\pmod4,\\\\(-1)^{\\frac{a-1}{2}}&\\mbox{if}\\ m\\equiv0\\pmod4,\\end{cases}$$ where $(\\frac{\\cdot}{m})$ denotes the Jacobi symbol if $m$ is odd.",
+   "plain": "任取正整数 m 和与 m 互素的整数 a。模 m 乘以 a 所得置换的符号，在 m 为奇数时等于雅可比符号，在 m 模 4 余 2 时为 1，在 4 整除 m 时为 (−1)^((a−1)/2)。a 可以为负，末项用整数指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_6": {
+   "id": "A2903.claim_6",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.4",
+   "original": "Recall that $$\\mathbb{F}_q^{\\times}=\\mathbb{F}_q\\setminus\\{0\\}=\\left\\{a_1,a_2,\\cdots,a_{q-1}\\right\\}.$$ The map $a_j\\mapsto a_j^{-1}$ $(j=1,2,\\cdots,q-1)$ induces a permutation $\\sigma_{-1}$ on $\\mathbb{F}_q^{\\times}$. We also need the following lemma.  Let notations be as above. Then $$\\sgn(\\sigma_{-1})=\\sgn(\\pi_{-1}(q-1))=(-1)^{\\frac{q+1}{2}}.$$",
+   "plain": "在任意奇数阶有限域中，非零元素取逆置换的符号等于模 q−1 取负置换的符号，都等于 (−1)^((q+1)/2)。沿用文中 q 为奇数的约定，保证指数为整数。用生成元的幂对应指数类，无须假定任意枚举本身就是按幂排列的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_7": {
+   "id": "A2903.claim_7",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Equation (3.2)",
+   "original": "\\prod_{1\\le j\\le q-1}a_j=-1.",
+   "plain": "在定理 1.1 的条件下，任意枚举的全部非零域元素相乘得到 −1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_8": {
+   "id": "A2903.claim_8",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Equation (3.3)",
+   "original": "$$ H(T)=G(T)-\\frac{2}{3}+\\frac{2}{3}T^{q-1}=\\frac{1}{3}+\\frac{1}{3} \\sum_{k=2}^{q-2}\\left(\\chi_3(k)+\\chi_3(1-k)\\right)T^{k-1} +\\frac{1}{3}T^{q-2}. $$ \\det T_q=(-1)^{\\frac{q-1}{2}}\\det\\left[H(a_i/a_j)\\right]_{1\\le i,j\\le q-1}.",
+   "plain": "在定理 1.1 的条件下，T_q 的行列式等于以 H(aᵢ/aⱼ) 为元素的行列式乘以 (−1)^((q−1)/2)。H 用原文展开式，分母 3 与每个 aⱼ 在域中均非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_9": {
+   "id": "A2903.claim_9",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Equation (3.4)",
+   "original": "\\prod_{1\\le i<j\\le q-1}\\left(a_j-a_i\\right)\\left(\\frac{1}{a_j}-\\frac{1}{a_i}\\right)=1.",
+   "plain": "在定理 1.1 的条件下，遍历所有 i<j，将 aⱼ−aᵢ 与 aⱼ⁻¹−aᵢ⁻¹ 的乘积再相乘，结果为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_10": {
+   "id": "A2903.claim_10",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Equation (3.5)",
+   "original": "\\prod_{k=2}^{q-2}\\left(\\chi_3(k)+\\chi_3(1-k)\\right)=(-2)^{\\frac{q-2}{3}}.",
+   "plain": "对每个除以 3 余 2 的奇素数幂 q，k 从 2 到 q−2（含两端）的 χ₃(k)+χ₃(1−k) 之积等于 (−2)^((q−2)/3)。先证整数恒等式，再映入有限域。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_11": {
+   "id": "A2903.claim_11",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Remark 1.1 (i) (intended)",
+   "original": "We give two examples here. Note that we also view $T_p$ as a matrix over $\\mathbb{F}_p$ if $p$ is an odd prime. {\\rm (i)} If $p=5$, then $$T_p=\\frac{11}{596232}=\\frac{1}{2}=-2.$$",
+   "plain": "原文左侧印作矩阵 T_p，字面情形列入 skipped。本条单独检验按 det T_p 理解的数值例。p=5 时，有理数矩阵的行列式恰为 11/596232，分母模 5 非零。模 5 的行列式等于该分数在域中的像，也等于 1/2 和 −2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2903.claim_12": {
+   "id": "A2903.claim_12",
+   "form": "A2903",
+   "paper": "2108.10624",
+   "user": "tianhao2316-beep",
+   "label": "Remark 1.1 (ii) (intended)",
+   "original": "We give two examples here. Note that we also view $T_p$ as a matrix over $\\mathbb{F}_p$ if $p$ is an odd prime. {\\rm (ii)} If $p=11$, then \\begin{align*} T_p=\\frac{393106620416000000}{23008992710579652367225919172202284572822491031943}=\\frac{4}{6}=2^3. \\end{align*}",
+   "plain": "原文左侧印作矩阵 T_p，字面情形列入 skipped。本条单独检验按 det T_p 理解的数值例。p=11 时，先在有理数中证明行列式恰等于列出的长分数，并核实分母模 11 非零。再在模 11 的域中证明该行列式等于这个分数的像，等于 4/6，也等于 2³。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2903,
+    "at": "2026-12-13T05:58:00Z",
+    "module": "Audit.A2903",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
   }
  }
 }
