@@ -135506,7 +135506,13 @@
      "harness_confidence": "medium"
     }
    },
-   "notified": "2026-12-13T06:34:55Z"
+   "notified": "2026-12-13T06:34:55Z",
+   "appeal": {
+    "user": "ZJYUESTC",
+    "issue": 2980,
+    "at": "2026-12-13T06:37:39Z",
+    "status": "open"
+   }
   },
   "A2876.claim_6": {
    "id": "A2876.claim_6",
