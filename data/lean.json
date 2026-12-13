@@ -37830,6 +37830,262 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3047": {
+   "id": "A3047",
+   "paper": "1207.5889",
+   "user": "lizaixi01",
+   "issue": 3047,
+   "at": "2026-12-13T08:44:22Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark 2.2",
+     "why": "Remark 2.2 非形式地解释 Brauer 图可视为缠结图（ambient isotopy class of tangles）忽略上下交叉后的平面投影；Mathlib v4.36.0 缺少三维缠结与环境同痕理论。"
+    },
+    {
+     "label": "Remark 2.5",
+     "why": "Remark 2.5 指出 Brauer 图范畴 B(delta) 是 Turaev 缠结范畴的商范畴；Mathlib v4.36.0 缺少缠结范畴与严格幺半商范畴基础设施。"
+    },
+    {
+     "label": "Theorem 2.6",
+     "why": "Theorem 2.6 给出 Brauer 图范畴 B(delta) 以四个基本图 I, X, A, U 及七组关系（及 *, sharp 变换）的生成元与关系展示；Mathlib v4.36.0 缺少自由幺半范畴的展示（generators and relations for PROPs/strict monoidal categories）以及正规表达等价类的组合归约框架，且式 (2.2)-(2.3) 含图下标简写 (I⊗I)∘A=A 与 X∘X=I。"
+    },
+    {
+     "label": "Remark 2.9",
+     "why": "Remark 2.9 陈述基本图的交换律与张量积分解规则（commutation principle），依赖 Theorem 2.6 证明中引入的正规表达（regular expression）及其等价关系 ~。"
+    },
+    {
+     "label": "Lemma 2.10",
+     "why": "Lemma 2.10 关于在左右复合置换图后正规表达等价性的保持，依赖 Theorem 2.6 证明中的正规表达与等价关系框架。"
+    },
+    {
+     "label": "Lemma 2.12",
+     "why": "Lemma 2.12 关于升降算子 L、R 在正规表达等价类上互逆的性质，依赖 Definition 2.11 与 Theorem 2.6 证明中的正规表达等价关系。"
+    },
+    {
+     "label": "Lemma 2.13",
+     "why": "Lemma 2.13 分析基本图 E 与栈状正规表达 T_s 复合后的长度约化（依赖 Figure 5 图示定义），属于 Theorem 2.6 证明的内部重写引理。"
+    },
+    {
+     "label": "Remark 2.14",
+     "why": "Remark 2.14 说明 Theorem 2.6(2) 亦可由无定向缠结范畴关系推出；Mathlib v4.36.0 缺少缠结范畴及其 Turaev 展示。"
+    },
+    {
+     "label": "Lemma 2.15",
+     "why": "Lemma 2.15(1) 陈述 I_r 为恒等态射，(2) 印作 (I_q⊗A_q)∘(U_q⊗I_q)=(U_q⊗I_q)∘(I_q⊗A_q)=I_q；其中第二项 (U_q⊗I_q)∘(I_q⊗A_q) 的源与靶均为 3q 而非 q，与 I_q 在严格分类型范畴 B(delta) 中不具同一态射类型（原意应为 (A_q⊗I_q)∘(I_q⊗U_q)=I_q）。"
+    },
+    {
+     "label": "Corollary 2.16",
+     "why": "Corollary 2.16 断言线性映射 U_p^q 与 A_q^r 分别等于升降算子 R^q 与 L^q 且互逆；其中 A_q^r 的公式印作 (I_{r+q}⊗A_q)∘(-⊗I_q) 存在下标笔误（I_{r+q} 应为 I_r 以匹配域 r+2q），且依赖 Definition 2.11 与 Lemma 2.12。"
+    },
+    {
+     "label": "Lemma 2.17",
+     "why": "Lemma 2.17 断言由 A_q, U_p 复合定义的对合 *D 与横纵反射复合 D^{*∘sharp} 一致，依赖 Brauer 图范畴 B(delta) 上任意 (p,q)-图及嵌套弧 A_q, U_p 的完整复合与张量积基础设施。"
+    },
+    {
+     "label": "Lemma 2.18",
+     "why": "Lemma 2.18 给出 Brauer 代数 B_r(delta) 作为带反自同构 * 的 K-代数的生成元 {s_i, e_i} 与关系展示及其对称群子代数 K Sym_r 的嵌入；其 (1) 依赖 Theorem 2.6 对整个 Brauer 范畴的生成元与关系展示。"
+    },
+    {
+     "label": "Lemma 2.19",
+     "why": "Lemma 2.19 的三条核心等式完全通过内嵌 LaTeX picture 图示（将对称化子/反对称化子 Sigma_epsilon(r) 与底部帽/杯弧拼接）陈述，缺乏纯代数符号表达式，需先形式化整套 Brauer 图范畴图解微积分。"
+    },
+    {
+     "label": "Remark 2.20",
+     "why": "Remark 2.20 解释 Lemma 2.19(1) 与 Lemma 2.21 中系数 1/(r-2)! 经对称性约去后仍落在 Z 上，是对图示公式的补充说明。"
+    },
+    {
+     "label": "Lemma 2.21",
+     "why": "Lemma 2.21（式 (2.7)）的公式完全由三幅 LaTeX picture 图示（Sigma_{-1}(r) 嵌套 k 条杯弧的递推恒等式）给出，依赖完整 Brauer 范畴图解运算体系。"
+    },
+    {
+     "label": "Remark 3.3",
+     "why": "Remark 3.3 说明张量表示范畴 T_G(V) 在 Joyal-Street 意义下构成对称辫子严格幺半范畴；Mathlib v4.36.0 缺少严格化张量幂范畴的辫子幺半结构。"
+    },
+    {
+     "label": "Theorem 3.4",
+     "why": "Theorem 3.4 构造并证明从 Brauer 图范畴 B(epsilon m) 到 T_G(V) 的唯一保张量积加法协变函子 F；其良定义性直接依赖 Theorem 2.6（B(delta) 的完整生成元与关系展示）及严格幺半范畴的泛性质。"
+    },
+    {
+     "label": "Remark 3.5",
+     "why": "Remark 3.5 说明 Theorem 3.4 的函子 F 是辫子严格幺半范畴间的张量函子，依赖 Theorem 3.4。"
+    },
+    {
+     "label": "Lemma 3.6",
+     "why": "Lemma 3.6 陈述 F 诱导的 Hom 空间线性映射与 U_p^q、A_q^r 交换并给出同构 F U_p^q, F A_q^r；依赖 Theorem 3.4 的函子 F 及 Corollary 2.16（其中 A_q^r 下标含 I_{r+q} 笔误）。"
+    },
+    {
+     "label": "Lemma 3.7",
+     "why": "Lemma 3.7 将 End_K(V^{⊗ r}) 上的迹与 Jones 迹 J(L) = F(A_r)∘(L⊗id_V^{⊗ r})∘F(U_r) 及 Brauer 代数上 J(D) = epsilon^r A_r∘(D⊗I_r)∘U_r 联系起来，依赖 Theorem 3.4 的 Brauer 范畴函子 F 与完整范畴复合。"
+    },
+    {
+     "label": "Theorem 4.1",
+     "why": "Theorem 4.1（正交群与辛群经典不变量理论第一基本定理 FFT，引自 [W], [GW]）断言特征 0 下 ((V^{⊗ t})^*)^G 在 t 为奇时为零、t=2r 为偶时由配对泛函 gamma_alpha 张成；Mathlib v4.36.0 缺少经典群不变量理论（Weyl FFT）。"
+    },
+    {
+     "label": "Corollary 4.2",
+     "why": "Corollary 4.2 由 Theorem 4.1 推出 ((V^{⊗ 2r})^*)^G 由左陪集代表元集 T_r 上的 gamma_alpha 张成，直接依赖 Theorem 4.1。"
+    },
+    {
+     "label": "Remark 4.3",
+     "why": "Remark 4.3 指出 T_r = Sym_{2r}/(Sym_r ⋉ (Z/2Z)^r) 与 (r,r)-Brauer 图一一对应，属于对配对集合的计数注记。"
+    },
+    {
+     "label": "Remark 4.5",
+     "why": "Remark 4.5 说明对称情形下 Lemma 4.4 某些关系可能平凡以及 gamma_{alpha pi} = +- gamma_beta，属于对 Lemma 4.4 的解释性注记。"
+    },
+    {
+     "label": "Theorem 4.6",
+     "why": "Theorem 4.6（正交群与辛群经典不变量理论第二基本定理 SFT，引自 [W], [GW]）断言 r <= d 时 {gamma_alpha} 线性无关，r > d 时所有线性关系由 Lemma 4.4 生成；Mathlib v4.36.0 缺少经典群不变量理论（Weyl SFT）。"
+    },
+    {
+     "label": "Theorem 4.8",
+     "why": "Theorem 4.8 给出 Brauer 范畴上 FFT 与 SFT 的范畴化表述（F 满、k+l <= 2d 时 F_k^l 单、k+l > 2d 时 Ker F_k^l = <Sigma_epsilon(m+1)>_k^l）；依赖 Theorem 3.4、Lemma 3.6、Theorem 4.1 与 Theorem 4.6。"
+    },
+    {
+     "label": "Remark 4.9",
+     "why": "Remark 4.9 说明 Theorem 4.8(1) 在 (k,l)=(2r,0) 与 (r,r) 分别还原线性版与自同态代数版 FFT，依赖 Theorem 4.8 与 Lemma 3.6。"
+    },
+    {
+     "label": "Corollary 4.10",
+     "why": "Corollary 4.10 由 Theorem 4.8(2) 推出 k+l <= 2d 时 <Sigma_epsilon(m+1)>_k^l = 0，直接依赖 Theorem 4.8。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "Proposition 5.1 断言辛群情形下 r > n 时 Ker F_r^r 由图示定义的元 D(p,q) 与 *D(p,q) 生成；依赖 Theorem 4.8 及 Section 5.1 的 Brauer 范畴图示元 D(p,q)。"
+    },
+    {
+     "label": "Lemma 5.2",
+     "why": "Lemma 5.2 断言辛群生成元 Phi 是整系数 Brauer 图线性组合（定义在 Z 上）；依赖 Section 5.2 中通过 LaTeX picture 图示与阶乘分数和式 (5.2) 定义的 Phi。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "Lemma 5.3 证明 Phi 满足 e_i Phi = Phi e_i = 0、Phi^2 = (n+1)! Phi、*Phi = Phi 及 Phi in Ker F_{n+1}^{n+1}；依赖图示定义的 Phi、Lemma 2.21 及函子 F。"
+    },
+    {
+     "label": "Corollary 5.4",
+     "why": "Corollary 5.4 断言 Phi/(n+1)! 是 B_{n+1}(-2n) 中对应平凡表示的中心幂等元并生成一维双边理想；依赖 Lemma 5.3 与 B_{n+1}(-2n) 的生成元展示 Lemma 2.18。"
+    },
+    {
+     "label": "Remark 5.5",
+     "why": "Remark 5.5 提及文献 [IMO] 用 Jucys-Murphy 元给出了 Phi/(n+1)! 的另一公式，属于文献注记。"
+    },
+    {
+     "label": "Remark 5.7",
+     "why": "Remark 5.7 指出先验上用 A_q, U_q 与 X_{q,q} 夹逼的元未必落在双边理想 <Phi>_r 中，属于对 Definition 5.6 的说明性注记。"
+    },
+    {
+     "label": "Lemma 5.8",
+     "why": "Lemma 5.8 证明 Sigma(2n+1) 属于 B_{2n+1}(-2n) 中的双边理想 <Phi>_{2n+1}；依赖图示定义的 Phi 及 Lemma 5.3。"
+    },
+    {
+     "label": "Theorem 5.9",
+     "why": "Theorem 5.9（辛群主定理）断言 F_r^r: B_r(-2n) -> End_{Sp(V)}(V^{⊗ r}) 在 r <= n 时单、r >= n+1 时核为单元素 Phi 生成的双边理想；依赖 Theorem 3.4、Theorem 4.8、Proposition 5.1、Lemma 5.3 与 Lemma 5.8。"
+    },
+    {
+     "label": "Remark 5.10",
+     "why": "Remark 5.10 指出 Ker F_{n+1}^{n+1} = <Phi>_{n+1} 的任一生成元必为 Phi 的非零标量倍，从而说明本文 Phi 与 [HX] 生成元相差非零常数，依赖 Corollary 5.4 与 Theorem 5.9。"
+    },
+    {
+     "label": "Lemma 6.1",
+     "why": "Lemma 6.1 断言正交群生成元 E_k (0 <= k <= m+1) 是整系数 Brauer 图线性组合；依赖 Section 6.1 中通过 LaTeX picture 图示（Figure 13）定义的 E_p。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "Lemma 6.2 给出 E_p 的三条性质 (*E_p = E_{m+1-p}, F_p E_p = E_p F_p = p!(m+1-p)! E_p, e_i E_p = E_p e_i = 0)；依赖图示定义的 E_p、F_p 与 Brauer 范畴微积分。"
+    },
+    {
+     "label": "Corollary 6.3",
+     "why": "Corollary 6.3 断言少于 m+1 条贯穿线的图 D 满足 D E_i = E_i D = 0；依赖 Lemma 6.2(3) 与 Brauer 代数的图示/生成元分解（且陈述中参数印为 n 而非 m）。"
+    },
+    {
+     "label": "Proposition 6.4",
+     "why": "Proposition 6.4 断言正交群情形下 r > m 时 Ker F_r^r 由 E_p (0 <= p <= m+1) 作为双边理想生成；依赖 Theorem 4.8 与图示定义的 E_p。"
+    },
+    {
+     "label": "Remark 6.5",
+     "why": "Remark 6.5 说明在正交群情形下 p > q 的 Figure 9 型图因 Sigma_{+1}(m+1) 全反对称而恒为零，属于对图示构造的解释注记。"
+    },
+    {
+     "label": "Lemma 6.6",
+     "why": "Lemma 6.6（式 (6.1)）的陈述完全由三幅 LaTeX picture 图示给出，涉及反对称化子 F_i 与嵌套帽杯弧的递推关系，依赖完整 Brauer 范畴图解体系。"
+    },
+    {
+     "label": "Lemma 6.7",
+     "why": "Lemma 6.7 给出 E_i = sum_{j=0}^{min_i} (-1)^j c_i(j) F_i e_i(j) F_i 的显式代数公式；依赖图示定义的 E_i、F_i、e_i(j) 及 Lemma 6.6。"
+    },
+    {
+     "label": "Remark 6.8",
+     "why": "Remark 6.8 说明 Lemma 6.7 表明 E_i 与作者前作 [LZ4, Definition 4.2] 中同名元素一致，属于文献注记。"
+    },
+    {
+     "label": "Corollary 6.9",
+     "why": "Corollary 6.9 断言对所有 0 <= i <= m+1 有 X_{i, m+1-i} E_i X_{m+1-i, i} = E_{m+1-i}；依赖图示定义的块交叉图 X_{s,t}、E_i 及 Lemma 6.7。"
+    },
+    {
+     "label": "Theorem 6.10",
+     "why": "Theorem 6.10（正交群主定理，亦见 [LZ4]）断言 F_r^r: B_r(m) -> End_{O(V)}(V^{⊗ r}) 在 r <= m 时单、r > m 时核为单元素 E = E_{floor((m+1)/2)} 生成的双边理想；依赖 Theorem 4.8、Proposition 6.4、Lemma 6.7 与 Corollary 6.9。"
+    },
+    {
+     "label": "Lemma 7.2",
+     "why": "Lemma 7.2 断言在任意域 K 上均有 Phi in Ker F_{-1,r}^r 与 E_k in Ker F_{1,r}^r；依赖图示定义的整数形式元 Phi, E_k、Theorem 3.4 的函子 F_epsilon 以及 [LZ4]/Theorem 7.3（且文中证明对 Phi 误用了错误的 Lemma 7.1）。"
+    },
+    {
+     "label": "Theorem 7.3",
+     "why": "Theorem 7.3 将范畴化 FFT 与 SFT 推广到特征 char(K) >= m+2 的域；证明依赖正特征不变量理论 [LZ4, Theorem 9.4]、[Ri] 以及倾斜模（tilting module）理论 [ALZ]，Mathlib v4.36.0 缺少这些代数群与倾斜模基础设施。"
+    },
+    {
+     "label": "Scholium 7.4",
+     "why": "Scholium 7.4 推出特征 char(K) >= m+2 时 Ker F_{epsilon,r}^r 仍由 Phi 或 E 生成；直接依赖 Theorem 7.3、Lemma 5.8 与 Theorem 5.9/6.10。"
+    },
+    {
+     "label": "Remark 7.5",
+     "why": "Remark 7.5 提及 Hu 与 Xiao 的后续结果将 Scholium 7.4 放宽至 char(K) > 2，属于文献注记。"
+    },
+    {
+     "label": "Lemma 8.1",
+     "why": "Lemma 8.1（引自 [LZ2, Proposition 7.1]）陈述 BMW 代数与 Brauer 代数的胞腔代数（cellular algebra）结构、胞腔模 W_q(lambda) 及 q -> 1 特化与 Gram 矩阵极限；Mathlib v4.36.0 缺少胞腔代数与 Birman-Murakami-Wenzl 代数基础设施。"
+    },
+    {
+     "label": "Theorem 8.2",
+     "why": "Theorem 8.2 将核生成幂等元从 Brauer 代数提升至量子群 U_q 对应的 Birman-Murakami-Wenzl 代数 BMW_r^epsilon(q)；Mathlib v4.36.0 缺少量子群 U_q、BMW 代数与胞腔代数特化理论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3066": {
+   "id": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "issue": 3066,
+   "at": "2026-12-13T08:45:11Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "S4, observation following Theorem 7",
+     "why": "此段把第二个下界的右侧印为 cfp(h̃t)，另用 δcal 却未给出它和算法两个输入误差、可用分类器最优性之间的条件。无法确定该观察的量词与假设，不能直接替换为 cfn 或自行增加最优性前提。"
+    },
+    {
+     "label": "Section 5 and supplementary experimental results",
+     "why": "各数据集上的经验比较依赖具体训练输出、样本划分及随机抽样；文中没有给出可唯一还原逐样本分数与标签的完整数据，不能将实验表中观察写成总体定理。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -178771,6 +179027,450 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3047.claim_1": {
+   "id": "A3047.claim_1",
+   "form": "A3047",
+   "paper": "1207.5889",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "Let $\\epsilon=\\epsilon(G)$ be $1$ (resp. $-1$) if $G=\\mathrm{O}(V)$ (resp. $\\mathrm{Sp}(V)$). Denote the identity map on $V$ by $\\mathrm{id}$. (1) The element $c_0$ belongs to $(V\\otimes V)^G$ and satisfies $P(c_0)=\\epsilon c_0$. (2) The maps $P$, $\\check{C}$ and $\\hat{C}$ are all $G$-equivariant, and satisfy $P^2=\\mathrm{id}^{\\otimes 2}$, $(P\\otimes\\mathrm{id})(\\mathrm{id}\\otimes P)(P\\otimes\\mathrm{id})=(\\mathrm{id}\\otimes P)(P\\otimes\\mathrm{id})(\\mathrm{id}\\otimes P)$, $P\\check{C}=\\epsilon\\check{C}$, $\\hat{C}P=\\epsilon\\hat{C}$, $\\hat{C}\\check{C}=\\epsilon\\dim V$, $(\\hat{C}\\otimes\\mathrm{id})(\\mathrm{id}\\otimes\\check{C})=\\mathrm{id}=(\\mathrm{id}\\otimes\\hat{C})(\\check{C}\\otimes\\mathrm{id})$, $(\\hat{C}\\otimes\\mathrm{id})\\circ(\\mathrm{id}\\otimes P)=(\\mathrm{id}\\otimes\\hat{C})\\circ(P\\otimes\\mathrm{id})$, and $(P\\otimes\\mathrm{id})\\circ(\\mathrm{id}\\otimes\\check{C})=(\\mathrm{id}\\otimes P)\\circ(\\check{C}\\otimes\\mathrm{id})$.",
+   "plain": "设 K 为域，V 为 m 维 K-向量空间，配备非退化对称（epsilon = 1，G = O(V)）或斜对称（epsilon = -1，G = Sp(V)）双线性型 B；设 b_1,...,b_m 与 bar_b_1,...,bar_b_m 为满足 B(bar_b_i, b_j) = delta_{ij} 的对偶基，c_0 = sum_i b_i ⊗ bar_b_i，P(v⊗w)=w⊗v，check_C(1)=c_0，hat_C(v⊗w)=B(v,w)。则：(1) c_0 是 G-不变元且 P(c_0) = epsilon * c_0；(2) P、check_C、hat_C 均为 G-等变映射，且满足对合关系、辫子关系、P∘check_C = epsilon*check_C、hat_C∘P = epsilon*hat_C、hat_C∘check_C = epsilon*m、之字形（拉直）恒等式及两个滑移恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3047,
+    "at": "2026-12-13T08:44:22Z",
+    "module": "Audit.A3047",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3047.claim_2": {
+   "id": "A3047.claim_2",
+   "form": "A3047",
+   "paper": "1207.5889",
+   "user": "lizaixi01",
+   "label": "Lemma 4.4",
+   "original": "Let $S$ be any subset of $[1,t]$ with $|S|=m+1$. Then for any $\\gamma=\\gamma_\\alpha$ as in (4.1), we have $\\sum_{\\pi\\in\\mathrm{Sym}(S)}(-1)^{|\\pi|}\\pi\\gamma=0$. In particular, for $\\alpha\\in\\mathcal{T}_r$, $\\sum_{\\pi\\in\\mathrm{Sym}(S)}(-1)^{|\\pi|}\\gamma_{\\alpha\\pi}=0$.",
+   "plain": "设 K 为特征 0 的域，V 为 m 维 K-向量空间，配备双线性型 B，令 t = 2r，S 为 [1, 2r] 中大小为 m+1 的子集，Sym(S) 为固定 S 补集的置换子群，gamma_alpha 为由 alpha in Sym_{2r} 配对定义的 (V^{⊗ 2r})^* 上线性泛函。则对任意 alpha in Sym_{2r}，交错和 sum_{pi in Sym(S)} (-1)^{|pi|} (pi · gamma_alpha) = 0 与 sum_{pi in Sym(S)} (-1)^{|pi|} gamma_{alpha * pi} = 0 均成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3047,
+    "at": "2026-12-13T08:44:22Z",
+    "module": "Audit.A3047",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3047.claim_3": {
+   "id": "A3047.claim_3",
+   "form": "A3047",
+   "paper": "1207.5889",
+   "user": "lizaixi01",
+   "label": "Lemma 7.1",
+   "original": "Let $n,r\\in\\mathbb{Z}_{>0}$. The following are equivalent for the Brauer algebras over $\\mathbb{Z}$. (1) The Brauer algebra $B_r(n)$ is semisimple. (2) The Brauer algebra $B_r(-2n)$ is semisimple. (3) $r\\leq n+1$.",
+   "plain": "论文原字面陈述：对任意正整数 n, r，对整数环 Z 上的 Brauer 代数而言，以下三者等价：(1) B_r(n) 是半单的；(2) B_r(-2n) 是半单的；(3) r <= n+1。该字面陈述为假（已被反驳）：作者将文献 [RS, Theorem 2.3] 中复数域/特征 0 域上的半单性判据误写为整数环 Z 上（并在 Lemma 7.2 证明中进一步误用到任意域 K）；当 n = 1, r = 1 时 r <= n+1 成立，但 Z 上的 1 阶 Brauer 代数 B_1(1) 同构于整数环 Z，并非半单环（理想 2Z 无补理想）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3047,
+    "at": "2026-12-13T08:44:22Z",
+    "module": "Audit.A3047",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3066.claim_1": {
+   "id": "A3066.claim_1",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 1 (also restated in S5.1)",
+   "original": "Let h1 and h2 be calibrated classifiers for G1 and G2 with equal cost with respect to gt. If μ1 ≠ μ2, and if h1 and h2 also have equal cost with respect to a different cost function g′t, then h1 and h2 must be perfect classifiers.",
+   "plain": "两组基率不同，均已校准，同时满足两种不同的等成本约束，则两组两类错误率都为零。按 S5.1 用约束不等价定义不同，按式 (2) 允许权重随组改变。Law 用分数分布 m 和正类子测度 y 表示任意分数与标签的联合分布。条件错误率有定义要求 0<μ<1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_2": {
+   "id": "A3066.claim_2",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 2",
+   "original": "If ε(ht) ≤ δcal, then |μt cfn(ht) − (1 − μt) cfp(ht)| ≤ 2δcal.",
+   "plain": "校准差距至多 d 时，两种错误率按类别概率加权的差的绝对值至多 2d。S1 按分数分布积分。gap 是残差测度 y−p m 对所有绝对值至多 1 的可测函数积分的最大值，取条件正类概率减分数的符号即达到，等于 S1 的绝对偏差期望。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_3": {
+   "id": "A3066.claim_3",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Corollary 2.1",
+   "original": "cfp(h*t) = (E[ht(x)] − E[ht(x)²])/(1−μt), cfn(h*t) = (E[ht(x)] − E[ht(x)²])/μt. (S5–S6)",
+   "plain": "任意完全校准分类器的两种错误率，分别等于分数一阶矩减二阶矩后除以负类、正类概率。右侧 ht 按本段同一个分类器理解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_4": {
+   "id": "A3066.claim_4",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Corollary 2.2",
+   "original": "For a group Gt, any perfectly calibrated classifier h*t satisfies cfn(h*t) = ((1−μt)/μt) cfp(ht). (S7)",
+   "plain": "完全校准时，假阴性率等于假阳性率乘以负正类概率比。按式 (1) 和 S7 的上下文，无星号的 ht 与左侧指同一分类器。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_5": {
+   "id": "A3066.claim_5",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 3",
+   "original": "For any cost function gt that follows the form of (2), the trivial classifier hμt is the calibrated classifier for Gt with maximum cost.",
+   "plain": "对每组非负且不全为零的权重，恒输出基率的分类器完全校准，成本不低于该组任意完全校准的分类器。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_6": {
+   "id": "A3066.claim_6",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 4",
+   "original": "Let h̃2 be the classifier derived from (3) with interpolation parameter α ∈ [0, 1]. The cost of h̃2 is given by g2(h̃2) = (1−α)g2(h2) + αg2(hμ2).",
+   "plain": "式 (3) 以概率 α 独立改报基率，成本也按相同比例混合。mixS 对所有有界可测测试函数描述分数分布和正类子测度的混合，含两端点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_7": {
+   "id": "A3066.claim_7",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 5",
+   "original": "Let ht be a classifier with ε(ht) = δcal and cost gt(ht). For any other classifier h′t, if cfp(h′t) < cfp(ht) − 4δcal/(1−μt) or cfn(h′t) < cfn(ht) − 4δcal/μt, then gt(h′t) < gt(ht) or ε(ht) > δcal.",
+   "plain": "同组另一个分类器若任一错误率下降超过指定量，则成本严格下降或原分类器校准差距严格大于 d。照印刷版保留末项无撇号的 ht，证明中考察的却是 h′t。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_8": {
+   "id": "A3066.claim_8",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 6",
+   "original": "Let ht and h′t be perfectly calibrated classifiers with cost gt(ht) ≤ gt(h′t) for some cost function gt. Then cfp(ht) ≤ cfp(h′t) and cfn(ht) ≤ cfn(h′t), with equality only if gt(ht) = gt(h′t).",
+   "plain": "同组完全校准分类器按成本排序，两类错误率均同序，其中任一相等则成本相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_9": {
+   "id": "A3066.claim_9",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 7",
+   "original": "Given h̃2, which is the classifier produced by Algorithm 1, we have that ε(h̃2) ≤ (1−α) ε(h2), where α ∈ [0, 1] is the interpolation parameter in (3).",
+   "plain": "对式 (3) 的任意插值参数，混合后的校准差距至多为原差距乘以 1−α。算法选出的参数也是其中之一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_10": {
+   "id": "A3066.claim_10",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 8",
+   "original": "Algorithm 1 produces the classifiers h1 and h̃2 that satisfy both perfect calibration and the equal-cost constraint with the lowest possible generalized false positive and false negative rates.",
+   "plain": "按正文 Feasibility 的可获得分类器集合与最优输入假设，算法给出的两组输出完全校准、等成本，对每一可获得的校准等成本竞争对逐组逐项最优。使用算法印出的比值，分母非零才有定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_11": {
+   "id": "A3066.claim_11",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 9",
+   "original": "Let h1 and h2 be classifiers with calibration δcal and cost difference at most δcost with respect to distinct cost functions gt and g′t. Furthermore, assume that every entry of A is rational with some common denominator D and is upper bounded by some maximum value M. Then, there is a constant L that depends on D and M such that cfp(ht), cfn(ht) ≤ L · max{2δcal/(1−μ1), 2δcal/(1−μ2), δcost} for t = 1, 2.",
+   "plain": "在两组基率不同的背景下，校准差距和两种不同约束的成本差均有给定上界。矩阵 A 每项有公分母 D 且不超过 M，则存在只依赖 D、M 的统一常数同时控制四个错误率。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_12": {
+   "id": "A3066.claim_12",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Section 4, Feasibility",
+   "original": "Definition 4 can be achieved if and only if h1 incurs less cost than group G2’s trivial classifier hμ2; i.e. if g1(h1) ≤ g2(hμ2).",
+   "plain": "在正文最优输入及成本排序的假设下，可获得的分类器中存在校准等成本解，恰当且仅当第一组的最优成本不超过第二组恒报基率的成本。可实施式 (3) 用对任意混合概率均可得到相应输出表示。等号按原文公式处理，成本区间退化时直接取原输入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
     }
    }
   }

@@ -4204,13 +4204,6 @@
   "issue": 2831,
   "version": "v2"
  },
- "1207.5889": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:12:11Z",
-  "issue": 2847,
-  "version": "v1"
- },
  "1108.3887": {
   "status": "done",
   "auditors": [
@@ -4539,13 +4532,6 @@
   "issue": 3037,
   "version": "v3"
  },
- "1709.02012": {
-  "user": "Taylor-Lai",
-  "status": "claimed",
-  "at": "2026-12-13T07:51:31Z",
-  "issue": 3042,
-  "version": "v2"
- },
  "1505.06411": {
   "user": "ff66ccff",
   "status": "claimed",
@@ -4615,5 +4601,12 @@
   "at": "2026-12-13T08:41:22Z",
   "issue": 3093,
   "version": "v2"
+ },
+ "1511.03171": {
+  "user": "elowen336",
+  "status": "claimed",
+  "at": "2026-12-13T08:45:56Z",
+  "issue": 3096,
+  "version": "v3"
  }
 }
