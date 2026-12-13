@@ -36044,6 +36044,147 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3039": {
+   "id": "A3039",
+   "paper": "2206.13037",
+   "user": "lizaixi01",
+   "issue": 3039,
+   "at": "2026-12-13T08:31:11Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Theorem 2.4",
+     "why": "对称广义 Wigner 矩阵的 AMP 普适性主定理依赖 GOE 状态演化外引定理 [fan2022approximate, Theorem 4.3]、Lemma 2.12、Lemma 2.13 及随机矩阵谱范数与 W_2 经验分布收敛框架，Mathlib v4.36.0 缺少随机矩阵 AMP 状态演化与高维高斯 Stein 引理基础设施。"
+    },
+    {
+     "label": "Proposition 2.7",
+     "why": "断言正交不变矩阵与退局域化有符号置换矩阵属于广义不变类（Definition 2.6），依赖正交群 O(n) 上的 Haar 测度、Weingarten 演算（Lemma C.2）及自由概率论中极限对角分布 D_diag 与对称多项式代数 Δ⟨x⟩，Mathlib v4.36.0 缺少正交群 Weingarten 理论。"
+    },
+    {
+     "label": "Theorem 2.8",
+     "why": "对称广义不变矩阵的 AMP 普适性主定理中 Onsager 系数 b_{ts} 与协方差矩阵 Σ_t 的具体函数形式 (2.6)-(2.7) 在本文中未给出（原文明确注明引用 [fan2022approximate, Section 4]），无法脱离外文未定义处方进行忠实形式化。"
+    },
+    {
+     "label": "Lemma 2.12",
+     "why": "将 AMP 普适性归约为对角张量网络普适性的核心比较引理，陈述与证明直接依赖本文未显式定义的正交不变处方 (2.6)-(2.7) 及外引结论 [fan2022approximate, Theorem 4.3]（多项式 AMP 在正交不变矩阵上的状态演化）。"
+    },
+    {
+     "label": "Lemma 2.13",
+     "why": "广义 Wigner 矩阵对角张量网络值的几乎必然普适性，证明组合了 Lemma 3.4（树图商划分与双边树刻画的期望极限）与 Lemma 3.5（四阶矩树图拷贝计数与 Borel-Cantelli 集中性），Mathlib v4.36.0 缺少随机矩阵矩方法图论展开基础设施。"
+    },
+    {
+     "label": "Lemma 2.14",
+     "why": "对称广义不变矩阵对角张量网络值的几乎必然普适性，依赖有符号置换平均、对角单项式代数 Δ⟨x⟩、Lemma 3.6、Lemma 3.7 与 Lemma 3.9（四阶矩多图连通分量分析）。"
+    },
+    {
+     "label": "Proposition 2.16",
+     "why": "中心化对角张量网络极限值为 0 的渐近自由性命题，依赖 Lemma 2.13、Lemma 2.14、Proposition C.1 以及非交叉配对格上的测地线与 Möbius 函数反演理论（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Theorem 2.21",
+     "why": "矩形广义白噪声矩阵的 AMP 普适性主定理，依赖 Lemma D.4、Lemma D.6 及未在本文显式给出的双正交不变处方 [fan2022approximate, Section 5]。"
+    },
+    {
+     "label": "Theorem 2.22",
+     "why": "矩形广义不变矩阵的 AMP 普适性主定理，其状态演化系数 {a_{ts}}, {b_{ts}}, {Ω_t}, {Σ_t} 的显式函数形式未在本文给出（引用 [fan2022approximate, Section 5]），且依赖双正交不变随机矩阵 Haar 理论与 Lemma D.4、Lemma D.9。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "why": "广义 Wigner 矩阵条件期望 E[val_T(W; x)] 的普适性，证明需要枚举树顶点的所有划分 π、构造商多图 G_π 并证明仅当 G_π 为双边树时贡献非零（依赖随机独立元高阶矩阶数估计与树边匹配组合学），超出 Mathlib 现有随机矩阵基础设施。"
+    },
+    {
+     "label": "Lemma 3.5",
+     "why": "广义 Wigner 矩阵张量网络值的几乎必然集中性 val_T - E[val_T] → 0，证明通过展开四阶中心矩 E[(val_T - E[val_T])^4]（四个树拷贝的联合划分图连通分量计数）并应用 Borel-Cantelli 引理给出 O(n^{-2}) 界。"
+    },
+    {
+     "label": "Lemma 3.6",
+     "why": "对称广义不变矩阵关于均匀随机有符号置换 Π 的条件期望普适性，依赖自由对角单项式代数 Δ⟨x⟩ 的定义、有符号置换的偶外部度匹配展开以及 Lemma 3.7。"
+    },
+    {
+     "label": "Lemma 3.7",
+     "why": "满足退局域化界 max_{i≠j}|p(M)[i,j]| < n^{-1/2+ε} 的确定性矩阵在偶外部度连通多图上互异指标和极限的存在与普适性，依赖自由对角单项式代数 Δ⟨x⟩ 与复杂的多图缩边/删边归纳。"
+    },
+    {
+     "label": "Lemma 3.9",
+     "why": "对称广义不变矩阵关于随机有符号置换 Π 的四阶矩集中性 val_T - E[val_T] → 0，证明涉及四份张量网络拷贝在有符号置换下的偶度划分与 O(n^{-2+ε}) 阶数估计及 Borel-Cantelli 引理。"
+    },
+    {
+     "label": "Lemma 3.11",
+     "why": "多项式 AMP 迭代在 W 上满足各阶 Wasserstein 收敛，直接依赖外引定理 [fan2022approximate, Theorem 4.3] 给出的正交不变矩阵 G 的状态演化、Lemma 2.12 的未定义处方以及高维矩决定性（Carleman/Schmüdgen 定理，Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 3.13",
+     "why": "多项式逼近下状态演化期望梯度与二阶矩的连续微扰界，依赖本文未显式定义的连续处方映射 (2.6)-(2.7)、多元高斯密度微扰估计以及弱可微 Lipschitz 函数的 Stein 引理（Mathlib v4.36.0 缺少多元高斯 Stein 引理）。"
+    },
+    {
+     "label": "Lemma 3.14",
+     "why": "Lipschitz AMP 与多项式 AMP 迭代的归一化 ℓ_2 误差与协方差误差归纳逼近引理，依赖 Lemma 3.11、Lemma 3.13、随机矩阵算子范数几乎必然有界及未定义处方 (2.6)-(2.7)。"
+    },
+    {
+     "label": "Lemma B.1",
+     "why": "对角单项式代数 Δ⟨x⟩ 中所有元素的归一化迹收敛与对角/非对角 n^{-1/2+ε} 退局域化界，依赖结构化的 Δ⟨x⟩ 语法归纳、条件 (2.13) 及大偏差/多项式矩展开（原文证明近 300 行）。"
+    },
+    {
+     "label": "Proposition C.1",
+     "why": "正交不变矩阵 W = O D O^T 的张量网络极限值显式组合公式，依赖非交叉配对格上的 d-测地线、配对并运算 π_V ∨ π_0 以及正交群 Weingarten 渐近展开 Lemma C.2（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma C.2",
+     "why": "正交群 O(n) 上 Haar 测度的 Weingarten 矩公式与渐近展开（含非交叉配对格 Möbius 函数），原文未给出证明而直接引用 [collins2006integration, collins2009some, banica2011asymptotic]，且 Mathlib v4.36.0 缺少正交群 Weingarten 函数理论。"
+    },
+    {
+     "label": "Proposition D.1",
+     "why": "双正交不变矩阵与双边随机有符号置换矩形矩阵满足矩形广义不变定义，依赖 O(m) × O(n) Haar 测度、对称嵌入对角单项式代数 Δ⟨x, I_m, I_n⟩ 及 Lemma D.2。"
+    },
+    {
+     "label": "Lemma D.2",
+     "why": "矩形矩阵对称嵌入 M̃ 上对角单项式代数 Δ⟨x, I_m, I_n⟩ 的分块迹极限与 n^{-1/2+ε} 退局域化界（Lemma B.1 的矩形推广，原文证明约 265 行）。"
+    },
+    {
+     "label": "Lemma D.4",
+     "why": "矩形 AMP 普适性的比较引理（Lemma 2.12 的矩形版本），直接依赖本文未显式给出的双正交不变状态演化处方 [fan2022approximate, Section 5] 与外引定理 [fan2022approximate, Theorem 5.3]。"
+    },
+    {
+     "label": "Lemma D.5",
+     "why": "矩形多项式 AMP 迭代到交替对角张量网络的分解引理：原文陈述存在印刷笔误与量化歧义——(1) 正文误将 (D.9) 中的 \\tilde{v}_t: \\R^{t+\\ell} \\to \\R 印作 \\tilde{v}_{t+1}: \\R^{t+\\ell} \\to \\R；(2) Definition D.3 将 \\val_T 按 1/n 归一化，而 (D.12) 左侧经验均值 \\langle p(\\cdot)\\rangle 对 \\R^m 向量按 1/m 归一化（原文证明漏写了 m/n 因子），且引理未指明有限集 \\cF_1, \\cF_2 是否独立于维数 (m, n)（若独立于 (m, n) 则 (D.12) 因缺失 n/m 因子不成立，若允许依赖 (m, n) 则与后文在 m, n \\to \\infty 下对固定 T 应用 Lemma D.4(3) 冲突），难以在无歧义的前提下忠实照原文形式化。"
+    },
+    {
+     "label": "Lemma D.6",
+     "why": "矩形广义白噪声矩阵交替对角张量网络值的几乎必然普适性，证明组合了 Lemma D.7（二部树商图期望展开）与 Lemma D.8（四阶矩 Borel-Cantelli 集中性）。"
+    },
+    {
+     "label": "Lemma D.7",
+     "why": "矩形广义白噪声矩阵条件期望 E[val_T(W; x; y)] 的普适性，依赖二部树顶点的交替商划分图与双边二部树刻画（Lemma 3.4 的矩形推广）。"
+    },
+    {
+     "label": "Lemma D.8",
+     "why": "矩形广义白噪声矩阵交替张量网络值的四阶矩几乎必然集中性（Lemma 3.5 的矩形推广，依赖四份二部树拷贝的联合划分图计数与 Borel-Cantelli 引理）。"
+    },
+    {
+     "label": "Lemma D.9",
+     "why": "矩形广义不变矩阵交替对角张量网络值的几乎必然普适性，依赖双边有符号置换平均、对称嵌入代数 Δ⟨x, I_m, I_n⟩、Lemma D.10、Lemma D.11 与 Lemma D.12。"
+    },
+    {
+     "label": "Lemma D.10",
+     "why": "矩形广义不变矩阵关于独立均匀随机有符号置换 (Π_U, Π_V) 的条件期望普适性（Lemma 3.6 的矩形推广，依赖 Lemma D.11）。"
+    },
+    {
+     "label": "Lemma D.11",
+     "why": "对称嵌入矩阵 M̃ 在偶外部度连通多图上 Δ⟨x, I_m, I_n⟩ 互异指标和极限的存在与普适性（Lemma 3.7 的矩形推广）。"
+    },
+    {
+     "label": "Lemma D.12",
+     "why": "矩形广义不变矩阵关于 (Π_U, Π_V) 的四阶矩几乎必然集中性（Lemma 3.9 的矩形推广，依赖四份二部拷贝的图分量计数与 Borel-Cantelli 引理）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -169765,6 +169906,118 @@
    "reports": [],
    "result": null,
    "open": "上界依赖 Proposition 4.3 的 Stallings 核图计数与拓扑边细分界（Mathlib v4.36.0 尚无核图折叠与代数扩张理论），下界依赖外部引用的 Theorem 8.1（Puder-Wu 2014 关于本原字增长率 2k-3 的定理）及随机字最长重复子字对数界；已在 k=2, m∈{1,2} 及 k=3, m∈{1,2,3} 情形核验无反例，与公式完全吻合。"
+  },
+  "A3039.claim_1": {
+   "id": "A3039.claim_1",
+   "form": "A3039",
+   "paper": "2206.13037",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "Under the assumptions of Lemma~\\ref{lemma:Wignermoments}, for any diagonal tensor network $T=(\\cV,\\cE,\\{q_v\\}_{v \\in \\cV})$ in $k$ variables, $\\lim_{n \\to \\infty} \\val_{T}(\\bS/n; \\bx_1,\\ldots,\\bx_k)=\\prod_{v \\in \\cV} \\E[q_v(X_1,\\ldots,X_k)]$.",
+   "plain": "在 Lemma 2.13 与 Definition 2.3 的方差剖面假设下：设随机（或确定性）向量序列 (x_1,...,x_k) 几乎必然满足各阶 Wasserstein 收敛 (x_1,...,x_k) →_W μ（μ 为具有各阶有限矩的 ℝ^k 概率测度），S ∈ ℝ^{n×n} 为对称非负确定性方差剖面矩阵，满足 0 ≤ S[i,j] ≤ C、max_i |⟨s_i⟩ - 1| → 0，且对任意多项式 q 几乎必然有 max_i |⟨q(x) ⊙ s_i⟩ - ⟨q(x)⟩⟨s_i⟩| → 0。则对任意 k 元对角张量网络（有限树 T=(V,E,{q_v})），几乎必然有 lim_{n→∞} val_T(S/n; x_1,...,x_k) = ∏_{v∈V} E[q_v(X_1,...,X_k)]。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3039,
+    "at": "2026-12-13T08:31:11Z",
+    "module": "Audit.A3039",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3039.claim_2": {
+   "id": "A3039.claim_2",
+   "form": "A3039",
+   "paper": "2206.13037",
+   "user": "lizaixi01",
+   "label": "Lemma 3.3",
+   "original": "Let $\\x_1,\\ldots,\\x_k \\in \\R^n$ and $(X_1,\\ldots,X_k)$ be such that $(\\x_1,\\ldots,\\x_k) \\toW (X_1,\\ldots,X_k)$. For a finite index set $\\cS$, let $(q_s:s \\in \\cS)$ be $|\\cS|$ continuous functions satisfying the polynomial growth condition~(\\ref{eq:polygrowth}) for some order $p \\geq 1$. Then $\\lim_{n \\to \\infty} \\frac{1}{n^{|\\cS|}}\\sum_{\\bi \\in [n]^\\cS}^* \\prod_{s \\in \\cS} q_s(x_1[i_s],\\ldots,x_k[i_s]) = \\lim_{n \\to \\infty} \\frac{1}{n^{|\\cS|}}\\sum_{\\bi \\in [n]^\\cS} \\prod_{s \\in \\cS} q_s(x_1[i_s],\\ldots,x_k[i_s]) = \\prod_{s \\in \\cS} \\E[q_s(X_1,\\ldots,X_k)]$.",
+   "plain": "设向量序列 (x_1,...,x_k) ∈ (ℝ^n)^k 满足各阶 Wasserstein 收敛 (x_1,...,x_k) →_W μ，S 为有限指标集，{q_s}_{s∈S} 为连续且满足某阶 p ≥ 1 多项式增长条件 (1.2) 的函数。则当 n → ∞ 时，互异指标求和 (1/n^{|S|}) ∑^*_{i∈[n]^S} ∏_{s∈S} q_s(x[i_s]) 与无限制指标求和 (1/n^{|S|}) ∑_{i∈[n]^S} ∏_{s∈S} q_s(x[i_s]) 均收敛于 ∏_{s∈S} E[q_s(X_1,...,X_k)]。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3039,
+    "at": "2026-12-13T08:31:11Z",
+    "module": "Audit.A3039",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3039.claim_3": {
+   "id": "A3039.claim_3",
+   "form": "A3039",
+   "paper": "2206.13037",
+   "user": "lizaixi01",
+   "label": "Lemma 3.10",
+   "original": "Fix any $t \\geq 1$. Let $(\\tilde\\ub_1, \\tilde\\zb_1, \\ldots, \\tilde\\zb_t, \\tilde\\ub_t)$ be the iterates of any algorithm of the form \\eqref{eq:aux_AMP_sym}, where $\\{\\tilde{b}_{ts}\\}$ are scalar constants and $\\tilde{u}_{t+1}:\\R^{t+k} \\to \\R$ are polynomial functions applied row-wise. Then for any polynomial $p: \\RR^{2t+k} \\to \\RR$ and for some finite set $\\cF$ of diagonal tensor networks in $k+1$ variables, $\\langle p(\\tilde\\ub_1, \\ldots, \\tilde\\ub_t,\\tilde\\zb_1, \\ldots, \\tilde\\zb_t, \\fb_1, \\ldots, \\fb_k) \\rangle = \\sum_{T \\in \\cF} \\val_T(\\bW; \\ub_1, \\fb_1, \\ldots, \\fb_k)$.",
+   "plain": "固定任意 t ≥ 1，设对称多项式 AMP 迭代 (3.24) 由标量系数 b̃_{sr} 与按分量作用的多项式函数 ũ_{s+1} 生成。则对任意多元多项式 p : ℝ^{2t+k} → ℝ，存在仅依赖于算法多项式/系数与 p 的有限个 (k+1) 元对角张量网络集合 F，使得对任意维数 n、对称矩阵 W ∈ ℝ^{n×n}、初值 u_1 及辅助向量 f_1,...,f_k，经验均值 ⟨p(ũ_1,...,ũ_t, z̃_1,...,z̃_t, f_1,...,f_k)⟩ = ∑_{T∈F} val_T(W; u_1, f_1,...,f_k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3039,
+    "at": "2026-12-13T08:31:11Z",
+    "module": "Audit.A3039",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3039.claim_4": {
+   "id": "A3039.claim_4",
+   "form": "A3039",
+   "paper": "2206.13037",
+   "user": "lizaixi01",
+   "label": "Lemma A.1",
+   "original": "Let $\\mu_X$ and $\\mu_Y$ be probability laws on $\\R^m$ and $\\R^n$ having finite moments of all orders, such that multivariate polynomials are dense in the real $L^2$-spaces $L^2(\\mu_X)$ and $L^2(\\mu_Y)$. Then multivariate polynomials are also dense in $L^2(\\mu_X \\times \\mu_Y)$.",
+   "plain": "设 μ_X、μ_Y 分别为 ℝ^m、ℝ^n 上具有各阶有限矩的概率测度，若多元多项式分别在实 Hilbert 空间 L^2(μ_X) 与 L^2(μ_Y) 中稠密，则多元多项式在乘积测度空间 L^2(μ_X × μ_Y) 中亦稠密。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3039,
+    "at": "2026-12-13T08:31:11Z",
+    "module": "Audit.A3039",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }

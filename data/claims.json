@@ -4264,13 +4264,6 @@
   "issue": 2834,
   "version": "v2"
  },
- "2206.13037": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:03:18Z",
-  "issue": 2838,
-  "version": "v5"
- },
  "1207.5889": {
   "user": "lizaixi01",
   "status": "claimed",
@@ -4690,6 +4683,13 @@
   "status": "claimed",
   "at": "2026-12-13T08:18:57Z",
   "issue": 3073,
+  "version": "v1"
+ },
+ "1911.05883": {
+  "user": "tianhao2316-beep",
+  "status": "claimed",
+  "at": "2026-12-13T08:32:09Z",
+  "issue": 3083,
   "version": "v1"
  }
 }
