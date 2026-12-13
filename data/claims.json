@@ -4205,23 +4205,6 @@
   "issue": 2594,
   "version": "v2"
  },
- "2111.11021": {
-  "user": "zhangsan706",
-  "status": "claimed",
-  "at": "2026-12-13T03:24:58Z",
-  "issue": 2770,
-  "version": "v5",
-  "lead_for": [
-   {
-    "label": "Eq.(1b1) and zeta_5 example values s_{zeta_5,p}(7,5), p=0..5",
-    "severity": "笔误"
-   },
-   {
-    "label": "Examples subsection: mu=6 specialization display of Theorem th-mp",
-    "severity": "笔误"
-   }
-  ]
- },
  "2204.02670": {
   "status": "done",
   "auditors": [

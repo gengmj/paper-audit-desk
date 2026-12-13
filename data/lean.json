@@ -24149,7 +24149,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -24190,7 +24190,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -24219,7 +24219,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -24249,6 +24249,31 @@
     "harness": "deepseek-harness",
     "harness_version": "unknown",
     "effort": "max"
+   },
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2787": {
+   "id": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "issue": 2787,
+   "at": "2026-12-13T04:01:46Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Proof of Theorem 1, (8) (eq:smu)",
+     "why": "证明中的第二个和式在外层求和号之外仍用未绑定的 i，包括上界 ℓ_i 和 m_i。照印刷式无法形成闭命题。改作零余数类会更改下标，且原文取正数列会影响 μ=0。定理本身已完整形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
    },
    "package": true
   }
@@ -106762,6 +106787,874 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A2787.claim_1": {
+   "id": "A2787.claim_1",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 1 (th-mp)",
+   "original": "Let $k$, $p$ and $μ$ be integers with $k≥ 2$, $p≥ 0$ and $μ≥ 0$. Assume that $\\gcd(a_1,a_2,…,a_k)=1$. We have s_p^{(μ)}(a_1,a_2,…,a_k):=∑_{d(n)≤ p}n^μ =\\frac{1}{μ+1}∑_{κ=0}^{μ}\\binom{μ+1}{κ}B_{κ}a_1^{κ-1}∑_{i=0}^{a_1-1}(m_i^{(p)})^{μ+1-κ} +\\frac{B_{μ+1}}{μ+1}(a_1^{μ+1}-1), where $B_n$ are Bernoulli numbers, defined in (\\ref{eq:ber}), and $\\{m_0^{(p)},m_1^{(p)},…,m_{a_1-1}^{(p)}\\}$ is the $p$-ap\\'ery set of $A=\\{a_1,a_2,…,a_k\\}$ and $a_1=\\min_{1≤ i≤ k}a_i$.",
+   "plain": "任意至少两个互素（整体最大公因数为一）的正整数，以最小者为首项。任意 p、μ≥0，所有表示数不超过 p 的非负整数的 μ 次幂和等于原式。den 按尾部各系数递归计数，ap 的阈值刻画由第26条保证。κ=0 时用 a^κ/a，B₁=−1/2，0^0=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_2": {
+   "id": "A2787.claim_2",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 1 (4)–(6)",
+   "original": "Let $k$, $p$ and $μ$ be integers with $k≥ 2$ and $p≥ 0$. Assume that $\\gcd(a_1,a_2,…,a_k)=1$. We have g_p(a_1,a_2,…,a_k)=\\max_{0≤ i≤ a_1-1}m_i^{(p)}-a_1 , n_p(a_1,a_2,…,a_k)=\\frac{1}{a_1}∑_{i=0}^{a_1-1}m_i^{(p)}-\\frac{a_1-1}{2}, s_p(a_1,a_2,…,a_k)=\\frac{1}{2 a_1}∑_{i=0}^{a_1-1}(m_i^{(p)})^2-\\frac{1}{2}∑_{i=0}^{a_1-1}m_i^{(p)}+\\frac{a_1^2-1}{12}.",
+   "plain": "同一条件下，最大缺口为最大 Apéry 元减首项，个数与总和由一、二次矩给出。p=0 且首项为 1 时缺口为空，最大值原文未定义，按两元公式延拓为 −1。计数与总和仍取空和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_3": {
+   "id": "A2787.claim_3",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 2 (cor-mp2)",
+   "original": "For a non-negative integer $p$, we have g_p(a,b)=(p+1)a b-a-b, n_p(a,b)=\\frac{1}{2}((2 p+1)a b-a-b+1), s_p(a,b)=\\frac{1}{12}(2(3 p^2+3 p+1)a^2 b^2-3(2 p+1)a b(a+b) \\qquad +a^2+b^2+3 a b-1 ).",
+   "plain": "任意互素正整数 a,b 和非负 p 下的最大缺口、个数和总和。两元式对称，允许任意次序；无缺口时采用 −1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_4": {
+   "id": "A2787.claim_4",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 2 (th-hh)",
+   "original": "Assume that $λ^{a_1}\\ne 1$. Then, for a non-negative integer $μ$, s^{(μ)}_{λ,p}(a_1,…,a_k) =∑_{n=0}^μ\\frac{(-a_1)^n}{(λ^{a_1}-1)^{n+1}}\\binom{μ}{n}∑_{j=0}^n\\eul{n}{n-j}λ^{j a_1}∑_{i=0}^{a_1-1}(m_i^{(p)})^{μ-n}λ^{m_i^{(p)}} +\\frac{(-1)^{μ+1}}{(λ-1)^{μ+1}}∑_{j=0}^μ\\eul{μ}{μ-j}λ^j.",
+   "plain": "任意非负 p、μ，复数 λ 满足 λ^a≠1，按原式给出加权幂和。ep 从 1 按欧拉多项式递推，j 次系数为欧拉数 ⟨n,n−j⟩。保留 n=0、λ=0。证明对有限生成式施加 λ d/dλ，避免假设级数收敛。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_5": {
+   "id": "A2787.claim_5",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 3 (th1)",
+   "original": "If $λ^{a_1}\\ne1$, then s_{λ,p}(a_1,a_2,…,a_k):=s_{λ,p}^{(1)}(a_1,a_2,…,a_k) =\\frac{1}{λ^{a_1}-1}∑_{i=0}^{a_1-1}m_i^{(p)}λ^{m_i^{(p)}} -\\frac{a_1λ^{a_1}}{(λ^{a_1}-1)^2}∑_{i=0}^{a_1-1}λ^{m_i^{(p)}}+\\frac{λ}{(λ-1)^2}.",
+   "plain": "λ^a≠1 时的加权一次和，所有余数类都包括，未添加 λ 非零的条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_6": {
+   "id": "A2787.claim_6",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 3 (cor-w)",
+   "original": "Assume that $λ^a\\ne 1$ and $λ^b\\ne 1$. For $p≥ 0$, we have s_{λ,p}(a,b):=∑_{d(n;a,b)≤ p}λ^{n}n =\\frac{λ}{(λ-1)^2}+\\frac{a bλ^{p a b}((p+1)λ^{a b}-p)}{(λ^a-1)(λ^b-1)} -\\frac{λ^{p a b}(λ^{a b}-1)((a+b)λ^{a+b}-aλ^a-bλ^b)}{(λ^a-1)^2(λ^b-1)^2}.",
+   "plain": "两正整数互素，λ 的 a、b 次方均不等于 1。任意非负 p 的加权一次和，含 p=0 的备注情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_7": {
+   "id": "A2787.claim_7",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Theorem 4 (th1b)",
+   "original": "If $λ\\ne 0,1$ and $λ^{a_1}=1$, then for $p≥ 0$ $$ s_{λ,p}(a_1,a_2,…,a_k)=\\frac{1}{2 a_1}∑_{i=0}^{a_1-1}(m_i^{(p)})^2λ^i-\\frac{1}{2}∑_{i=0}^{a_1-1}m_i^{(p)}λ^i+\\frac{λ}{(λ-1)^2}. $$",
+   "plain": "λ 非零且非 1，λ^a=1。各余数类以 λ^i 加权，对应 Apéry 元的一、二次矩给出总和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_8": {
+   "id": "A2787.claim_8",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Corollary 4 (cor1)",
+   "original": "When $a_1$ is odd, we have $$ s_{-1,p}(a_1,a_2,…,a_k)=-\\frac{1}{2}∑_{i=0}^{a_1-1}(-1)^{m_i^{(p)}}m_i^{(p)}+\\frac{a_1}{4}∑_{i=0}^{a_1-1}(-1)^{m_i^{(p)}}-\\frac{1}{4}. $$",
+   "plain": "首项为奇数，取 λ=−1 得到交错和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_9": {
+   "id": "A2787.claim_9",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Equation (7) (eq:p=2)",
+   "original": "\\{m_i^{(p)}|0≤ i≤ a-1\\}=\\{b(p a+i)|0≤ i≤ a-1\\},",
+   "plain": "两元时 Apéry 集是所有 b(pa+i) 组成的集合。按 bi 模 a 置换余数类，不假设第 i 个元素就是 b(pa+i)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_10": {
+   "id": "A2787.claim_10",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Equation (12) (eq:1b1)",
+   "original": "If $λ\\ne 1$ and $λ^b=1$, we have s_{λ,p}(a,b) =\\frac{1}{λ^{a}-1}∑_{i=0}^{a-1} b(p a+i)λ^{b(p a+i)} -\\frac{aλ^{a}}{(λ^{a}-1)^2}∑_{i=0}^{a-1}λ^{b(p a+i)}+\\frac{λ}{(λ-1)^2} =\\frac{1}{λ^{a}-1}∑_{i=0}^{a-1} b(p a+i) -\\frac{a^2λ^{a}}{(λ^{a}-1)^2}+\\frac{λ}{(λ-1)^2} =\\frac{a b((2 p+1)a-1)}{2(λ^{a}-1)}-\\frac{a^2λ^{a}}{(λ^{a}-1)^2}+\\frac{λ}{(λ-1)^2}.",
+   "plain": "互素正整数 a,b，λ≠1 且 λ^b=1 时的闭式。λ^a≠1 随互素性推出，允许 a>b，涵盖文末例子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_11": {
+   "id": "A2787.claim_11",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§2 Examples, μ=6 specialization of Theorem 1",
+   "original": "When $μ=6$ in Theorem \\ref{th-mp}, we have s_p^{(6)}(a_1,…,a_k) =\\frac{1}{7 a_1}∑_{i=1}^{a_1-1}(m_i^{(p)})^7-\\frac{1}{2}∑_{i=1}^{a_1-1}(m_i^{(p)})^6+\\frac{a_1}{2}∑_{i=1}^{a_1-1}(m_i^{(p)})^5-\\frac{a_1^3}{6}∑_{i=1}^{a_1-1}(m_i^{(p)})^3 +\\frac{a_1^5}{42}∑_{i=1}^{a_1-1}m_i^{(p)}.",
+   "plain": "保留五个和式原印的下限 1，命题量化全部参数。p>0 时零余数类可有非零贡献。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_12": {
+   "id": "A2787.claim_12",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, ζ₅, (7,5), p=0",
+   "original": "s_{ζ_5,0}(7,5)=34ζ_5+2ζ_5^2+65ζ_5^3+13ζ_5^4,",
+   "plain": "对任意本原五次单位根，检验 (7,5) 在 p=0 的原印加权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_13": {
+   "id": "A2787.claim_13",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, ζ₅, (7,5), p=1",
+   "original": "s_{ζ_5,1}(7,5)=286ζ_5+156ζ_5^2+366ζ_5^3+216ζ_5^4+105,",
+   "plain": "对任意本原五次单位根，检验 (7,5) 在 p=1 的原印加权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_14": {
+   "id": "A2787.claim_14",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, ζ₅, (7,5), p=2",
+   "original": "s_{ζ_5,2}(7,5)=784ζ_5+555ζ_5^2+912ζ_5^3+664ζ_5^4+455,",
+   "plain": "对任意本原五次单位根，检验 (7,5) 在 p=2 的原印加权和。一次项照录 784，未作改动。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_15": {
+   "id": "A2787.claim_15",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, ζ₅, (7,5), p=3",
+   "original": "s_{ζ_5,3}(7,5)=1525ζ_5+1199ζ_5^2+1703ζ_5^3+1357ζ_5^4+1050,",
+   "plain": "对任意本原五次单位根，检验 (7,5) 在 p=3 的原印加权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_16": {
+   "id": "A2787.claim_16",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, ζ₅, (7,5), p=4",
+   "original": "s_{ζ_5,4}(7,5)=2512ζ_5+2088ζ_5^2+2739ζ_5^3+2295ζ_5^4+1890,",
+   "plain": "对任意本原五次单位根，检验 (7,5) 在 p=4 的原印加权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_17": {
+   "id": "A2787.claim_17",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, ζ₅, (7,5), p=5",
+   "original": "s_{ζ_5,5}(7,5)=3744ζ_5+3222ζ_5^2+4020ζ_5^3+3478ζ_5^4+2975.",
+   "plain": "对任意本原五次单位根，检验 (7,5) 在 p=5 的原印加权和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_18": {
+   "id": "A2787.claim_18",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Table 1",
+   "original": "Table 1. n = 1,…,100. d(n) = 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 2, 3, 3, 3, 3, 3, 4, 3, 4, 4, 4, 4, 4, 5, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 11, 10, 10, 11, 11, 12, 11, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 16",
+   "plain": "依表格上下两行合并各列，逐一给出 (5,7,11) 在 n=1 至 100 的表示数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_19": {
+   "id": "A2787.claim_19",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§2 Examples, (5,7,11), p=4",
+   "original": "For example, let $μ=4$. Since $m_0^{(4)}=50$, $m_1^{(4)}=51$, $m_2^{(4)}=47$, $m_3^{(4)}=53$ and $m_4^{(4)}=49$, by Corollary \\ref{cor-mp} we have g^{(4)}(5,7,11)=53-5=48, n^{(4)}(5,7,11)=\\frac{50+51+47+53+49}{5}-\\frac{5-1}{2}=48, s^{(4)}(5,7,11) =\\frac{50^2+51^2+47^2+53^2+49^2}{2\\cdot 5}-\\frac{50+51+47+53+49}{2}+\\frac{5^2-1}{12} =1129.",
+   "plain": "原文引句写 μ=4，按 m 的上标及后文取 p=4。五个阈值分别为 50、51、47、53、49，最大缺口和个数均为 48，总和为 1129。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_20": {
+   "id": "A2787.claim_20",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§2 Examples, (5,7,11), sixth power",
+   "original": "So, for $(5,7,11)$ and $p=4$, we have s_4^{(6)}(5,7,11) =\\frac{50^7+51^7+47^7+53^7+49^7}{7\\cdot 5}-\\frac{50^6+51^6+47^6+53^6+49^6}{2} +\\frac{5(50^5+51^5+47^5+53^5+49^5)}{2}-\\frac{5^3(50^3+51^3+47^3+53^3+49^3)}{6} +\\frac{5^5(50+51+47+53+49)}{42} =79330369495.",
+   "plain": "p=4 的实际六次幂和，独立于上面的印刷通式，按所有余数类计算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_21": {
+   "id": "A2787.claim_21",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, nonrepresentable numbers",
+   "original": "In fact, the weight power sum of nonrepresentable numbers is given by λ^1\\cdot 1^μ + λ^2\\cdot 2^μ + λ^3\\cdot 3^μ + λ^4\\cdot 4^μ + λ^5\\cdot 5^μ+λ^6\\cdot 6^μ + λ^7\\cdot 7^μ+ λ^8\\cdot 8^μ + λ^9\\cdot 9^μ + λ^{10}\\cdot 10^μ +λ^{11}\\cdot 11^μ + λ^{12}\\cdot 12^μ + λ^{13}\\cdot 13^μ + λ^{15}\\cdot 15^μ +λ^{16}\\cdot 16^μ + λ^{18}\\cdot 18^μ + λ^{19}\\cdot 19^μ + λ^{21}\\cdot 21^μ+λ^{22}\\cdot 22^μ + λ^{24}\\cdot 24^μ + λ^{25}\\cdot 25^μ + λ^{27}\\cdot 27^μ +λ^{30}\\cdot 30^μ + λ^{32}\\cdot 32^μ + λ^{33}\\cdot 33^μ + λ^{35}\\cdot 35^μ +λ^{36}\\cdot 36^μ + λ^{38}\\cdot 38^μ + λ^{39}\\cdot 39^μ + λ^{41}\\cdot 41^μ+λ^{44}\\cdot 44^μ + λ^{47}\\cdot 47^μ + λ^{50}\\cdot 50^μ + λ^{53}\\cdot 53^μ +λ^{61}\\cdot 61^μ + λ^{64}\\cdot 64^μ + λ^{67}\\cdot 67^μ.",
+   "plain": "按 nonrepresentable 取 p=0。对任意 μ 和 λ≠1，用文中逐项列出的全部缺口计算加权幂和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_22": {
+   "id": "A2787.claim_22",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, μ=2, λ=∛2",
+   "original": "s^{(2)}_{(\\sqrt[3]{2})}(14,17,20,23,26,29) =21528522+31320173525\\sqrt[3]{2}+659369214\\sqrt[3]{4},",
+   "plain": "取正实数立方根 x，∛4 写作 x²。此例及随后三例均为同一组六个生成元，p=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_23": {
+   "id": "A2787.claim_23",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, μ=3, λ=7",
+   "original": "s^{(3)}_{7}(14,17,20,23,26,29) =126153136547718860397749189364814847897329040723302499959511892,",
+   "plain": "六个生成元的不可表示数，权重为 7 的三次幂和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_24": {
+   "id": "A2787.claim_24",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, μ=4, λ=−1/2",
+   "original": "s^{(4)}_{-1/2}(14,17,20,23,26,29) =-\\frac{252455039549405466513}{147573952589676412928},",
+   "plain": "权重为负二分之一时的四次幂和，精确有理数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_25": {
+   "id": "A2787.claim_25",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Examples, μ=5, λ=4+3i",
+   "original": "s^{(5)}_{4+3\\sqrt{-1}}(14,17,20,23,26,29) =58604955584641578954030966530484875253297329000101560480 -69984733631939902694215153740002368436325991046609895240\\sqrt{-1}.",
+   "plain": "权重为 4+3i 时的五次幂和，分别计算实部与虚部。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_26": {
+   "id": "A2787.claim_26",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§2 Uniqueness of p-Apéry representatives",
+   "original": "\\item[(1)] $m_i^{(p)}\\equiv i\\pmod{a_1}$ \\item[(2)] $m_i^{(p)}\\in S_p(a_1,a_2,…,a_k)$ \\item[(3)] $m_i^{(p)}-a_1\\not\\in S_p(a_1,a_2,…,a_k)$ Therefore, each $m_i^{(p)}$ ($0≤ i≤ a_1-1$) is determined uniquely.",
+   "plain": "各余数类中恰有一个数满足同余、表示数大于 p、减 a 后离开 S_p 三条件，且它是阈值。小于 a 时减 a 直接为负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_27": {
+   "id": "A2787.claim_27",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§3 Before Theorem 4",
+   "original": "If $μ=1$, $λ\\ne 1$ and $λ^{a_1}=λ^{a_2}=\\cdots=λ^{a_k}=1$, then $\\gcd(a_1,a_2,…,a_k)\\ne 1$. So, we can choose $a_j$ such that $λ^{a_j}\\ne 1$.",
+   "plain": "首项和尾部整体互素，λ≠1，必有某个生成元的相应幂不为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_28": {
+   "id": "A2787.claim_28",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "§1 Sylvester formulas and Brown–Shiue (3)",
+   "original": "When $p=0$ and $k=2$, it is not difficult in finding explicit forms for the Frobenius and Sylvester numbers. According to Sylvester, for positive integers $a$ and $b$ with $\\gcd(a,b)=1$, g(a,b)=(a-1)(b-1)-1{\\rm \\cite{sy1884}}, n(a,b)=\\frac{1}{2}(a-1)(b-1){\\rm \\cite{sy1882}}. The explicit formula of the Sylvester sum was discovered by Brown and Shiue \\cite{bs93} much later than the discovery of the explicit formulas of these two numbers. s(a,b)=\\frac{1}{12}(a-1)(b-1)(2 a b-a-b-1).",
+   "plain": "互素正整数在 p=0 的两元公式，包括式 (3)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_29": {
+   "id": "A2787.claim_29",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Remark after Theorem 2",
+   "original": "If one wants to avoid $0^0=1$ (e.g., in computational calculations), we use the formula s^{(μ)}_{λ,p}(a_1,…,a_k) =∑_{n=0}^{μ-1}\\frac{(-a_1)^n}{(λ^{a_1}-1)^{n+1}}\\binom{μ}{n}∑_{j=0}^n\\eul{n}{n-j}λ^{j a_1}∑_{i=0}^{a_1-1}(m_i^{(p)})^{μ-n}λ^{m_i^{(p)}} +\\frac{(-a_1)^μ}{(λ^{a_1}-1)^{μ+1}}∑_{j=0}^μ\\eul{μ}{μ-j}λ^{j a_1}∑_{i=0}^{a_1-1}λ^{m_i^{(p)}} +\\frac{(-1)^{μ+1}}{(λ-1)^{μ+1}}∑_{j=0}^μ\\eul{μ}{μ-j}λ^j.",
+   "plain": "把 n=μ 的项单列，省去零次幂。kernelE 和 moments 分别是欧拉多项式系数因子和加权矩，最后一项与定理 2 相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_30": {
+   "id": "A2787.claim_30",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Remark after Corollary 1",
+   "original": "When $p=0$ in Corollary \\ref{cor-mp}, the formulas are reduced to the classically known formulas: g(a_1,a_2,…,a_k)=\\left(\\max_{1≤ i≤ a_1-1}m_i\\right)-a_1,{\\rm \\cite{bs62}} n(a_1,a_2,…,a_k)=\\frac{1}{a_1}∑_{i=1}^{a_1-1}m_i-\\frac{a_1-1}{2},{\\rm \\cite{se77}} s(a_1,a_2,…,a_k)=\\frac{1}{2 a_1}∑_{i=1}^{a_1-1}m_i^2-\\frac{1}{2}∑_{i=1}^{a_1-1}m_i+\\frac{a_1^2-1}{12},{\\rm \\cite{tr08}} where $m_i=m_i^{(0)}$ ($1≤ i≤ a_1-1$). Since $m_0=m_0^{(0)}=0$ is applied in the classical formulas, the sum runs from $i=1$.",
+   "plain": "p=0 时 m₀=0，和式可从 1 开始。最大值的指标集须非空，故该项在 a>1 时按原式给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2787.claim_31": {
+   "id": "A2787.claim_31",
+   "form": "A2787",
+   "paper": "2111.11021",
+   "user": "zhangsan706",
+   "label": "Proof of Theorem 2, (13) (eq:sml)",
+   "original": "Hence, for $\\ell_i=(m_i^{(p)}-i)/a$ ($1≤ i≤ a-1$) and $\\ell_0=(m_0^{(p)}-a)/a$, \\begin{multline} s^{(μ)}_{λ,p}(a_1,…,a_k) =∑_{i=1}^{a-1}∑_{j=1}^{\\ell_i}λ^{m_i^{(p)}-j a}(m_i^{(p)}-j a)^μ+∑_{j=1}^{\\ell_0}λ^{m_0^{(p)}-j a}(m_0^{(p)}-j a)^μ.",
+   "plain": "按 ℓ₀=m₀/a−1 写为 1≤j<m₀/a，空区间和为零。原文允许 μ=0 并约定 0⁰=1，p>0 时此上界漏掉 n=0。此式在证明中，区别于定理 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2787,
+    "at": "2026-12-13T04:01:46Z",
+    "module": "Audit.A2787",
+    "name": "refute_claim_31",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
