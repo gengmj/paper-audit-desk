@@ -27003,6 +27003,83 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2824": {
+   "id": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "issue": 2824,
+   "at": "2026-12-13T04:51:11Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "Mathlib v4.36.0 lacks a formal definition and API for locally finite polyhedral/polytopal complexes, n-cells, and isometry types of convex polytopes in l^n_infty."
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "Mathlib v4.36.0 lacks word metrics on Cayley graphs of finitely generated groups, cellular/simplicial first barycentric subdivisions of polyhedral complexes, and the classifying space E-bar(Gamma) for proper group actions."
+    },
+    {
+     "label": "Proposition 2.1",
+     "why": "Mathlib v4.36.0 has no standard definition or API for complete R-trees, unique geodesic segments, and geodesic tripods."
+    },
+    {
+     "label": "Remark 3.6",
+     "why": "Expository historical remark summarizing external theorems of Nachbin, Cohen, Isbell, Rao, and Cianciaruso-De Pascale on linearly injective hulls of real/complex normed spaces without a self-contained statement proved in this paper."
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "Mathlib v4.36.0 lacks a formal theory of convex polytopes embedded in infinite-dimensional function spaces R^X, their relative interiors inside finite-dimensional affine subspaces, and their combinatorial face lattices."
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "Mathlib v4.36.0 lacks formal definitions of polyhedral complex structures on metric spaces, locally finite polyhedral dimension, and combinatorial isometry types of n-cells."
+    },
+    {
+     "label": "Example 4.6",
+     "why": "Illustrates polyhedral cell gluing and maximal cells of a 5-point space using the polyhedral complex framework of Theorems 4.3 and 4.5, which is not formalized in Mathlib v4.36.0."
+    },
+    {
+     "label": "Example 5.5",
+     "why": "Refers to polyhedral complex dimension dim(E(X)), the Banach space structure on E(l^n_1) from Remark 3.6, and cocompact group actions on polyhedral complexes, which are not formalized in Mathlib v4.36.0."
+    },
+    {
+     "label": "Example 5.7",
+     "why": "Refers to the word metric on the cyclic group of order 2n and cites Goodman-Moulton for the injective hull being a combinatorial n-cube, a polyhedral complex notion absent from Mathlib v4.36.0."
+    },
+    {
+     "label": "Remark 5.9",
+     "why": "Expository literature remark comparing beta-stable intervals with the falsification by fellow traveller (FFT) property of Neumann-Shapiro, Noskov, and Holt, without a self-contained theorem proved in this paper."
+    },
+    {
+     "label": "Example 5.10",
+     "why": "Cites Elder [Eld] for a finitely presented group <a, t | t^2 = 1, atat = tata> with word metric (Cayley graph word metrics on group presentations are not available in Mathlib v4.36.0)."
+    },
+    {
+     "label": "Example 6.1",
+     "why": "Constructs an infinite wedge of n-cubes and asserts infinite polyhedral/topological dimension of E(X), relying on polyhedral complex dimension notions not available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Remark 6.2",
+     "why": "Relates cobounded actions of finitely generated groups with word metrics on E(Gamma_S) to Alonso-Bridson semihyperbolicity, neither of which is defined in Mathlib v4.36.0."
+    },
+    {
+     "label": "Example 6.3",
+     "why": "Uses word metric distances in the Baumslag-Solitar group <x, y | yx = x^2 y> via Epstein et al. and asserts E(Gamma_S) is not finite dimensional, relying on group presentation word metrics and polyhedral dimension not in Mathlib v4.36.0."
+    },
+    {
+     "label": "Example 6.4",
+     "why": "Uses word metric distances in the finitely presented group <a, b, t | ab = ba, t^2 = 1, tab = abt> and constructs an infinite-valence simplicial tree in E(Gamma_S); group presentation word metrics and simplicial trees are not in Mathlib v4.36.0."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -116394,6 +116471,678 @@
     "at": "2026-12-13T04:44:11Z",
     "module": "Audit.A2817",
     "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_1": {
+   "id": "A2824.claim_1",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 1.2",
+   "original": "Let $X$ be an injective metric space. If $\\Lam$ is a subgroup of the isometry group of $X$ with bounded orbits, then the fixed point set of $\\Lam$ is non-empty and furthermore injective, hence contractible.",
+   "plain": "设 $X$ 为单射度量空间，$\\Lambda$ 为 $X$ 的等距群 $\\operatorname{Isom}(X)$ 的一个轨道有界的子群，则 $\\Lambda$ 的不动点集非空、自身仍是单射度量空间，从而可缩。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_2": {
+   "id": "A2824.claim_2",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 1.3",
+   "original": "Let $X$ be a $\\del$-hyperbolic metric space. Then $\\E{X}$ is $\\del$-hyperbolic as well. If, in addition, $X$ is geodesic or discretely geodesic, then $\\E{X}$ is within distance $\\del$ or $\\del + \\frac12$, respectively, of the image of the embedding $\\e \\colon X \\to \\E{X}$.",
+   "plain": "按第 3 节全局约定设 $X$ 为非空度量空间；若 $X$ 是 $\\delta$-双曲的（$\\delta \\ge 0$），则单射包 $\\mathrm{E}(X)$ 也是 $\\delta$-双曲的；若 $X$ 进一步是测地空间（或离散测地空间），则 $\\mathrm{E}(X)$ 中每一点到典范嵌入像 $\\mathrm{e}(X)$ 的下确界距离不超过 $\\delta$（或 $\\delta + 1/2$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_3": {
+   "id": "A2824.claim_3",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 2.2",
+   "original": "A metric space $X$ is injective if and only if it is an absolute $1$-Lipschitz retract.",
+   "plain": "度量空间 $X$ 是单射度量空间，当且仅当 $X$ 是绝对 1-Lipschitz 收缩核（即对任意等距嵌入 $i : X \\to Y$，存在 1-Lipschitz 收缩 $r : Y \\to i(X)$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_4": {
+   "id": "A2824.claim_4",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 2.3",
+   "original": "A metric space $X$ is injective if and only if it is hyperconvex.",
+   "plain": "度量空间 $X$ 是单射度量空间，当且仅当 $X$ 是超凸的（对任意闭球族 $(B(x_i, r_i))_{i \\in I}$，若 $r_i + r_j \\ge d(x_i, x_j)$，则闭球交非空；空指标集时交为 $X$，故超凸蕴含非空）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_5": {
+   "id": "A2824.claim_5",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 2.4",
+   "original": "Let $I \\ne \\es$ be any index set. Suppose that $Q$ is a non-empty subset of $l_\\infty(I)$ given by an arbitrary system of inequalities of the form $\\sig x_i \\le C$ or $\\sig x_i + \\tau x_j \\le C$ with $|\\sig|,|\\tau| = 1$ and $C \\in \\R$. Then $Q$ is injective.",
+   "plain": "设 $I$ 为非空指标集，$Q \\subseteq l_\\infty(I)$ 是由任意一族形如 $\\sigma x_i \\le C$ 或 $\\sigma x_i + \\tau x_j \\le C$（其中 $|\\sigma| = |\\tau| = 1, C \\in \\mathbb{R}$）的不等式定义的非空子集，则 $Q$ 是单射度量空间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_6": {
+   "id": "A2824.claim_6",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 3.1",
+   "original": "For every metric space $X$ there exists a map $p \\colon \\D{X} \\to \\E{X}$ such that (1) $p(f) \\le f$ for all $f \\in \\D{X}$, hence $p(f) = f$ for all $f \\in \\E{X}$; (2) $\\|p(f) - p(g)\\|_\\infty \\le \\|f - g\\|_\\infty$ for all $f,g \\in \\D{X}$.",
+   "plain": "按第 3 节开头约定设 $X$ 为非空度量空间；存在映射 $p : \\Delta(X) \\to \\mathrm{E}(X)$ 满足：(1) 对所有 $f \\in \\Delta(X)$ 有 $p(f) \\le f$，从而对 $f \\in \\mathrm{E}(X)$ 有 $p(f) = f$；(2) 对所有 $f, g \\in \\Delta(X)$ 有广义上确界距离 $\\|p(f) - p(g)\\|_\\infty \\le \\|f - g\\|_\\infty$（在 $\\mathbb{R}_{\\ge 0} \\cup \\{\\infty\\}$ 中成立，处理右侧可能无穷的情形）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_7": {
+   "id": "A2824.claim_7",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2",
+   "original": "For every metric space $X$ the metric spaces $\\Dl{X}$ and $\\E{X}$ are injective.",
+   "plain": "按第 3 节约定设 $X$ 为非空度量空间，则配备上确界度量的 $\\Delta_1(X)$ 和 $\\mathrm{E}(X)$ 均为单射度量空间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_8": {
+   "id": "A2824.claim_8",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Theorem 3.3",
+   "original": "For every metric space $X$, the following hold: (1) If $L \\colon \\E{X} \\to \\E{X}$ is a $1$-Lipschitz map that fixes $\\e(X)$ pointwise, then $L$ is the identity on $\\E{X}$; (2) $(\\e,\\E{X})$ is an injective hull of $X$; (3) if $(i,Y)$ is another injective hull of $X$, then there exists a unique isometry $I \\colon \\E{X} \\to Y$ with the property that $I \\circ \\e = i$.",
+   "plain": "按第 3 节约定设 $X$ 为非空度量空间：(1) 任何逐点固定 $\\mathrm{e}(X)$ 的 1-Lipschitz 自映射 $L : \\mathrm{E}(X) \\to \\mathrm{E}(X)$ 必为恒等映射；(2) $(\\mathrm{e}, \\mathrm{E}(X))$ 是 $X$ 的单射包（本质等距嵌入且目标单射）；(3) 若 $(i, Y)$ 是 $X$ 的另一个单射包，则存在唯一的满等距 $I : \\mathrm{E}(X) \\xrightarrow{\\sim} Y$ 使得 $I \\circ \\mathrm{e} = i$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_9": {
+   "id": "A2824.claim_9",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 3.4",
+   "original": "Let $X$ and $Y$ be metric spaces, and let $i \\colon X \\to Y$ be an embedding. Then the following are equivalent: (1) $(i,Y)$ is an injective hull of $X$, that is, $i$ is essential and $Y$ is injective; (2) $(i,Y)$ is a maximal essential extension of $X$, that is, $i$ is essential and $Y$ has no proper essential extension; (3) $(i,Y)$ is a minimal injective extension of $X$, that is, $Y$ is injective and no proper subspace of $Y$ containing $i(X)$ is injective; (4) $(i,Y)$ is a smallest injective extension of $X$, that is, $Y$ is injective and whenever $j \\colon X \\to Z$ is an embedding into some injective metric space $Z$, there is an embedding $h \\colon Y \\to Z$ such that $h \\circ i = j$.",
+   "plain": "设 $i : X \\to Y$ 为度量空间的等距嵌入，则以下四条等价：(1) $(i, Y)$ 是单射包；(2) $(i, Y)$ 是极大本质扩张（$i$ 本质且 $Y$ 无真本质扩张，即任意本质嵌入 $j : Y \\to Z$ 必满射）；(3) $(i, Y)$ 是极小单射扩张（$Y$ 单射且无含 $i(X)$ 的真单射子空间）；(4) $(i, Y)$ 是最小单射扩张（$Y$ 单射且 $X$ 到任意单射空间 $Z$ 的等距嵌入均经由 $i$ 通过等距嵌入分解）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_10": {
+   "id": "A2824.claim_10",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 3.5",
+   "original": "Let $X$ be a subspace of the metric space $X'$. Then: (1) There exists an isometric embedding $h \\colon \\E{X} \\to \\E{X'}$ such that $h(f)|_X = f$ for every $f \\in \\E{X}$. (2) For every pair of functions $g \\in \\E{X}$ and $f' \\in \\E{X'}$ there exists $g' \\in \\E{X'}$ such that $g'|_X = g$ and $\\|g' - f'\\|_\\infty = \\|g - f'|_X\\|_\\infty$.",
+   "plain": "设 $X$ 为度量空间 $X'$ 的非空子空间（第 3 节非空约定）：(1) 存在等距嵌入 $h : \\mathrm{E}(X) \\to \\mathrm{E}(X')$ 使 $h(f)|_X = f$；(2) 对任意 $g \\in \\mathrm{E}(X)$ 和 $f' \\in \\mathrm{E}(X')$，存在 $g' \\in \\mathrm{E}(X')$ 使 $g'|_X = g$ 且 $\\|g' - f'\\|_\\infty = \\|g - f'|_X\\|_\\infty$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_11": {
+   "id": "A2824.claim_11",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 3.7",
+   "original": "Let $X$ be a metric space. Then: (1) For every $L \\in \\Isom(X)$ there is a unique isometry $\\bar{L} \\colon \\E{X} \\to \\E{X}$ with the property that $\\bar{L} \\circ \\e = \\e \\circ L$. One has $\\bar L(f) = f \\circ L^{-1}$ for all $f \\in \\E{X}$, and $(L,f) \\mapsto \\bar L(f)$ is an action of $\\Isom(X)$ on $\\E{X}$. (2) For every $L \\in \\Isom(X)$, the linear isomorphism $f \\mapsto f \\circ L^{-1}$ of $\\R^X$ maps $\\D{X}$ onto itself, and the map $p \\colon \\D{X} \\to \\E{X}$ constructed in the proof of Proposition 3.1 has the additional property that $\\bar{L}(p(f)) = p(f \\circ L^{-1})$ for all $f \\in \\D{X}$.",
+   "plain": "设 $X$ 为非空度量空间：(1) 对每个等距 $L \\in \\operatorname{Isom}(X)$，存在唯一等距 $\\bar{L} : \\mathrm{E}(X) \\to \\mathrm{E}(X)$ 使 $\\bar{L} \\circ \\mathrm{e} = \\mathrm{e} \\circ L$，且 $\\bar{L}(f) = f \\circ L^{-1}$，这给出群作用；(2) $f \\mapsto f \\circ L^{-1}$ 将 $\\Delta(X)$ 双射到自身，且命题 3.1 证明中构造的 Dress 典范收缩 $p$ 满足 $\\bar{L}(p(f)) = p(f \\circ L^{-1})$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_12": {
+   "id": "A2824.claim_12",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 3.8",
+   "original": "Every injective metric space $X$ admits a geodesic bicombing $\\gam$ such that, for all $x,y,x',y' \\in X$ and $t \\in [0,1]$, (1) $d(\\gam_{xy}(t),\\gam_{x'y'}(t)) \\le (1-t)d(x,x') + td(y,y')$; (2) $\\gam_{xy}(t) = \\gam_{yx}(1-t)$; (3) $L \\circ \\gam_{xy} = \\gam_{L(x)L(y)}$ for every isometry $L$ of $X$.",
+   "plain": "每个单射度量空间 $X$ 上都存在常速测地双梳（geodesic bicombing）$\\gamma : X \\times X \\times [0, 1] \\to X$，满足凸性不等式 (1)、可逆性 (2) 以及对 $X$ 上所有等距 $L$ 的等变性 (3)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_13": {
+   "id": "A2824.claim_13",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Suppose that $X$ is a metric space, $A \\in \\cA(X)$, and $1 \\le n := \\rk(A) < \\infty$. Then the difference of any two elements of $H(A)$ is uniformly bounded on $X$, so the supremum norm gives a metric on $H(A)$, and there exists an affine isometry from $H(A)$ onto $l^n_\\infty$. In particular $H(A)$ is injective.",
+   "plain": "设 $X$ 为度量空间，$A \\in \\mathscr{A}(X)$ 是容许边集且 $1 \\le n = \\operatorname{rk}(A) < \\infty$，则 $H(A)$ 中任意两函数之差在 $X$ 上一致有界，存在从 $H(A)$（配备上确界度量）到 $l^n_\\infty$ 的满仿射等距，特别地 $H(A)$ 是单射度量空间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_14": {
+   "id": "A2824.claim_14",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "Let $X$ be a metric space. Then: (1) If $f_0,f_1 \\in \\Ex{X}$ and $\\lam \\in (0,1)$, then $f := (1-\\lam)f_0 + \\lam f_1 \\in \\D{X}$ and $A(f) = A(f_0) \\cap A(f_1)$, so $f \\in \\Ex{X}$ if and only if $\\bigcup(A(f_0) \\cap A(f_1)) = X$. (2) For $A_0,A_1 \\in \\cA(X)$, the following are equivalent: (i) $P(A_0) \\cup P(A_1) \\sub P(A)$ for some $A \\in \\cA(X)$; (ii) $\\bigcup(A_0 \\cap A_1) = X$; (iii) $A_0 \\cap A_1 \\in \\cA(X)$. If conditions (i)--(iii) hold, then $P(A_0) \\cup P(A_1) \\sub P(A_0 \\cap A_1) \\sub P(A)$.",
+   "plain": "(1) 对 $f_0, f_1 \\in \\mathrm{E}'(X)$ 和 $\\lambda \\in (0, 1)$，凸组合 $f = (1-\\lambda)f_0 + \\lambda f_1 \\in \\Delta(X)$ 且 $A(f) = A(f_0) \\cap A(f_1)$，从而 $f \\in \\mathrm{E}'(X) \\iff \\bigcup(A(f_0) \\cap A(f_1)) = X$；(2) 对 $A_0, A_1 \\in \\mathscr{A}(X)$，(i)(ii)(iii) 等价，且成立时对任意满足 (i) 的 $A \\in \\mathscr{A}(X)$ 均有 $P(A_0) \\cup P(A_1) \\subseteq P(A_0 \\cap A_1) \\subseteq P(A)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_15": {
+   "id": "A2824.claim_15",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 4.4",
+   "original": "Let $X$ be a metric space with integer valued metric. Then for every $f \\in \\E{X}$ and every integer $m \\ge 1$ there exists a function $f' \\in \\Ex{X}$ with values in $\\frac1m\\Z$ such that $\\|f - f'\\|_\\infty \\le \\frac{1}{2m}$.",
+   "plain": "设 $X$ 为取整数值的非空度量空间，则对任意 $f \\in \\mathrm{E}(X)$ 和整数 $m \\ge 1$，存在取值在 $\\frac{1}{m}\\mathbb{Z}$ 中的函数 $f' \\in \\mathrm{E}'(X)$ 使得 $\\|f - f'\\|_\\infty \\le \\frac{1}{2m}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_16": {
+   "id": "A2824.claim_16",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Example 4.7",
+   "original": "Consider the six-point metric space $X = \\{x_1,x_2,y_1,y_2,y_3,z\\}$, where all distances between distinct points are $1$ except that $d(x_i,z) = 2$ and $d(y_j,y_k) = 2$ ($j < k$). Besides the distance functions to the elements of $X$, the injective hull $\\E{X}$ has four additional vertices $f_1,f_2,f_3,g$, where $f_j = \\frac12$ on $\\{x_1,x_2,y_j\\}$, $f_j = \\frac32$ otherwise, $g = \\frac12$ on $\\{x_1,x_2\\}$, $g = 1$ on $\\{y_1,y_2,y_3\\}$, and $g(z) = \\frac32$. The graph $(X,A(g))$ consists of two $3$-cycles, with vertices $x_1,x_2,z$ and $y_1,y_2,y_3$, respectively. By deleting one of the six edges of this graph one obtains the graph corresponding to an edge of $\\E{X}$ that connects $g$ with one of $d_{x_1},d_{x_2},d_z,f_1,f_2,f_3$. All of these edges have length $\\frac12$, except for $[g,d_z]$, which has length $\\frac32$. For instance, deletion of $\\{y_1,y_2\\}$ gives the graph for $[g,f_3]$. The maximal cells of $\\E{X}$ are the six triangles $[d_{x_i},f_j,g]$, isometric to $[(\\frac12,0),(0,\\frac12),(0,0)]$ in $l^2_\\infty$, and the three quadrilaterals $[g,f_j,d_{y_j},d_z]$, isometric to $[(0,0),(0,\\frac12),(-\\frac12,1),(0,-\\frac32)]$ in $l^2_\\infty$.",
+   "plain": "照印刷版忠实形式化 6 点度量空间 $X = \\{x_1, x_2, y_1, y_2, y_3, z\\}$ 的单射包结构，包括顶点集、图 $(X, A(g))$、删边得到的边及其长度、极大胞腔（6 个三角形与 3 个四边形）及它们在 $l^2_\\infty$ 中的等距型。印刷版在最后一句话存在明显坐标笔误：四边形 $[g, f_j, d_{y_j}, d_z]$ 在 $\\mathrm{E}(X)$ 中直径为 $3/2$，而原文给出的 $l^2_\\infty$ 四边形 $[(0,0),(0,1/2),(-1/2,1),(0,-3/2)]$ 中 $(-1/2, 1)$ 与 $(0, -3/2)$ 的距离为 $5/2 > 3/2$，故两者不可能等距（作者本意应为第四顶点 $(-3/2, 0)$，而非 $(0, -3/2)$）。因此该印刷版命题不成立，已被 refute_claim_16 证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_17": {
+   "id": "A2824.claim_17",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Suppose that $X$ is a metric space, $f \\in \\Dl{X}$, and $\\{x,y\\} \\in A(f)$. Then $\\{x,z\\} \\in A(f)$ and $f(z) = f(y) + d(y,z)$ for all $z \\in \\co(x,y)$.",
+   "plain": "设 $X$ 为度量空间，$f \\in \\Delta_1(X)$ 且 $\\{x, y\\} \\in A(f)$，则对锥 $C(x, y)$ 中任意 $z$，都有 $\\{x, z\\} \\in A(f)$ 且 $f(z) = f(y) + d(y, z)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_18": {
+   "id": "A2824.claim_18",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Lemma 5.2",
+   "original": "Let $X$ be a metric space, and suppose that $f \\in \\D{X}$, $x,y,\\bar x,\\bar y \\in X$, and $\\{x,y\\},\\{\\bar x,\\bar y\\} \\in A(f)$. Then each of the following conditions implies that also $\\{x,\\bar y\\},\\{\\bar x,y\\} \\in A(f)$: (1) $d(x,y) + d(\\bar x,\\bar y) \\le d(x,\\bar y) + d(\\bar x,y)$; (2) $\\co(x,y) \\cap \\co(\\bar x,\\bar y) \\ne \\es$; (3) $\\bw(x,\\bar y) \\cap \\bw(\\bar x,y) \\ne \\es$; (4) there exists $v \\in \\bw(x,y) \\cap \\bw(\\bar x,\\bar y)$ such that $\\co(x,v) = \\co(\\bar x,v)$.",
+   "plain": "设 $f \\in \\Delta(X)$ 且 $\\{x, y\\}, \\{\\bar x, \\bar y\\} \\in A(f)$，则条件 (1)–(4) 中任一条都推出 $\\{x, \\bar y\\}, \\{\\bar x, y\\} \\in A(f)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_19": {
+   "id": "A2824.claim_19",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 5.3",
+   "original": "Suppose that $X$ is a metric space containing at most $k$ pairwise disjoint cones, that is, $|I| \\le k$ for every disjoint family $(\\co(x_i,y_i))_{i \\in I}$ of cones in $X$. Then $\\rk(A) \\le \\frac12 k$ for all $A \\in \\cA(X)$.",
+   "plain": "若度量空间 $X$ 中任意两两不相交的锥族 $(C(x_i, y_i))_{i \\in I}$ 都满足 $|I| \\le k$，则对所有容许边集 $A \\in \\mathscr{A}(X)$，其秩有限且满足 $\\operatorname{rk}(A) \\le k/2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_20": {
+   "id": "A2824.claim_20",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 5.4",
+   "original": "Let $Y$ be a metric space, and let $X$ be a non-empty subset. If for every pair of points $x,y \\in Y$ there exists a point $z \\in \\co(x,y) \\cap X$, then $\\E{Y}$ is isometric to $\\E{X}$ via the restriction map $f \\mapsto f|_X$.",
+   "plain": "设 $X$ 为度量空间 $Y$ 的非空子集；若对任意 $x, y \\in Y$ 都存在 $z \\in C(x, y) \\cap X$，则限制映射 $f \\mapsto f|_X$ 是从 $\\mathrm{E}(Y)$ 到 $\\mathrm{E}(X)$ 的满等距。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_21": {
+   "id": "A2824.claim_21",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 5.6",
+   "original": "Suppose that $X$ is a metric space and $v \\in X$ is a point with $|\\cC(v)| < \\infty$. Consider the set $A_v := A(d_v) \\in \\cA(X)$. Then: (1) Every admissible set $A \\in \\cA(X)$ with $A \\sub A_v$ satisfies $\\rk(A) \\le \\frac12|\\cC(v)|$. (2) There are at most $2^{|\\cC(v)|-1} - 1$ sets $A \\in \\cA(X)$ with $A \\sub A_v$ and $\\rk(A) = 1$.",
+   "plain": "设 $v \\in X$ 满足以 $v$ 为顶点的锥族 $\\mathscr{C}(v)$ 有限，令 $A_v = A(d_v)$：(1) 对每个满足 $A \\subseteq A_v$ 的容许边集 $A$，有 $\\operatorname{rk}(A) \\le \\frac{1}{2}|\\mathscr{C}(v)|$；(2) 满足 $A \\subseteq A_v$ 且 $\\operatorname{rk}(A) = 1$ 的容许边集 $A$ 构成的集合有限，其基数不超过 $2^{|\\mathscr{C}(v)| - 1} - 1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_22": {
+   "id": "A2824.claim_22",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Lemma 5.8",
+   "original": "Let $X$ be a discretely geodesic metric space with $\\beta$-stable intervals, and let $x,x',v \\in X$. If $F_{xv} \\le F_{x'v}$, then $\\co(x,v) \\sub \\co(x',v)$. Hence, $F_{xv} = F_{x'v}$ implies that $\\co(x,v) = \\co(x',v)$.",
+   "plain": "设 $X$ 为具有 $\\beta$-稳定区间的离散测地度量空间（$\\beta \\ge 0$），$x, x', v \\in X$；若在闭球 $B(v, \\beta)$ 上 $F_{xv}(u) = d(x, u) - d(x, v) \\le d(x', u) - d(x', v) = F_{x'v}(u)$，则 $C(x, v) \\subseteq C(x', v)$；从而若 $F_{xv} = F_{x'v}$，则 $C(x, v) = C(x', v)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_23": {
+   "id": "A2824.claim_23",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Lemma 5.11",
+   "original": "Let $X$ be a discretely geodesic metric space with $\\beta$-stable intervals. Whenever $x,y,z \\in X$, there exists a point $v \\in \\bw(x,y)$ with $d_z(v) \\le \\beta \\cdot 2(x \\mid y)_z$.",
+   "plain": "设 $X$ 为具有 $\\beta$-稳定区间的离散测地度量空间；对任意 $x, y, z \\in X$，存在区间 $I(x, y)$ 中的点 $v$ 使得 $d(z, v) \\le \\beta \\cdot 2(x \\mid y)_z$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2824.claim_24": {
+   "id": "A2824.claim_24",
+   "form": "A2824",
+   "paper": "1107.5971",
+   "user": "lizaixi01",
+   "label": "Proposition 5.12",
+   "original": "Let $X$ be a discretely geodesic metric space with $\\beta$-stable intervals, and assume that all bounded subsets of $X$ are finite. Fix $z \\in X$ and $\\alpha > 0$, and let $B$ be the closed ball $B(z,2\\alpha\\beta)$. Then $|\\cC(B)| < \\infty$, and (1) every $f \\in \\Ex{X}$ with $f(z) \\le \\alpha$ satisfies $\\rk(A(f)) \\le \\frac12|\\cC(B)|$; (2) for every $f \\in \\Ex{X}$ with $f(z) \\le \\alpha$ and $\\rk(A(f)) = 0$ there are no more than $2^{|\\cC(B)|}$ sets $A \\in \\cA(X)$ such that $A \\sub A(f)$ and $\\rk(A) = 1$.",
+   "plain": "设 $X$ 为有界子集均有限、具 $\\beta$-稳定区间的离散测地度量空间，$z \\in X$，$\\alpha > 0$，闭球 $B = B(z, 2\\alpha\\beta)$，带基点锥族 $\\mathscr{C}(B) = \\{(v, C(x, v)) : v \\in B, x \\in X\\}$；则 $\\mathscr{C}(B)$ 有限，且 (1) 对所有 $f \\in \\mathrm{E}'(X)$ 且 $f(z) \\le \\alpha$ 有 $\\operatorname{rk}(A(f)) \\le \\frac{1}{2}|\\mathscr{C}(B)|$；(2) 若此外 $\\operatorname{rk}(A(f)) = 0$，则满足 $A \\subseteq A(f)$ 且 $\\operatorname{rk}(A) = 1$ 的容许边集 $A$ 有限且至多有 $2^{|\\mathscr{C}(B)|}$ 个。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2824,
+    "at": "2026-12-13T04:51:11Z",
+    "module": "Audit.A2824",
+    "name": "prove_claim_24",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",

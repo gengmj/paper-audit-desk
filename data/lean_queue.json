@@ -3020,7 +3020,10 @@
    "Example 4.7 (6-Point Space Quadrilaterals in l^2_infty)"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2824.claim_16"
+   ]
   }
  },
  {
