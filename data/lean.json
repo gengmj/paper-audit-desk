@@ -33549,6 +33549,43 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2992": {
+   "id": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "issue": 2992,
+   "at": "2026-12-13T07:10:09Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Corollary 3.4",
+     "why": "第6页推论3.4写出 q² 元码的 Hermitian 对偶为 q 元的 [n,n−k,d^⊥h]，与第3页定义的 q² 元线性空间不兼容。若逐坐标嵌入 q 元子域，任何非零字乘任意扩域元素即离开子域，改作限制标量则维数加倍。首个量子输出标 q²，第二个标 q 且距离换成 d^⊥。第4页命题2.2和后续 arXiv:1812.09019 第18页能支持常用的秩公式，无法同时确定这些下标。擅自统一会改域、距离和量子寄存器维数。未用空前提作证。"
+    },
+    {
+     "label": "Corollary 4.13",
+     "why": "第14页推论4.13的 PDF 和 TeX 同为 q>，严格比较右端缺失。相邻两条是 q>2，但它们的 k 范围不同，不能确定此处应保留哪些素数幂。辅助引理 qCor13Bad 对任意固定自然数门槛都给出失败例，取充分大的素数 q、n=2(q−1)+1、k=2(q−1)，第一码所需纠缠数为负。它没有代填空位，也未作为原命题的证明或反例计数。"
+    },
+    {
+     "label": "Recursive determination of Hermitian hull and corresponding MDS codes",
+     "why": "第14页从4.10递推确定各维数并构造对应两码。按第13页严格下界，k=(i−1)(q−1) 的分支永远不能取，紧接的首项 k=(i−1)(q−1)+1 也没有匹配分支，尤其从 h(0) 得不到 h(1)。证明中 Case 1 和正文边界不一致。另给每段首值、放宽不等号或另算实际秩会改变所称递推所需的输入，且对应两码还引用下标冲突的3.4。未找到能唯一确定补法的出处。原有三支均已原样写进第17项。"
+    },
+    {
+     "label": "Table 1 row 2 (column k, r)",
+     "why": "第11页第2行只给 mq−q+1≤n≤mq 和 1≤m≤q，k 的下界出现 ⌊r/m⌋。第1行有自己的 r,m，不能跨行沿用。取 q=n=5、m=1，r=0 时 k=3 合格，r=1 时不合格。所引 [11] 定理3.4 支持 n=mq−r 的解释，但表中没有这个等式。量化 r 或补上等式都会改变参数集合。qpRowTwoOpen 仅保存原条件，第1、3、4行独立查验。"
+    },
+    {
+     "label": "Equation (1), last evaluation and agreement with (2)",
+     "why": "第3页式(1)最后一项印为 γₙ f(vₙ)，给定了 γ,w，未给 vₙ 的定义或量词。式(2)用 wₙ，GRS 参数次序也与式(1)相反。取 n=k=2、γ=(1,1)、w=(0,1)，v₂=0 或 1 时求值像的维数分别为 1 和 2。常规 GRS 和后文都支持用 wₙ，但替换或新增存在量词会改变原式。evalPrint 保留其自由参数，式(2)矩阵自身另验。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -154840,6 +154877,869 @@
    "reports": [],
    "result": null,
    "open": "已完成算术投影定理与维数结论的独立陈述。原文引用 Bourgain 的离散切片估计来从投影上界推出两种维数界；尚缺从球覆盖到有限切片、再到 Hausdorff 覆盖的正式论证。"
+  },
+  "A2992.claim_1": {
+   "id": "A2992.claim_1",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 2.1 · p.4 · TeX 212-216 · 按第4页 (2.1) 前后文，c 取校验乘积秩。未添加最少补列的结论。",
+   "original": "\\begin{prop}[{\\cite[Corollary 1]{Wilde}}]\n\\label{prop:ent1}\nLet $H_1$ and $H_2$ be parity check matrices of two linear codes $[n,k_1,d_1]_{q}$ and $[n,k_2,d_2]_{q}$, respectively.\nThen an $[[ n,k_1 +k_2-n+c, \\min \\{d_1,d_2\\};c ]]_q$ EAQECC can be obtained where $c=rank (H_1H_2{^{t}})$ is the required number of maximally entangled states.\n\\end{prop}",
+   "plain": "对每个有限域及同长 [n,k₁,d₁]、[n,k₂,d₂] 线性码和对应校验阵，令 c=rank(H₁H₂ᵀ)。存在 [[n,k₁+k₂−n+c,min(d₁,d₂);c]] 纠缠辅助码。 按第4页 (2.1) 前后文，c 取校验乘积秩。未添加最少补列的结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_2": {
+   "id": "A2992.claim_2",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 2.2 · p.4 · TeX 219-223 · 保留 H 的共轭转置及从 q² 元域到 q 元码的参数变化。未添加额外最优化。",
+   "original": "\\begin{prop}[{\\cite[Corollary 2]{Wilde}}]\n\\label{prop:ent}\nLet $H$ be the parity check matrix of an $[n,k,d]_{q^2}$ linear code over $\\F_{q^2}$.\nThen an $[[n,2k-n+c,d;c]]_{q}$ EAQECC can be obtained where $c=rank (HH^{\\dagger})$ is the required number of maximally entangled states.\n\\end{prop}",
+   "plain": "任意素数幂 q、q² 元域上的 [n,k,d] 线性码与校验阵 H，取 c=rank(HH†)，存在 q 元 [[n,2k−n+c,d;c]] 纠缠辅助码。 保留 H 的共轭转置及从 q² 元域到 q 元码的参数变化。未添加额外最优化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚无一般 q² 元 Hermitian 校验阵构造 q 元等距编码并满足全部局部检错条件的内核证明。"
+  },
+  "A2992.claim_3": {
+   "id": "A2992.claim_3",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 2.3 · p.4 · TeX 227-234 · 与 2.1、2.2 使用相同的有效编码和检错定义，逐个量化 0≤c≤n−1。",
+   "original": "\\begin{prop}[{\\cite{brun}}]\n\\label{Bound:Singleton}\nAn $[[n,k,d;c]]_q$ EAQECC satisfies\n\\[\nn +c -k \\ge 2 (d-1),\n\\]\nwhere $0 \\le c \\le n-1$.\n\\end{prop}",
+   "plain": "给定素数幂 q、正码长 n 和 0≤c≤n−1 的 [[n,k,d;c]] 纠缠辅助码，印出的不等式为 n+c−k≥2(d−1)。 与 2.1、2.2 使用相同的有效编码和检错定义，逐个量化 0≤c≤n−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "一般界在不同距离段的适用条件需要独立论证。暂未完成符合全体前提的证明或反例。"
+  },
+  "A2992.claim_4": {
+   "id": "A2992.claim_4",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3.1",
+   "original": "\\begin{prop}\n\\label{prop:hull1}\nLet $C$ be a linear $[n,k,d]_{q}$ code with parity check matrix $H$ and generator matrix $G$.\nThen $rank(HH^t)$ and $rank(GG^t)$ are independent of $H$ and $G$ so that\n\\[\nrank(HH^t)=n-k-\\dim(Hull(C)) = n-k-\\dim(Hull(C^{\\bot })),\n\\]\nand\n\\[\nrank(GG^t)=k-\\dim(Hull(C)) = k-\\dim(Hull(C^{\\bot })).\n\\]\n\\end{prop}",
+   "plain": "每个 [n,k,d] 线性码以及校验阵 H、生成阵 G。HHᵀ 之秩为 n−k−h，GGᵀ 之秩为 k−h，h 可分别用两码之 hull 维数；任换 H 或 G 均不改变对应秩。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_5": {
+   "id": "A2992.claim_5",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 3.2",
+   "original": "\\begin{cor}\n\\label{cor:hull1}\nLet $C$ be a classical $[n,k,d]_{q}$ linear code and $C^{\\bot}$ its Euclidean dual with parameters $[n,n-k,d^{\\bot} ]_{q}$.\nThen there exist $[[n,k-\\dim(Hull(C)), d;n-k-\\dim(Hull(C))]]_{q}$ and $[[n,n-k-\\dim(Hull(C)), d^{\\bot};k-\\dim(Hull(C))]]_{q}$ EAQECCs.\nFurther, if $C$ is MDS then the two EAQECCs are also MDS.\n\\end{cor}",
+   "plain": "C 及其欧式对偶的参数分别为 [n,k,d]、[n,n−k,e]。令 h 为 C 的欧式 hull 维数，a=k−h，b=n−k−h。对偶参数为 [n,n−k,e]。存在 [[n,a,d;b]]_q 与 [[n,b,e;a]]_q，d=n−k+1 时两者均 MDS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_6": {
+   "id": "A2992.claim_6",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3.3",
+   "original": "\\begin{prop}\n\\label{prop:hull}\nLet $C$ be a classical $[n,k,d]_{q^2}$ code with parity check matrix $H$ and generator matrix $G$.\nThen $rank(HH^\\dagger)$ and $rank(GG^\\dagger))$ are independent of $H$ and $G$ so that\n\\[\nrank(HH^\\dagger)=n-k-\\dim(Hull_h(C)) = n-k-\\dim(Hull_h(C^{\\bot h})),\n\\]\nand\n\\[\nrank(GG^\\dagger)=k-\\dim(Hull_h(C)) = k-\\dim(Hull_h(C^{\\bot h})).\n\\]\n\\end{prop}",
+   "plain": "任意 [n,k,d] 及校验阵 H、生成阵 G。HH†、GG† 之秩依次为 n−k−h、k−h，h 分别取 C、C^⊥h 的 Hermitian hull 维数，且与矩阵选取无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_8": {
+   "id": "A2992.claim_8",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4.1",
+   "original": "\\begin{prop}\n\\label{propCons1}\nLet $q>3$ be a prime power and let $C$ be a classical $[n,k,d]_{q} $ code such that $C^{\\bot} \\subseteq C$ and\n$\\dim(C) -\\dim( C^{\\bot })=\\ell$.\nThen for each $0\\leq c\\leq \\ell$, there exists an $[[n+c,2k-n,d^\\prime ;c]]_{q}$ EAQECC with $d\\leq d^\\prime \\leq d+c$.\n\\end{prop}",
+   "plain": "q>3，C^⊥⊆C，dim C−dim C^⊥=l，0≤c≤l。有 [[n+c,2k−n,d′;c]]_q，d≤d′≤d+c。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_9": {
+   "id": "A2992.claim_9",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Example 4.2 · p.7 · TeX 429-438 · 依 Proposition 4.1 的 q>3 与维数差。保留两处严格不等式、r−1 次生成式及印出的定义集终点 r。",
+   "original": "\\begin{ex}\nAn excellent family of classical codes to obtain EAQECCs using the proposed construction is the class of Reed-Solomon (RS)codes.\nRecall that an RS code denoted $\\mathcal{RS}_{n,k}$ is a cyclic MDS codes of length $n:=q-1$ over $\\F_q$ with generator polynomial\n$g(x)= (x-\\alpha) \\ldots (x-\\alpha^{r-1})$ and parameters $[n,n-r+1,r]_q$, where $\\alpha$ is a primitive element of $\\mathbb{F}_q$.\nIn this case, each cyclotomic coset contains only one element.\nThe code $\\mathcal{RS}_{n,k}^{\\bot}$ is equal to $\\mathcal{RS}_{n,n-k}$.\nHence if $n< 2k$ or equivalently $r < \\frac{n+1}{2}$, then $\\mathcal{RS}_{n,k}$ will be dual containing.\nThus is $T=\\{1, \\ldots, r\\}$ is the defining set of $\\mathcal{RS}_{n,k}$, then the dual code has defining set $T=\\{1, \\ldots, r-l\\}$,\nso from Proposition \\ref{propCons1} there exists a $[[q+c-1,2k+1-q, d'\\ge n-k+1;c]]_q$ code for all $ c \\le l$.\n\\end{ex}",
+   "plain": "按调用 4.1 的范围取 q>3、n=q−1、k+r=n+1 和本原元 α。码是循环 MDS，根从 α 到 α^(r−1)，每个陪集单点，对偶由相应 n−k 的 RS 生成多项式生成。保留 n<2k⇔2r<n+1。在 n<2k 下保留对偶包含、两个印版定义集合 [1,r] 与 [1,r−l]，以及对所有 c≤l 的 [[q+c−1,2k+1−q,d′≥n−k+1;c]] 码。 q=4，n=3，k=r=2，左边 3<4 成立而右边 4<4 不成立。矛盾不依赖定义集或 l 的解读。 依 Proposition 4.1 的 q>3 与维数差。保留两处严格不等式、r−1 次生成式及印出的定义集终点 r。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_10": {
+   "id": "A2992.claim_10",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4.3 · p.8 · 原命题不变，补齐所有 c 的证明。",
+   "original": "\\begin{prop}\n\\label{prop:conJ}\nLet $q$ be a prime power, $C$ be an $[n,k,d]_{q}$ code such that $C^{\\bot} \\subseteq C$, and\n$c\\leq n-k+1$ be a positive integer.\nThen there exists an $[[n+1,2k-n-1+c,d^\\prime;c]]_{q}$ EAQECC where $d^\\prime\\in\\{d,d+1\\}$ if one of the following conditions holds.\n    \\begin{enumerate}\n        \\item[(i)]  $q=2$ and $c$  is odd.\n        \\item[(ii)]   $q=3$  and $3\\nmid c$.\n       \\item[(iii)]   $q\\geq 4$.\n       \\end{enumerate}\n\\end{prop}",
+   "plain": "C^⊥⊆C，1≤c≤n−k+1，且 q=2、c 奇，或 q=3、3 不整除 c，或 q≥4。有 [[n+1,2k−n−1+c,d′;c]]_q，d′ 为 d 或 d+1。 先添一个零坐标，在另一个码上交换坐标。qpDrop 证明交空间降一维，qpReach 逐次到 n−k+1−c。qCssEA 给出 d′=d，覆盖原文三个分支。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_11": {
+   "id": "A2992.claim_11",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 4.4 · p.9 · 欧氏对偶包含的单码对称构造。同一 H 作 X,Z 校验。",
+   "original": "\\begin{rem} From the well-known CSS construction \\cite{calderbank96,steane96}\nof symmetric quantum codes based on Euclidean dual-containing codes,\nan $[[n,2k-n,d]]_q$ CSS code can be constructed if and only if there exists a Euclidean dual-containing $[n,k,d]_q$ code.\nThen combined with Propositions \\ref{propCons1} and \\ref{prop:conJ},\nit can be concluded that if there exists an $[[n,2k-n,d]]_q$ CSS code, then\nEAQECCs with the following parameters can be constructed\n\\begin{enumerate}\n\\item[i)] $[[n+c,2k-n,d';c]]_q$ with $d'\\geq d$ for all $0\\leq c\\leq n-k$, and\n\\item[ii)] $[[n+1,2k-n-1+c,d';c]]_q$ with $d'\\geq d$ for all $1\\leq c\\leq n-k+1$.\n\\end{enumerate}\nTherefore, many EAQECCs can be constructed from Propositions \\ref{propCons1} and \\ref{prop:conJ}.\n\\end{rem}",
+   "plain": "任取 q 元域、正 k≤n 和正 d。[[n,2k−n,d]] 的指定对称 CSS 构造与存在欧氏对偶包含的 [n,k,d] 线性码等价。再由该构造得 [[n+c,2k−n,d′;c]]，0≤c≤n−k，以及 [[n+1,2k−n−1+c,d′;c]]，1≤c≤n−k+1，均有 d′≥d。qpSymmetric 要求 H 满行秩、行空间包含于核、核的最小权 d、逻辑维数 n−2 rank H 及实际量子编码。用对偶的基作 H，反向由核恢复 C。旧稿不同输入码的反例撤回。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_12": {
+   "id": "A2992.claim_12",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4.5",
+   "original": "\\begin{prop}\n\\label{prop:herm1}\nLet $q>2$ be a prime power and $C$ be an $[n,k,d]_{q^2}$ code such that $C^{\\bot h} \\subseteq C$ and $\\dim(C) -\\dim( C^{\\bot h})=\\ell$.\nThen for each $0\\leq c\\leq \\ell$, there exists an $[[n+c,2k-n,d^\\prime ;c]]_{q}$ EAQECC with $d\\leq d^\\prime \\leq d+c$.\n\\end{prop}",
+   "plain": "q>2，C^⊥h⊆C，dim C−dim C^⊥h=l，0≤c≤l。有 [[n+c,2k−n,d′;c]]_q，d≤d′≤d+c。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "码在 q² 元域上，输出字母表为 q。尚未验证此扩域条件下从零到全部维数差的量子扩展。"
+  },
+  "A2992.claim_13": {
+   "id": "A2992.claim_13",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4.6 · p.10 · TeX 713-739 · 先存在对偶的生成数据，再量化每个合规 α。第二码末项 2k−n−1 与第10页证明末行相同。",
+   "original": "\\begin{prop}\n\\label{prop:classicMDS}\nLet $q> 2$ be a prime power and $1\\leq n \\leq q^2$ be an integer.\nFurther, let $C$ be an $[n,k,n-k+1]_{q^2}$ Hermitian dual-containing GRS code.\n$C^{\\bot h} $ is generated by\n\\[\nH=\\left(\n\t\\begin{array}{cccc}\n\t\\beta_{1}            & \\beta_{2}            & \\ldots & \\beta_{n}\\\\\n\t\\beta_{1}v_{1}  & \\beta_{2}  v_{2}& \\ldots & \\beta_{n}v_{n}\\\\\n\t\\vdots           & \\vdots           & \\ddots & \\vdots \\\\\n\t\\beta_{1}v_{1}^{n-k-1}  & \\beta_{2}v_{2}^{n-k-1}  & \\ldots & \\beta_{n}v_{n}^{n-k-1}\n\t\\end{array}\n\t\\right),\n\\]\nfor some non-zero $\\beta_i$ and distinct elements $v_i$ in $\\mathbb{F}_{q^2}$.\nIf $x=(\\beta_{1}v_{1}^{n-k}, \\beta_{2}v_{2}^{n-k}, \\ldots, \\beta_{n}v_{n}^{n-k})$\nand $\\alpha\\in \\mathbb{F}_{q^2}^*$ such that $\\alpha^{q+1}\\ne -xx^\\dagger$, then\n\\[\nH'=\\left(\\begin{array}{cc}0&H\\\\\n\t\\alpha &x\\\\\n\t\\end{array}\\right),\n\\]\nis a parity check matrix of an $[n+1,k,n-k+2]_{q^2}$ MDS code with $rank(H^\\prime (H^\\prime)^\\dagger)=1$.\nIn this case,\n$[[n+1,2k-n,n-k+2;1]]_{q}$ and $[[n+1,1,k+1,2k-n-1]]_{q}$ MDS EAQECCs can be constructed.\n\\end{prop}",
+   "plain": "q>2，1≤n≤q²，任一 Hermitian 对偶包含的 [n,k,n−k+1] GRS 码，有某组非零 β_i 与互异 v_i 使 H 的行生成其 Hermitian 对偶。对这一组，令 x_i=β_i v_i^(n−k)，每个 α≠0 且 α^(q+1)≠−xx† 时，扩展 H′ 校验 [n+1,k,n−k+2]，Gram 秩为 1，并有印出的两族 MDS 纠缠辅助码。 q=4，n=2，k=1，在 16 元域取重复码。对任意候选 H，1 与乘法生成元的 5 次幂不同，总有一个 α 满足限制。第二个资源数为 −1，不可能有相应编码。 先存在对偶的生成数据，再量化每个合规 α。第二码末项 2k−n−1 与第10页证明末行相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_14": {
+   "id": "A2992.claim_14",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4.7",
+   "original": "\\begin{prop}\n\\label{prop:conJ2}\nLet $q>2$ be a prime power, $C$ be an $[n,k,d]_{q^2}$ code such that $C^{\\bot h} \\subseteq C$, and $c\\leq n-k+1$ be a positive integer.\nThen there exists an $[[n+1,2k-n-1+c,d^\\prime;c]]_{q}$ EAQECC where $d^\\prime\\in\\{d,d+1\\}$.\n\\end{prop}",
+   "plain": "q>2，C^⊥h⊆C，1≤c≤n−k+1。有 [[n+1,2k−n−1+c,d′;c]]_q，d′ 为 d 或 d+1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已保留全部正 c。尚未证明单坐标 Hermitian 扩展后所需逻辑维数与检测距离可以同时达到。"
+  },
+  "A2992.claim_15": {
+   "id": "A2992.claim_15",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 4.8 · p.12 · 厄米构造取 q² 元域，首句 2k−n，承接句为 k。",
+   "original": "\\begin{rem}\nFrom the well-known CSS construction \\cite{calderbank96,steane96,JLLC2010} of symmetric quantum codes based on Hermitian dual-containing codes,\nan $[[n,2k-n,d]]_q$ CSS code can be constructed if and only if there exists a Hermitian dual-containing $[n,k,d]_{q^2}$ code.\nThen with Propositions \\ref{prop:herm1} and \\ref{prop:conJ2},\nit can be concluded that if there exists an $[[n,k,d]]_q$ CSS code,\nthen EAQECCs with the following parameters can be constructed:\n\\begin{enumerate}\n\\item[i)] $[[n+c,2k-n,d';c]]_q$  with $d'\\geq d$ for all $0\\leq c\\leq n-k$, and\n\\item[ii)] $[[n+1,2k-n-1+c,d';c]]_q$  with $d'\\geq d$ for all $1\\leq c\\leq n-k+1$.\n\\end{enumerate}\nTherefore many EAQECCs can be constructed from Propositions \\ref{prop:herm1} and \\ref{prop:conJ2}.\n\\end{rem}",
+   "plain": "任意素数幂 q 及 q² 元域，0<k≤n、d>0。首句 [[n,2k−n,d]]_q CSS 可由文中指定构造得到当且仅当存在 Hermitian 对偶包含的 [n,k,d]_{q²} 码。第二句改用 [[n,k,d]]_q，仍给出 0≤c≤n−k 时 [[n+c,2k−n,d′;c]] 和 1≤c≤n−k+1 时 [[n+1,2k−n−1+c,d′;c]]，d′≥d。两处均用同一 Hermitian 构造，要求生成校验行空间为 C 的厄米对偶，且包含在 C 中，保留 q 元量子编码。 q=4 在 16 元域有 [3,2,1] Hermitian 对偶包含码，所以首句推出 [[3,1,1]]₄ CSS。再在次句代 k=1,c=0 得逻辑维数 −1。矛盾源于同一印版论断的两次实例化，与 CSS 的具体实现无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_16": {
+   "id": "A2992.claim_16",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.9",
+   "original": "\\begin{lem}\n\\label{sum:0}\nLet $\\ell$ be a prime power and $i\\geq 0$ be an integer.\nThen $\\sum\\limits_{a\\in\\mathbb{F}_{\\ell}^*} a^{i} =0$ if and only if $(\\ell-1)\\nmid i$.\n\\end{lem}",
+   "plain": "l 为素数幂，包含 i=0。幂和在 F 中为 0 当且仅当 l−1 不整除 i。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_17": {
+   "id": "A2992.claim_17",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 4.10",
+   "original": "\\begin{prop}\n\\label{prop:hullGRS}\nLet $q>2$ be a prime power, $n\\in \\{ (q-1)r, (q-1)r+1\\mid 1\\leq r\\leq q+1$, and $\\gcd(r,q)=1\\}$.\nThen there exist distinct elements $\\gamma\\in (\\mathbb{F}_{q^2}^*)^n$ and $w\\in \\mathbb{F}_{q^2}^n$ such that:\n\\begin{enumerate}\n            \\item[(i)]  $\\dim(Hull_h(GRS_{(n,0)}(\\gamma,w))) =0$, and\n            \\item[(ii)] for  each $1\\leq k\\leq n$,  $(i-1)(q-1)< k\\leq i (q-1)$ for some positive integer $i$  and\n             \\begin{align*}\\dim(&Hull_h(GRS_{(n,k)}(\\gamma,w)))\\\\\n            &=\\begin{cases}\n            \\dim(Hull_h(GRS_{(n,k-1)}(\\gamma,w))) &\\text{ if }  k=(i-1)(q-1),\\\\\n            \\dim(Hull_h(GRS_{(n,k-1)}(\\gamma,w))) -1\n            &\\text{ if }   (i-1)(q-1)+1< k\\leq q(i-1)+i+1,\\\\\n            \\dim(Hull_h(GRS_{(n,k-1)}(\\gamma,w)))+1 &\\text{ if }  q(i-1)+i+1<k\\leq i(q-1).\n            \\end{cases}\n            \\end{align*}\n\\end{enumerate}\n\\end{prop}",
+   "plain": "1≤r≤q+1，n=(q−1)r 或 (q−1)r+1。q>2，gcd(r,q)=1。保留递推原有三支，缺失位置没有另设数值。存在固定非零乘子和互异节点，h(0)=0。每个 1≤k≤n 存在正整数 i，(i−1)(q−1)<k≤i(q−1)。k=(i−1)(q−1) 时 h 不变，(i−1)(q−1)+1<k≤q(i−1)+i+1 时减一，q(i−1)+i+1<k≤i(q−1) 时加一。q=4，r=1，n=k=3。分块条件强制 i=1，末支要求 h(3)=h(2)+1。Vandermonde 满秩使 h(3)=0，矛盾。反证不依赖缺失的首步，也适用于再要求乘子互异的读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_18": {
+   "id": "A2992.claim_18",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 4.11 · p.14 · TeX 962-966 · 第14页直接用 gcd(n,q)=1，第一族原印 n−2k+1 保留有符号值。",
+   "original": "\\begin{cor}\nLet $q>2$ be a prime power, $n\\in \\{ (q-1)r, (q-1)r+1\\mid 1\\leq r\\leq q+1 \\text{ and } \\gcd(n,q)=1\\}$, and $ 1\\leq k <q-1$.\nThen there exist $[n,k,n-k+1]_{q^2}$ and $[n,n-k,k+1]_{q^2}$ MDS codes such that $\\dim(Hull_h(C))=k-1$, so\nthere exist $[[n,1,n-k+1;n-2k+1]]_q$ and $[[n, n-2k +1 ,k+1;1]]_q$ MDS EAQECCs.\n\\end{cor}",
+   "plain": "q>2，n 为 (q−1)r 或再加一，1≤r≤q+1，gcd(n,q)=1，1≤k<q−1。存在 F_{q²} 上互为 Hermitian 对偶的两 MDS 码，参数为 [n,k,n−k+1] 与 [n,n−k,k+1]，共同 hull 维数 k−1，并存在 [[n,1,n−k+1;n−2k+1]] 和 [[n,n−2k+1,k+1;1]]。 q=5,n=4,r=1,k=3 满足原条件。第一族 n−2k+1=−1，资源数不能为负。 第14页直接用 gcd(n,q)=1，第一族原印 n−2k+1 保留有符号值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_19": {
+   "id": "A2992.claim_19",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 4.12 · p.14 · TeX 968-972 · 第14页直接用 gcd(n,q)=1，第一族原印 n−2k+2 保留有符号值。",
+   "original": "\\begin{cor}\nLet $q>2$ be a prime power, $n\\in \\{ (q-1)r, (q-1)r+1\\mid 1\\leq r\\leq q+1 \\text{ and } \\gcd(n,q)=1\\}$, and $ q-1\\leq k< 2(q-1)$.\nThen there exist $[n,k,n-k+1]_{q^2}$ and $[n,n-k,k+1]_{q^2}$ MDS codes such that $\\dim(Hull_h(C))=k-2$, so\nthere exist $[[n,2,n-k+1;n-2k+2]]_q$ and $[[n, n-2k +2 ,k+1;2]]_q$ MDS EAQECCs.\n\\end{cor}",
+   "plain": "q>2，n 为 (q−1)r 或再加一，1≤r≤q+1，gcd(n,q)=1，q−1≤k<2(q−1)。F_{q²} 上两 MDS 码的参数为 [n,k,n−k+1] 与 [n,n−k,k+1]，共同 Hermitian hull 维数 k−2，并存在 [[n,2,n−k+1;n−2k+2]] 和 [[n,n−2k+2,k+1;2]]。 q=5,n=8,r=2,k=6 满足原条件。第一族的资源数 n−2k+2=−2。 第14页直接用 gcd(n,q)=1，第一族原印 n−2k+2 保留有符号值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_21": {
+   "id": "A2992.claim_21",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.1",
+   "original": "\\begin{prop}\n \\label{lem:2}\nIf $H$ is a parity check matrix of an $[n,k]_q$ linear code $C$, then $C$ is an\nLCD code if and only if the $(n-k) \\times (n-k)$ matrix $HH^t$ is nonsingular.\n\\end{prop}",
+   "plain": "[n,k] 线性码 C，H 为 n−k 行校验阵。LCD C ↔ det(HHᵀ)≠0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_22": {
+   "id": "A2992.claim_22",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.2 · p.14 · 第一族含 k=n。对偶距离依第3页正维线性码的实际最小权。",
+   "original": "\\begin{prop}\n\\label{prop:cons}\nIf there exists an $[n,k,d]_q$ LCD code $C$, then there exist $[[n,k,d,n-k]]_q$ and $[[n,n-k,d^\\perp,k]]_q$ maximal-entanglement EAQECCs\nwhere $d^\\perp$ is the minimum distance of $C^\\perp$.\n \\end{prop}",
+   "plain": "任意有限域上的 [n,k,d] LCD 码有 [[n,k,d,n−k]]。当对偶具有正维参数时存在实际最小距离 e，对每个满足定义的 e，有 [[n,n−k,e,k]]。两族纠缠均为长度减逻辑维数。没有为零码附加距离。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_23": {
+   "id": "A2992.claim_23",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.3",
+   "original": "\\begin{lem}\n\\label{lem:massey2}\nAssuming that $(n,q)=1$, if $g(x)$ is the generator polynomial of an $[n,k,d]_q$ cyclic code $C$,\nthen $C$ is an LCD code if and only if $g(x)$ is a self-reciprocal polynomial.\n\\end{lem}",
+   "plain": "gcd(n,q)=1，C 是 [n,k,d] 循环码，g 为该码生成多项式。LCD C ↔ g 自互反。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已保留互素条件和常数项归一化的互反式。尚未完成循环码对偶的生成多项式及双向判定证明。"
+  },
+  "A2992.claim_24": {
+   "id": "A2992.claim_24",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.4",
+   "original": "\\begin{thm}\nIf $q$ is even, then there exists MDS maximal-entangled EAQECC with parameters $[[q+ 1, k, q-k+ 2, q+1-k]]_q$ for all integers $k$ such that $1 \\le k \\le q + 1$.\nIf $q$ is odd, then there exists MDS maximal-entangled EAQECC with parameters $[[q+ 1, k, q-k+ 2, q+1-k]]_q$ for all odd integers $k$ such that $1 \\le k \\le q + 1$.\n\\end{thm}",
+   "plain": "1≤k≤q+1，q 为偶数时所有 k，q 为奇数时仅奇 k。两种情况各有 [[q+1,k,q−k+2;q+1−k]]_q 的最大纠缠 MDS 码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已写出偶数域全部维数与奇数域奇维两个范围。尚缺长度 q+1 的全系列 MDS 最大纠缠构造。"
+  },
+  "A2992.claim_25": {
+   "id": "A2992.claim_25",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.5 · p.15 · 原命题四个 s 和上下界均保留，补证。",
+   "original": "\\begin{thm}\n\\label{thm:LCD}\nAssume that $q= p^r$ is a prime power integer.\nIf an $[n,k,d]_q$ linear code over $\\F_q$ exists, then there exists\nan $[[N, k,d';c]]_q$ EAQECC with $ sd -1 \\ge d' \\ge d$ and $(N,c)$ as follows:\n\\begin{enumerate}\n\\item[(i)] $(N,c)=(2n-k, 2n-2k)$ if $q$ is even and $s=2$,\n\\item[(ii)] $(N,c)=(3n-2k,3n-3k) $ if $q \\equiv 1 \\bmod 4$ and $s=3$,\n\\item[(iii)] $(N,c)=(4n-3k, 4n-4k))$ if $q \\equiv 3 \\bmod 4$ and $s=4$, and\n\\item[(iv)] $(N,c)=(5n-4k, 5n-5k)$ for any $q $ and $s=5$.\n\\end{enumerate}\n\\end{thm}",
+   "plain": "p 素数，r>0，q=p^r，给定参数的经典线性码存在。N=sn−(s−1)k，c=s(n−k)，d≤d′≤sd−1。存在 [[N,k,d′;c]]_q。偶 q 取 s=2，q 模 4 余 1 取 3，余 3 取 4，任意 q 取 5。 在 N=sn−(s−1)k 上补零并交换坐标，得到交空间维数 0。qBuildCSS 给出 c=N−k 和 d′=d。k=n 时用满空间的零对偶单独证明。所有分支有 s≥2、d≥1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_26": {
+   "id": "A2992.claim_26",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 5.6",
+   "original": "\\begin{cor}\n\\label{cor:LCD1}\nIf an $[n,k,d]_q$ linear code exists, then from Theorem \\ref{thm:LCD} there exists an $[[N, k,d';c]]_q$ LCD EAQECC\nwith positive net rate and rate larger than $1/2$ if we have the following:\n\\begin{enumerate}\n\\item[(i)] $k/n > 2/3$ if $q$ is even,\n\\item[(ii)] $k/n > 3/4$ if $q \\equiv 1 \\bmod 4$, or\n\\item[(iii)] $k/n > 4/5$ if $q \\equiv 3 \\bmod 4$.\n\\end{enumerate}\n\\end{cor}",
+   "plain": "存在 [n,k,d] 线性码，偶 q 且 k/n>2/3，或 q 模 4 余 1 且 k/n>3/4，或余 3 且 k/n>4/5。N=sn−(s−1)k，c=s(n−k)。要求相应长度、维数、距离的 LCD 码、校验阵和实际量子码。逐支使用 T25 的 s=2,3,4 及对应 N,c,d′ 范围，有 [[N,k,d′;c]]，(k−c)/N>0 且 k/N>1/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "各阈值分支须给出 LCD 码与相应量子码。未证明所有此类参数的构造存在，单独算出码率不足以证明本条。"
+  },
+  "A2992.claim_27": {
+   "id": "A2992.claim_27",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.10",
+   "original": "\\begin{thm}\n\\label{thm:stichtenoth}\nLet $q = l^2$ and $R, \\delta > 0$ be real numbers with $R = 1-\\delta-1/(l-1)$.\nThen there exists a sequence $(C_j)_{j\\ge 0}$  of linear codes $C_j = [n _j , k _j , d_j ]_q $ with the following properties:\n\\begin{enumerate}\n\\item[(i)] $C_j$ is a transitive code,\n\\item[(ii)] $n_j \\rightarrow \\infty$ as $j \\rightarrow \\infty $, and\n\\item[(iii)] $ \\lim_{ j \\rightarrow \\infty } \\frac{k_j}{n_j} \\ge R$ and $\\lim_{ j \\rightarrow \\infty } \\frac{d_j}{n_j} \\ge \\delta$.\n\\end{enumerate}\n\\end{thm}",
+   "plain": "q=l²，R、δ>0，R=1−δ−1/(l−1)。存在 j≥0 序列 [nⱼ,kⱼ,dⱼ]_q，每项传递，nⱼ→∞，两个普通实极限分别 ≥R、≥δ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺传递代数几何码族的构造以及码长发散和两个通常极限的完整证明。"
+  },
+  "A2992.claim_28": {
+   "id": "A2992.claim_28",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.11",
+   "original": "\\begin{thm}\nIf $q=l^{2m}$, where $l$ is an odd prime, then there exists a family of EAQECCs $Q_j$ with parameters $[[n_j, k_j, d_j; c_j]]_q$\nsuch that $\\lim_{ j \\rightarrow \\infty } \\frac{k_j}{n_j} > 0$ and $\\lim_{ j \\rightarrow \\infty } \\frac{d_j}{n_j} > 0$.\n\\end{thm}",
+   "plain": "l 为奇素数，q=l^(2m)。由 q 素数幂知 m>0。存在序列 [[nⱼ,kⱼ,dⱼ;cⱼ]]_q，每项实际有编码，kⱼ/nⱼ、dⱼ/nⱼ 都收敛到严格正数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留奇素数的任意正偶次幂和两个严格正的普通极限。尚未验证渐近好族的构造，未用固定短码的重复代替。"
+  },
+  "A2992.claim_29": {
+   "id": "A2992.claim_29",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Table 1 · p.11 · 仅第1、3、4行。第2行自由字母 r 另列 skipped。",
+   "original": "From Proposition \\ref{prop:classicMDS}, an MDS EAQECC can be constructed whenever a Hermitian dual-containing (or equivalently self-orthogonal)\nGRS code exists.\nHermitian dual-containing GRS codes have been extensively studied, e.g. \\cite{JLLC2010,ZG2015}.\nFor the parameters given in Table \\ref{table:mds1}, there exists an $[n,k,n-k+1]_{q^2}$ Hermitian dual-containing GRS code (see the corresponding references).\nThen by Proposition \\ref{prop:classicMDS}, there exists an $[n+1,k,n-k+2]_{q^2}$ code $C$ with $\\dim(Hull_h(C))=n-k$, so\n$[[n+1,2k-n,n-k+2;1]]_{q}$ and $[[n+1,1,k+1;2k-n-1]]_{q}$ MDS EAQECCs can be constructed.\n\\begin{table}[!hbt] \\centering\n\t\\begin{tabular}{|c|c|c|l|}\n\t\t\\hline\n\t\t$q$&$n$& $k$  & Reference\\\\\n\t\t\\hline\n\t\tarbitrary  &$rm\\leq n\\leq rm+1$,  &$1\\leq k\\leq \\frac{m-1}{q+1}$&   \\cite[Theorem 2.3]{JLLC2010} \\\\\n\t\t& $m|(q^2-1)$  and && \\\\\n\t\t&  $0\\leq r\\leq \\frac{q^2-1}{m}$&& \\\\ \\hline\n\t\tarbitrary     &$mq-q+1\\leq n\\leq mq$,&$ n-\\frac{(q-1-\\lfloor r/m\\rfloor)}{2}\\leq k \\leq n-2$&  \\cite[Theorem  3.4]{JLLC2010} \\\\\n\t\t&$1\\leq m\\leq q$&& \\\\\n\t\t\\hline\n\t\t$q=2am+ 1$ &$\\frac{q^2-1}{a}$&$n- (a + 1)m\\leq k \\leq n-1$&  \\cite[Theorem 3.2]{ZG2015} \\\\ \\hline\n\t\t$q=2am- 1$ &$\\frac{q^2-1}{2a}-q+1$&$  n- (a + 1)m + 3\\leq k\\leq n-1$&\\cite[Theorem 3.7]{ZG2015} \\\\\n\t\t\\hline\n\t\\end{tabular}\n\t\\caption{Parameters for Constructing MDS EAQECCs}\n\t\\label{table:mds1}\n\\end{table}",
+   "plain": "第10页表前结论用于第11页表1中第1、3、4行。按原表的 m,r,a 和整除条件及 k 范围，主张 q² 元 Hermitian 对偶包含 MDS GRS、扩一码且 hull 维数 n−k，及 [[n+1,2k−n,n−k+2;1]]、[[n+1,1,k+1;2k−n−1]] 两族。第一行取 q=5,n=m=12,r=k=1，出现 2k−n=−10。该反例仅涉及第一行。 第1行 q=5,m=n=12,r=k=1，第一族逻辑维数 −10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "refute_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_30": {
+   "id": "A2992.claim_30",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Cyclic generator and divisibility",
+   "original": "A linear code $C$ of length $n$ over $\\F_q$ is said to be {\\em cyclic} if it satisfies\n\\[\n(c_{n-1},c_{0},\\ldots,c_{n-2})\\in C,\\text{ whenever }(c_{0},c_{1},\n\\ldots, c_{n-1}) \\in C.\n\\]\nFurther, a cyclic code of length $n$ is generated by a monic polynomial $g(x)$ which divides $x^n-1$.",
+   "plain": "n>0，C 是右循环封闭的线性子空间。存在首一 g 整除 Xⁿ−1，且恰好 g 整除其代表多项式的向量属于 C。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_31": {
+   "id": "A2992.claim_31",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Defining sets and cyclotomic cosets · p.3 · TeX 170-173 · 第3页 m 取 a 在模 n 的 q 倍映射下的最小正周期。保留 j=0 至 m−1。",
+   "original": "Let $\\alpha$ be a primitive $n$th root of unity in some extension field of $\\mathbb{F}_q$.\nThe set $T$ of all integers $0\\leq i<n$ such that $\\alpha^i$ is a root of of $g(x)$ is called the {\\em defining set} of $C$.\nFor $a\\in\\{0, \\ldots, n-1\\}$, the set $\\{aq^j \\bmod n \\mid 0 \\leq j < m \\}$ is called a \\emph{cyclotomic coset modulo} $n$ containing $a$.\nIt is well known that a defining set of a cyclic code of length $n$ is a union of cyclotomic cosets modulo $n$.",
+   "plain": "每个有限域、正 n、首一 g 整除 Xⁿ−1 和任意扩域中阶 n 的 α。所有 i<n 且 g(αⁱ)=0 的 i 构成集合 T。T 等于每个 a∈T 的 q 陪集的并。各陪集取最小正 m 使 aq^m≡a mod n，枚举 0≤j<m。 第3页 m 取 a 在模 n 的 q 倍映射下的最小正周期。保留 j=0 至 m−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_32": {
+   "id": "A2992.claim_32",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "GRS dimension and generator matrix (1) and (2) · p.3 · 只审式(2)的矩阵、生成空间和维数。式(1)末项单列 skipped。",
+   "original": "A GRS code of length $n \\leq q$ and dimension $k \\leq n$ is defined as\n \\begin{align}\\label{def:GRS}\n {GRS}_{n,k}(\\gamma,w):=\n \\left\\{(\\gamma_{1}f(w_{1}),\\gamma_2f(w_2),\\ldots,\\gamma_{n}f(v_{n})) \\mid f(X) \\in \\mathbb{F}_\\ell[X]_{k}\\right\\}\\text{.}\n \\end{align}\nChoose the standard basis $\\{1,x,\\ldots,x^{k-1}\\}$ for $\\mathbb{F}_\\ell[X]_{k}$.\nA generator matrix of ${GRS}_{n,k}(w,\\gamma)$ is given by\n \\begin{equation}\\label{eq:genGRS}\n G=\\left(\n \\begin{array}{cccc}\n \\gamma_{1}            & \\gamma_{2}            & \\ldots & \\gamma_{n}\\\\\n \\gamma_{1}w_{1}  & \\gamma_{2}w_{2}  & \\ldots & \\gamma_{n}w_{n}\\\\\n \\vdots           & \\vdots           & \\ddots & \\vdots \\\\\n \\gamma_{1}w_{1}^{k-1}  & \\gamma_{2}w_{2}^{k-1}  & \\ldots & \\gamma_{n}w_{n}^{k-1}\n \\end{array}\n \\right).\n \\end{equation}",
+   "plain": "保留式(2) GRS(w,γ) 记号及每列 γⱼ wⱼⁱ，0≤i<k，w 互异，γ 非零，0≤k≤n，长度受求值域大小限制。证明矩阵各行线性无关，张成空间维数 k，恰为各列按 wⱼ 求值乘 γⱼ 的多项式像。没有声称与含未定义 vₙ 的式(1)相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_33": {
+   "id": "A2992.claim_33",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "GRS MDS parameters and Hermitian dual",
+   "original": "It is well known that ${GRS}_{n,k}(w,\\gamma)$ is an MDS code with parameters $[n,k,n-k+1]_{\\ell}$ and the Hermitian dual\n$({GRS}_{n,k}(w,\\gamma))^{\\bot h}$ of ${GRS}_{n,k}(w,\\gamma)$ is also a GRS code\n${GRS}_{n,n-k}(v,\\beta)$ for some $\\beta,v\\in \\mathbb{F}_{q^2}^n$.",
+   "plain": "1≤n≤l，0≤k≤n，乘子非零，节点互异。有 [n,k,n−k+1] MDS 参数，l=q² 时存在非零 β、互异 v，使 Hermitian 对偶为维数 n−k 的 GRS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_34": {
+   "id": "A2992.claim_34",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Positive net rate and catalytic codes · p.4 · 按所引 [2] 第19页式(39)归还无噪声寄存器。",
+   "original": "An $[[n,k,d;c]]_q$ entanglement-assisted quantum error-correcting code (EAQECC) encodes $k$ logical qudits into $n$ physical qudits using\n$c$ copies of maximally entangled states.\nThe performance of an EAQECC is measured by its rate $\\frac{k}{n}$ and net rate ($\\frac{k-c}{n})$.\nWhen the net rate of an EAQECC is positive it is possible to obtain catalytic codes as shown by Brun et al. \\cite{brun2}.",
+   "plain": "对任意净速率 (k−c)/n>0 的 EAQECC 及其可纠正的信道 N，借用 c 个无噪声位，构造传送 k−c 个载荷位的催化码。用 Kraus 完备性表示保迹，显式等距编码和译码令复合通道在载荷及借用位的联合矩阵上恒等，保持相干项。局部制备纠缠对并通过 id 发送一半，作用等于原共享态，复用原纠错译码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_36": {
+   "id": "A2992.claim_36",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Dual of LCD codes · p.14 · 全部 k 的 LCD 与维数，d⊥ 只在第3页定义域内取值。",
+   "original": "It is obvious that if $C$ is an $[n,k,d]_q$ LCD code, then its dual is an $[n,n-k, d^{\\bot}]_q$ LCD code.",
+   "plain": "任何 [n,k,d] LCD 码的欧氏对偶维数为 n−k，且与双对偶交为零。k<n 时取非零字的实际最小权为 d⊥。k=n 时保留维数和交为零，不给空集合指定最小权。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_37": {
+   "id": "A2992.claim_37",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Largest entanglement and LCD codes",
+   "original": "From Proposition \\ref{prop:hull}, it can be determined that the largest entanglement occurs with LCD codes.",
+   "plain": "每个 [n,k,d] 码与其校验阵 H。c≤n−k，且恰在 LCD 时 c=n−k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2992.claim_38": {
+   "id": "A2992.claim_38",
+   "form": "A2992",
+   "paper": "1606.00134",
+   "user": "wanghaoyu-hue",
+   "label": "Definition 5.8, expansion parameters",
+   "original": "\\begin{defi}\n\\label{codeexpa}\nLet $C$ be an $[n, k, d_1]_{q^{m}}$ code over $\\F_{q^{m}}$ and\n$\\beta := \\{b_1 , \\ldots , b_m \\}$ be a basis of $\\F_{q^{m}}$ over $\\F_q$.\nThen the $q$-ary expansion of $C$ with respect to $\\beta$,\ndenoted by $\\beta (C)$, is a linear $q$-ary code with parameters\n$[nm, mk, d_2 \\geq d_1]_{q}$ given by\n$\\beta (C):= \\{{(c_{ij})}_{i,j} \\in \\F_{q}^{mn}| (c_1,c_2, \\ldots, c_n) \\in C \\text{ and } c_i = \\displaystyle\\sum_{j}c_{ij}b_{j}\\}$.\n\\end{defi}",
+   "plain": "C 是 E 上 [n,k,d₁] 线性码。存在该 F 线性展开码，长度 nm，维数 mk，最小距离 d₂≥d₁。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2992,
+    "at": "2026-12-13T07:10:09Z",
+    "module": "Audit.A2992",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
