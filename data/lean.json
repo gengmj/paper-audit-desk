@@ -64729,7 +64729,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-12T13:14:44Z"
+   "notified": "2026-12-12T13:14:44Z",
+   "appeal": {
+    "user": "ZJYUESTC",
+    "issue": 2727,
+    "at": "2026-12-13T01:23:18Z",
+    "status": "open"
+   }
   },
   "A2546s1.claim_1": {
    "id": "A2546s1.claim_1",
