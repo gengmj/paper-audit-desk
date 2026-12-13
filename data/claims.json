@@ -1860,23 +1860,6 @@
   "user": "zhangsan706",
   "at": "2026-12-10T04:35:58Z"
  },
- "1702.08033": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:03:40Z",
-  "issue": 2623,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Lemma q+2 (lines 750-755, proof lines 760-795): [2^m+2,3,2^m] and [2^m+2,2^m-1,4] LCD MDS for m>1",
-    "severity": "轻微"
-   },
-   {
-    "label": "Lemma 2k proof (lines 887 and 907): det(GG^T) formulas for [2k,k] constructions",
-    "severity": "笔误"
-   }
-  ]
- },
  "2202.11885": {
   "status": "done",
   "auditors": [
@@ -4636,5 +4619,12 @@
   "at": "2026-12-13T05:03:18Z",
   "issue": 2838,
   "version": "v5"
+ },
+ "2004.14115": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T05:06:34Z",
+  "issue": 2842,
+  "version": "v2"
  }
 }
