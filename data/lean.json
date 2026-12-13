@@ -31121,6 +31121,22 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A2925": {
+   "id": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "issue": 2925,
+   "at": "2026-12-13T06:11:37Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -144182,6 +144198,230 @@
    "reports": [],
    "result": null,
    "open": "按模差着色逐一试过 n=3 至 100，各色恰 n 条，因 n−2 仍小于目标门槛而无反例。一般 n 不能靠颜色数界：尚需把定理 2 的分块填色改为删去两条对角线后的容量证明，并按 n−2 色完成填充；双星反例不具这种正则结构。"
+  },
+  "A2925.claim_1": {
+   "id": "A2925.claim_1",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Theorem 1.1",
+   "original": "In any two-coloring of E², there exists a monochromatic congruent copy of ℓ₃.",
+   "plain": "平面的任意二染色都存在同色的 p、p+d、p+2d，其中 d 的欧氏范数为 1。由引理 2.2，在任意中心和方向放置网格，距中心 4/√3 的圆周点均与中心同色。取相距 1 的两点为圆心，以网格步向量 (±1/8, √(61/192)) 的四倍给出公共交点，推出两圆心同色；再平移同一步长，得到单色三项等差数列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2925.claim_2": {
+   "id": "A2925.claim_2",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Scaling consequence following Theorem 1.1",
+   "original": "Thus, by scaling, there naturally exists a monochromatic 3-term arithmetic progression with any common difference.",
+   "plain": "给定任意平面二染色及任意正实数步长 a，都存在同色的 p、p+d、p+2d，且 d 的欧氏范数为 a。对 x ↦ c(a x) 应用定理 1.1 后缩放即可。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2925.claim_3": {
+   "id": "A2925.claim_3",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Lemma 2.2",
+   "original": "If E² is two-colored without a monochromatic ℓ₃, a 1/√3 scaled hexagonal grid has only one valid coloring up to isometry.",
+   "plain": "假设整个平面没有单位步长的单色三项等差数列。任取网格原点 p 和长度均为 1/√3、夹角 60° 的基向量 u,v。在三个格线方向 u、v、u−v 中有一个方向使得每行均为同色，相隔两行必为异色。因此沿横向只有红红蓝蓝的四个平移相位，三个方向也由网格等距变换联系。证明用引理 2.1 在相邻中心的单位等边三角形之间传播颜色，再对两条整数坐标分别双向归纳，覆盖无限网格。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2925.claim_4": {
+   "id": "A2925.claim_4",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Theorem 1.2 (Erdős et al.)",
+   "original": "Let n ≥ 2. A given 2-coloring of Eⁿ admits a monochromatic (a,b,c) triangle if and only if it admits a monochromatic equilateral triangle of side a, b, or c.",
+   "plain": "对同一个 n 维欧氏空间二染色，存在边长 a、b、c 的单色三角形，当且仅当存在边长为这三者之一的单色正三角形。三边为正且满足非严格三角不等式，保留脚注所说的退化情形。依原文引用的文献 [10] 定理 1 图 1 构造八点，用两次反射与平移对准任意已知三角形，再证明八点的任意二染色下两类三角形的出现等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2925.claim_5": {
+   "id": "A2925.claim_5",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Corollary 1.3",
+   "original": "If n ≥ 2, then Eⁿ →² T for an (α, 2α, xα) triangle T for any α > 0 and x ∈ [1,3].",
+   "plain": "任意 n≥2、任意二染色，对每个正实数 α 和每个 1≤x≤3，均有单色三角形，其三条边为 α、2α、xα。两个端点都包括在内。证明把平面嵌入 n 维空间并缩放，先用定理 1.1，再两次用定理 1.2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2925.claim_6": {
+   "id": "A2925.claim_6",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Corollary 1.4",
+   "original": "Every red-blue coloring of Eⁿ contains either a red copy of ℓ₃, or a blue translate of every 2-point configuration.",
+   "plain": "按独立陈述的印刷版，未写 n≥2，因此对每个正整数 n 量化。红色记为 true；或者有步长为 1 的红色三项等差数列，或者任意两个不同点都能用同一个平移向量移到两个蓝点。反例是实直线以整数部分的奇偶性染色：相距 1 的两点总异色，红色等差数列与 {0,1} 的蓝色平移都不可能出现。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2925.claim_7": {
+   "id": "A2925.claim_7",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Corollary 1.4 (intended)",
+   "original": "Every red-blue coloring of Eⁿ contains either a red copy of ℓ₃, or a blue translate of every 2-point configuration.",
+   "plain": "若沿用推论 1.3 的 n≥2 前提（原证明用到了平面定理），则推论成立。假如存在没有蓝色平移的一对点 a,b，按 p+a 的颜色对 p 重新染色，应用定理 1.1 后沿 a 或 b 平移就得到红色的单位三项等差数列。此条单列，不替代按印刷版的检验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2925.claim_8": {
+   "id": "A2925.claim_8",
+   "form": "A2925",
+   "paper": "2402.14197",
+   "user": "zhangsan706",
+   "label": "Lemma 2.1",
+   "original": "If E² is two-colored without a monochromatic ℓ₃, any unit equilateral triangle colored red-blue-blue has a blue centroid.",
+   "plain": "对任意整平面二染色，若全平面无公差长度为 1 的单色三项等差数列，则任意三边均为 1、后二顶点同色而首顶点异色的三角形的重心与后二顶点同色；Bool 颜色可交换，对应正文紧邻的对称情形。证明用附录 B 公开的 56 个点和精确距离证书逐步推出矛盾；命题量化的是任意整平面染色，不限于点集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2925,
+    "at": "2026-12-13T06:11:37Z",
+    "module": "Audit.A2925",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }
