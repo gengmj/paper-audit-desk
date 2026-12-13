@@ -34502,6 +34502,27 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3024": {
+   "id": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "issue": 3024,
+   "at": "2026-12-13T07:38:28Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Section 4.3 (Mathematica 11 DFS heuristic algorithm and runtime)",
+     "why": "原文第 4.3 节描述的是在 MacBook Air 上用 Mathematica 11 实现的启发式深度优先搜索算法步骤及数分钟的运行时间观察，属于计算实验与性能叙述而非纯数学命题；其验证的数学性质（M 不存在中心 H 含同色三元组的 4-着色）已在 claim_8 中完成无公理的 Lean 内核证明。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -160430,6 +160451,288 @@
      "harness_confidence": "medium"
     }
    }
+  },
+  "A3024.claim_1": {
+   "id": "A3024.claim_1",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Main Theorem (Title / Section 1)",
+   "original": "The chromatic number of the plane is at least 5. We present a family of finite unit-distance graphs in the plane that are not 4-colourable, thereby improving the lower bound of the Hadwiger-Nelson problem.",
+   "plain": "平面的单位距离图色数至少为 5：不存在用 4 种颜色对二维欧几里得平面 ℝ² 的所有点进行着色且使任意距离恰好为 1 的两点不同色的方案。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_2": {
+   "id": "A3024.claim_2",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 2 (4-colourings of H)",
+   "original": "Figure 1 shows the four essentially distinct (i.e., up to rotation, reflection and colour transposition) colourings of H with at most four colours. The top two colourings possess, and the bottom two lack, a triple of vertices all the same colour.",
+   "plain": "由边长为 1 的正六边形的中心与 6 个顶点构成的 7 顶点单位距离图 H，在平面等距对称（旋转、反射）与颜色置换意义下恰好有 4 种本质不同的至多 4 色正常着色，其中 2 种含同色三元组、2 种不含同色三元组。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_3": {
+   "id": "A3024.claim_3",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 3.2 (6 triple-free 4-colourings of J)",
+   "original": "Figure 3 shows six essentially distinct such colourings up to rotation, reflection, colour transposition and the colours of the vertices coloured black in Figure 3 (which will not concern us hereafter).",
+   "plain": "由 13 个 H 拷贝构成的 31 顶点单位距离图 J，在忽略距原点距离大于 2 的 12 个黑色顶点颜色、并模去 J 的等距对称与颜色置换后，恰好有 6 种本质不同的正常 4-着色使得 J 中全部 13 个 H 拷贝均不含同色三元组。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_4": {
+   "id": "A3024.claim_4",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 3.2 (Linking-vertex trichotomy of J)",
+   "original": "The aspect of the colourings in Figure 3 that will be our focus below is that they feature only three essentially distinct colourings of the vertices at distance 2 from the centre, which we shall hereafter term the linking vertices. Either (a) the linking vertices are all the same colour as the centre (left-hand cases in Figure 3), or (b) four consecutive ones (when enumerated going clockwise around the centre) are the same colour as the centre and the other two are a second colour (middle cases), or (c) two opposite ones are the same colour as the centre and all the other four are a second colour (right-hand cases).",
+   "plain": "在 J 的任意使全部 13 个 H 拷贝无同色三元组的正常 4-着色中，距中心距离为 2 的 6 个连接顶点的着色必属于以下三种情形之一，且三种情形均可实现：(a) 全部与中心同色；(b) 沿圆周连续 4 个与中心同色、其余 2 个同为另一色；(c) 相对的 2 个与中心同色、其余 4 个同为另一色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_5": {
+   "id": "A3024.claim_5",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 3.3 (Linking diagonals of K)",
+   "original": "We now construct K as the union of J with a copy of J rotated clockwise around the origin by 2 arcsin(1/4). This rotation causes corresponding linking vertices to lie at distance 1 from each other; see Figure 4. We now note that, in any 4-colouring of K in which none of the 26 copies of H contains a monochromatic triple, both copies of J must have their linking vertices coloured according to option (c) above. This is of interest because in option (c) each of the three linking diagonals of J is monochromatic. Thus, in all 4-colourings of K where no copy of H contains a monochromatic triple, all six linking diagonals are monochromatic.",
+   "plain": "将 J 与绕原点顺时针旋转 2 arcsin(1/4) 所得拷贝取并得到 61 顶点图 K；在 K 的任意使全部 26 个 H 拷贝均无同色三元组的正常 4-着色中，两个 J 拷贝的连接顶点都必须满足情形 (c)，从而全部 6 条连接对角线都是同色的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_6": {
+   "id": "A3024.claim_6",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 3.4 (Forced monochromatic triple in L)",
+   "original": "Finally, we construct L as the union of K with a copy of K rotated around A by 2 arcsin(1/8). This rotation causes the counterpart of B (denoted B') to lie at distance 1 from B ... The property noted above for K guarantees that in no 4-colouring of L do all of its 52 constituent copies of H lack a monochromatic triple.",
+   "plain": "将 K 与绕点 A=(-2,0) 旋转 2 arcsin(1/8) 所得拷贝取并得到 121 顶点图 L（注：按原文顺/逆时针旋转所得两个 L 彼此镜面对称，结论一致）；不存在使 L 中全部 52 个 H 拷贝均不含同色三元组的正常 4-着色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_7": {
+   "id": "A3024.claim_7",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 4.1 (Graphs T and U)",
+   "original": "we begin by noting two attractive features of the 9-vertex unit-distance graph T that is obtained by adding two particular vertices to a spindle (see Figure 6, left). These vertices, P and Q: 1. form an equilateral triangle with the tip X of the spindle 2. lie on (the extension of) the line forming the base YZ of the spindle. We can thus construct a 15-vertex unit-distance graph U (Figure 6, right) that contains three spindles and possesses rotational and reflectional triangular symmetry.",
+   "plain": "存在 9 顶点单位距离图 T，由一个 Moser 纺锤加两点 P, Q 得到，使得 P, Q 与纺锤尖端 X 构成等边三角形且 P, Q 位于底边 YZ 所在直线上（并与纺锤相应顶点保持单位距离）；进而存在 15 顶点单位距离图 U，包含 3 个不同尖端的 Moser 纺锤，并在绕某中心旋转 2π/3 及某一轴反射下均保持不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_8": {
+   "id": "A3024.claim_8",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 4.2 (No mono triple in central H of M)",
+   "original": "The angles of the edges relative to the vector (1,0) are i arcsin(sqrt(3)/2) + j arcsin(1/sqrt(12)), i in 0..5, j in -2..2. Let W be the 301-vertex graph consisting of all points at distance <= sqrt(3) from the origin that are the sum of two edges of V (interpreted as vectors). The 1345-vertex graph shown in Figure 8 is the union of W with six translates of it in which the origin is mapped to a vertex of H. Our program did not find any 4-colouring of this latter graph in which the central H contains a monochromatic triple, so it can serve as our M.",
+   "plain": "由 30 条单位向量构成图 V（注：原文公式末尾多了一个多余的右花括号，不影响含义），取两条 V 中向量之和且距原点距离 ≤ √3 的全体点得 301 顶点图 W，再将 W 与平移至 H 外圈 6 顶点的 6 个拷贝取并得 1345 顶点图 M；不存在 M 的正常 4-着色使其中心 H 含有同色三元组。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_9": {
+   "id": "A3024.claim_9",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 4.2 (Non-4-colourability of N)",
+   "original": "We can, in other words, create a non-4-colourable unit-distance graph N as the union of 52 copies of M, translated and rotated so that each instance of H in L coincides with the central H of a copy of M.",
+   "plain": "将 52 个 M 拷贝经刚体变换分别对齐到 L 中的 52 个 H 拷贝上取并得到单位距离图 N，该图 N 不存在正常 4-着色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3024,
+    "at": "2026-12-13T07:38:28Z",
+    "module": "Audit.A3024",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3024.claim_10": {
+   "id": "A3024.claim_10",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 5.1 (5-chromatic 1581-vertex graph G)",
+   "original": "our current record being the 1581-vertex graph G ... [Steps 1-7 defining S, S_a (with a total of 397 vertices), S_b, Y, Y_a, Y_b, G] ... Happily, G has turned out to be within the reach of standard SAT solvers, with which others have now confirmed its chromatic number to be 5 without the need to resort to using custom code or checking weaker properties of subgraphs. (Figure 9 caption: The 1581-vertex, non-4-colourable unit-distance graph G.)",
+   "plain": "按第 5.1 节步骤 1–7 由显式 39 点集合 S 经 D_6 对称闭包得到 397 顶点图 S_a、逆时针旋转 2 arcsin(1/4) 得 S_b、删去 (±1/3,0) 得 Y、再绕 (-2,0) 逆时针分别旋转 π/2 ± arcsin(1/8) 取并构成的单位距离图 G 恰有 1581 个顶点，且其色数恰好为 5（不可 4-着色且可 5-着色）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "经 Python/CaDiCaL 与 Glucose4 数值验证，S_a 确为 397 顶点、G 确为 1581 顶点 7877 边、存在 5-着色且不存在 4-着色（反例已排除）；但直接证明核心子图 Y（791 顶点）强制 (-2,0) 与 (2,0) 同色在现代 CDCL 求解器中需约 59.6 万次冲突（S_a 子图亦需数万次冲突），由此产生的纯内核 RUP 证明远超 2 MiB 文件大小与禁止 native_decide 的验证限制，而本文主定理（claim_1）已通过无任何外部公理的完整内核证明经由 M 与 N（claim_8、claim_9）直接证毕。"
+  },
+  "A3024.claim_11": {
+   "id": "A3024.claim_11",
+   "form": "A3024",
+   "paper": "1804.02385",
+   "user": "lizaixi01",
+   "label": "Section 4.2 (Unshown 97-vertex graph with 78 spindles)",
+   "original": "The speculation just mentioned turns out to be true; for example, we have found a 97-vertex graph containing 78 spindles (not shown).",
+   "plain": "存在一个由平面中 97 个点构成的单位距离图，其包含 78 个互不相同的 Moser 纺锤子图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原文第 4.2 节仅陈述存在这样一个 97 顶点、含 78 个 Moser 纺锤的平面单位距离图，明确标注“(not shown)”且未给出该图的顶点坐标或具体选取的平移/60°旋转集合，故此处忠实形式化其存在性命题而将显式构造与核验留为 open。"
   }
  }
 }
