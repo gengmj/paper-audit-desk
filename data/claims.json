@@ -4694,5 +4694,12 @@
   "at": "2026-12-13T05:54:42Z",
   "issue": 2910,
   "version": "v3"
+ },
+ "2402.14197": {
+  "user": "zhangsan706",
+  "status": "claimed",
+  "at": "2026-12-13T05:55:49Z",
+  "issue": 2912,
+  "version": "v2"
  }
 }
