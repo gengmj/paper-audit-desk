@@ -180852,7 +180852,13 @@
      "harness_confidence": "high"
     }
    },
-   "notified": "2026-12-13T06:51:44Z"
+   "notified": "2026-12-13T06:51:44Z",
+   "appeal": {
+    "user": "Zinczinc67",
+    "issue": 3157,
+    "at": "2026-12-13T10:15:01Z",
+    "status": "open"
+   }
   },
   "A2942.claim_3": {
    "id": "A2942.claim_3",
