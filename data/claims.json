@@ -4476,31 +4476,6 @@
   "issue": 2721,
   "version": "v1"
  },
- "1606.00134": {
-  "user": "wanghaoyu-hue",
-  "status": "claimed",
-  "at": "2026-12-13T01:34:08Z",
-  "issue": 2731,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Proposition prop:hullGRS (Hermitian hull recursion for GRS codes)",
-    "severity": "实质性"
-   },
-   {
-    "label": "Corollaries after prop:hullGRS (dim Hull_h = k-1, k-2, k-3)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Proposition prop:classicMDS (second MDS EAQECC parameters)",
-    "severity": "笔误"
-   },
-   {
-    "label": "Theorem thm:LCD (proof constructions for (N,c), s=2,3,4,5)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1910.05575": {
   "status": "done",
   "auditors": [
