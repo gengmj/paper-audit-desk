@@ -36443,6 +36443,139 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3054": {
+   "id": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "issue": 3054,
+   "at": "2026-12-13T08:34:03Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1",
+     "why": "这是公开未解决的 Erdős-Hajnal 猜想，非论文声称已证定理，当前既无法给出 Lean 证明也无反例。"
+    },
+    {
+     "label": "Theorem 1.1",
+     "why": "综述无证明地引用 Erdős-Hajnal (1989) 的经典下界定理 $e^{c(H)\\sqrt{\\log |V(G)|}}$；其完整证明需基于带阈值与下整的 Ramsey-Turán / 均匀集归纳框架，Mathlib v4.36.0 缺少相应 Ramsey-Turán 渐近组合库且综述本身未给出证明。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "综述无证明地引用 Chudnovsky-Robertson-Seymour-Thomas (2006) 长达 179 页的强完美图定理（SPGT），Mathlib v4.36.0 缺少基本图类分解（2-join、skew partition、line graphs of bipartite graphs 等）与 SPGT 证明基础设施。"
+    },
+    {
+     "label": "Conjecture 1.2",
+     "why": "这是与 Erdős-Hajnal 猜想等价的公开未解决猜想（大完美导出子图版本），非论文声称已证定理。"
+    },
+    {
+     "label": "Conjecture 2.1",
+     "why": "这是 Conjecture 1.1 的等价公开猜想重述，非论文声称已证定理。"
+    },
+    {
+     "label": "Theorem 2.3",
+     "why": "综述无证明地引用 Chudnovsky-Safra (2008) 关于无 bull 图的深度结构分解定理（bull 具有指数 $1/4$ 的 Erdős-Hajnal 性质），Mathlib v4.36.0 缺少无 bull 图结构分解（trigraph 与基本类分解）框架。"
+    },
+    {
+     "label": "Conjecture 2.2",
+     "why": "这是 Chudnovsky-Zwols 提出的 $\\alpha$-窄公开未解决猜想（与 Erdős-Hajnal 猜想等价），非论文声称已证定理。"
+    },
+    {
+     "label": "Theorem 2.4",
+     "why": "综述无证明地引用 Chudnovsky-Safra (2008) 关于所有无 bull 图均为 2-窄的深度结构定理，Mathlib v4.36.0 缺少无 bull 图结构分解框架。"
+    },
+    {
+     "label": "Theorem 2.6",
+     "why": "综述仅由 Fouquet 分解定理（Theorem 2.7）直接推得所有 $\\{P_5, \\overline{P_5}\\}$-free 图为 2-窄，而 Mathlib v4.36.0 缺少 Fouquet 分解定理及其模块化分解基础设施。"
+    },
+    {
+     "label": "Theorem 2.7",
+     "why": "综述无证明地引用 Fouquet (1993) 关于 $\\{P_5, \\overline{P_5}\\}$-free 素图结构的外部定理，Mathlib v4.36.0 缺少模块化分解与 $P_5$-free 素图结构理论。"
+    },
+    {
+     "label": "Conjecture 2.3",
+     "why": "这是论文新提出的 $\\{H, H^c\\}$-free 公开未解决猜想，非论文声称已证定理。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "综述无证明地引用 Loebl-Reed-Scott-Thomassé-Thomason (2010) 关于几乎所有 $H$-free 图满足 Erdős-Hajnal 界的渐近计数定理；其证明同时依赖 Szemerédi 正则引理、概率图计数框架以及 Chudnovsky-Safra 无 bull 图定理，Mathlib v4.36.0 缺少这些组件。"
+    },
+    {
+     "label": "Conjecture 4.1",
+     "why": "这是竞赛图版本的 Erdős-Hajnal 公开未解决猜想（且原文第 449 行将 $\\delta(S)$ 误印为 $\\delta(H)$），非论文声称已证定理。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "综述无证明地引用 Berger-Choromanski-Chudnovsky 关于所有 galaxy 竞赛图具有 Erdős-Hajnal 性质的定理；其证明依赖有向 Szemerédi 正则引理与有向嵌入引理（Theorems 4.3-4.4），Mathlib v4.36.0 缺少有向正则引理与嵌入引理框架。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "综述无证明地引用 Alon-Shapira (2003) 的有向竞赛图 Szemerédi 正则引理；Mathlib v4.36.0 仅有无向图的正则引理版本，缺少有向图/竞赛图定向密度能量增量版本的正则引理框架。"
+    },
+    {
+     "label": "Theorem 4.4",
+     "why": "综述无证明地引用 Alon-Shapira (2003) 的有向正则对通用嵌入（计数）引理；Mathlib v4.36.0 缺少有向 $\\eta$-正则对的归纳嵌入与计数引理库。"
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "综述无证明地引用 Berger-Choromanski-Chudnovsky 关于 5 顶点竞赛图 $S_5$ 具有 Erdős-Hajnal 性质的定理，其证明深度依赖有向正则引理与特定 5 顶点结构分析，Mathlib v4.36.0 缺少对应框架。"
+    },
+    {
+     "label": "Theorem 4.6",
+     "why": "综述由 Theorem 4.2（galaxy）与 Theorem 4.5（$S_5$）合并推得所有至多 5 顶点竞赛图具有 Erdős-Hajnal 性质，依赖上述未在 Mathlib v4.36.0 中建立的有向正则引理结论。"
+    },
+    {
+     "label": "Theorem 4.7",
+     "why": "综述无证明地作为 Theorem 4.2 的推论陈述 $P_k$ 具有 Erdős-Hajnal 性质（原文第 618 行还把 property 误印为 conjecture），其证明依赖 Theorem 4.2 的 galaxy 定理与有向正则引理框架。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "综述无证明地引用 Berger-Choromanski-Chudnovsky-Fox-Loebl-Scott-Seymour-Thomassé (2013) 的英雄/名人竞赛图结构刻画定理，Mathlib v4.36.0 缺少强连通竞赛图三划分分解与英雄竞赛图色数结构理论。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "综述无证明地引用 Berger 等人 (2013) 关于竞赛图 hero 等价于 celebrity 的深度定理，依赖 Theorem 5.1 的英雄结构刻画与色数界，Mathlib v4.36.0 缺少该理论。"
+    },
+    {
+     "label": "Conjecture 5.1",
+     "why": "这是 Chudnovsky-Seymour 提出的有限 heroic 图族刻画公开未解决猜想，非论文声称已证定理。"
+    },
+    {
+     "label": "Conjecture 5.2",
+     "why": "这是著名的 Gyárfás-Sumner 公开未解决猜想，非论文声称已证定理。"
+    },
+    {
+     "label": "Theorem 5.3",
+     "why": "综述无证明地引用 Chudnovsky-Seymour 关于完全多部图与其补图禁止类的顶部分裂定理，其证明需要多部 Ramsey 归纳与 Gyárfás 路径/层次分裂构造，Mathlib v4.36.0 缺少相关多部图 Ramsey 与分裂库。"
+    },
+    {
+     "label": "Conjecture 5.3",
+     "why": "这是 Gyárfás 关于无限 heroic 图族（无 $K$ 与长圈）的公开未解决猜想，非论文声称已证定理。"
+    },
+    {
+     "label": "Conjecture 6.1",
+     "why": "这是以 EH-coefficient 重述的公开未解决 Erdős-Hajnal 猜想，非论文声称已证定理。"
+    },
+    {
+     "label": "Theorem 6.1",
+     "why": "综述无证明地引用 Choromanski 关于随机 $n$ 顶点竞赛图 EH-supremum 上界 $c/n$ 的渐近概率定理，Mathlib v4.36.0 缺少随机竞赛图渐近概率计数与一阶/二阶矩分析框架。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "综述无证明地引用 Choromanski-Chudnovsky-Seymour 关于 pseudo-hero 与 pseudo-celebrity 竞赛图等价性及三划分结构刻画的深度定理，Mathlib v4.36.0 缺少该竞赛图色数与近线性结构分解理论。"
+    },
+    {
+     "label": "Theorem 6.3",
+     "why": "综述无证明地引用 Choromanski-Chudnovsky-Seymour 关于 EH-supremum 间隙（$\\xi(S)>5/6 \\Rightarrow \\xi(S)=1$）的定理；其证明依赖 pseudo-hero 的六个极小禁用竞赛图刻画及各自 $\\xi(S) \\le 5/6$ 的概率构造上界，Mathlib v4.36.0 缺少相应框架。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -170958,6 +171091,202 @@
     "at": "2026-12-13T08:33:10Z",
     "module": "Audit.A3050",
     "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3054.claim_1": {
+   "id": "A3054.claim_1",
+   "form": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "label": "Theorem 1.3",
+   "original": "If $G$ is perfect, then either $\\omega(G) \\geq \\sqrt{|V(G)|}$, or $\\alpha(G) \\geq \\sqrt{|V(G)|}$.",
+   "plain": "设 $G$ 是有限简单图。若 $G$ 是完美图（即对 $G$ 的每个导出子图 $H$ 都有色数 $\\chi(H)=\\omega(H)$），则最大团大小 $\\omega(G) \\ge \\sqrt{|V(G)|}$ 或最大独立集大小 $\\alpha(G) \\ge \\sqrt{|V(G)|}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3054,
+    "at": "2026-12-13T08:34:03Z",
+    "module": "Audit.A3054",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3054.claim_2": {
+   "id": "A3054.claim_2",
+   "form": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "If $G$ is a graph with at least two vertices, and no induced subgraph of $G$ is isomorphic to the three-edge path, then either $G$ or $G^c$ is not connected.",
+   "plain": "Seinsche 定理：若有限简单图 $G$ 至少有 $2$ 个顶点，且不含与三边路径 $P_4$ 同构的导出子图，则 $G$ 或其补图 $G^c$ 不连通。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3054,
+    "at": "2026-12-13T08:34:03Z",
+    "module": "Audit.A3054",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3054.claim_3": {
+   "id": "A3054.claim_3",
+   "form": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "label": "Theorem 2.2",
+   "original": "If $H_1$ and $H_2$ are graphs with the Erd\\\"{o}s-Hajnal property, and $H$ is obtained from $H_1$ and $H_2$ by substitution, then $H$ has the Erd\\\"{o}s-Hajnal property.",
+   "plain": "Alon-Pach-Solymosi 代换定理：若有限简单图 $H_1, H_2$（各自至少 $2$ 个顶点）都具有 Erdős-Hajnal 性质（即存在 $\\delta>0$ 使每个不含该图作为导出子图的有限简单图 $G$ 均有大小 $\\ge |V(G)|^\\delta$ 的团或独立集），且 $H$ 由将 $H_2$ 代入 $H_1$ 的某个顶点得到，则 $H$ 也具有 Erdős-Hajnal 性质。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3054,
+    "at": "2026-12-13T08:34:03Z",
+    "module": "Audit.A3054",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3054.claim_4": {
+   "id": "A3054.claim_4",
+   "form": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "label": "Theorem 2.5",
+   "original": "If $H_1$ and $H_2$ are $\\alpha$-narrow for $\\alpha \\geq 1$, and $H$ is obtained from $H_1$ and $H_2$ by substitution, then $H$ is also $\\alpha$-narrow.",
+   "plain": "对任意实数 $\\alpha \\ge 1$，称图 $G$ 为 $\\alpha$-窄（$\\alpha$-narrow）的，若对每个好函数 $f : V(G) \\to [0,1]$（即对 $G$ 的每个完美导出子图 $P$ 满足 $\\sum_{v \\in V(P)} f(v) \\le 1$）均有 $\\sum_{v \\in V(G)} f(v)^\\alpha \\le 1$。若 $H_1, H_2$ 均为 $\\alpha$-窄图且 $H$ 由将 $H_2$ 代入 $H_1$ 的某个顶点得到，则 $H$ 也是 $\\alpha$-窄图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3054,
+    "at": "2026-12-13T08:34:03Z",
+    "module": "Audit.A3054",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3054.claim_5": {
+   "id": "A3054.claim_5",
+   "form": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "For every graph $H$, there exists a constant $\\delta(H)>0$ such that for every $H$-free graph $G$ there exist two disjoint subsets $A,B \\subseteq V(G)$ with the following properties: 1. $|A|,|B| \\geq |V(G)|^{\\delta(H)}$, and 2. either $A$ is complete to $B$, or $A$ is anticomplete to $B$.",
+   "plain": "照印刷版形式化 Theorem 3.1：对每个有限简单图 $H$，存在常数 $\\delta(H)>0$ 使对每个不含 $H$ 作为导出子图的有限简单图 $G$，存在两个不相交子集 $A,B \\subseteq V(G)$ 满足 $|A|,|B| \\ge |V(G)|^{\\delta(H)}$ 且 $A$ 对 $B$ 完全相邻或完全不相邻。印刷版遗漏了对 $|V(G)|$ 足够大（或取下整/乘小常数）的限制，导致对 $H=K_3$、$G=E_3$（3 个孤立点）时，对任意 $\\delta>0$ 均有 $3^\\delta>1$，迫使 $|A|,|B| \\ge 2$ 从而 $|A|+|B| \\ge 4 > 3$，照印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3054,
+    "at": "2026-12-13T08:34:03Z",
+    "module": "Audit.A3054",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3054.claim_6": {
+   "id": "A3054.claim_6",
+   "form": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "label": "Theorem 3.2",
+   "original": "For every graph $H$, there exists a constant $\\delta(H)>0$ such that for every $H$-free graph $G$ with $\\omega(G) < |V(G)|^{\\delta(H)}$ there exist two disjoint subsets $A,B \\subseteq V(G)$, with the following properties: 1. $|A|,|B| \\geq |V(G)|^{\\delta(H)}$, and 2. $A$ is anticomplete to $B$.",
+   "plain": "照印刷版形式化 Theorem 3.2：对每个有限简单图 $H$，存在常数 $\\delta(H)>0$ 使对每个不含 $H$ 作为导出子图且满足 $\\omega(G) < |V(G)|^{\\delta(H)}$ 的有限简单图 $G$，存在两个不相交子集 $A,B \\subseteq V(G)$ 满足 $|A|,|B| \\ge |V(G)|^{\\delta(H)}$ 且 $A$ 对 $B$ 完全不相邻。印刷版同样遗漏了对 $|V(G)|$ 足够大（或取下整/乘小常数）的限制：取 $H=K_3$、$G=E_3$（3 个孤立点），则 $G$ 为 $K_3$-free 且对任意 $\\delta>0$ 均有 $\\omega(G)=1 < 3^\\delta$，但 $|A|,|B| \\ge 3^\\delta > 1$ 迫使 $|A|+|B| \\ge 4 > 3$，照印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3054,
+    "at": "2026-12-13T08:34:03Z",
+    "module": "Audit.A3054",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3054.claim_7": {
+   "id": "A3054.claim_7",
+   "form": "A3054",
+   "paper": "1606.08827",
+   "user": "lizaixi01",
+   "label": "Theorem 4.1",
+   "original": "If $S_1$ and $S_2$ are tournaments with the Erd\\\"{o}s-Hajnal property, and $S$ is obtained from $S_1$ and $S_2$ by substitution, then $S$ has the Erd\\\"{o}s-Hajnal property.",
+   "plain": "竞赛图代换定理（按第 4 节定义，原文第 453 行把 $\\delta(S)$ 误印为 $\\delta(H)$，此处按句首绑定的 $\\delta(S)$ 理解竞赛图的 Erdős-Hajnal 性质）：若竞赛图 $S_1, S_2$（各自至少 $2$ 个顶点）都具有竞赛图 Erdős-Hajnal 性质（存在 $\\delta(S)>0$ 使每个不含 $S$ 的竞赛图 $T$ 均有大小 $\\ge |V(T)|^{\\delta(S)}$ 的传递子竞赛图），且 $S$ 由将 $S_2$ 代入 $S_1$ 的某顶点得到，则 $S$ 也具有竞赛图 Erdős-Hajnal 性质。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3054,
+    "at": "2026-12-13T08:34:03Z",
+    "module": "Audit.A3054",
+    "name": "prove_claim_7",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",

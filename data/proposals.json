@@ -379,5 +379,31 @@
    "Real"
   ],
   "decided_at": "2026-12-13T08:10:32Z"
+ },
+ {
+  "id": "0803.0632",
+  "title": "Network Coding for Distributed Storage Systems",
+  "year": 2008,
+  "field": "cs.NI",
+  "topic": "alg",
+  "abstract": "Distributed storage systems provide reliable access to data through redundancy spread over individually unreliable nodes. Application scenarios include data centers, peer-to-peer storage systems, and storage in wireless networks. Storing data using an erasure code, in fragments spread across nodes, requires less redundancy than simple replication for the same level of reliability. However, since fragments must be periodically replaced as nodes fail, a key question is how to generate encoded fragments in a distributed way while transferring as little data as possible across the network. For an erasure coded system, a common practice to repair from a node failure is for a new node to download subsets of data stored at a number of surviving nodes, reconstruct a lost coded block using the downloaded data, and store it at the new node. We show that this procedure is sub-optimal. We introduce the notion of regenerating codes, which allow a new node to download \\emph{functions} of the stored data from the surviving nodes. We show that regenerating codes can significantly reduce the repair bandwidth. Further, we show that there is a fundamental tradeoff between storage and repair bandwidth which we theoretically characterize using flow arguments on an appropriately constructed graph. By invoking constructive results in network coding, we introduce regenerating codes that can achieve any point in this optimal tradeoff.",
+  "note": "建议审计 Lemma 2 的式 (11) 及取等构造，论文规定的信息流图中，连接 k 个输出节点的收集器与源之间的最小割至少为 ∑_{0≤i<min(d,k)} min{(d−i)β,α}，且存在图取等，这是再生码存储与修复带宽权衡的关键，可用有向割的容量下界与取等实例表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 3085,
+  "at": "2026-12-13T08:34:52Z",
+  "status": "pending"
+ },
+ {
+  "id": "1311.2369",
+  "title": "The matching polytope has exponential extension complexity",
+  "year": 2013,
+  "field": "cs.CC",
+  "topic": "alg",
+  "abstract": "A popular method in combinatorial optimization is to express polytopes P, which may potentially have exponentially many facets, as solutions of linear programs that use few extra variables to reduce the number of constraints down to a polynomial. After two decades of standstill, recent years have brought amazing progress in showing lower bounds for the so called extension complexity, which for a polytope P denotes the smallest number of inequalities necessary to describe a higher dimensional polytope Q that can be linearly projected on P. However, the central question in this field remained wide open: can the perfect matching polytope be written as an LP with polynomially many constraints? We answer this question negatively. In fact, the extension complexity of the perfect matching polytope in a complete n-node graph is 2^Omega(n). By a known reduction this also improves the lower bound on the extension complexity for the TSP polytope from 2^Omega(n^1/2) to 2^Omega(n).",
+  "note": "建议审计 Theorem 1，对充分大的偶数 n，完全图 Kₙ 的完美匹配多面体的扩展复杂度至少为 2^(cn)（某个统一的 c>0），可用每点恰关联一条选中边的 0/1 向量凸包、线性投影和不等式条数表述，检验完美匹配的精确 LP 表述规模下界。",
+  "user": "KEYLUNdhdh",
+  "issue": 3088,
+  "at": "2026-12-13T08:35:09Z",
+  "status": "pending"
  }
 ]
