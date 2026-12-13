@@ -34282,6 +34282,27 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3006": {
+   "id": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "issue": 3006,
+   "at": "2026-12-13T07:31:04Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Proof step: block decomposition and rearrangement in Theorem 1 proof",
+     "why": "Theorem 1 证明第247-280行的块分解（V_i 为边或极大 2-连通子图、n-1=Σ(n_i-1)、e(G[V_i])=ex(n_i,C_{2k+1}) 的替换、把各块重排到公共顶点 v 得到 G* 及极值图连通性，第248行）未单独写成 claim：这需要先形式化块分解（极大 2-连通子图族、块的公共顶点重排、同一顶点集上替换块后仍无 C_{2k+1}），Mathlib 无现成的块分解理论与重排引理，原文此处也仅以 rearrange 一句带过。数值替换不等式本身已在 claim_14、claim_15 单独证明；块层面的组装是 claim_1 的 open 卡点之一。此为证明内部步骤，非编号结论。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -159516,6 +159537,430 @@
      "effort": "high",
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3006.claim_1": {
+   "id": "A3006.claim_1",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "For any n≥1 and 2k+1≥5, ex(n;C_{2k+1}) equals n choose 2 for n≤2k, equals g(n,k) for 2k+1≤n≤4k-1, and equals floor(n^2/4) for n≥4k-2. Furthermore, the only extremal graphs are K_n for n≤2k; B(n;2k,n-2k+1) for 2k+1≤n≤4k-1; H_1(n,k) for n∈{3k-1,3k}; and the complete bipartite graph K_{ceil(n/2),floor(n/2)} for n≥4k-2.",
+   "plain": "编码：exNum n k 为 Mathlib 的 SimpleGraph.extremalNumber n (cycleGraph (2k+1))，即在 Fin n 上无 C_{2k+1} 子图副本的图的最大边数（Free 指无副本包含，含非导出子图，与第70-71行 F-free 定义一致）；ecount 为 edgeSet 的 ncard。整数 k 以 2≤k 读 2k+1≥5。分段值用 if 写：n≤2k 取 choose n 2，否则 n≤4k-1 取 gval，否则取 fl4 n=n*n/4（自然除法即 floor(n^2/4)）。印刷两段在 n=4k-2,4k-1 重叠，按 if-else 取 gval 支，两支数值相等见 claim_8。gval 把印刷表示 n=(s-1)(2k-1)+r（2≤r≤2k）展开为 q=(n-2)/(2k-1)、r=(n-2)%(2k-1)+2。极值图唯一性按图同构 GraphIsoOn 读（存在保持邻接的顶点双射）：完全图取顶图；B 取 bGraph（前 2k 个顶点成团、顶点 0 与其余顶点成第二团，两团大小 2k 与 n-2k+1，恰 B(n;2k,n-2k+1)）；H_1 取 h1Graph（前 k 个顶点成团并与余部全连、余部无内部边）；二部 Turan 图取 bipGraph（前 n-n/2 个顶点为大部、余部为小部，部间全连）。各条适用范围照印刷区间，重叠处取并集（3k-1,3k 处 H_1 与 B 同时极值，4k-2,4k-1 处 B 与 Turan 同时极值）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：完整证明需要 Brandt 全圈长定理与 Kopylov 定理（本包 claim_3、claim_4，均缺于 Mathlib），以及 Theorem 证明中的块分解、公共顶点重排与逐块替换组装（第247-280行，见 skipped）。已试方向：数值链条已证（claim_6 至 claim_10、claim_17 及替换不等式 claim_14、claim_15），但极大块分类到全图唯一性的组装、平衡二部块上 Mantel 唯一性的调用、各具体构造图的免圈与边数实现未形式化（图本身已编码于本条）。反例方向：公式在重叠区间的一致性已核对（claim_8），小参数 k=2 时与已知 C5 极值相容，未发现使公式或唯一性列表失败的例子，故记 open 而非 refute。"
+  },
+  "A3006.claim_2": {
+   "id": "A3006.claim_2",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Lemma 2",
+   "original": "Suppose that n≥2k+1≥5 and G is a 2-connected, C_{2k+1}-free, non-bipartite graph with at least floor(n^2/4) edges. Then e(G)≤ex(n;C_{2k+1}) and here equality holds only if n∈{3k-1,3k} and G=H_1(n,k).",
+   "plain": "编码：2-连通以 TwoConnected 读（连通且删任一顶点后诱导子图仍连通，在 n≥5 时是通常的无割点读法）；C-free 以 (cycleGraph (2k+1)).Free 读；非二部以 ¬IsBipartite 读；边数下界以 fl4 n≤ecount G 读。第一部分 e(G)≤exNum 是 C-free 图边数不超过极值数的定义性结论（Mathlib extremalNumber）；等号部分按图同构读 G=H_1(n,k)（h1Graph）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明依赖 Brandt（claim_3）与 Kopylov（claim_4）两条外部定理，Mathlib 均无；本包已证 Brandt 阈值算术（claim_11）、最长圈推论（claim_12）、h1 与 g 的比较及等号特征（claim_6）、两端点等式（claim_8）、h1<floor（claim_10）与最终阶数演绎（claim_13），但 Kopylov 界与极值唯一性、eq* 左端 max{g,floor}≤ex 的下界实现未形式化。另注意：打印证明中的比较句 g>h2（除两对外）按字面为假（claim_5 已证伪），照原文的推导链在该行断裂。反例方向：未构造出满足假设、边数达 ex 且不同构于 H_1 的具体图；本结论与 Theorem 1 的极值列表相容，故记 open。"
+  },
+  "A3006.claim_3": {
+   "id": "A3006.claim_3",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: Brandt theorem (equation Brandt)",
+   "original": "Let G be a non-bipartite graph of order n and suppose that e(G)>(n-1)^2/4+1. Then G contains cycles of every length between 3 and the length of its longest cycle.",
+   "plain": "编码：最长圈长度 ℓ 按论文第227-228行 stands for the longest cycle length，以 HasCycleLen G ℓ 且对一切带圈长 t 有 t≤ℓ 两个条件刻画；HasCycleLen 以 ZMod m 上的单射循环邻接序列定义，即 G 含 C_m 为子图（可非导出）。非二部条件与严格大于阈值照印刷。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：Brandt 1997 的全圈长定理本身未被 Mathlib 包含，其证明需要长圈结构理论；本包只证明了它在 Lemma 2 中的数值前提（claim_11：floor 超阈值）与所要的推论形式（claim_12）。反例方向：此为被引用的已证定理，未找到反例方向；无具体图使阈值成立而某中间长度缺失。"
+  },
+  "A3006.claim_4": {
+   "id": "A3006.claim_4",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: Kopylov theorem (equation Kop)",
+   "original": "Suppose that the 2-connected graph G on n vertices contains no cycles of length 2k+1 or larger and n≥2k+1≥5. Then e(G)≤max{h_1(n,k),h_2(n,k)} and this bound is the best possible. Moreover, only the graphs H_1(n,k) and H_2(n,k) could be extremal.",
+   "plain": "编码：无长圈以一切 m≥2k+1 均无 HasCycleLen 读；h1val、h2val 用印刷公式（h2val=choose(2k-1,2)+2(n-2k+1)）。H_2 按其文字读法编码为 h2Graph：前 2k-1 个顶点成团，指标 0、1 两个特殊顶点与一切其他顶点相连，团外顶点仅与两特殊顶点相连（边数与印刷 h2 公式一致）；极值唯一性按取到界时与 h1Graph 或 h2Graph 同构读（could be extremal）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：Kopylov 1977 定理未被 Mathlib 包含，需要 2-连通无长圈图的分解与边数极大化论证及两类极值图的刻画；本包仅证明其数值比较输入（claim_6、claim_9、claim_10）。反例方向：定理在文献中成立且与本文 Lemma、Theorem 相容，未发现可使界或唯一性失败的具体小图。"
+  },
+  "A3006.claim_5": {
+   "id": "A3006.claim_5",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: g(n,k) > h_2(n,k) except for (5,2),(6,2)",
+   "original": "Since g(n,k) > h_2(n,k) except for (n,k) ∈ {(5,2),(6,2)} and g(n,k) > h_1(n,k) except if n is in the form n=(s-1)(2k-1)+r where s≥2 and r∈{k,k+1} we obtain that e(G)=h_1(n,k), n should be in this form, and G=H_1(n,k).",
+   "plain": "照印刷句的字面全称读（Lemma 上下文仅给出 n≥2k+1≥5），gval、h2val 按印刷公式。该比较为假：取 (n,k)=(8,2)，表示为 8=2·3+2，g=2·choose(4,2)+choose(2,2)=13，而 h2=choose(3,2)+2(8-4+1)=3+10=13，不大于。事实上 k=2 且 n 除以 3 余 0 或 2 时恒有 g=h2（n=5,6,8,9,11,12,14,15,…），Lean 中 refute_claim_5 以直接计算 gval 8 2 与 h2val 8 2 均为 13 证伪。注：这不推翻 Lemma 2 本身，该对在 floor 比较下仍被排除（claim_9、claim_10），只是印刷比较句作为全称断言错误，原证明此行需补 floor 一侧的论证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_6": {
+   "id": "A3006.claim_6",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: h_1(n,k) ≤ g(n,k) and equality cases",
+   "original": "Note that h_1(n,k) ≤ g(n,k) for all k≤n and here equality holds if n is in the form n=(s-1)(2k-1)+r where s≥1 and r∈{k,k+1}. (Lemma 2 proof: g(n,k)>h_1(n,k) except if s≥2 and r∈{k,k+1}.)",
+   "plain": "gval 按印刷表示展开，r 为 (n-2)%(2k-1)+2。恒等式 2(g-h1)=(r-k)(r-k-1) 给出非负性（两因子同号或为零）与等号当且仅当 r∈{k,k+1}。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_7": {
+   "id": "A3006.claim_7",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: g(n,k) > floor(n^2/4) for 3≤n≤4k-3",
+   "original": "Note that g(n,k) > floor(n^2/4) for 3≤n≤4k-3.",
+   "plain": "在表示 n=q(2k-1)+r 下，范围给出 q≤1。q=0 时差为 r(r-2)>0（r=n≥3）；q=1 时 4g-n^2=(2k-r)^2-1≥3（r≤2k-2），配合 4·fl4≤n^2。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_8": {
+   "id": "A3006.claim_8",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: g(n,k) = floor(n^2/4) for n∈{4k-2,4k-1}",
+   "original": "we have g(n,k)=e(T_{n,2})=floor(n^2/4) if n∈{4k-2,4k-1}.",
+   "plain": "两处表示分别为 (q,r)=(1,2k-1) 与 (1,2k)，g 为两团边数之和；fl4 的精确值分别为 (2k-1)^2 与 (2k-1)^2+(2k-1)，二项式恒等式给出相等。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_9": {
+   "id": "A3006.claim_9",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: g(n,k) < floor(n^2/4) for n≥4k",
+   "original": "Since g(n,k) < e(T_{n,2}) for n > 4k-1 we get that n≤4k-1. (Theorem 1 proof)",
+   "plain": "e(T_{n,2}) 按 claim_16 为 fl4 n。范围给出 q≥2；以 4·fl4≥n^2-3 及恒等分解 n^2-4g=q(2k-1)(q-2)(2k-1)+2(q-2)(2k-1)(r-1)+[4(2k-1)(r-1)-r(r-2)] 比较得严格小于。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_10": {
+   "id": "A3006.claim_10",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: h_1(n,k) < floor(n^2/4) for n≥4k",
+   "original": "Finally, h_1(n,k) < floor(n^2/4) for n≥4k so we obtain that indeed n∈{3k-1,3k}. (Lemma 2 proof)",
+   "plain": "4·h1=2k(k-1)+4k(n-k)，而 n^2-4·h1-3=(n-4k)·n+(2k^2+2k-3)>0（配合 4·fl4≥n^2-3）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_11": {
+   "id": "A3006.claim_11",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: Brandt threshold is below floor(n^2/4)",
+   "original": "G is a non-bipartite graph with at least floor(n^2/4) edges (Lemma 2 hypothesis); Brandt's theorem applies when e(G)>(n-1)^2/4+1 (equation Brandt).",
+   "plain": "实数不等式 ((n:ℝ)-1)^2/4+1 < ((fl4 n:ℕ):ℝ)：在范围 n≥2k+1≥5 下，由 4·fl4≥n^2-3 且差为 2n-8>0。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_12": {
+   "id": "A3006.claim_12",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: longest cycle length at most 2k",
+   "original": "We obtain that G contains cycles of all lengths 3,4,…,l where l stands for the longest cycle length in G. It follows that l≤2k.",
+   "plain": "条件式读法：假设 Brandt 结论形式（长 3 到 l 的圈都存在）与无 C_{2k+1}，取 m=2k+1（≥3 因 k≥2）得 l≤2k，逆否即是。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_13": {
+   "id": "A3006.claim_13",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: special form with n<4k forces n∈{3k-1,3k}",
+   "original": "we obtain that e(G)=h_1(n,k), n should be in this form, and G=H_1(n,k). Finally, h_1(n,k)<floor(n^2/4) for n≥4k so we obtain that indeed n∈{3k-1,3k}.",
+   "plain": "形式 n=(s-1)(2k-1)+r，s≥2，r∈{k,k+1}，且 n<4k：s≥3 时 n≥2(2k-1)+k=5k-2≥4k 矛盾；s=2 时 n=2k-1+r 即 3k-1 或 3k。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_14": {
+   "id": "A3006.claim_14",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: merging two bipartite blocks gains edges (equation 51)",
+   "original": "e(T_{a,2})+e(T_{b,2}) ≤ (1/4)a^2+(1/4)b^2 < floor((1/4)(a+b-1)^2) = e(T_{a+b-1,2}).",
+   "plain": "只写末步的自然数不等式 fl4 a+fl4 b<fl4(a+b-1)（e(T_{m,2})=fl4 m 见 claim_16），范围 a≥5（上下文 a≥2k+1、k≥2）、b≥2；4 倍界配合 (a-5)(b-2)≥0。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_15": {
+   "id": "A3006.claim_15",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: remaining block replacements in Theorem 1 proof",
+   "original": "If G[V_i]=T_{a,2} and G[V_j]=H_1(b,k) or K_b then we can replace them again by a complete bipartite graph T_{a+b-1,2}. If G[V_i]=H_1(a,k) for some a∈{3k-1,3k} and G[V_j]=H_1(b,k) (with b∈{3k-1,3k}) or G[V_j]=K_b with k≤b≤2k then we replace G[V_i]∪G[V_j] again by a T_{a+b-1,2}. Finally, if G[V_i]=H_1(a,k) for some a∈{3k-1,3k} and G[V_j]=K_b with 2≤b≤k then we replace G[V_i]∪G[V_j] by two complete graphs of sizes 2k and a+b-2k and use e(H_1(a,k))+e(K_b) < e(B(a+b-1;2k,a+b-2k)) to get a contradiction.",
+   "plain": "五种情形照印刷范围逐条写为自然数严格不等式：(1) T_a+H1(b)<T_{a+b-1}（a≥2k+1，b∈{3k-1,3k}）；(2) T_a+K_b<T_{a+b-1}（2≤b≤2k）；(3) H1(a)+H1(b)<T_{a+b-1}；(4) H1(a)+K_b<T_{a+b-1}（k≤b≤2k）；(5) H1(a)+K_b<C(2k,2)+C(a+b-2k,2)（2≤b≤k）。证明统一经整数化：4·fl4 界、choose2 的两倍恒等式与分情形的乘积非负证书（nlinarith），其中情形 (5) 两支差分别为 2(b-1)(k-1) 与 2k(b-1) 的两倍值。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_16": {
+   "id": "A3006.claim_16",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: Turan bipartite edge count equals floor(n^2/4)",
+   "original": "the complete bipartite graph K_{ceil(n/2), floor(n/2)} has floor(n^2/4) edges (and ex(n;C_{2k+1})≥floor(n^2/4)).",
+   "plain": "大部大小 n-n/2 为 ceil(n/2)，小部大小 n/2 为 floor，乘积 (n-n/2)(n/2) 按奇偶分情形等于 n*n/4（fl4）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3006.claim_17": {
+   "id": "A3006.claim_17",
+   "form": "A3006",
+   "paper": "1310.6766",
+   "user": "ff66ccff",
+   "label": "Proof step: two-block cactus value in the middle range",
+   "original": "g(n,k)=(s-1)·C(2k,2)+C(r,2) for n=(s-1)(2k-1)+r; the extremal graph in the middle range is B(n;2k,n-2k+1).",
+   "plain": "中间范围 2k+1≤n≤4k-1 时表示唯一地给出 q=s-1=1、r=n-2k+1，故 gval n k=choose(2k,2)+choose(n-2k+1,2)，即两团块 B(n;2k,n-2k+1) 的边数。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3006,
+    "at": "2026-12-13T07:31:04Z",
+    "module": "Audit.A3006",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
