@@ -2355,19 +2355,6 @@
    }
   ]
  },
- "1008.1946": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:21:36Z",
-  "issue": 2643,
-  "version": "v3",
-  "lead_for": [
-   {
-    "label": "Theorem 3.1（同一有限 n 断言亦见 Theorem 4.1）",
-    "severity": "轻微"
-   }
-  ]
- },
  "1005.5687": {
   "status": "done",
   "auditors": [

@@ -32088,6 +32088,67 @@
     }
    ],
    "all_skipped": true
+  },
+  "A2945": {
+   "id": "A2945",
+   "paper": "1008.1946",
+   "user": "lizaixi01",
+   "issue": 2945,
+   "at": "2026-12-13T06:29:39Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "系引用自 Borgs-Chayes-Lovasz-Sos-Vesztergombi (2008) Theorem 3.8 的外部背景定理（稠密图序列同态密度收敛等价于切度量收敛），Mathlib v4.36.0 缺少稠密图极限理论、图同态计数引理及逆计数引理基础设施。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "系引用自 Szemeredi (1978) / Diestel Section 7.2 的外部背景定理（带余集 V_0 且其余分块严格等大的正则引理），Mathlib v4.36.0 仅有无余集的 equipartition 版本，需额外做余集截断归约且非本文新结论。"
+    },
+    {
+     "label": "Theorem 1.3",
+     "why": "系引用自 Lovasz-Szegedy (2007) Theorem 5.1 的外部背景定理（图极限商空间在切度量下紧致），其证明依赖弱正则引理、鞅收敛定理与对角抽取框架，Mathlib v4.36.0 尚无图极限紧致性理论。"
+    },
+    {
+     "label": "Theorem 2.2",
+     "why": "证明依赖无限维拓扑向量空间上的抽象 Gartner-Ellis 大偏差定理（Dembo-Zeitouni Theorem 4.5.3 / 4.5.20）以及 L^infty([0,1]^2) 弱*拓扑紧性与暴露点理论，Mathlib v4.36.0 缺少大偏差原理与 Gartner-Ellis 定理基础设施。"
+    },
+    {
+     "label": "Theorem 2.3",
+     "why": "本文主定理（Erdos-Renyi 随机图在切度量商空间上的大偏差原理），完整证明同时依赖 Theorem 1.3（Lovasz-Szegedy 紧致性）、Theorem 2.2（弱拓扑大偏差原理）以及基于正则引理的有限网格逼近与熵倾斜测度变换，Mathlib v4.36.0 缺少这些图极限与大偏差基础设施。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "陈述中集合族 V_{m,M} 依赖随顶点数 n 变化的划分参数 (a,b)（n=Ka+b, b<=epsilon*n）且原文未在命题中写出 n>=M 的下界条件（当 n<m 时该划分定义不明确），同时其证明需从 Szemeredi 正则引理导出图极限切距逼近。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "直接以 Lemma 2.4 中随 n 变化的集合族 V_{m,M} 及 Lemma 2.4 的结论为前提，由于 V_{m,M} 对小 n 的定义歧义及依赖 Lemma 2.4 的图极限正则逼近，难以脱离上下文忠实形式化。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "直接依赖 Lemma 2.4 中集合族 V_{m,M} 的 L^1 紧性与 Theorem 2.2（弱拓扑大偏差上界），Mathlib v4.36.0 缺少弱拓扑大偏差理论且 V_{m,M} 对 n 的依赖关系在原文中未精确界定。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "定理的后半条件分布极限断言（P(delta_Box(G(n,p), c_t) >= epsilon | T_{n,p} >= tn^3) -> 0）本质依赖本文主定理 Theorem 2.3（切度量大偏差原理）与 Theorem 1.3（图极限商空间紧致性），无法在不弱化结论的情况下于 Mathlib v4.36.0 中证明。"
+    },
+    {
+     "label": "Theorem 4.4",
+     "why": "定理关于非空紧致极小化子集距离 delta_Box(F*_{p,t}, C) > 0 及条件概率趋于 1 的断言本质依赖 Theorem 1.3（图极限商空间紧致性）与 Theorem 2.3（切度量大偏差原理），Mathlib v4.36.0 缺少相应图极限紧致性与大偏差理论。"
+    },
+    {
+     "label": "Theorem 4.6",
+     "why": "定理的极小化子集收敛（sup delta_Box(f, chi_t) -> 0）与双极限条件概率断言本质依赖 Theorem 1.3、Theorem 2.3（大偏差原理）、Lusin 定理对步进函数的 L^2 逼近及单调函数列的 Helly 选择定理（在测度保持重排下），Mathlib v4.36.0 缺少大偏差原理及图极限重排紧性基础设施。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -146950,6 +147011,146 @@
      "effort": "high",
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2945.claim_1": {
+   "id": "A2945.claim_1",
+   "form": "A2945",
+   "paper": "1008.1946",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "The function $I_p$ is well defined on $\\widetilde{\\mathcal{W}}$ and is lower semicontinuous under the cut metric $\\delta_\\Box$ on $\\widetilde{\\mathcal{W}}$.",
+   "plain": "对任意固定参数 $p \\in (0,1)$，速率函数 $I_p(h) = \\int_{[0,1]^2} I_p(h(x,y))\\,dx\\,dy$ 在图极限商空间 $\\widetilde{\\mathcal{W}}$（按切距 $\\delta_\\Box(f,g) = 0$ 商去测度保持双射轨道闭包）上良定义（不依赖代表元选取），且关于商空间上的切度量 $\\delta_\\Box$ 下半连续。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:29:39Z",
+    "module": "Audit.A2945",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2945.claim_2": {
+   "id": "A2945.claim_2",
+   "form": "A2945",
+   "paper": "1008.1946",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "Take any $p\\in (0,1)$. Let $\\widetilde{F}$ be a closed subset of $\\widetilde{\\mathcal{W}}$ satisfying $\\inf_{\\widetilde{h}\\in \\widetilde{F}^o} I_p(\\widetilde{h}) = \\inf_{\\widetilde{h}\\in \\widetilde{F}} I_p(\\widetilde{h}) > 0$. Let $\\widetilde{F}^*$ be the subset of $\\widetilde{F}$ where $I_p$ is minimized. Then $\\widetilde{F}^*$ is non-empty and compact, and for each $n$, and each $\\epsilon > 0$, $\\mathbb{P}(\\delta_\\Box(G(n,p), \\widetilde{F}^*) \\ge \\epsilon \\mid G(n,p)\\in \\widetilde{F}) \\le e^{-C(\\epsilon, \\widetilde{F}) n^2}$ where $C(\\epsilon, \\widetilde{F})$ is a positive constant depending only on $\\epsilon$ and $\\widetilde{F}$. In particular, if $\\widetilde{F}^*$ contains only one element $\\widetilde{h}^*$, then the conditional distribution of $G(n,p)$ given $G(n,p)\\in \\widetilde{F}$ converges to the point mass at $\\widetilde{h}^*$ as $n\\to\\infty$.",
+   "plain": "按原文印刷版形式化：对任意 $p\\in(0,1)$ 及满足 $\\inf_{\\widetilde{F}^o} I_p = \\inf_{\\widetilde{F}} I_p > 0$ 的闭集 $\\widetilde{F}\\subseteq\\widetilde{\\mathcal{W}}$，极小化子集 $\\widetilde{F}^*$ 非空紧致，且对每个 $\\epsilon>0$ 存在正常数 $C>0$ 使得对一切正整数 $n\\ge 1$（当条件事件概率为正时）有 $\\mathbb{P}(\\delta_\\Box(G(n,p),\\widetilde{F}^*)\\ge\\epsilon\\mid G(n,p)\\in\\widetilde{F})\\le e^{-C n^2}$，且若 $\\widetilde{F}^*$ 为单点则条件分布弱收敛于该点质量。按印刷版该结论不成立：论文证明仅给出 $\\limsup_{n\\to\\infty} n^{-2}\\log\\mathbb{P}(\\cdots)\\le I_1-I_2<0$（仅对充分大的 $n$ 成立），而对有限 $n$（如 $p=1/4$、$\\widetilde{F}=\\{\\widetilde{h}:\\iint h\\ge 2/5\\}$、$n=2$、$\\epsilon=1/10$）条件事件仅包含 $K_2$（概率 $1/4>0$），条件概率恒为 $1 > e^{-4C}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:29:39Z",
+    "module": "Audit.A2945",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2945.claim_3": {
+   "id": "A2945.claim_3",
+   "form": "A2945",
+   "paper": "1008.1946",
+   "user": "lizaixi01",
+   "label": "Theorem 4.1",
+   "original": "Let $G(n,p)$ be the Erd\\H{o}s-R\\'enyi random graph on $n$ vertices with edge probability $p$. Let $T_{n,p}$ denote the number of triangles in $G(n,p)$. Let $\\phi$ be defined as above. Then for each $p\\in (0,1)$ and each $t\\ge 0$, $\\lim_{n\\to\\infty} \\frac{1}{n^2}\\log \\mathbb{P}(T_{n,p}\\ge tn^3) = -\\phi(p,t)$. Next, take any $p\\in (0,1)$ and $t\\in (p^3/6, 1/6)$. Let $F_{p,t}^*$ be the set of minimizers for the variational problem (4.4) and $\\widetilde{F}_{p,t}^*$ be its image in $\\widetilde{\\mathcal{W}}$. Then $\\widetilde{F}_{p,t}^*$ is a non-empty compact subset of $\\widetilde{\\mathcal{W}}$. Moreover, for each $\\epsilon > 0$ there exists a positive constant $C(\\epsilon, p, t)$ depending only on $\\epsilon$, $p$ and $t$ such that for any $n$, $\\mathbb{P}(\\delta_\\Box(G(n,p), \\widetilde{F}_{p,t}^*) \\ge \\epsilon \\mid T_{n,p}\\ge tn^3) \\le e^{-C(\\epsilon, p, t) n^2}$.",
+   "plain": "按原文印刷版形式化：对任意 $p\\in(0,1)$ 与 $t\\ge 0$，三角形数 $T_{n,p}$ 上尾的对数概率满足 $\\lim_{n\\to\\infty} n^{-2}\\log\\mathbb{P}(T_{n,p}\\ge tn^3) = -\\phi(p,t)$（在广义实数 $\\overline{\\mathbb{R}}$ 中，$t\\ge 1/6$ 时为 $-\\infty$）；且对 $t\\in(p^3/6,1/6)$，变分问题极小化子像集 $\\widetilde{F}_{p,t}^*$ 非空紧致，且对每个 $\\epsilon>0$ 存在 $C>0$ 使对任意正整数 $n\\ge 1$（当条件事件概率为正时）有 $\\mathbb{P}(\\delta_\\Box(G(n,p),\\widetilde{F}_{p,t}^*)\\ge\\epsilon\\mid T_{n,p}\\ge tn^3)\\le e^{-C n^2}$。按印刷版该有限 $n$ 断言不成立：取 $p=1/2, t=1/36, \\epsilon=1/54, n=3$，事件 $\\{T_{3,p}\\ge 3/4\\}$ 恰好为 $\\{K_3\\}$（概率 $1/8>0$），由 Proposition 4.2(iii) 任意极小化子满足 $T(f)=1/36$ 而 $T(f^{K_3})=1/27$，故 $\\delta_\\Box(K_3, \\widetilde{F}_{p,t}^*)\\ge 2(1/27-1/36)=1/54=\\epsilon$，条件概率恒为 $1 > e^{-9C}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:29:39Z",
+    "module": "Audit.A2945",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2945.claim_4": {
+   "id": "A2945.claim_4",
+   "form": "A2945",
+   "paper": "1008.1946",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "For each fixed $p\\in (0,1)$, the following hold: (i) The function $\\phi(p,t)$ is continuous in $t$ in the interval $[0,1/6)$. (ii) As a function of $t$, $\\phi(p,t) = 0$ in the interval $[0, p^3/6]$ and strictly increasing in $(p^3/6, 1/6)$. Moreover, for $p^3/6 < t < s < 1/6$, $\\phi(p,t) < (t/s)^{1/3} \\phi(p,s)$. (iii) For $t\\in (p^3/6, 1/6)$, $\\phi(p,t) = \\inf\\{I_p(f) : f\\in \\mathcal{W},\\; T(f) = t\\}$. Moreover, if $\\{f_n\\}_{n\\ge 1}$ is a sequence in $\\mathcal{W}$ such that $T(f_n)\\ge t$ for all $n$ and $I_p(f_n)\\to \\phi(p,t)$, then $T(f_n)\\to t$. In particular, the elements of $\\widetilde{F}_{p,t}^*$ all satisfy $T(f)=t$.",
+   "plain": "对任意固定 $p\\in(0,1)$：(i) $\\phi(p,t)$ 在 $[0,1/6)$ 上关于 $t$ 连续；(ii) $\\phi(p,t)$ 在 $[0,p^3/6]$ 上恒为 $0$，在 $(p^3/6,1/6)$ 上严格递增，且对 $p^3/6<t<s<1/6$ 有 $\\phi(p,t) < (t/s)^{1/3}\\phi(p,s)$；(iii) 对 $t\\in(p^3/6,1/6)$ 有 $\\phi(p,t)=\\inf\\{I_p(f):f\\in\\mathcal{W}, T(f)=t\\}$，若序列 $f_n\\in\\mathcal{W}$ 满足 $T(f_n)\\ge t$ 且 $I_p(f_n)\\to\\phi(p,t)$ 则 $T(f_n)\\to t$，特别地 $\\widetilde{F}_{p,t}^*$ 中所有元素均满足 $T(\\widetilde{f})=t$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:29:39Z",
+    "module": "Audit.A2945",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2945.claim_5": {
+   "id": "A2945.claim_5",
+   "form": "A2945",
+   "paper": "1008.1946",
+   "user": "lizaixi01",
+   "label": "Theorem 4.5",
+   "original": "There exists $p_0 > 0$ such that if $p\\le p_0$, then there exists $p^3/6 < t' < t'' < 1/6$ such that the variational problem (4.4) is solved by the constant function $c_t \\equiv (6t)^{1/3}$ when $t\\in (p^3/6, t')\\cup (t'', 1/6)$, but there is a non-empty subset of $(t', t'')$ where all optimizers are non-constant.",
+   "plain": "存在 $p_0 > 0$，使得对一切 $p\\in(0,1)$ 且 $p\\le p_0$，存在 $p^3/6 < t' < t'' < 1/6$，满足当 $t\\in(p^3/6,t')\\cup(t'',1/6)$ 时常函数 $c_t\\equiv (6t)^{1/3}$ 是变分问题 (4.4) 的极小化子，而在 $(t',t'')$ 中存在非空子集，其上变分问题 (4.4) 的所有极小化子都不是（几乎处处）常函数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2945,
+    "at": "2026-12-13T06:29:39Z",
+    "module": "Audit.A2945",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
