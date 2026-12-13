@@ -4591,5 +4591,12 @@
   "at": "2026-12-13T03:01:38Z",
   "issue": 2756,
   "version": "v1"
+ },
+ "2006.12438": {
+  "user": "ZJYUESTC",
+  "status": "claimed",
+  "at": "2026-12-13T03:01:53Z",
+  "issue": 2758,
+  "version": "v3"
  }
 }
