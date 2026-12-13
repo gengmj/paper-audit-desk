@@ -3136,23 +3136,6 @@
   "user": "zhangsan706",
   "at": "2026-12-10T10:37:33Z"
  },
- "1102.4226": {
-  "user": "zhangsan706",
-  "status": "claimed",
-  "at": "2026-12-13T05:04:04Z",
-  "issue": 2839,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Section 1.1 Mesh pattern formula for comp (lines 261-263)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Simsun definition range",
-    "severity": "笔误"
-   }
-  ]
- },
  "2203.03257": {
   "status": "done",
   "auditors": [

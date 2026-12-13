@@ -965,7 +965,10 @@
    "Section 1.1 Mesh pattern formula for comp (lines 261-263)"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2947.claim_13"
+   ]
   }
  },
  {
@@ -2796,7 +2799,10 @@
    "Simsun definition range"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2947.claim_14"
+   ]
   }
  },
  {

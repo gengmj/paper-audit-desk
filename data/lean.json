@@ -31935,6 +31935,24 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A2947": {
+   "id": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "issue": 2947,
+   "at": "2026-12-13T06:27:04Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -146377,6 +146395,426 @@
      "effort": "unknown",
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A2947.claim_1": {
+   "id": "A2947.claim_1",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Theorem 1",
+   "original": "Let $p = (\\pi,R)$ be a mesh pattern and let $\\dual{p} = (\\pi,R^c)$, where $R^c = [0,|\\pi|]^2\\setminus R$. Then $p = \\sum_{\\sigma\\in\\sym}\\lambda(\\sigma)\\sigma$, where $\\lambda(\\sigma) = (-1)^{|\\sigma|-|\\pi|}\\dual{p}(\\sigma)$.",
+   "plain": "对任意网格模式 p=(π,R)（π∈S_k，R⊆[0,k]×[0,k]）及互补限制网格模式 p⋆=(π,[0,k]²\\R)，对任意排列 τ∈S_n，p 在 τ 中的出现次数等于 ∑_{m=0}^n ∑_{σ∈S_m} (-1)^{m-k} p⋆(σ) σ(τ)（其中 m<k 时 p⋆(σ)=0，故仅 m≥k 有贡献；用整数幂保证无截断）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_2": {
+   "id": "A2947.claim_2",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Corollary 2",
+   "original": "The inverse of $P$ in $I(\\sym)$ is given by $P^{-1}(\\pi,\\tau) = (-1)^{|\\tau|-|\\pi|}P(\\pi,\\tau)$. Equivalently, if $f,g : \\sym \\rightarrow \\CC$, then $f(\\pi) = \\sum_{\\sigma \\leq \\pi} g(\\sigma)\\sigma(\\pi)$, for all $\\pi\\in\\sym$, if and only if $g(\\pi) = \\sum_{\\sigma \\leq \\pi} f(\\sigma)(-1)^{|\\pi|-|\\sigma|}\\sigma(\\pi)$, for all $\\pi \\in \\sym$.",
+   "plain": "在排列模式包含偏序 (S,≤) 的关联代数 I(S) 中，记 P(π,τ)=π(τ)（古典模式出现次数），则 P_inv(π,τ)=(-1)^{|τ|-|π|}P(π,τ) 是 P 的双边逆（满足对所有 π≤τ，卷积 (P·P_inv)(π,τ)=(P_inv·P)(π,τ)=δ(π,τ)）；等价地，对任意函数 f,g:S→ℂ，(∀π, f(π)=∑_{σ≤π} g(σ)σ(π)) 当且仅当 (∀π, g(π)=∑_{σ≤π} f(σ)(-1)^{|π|-|σ|}σ(π))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_3": {
+   "id": "A2947.claim_3",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Proposition 3",
+   "original": "$\\lmax = \\sum_{\\pi\\in\\sym,\\, \\pi(|\\pi|) = 1} (-1)^{|\\pi|-1}\\pi$.",
+   "plain": "对任意排列 τ∈S_n，τ 的左到右极大值个数 lmax(τ) 等于对所有非空排列 π（1≤|π|≤n 且 π(|π|)=1）求和 ∑ (-1)^{|π|-1} π(τ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_4": {
+   "id": "A2947.claim_4",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Proposition 4",
+   "original": "Let $k \\in \\ZZ$. Then $\\exc_k = \\sum_{\\pi}\\left((-1)^{|\\pi|-k-1}\\sum_{x\\in\\SSF(\\pi)}\\binom{|\\pi|-1}{x-k-1}\\right)\\pi$. In particular $\\fix = \\sum_{\\pi}\\left((-1)^{|\\pi|-1}\\sum_{x\\in\\SSF(\\pi)}\\binom{|\\pi|-1}{x-1}\\right)\\pi$ and $\\exc = \\sum_{\\pi}\\left((-1)^{|\\pi|-2}\\sum_{x\\in\\SSF(\\pi)}\\binom{|\\pi|-2}{x-2}\\right)\\pi$.",
+   "plain": "对任意整数 k∈ℤ 与任意排列 τ∈S_n，(1) excess 等于 k 的元素个数 exc_k(τ) 等于 ∑_π (-1)^{|π|-k-1} (∑_{x∈SSF(π)} C(|π|-1, x-k-1)) π(τ)（其中二项式系数 C(a,b) 按标准整数约定：b<0 时为 0）；(2) 特别地，不动点数 fix(τ) 等于 k=0 时的上式；(3) 超越数 exc(τ)（满足 π(j)>j 的个数）等于 ∑_π (-1)^{|π|-2} (∑_{x∈SSF(π)} C(|π|-2, x-2)) π(τ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_5": {
+   "id": "A2947.claim_5",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Proposition 5",
+   "original": "$\\sfix = \\sum_{\\pi}(-1)^{|\\pi|-1}\\ssfix(\\pi)\\pi$.",
+   "plain": "对任意排列 τ∈S_n，强不动点个数 sfix(τ) 等于对所有排列 π（|π|≤n）求和 ∑ (-1)^{|π|-1} ssfix(π) π(τ)（其中 |π|=0 时 ssfix(π)=0，无贡献）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_6": {
+   "id": "A2947.claim_6",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Lemma 6",
+   "original": "Let $\\pi \\in \\sym_{n}$ be such that $\\pi(n)=n$. Write $\\pi$ as the concatenation $\\pi=L1R$. Then $\\pi$ is an Andr\\'e permutation of the first kind if and only if $L$ and $R$ are Andr\\'e permutations of the first kind.",
+   "plain": "设 n≥1 且 π∈S_n 满足 π(n)=n，按元素 1 的位置将 π 拆成连接 π=L1R（L,R 视为各自全序子集上的排列），则 π 是第一类 André 排列当且仅当 L 和 R 都是第一类 André 排列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_7": {
+   "id": "A2947.claim_7",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Theorem 7",
+   "original": "Let $\\pi \\in \\sym_{n}$. Then $\\pi$ is an Andr\\'e permutation of the first kind if and only if it avoids $\\Andre = (321, \\{(1,0),(1,3),(2,0),(2,3)\\})$ and $(21, \\{(2,0),(2,1),(2,2)\\})$.",
+   "plain": "对任意 n≥0 及 π∈S_n，π 是第一类 André 排列当且仅当 π 同时避开网格模式 (321, {(1,0),(1,3),(2,0),(2,3)}) 与 (21, {(2,0),(2,1),(2,2)})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_8": {
+   "id": "A2947.claim_8",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Corollary 8",
+   "original": "$|\\sym_n(\\Andre)| = E_{n+1}$.",
+   "plain": "对任意 n≥0，S_n 中避开网格模式 Andre=(321, {(1,0),(1,3),(2,0),(2,3)}) 的排列个数等于第 n+1 个欧拉数 E_{n+1}（定义为 S_{n+1} 中交替排列 π(1)>π(2)<π(3)>⋯ 的个数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_9": {
+   "id": "A2947.claim_9",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Lemma 9",
+   "original": "Let $M,I \\subseteq [n]$ be such that $|M|=|I|$ and $n \\in M\\cap I$. Then $\\ci(\\pi) = \\ci(\\sigma)$ if and only if $\\pi = \\sigma$, and $\\ca(\\pi) = \\ca(\\sigma)$ if and only if $\\pi = \\sigma$, for all $\\pi, \\sigma \\in \\sym_n(M,I)$.",
+   "plain": "设 n≥1，M,I⊆[1,n] 满足 |M|=|I| 且 n∈M∩I。对任意 π,σ∈S_n(M,I)（右到左极大值位置集恰为 I、值集恰为 M 的排列），ci(π)=ci(σ) 当且仅当 π=σ，且 ca(π)=ca(σ) 当且仅当 π=σ（ci, ca 定义在 [1,n]\\M 上，取非负整数值 |I^+_y| 和 |A^+_y|）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_10": {
+   "id": "A2947.claim_10",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Theorem 10",
+   "original": "Let $M,I \\subseteq [n]$ be such that $|M|=|I|$ and $n \\in M\\cap I$. There is an involution $\\psi : \\sym_n(M,I) \\rightarrow \\sym_n(M,I)$ such that $(\\ca(\\pi),\\ci(\\pi)) = (\\ci(\\psi(\\pi)),\\ca(\\psi(\\pi)))$, for all $\\pi \\in \\sym_n(M,I)$. Moreover, $\\psi$ fixes $|A^-(\\pi)|$.",
+   "plain": "设 n≥1，M,I⊆[1,n] 满足 |M|=|I| 且 n∈M∩I。存在对合 ψ: S_n(M,I)→S_n(M,I)（对任意 π∈S_n(M,I) 有 ψ(π)∈S_n(M,I) 且 ψ(ψ(π))=π），使得对所有 π∈S_n(M,I) 有 ca(π)=ci(ψ(π))、ci(π)=ca(ψ(π))，并且 |A^-(ψ(π))|=|A^-(π)|。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_11": {
+   "id": "A2947.claim_11",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Theorem 11",
+   "original": "For $n\\geq 0$, $F_{n+1} = \\sum_{k=0}^n \\pqbin{n}{k}p_1^kp_2^{n-k}F_kF_{n-k}$. Moreover $\\left(\\frac{d}{dx}\\right)_{q_1,q_2}\\F(x) = \\F(p_1 x)\\F(p_2 x)$.",
+   "plain": "对任意复数 p₁,p₂,q₁,q₂ 满足 q₁≠q₂ 且对所有 m≥1 有 [m]_{q₁,q₂}=∑_{j=0}^{m-1} q₁^{m-1-j} q₂^j ≠ 0（从而所有 [m]! 与 (q₁,q₂)-二项式系数及 (q₁,q₂)-导数均有良好定义），记 F_n = ∑_{π∈S_n} p₁^{S₁(π)} p₂^{S₂(π)} q₁^{T₁(π)} q₂^{T₂(π)}，F(x)=∑_{n≥0} F_n x^n/[n]! 为形式幂级数，则对所有 n≥0 有 F_{n+1}=∑_{k=0}^n [n choose k]_{q₁,q₂} p₁^k p₂^{n-k} F_k F_{n-k}，且形式幂级数满足 (d/dx)_{q₁,q₂} F(x) = F(p₁ x) F(p₂ x)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_12": {
+   "id": "A2947.claim_12",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Corollary 12",
+   "original": "The statistic $\\mix'$ is Mahonian.",
+   "plain": "统计量 mix' = S₁ + T₂ 是 Mahonian 的，即对任意 n≥0 与任意 k≥0，S_n 中满足 mix'(π)=k 的排列个数等于满足 inv(π)=k 的排列个数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_13": {
+   "id": "A2947.claim_13",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Section 1.1 Mesh pattern formula for comp (lines 261-263)",
+   "original": "We say that $\\tau$ has $k$ components, and write $\\comp(\\tau)=k$, if $\\tau$ is the direct sum of $k$, but not $k+1$, non-empty permutations. We have $\\comp = (1, \\{(0,0),(0,1),(1,0),(1,1)\\}) + (12, \\{(0,1),(0,2),(1,1),(1,2),(2,0)\\})$.",
+   "plain": "第 1.1 节中关于连通分量个数 comp 的网格模式印刷公式：对任意 n≥0 及 τ∈S_n，comp(τ) 等于网格模式 (1, {(0,0),(0,1),(1,0),(1,1)}) 与 (12, {(0,1),(0,2),(1,1),(1,2),(2,0)}) 在 τ 中出现次数之和。实际上对所有 n≥2，第一项为 0、第二项只计分量分界点个数 comp(τ)-1，例如 τ=21 时 comp(21)=1 而右端为 0+0=0，故印刷公式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2947.claim_14": {
+   "id": "A2947.claim_14",
+   "form": "A2947",
+   "paper": "1102.4226",
+   "user": "zhangsan706",
+   "label": "Simsun definition range",
+   "original": "A simsun permutation may be defined as a permutation $\\pi \\in \\sym_n$ for which for all $1\\leq i \\leq n$, after removing the $i$ largest letters of $\\pi$, the remaining word has no double descents. In terms of mesh patterns, a permutation is simsun if and only if it avoids the pattern $\\SimSun = (321, \\{(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)\\})$.",
+   "plain": "第 4 节中按印刷范围 1≤i≤n 给出的 simsun 排列等价刻画：对任意 n≥0 及 π∈S_n，(对所有 1≤i≤n，删去 π 中最大的 i 个数后所得子词无连续双降) 当且仅当 π 避开网格模式 SimSun=(321, {(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)})。由于印刷范围漏掉 i=0，当 n=3, π=321 时左端成立（删去 1,2,3 个最大元后剩余词长 ≤2 无双降）但 π=321 包含 SimSun，故该等价命题不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2947,
+    "at": "2026-12-13T06:27:04Z",
+    "module": "Audit.A2947",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }
