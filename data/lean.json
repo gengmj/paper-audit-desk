@@ -24147,7 +24147,11 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   },
   "A2648": {
    "id": "A2648",
@@ -24184,7 +24188,11 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   },
   "A2785": {
    "id": "A2785",
@@ -24208,6 +24216,39 @@
     "harness": "unknown",
     "harness_version": "unknown",
     "effort": "unknown"
+   },
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2738": {
+   "id": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "issue": 2738,
+   "at": "2026-12-13T03:58:17Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem after end of document (Erdos, 1970 degree majorization)",
+     "why": "该 theorem 环境位于源文件 end-of-document 之后，不出现在 arXiv v1 的 PDF 中，不是印刷版结论，故不列为 claim（若按源文件清点则以本条点名说明其未印刷）。"
+    },
+    {
+     "label": "Section 1 prose: Turan theorem as quoted ([23])",
+     "why": "该段为引文转述：等号例外情形 except if G=T_{n,p} 中的 Tn,p 在与 G 相同顶点集上的放置原文未定义，照印刷版无法唯一恢复等号情形的命题；其极值量 e(T_{n,p}) 已在 claim_1 与 claim_11 中以 turanEdges 的 max 定义实际使用，不另写弱化命题。"
+    },
+    {
+     "label": "Section 2 prose comparisons: Hanson-Toft and Gyori stronger forms",
+     "why": "原文以引文形式提及 Hanson-Toft 的 t<n/(2p)-O(1) 与 Gyori 蕴含的 e(H0)≥e(G)-O(t^2/n^2)，两处 O 记号内的常数与适用范围均未在印刷文中给出，无法照印刷版写出确定量词的命题，故 skipped 点名缺失的常数定义。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
    },
    "package": true
   }
@@ -106356,6 +106397,359 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2738.claim_1": {
+   "id": "A2738.claim_1",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Suppose K_{p+1} not subset G, |V(G)|=n, t>=0, and e(G)=e(T_{n,p})-t. Then there exists an (at most) p-chromatic subgraph H0 with edges subset of E(G) such that e(H0) >= e(G)-t.",
+   "plain": "无 K_{p+1} 子图读作 CliqueFree (p+1)；e(T_{n,p}) 按原文 max 定义写为 turanEdges（在所有部大小元组上取 partEdges 的上确界，即最大值）；等式 e(G)=e(T)-t 写为加法形 ecount G + t = turanEdges，t 按自然数读（两端为整数时原文实数 t 被迫取整数值）；H0 取删去同部边后的生成子图 partGraph，p-可着色读作 Colorable；ecount 为边集基数。证明按归纳迭代印刷证明的式(4)：取最大度点 x，令 B 为其邻居集、A 为余集，对 G 在 B 上的诱导子图（K_p-free）用归纳假设分部，再把 A 作最后一部分，计数得内部边数 + e(G) ≤ turanEdges。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_2": {
+   "id": "A2738.claim_2",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Corollary 2 (Stability of ex(n, K_{p+1}))",
+   "original": "Suppose G is K_{p+1}-free with e(G) >= e(T_{n,p})-t. Then there is a complete p-chromatic graph K:=K(V_1,...,V_p) with V(K)=V(G) such that |E(G) symdiff E(K)| <= 3t.",
+   "plain": "完全 p 部图 K 写为 multipartGraph c，其中 c:V→Fin p 是部标号（部为空允许对应 c 不取满值）；编辑距离写为两边集对称差的基数 editCard；不等式 e(G)≥e(T)-t 写为 turanEdges ≤ ecount G + t 的加法形。证明由 claim_1 的分部引理直接得到：内部边 ≤ t，补全完全多部图至多加 turanEdges-e(H0) ≤ 2t 条边，总对称差 ≤ 3t。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_3": {
+   "id": "A2738.claim_3",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Lemma 3 (A simple form of the Removal Lemma)",
+   "original": "For every α>0 and graph F there is an n1 such that if n>n1 and G is an n-vertex F-free graph then it contains a hom(F)-free subgraph H with e(H) > e(G) - αn^2.",
+   "plain": "F-free 与 hom(F)-free 分别读作不存在从 F 到 G（H）的 SimpleGraph Embedding/Hom；子图 H 按其在 Proof of (2) 中的用法读作生成子图（同顶点集、边子集），原文只写 subgraph 未明说，plain 点明此读法；不等式按实数严格不等式、删边量 αn² 为实数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 Removal Lemma 本身：原文只引用 Ruzsa-Szemeredi [20] 并指向 Szemeredi regularity 的综述，本包未形式化 regularity 到 removal 的推导链（Mathlib 虽有 Szemeredi regularity lemma，但没有表述此 hom(F)-free 删边结论的现成引理），无法照原文附证。反例方向：该引理为经典结论，未发现可证伪证据，未做小参数搜索（其真伪不依赖于小参数）。"
+  },
+  "A2738.claim_4": {
+   "id": "A2738.claim_4",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Equation (2) (Simonovits stability, proof via Lemma 3 and Corollary 2)",
+   "original": "For every ε>0 and forbidden subgraph class L there is a δ>0 and n0 such that if n>n0 and G is an n-vertex L-free graph with e(G) ≥ (1-1/p)·choose(n,2) - δn^2, then |E(G_n) symdiff E(T_{n,p})| ≤ εn^2, where p+1 = min{χ(F) : F in L}.",
+   "plain": "类 L 以 Σm, SimpleGraph (Fin m) 的集合编码；min χ=p+1 编码为全体成员不可 p-着色且存在成员可 (p+1)-着色（有限图 s≥χ 等价于 Colorable s），p≥1 由公式中 1/p 的隐含范围写明；到 Tn,p 的编辑距离按原文 ed(G,P)=min 的定义写为存在平衡完全 p 部图 T（IsTuranGraph：部标号两两纤维差 ≤1）使 editCard ≤ εn²；原文 E(G_n) 中的下标 n 疑为笔误，按 E(G) 读并在此点明。量词顺序 δ,n0 在全称 n,G 之前照印刷版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "照印刷证明链无法附证，卡点有三：其一依赖 claim_3 的 Removal Lemma（原文引用未证，本包 open）；其二 Proof of (2) 所用 Eq(3) 的常数错误（claim_5 已在 Lean 中证伪：n=4,p=2,t=1,部分 3,1 时左边编辑距离为 3 而右端 4√(1/2)<3）且其 dev 平方中间步亦误（claim_6）；其三 α 的选取桥梁未写（需取 α 使 7α+√(2α/p)<ε 且 δ≤α，印刷文只说 α arbitrary）。结论本身为经典 Simonovits 稳定性（修正常数后可由 claim_13/claim_14 的步骤得到 C(p)√α 型界），未发现命题本身的反例方向。"
+  },
+  "A2738.claim_5": {
+   "id": "A2738.claim_5",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Equation (3) (eq:co2) as printed: ed(K,T_{n,p}) ≤ n√(t/p)",
+   "original": "If e(K((V_1,...,V_p))) ≥ e(T_{n,p})-2t, then ed(K,T_{n,p}) ≤ n√(t/p).",
+   "plain": "照印刷版：ed(K,Tn,p) 按原文 ed(G,P)=min 的定义读作存在平衡放置 T（IsTuranGraph）使 editCard(G,T) ≤ n√(t/p)；t 按自然数、根号为实数根号。按印刷版为假：取 p=2,n=4,t=1，K 为部分 3,1 的完全二部图，e(K)=3、e(T)=4，假设 4≤3+2 成立，右端 4√(1/2)=2√2<3，而对一切平衡放置 T 均有 editCard=3（Lean 中对全部 2 元子集 A 分类并以有序对计数验证，见 refute_claim_5）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_6": {
+   "id": "A2738.claim_6",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Proof step: the more-exactly dev-square claim before Equation (3)",
+   "original": "more exactly we get 4t ≥ Σ_i (|V_i|-(n/p))^2",
+   "plain": "照印刷版：假设 e(K)≥e(T)-2t，断言 4t ≥ Σ(|Vi|-n/p)²（实数平方和）。按印刷版为假：取 n=11,p=2,t=0，K 本身即平衡 Turan 图（部分 5,6），假设以等号成立，但 Σ(|Vi|-11/2)²=(1/2)²+(1/2)²=1/2 > 0=4t（Lean 中由 turanEdges 11 2=30 与纤维数 5,6 直接算得）。此为 Eq(3) 证明链中的中间步错误，Eq(3) 本身另见 claim_5。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_7": {
+   "id": "A2738.claim_7",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Homomorphism criterion as printed: s ≥ χ(H)",
+   "original": "There is a φ:V(F)→V(K_s) homomorphism if and only if s ≥ χ(H).",
+   "plain": "照印刷版：右端 χ(H) 中的 H 在该句中无绑定，按字面读作 s≥χ(H)，以 H.Colorable s 表达（有限图 s≥χ(H) 等价于可 s-着色）。按印刷版为假：取 F=K2、H 为 2 点无边图、s=1，则不存在 F 到 K1 的同态（K2 的边映到无环的单点图），但 H 可 1-着色。此处 χ(H) 疑为 χ(F) 的笔误，意图版见 claim_8。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_8": {
+   "id": "A2738.claim_8",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Homomorphism criterion (intended): s ≥ χ(F)",
+   "original": "There is a φ:V(F)→V(K_s) homomorphism if and only if s ≥ χ(F) (with χ(H) in the printed sentence read as the intended χ(F)).",
+   "plain": "意图读法：χ(F) 以 F.Colorable s 表达（有限图恰有 s≥χ(F) 当且仅当可 s-着色）；同态读作 SimpleGraph Hom 到完全图。证明即 Coloring 的定义本身：Hom 到完全图等价于邻点异色的标号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_9": {
+   "id": "A2738.claim_9",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Proof step: Equation (4) degree-sum bound (first step, iterated in the proof of Theorem 1)",
+   "original": "2e(G|V_i)+e(V_i,V_i^+) = Σ_{x∈V_i} deg(x|V_{i-1}^+) ≤ |V_i||V_i^+| (Equation (4))",
+   "plain": "取最大度点 x 情形的一般步：A=(neighborFinset x)ᶜ（即印刷文的 Vi，含 x）、其余为邻居集；恒等式写为 ∑_{v∈A}deg(v)=2·(A 内部边数)+(跨边数)，内部边数即 ecount(G.induce A)；右端 ≤|A|·deg(x) 由 x 的最大度性。对诱导子图 G 在 V+_{i-1} 上应用本条即得印刷文中第 i 步的式(4)（印刷文对一般 i 的记号 Vi、V+i 在诱导子图上吻合）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_10": {
+   "id": "A2738.claim_10",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Proof step: the step centers form a clique (s ≤ p)",
+   "original": "Note that s≤p because {x_1,...,x_s} span a complete graph.",
+   "plain": "单步版本：x 与其邻居集 B 中每点相连，故 G 无 (p+2)-团时 G 在 B 上的诱导子图无 (p+1)-团——这正是印刷证明中 x1..xs 成团从而 s≤p 的归纳单步（对每步的剩余诱导子图迭代）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_11": {
+   "id": "A2738.claim_11",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Proof step: Turan candidate bound in the proof of Theorem 1",
+   "original": "The sum of the right hand sides is exactly e(K(V_1,...,V_s)) ≤ e(T_{n,p}) (proof of Theorem 1).",
+   "plain": "对应计数一步的归纳形式：把大小 a 的最后一部分与前 p 部分在 m 个顶点上的最优 Turan 边数相加，得到 (a+m) 个顶点上 p+1 部分完全多部图的边数候选值 a·m+turanEdges m p，必 ≤ turanEdges (a+m) (p+1)（由 turanEdges 的 max 定义）。m=0 时 turanEdges 0 p=0 的边界情形包含在假设中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_12": {
+   "id": "A2738.claim_12",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Equation (1) (Erdos-Stone-Simonovits asymptotic, as quoted)",
+   "original": "ex(n,L) = (1-1/p)·choose(n,2) + o(n^2) as n→∞, where p+1 = min{χ(F) : F in L}.",
+   "plain": "ex(n,L) 以 exVal 的 sSup 写原文 largest size（定义域内该集合非空有界，sSup 即最大值）；类 L 与 minχ=p+1 的编码同 claim_4，p≥1 由 (1-1/p) 隐含；差为 o(n²) 以 Asymptotics.IsLittleO atTop 写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在引用本身：原文引 Erdos-Simonovits [11] 与 Erdos-Stone [12] 不证明此式。Mathlib 的 ErdosStoneSimonovits 定理为单个禁止图 F 的密度/turanDensity 版本，类 L 的 ex(n,L) 与 minχ 量词版本无现成对应引理，本包无法照原文附证。反例方向：此为经典定理，未发现反例；仅核对平凡小情形 L={K2} 时 ex=0 与公式 (1-1/1)·C(n,2)=0 一致。"
+  },
+  "A2738.claim_13": {
+   "id": "A2738.claim_13",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Proof of (2) step: edit distance triangle and spanning subgraph deletion count",
+   "original": "giving ed(K,G) ≤ 7αn^2 (triangle step); with H a subgraph of G, the edges deleted are e(G)-e(H) (proof of (2) using Lemma 3 and Corollary 2).",
+   "plain": "两部分：其一 editCard 的三角不等式 editCard G K ≤ editCard G H + editCard H K，对应印刷证明中 ed(K,G)≤ed(K,H)+ed(H,G) 一步（边集对称差的包含关系）；其二 H 为 G 的边子集（生成子图）时 editCard H G + ecount H = ecount G，对应删边数 e(G)-e(H) 的加法形。editCard 为边集对称差基数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2738.claim_14": {
+   "id": "A2738.claim_14",
+   "form": "A2738",
+   "paper": "1501.03129",
+   "user": "ff66ccff",
+   "label": "Proof of (2) step: applying Theorem 1 to H gives e(H0) > e(T_{n,p}) - 4αn^2",
+   "original": "Apply Theorem 1 to H we get a p-partite H0 with e(H0) > e(T_{n,p}) - 4αn^2. (proof of (2))",
+   "plain": "对应印刷证明中对 H（满足 e(H)>e(T)-2αn²）应用 Theorem 1 的一步：取整数参数 t=e(T)-e(H)（由 e(H)≤e(T) 时为自然数；一般情形分部引理给出内部边 ≤ turanEdges-ecount H），所得 p-可着色生成子图 H0 满足实数严格不等式 turanEdges < ecount H0 + 4α·(顶点数)²。α 为任意实数、严格性由假设的严格不等式传递。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2738,
+    "at": "2026-12-13T03:58:17Z",
+    "module": "Audit.A2738",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }

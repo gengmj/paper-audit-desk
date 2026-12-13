@@ -4433,13 +4433,6 @@
    }
   ]
  },
- "1501.03129": {
-  "user": "ff66ccff",
-  "status": "claimed",
-  "at": "2026-12-13T01:08:52Z",
-  "issue": 2721,
-  "version": "v1"
- },
  "1910.05575": {
   "status": "done",
   "auditors": [
