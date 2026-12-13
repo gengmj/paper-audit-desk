@@ -29533,6 +29533,99 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2894": {
+   "id": "A2894",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "issue": 2894,
+   "at": "2026-12-13T05:49:36Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "平均形式的 Chowla 猜想，其证明依赖 Theorem 1.6、Vinogradov-Korobov 零点无区对 Dirichlet L-函数的下界 (1.8) 以及 Matomäki-Radziwiłł 短区间均值理论与筛法，Mathlib v4.36.0 缺少这些解析数论定理与零点无区理论，无法在 Lean 中证明或证伪。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "k=2 情形的定量例外集估计，其证明依赖 Proposition 5.3、筛法基本引理 (Lemma 2.2) 及 Dirichlet L-函数的 Vinogradov-Korobov 零点无区 (1.8)，Mathlib v4.36.0 缺少筛法与 L-函数零点无区理论，无法形式化证明。"
+    },
+    {
+     "label": "Theorem 1.3",
+     "why": "Liouville 函数的短区间指数和平均估计，其证明直接由 Theorem 1.7 与 Dirichlet L-函数的 Vinogradov-Korobov 零点无区 (1.8) 推出，Mathlib v4.36.0 缺少相应解析数论基础设施。"
+    },
+    {
+     "label": "Conjecture 1.5",
+     "why": "Elliott 猜想是论文引用并讨论的未证明猜想（而非本文主张成立的定理），且本文附录 B 的 Theorem B.1 已证明该复值形式不成立。"
+    },
+    {
+     "label": "Theorem 1.6",
+     "why": "平均形式的 Elliott 猜想，其证明依赖 Proposition 5.1、筛法基本引理 (Lemma 2.2)、Matomäki-Radziwiłł 复值短区间定理 (Theorem A.2) 及上界筛法与 Vinogradov 引理，Mathlib v4.36.0 缺少这些解析数论定理，无法证明。"
+    },
+    {
+     "label": "Theorem 1.7",
+     "why": "一般 1-有界乘性函数的短区间指数和平均估计，其证明依赖 Theorem 2.3、筛法基本引理 (Lemma 2.2) 与 Mertens 定理，Mathlib v4.36.0 缺少筛法基本引理、Mertens 定理及 Matomäki-Radziwiłł 理论。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "典型素分解集合 𝒮 补集密度的上界估计，证明直接引用筛法基本引理（Friedlander-Iwaniec, Opera de Cribro, Theorem 6.17）和 Mertens 乘积估计，Mathlib v4.36.0 缺少筛法基本引理与 Mertens 定理。"
+    },
+    {
+     "label": "Theorem 2.3",
+     "why": "限制在 𝒮 上的关键指数和估计，证明依赖 Proposition 2.4 与 Dirichlet 卷积欧拉乘积估计，且原文式 (2.1) 中的参数 Q 未在定理内绑定（引用自 Theorem 1.7，可能误将 W 印为 Q），无论证明还是证伪都需要 Mathlib v4.36.0 缺少的 Matomäki-Radziwiłł 定理、筛法及 L-函数零点无区。"
+    },
+    {
+     "label": "Proposition 2.4",
+     "why": "完全乘性函数在 𝒮 上的指数和估计，劣弧证明依赖素数二元表示上界筛法（Montgomery-Vaughan Theorem 3.13）与 Vinogradov 引理，优弧证明依赖 Theorem A.2 与 Mertens 定理，Mathlib v4.36.0 缺少这些筛法与解析数论定理。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "截断到 𝒮 上的平均 Elliott 估计，证明依赖 Proposition 5.3（进而依赖 Theorem 2.3 / Matomäki-Radziwiłł 理论），且式中的参数 Q 未在命题内绑定（来自 Theorem 1.6），证明或证伪均超出 Mathlib v4.36.0 现有解析数论库。"
+    },
+    {
+     "label": "Proposition 5.3",
+     "why": "两点关联在 𝒮 上的均方估计，证明依赖 Theorem 2.3（Matomäki-Radziwiłł 短区间指数和估计），Mathlib v4.36.0 缺少该前置理论。"
+    },
+    {
+     "label": "Theorem A.1",
+     "why": "复值非伪装乘性函数的短区间均方估计，证明依赖 Theorem A.2、Matomäki-Radziwiłł 原文 [MR, Theorem 3] 以及筛法基本引理 (Lemma 2.2)，Mathlib v4.36.0 缺少这些外部前置定理。"
+    },
+    {
+     "label": "Theorem A.2",
+     "why": "复值乘性函数在典型分解集 𝒮 上的短区间均方估计，证明依赖 Proposition A.3 与 [MR, Lemma 14] 的 Parseval 界，Mathlib v4.36.0 缺少 Dirichlet 多项式均方理论及 [MR] 前置结果。"
+    },
+    {
+     "label": "Proposition A.3",
+     "why": "Dirichlet 多项式 F(1+it) 在 [-T, T] 上的均方估计，证明依赖 Halász 定理、Granville-Soundararajan [GSDecay] 与 [GHS, Proposition 2.1]、[MR, Proposition 1 & Lemma 3] 等深度解析数论定理，Mathlib v4.36.0 均未形式化。"
+    },
+    {
+     "label": "Lemma A.4",
+     "why": "包含 (i)、(ii) 两部分的伪装距离下界引理，其中核心结论 (ii) 的证明依赖 Erdős-Turán 偏差不等式、黎曼 ζ 函数的 Vinogradov-Korobov 零点无区以及 Mertens 定理，Mathlib v4.36.0 缺少这些解析数论定理（且印刷版 (ii) 隐含了 X 充分大的条件、全文未显式定义来自 [MR] 的符号 g_𝒥）。"
+    },
+    {
+     "label": "Lemma A.5",
+     "why": "Dirichlet 多项式 G(1+it) 在 𝒯_1 上的点态上界，证明直接引用 Halász 定理（[GSDecay, Corollary 1]）与 [MR, Lemma 3]，Mathlib v4.36.0 缺少 Halász 定理与该筛分估计。"
+    },
+    {
+     "label": "Lemma A.6",
+     "why": "𝒯_0 上容斥和的界，证明依赖 Lemma A.7（修正后版本）、[GHS, Proposition 2.1] 的 Perron 型复积分表示、Dirichlet 级数最大模原理及 Halász 定理，Mathlib v4.36.0 缺少这些复分析与解析数论工具。"
+    },
+    {
+     "label": "Theorem B.1",
+     "why": "未修正复值 Elliott 猜想的反例定理，证明式 (B.1) 对所有 Dirichlet 特征 χ 与实数 t 发散依赖 Dirichlet L-函数的 Vinogradov-Korobov 零点无区（及算术级数素数定理），Mathlib v4.36.0 缺少素数定理与 L-函数零点无区。"
+    },
+    {
+     "label": "Lemma C.1",
+     "why": "实值乘性函数伪装距离的 Granville-Soundararajan 下界，(C.1) 的证明依赖 Dirichlet L-函数 L(s, χ^2) 的零点无区与无极点区域，(C.2) 的证明依赖素数定理推出的估计 𝔻(1, n ↦ n^{iα}; x)^2 = log(1 + |α| log x) + O(1)，Mathlib v4.36.0 缺少素数定理与 L-函数零点无区。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -136645,6 +136738,90 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2894.claim_1": {
+   "id": "A2894.claim_1",
+   "form": "A2894",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Lemma 1.4",
+   "original": "If $f: \\Z \\to \\C$ is a function supported on a finite set, and $H > 0$, then $$ \\int_{{\\mathbb T}} \\left(\\int_\\R \\left|\\sum_{x \\leq n \\leq x+H} f(n) e(\\alpha n)\\right|^2\\ dx\\right)^2\\ d\\alpha = \\sum_{|h| \\leq H} (H-|h|)^2 \\left|\\sum_n f(n) \\overline{f}(n+h)\\right|^2.$$",
+   "plain": "若函数 f : ℤ → ℂ 仅在有限集上非零且实数 H > 0，则对 α ∈ [0,1]（即标准单位圆 𝕋 = ℝ/ℤ，配备归一化的勒贝格测度）积分 (∫_ℝ |∑_{x ≤ n ≤ x+H} f(n) e^{2πiαn}|^2 dx)^2 等于 ∑_{|h| ≤ H} (H - |h|)^2 |∑_n f(n) conj(f(n+h))|^2。按原文第 1.2 节约定，求和均在整数上，e(x) = e^{2πix}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2894,
+    "at": "2026-12-13T05:49:36Z",
+    "module": "Audit.A2894",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2894.claim_2": {
+   "id": "A2894.claim_2",
+   "form": "A2894",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Lemma A.7",
+   "original": "Let $t \\in \\mathcal{T}_0$ and $\\mathcal{I} \\subseteq \\{1, \\dotsc, J\\}$. Then \\sum_{n \\leq X} g_{\\mathcal{J}}(n) f(n) n^{-it} = \\frac{X^{i(t-t_1)}}{1+ i(t-t_1)} \\sum_{n \\leq X} g_{\\mathcal{J}}(n) f(n) n^{-it_1} + O\\left(\\frac{X}{(\\log X)^{1/10}}\\right).",
+   "plain": "在附录 A 命题 A.3 证明的设定下（η ∈ (0, 1/6)，X > 1，√X ≤ X_0 ≤ X，满足 (A.1)–(A.2) 与 Q_1 ≤ exp(√(log X_0)) 的递增区间 [P_j, Q_j] 及最大指标 J，1-有界乘性函数 f，1 ≤ T ≤ X/2，1 ≤ M(f;X) < (1/8) log log X，t_1 ∈ [-X,X] 取到 M(f;X) 的最小值，t ∈ 𝒯_0 即 |t| ≤ T 且 |t - t_1| ≤ (log X)^{1/16}），记 g_𝒥(n) 为不含有 ⋃_{j ∈ 𝒥} (P_j, Q_j] 中素因子的指示函数（与第 1032、1085 行一致）。严格照印刷版保留原变量绑定：对任意 ℐ ⊆ {1,...,J}（印刷版假设中的变量）与任意 𝒥 ⊆ {1,...,J}（附录 A 中 g_𝒥 的下标域，不擅自将 ℐ 改写为 𝒥），式 (A.6) 断言 ∑_{1 ≤ n ≤ X} g_𝒥(n) f(n) n^{-it} = (X^{i(t-t_1)} / (1 + i(t-t_1))) ∑_{1 ≤ n ≤ X} g_𝒥(n) f(n) n^{-it_1} + O(X / (log X)^{1/10})，其中 O(·) 为绝对常数（第 1.2 节约定）。注：印刷版存在两处笔误，一是假设将 𝒥 误印为 ℐ，二是式 (A.6) 系数将 t_1 - t 误印为 t - t_1（证明第 1025 行实为 X^{i(t_1-t)} / (1 + i(t_1-t))）。本条两处均按印刷版原样保留，并在 ℐ = 𝒥 = ∅、f(n) = 1_{gcd(n,30)=1}、t_1 = 0、t = 1、X = exp(2πk + 3π/4) 处证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2894,
+    "at": "2026-12-13T05:49:36Z",
+    "module": "Audit.A2894",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2894.claim_3": {
+   "id": "A2894.claim_3",
+   "form": "A2894",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Lemma A.8",
+   "original": "Let $\\alpha, \\theta \\in \\mathbb{R}$. Then $e^\\alpha + e^{-\\alpha} - 2 \\cos \\theta \\leq e^{\\sqrt{\\alpha^2 + \\theta^2}}$.",
+   "plain": "对任意实数 α 和 θ，均有 e^α + e^{-α} - 2 cos θ ≤ e^{√(α^2 + θ^2)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2894,
+    "at": "2026-12-13T05:49:36Z",
+    "module": "Audit.A2894",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
