@@ -4507,5 +4507,93 @@
   "at": "2026-12-13T08:51:54Z",
   "issue": 3102,
   "version": "v2"
+ },
+ "1806.08855": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-09T10:39:34Z",
+  "leads": [
+   {
+    "label": "Appendix item B numerical consistency",
+    "severity": "轻微"
+   }
+  ]
+ },
+ "1507.07855": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "gengmj",
+   "qyssz"
+  ],
+  "user": "gengmj",
+  "at": "2026-12-10T05:19:26Z",
+  "leads": [
+   {
+    "label": "Theorem th:restriction (lines 201-202, iff as printed)",
+    "severity": "轻微"
+   },
+   {
+    "label": "Proposition prop:adjoint as printed, eta=0 case (lines 243-245)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1012.5329": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T04:59:44Z",
+  "leads": [
+   {
+    "label": "Example Gversusg-v: reg 3 in char 2, reg 2 in char 3 (ring as printed)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1603.07007": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "zhangsan706"
+  ],
+  "user": "gengmj",
+  "at": "2026-12-10T07:12:07Z",
+  "leads": [
+   {
+    "label": "Section 1 (delta, delta' in same coset)",
+    "severity": "轻微"
+   },
+   {
+    "label": "Section 6 Secret sharing inequality (eqn-sss)",
+    "severity": "轻微"
+   },
+   {
+    "label": "Table 5 & Table 12 (parameter typos and m=3 entries)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1406.6738": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "qyssz"
+  ],
+  "user": "qyssz",
+  "at": "2026-12-10T12:29:00Z",
+  "leads": [
+   {
+    "label": "Line349 attribution: trees, reflection trees, even cycles and universal-point bipartite graphs are all tree-arrangeable",
+    "severity": "轻微"
+   }
+  ]
  }
 }
