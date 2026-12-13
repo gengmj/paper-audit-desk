@@ -34138,6 +34138,43 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3008": {
+   "id": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "issue": 3008,
+   "at": "2026-12-13T07:29:16Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 2.9 of reference [16] (line 393)",
+     "why": "经上下文核实为外部文献 [STDPiLi] 的编号引理(PDF 第8页作 [16, Lemma 2.9]), 非本文自有编号结论, 不计入4条清点(见 screening.md); 其内容(零点求和首和≤0.023105)仅在第4节误差项中被引用, 本文未证明。"
+    },
+    {
+     "label": "Lemma 3.6 of reference [5] Kadiri (line 426)",
+     "why": "经上下文核实为 Kadiri 文献的编号引理(PDF 第9页 Lemma 3.6 of [5]), 非本文自有编号结论, 不计入清点; 本文仅引用其 U0(t) 上界式(427-431行)。"
+    },
+    {
+     "label": "Kadiri computation chain, Sections 2-4 (equations at lines 253-259, 295, 332-459)",
+     "why": "无编号的中间公式链, 依赖 Kadiri 原文式(52)-(64)、外部 Lemma 3.6 与 Lehman 结果, 以及整套参数 (T0,t0,σ0,w0,κ,δ) 的定义; Mathlib 无把 Kadiri 主不等式转成零点自由区域的定理。整体数值结论已由 Theorem 1 (claim_1) 以 open 覆盖, 逐式编码需先形式化整套参数体系, 超出 Mathlib 现有设施。"
+    },
+    {
+     "label": "Potential-improvement fit R0 ≈ 5.4912 + 2.0185/log T0 (lines 694-698)",
+     "why": "原文措辞为 well-approximated, 是对约150个 T0 数值计算结果的经验拟合曲线, 没有精确量词或不等号陈述可供忠实编码; 且非编号结论。"
+    },
+    {
+     "label": "Abstract region with σ ≥ 1 - 1/(5.573412 log|t|) (line 37)",
+     "why": "摘要的 ≥ 号不是编号结论, 且与 Theorem 1 编号陈述的严格 > 不一致; 编号版已按严格大于照印为 claim_1, 摘要边界版无单独的本文证明可对照。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -158985,6 +159022,318 @@
      "effort": "high",
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3008.claim_1": {
+   "id": "A3008.claim_1",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "There are no zeros of $\\zeta(\\sigma+it)$ for $|t|\\geq 2$ and \\[ \\sigma > 1 - \\frac{1}{5.573412 \\log |t|}. \\]",
+   "plain": "逐字对照编号陈述(149-154行): ζ 为 Riemann zeta 函数(Mathlib riemannZeta), σ+it 编码为 (σ:ℂ)+(t:ℂ)·I; 量词为任意实数 σ,t, 前提 |t|≥2 与 σ>1-1/(5.573412·log|t|), 严格大于号照印, 结论该点 ζ≠0。log 为自然对数。注意摘要(37行)写作 σ≥, 与编号定理的严格 > 不一致, 本条按编号陈述照印。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: 证明走 Kadiri 方法(第2节主不等式253-259行)加改进(295-306行: 参数 T0=3.06·10^10 取自已验 RH 高度引文[PlattPi]、t0=10^5、θ=1.85573、r=5、R=5.7, 迭代至 R0=5.573412)与第4节误差项 C(η)=C1+C2+C3+C4 的展开(332-459行, 用外部 Lemma 3.6、Lehman 结果与零点求和 Σ 界), 并依赖 F16 多项式非负性仅由模拟退火构造方法声称(281-284行)。Mathlib 有 riemannZeta 但没有 Kadiri 式显式零点自由区域定理及该误差项体系。已试方向: 检索 Mathlib 仅有 Re>1 的 Euler 乘积非零与一般 PNT, 未找到 5.573412 常数的经典型区域结果。反例方向: 数值上区域成立, 未找到反例。"
+  },
+  "A3008.claim_2": {
+   "id": "A3008.claim_2",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "Let $P_n$ denote the set of even trigonometric polynomials $f_n(\\varphi)=\\sum_{k=0}^n a_k\\cos(k\\varphi)$ of degree $n$ having each $a_k\\geq0$ and $a_1>a_0$, and let \\[ V = \\lim_{n\\to\\infty} \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}. \\] Then $34.468305 < V < 34.4889920009$.",
+   "plain": "as_printed 读法: 严格按 Theorem 2(166-172行, PDF 第3页)内部对 P_n 的重定义: 只要求 ak≥0 与 a1>a0, 不含全局定义(78行, PDF 第2页)中的 f_n(φ)≥0 条件; 此处疑似漏印条件(笔误)。V 的 lim 在 Lean 中从次数 1 起重索引 (k+1), 不改变极限; Vn 是该集合 ratio 的 sInf。已 refute: 每个 n≥1 取 a=(0,1,0,...) 得 ratio=1 (claim_8), 故任一如此极限 V≤1, 与下界 34.468305 矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_3": {
+   "id": "A3008.claim_3",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Corollary 1",
+   "original": "Let $\\epsilon_{0}(x) = \\sqrt{\\frac{8}{17 \\pi}} X^{1/2}e^{-X}, \\quad X = \\sqrt{(\\log x)/R}, \\quad R = 6.315.$ Then $|\\theta(x) - x| \\leq x \\epsilon_{0}(x), \\quad x \\geq 149$, $|\\psi(x) - x| \\leq x \\epsilon_{0}(x), \\quad x \\geq 23$.",
+   "plain": "θ、ψ 按746行定义 θ(x)=∑_{p≤x} log p、ψ(x)=∑_{n≤x} Λ(n), 与 Mathlib Chebyshev.theta/psi(对 ⌊x⌋₊ 求和)逐字一致; ε0 按705-708行, R=6.315, X=√((log x)/R), x≥23 时 X^{1/2}=√X 已写为 sqrt 嵌套; 两条不等式分别在 x≥149、x≥23, ≤ 照印。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: 证明在718-723行, 由 Theorem 1 化为 σ≥1-1/(6.315·log|t/17|) (t≥24) 的区域(720-722行)再套 [Trudgianprime] 第2页的论证, 本文未展开其数值计算; Mathlib 无此 ε0 形状的显式 PNT 误差项。已试方向: Mathlib Chebyshev 文件只有 θ、ψ 的一般界, 无 149/23 起点与该常数; 反例方向: x=149、x=23 处数值差均小于右端, 未见反例。"
+  },
+  "A3008.claim_4": {
+   "id": "A3008.claim_4",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Corollary 2",
+   "original": "If $x\\geq 229$ then $|\\pi(x) - \\li(x)| \\leq 0.2593 \\frac{x}{(\\log x)^{3/4}} \\exp\\left(-\\sqrt{\\frac{\\log x}{6.315}}\\right)$.",
+   "plain": "π(x) 为不超过 x 的素数个数, Lean 写为 Nat.primeCounting ⌊x⌋₊ (x≥229 时与实变量定义一致); li(x)=∫_2^x dt/log t 写为 liFun 的区间积分; (log x)^{3/4} 为实数幂 rpow, x≥229 时 log x>0 无默认值陷阱; 常数 0.2593 与 6.315 照印。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: 证明在733-735行自述几乎同 [Trudgianprime], 依赖外部计算结果 θ(t)<t (t<1.39·10^17, [PlattTrudgianTheta]) 及 α=1.70、x0=1.5·10^8 的数值选取, 本文未给出可机械核验的完整计算; Mathlib 有 primeCounting 与 θ 界但无 li 的此显式不等式。已试方向: Mathlib 的 θ 上界不足以推出 0.2593 常数与 (log x)^(-3/4)·exp(-√(log x/6.315)) 的形状; 反例方向: 无。"
+  },
+  "A3008.claim_5": {
+   "id": "A3008.claim_5",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Theorem 2 (intended)",
+   "original": "Let $P_n$ denote the set of even trigonometric polynomials $f_n(\\varphi) = \\sum_{k=0}^n a_k \\cos(k\\varphi)$ having nonnegative real coefficients with $a_1>a_0$ and satisfying $f_n(\\varphi)\\geq0$ for all real $\\varphi$ (line 78). Define $V_n = \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$ and $V = \\lim_{n\\to\\infty} V_n$. Theorem 2: Then $34.468305 < V < 34.4889920009$.",
+   "plain": "intended 读法: P_n 采用78行全局定义(ak≥0、a1>a0 且 f_n(φ)≥0 对所有 φ), V 的 lim 从次数 2 起重索引 (k+2), 数值界对照 Theorem 2。本条为作者本意版本, claim_2 为照印版本(见其 plain 关于漏印 f≥0 的说明)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: 下界 34.468305 在159-162行是引文的 Arestov-Kondrat'ev 1990 结果(1.3式), 本文未证; 上界在568-569行称由 F40 给出 V40<34.488992000856 从而建立 Theorem 2, 但 F40 系数只以约15位小数印在577-613行的图1-2中, 且只绘制 [π/2,π] 的图(572行), 文中没有 F40(φ)≥0 在全部 φ 上的严格误差核验, Mathlib 也无 Landau Vn 理论。已试方向: claim_11 给出显式见证 (3/2,2,1) 的一步上界, 但只得到约83的弱界, 远未达 34.4889920009; 反例方向: 无, 数值上界与 AK90 的 34.5035864 相容。"
+  },
+  "A3008.claim_6": {
+   "id": "A3008.claim_6",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Proof step: f_n(0) - a_0 as a sum",
+   "original": "$f_n(\\varphi)=\\sum_{k=0}^n a_k\\cos(k\\varphi)$, $A=A(f_n):=f_n(0)-a_0$, $V_n = \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$.",
+   "plain": "一般恒等式: 对任意次数 n 与任意系数序列 a, φ=0 时 cos(k·0)=1, 故 f_n(0)-a_0 = ∑_{k=1}^n a_k, 写为 ∑_{k∈range n} a(k+1)。已 prove, 这是 ratio 分子化简的定义性一步。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_7": {
+   "id": "A3008.claim_7",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Proof step: denominator positive and ratio nonnegative",
+   "original": "$P_n$: each $a_k\\geq0$ and $a_1>a_0$; ratio $\\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$.",
+   "plain": "对任意 n≥1 与满足印刷版 P_n 条件的 a: a_0≥0 且 a_1>a_0, 由 sqrt 严格单调得 (√a_1-√a_0)^2>0; 分子为非负系数和(claim_6)故 ratio≥0。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_8": {
+   "id": "A3008.claim_8",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Proof step: printed-class V_n ≤ 1",
+   "original": "$V = \\lim_{n\\to\\infty} \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$ with $P_n$ as redefined in Theorem 2.",
+   "plain": "照印版 P_n 下的一般步骤: 对每个 n≥1, 系数序列 (0,1,0,...) 属于该 P_n 且 ratio 恰为1, 而所有 ratio≥0(claim_7), 故 Vn≤1。已 prove; 它是 claim_2 反驳的关键一步(极限≤1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_9": {
+   "id": "A3008.claim_9",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Introduction example (page 2)",
+   "original": "de la Vall\\'ee Poussin used the polynomial $(1+\\cos\\varphi)^2=\\frac{3}{2}+2\\cos\\varphi+\\cos2\\varphi$.",
+   "plain": "as_printed 照印: 对所有实数 φ 断言 (1+cos φ)^2 = 3/2+2cos φ+cos(2φ)。此处疑似笔误: cos(2φ) 的系数应为 1/2(claim_10)。已 refute: 取 φ=0, 左边为4, 右边为9/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_10": {
+   "id": "A3008.claim_10",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Introduction example (intended)",
+   "original": "de la Vall\\'ee Poussin used the polynomial $(1+\\cos\\varphi)^2=\\frac{3}{2}+2\\cos\\varphi+\\cos2\\varphi$.",
+   "plain": "intended 读法: 将 cos(2φ) 系数订正为 1/2, 即 (1+cos φ)^2 = 3/2+2cos φ+(1/2)cos(2φ), 对所有 φ 成立。已 prove(用 cos(2φ)=2cos²φ-1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_11": {
+   "id": "A3008.claim_11",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Proof step: intended-class upper bound from (3/2, 2, 1)",
+   "original": "$(1+\\cos\\varphi)^2=\\frac{3}{2}+2\\cos\\varphi+\\cos2\\varphi$; $P_n$ global definition (line 78); $V_n = \\inf_{f_n\\in P_n} \\frac{f_n(0)-a_0}{(\\sqrt{a_1}-\\sqrt{a_0})^2}$.",
+   "plain": "系数序列 (3/2,2,1,0,...) 给出的多项式为 3/2+2cos φ+cos(2φ)=2(cos φ+1/2)^2≥0(注意这是系数本身, 非 (1+cos φ)^2, 见 claim_9/10), 故对每个 n≥2 它属于 intended 版 P_n, 其 ratio 为 3/(√2-√(3/2))^2, 从而 Vn≤该值。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_12": {
+   "id": "A3008.claim_12",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Proof step: ε_0(x) > 0 for x > 1",
+   "original": "$\\epsilon_{0}(x) = \\sqrt{\\frac{8}{17 \\pi}} X^{1/2}e^{-X}, \\quad X = \\sqrt{(\\log x)/R}, \\quad R = 6.315.$",
+   "plain": "对任意 x>1: log x>0, 故 X>0、√X>0、√(8/(17π))>0、exp(-X)>0, 三因子乘积 ε0(x)>0。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3008.claim_13": {
+   "id": "A3008.claim_13",
+   "form": "A3008",
+   "paper": "1410.3926",
+   "user": "ff66ccff",
+   "label": "Proof step: Corollary 2 right-hand side positive",
+   "original": "$0.2593 \\frac{x}{(\\log x)^{3/4}} \\exp\\left(-\\sqrt{\\frac{\\log x}{6.315}}\\right)$ for $x\\geq 229$.",
+   "plain": "对任意 x≥229: x>0 且 log x>0, 故 (log x)^{3/4} (rpow) 为正、exp 为正, 整个右端>0。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3008,
+    "at": "2026-12-13T07:29:16Z",
+    "module": "Audit.A3008",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
