@@ -23328,6 +23328,267 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A2573.claim_3"
+  },
+  "A2765": {
+   "id": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "issue": 2765,
+   "at": "2026-12-13T03:25:18Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 2.3",
+     "why": "Bollobas-Erdos (1973) 定量界 $c_1 \\log n \\le g(n,r,c) \\le c_2 \\log n$：原文未量词绑定参数 $r, c, n$ 及 $n$ 充分大范围，且证明不在本综述中（需随机图概率下界与定量正则/计数工具，Mathlib 尚无此组合概率理论）。"
+    },
+    {
+     "label": "Theorem 2.4",
+     "why": "来自 [Nik08] 的团数推完全多部子图定量定理：本综述未提供证明，需多步迭代双计数与实指数不等式（依赖未证引理 Lemma 4.2），Mathlib 尚无相关极值图论库支持。"
+    },
+    {
+     "label": "Theorem 2.5",
+     "why": "印刷版前提写为 $e(G) \\ge (1-1/r+c)n^2$（漏除 2），对 $r \\ge 2, c > 0$ 该前提超越完全图边数 $\\binom{n}{2} < n^2/2$，致使前提不可满足（违反 satisfiable 检查）；补回 $/2$ 的本意版来自 [Nik08]，本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.6",
+     "why": "涉及增长序列 $F_n$ 与渐近记号 $v(F_n)=o(\\log n)$、$o(n^2)$ 的渐近极值定理，本综述未给证明且依赖定量 Erdos-Stone-Bollobas 定理 Theorem 2.3，Mathlib 尚无相应极值函数渐近理论。"
+    },
+    {
+     "label": "Theorem 2.7",
+     "why": "印刷版条件 $n \\ge \\exp(c^{r^2})$（应为 $c^{-r^2}$）允许 $s = \\lfloor c^{r^2} \\log n \\rfloor = 0$，落在原文第 359 行定义的正整数膨胀图 $H(k_1,\\dots,k_r)$ 定义域之外；且来自 [Nik08a] 的子图膨胀定理在本综述中无证明。"
+    },
+    {
+     "label": "Theorem 2.8",
+     "why": "与 Theorem 2.7 相同，印刷版条件 $n \\ge \\exp(c^{r^2})$ 使 $s = \\lfloor c^{r^2}\\log n\\rfloor = 0$ 越出正整数膨胀类型定义域，且来自 [Nik08a] 的导出子图膨胀定理在本综述中未提供证明。"
+    },
+    {
+     "label": "Theorem 2.9",
+     "why": "涉及 $r$-一致超图及其完全 $r$-部子超图 $K_r(s_1,\\dots,s_{r-1},t)$（来自 [Nik09a]），Mathlib 缺乏 $r$-一致超图极值理论且本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.10",
+     "why": "涉及 $r$-部 $r$-一致超图边集 $E \\subset U_1 \\times \\dots \\times U_r$ 的定量稠密定理（来自 [Nik09a]），Mathlib 缺乏高维超图双计数工具且本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.11",
+     "why": "涉及 $r$-部 $r$-一致超图中完全 $r$-部子超图个数的 Kovari-Sos-Turan 高维计数推广（来自 [Nik09a]），Mathlib 缺乏超图计数框架且本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.12",
+     "why": "Erdos (1963) 关于 $K_2^+(\\lfloor c\\log n\\rfloor, \\lceil n^{1-\\varepsilon}\\rceil)$ 的饱和定理，本综述未给证明，需外部组合饱和与随机/双计数引理（Mathlib 无相关库）。"
+    },
+    {
+     "label": "Theorem 2.13",
+     "why": "Erdos-Simonovits (1973) 关于 $K_r^+(q)$ 的大 $n$ 饱和定理，本综述未给证明，依赖外部极值图饱和理论，Mathlib 尚无相应证明支撑。"
+    },
+    {
+     "label": "Theorem 2.14",
+     "why": "来自 [Nik10] 的显式参数饱和定理（$K_r^+(\\lfloor c\\log n\\rfloor; \\lceil n^{1-\\sqrt{c}}\\rceil)$），本综述无证明，需多篇外部文献的组合与稳定性前置结果。"
+    },
+    {
+     "label": "Theorem 2.15",
+     "why": "Bollobas-Nikiforov [BoNi04] 关于 $r$-joint 大小 $js_{r+1}(G) > n^{r-1}/r^{r+5}$ 的显式界，Mathlib 无 $r$-joint 理论且本综述未提供证明。"
+    },
+    {
+     "label": "Theorem 2.16",
+     "why": "Bollobas-Nikiforov [BoNi10] 由 $k_s(G) \\ge k_s(T_r(n))$ 推大 $(r+1)$-joint 的定理，Mathlib 缺乏团数极值与 $r$-joint 理论且本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.17",
+     "why": "Edwards / Khadzhiivanov-Nikiforov 关于 $e(G) > \\lfloor n^2/4\\rfloor$ 蕴含书大小 $> n/6$ 的定理，本综述未给证明，需 [BoNi05] 的专门书结构极值论证。"
+    },
+    {
+     "label": "Theorem 2.19",
+     "why": "来自 [Nik09c] 的定量稳定性定理；本综述第 5 节仅给出依赖未证定理 Theorem 2.4 与 Theorem 2.22 的证明梗概（且第 5 节草图在常数上与 Theorem 2.22 存在出入），完整证明不在本综述中。"
+    },
+    {
+     "label": "Theorem 2.20",
+     "why": "来自 [NiRo05] 的 $K_{r+1}$-free 强稳定性定理，本综述未提供证明，需外部极值稳定性引理（Mathlib 尚无图稳定性库）。"
+    },
+    {
+     "label": "Theorem 2.21",
+     "why": "来自 [Nik10] 的 $K_r^+$ 强稳定性定理，本综述未提供证明，依赖外部饱和与强稳定性结果。"
+    },
+    {
+     "label": "Theorem 2.22",
+     "why": "来自 [BoNi04] 的 $r$-joint 强稳定性定理（另印刷版首行有变量笔误 let c and n 误代 ε），Mathlib 无 $r$-joint 稳定性理论且本综述未给证明。"
+    },
+    {
+     "label": "Theorem 2.23",
+     "why": "来自 [BoNi05] 的书大小强稳定性定理，本综述未提供证明，依赖外部书结构稳定性理论。"
+    },
+    {
+     "label": "Theorem 2.24",
+     "why": "Jin (1993) 关于无三角形图同态至 Andrasfai 图 $A_k$（$1 \\le k \\le 9$）的定理，Mathlib 无 Andrasfai 图与圈幂补图同态结构理论且本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.25",
+     "why": "Jin / Chen-Jin-Koh 关于 $\\delta(G) > n/3$ 无三角形图的分类定理（第二句中 $k$ 未量词绑定），需 Grotzsch 图 $M_3$ 与 Andrasfai 同态结构分类且本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.26",
+     "why": "Brandt-Thomasse (2010) 深度定理（$\\delta > n/3$ 无三角形图满足 $\\chi \\le 4$），本综述无证明，原证明为长篇独立论文且 Mathlib 无相关极值着色结构库。"
+    },
+    {
+     "label": "Theorem 2.27",
+     "why": "来自 [Nik10c] 的 $K_{r+1}$-free 图色数上界 $\\chi(G) \\le r+2$，其证明完全依赖未证深度定理 Theorem 2.26 与 Lemma 4.5，本综述未给完整证明。"
+    },
+    {
+     "label": "Theorem 2.28",
+     "why": "来自 [Nik10c] 的 Jin 定理高维推广：依赖未证 Theorem 2.24，且存在记号冲突（写为 $A_k + K_{r-2}$，第 6 节词汇表将 $+$ 定义为不交并而上下文及推论 $\\chi \\le r+1$ 本意为连接 $\\vee$）。"
+    },
+    {
+     "label": "Theorem 2.29",
+     "why": "来自 [Nik10c] 的 Chen-Jin-Koh 定理高维推广：依赖未证 Theorem 2.25，第二句 $k$ 未绑定，且 $M_3 + K_{r-2}$ 与 $A_k + K_{r-2}$ 同存在不交并 $+$ 与连接 $\\vee$ 的记号冲突。"
+    },
+    {
+     "label": "Theorem 2.30",
+     "why": "Bollobas-Nikiforov [BoNi09b] 关于禁 $K_{r+1}(\\lfloor\\delta\\log n\\rfloor;\\lceil n^{1-\\sqrt{\\delta}}\\rceil)$ 标号图计数的渐近界，Mathlib 无此类禁子图计数与容器/膨胀计数库且本综述无证明。"
+    },
+    {
+     "label": "Theorem 2.31",
+     "why": "Bollobas-Nikiforov [BoNi09b] 关于禁导出膨胀类型图计数的定理，依赖图性质着色数 $\\chi_c$（且原文第 1049 行定义 $s \\in [r]$ 漏 $s=0$、第 1086 行误写 $\\chi_c(\\mathcal{P}_n^*(H))$ 依赖 $n$），Mathlib 无图性质着色数理论且本综述无证明。"
+    },
+    {
+     "label": "Theorem 3.1",
+     "why": "Nikiforov [Nik02, Nik09d] 谱图兰不等式 $\\mu^2(G) \\le 2(1-1/\\omega)e(G)$ 及等号刻画，本综述未给证明，需 Motzkin-Straus 定理与不可约非负矩阵 Perron-Frobenius 等号分析（Mathlib 尚无相关谱极值定理）。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "Nikiforov [Nik06] 漫步计数谱界 $\\mu^r(G) \\le (1-1/\\omega)w_r(G)$ 及等号分类，本综述无证明，需 Theorem 3.1 与 Perron-Frobenius 向量高次幂分析。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "Nikiforov [Nik07] 精确谱图兰定理 $\\mu(G) \\le \\mu(T_r(n))$ 及等号刻画，本综述无证明，依赖 Theorem 3.27 与 $T_r(n)$ 的谱唯一性刻画。"
+    },
+    {
+     "label": "Theorem 3.5",
+     "why": "Nikiforov [Nik09f] 谱 Erdos-Stone-Bollobas 定理，本综述无证明，依赖未证的谱团计数 Theorem 3.28 与 Theorem 2.4。"
+    },
+    {
+     "label": "Theorem 3.6",
+     "why": "Nikiforov [Nik09f] 禁非二部图序列 $F_n$（$v(F_n)=o(\\log n)$）的最大谱半径渐近公式，依赖未证 Theorem 3.5 且本综述无证明。"
+    },
+    {
+     "label": "Theorem 3.7",
+     "why": "Nikiforov [Nik09b] 关于 $K_r^+$ 的谱饱和定理，本综述未给证明，需外部谱稳定性与谱团计数工具。"
+    },
+    {
+     "label": "Theorem 3.8",
+     "why": "Nikiforov [Nik09b] 关于大 $(r+1)$-joint 的谱饱和定理，Mathlib 无谱 joint 极值理论且本综述无证明。"
+    },
+    {
+     "label": "Theorem 3.9",
+     "why": "Nikiforov [Nik09g] 谱奇圈定理（大 $n$ 且 $\\mu > \\sqrt{\\lfloor n^2/4\\rfloor}$ 含所有长 $t \\le n/320$ 之圈；另原文隐含 $t \\ge 3$），本综述无证明且需外部谱圈长理论。"
+    },
+    {
+     "label": "Theorem 3.10",
+     "why": "Nikiforov [Nik09b] 谱一般稳定性定理：条件 (a) 印刷版存在语法缺失 $\\lfloor c\\log\\rfloor$（漏掉自变量 $n$），且第 5 节草图依赖未证的 Theorem 2.4、Theorem 3.12 及矩阵 Weyl 谱扰动不等式。"
+    },
+    {
+     "label": "Theorem 3.11",
+     "why": "Bollobas-Nikiforov [BoNi07] 谱 $K_{r+1}$-free 稳定性定理：印刷版结论中出现未定义符号 $\\alpha$（$(1-3\\alpha^{1/3})n$，疑为 $\\varepsilon$ 笔误），且 $\\varepsilon=0$ 时与严格不等式 $\\delta(H) > (1-1/r)n$ 矛盾，无法无歧义按原文形式化，且本综述无证明。"
+    },
+    {
+     "label": "Theorem 3.12",
+     "why": "Nikiforov [Nik09b] 大 joint 谱稳定性定理，本综述未提供证明，需外部谱 joint 稳定性工具（Mathlib 无此库）。"
+    },
+    {
+     "label": "Theorem 3.13",
+     "why": "Nikiforov [Nik10b] 谱 Zarankiewicz 定理（特别对 $t \\ge 3$ 的非整数幂上界 $(s-t+1)^{1/t}n^{1-1/t}+(t-1)n^{1-2/t}+t-2$），本综述无证明，一般情形 $t \\ge 3$ 需对 $(t-1)$-团计数应用 Holder 不等式与 Perron 特征向量展开。"
+    },
+    {
+     "label": "Theorem 3.14",
+     "why": "Nikiforov [Nik09e] 边数版谱 $C_4$ 定理（$m \\ge 9, \\mu > \\sqrt{m} \\implies C_4 \\subset G$），本综述无证明且原文亦指出其证明远较复杂。"
+    },
+    {
+     "label": "Theorem 3.15",
+     "why": "Nikiforov [Nik10a] 谱偶圈定理（含所有 $C_{2l+2}, l=1,\\dots,k$），本综述无证明，依赖未证 Lemma 4.4、Perron 特征向量极值引理及谱归纳。"
+    },
+    {
+     "label": "Theorem 3.16",
+     "why": "Nikiforov [Nik10a] 谱相邻奇偶圈 $\\{C_{2k+1}, C_{2k+2}\\}$ 定理，本综述无证明，需外部谱路径/圈极值归纳。"
+    },
+    {
+     "label": "Theorem 3.17",
+     "why": "Nikiforov [Nik10a] $n \\ge 2^{4k}$ 时的谱禁路 $P_{2k+2}, P_{2k+3}$ 精确极值定理（极图 $S_{n,k}, S_{n,k}^+$），本综述无证明且依赖外部深度路径结构理论。"
+    },
+    {
+     "label": "Theorem 3.19",
+     "why": "Fiedler-Nikiforov [FiNi10] 谱半径哈密顿定理（$\\mu(G) \\ge n-2$），本综述无证明，依赖 Bondy-Chvatal 闭包与大阶 Ore 分类（且原文未排除 $n=1$ 时 $K_0+e$ 无定义的边界情形）。"
+    },
+    {
+     "label": "Theorem 3.20",
+     "why": "Fiedler-Nikiforov [FiNi10] 补图谱半径哈密顿定理（$\\mu(\\overline{G}) \\le \\sqrt{n-1}$ 与 $\\sqrt{n-2}$），本综述无证明，需度序列哈密顿闭包理论（且 $n=1$ 时 $\\sqrt{n-2}$ 无定义）。"
+    },
+    {
+     "label": "Theorem 3.23",
+     "why": "Nikiforov [Nik09d] 借补图最小特征值 $\\tau = |\\mu_n(\\overline{G})|$ 给出独立数下界，本综述无证明，依赖 Theorem 3.22 的迭代抽取（且完全图 $G=K_n$ 时 $\\tau=0$ 出现除零无定义情形）。"
+    },
+    {
+     "label": "Theorem 3.24",
+     "why": "Nikiforov [Nik07b] 团数与最小特征值下界 $\\omega \\ge 1 + dn/((n-d)(d-\\mu_n))$ 及等号刻画，本综述无证明，需正交投影与特征向量等号结构分析（且空图 $m=0$ 时分母 $d-\\mu_n=0$ 导致除零）。"
+    },
+    {
+     "label": "Theorem 3.25",
+     "why": "Nikiforov [Nik07] 拉普拉斯特征值 $\\lambda_n, \\lambda_2$ 与团数/独立数的两条不等式及等号刻画，本综述无证明（且空图时 $\\lambda_n=0$、完全图时 $n-\\lambda_2=0$ 均造成除零无定义）。"
+    },
+    {
+     "label": "Theorem 3.26",
+     "why": "Bollobas-Nikiforov [BoNi07] 谱半径幂与各阶团数线性组合不等式，本综述无证明，需对非负 Perron 特征向量构造团权多项式归纳。"
+    },
+    {
+     "label": "Theorem 3.27",
+     "why": "Nikiforov [Nik02] 团数次幂谱不等式 $\\mu^\\omega \\le \\sum_{s=2}^\\omega (s-1)k_s \\mu^{\\omega-s}$，为未证 Theorem 3.26 在 $r=\\omega-1$ 处的直接推论，本综述未给证明。"
+    },
+    {
+     "label": "Theorem 3.28",
+     "why": "Bollobas-Nikiforov [BoNi07] 由谱半径给出 $(r+1)$-团数下界的定理，本综述无证明，依赖未证 Theorem 3.26 与实函数凸性分析。"
+    },
+    {
+     "label": "Theorem 3.29",
+     "why": "Nikiforov [Nik07b] 最小特征值与三角形数不等式及等号刻画，本综述无证明，需矩阵迹/三阶矩与正则完全多部图谱刻画（且空图 $m=0$ 时分母为零）。"
+    },
+    {
+     "label": "Theorem 3.30",
+     "why": "Nikiforov [Nik07b] 最大拉普拉斯特征值与三角形数、度平方和的两条不等式及等号刻画，本综述无证明（且第二条在空图 $m=0$ 时分母为零）。"
+    },
+    {
+     "label": "Theorem 3.31",
+     "why": "Nikiforov [Nik07a] 色数与 $\\mu_1, \\lambda_n$ 不等式及等号刻画：空图时分母 $\\lambda_n(G)-\\mu_1(G)=0$ 造成除零陷阱，且等号充要条件在非连通图（如 $K_3+K_2$）处未加连通性假设；本综述未给矩阵不等式原证明。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "Nikiforov [Nik08] 二部图 $K_2(s,t)$ 存在性引理，本综述未提供证明，需精细组合二项系数凸性与实指数估算（Mathlib 尚无此定量 Zarankiewicz 工具）。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "Nikiforov [Nik09f] 对顶点二划分 $(U,W)$ 的 Erdos-Gallai 长路加强引理，本综述未提供证明，需最长路 Posa 旋转/端点邻域结构分析（Mathlib 尚无 Erdos-Gallai 路径极值库）。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "Nikiforov [Nik10c] 极大 $K_{r+1}$-free 图高最小度约化引理，本综述未提供证明，需极大团无子图结构的长篇组合分类论证。"
+    },
+    {
+     "label": "Lemma 4.6",
+     "why": "Nikiforov [Nik09g] 单位特征向量最小分量上界引理：原文未排除空图（$m=0$ 时 $\\mu=\\delta=0$ 致使分母 $\\mu^2+\\delta n-\\delta^2=0$ 产生除零陷阱），直接按原文写会落入 Lean 除零默认值问题，故跳过。"
+    },
+    {
+     "label": "Lemma 4.7",
+     "why": "Nikiforov [Nik10a] 删最小分量顶点后的谱半径下界 $\\mu(G-u) \\ge \\mu(G)\\frac{1-2x_u^2}{1-x_u^2}$：原文未要求 $n \\ge 2$ 及非负特征向量，当 $n=1$ 或空图取单位特征向量 $(-1,0,\\dots,0)$ 时 $1-x_u^2=0$ 出现除零陷阱，故跳过。"
+    },
+    {
+     "label": "Theorem 4.8",
+     "why": "Nikiforov [Nik09g] 五参数谱删点导出子图定理，本综述未提供证明，依赖 Lemma 4.6、Lemma 4.7 及多步迭代删点谱半径分析。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -100911,6 +101172,286 @@
    ],
    "reports": [],
    "result": null
+  },
+  "A2765.claim_1": {
+   "id": "A2765.claim_1",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "If $G$ is a graph of order $n,$ with no complete subgraph of order $r+1,$ then $e\\left( G\\right) \\leq t_{r}\\left( n\\right) $ with equality holding only when $G=T_{r}\\left( n\\right) .$",
+   "plain": "图兰定理（上下文给定 $n \\ge r \\ge 2$）：对任意不含 $K_{r+1}$ 子图的 $n$ 阶简单图 $G$，其边数 $e(G) \\le t_r(n)$，且等号仅当 $G$ 同构于图兰图 $T_r(n)$ 时成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_2": {
+   "id": "A2765.claim_2",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 2.2",
+   "original": "For all $c>0$ and natural $r,p,$ there is an integer $n_{0}\\left( p,r,c\\right) $ such that if $G$ is a graph of order $n>n_{0}\\left( p,r,c\\right) $ and $e\\left( G\\right) \\geq\\left( 1-1/r+c\\right) n^{2}/2,$ then $G$ contains a $K_{r+1}\\left( p\\right) $.",
+   "plain": "Erdos-Stone 定理：对任意实数 $c > 0$ 和正整数 $r, p \\ge 1$，存在 $n_0$，使得任意阶数 $n > n_0$ 且边数 $e(G) \\ge (1 - 1/r + c)n^2/2$ 的简单图 $G$ 都包含完全等部 $(r+1)$-部图 $K_{r+1}(p)$ 作为子图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_3": {
+   "id": "A2765.claim_3",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 2.18",
+   "original": "Let $r\\geq2$ and let $F$ be a fixed $\\left( r+1\\right) $-partite graph. For every $\\delta>0,$ there is an $\\varepsilon>0$ such that if $G$ is a graph of order $n$ with $e\\left( G\\right) >\\left( 1-1/r-\\varepsilon\\right) n^{2}/2,$ then either $G$ contains $F$ or $G$ differs from $T_{r}\\left( n\\right) $ in fewer than $\\delta n^{2}$ edges.",
+   "plain": "按印刷版形式化 Erdos-Simonovits 稳定性定理：对任意 $r \\ge 2$、$(r+1)$-部图 $F$ 和 $\\delta > 0$，存在 $\\varepsilon > 0$，使得对所有阶数为 $n$、边数 $e(G) > (1 - 1/r - \\varepsilon)n^2/2$ 的图 $G$，要么 $G$ 包含 $F$，要么存在与 $T_r(n)$ 同构的图 $H$ 使对称差边数 $|E(G) \\triangle E(H)| < \\delta n^2$。印刷版遗漏了 $n$ 充分大（存在 $n_0$）的条件，导致命题对小 $n$（如 $r=2, F=K_4-e, \\delta=1/10, n=3, G=K_3$）不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_4": {
+   "id": "A2765.claim_4",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 3.4",
+   "original": "If $G\\in G\\left( n\\right) $ and $\\alpha\\left( G\\right) =\\alpha$, then $\\mu\\left( G\\right) \\geq\\left\\lceil n/\\alpha\\right\\rceil -1.$",
+   "plain": "对任意 $n \\ge 1$ 阶简单图 $G$，设其独立数为 $\\alpha = \\alpha(G)$，邻接矩阵谱半径（最大特征值）为 $\\mu(G)$，则 $\\mu(G) \\ge \\lceil n / \\alpha \\rceil - 1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_5": {
+   "id": "A2765.claim_5",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 3.18",
+   "original": "Let $G$ be a graph of order $n$. If $e\\left( G\\right) \\geq\\binom{n-1}{2}$ then $G$ contains a Hamiltonian path unless $G=K_{n-1}+K_{1}.$ If the inequality (\\ref{siz}) is strict, then $G$ contains a Hamiltonian cycle unless $G=K_{n-1}+e.$",
+   "plain": "按印刷版形式化 Ore 边数哈密顿条件（$n \\ge 1$）：若 $e(G) \\ge \\binom{n-1}{2}$，则 $G$ 有哈密顿路或 $G \\cong K_{n-1} + K_1$；若 $e(G) > \\binom{n-1}{2}$，则 $G$ 有哈密顿圈或 $G \\cong K_{n-1} + e$（$K_{n-1}$ 加一条悬挂边）。印刷版遗漏了小阶数例外：第一句在 $n=4, G=K_{1,3}$（星图，$e=3=\\binom{3}{2}$，无哈密顿路且不同构于 $K_3+K_1$）反例证伪；第二句也在 $n=5, G=K_2 \\vee \\overline{K}_3$（$e=7>\\binom{4}{2}$，无哈密顿圈且不同构于 $K_4+e$）处不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_6": {
+   "id": "A2765.claim_6",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 3.21",
+   "original": "Let $G$ be a graph of order $n$ and $q\\left( \\overline{G}\\right) $ be the spectral radius of the $Q$-matrix of its complement. (i) If $q\\left( \\overline{G}\\right) \\leq n,$ then $G$ contains a Hamiltonian path unless $G$ is the union of two disjoint complete graphs or $n$ is even and $G=K_{n/2-1,n/2+1}.$ (ii) If $q\\left( \\overline{G}\\right) \\leq n-1,$ then $G$ contains a Hamiltonian cycle unless $G$ is a union of two complete graphs with a single common vertex or $n$ is odd and $G=K_{\\left\\lfloor n/2\\right\\rfloor ,\\left\\lceil n/2\\right\\rceil }.$",
+   "plain": "按印刷版形式化补图无符号拉普拉斯谱半径 $q(\\overline{G})$ 哈密顿判别定理（$n \\ge 1$）：(i) 若 $q(\\overline{G}) \\le n$，则 $G$ 含哈密顿路，或为两不交完全图之并，或 $n$ 偶且 $G \\cong K_{n/2-1, n/2+1}$；(ii) 若 $q(\\overline{G}) \\le n-1$，则 $G$ 含哈密顿圈，或为恰共一顶点的两完全图之并，或 $n$ 奇且 $G \\cong K_{\\lfloor n/2\\rfloor, \\lceil n/2\\rceil}$。印刷版在 (i) 和 (ii) 中均遗漏了在较小部内添加边构成的整族非哈密顿图（例如对所有奇数 $n=2k+1 \\ge 5$，裂图 $K_k \\vee \\overline{K}_{k+1}$ 的补图为 $\\overline{K}_k + K_{k+1}$，满足 $q(\\overline{G})=2k=n-1$，但不含哈密顿圈、非共一顶点两团之并、亦非二部图 $K_{k,k+1}$；Lean 证明用 $n=5, G=K_2 \\vee \\overline{K}_3$ 证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_7": {
+   "id": "A2765.claim_7",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 3.22",
+   "original": "If $G\\in\\mathcal{G}\\left( n,m\\right) $ and $\\omega\\left( G\\right) =\\omega$, then $\\mu_{n}\\left( G\\right) <-\\frac{2}{\\omega}\\left( \\frac{2m}{n^{2}}\\right) ^{\\omega}n.$",
+   "plain": "按印刷版形式化邻接矩阵最小特征值严格上界：对任意 $n \\ge 1$ 阶 $m$ 边简单图 $G$（团数 $\\omega = \\omega(G)$），$\\mu_n(G) < -\\frac{2}{\\omega}(\\frac{2m}{n^2})^\\omega n$。印刷版未排除无边图（$m = 0$），在 $n=2$ 的空图 $\\overline{K}_2$ 上 $\\omega = 1, m = 0, \\mu_2 = 0$，左右两端均为 $0$，严格不等式 $0 < 0$ 不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_8": {
+   "id": "A2765.claim_8",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $1\\leq s<t<n$, and let $G$ be a graph of order $n,$ with $k_{t}\\left( G\\right) >0$. Then $\\frac{\\left( t+1\\right) k_{t+1}\\left( G\\right) }{tk_{t}\\left( G\\right) }-\\frac{n}{t}\\geq\\frac{\\left( s+1\\right) k_{s+1}\\left( G\\right) }{sk_{s}\\left( G\\right) }-\\frac{n}{s}.$",
+   "plain": "Moon-Moser 团数比值单调不等式：设 $1 \\le s < t < n$ 且 $n$ 阶图 $G$ 满足 $k_t(G) > 0$（即至少含一个 $t$-团），则 $\\frac{(t+1)k_{t+1}(G)}{t k_t(G)} - \\frac{n}{t} \\ge \\frac{(s+1)k_{s+1}(G)}{s k_s(G)} - \\frac{n}{s}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_9": {
+   "id": "A2765.claim_9",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Lemma 4.3",
+   "original": "Let $\\alpha,c,n,m$ be such that $0<\\alpha\\leq1, 1\\leq c\\log n\\leq\\alpha m/2+1,$ and let $G$ be a bipartite graph with parts $A$ and $B$ of size $m$ and $n.$ If $e\\left( G\\right) \\geq\\alpha mn,$ then $G$ contains a $K_{2}\\left( s,t\\right) $ with parts $S\\subset A$ and $T\\subset B$ such that $\\left\\vert S\\right\\vert =\\left\\lfloor c\\log n\\right\\rfloor $ and $\\left\\vert T\\right\\vert =t>n^{1-c\\log\\alpha/2}.$",
+   "plain": "按印刷版形式化二部图完全二部子图存在性引理（$\\log$ 为自然对数）：若 $0 < \\alpha \\le 1$，$1 \\le c \\log n \\le \\alpha m/2 + 1$，二部图 $G$ 两部大小分别为 $m, n$ 且 $e(G) \\ge \\alpha mn$，则存在 $S \\subset A, T \\subset B$ 诱导出完全二部子图且 $|S| = \\lfloor c \\log n \\rfloor$、$|T| > n^{1 - c \\log \\alpha / 2}$。印刷版指数存在符号错误：当 $0 < \\alpha < 1$ 时 $\\log \\alpha < 0$，故 $1 - c \\log \\alpha / 2 > 1$，从而 $n^{1 - c \\log \\alpha / 2} > n = |B|$，导致任何 $T \\subset B$ 都不可能满足 $|T| > n^{1 - c \\log \\alpha / 2}$（取 $\\alpha = 1/2, c = 1, n = 3, m = 2, G = K_{2,3}$ 证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2765.claim_10": {
+   "id": "A2765.claim_10",
+   "form": "A2765",
+   "paper": "1107.1121",
+   "user": "lizaixi01",
+   "label": "Theorem 4.9",
+   "original": "If $G\\in\\mathcal{G}\\left( n,m\\right) ,$ then for every partition $V\\left( G\\right) =V_{1}\\cup V_{2},$ $\\mu_{n}\\left( G\\right) \\leq\\frac{2e\\left( V_{1}\\right) }{\\left\\vert V_{1}\\right\\vert }+\\frac{2e\\left( V_{2}\\right) }{\\left\\vert V_{2}\\right\\vert }-\\frac{2m}{n}.$",
+   "plain": "Bollobas-Nikiforov 最小特征值划分上界：对任意 $n \\ge 1$ 阶 $m$ 边简单图 $G$ 及顶点集 $V(G)$ 的任意非空二划分 $V_1 \\sqcup V_2 = V(G)$，邻接矩阵最小特征值满足 $\\mu_n(G) \\le \\frac{2e(V_1)}{|V_1|} + \\frac{2e(V_2)}{|V_2|} - \\frac{2m}{n}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2765,
+    "at": "2026-12-13T03:25:18Z",
+    "module": "Audit.A2765",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
