@@ -24132,6 +24132,22 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A2573.claim_10"
+  },
+  "A2784": {
+   "id": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "issue": 2784,
+   "at": "2026-12-13T03:53:31Z",
+   "version": "v3",
+   "skipped": [],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -102314,6 +102330,680 @@
    ],
    "reports": [],
    "result": null
+  },
+  "A2784.claim_1": {
+   "id": "A2784.claim_1",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Let $n\\\\in\\\\mathbb{N}$ and $n\\\\geq 3$. Suppose $\\\\bfG=\\\\{G_1,\\\\ldots,G_n\\\\}$ is a collection of not necessarily distinct $n$-vertex graphs with the same vertex set such that $\\\\delta(G_i)\\\\geq n/2$ for each $i\\\\in[n]$. Then there exists a Hamiltonian $\\\\bfG$-transversal.",
+   "plain": "印刷版照写：n≥3，n 个同顶点集简单图、最小度按实数 ≥n/2 读（整数化为 n≤2·deg）。Hamilton 横截按 CycleTrans 加双射读：顶点序列 x 双射到顶点集、颜色映射 σ 双射到 [n]，相邻边落在各自 σ 指派的图里。open 理由见 open 字段。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 Theorem 1 整体证明的两处未形式化：(1) 其证明中的 Claim 1（本包 claim_3，open）的最大路/圈极值论证；(2) 辅助有向图 D 的两处旋转换边构造（引入 y 后得 (P,φ′) 与 (Q,φ′) 的两段），本包 claim_21 至 claim_24 只形式化了其计数与算术步、claim_22 形式化了 d−(y) 阈值步的鸽巢存在性，但旋转后的 Hamiltonian G-横截良构性未写成 Lean 构造。另注末段印刷 (E(P)∖{xkxk+1}) 按上下文应为 E(Q)（疑笔误）。反例方向：未做小参数图族穷举（界 δ≥n/2 的紧性为熟知 Dirac 界），未见可证伪证据。"
+  },
+  "A2784.claim_2": {
+   "id": "A2784.claim_2",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "Let $n\\\\in\\\\mathbb{N}$ and $n\\\\geq 2$ even. Suppose $\\\\bfG=\\\\{G_1,\\\\ldots,G_{n/2}\\\\}$ is a collection of not necessarily distinct $n$-vertex graphs with the same vertex set such that $\\\\delta(G_i)\\\\geq n/2$ for each $i\\\\in[n/2]$. Then there exists a $\\\\bfG$-transversal that is a perfect matching.",
+   "plain": "参数化读法：n=2ℓ+2（ℓ≥0），图族共 ℓ+1=n/2 个，最小度 ≥n/2 按整数化 n≤2·deg 读。完美匹配横截按 PerfectTrans 读：无不动点的对合配对全部顶点，κ 在每对上常值且轨道互异（故颜色恰用遍 ℓ+1 个）。已附完整证明（组装 claim_4 至 claim_7 与 claim_18/19 的步）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_3": {
+   "id": "A2784.claim_3",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Claim 1 (proof of Theorem 1)",
+   "original": "Claim 1. There exists a partial $\\\\bfG$-transversal that is a cycle of length $n-1$. (Proof context: assume no Hamiltonian G-transversal exists, n∈{3,4} routine so n≥5, (C,φ) maximal among paths and cycles, cycles preferred at equal size.)",
+   "plain": "按证明语境读：n≥5（参数化 ℓ=n−1≥4）、δ(Gi)≥n/2；结论本身只断言存在长度 n−1=ℓ 的圈部分横截。CycleTrans 读：长 ℓ 顶点互异的循环序列 + 单射颜色指派。n=3 时长度 2 的圈在简单图中退化，正文以 n≥5 归约，本条据此带 4≤ℓ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在极值选取的形式化：需在所有部分横截路与圈中取边数最大者（同边数时优先圈），再走两段旋转论证；其中路情形的式 (1) 计数 |I1|+|I2|≥ℓ 与圈情形的先行步「每个 v∉V(C)、i∈[2] 有 NGi(v)⊆V(C)」未形式化（claim_25 只形式化了圈情形最后一步的交集存在性）。反例方向：未做 n=5 小图族穷举验证 Claim 1 本身，未见可证伪证据。"
+  },
+  "A2784.claim_4": {
+   "id": "A2784.claim_4",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Claim 1 (proof of Theorem 2)",
+   "original": "Claim 1. $d^-_{D^\\\\phi_M}(x)\\\\leq\\\\ell-1$ for all matching partial $\\\\bfG$-transversals $(M,\\\\phi)$ of size $\\\\ell$ and $x\\\\in V\\\\setminus V(M)$. (Proof context: n even, δ(Gi)≥n/2, ℓ:=n/2−1, and for a contradiction there is no matching G-transversal.)",
+   "plain": "按证明语境读（原文该节开头已设反证假设「不存在完美匹配横截」、ℓ=n/2−1、δ≥n/2，本条把这三项显式带入假设；Claim 1 证明的第一步「1∉c(xx′)」正是用反证假设）。D^φ_M 按 Arc 定义读：弧 uv 当且仅当 u 被匹配、v 异于 u 的配对点、且边 uv 在 φ(uz) 所在的图里（z 为 u 的配对点）。入度按整数与 ℓ−1 比较读（ℓ=0 时该上界在整数意义下为负，与 δ 及反证假设一同使语境空虚，未用自然数截断掩盖）。匹配按无不动点对合＋轨道单射着色 MatchTrans 编码，size ℓ 按 coveredCard=2ℓ 读。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_5": {
+   "id": "A2784.claim_5",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Claim 2 (proof of Theorem 2)",
+   "original": "Claim 2. $d^-_{D^\\\\phi_M}(x)\\\\leq\\\\ell$ for all matching partial $\\\\bfG$-transversals $(M,\\\\phi)$ of size $\\\\ell$ and $x\\\\in V$. (Same proof context as Claim 1.)",
+   "plain": "语境与 claim_4 同（含反证假设）。已附证明：反设入度≥ℓ+1，先由 claim_4 得 x∈V(M)，再按原文两种换边情形（claim_16/17）分别得与 claim_4 的矛盾；计数步（存在满足两邻域条件的 u）已内联形式化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_6": {
+   "id": "A2784.claim_6",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Claim 3 (proof of Theorem 2)",
+   "original": "Claim 3. For all matching partial $\\\\bfG$-transversals $(M,\\\\phi)$ of size $\\\\ell$, there are at least $n/2$ vertices $x\\\\in V(M)$ with $d^-_{D^\\\\phi_M}(x)\\\\geq\\\\ell-1$. (Same proof context; proof uses d+≥ℓ on V(M), Claims 1 and 2.)",
+   "plain": "语境与 claim_4 同；n/2=ℓ+1。计数按 covered 子集上满足 (ℓ:ℤ)−1≤indeg 的顶点数读。已附证明（组装 claim_10/11 的弧数下界、claim_4/5 的入度界与 claim_12 的抽象计数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_7": {
+   "id": "A2784.claim_7",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Claim 4 (proof of Theorem 2)",
+   "original": "Claim 4. The following hold: (a) $|N^-_{D'}(x)\\\\cap(V\\\\setminus\\\\{x,z,z'\\\\})|\\\\geq\\\\ell-1$; (b) $|N_{G_2}(z')\\\\cap(V\\\\setminus\\\\{x,y,z'\\\\})|\\\\geq n/2$. (Setup: (M,φ) maximum size ℓ, φ misses 1, {z,z′}=V∖V(M), xy∈M with d−_D(x)≥ℓ−1 and 1∈c(yz), φ(xy)=2, (M′,φ′) from deleting xy, adding yz with color 1, D′:=D^φ′_M′.)",
+   "plain": "按其设置段读：xy 为 M 的一条边、未用颜色为 m、φ(xy)=k、z,z′ 为 V(M) 外两点、yz 边在 Gm 中，且 d−_D(x)≥ℓ−1；(M′,φ′) 按删 xy、加 yz（颜色 m）的显式构造 pairOn(pairOff..)+colOn 读。(a)(b) 按 Nat.card 子类型基数读，与印刷版集合基数一致。已附证明：(a) 的 transfer 与 (b) 的两步反证（用 claim_4 界与反证假设）均已形式化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_8": {
+   "id": "A2784.claim_8",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: adding an outside edge (proofs of Claims 1, 2 and 4(b))",
+   "original": "(Used repeatedly: e.g. an edge outside V(M) cannot carry the missed color, since otherwise a matching G-transversal would exist.)",
+   "plain": "在 size ℓ 的匹配横截上用未用颜色 m 加一条两端点都在覆盖集外的边，得到 PerfectTrans。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_9": {
+   "id": "A2784.claim_9",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: replace one edge and add an outside edge (proof of Claim 1; final assembly)",
+   "original": "(Claim 1 proof ends: removing yy′ from M and adding xy and x′y′ yields a matching G-transversal; the final paragraph of Theorem 2 similarly deletes uv and adds ux and vz′.)",
+   "plain": "把匹配边 (y,p y) 换成 (y,x)（同色，弧条件即边在该色图中）并加边 (x′,p y)（未用色 m），得 PerfectTrans。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_10": {
+   "id": "A2784.claim_10",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: outdegree lower bound (proof of Claim 3 of Theorem 2)",
+   "original": "Observe that the number of arcs in D is at least $2\\\\ell^2$, as $d^+_D(x)\\\\geq\\\\ell$ for all $x\\\\in V(M)$.",
+   "plain": "对被覆盖点 u，出弧数为其在 G_{κu} 中邻居数减去配对点（δ 给出度至少 ℓ+1）。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_11": {
+   "id": "A2784.claim_11",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: arc count lower bound (proof of Claim 3 of Theorem 2)",
+   "original": "Observe that the number of arcs in D is at least $2\\\\ell^2$, as $d^+_D(x)\\\\geq\\\\ell$ for all $x\\\\in V(M)$.",
+   "plain": "弧总数=出度总和（claim_10 对 2ℓ 个被覆盖点求和）。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_12": {
+   "id": "A2784.claim_12",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: counting behind Claim 3 of Theorem 2",
+   "original": "Assuming that there are at most $n/2-1=\\\\ell$ vertices $x\\\\in V(M)$ with $d^-_D(x)\\\\geq\\\\ell-1$, implies in view of Claims 1 and 2 that $|A(D)|\\\\leq\\\\ell^2+\\\\ell(\\\\ell-2)+2(\\\\ell-1)<2\\\\ell^2$, which is a contradiction.",
+   "plain": "抽象计数版：以整数 ℓ−1、ℓ−2 书写各档界（避免自然数截断），在 |V|=2ℓ+2、|S|=2ℓ、外界≤ℓ−1、全体≤ℓ、总和≥2ℓ² 下推出高入度顶点至少 ℓ+1 个。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_13": {
+   "id": "A2784.claim_13",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: Claim 4(a) transfer (proof of Theorem 2)",
+   "original": "Statement (a) is obvious. (With d−_D(x)≥ℓ−1 from the setup and D′ from the swapped matching.)",
+   "plain": "旧入邻在删 xy 后不受影响（x 的自弧被无环性排除，y 经边 xy 的弧因另一端点恰为 x 被定义排除），故新入邻集包含旧入邻集，基数不减。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_14": {
+   "id": "A2784.claim_14",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: Claim 4(b) (proof of Theorem 2)",
+   "original": "To see (b), we first observe that if $2\\\\in c(xz')$, then we can delete $xy$ from $M$ and add $xz'$ and $yz$ and obtain a matching $\\\\bfG$-transversal. Moreover, if $2\\\\in c(yz')$, then the matching that arises from $M$ by deleting $xy$, adding $yz'$, and assigning $2$ to $yz'$ contradicts Claim 1. This proves (b).",
+   "plain": "两步反证后计数：x、y、z′ 均不在 N_{Gk}(z′) 中（x 由完美横截反证假设、y 由 Claim 1 界、z′ 由无环），故交集=整个邻域，基数≥ℓ+1=n/2。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_15": {
+   "id": "A2784.claim_15",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: edge existence in Claim 1 (proof of Theorem 2)",
+   "original": "As $\\\\delta(G_1)\\\\geq n/2$ and $d^-_D(x)\\\\geq\\\\ell$, there exists an edge $yy'\\\\in V(M)$ such that $yx\\\\in A(D)$ and $1\\\\in c(x'y')$.",
+   "plain": "按原文计数补全：入弧源点至少 ℓ 个、其配对点互异至少 ℓ 个，未用色邻域至少 ℓ+1 个且全在 V(M) 内（否则加边得完美横截）；若无所求边则两集不交，总数超 2ℓ。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_16": {
+   "id": "A2784.claim_16",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: one-edge swap (proof of Claim 2 of Theorem 2)",
+   "original": "Suppose $i\\\\in c(y\\\\tilde{z})$ for some $i\\\\in[2]$, $\\\\tilde{z}\\\\in\\\\{z,z'\\\\}$. Then let $(M',\\\\phi')$ arising from $(M,\\\\phi)$ by deleting $xy$, adding $y\\\\tilde{z}$, and assigning $i$ on $y\\\\tilde{z}$. Hence, for $D':=D^{\\\\phi'}_{M'}$, we obtain $d^-_{D'}(x)\\geq\\\\ell+1$, which is a contradiction to Claim 1.",
+   "plain": "删 xy 加 yz̃（颜色 i 为未用色或 x 边色）：x 的旧入弧源（异于 x、y）边不动全部保留，故新入度≥ℓ+1。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_17": {
+   "id": "A2784.claim_17",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: two-edge swap (proof of Claim 2 of Theorem 2)",
+   "original": "We write $D''$ for $D^{\\\\phi''}_{M''}$ and observe that $d^-_{D''}(x)\\\\geq d^-_D(x)-1$ as $y\\\\in N^-_{D''}(x)\\\\setminus N^-_D(x)$ and $N^-_D(x)\\\\setminus N^-_{D''}(x)\\\\subseteq\\\\{u,u'\\\\}$.",
+   "plain": "删 xy、uu′ 加 uy（色 k）、u′z（色 m）：旧入弧源至多损失 u、u′ 两点，但 y 新成入弧源，净损失至多 1。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_18": {
+   "id": "A2784.claim_18",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: matching transversal of size l exists (weight paragraph)",
+   "original": "It is easy to see that $\\\\bfG$ contains a matching partial $\\\\bfG$-transversal of size $n/2-1$. Indeed, consider a matching partial $\\\\bfG$-transversal $(M,\\\\phi)$ of maximum size $\\\\ell$. Assume for a contradiction that $\\\\ell<n/2-1$ and $\\\\phi$ misses $1$ and $2$, say. ... the sum of the weights of the edges in $M$ is at least $n$. Hence there is an edge $e=yy'$ in $M$ with weight at least $3$. Replacing $e$ by $\\{xy,x'y'\\}$ or $\\{x'y,xy'\\}$ yields a contradiction to our assumption that the size of $(M,\\\\phi)$ is maximum.",
+   "plain": "最大覆盖匹配取极值后走原文权重论证：两个未用色与两个外点给出边权≥3 的边，替换后覆盖数 +2 与极大性矛盾，故覆盖数≥2ℓ。已附证明（权重和按颜色纤维分组计数，替换由 claim_20 形式化）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_19": {
+   "id": "A2784.claim_19",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: Claim 4 setup exists (proof of Theorem 2)",
+   "original": "Let $(M,\\\\phi)$ be some matching partial $\\\\bfG$-transversal of maximum size. In view of the above, the size of $M$ equals $\\\\ell$ and so $\\\\phi$ misses $1$, say. Let $\\\\{z,z'\\\\}=V\\\\setminus V(M)$ and $D:=D^\\\\phi_M$. By Claim 3 and as $\\\\delta(G_1)\\\\geq n/2$, there exists $xy\\\\in V(M)$ with $d^-_D(x)\\\\geq\\\\ell-1$ and $1\\\\in c(yz)$. Say, $\\\\phi(xy)=2$.",
+   "plain": "由 claim_18 得 size ℓ 者（覆盖 2ℓ；若已全覆盖则 Theorem 2 已得），claim_6 给出 ≥ℓ+1 个高入度点，其配对集与 z 的未用色邻域（在 V(M) 内至少 ℓ 个）在 V(M)（共 2ℓ 点）中相交，得设置边 xy。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_20": {
+   "id": "A2784.claim_20",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: weight replacement (proof of Theorem 2, weight paragraph)",
+   "original": "Replacing $e$ by $\\{xy,x'y'\\}$ or $\\{x'y,xy'\\}$ yields a contradiction to our assumption that the size of $(M,\\\\phi)$ is maximum.",
+   "plain": "抽象替换步：删匹配边 (a,b)、加 (x,a) 色 m1 与 (x′,b) 色 m2（两端点 x,x′ 在覆盖外、两色未用），覆盖数恰 +2。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_21": {
+   "id": "A2784.claim_21",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: cycle digraph arc count (proof of Theorem 1)",
+   "original": "As $\\\\delta(G_i)\\\\geq n/2$ for all $i\\\\in[n-1]$ and thus $d^+_D(x)\\\\geq n/2-1$ for all $x\\\\in V(C)$, we obtain that $|A(D)|\\\\geq(n-1)(n/2-1)$.",
+   "plain": "整数化：2|A(D)|≥ℓ(n−2)，ℓ=n−1 时即印刷式乘 2；每个圈点出弧数=其色邻居数减去下一圈点。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_22": {
+   "id": "A2784.claim_22",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: indegree threshold pigeonhole (proof of Theorem 1)",
+   "original": "We claim that $d^-_D(y)\\\\leq\\\\frac{n}{2}-1$. Otherwise, we have $|I|+|I'|\\\\geq d^-_D(y)+\\\\delta(G_n)>n-1=|V(C)|$. So, there exists $j\\\\in I\\\\cap I'$.",
+   "plain": "逆否形式：阈值以整数 (n:ℤ)−2<2·indeg 写（n=ℓ+1）；|I|=indeg、|I′|=deg_{Gm}(y)（邻居全在圈顶点集内，只剩 y 一个圈外点）。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_23": {
+   "id": "A2784.claim_23",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: inequality (2) (proof of Theorem 1)",
+   "original": "$|A(D-y)|\\\\geq(n-1)(n/2-1)-n/2+1>(n-1)(n/2-3/2)$.",
+   "plain": "以整数变量 Am=|A(D−y)|、dy=d−(y) 写：2Am≥(n−1)(n−2)−(n−2)=(n−2)²>(n−1)(n−3)，其中 d+(y)=0 由 D 的定义（弧源只在圈点）给出。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_24": {
+   "id": "A2784.claim_24",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: J bound, intended form (proof of Theorem 1)",
+   "original": "Then (2) implies that $\\\\lfloor n/2-1\\\\rfloor|J|+\\\\lfloor n/2-2\\\\rfloor(n-1-|J|)\\\\geq|A(D)|>(n-1)(n/2-3/2)$. Hence, we have $|J|>(n-1)(n/2-\\\\lfloor n/2\\\\rfloor+1/2)\\\\geq(n-1)/2$.",
+   "plain": "照印刷版核查：中间步「≥|A(D)|」应为「≥|A(D−y)|」（|A(D)|=|A(D−y)|+d−(y)，而左端只是 |A(D−y)| 的上界），疑为笔误；本条按作者本意以 Am=|A(D−y)| 为下界假设（与 claim_23 的 (2) 衔接），结论 n−1<2|J| 已证。印刷版中间不等式本身未按原样声称，特此点明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2784.claim_25": {
+   "id": "A2784.claim_25",
+   "form": "A2784",
+   "paper": "1910.01281",
+   "user": "ff66ccff",
+   "label": "Proof step: common index in Claim 1 (proof of Theorem 1)",
+   "original": "|I1|+|I2|≥δ(G1)+δ(G2)≥n>ℓ, and there exists an integer j∈I1∩I2. (Final paragraph of the proof of Claim 1: I1:={i∈[ℓ]: 1∈c(vxi+1)}, I2:={i∈[ℓ]: 2∈c(vxi)}.)",
+   "plain": "两色邻域均含于圈顶点集时：|I1|=deg_a(v)、|I2|=deg_b(v) 均≥n/2，ℓ<n，故 I1∩I2 非空。已附证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2784,
+    "at": "2026-12-13T03:53:31Z",
+    "module": "Audit.A2784",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
