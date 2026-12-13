@@ -26281,6 +26281,359 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2816": {
+   "id": "A2816",
+   "paper": "1704.08711",
+   "user": "lizaixi01",
+   "issue": 2816,
+   "at": "2026-12-13T04:43:33Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1.4",
+     "why": "主定理之一：刻画强凸余紧作用与字双曲群 P_1-Anosov 表示的等价性；Mathlib v4.36.0 缺少字双曲群、Gromov 边界、P_1-Anosov 表示、Cartan 投影及 C^1 严格凸边界等核心理论。"
+    },
+    {
+     "label": "Proposition 1.7",
+     "why": "涉及亏格 >= 2 闭曲面群的 Hitchin 表示及其在奇数/偶数维中的强凸余紧性与边界映射非平凡环路；Mathlib v4.36.0 缺少曲面群、Hitchin 连通分支、Fuchsian 表示及 P_1-Anosov 表示定义。"
+    },
+    {
+     "label": "Theorem 1.15",
+     "why": "刻画无真嵌入三角形（PET）的凸余紧子群、字双曲群、P_1-Anosov 表示及严格凸 C^1 边界域之间的等价性；Mathlib v4.36.0 缺少字双曲群、P_1-Anosov 表示与双饱和边界平滑理论。"
+    },
+    {
+     "label": "Theorem 1.16",
+     "why": "汇总凸余紧子群的六项结构性质（对偶、拟等距嵌入、无幂幺元、表示簇稳定性、直和嵌入、半单化）；Mathlib v4.36.0 缺少拟等距嵌入、Cooper-Long-Tillmann 凸射影轨形形变稳定性、Zariski 闭包与 Levi 分解等理论。"
+    },
+    {
+     "label": "Theorem 1.19",
+     "why": "刻画凸余紧子群、双饱和边界凸集与紧凸射影轨形和乐群之间的等价性；Mathlib v4.36.0 缺少凸射影流形/轨形及其和乐表示与带非理想边界的凸集对偶理论。"
+    },
+    {
+     "label": "Theorem 1.24",
+     "why": "刻画 PO(p,q) 中无穷离散子群的 H^{p,q-1}-凸余紧性、P_1^{p,q}-Anosov 表示与强凸余紧性之间的等价性；Mathlib v4.36.0 缺少伪黎曼双曲空间 H^{p,q-1}、不定正交群 PO(p,q) 及 P_1^{p,q}-Anosov 表示。"
+    },
+    {
+     "label": "Corollary 1.25",
+     "why": "关于 Hom(Gamma, PO(p,q)) 中具 H^{p,q-1}-凸余紧像的表示集的开性及拟等距嵌入；Mathlib v4.36.0 缺少 PO(p,q)、H^{p,q-1}-凸余紧表示空间拓扑与字双曲群拟等距嵌入理论。"
+    },
+    {
+     "label": "Corollary 1.26",
+     "why": "关于连通 Gromov 边界字双曲群的 P_1^{p,q}-Anosov 表示在 H^{p,q-1} 或 H^{q,p-1} 中的凸余紧性；Mathlib v4.36.0 缺少 Gromov 边界、P_1^{p,q}-Anosov 表示与 H^{p,q-1} 几何。"
+    },
+    {
+     "label": "Theorem 1.28",
+     "why": "刻画 PO(p,q) 离散子群的 H^{p,q-1}-凸余紧性与双饱和边界及全轨道极限集条件；Mathlib v4.36.0 缺少伪黎曼双曲空间 H^{p,q-1}、PO(p,q) 及射影凸余紧完整理论。"
+    },
+    {
+     "label": "Fact 2.6",
+     "why": "引用文献 [ggkw17] 关于 P_1-Anosov 表示的奇异值/特征值刻画；Mathlib v4.36.0 缺少字双曲群、Gromov 边界、PGL(V) 的 Cartan 分解奇异值差 mu_1 - mu_2 与 Anosov 表示定义。"
+    },
+    {
+     "label": "Fact 2.7",
+     "why": "引用文献 [ggkw17] 关于 P_1-Anosov 表示边界映射像由 Cartan 投影极限刻画的结论；Mathlib v4.36.0 缺少字双曲群、Cartan 分解及 P_1-Anosov 表示理论。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "关于严格凸开域上离散子群所有轨道具相同边界聚点集的结论；证明依赖 Hilbert 度量等距群的自同构作用真不连续性及射影直线段极限，Mathlib v4.36.0 缺少 Hilbert 度量完备固有性与等距作用基础库。"
+    },
+    {
+     "label": "Corollary 3.4",
+     "why": "关于 PO(p,q) 离散子群全轨道极限集包含于 H^{p,q-1} 边界的推论；Mathlib v4.36.0 缺少不定正交群 PO(p,q)、伪黎曼双曲空间边界 partial H^{p,q-1} 及全轨道极限集定义。"
+    },
+    {
+     "label": "Lemma 3.9",
+     "why": "关于 Hilbert 度量下闭凸集一致 R-邻域 C_R 的凸性与余紧性；证明引用 Busemann 凸几何经典定理 [bus55, (18.12)]（Hilbert 度量等距邻域保持凸性），Mathlib v4.36.0 缺少 Hilbert 度量凸性理论。"
+    },
+    {
+     "label": "Proposition 3.10",
+     "why": "关于含近端（proximal）元的离散子群近端极限集 Lambda_Gamma 与极大不变凸开集 Omega_max 的构造；Mathlib v4.36.0 缺少射影近端元、近端极限集与对偶凸集理论。"
+    },
+    {
+     "label": "Fact 3.12",
+     "why": "引用 Benoist [ben00, Prop. 3.1] 关于不可约作用离散子群近端元存在性与近端极限集最小性的外部结果；Mathlib v4.36.0 缺少射影近端元与 Benoist 线性群动力学理论。"
+    },
+    {
+     "label": "Lemma 3.13",
+     "why": "关于近端极限集包含于全轨道极限集的引理；Mathlib v4.36.0 缺少射影近端元（唯一吸引不动点/最大特征值重数 1）与近端极限集定义。"
+    },
+    {
+     "label": "Lemma 3.14",
+     "why": "关于对偶近端极限集连通时补集等于极大不变凸开集 Omega_max 的引理；依赖 Proposition 3.10 与近端极限集定义，Mathlib v4.36.0 缺少近端极限集理论。"
+    },
+    {
+     "label": "Lemma 4.7",
+     "why": "关于有限指数子群保持全轨道极限集、凸核及（朴素）凸余紧性的引理；依赖第 1.4/4 节凸核、全轨道极限集及 Hilbert 度量等距作用真不连续性等 Mathlib v4.36.0 缺失的理论。"
+    },
+    {
+     "label": "Lemma 4.9",
+     "why": "关于锥形极限点（conical limit point）与 Hilbert 度量等距邻域聚点的刻画；Mathlib v4.36.0 缺少 Hilbert 度量测地射线、锥形极限集与凸集面结构理论。"
+    },
+    {
+     "label": "Corollary 4.10",
+     "why": "关于朴素凸余紧作用的理想边界与锥形极限集及凸核关系的推论；依赖 Lemma 4.9、锥形极限集与凸核理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 4.12",
+     "why": "关于锥形极限集与边界开面（open face）关系的推论；依赖 Hilbert 度量边界开面与锥形极限集理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 4.13",
+     "why": "关于朴素凸余紧群在严格凸或不可约情形下全轨道极限集等于理想边界的推论；依赖 Fact 3.12（Benoist）与 Corollary 4.10，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 4.14",
+     "why": "关于点列趋近边界开面 F 时 Hilbert 距离下半连续与一致邻域聚点位于开面 F 中的引理；依赖开面 Hilbert 度量 d_F、交比极限与射影凸集面分解，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 4.16",
+     "why": "关于凸余紧群的凸核在不变闭凸集中的极小性；依赖全轨道极限集、锥形极限集与凸核理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 4.17",
+     "why": "关于可分凸开集（divisible convex set）唯一性的推论（由 Lemma 4.16 推出）；依赖凸余紧与凸核极小性理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 4.18",
+     "why": "比较嵌套不变真凸开集 Omega subset Omega' 上凸余紧性与凸核关系的命题；依赖 Lemma 4.14 与凸核极小性，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 4.19",
+     "why": "关于含近端元的凸余紧群存在最小和最大不变真凸开集 Omega_min、Omega_max 的推论；依赖 Proposition 3.10 与 Proposition 4.18，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 4.20",
+     "why": "刻画凸余紧群的锥形极限点集与全轨道极限集重合以及余紧性等价条件；依赖锥形极限集与 Lemma 4.9/4.14，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "why": "关于两闭凸集 C_0 subset C_1 的 1-邻域具双饱和边界的构造引理；依赖 Hilbert 度量一致邻域凸性（Lemma 3.9 / Busemann）与双饱和边界定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 5.2",
+     "why": "由 Lemma 5.1 推出凸余紧群存在具双饱和边界的余紧不变闭凸集；依赖 Lemma 5.1 与双饱和边界定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "关于双饱和边界真凸集的内点非空性及理想边界凸包落于内点的引理；依赖带非理想边界的射影凸集支撑超平面与双饱和边界（bisaturated boundary）理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 5.4",
+     "why": "由双饱和边界凸集上的真不连续余紧作用推出其内部上凸余紧作用；依赖 Lemma 5.3、Corollary 4.10 与双饱和边界理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 5.7",
+     "why": "关于带双饱和边界真凸集 C 的对偶 C* 仍具双饱和边界、双对偶 (C*)* = C 及 PET 对偶保持；依赖带非理想边界的射影凸对偶与 PET 定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 5.8",
+     "why": "关于真不连续余紧作用转移到对偶凸集 C* 上的命题；依赖 Lemma 5.7、Lemma 5.9 伪距离估计及射影凸对偶理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 5.9",
+     "why": "关于对偶超平面 H in Omega* 到 Omega 中点的射影伪距离 delta_Omega(x, H) <= -1/n 的 Fritz John 椭球/重心估计引理；Mathlib v4.36.0 缺少射影凸体 John 椭球与对偶伪距离定义。"
+    },
+    {
+     "label": "Proposition 5.10",
+     "why": "关于凸余紧群存在对偶不变真凸开集且具双饱和边界的精密对偶命题；依赖 Corollary 5.2、Lemma 5.7 与 Proposition 5.8，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 5.11",
+     "why": "刻画含近端元的凸余紧群哪些不变凸开集具双饱和边界；依赖 Proposition 3.10、Corollary 4.19 与 Proposition 5.10，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 6.1",
+     "why": "关于凸集不含 PET 时理想边界不含长射影线段及凸核性质；依赖 PET、Hilbert 度量测地线及 Benoist 凸几何论证，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "证明理想边界中非平凡线段蕴含真嵌入三角形（PET）的存在（通过沿射线缩放取 Hausdorff 极限）；Mathlib v4.36.0 缺少射影空间闭子集 Hausdorff 极限与 PET 理论。"
+    },
+    {
+     "label": "Lemma 6.3",
+     "why": "证明当理想边界不含非平凡线段时度量空间 (C, d_Omega) 为 Gromov 双曲且 Gamma 为字双曲群；Mathlib v4.36.0 缺少 Gromov 双曲度量空间、细三角形条件、字双曲群与 Svarc-Milnor 引理。"
+    },
+    {
+     "label": "Lemma 6.4",
+     "why": "证明无边界线段时全轨道极限集闭凸包包含凸核且无边界段；依赖 Lemma 6.1-6.3 与 Gromov 双曲性，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "why": "在凸余紧且无边界线段设定下证明 Gromov 边界映射 xi 与 xi* 相容（xi*(eta) 为支撑超平面）；Mathlib v4.36.0 缺少字双曲群 Gromov 边界与双曲测地射线边界映射。"
+    },
+    {
+     "label": "Lemma 7.2",
+     "why": "证明上述边界映射 xi 与 xi* 横截；依赖 Gromov 边界、Lemma 6.3 与 Lemma 7.1，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 7.3",
+     "why": "证明上述边界映射 xi 与 xi* 保动力学（dynamics-preserving）；依赖 Gromov 边界北南动力学与双曲元吸引不动点理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 7.4",
+     "why": "证明无穷阶元均为近端元且全轨道极限集等于近端极限集；依赖 Lemma 7.1-7.3 与近端元/Gromov 边界理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 7.5",
+     "why": "证明 Cartan 奇异值间隙 (mu_1 - mu_2)(gamma) -> +infty；Mathlib v4.36.0 缺少 PGL(V) Cartan 分解、奇异值间隙 mu_1 - mu_2 及 Gromov 边界横向映射理论。"
+    },
+    {
+     "label": "Proposition 8.1",
+     "why": "精密版 P_1-Anosov 蕴含强凸余紧命题；依赖字双曲群、P_1-Anosov 表示、近端极限集与 Lemmas 8.2-8.7，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 8.2",
+     "why": "证明 P_1-Anosov 群在不变真凸开集上的轨道聚点必落于近端极限集；依赖 Fact 2.7（Cartan 投影）与 P_1-Anosov 表示，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 8.3",
+     "why": "由 Lemma 8.2 推出 P_1-Anosov 群的全轨道极限集等于近端极限集；依赖 P_1-Anosov 表示与近端极限集，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 8.4",
+     "why": "在 Proposition 8.1 构造中证明 C_0 的理想边界等于近端极限集 Lambda_Gamma；依赖 P_1-Anosov 横截边界映射与 Omega_max，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 8.5",
+     "why": "构造包含 C_0 的不变真凸开集 Omega subset Omega_max；依赖 Proposition 8.1 的 P_1-Anosov 设定与对偶凸集构造，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 8.6",
+     "why": "证明对包含 C_0 的不变真凸开集 Omega 有 Ccore_Omega(Gamma) = C_0；依赖 Corollary 8.3 与 Lemma 8.4-8.5，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 8.7",
+     "why": "证明 P_1-Anosov 群在 C_0 上的作用余紧；依赖字双曲群 Gromov 边界三元组空间的余紧作用（Bowditch/Gromov）与 P_1-Anosov 收缩性质，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 8.8",
+     "why": "关于具连通 Gromov 边界的 P_1-Anosov 群必在某真凸开集上强凸余紧的推论；依赖 Lemma 3.14 与 Proposition 8.1，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 9.1",
+     "why": "证明具严格凸非理想边界与闭理想边界的凸集必具双饱和边界；依赖严格凸非理想边界与双饱和边界定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 9.2",
+     "why": "通过卷积/磨光非理想边界构造严格凸 C^1 边界的不变凸集（平滑化引理）；依赖流形上 C^1 严格凸超曲面、单位分解与黎曼/射影局部磨光技术，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 10.1",
+     "why": "建立 Hilbert 距离 d_Omega(x, g x) 与 Cartan 投影 (mu_1 - mu_n)(g) 的精确双边比较；Mathlib v4.36.0 缺少 PGL(V) Cartan 分解与奇异值间隙 mu_1 - mu_n。"
+    },
+    {
+     "label": "Corollary 10.2",
+     "why": "证明（朴素）凸余紧群在 PGL(V) 中有限生成且拟等距嵌入；依赖 Proposition 10.1、Svarc-Milnor 引理与 Cartan 投影拟等距理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 10.3",
+     "why": "证明朴素凸余紧离散子群不含非平凡幂幺元；依赖 Jordan-Chevalley 分解、Hilbert 度量等距下幂幺元次线性增长与 Corollary 10.2 拟等距嵌入，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 10.4",
+     "why": "证明向直和空间 V oplus V' 的自然嵌入保持凸余紧性；依赖 Lemmas 10.5-10.6、对偶凸余紧（Proposition 5.10）及凸余紧定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 10.5",
+     "why": "刻画直和嵌入下的支撑超平面与理想边界结构；依赖凸余紧、双饱和边界与射影对偶理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 10.6",
+     "why": "在 Lemma 10.5 设定下构造包含 j(Omega) 的不变凸开集并在其上证明凸余紧性；依赖 Lemma 10.5、Proposition 5.10 与 Corollary 5.4，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 10.7",
+     "why": "关于半直积 L ltimes U 投影保凸余紧性的引理；其证明直接依赖 Theorem 1.16(D)（凸余紧表示集在 Hom(Gamma, PGL(V)) 中的开性稳定性，源自 Cooper-Long-Tillmann 凸射影轨形形变理论），Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 10.9",
+     "why": "关于分块上三角上循环（cocycle）形变保持凸余紧性的命题；依赖 Theorem 1.16(D) 稳定性与 Lemma 10.7，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 10.11",
+     "why": "关于在不变子空间 V_0 上平凡作用的子群向商空间 V/V_0 诱导凸余紧性的等价刻画；依赖 Theorem 1.16(A)(D)(E)(F) 与 Proposition 10.4，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 11.2",
+     "why": "关于 PO(p,q) 作用全轨道极限集极值点对应零空间支撑超平面的引理；Mathlib v4.36.0 缺少不定正交群 PO(p,q)、伪黎曼双曲空间 H^{p,q-1} 与极值点支撑超平面理论。"
+    },
+    {
+     "label": "Proposition 11.3",
+     "why": "关于 PO(p,q) 离散子群负近端极限集极小性的命题；Mathlib v4.36.0 缺少 PO(p,q)、负近端元与 H^{p,q-1} 几何。"
+    },
+    {
+     "label": "Lemma 11.4",
+     "why": "证明 H^{p,q-1} 中闭凸集无退化面（no degenerate faces）；Mathlib v4.36.0 缺少伪黎曼空间 H^{p,q-1}、不定二次型限制符号与凸集面分解。"
+    },
+    {
+     "label": "Lemma 11.5",
+     "why": "在 Lemma 11.4 设定下证明 C_0 落于不变真凸开集 Omega 中；依赖 Lemma 11.4 与 H^{p,q-1} 凸集理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 11.6",
+     "why": "由 Lemma 11.5 推出 Gamma 余紧作用于 Omega 的闭凸子集；依赖 Lemma 11.4-11.5 与 H^{p,q-1} 几何，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 11.7",
+     "why": "证明 H^{p,q-1} 中余紧闭凸集在适当域中具双饱和边界；依赖 Lemma 11.4-11.6 与双饱和边界理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 11.9",
+     "why": "关于 Gromov 边界同胚于 (p-1)-球面的 H^{p,q-1}-凸余紧群轨道与极大类空超曲面性质；Mathlib v4.36.0 缺少 Gromov 边界、H^{p,q-1} 几何及代数拓扑球面同调/Alexander 对偶。"
+    },
+    {
+     "label": "Corollary 11.10",
+     "why": "关于 H^{p,q-1}-凸余紧群虚拟上同调维数 vcd(Gamma) <= p 及边界为 (p-1)-球面时具余紧作用等性质；Mathlib v4.36.0 缺少群虚拟上同调维数、Gromov 边界与 H^{p,q-1} 几何。"
+    },
+    {
+     "label": "Proposition 11.11",
+     "why": "刻画反德西特空间 H^{p,1} 中凸余紧无挠子群与全局双曲极大紧致（GHMC）AdS 时空的等价性；Mathlib v4.36.0 缺少洛伦兹/反德西特时空全局双曲性与柯西面理论。"
+    },
+    {
+     "label": "Corollary 11.12",
+     "why": "关于 P_1^{p,q}-Anosov 表示连通分支上 H^{p,q-1} 或 H^{q,p-1}-凸余紧性的二分推论；依赖 Theorem 1.24 与 Corollary 1.25，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 11.15",
+     "why": "关于闭可定向双曲曲面群到 PO(m+1,m) 的 Hitchin 表示均具 H^{m+1,m-1}-凸余紧性的推论；Mathlib v4.36.0 缺少曲面群、Hitchin 表示与 H^{p,q-1}-凸余紧性。"
+    },
+    {
+     "label": "Corollary 11.16",
+     "why": "关于曲面群到 PO(2,q) 的极大表示（maximal representation）连通分支具 H^{2,q-1}-凸余紧性的推论；Mathlib v4.36.0 缺少 Toledo 不变量、极大表示与 H^{2,q-1} 几何。"
+    },
+    {
+     "label": "Proposition 12.1",
+     "why": "证明 P_1-Anosov 表示连通开集中凸余紧表示集既开又闭；依赖 P_1-Anosov 边界映射连续性 [gw12]、Theorem 1.16(D) 稳定性与近端极限集理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 12.2",
+     "why": "证明 Fuchsian 表示在奇数维强凸余紧而在偶数维其 Veronese 边界曲线给出 pi_1(P(R^n)) 中非平凡环路；Mathlib v4.36.0 缺少 Fuchsian/P_1-Anosov 表示、Veronese 曲线基本群计算与 [dgk-ccHpq] 外部结果。"
+    },
+    {
+     "label": "Lemma 12.3",
+     "why": "关于 Benoist 不可约可分凸域沿 JSJ 分解环面/克莱因瓶切割后基本群 Gamma_M 凸余紧性的引理；依赖 Benoist [ben06] 四维可分凸集 PET 结构与三维流形 JSJ 分解，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 12.4",
+     "why": "引用待刊论文 [dgk-bad-ex] 关于凸余紧群自由积构造的外部命题（本文未给出证明）；Mathlib v4.36.0 缺少乒乓引理在射影凸余紧群自由积中的构造理论。"
+    },
+    {
+     "label": "Lemma B.2",
+     "why": "关于沿圆锥收敛点列的 Hilbert 闭球 Hausdorff 极限包含半径 f_D(R) 边界开面球的引理；Mathlib v4.36.0 缺少紧致度量空间子集 Hausdorff 拓扑极限与边界开面 Hilbert 度量 d_F 理论。"
+    },
+    {
+     "label": "Appendix A (Discussion of Question A.2)",
+     "why": "附录 A 问题 A.2 之后的非编号讨论段落（历史线索标注为笔误：第 3826 行将 SL_m(R) 黎曼对称空间对应的对称矩阵空间维数 m(m+1)/2 误印为 m(m-1)/2，可对照第 3728 行正确写法）；该段属于对开放问题 A.2 的评注而非带编号定理/引理/命题/推论，且涉及 Mathlib v4.36.0 缺失的 SL_m(R) 黎曼对称空间、一致格与相对双曲群理论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -115481,6 +115834,146 @@
      "effort": "high",
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2816.claim_1": {
+   "id": "A2816.claim_1",
+   "form": "A2816",
+   "paper": "1704.08711",
+   "user": "lizaixi01",
+   "label": "Lemma 3.3",
+   "original": "Let $\\hat\\Gamma$ be a discrete subgroup of $\\SL^{\\pm}(V)$ preserving a properly convex open cone $\\widetilde \\Omega$ in $V$. For any sequence $(\\gamma_m)_{m\\in\\NN}$ of pairwise distinct elements of~$\\hat\\Gamma$ and any nonzero vector $v \\in \\widetilde \\Omega$, the sequence $(\\gamma_m\\cdot v)_{m\\in\\NN}$ goes to infinity in $V$ as $m\\to +\\infty$. This divergence is uniform as $v$ varies in a compact set $\\mathcal{K} \\subset \\widetilde \\Omega$.",
+   "plain": "固定维数 n >= 2 与实向量空间 V = R^n。设 Gamma_hat 是 SL^pm(V)（行列式绝对值为 1 的线性变换群）的离散子群，且保持 V 中一个真凸开锥 Omega_tilde（即开凸正齐次锥，其在射影空间 P(V) 中的像的闭包包含且凸于某个仿射卡内）。则对 Gamma_hat 中任意两两互异的序列 (gamma_m) 与任意非零向量 v in Omega_tilde，向量序列 (gamma_m * v) 的范数当 m -> +infty 时趋于 +infty；并且当 v 在 Omega_tilde 的任意紧子集 K 中变动时该发散是一致的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2816,
+    "at": "2026-12-13T04:43:33Z",
+    "module": "Audit.A2816",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2816.claim_2": {
+   "id": "A2816.claim_2",
+   "form": "A2816",
+   "paper": "1704.08711",
+   "user": "lizaixi01",
+   "label": "Lemma 3.5",
+   "original": "Let $\\Omega\\subset \\PP(V)$ be open, properly convex, contained in a Euclidean affine chart $(\\RR^{n-1},d_{\\mathrm{Euc}})$ of~$\\PP(V)$. If $R>0$ is the diameter of $\\Omega$ in $(\\RR^{n-1},d_{\\mathrm{Euc}})$, then the natural inclusion defines an $R/2$-Lipschitz map $(\\Omega,d_{\\Omega}) \\longrightarrow (\\RR^{n-1},d_{\\mathrm{Euc}})$.",
+   "plain": "对任意维数 n >= 2，设 Omega 是欧氏仿射卡 (R^(n-1), d_Euc) 中的有界开凸子集（对应 P(R^n) 中包含于该仿射卡内的真凸开集），其在欧氏度量下的直径 R > 0。则自然嵌入 (Omega, d_Omega) -> (R^(n-1), d_Euc) 是 R/2-Lipschitz 映射，即对任意 x, y in Omega 有 d_Euc(x, y) <= (R/2) * d_Omega(x, y)，其中 d_Omega 为由交比定义的 Hilbert 度量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2816,
+    "at": "2026-12-13T04:43:33Z",
+    "module": "Audit.A2816",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2816.claim_3": {
+   "id": "A2816.claim_3",
+   "form": "A2816",
+   "paper": "1704.08711",
+   "user": "lizaixi01",
+   "label": "Corollary 3.6",
+   "original": "Let $\\Omega$ be a properly convex open subset of $\\PP(V)$. Let $(x_m)_{m\\in\\NN}$ and $(y_m)_{m\\in\\NN}$ be two sequences of points of~$\\Omega$, and $z\\in\\partial\\Omega$. If $x_m\\to z$ and $d_{\\Omega}(x_m,y_m)\\to 0$, then $y_m\\to z$.",
+   "plain": "对任意维数 n >= 2，设 Omega 是 P(R^n) 中的真凸开子集，(x_m) 与 (y_m) 是 Omega 中的两个点列，z in partial Omega。若 x_m -> z 且 Hilbert 距离 d_Omega(x_m, y_m) -> 0，则 y_m -> z。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2816,
+    "at": "2026-12-13T04:43:33Z",
+    "module": "Audit.A2816",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2816.claim_4": {
+   "id": "A2816.claim_4",
+   "form": "A2816",
+   "paper": "1704.08711",
+   "user": "lizaixi01",
+   "label": "Lemma 3.8",
+   "original": "Let $\\Gamma$ be a discrete subgroup of $\\PGL(V)$ and $\\C$ a $\\Gamma$-invariant convex subset of $\\PP(V)$. Suppose the action of $\\Gamma$ on~$\\C$ is properly discontinuous and cocompact. Then $\\partiali\\C$ is closed in $\\PP(V)$.",
+   "plain": "对任意维数 n >= 2，设 Gamma 是 PGL(R^n) 的离散子群，C 是 P(R^n) 中的 Gamma-不变凸子集。若 Gamma 在 C 上的作用是真不连续的（对任意紧集 K subseteq C，使 K cap g*K 非空的 g in Gamma 仅有限个）且余紧的（存在紧集 D subseteq C 使 C = U_{g in Gamma} g*D），则 C 的理想边界 partial_i C = closure(C) \\ C 在 P(R^n) 中是闭集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2816,
+    "at": "2026-12-13T04:43:33Z",
+    "module": "Audit.A2816",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2816.claim_5": {
+   "id": "A2816.claim_5",
+   "form": "A2816",
+   "paper": "1704.08711",
+   "user": "lizaixi01",
+   "label": "Lemma 3.15",
+   "original": "(1) Let $L$ be a closed, connected subset of $\\PP(V)$, and let $H\\neq H'$ be two hyperplanes in $\\PP(V)$ disjoint from $L$. Then the convex hull of $L$ taken in the affine chart $\\PP(V) \\smallsetminus H$ agrees with the convex hull of $L$ taken in the affine chart $\\PP(V) \\smallsetminus H'$. (2) Let $L^*$ be a closed, connected subset of $\\PP(V^*)$. Then, thinking of each $z^* \\in \\PP(V^*)$ as a hyperplane in $\\PP(V)$, the open set $\\PP(V) \\smallsetminus \\bigcup_{z^*\\in L^*} z^*$ has at most one connected component, which is convex.",
+   "plain": "对任意维数 n >= 2 与 V = R^n：（1）设 L 是 P(V) 的闭连通（按标准/Bourbaki 与 Mathlib 约定连通集非空）子集，H != H' 是 P(V) 中两个与 L 不交的射影超平面，则 L 在仿射卡 P(V) \\ H 中取的凸包等于在仿射卡 P(V) \\ H' 中取的凸包；（2）设 L* 是对偶射影空间 P(V*) 的闭连通子集，将每个 z* in L* 视为 P(V) 中的超平面，则集合 P(V) \\ U_{z* in L*} z* 是开集、至多有一个连通分支（即预连通）且在 P(V) 中是凸的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2816,
+    "at": "2026-12-13T04:43:33Z",
+    "module": "Audit.A2816",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
