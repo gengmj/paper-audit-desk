@@ -38365,6 +38365,444 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3065": {
+   "id": "A3065",
+   "paper": "1810.10402",
+   "user": "lizaixi01",
+   "issue": 3065,
+   "at": "2026-12-13T08:49:24Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1.1",
+     "why": "该条为未证明的猜想（非定理结论），且涉及环面 Calabi-Yau 三维流形与顶点算子代数 W_{X, r_1, ..., r_k}，Mathlib v4.36.0 缺少环面簇、Calabi-Yau 流形及顶点算子代数的定义。"
+    },
+    {
+     "label": "Conjecture 1.1.2",
+     "why": "该条为未证明的猜想（非定理结论），且涉及 ind-constructible locally ind-Artin 3-Calabi-Yau 范畴、Bridgeland 稳定性结构与顶点代数，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 2.3.1",
+     "why": "命题断言 C^3 上零维支集凝聚层范畴 Coh(C^3)_0 等价于 Jacobi 代数 C Q_3 / <\\partial W_3> 的有限维模范畴。Mathlib v4.36.0 缺少概形上凝聚层范畴 Coh(X) 及零维支集挠层的定义。"
+    },
+    {
+     "label": "Proposition 3.2.5",
+     "why": "命题第 (2)、(3) 条断言稳定加框表示同构类自然构成代数簇 M_{r}(n) = M_r(n)^{st}/GL_n 且光滑。Mathlib v4.36.0 缺少 GIT 商簇构造与群商代数簇光滑性理论，无法忠实形式化完整命题。"
+    },
+    {
+     "label": "Lemma 4.1.1",
+     "why": "引理涉及 G-等变紧支集临界上同调 H^*_{c,G}(X, \\varphi_f)^\\vee、消失周圈层 \\varphi_f 与 Verdier 对偶，Mathlib v4.36.0 缺少可构造层导出范畴 D^b(X)、等变上同调与消失周圈函子。"
+    },
+    {
+     "label": "Theorem 4.3.1",
+     "why": "主定理断言顶点算子代数 W_{r_1, r_2, r_3} 作用在等变临界上同调 V_{r_1, r_2, r_3} 上。Mathlib v4.36.0 缺少顶点算子代数（含屏蔽流定义）与等变临界上同调/消失周圈理论。"
+    },
+    {
+     "label": "Theorem 5.2.1",
+     "why": "定理断言 3d 临界上同调 Hall 代数 H^{(Q_3, W_3)} 作用在等变临界上同调 V_{r_1, r_2, r_3} 上。Mathlib v4.36.0 缺少等变临界上同调、消失周圈层及 Thom-Sebastiani 同构。"
+    },
+    {
+     "label": "Lemma 6.1.3",
+     "why": "引理给出稳定对应空间 Z_p^{st} 上等变 K-理论 K_{GL_{n_1} × GL_{n_2} × GL_r × T_2}(Z_p^{st}) 中重言向量丛类的等式。Mathlib v4.36.0 缺少代数簇上的等变向量丛与等变 K-理论。"
+    },
+    {
+     "label": "Proposition 6.2.2",
+     "why": "命题断言扩展 3d COHA H^0 ⋉ H^{(Q_3, W_3)} 作用在等变临界上同调 V_{r_1, r_2, r_3} 上，依赖 3d COHA、临界上同调上的 Chern 类算子与投影公式，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 6.4.1",
+     "why": "命题断言存在局部化后为同构的映射 l : V_r -> V_{r'} ⊗ V_{r''} 交织扩展球面 COHA 的 Drinfeld 余积与 V_r 上的作用，依赖等变临界上同调与等变局部化，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 6.5.1",
+     "why": "命题断言 Nakajima 升算子 \\Psi(f(c_1(L))) 等于球面 3d COHA 作用 \\Phi(f(\\lambda))，依赖商簇对应 C^+_r(n-1, n) 上的等变临界上同调卷积与第一 Chern 类，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Theorem 7.1.1",
+     "why": "定理断言仿射 Yangian 正部 Y^+ 同构于球面 3d COHA SH^{(Q_3, W_3)}、Y^{\\ge 0} 同构于 SH^{\\ge 0} 并交织 Drinfeld 余积及在 V_r 上的几何作用，依赖 3d COHA 与等变临界上同调，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Theorem 7.2.1",
+     "why": "定理（维数约化）断言 2d 预投射 COHA H_{B_3=0}^{(Q_3, W_3), T_2} 与 3d 临界 COHA H^{(Q_3, W_3), T_2} 同构，依赖等变 Borel-Moore 同调与临界上同调，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary 7.2.2",
+     "why": "推论断言 2d COHA H_{B_3=0}^{(Q_3, W_3), T_2} 作用在等变临界上同调 V_{r_1, r_2, r_3} 上，依赖 2d Borel-Moore COHA 与等变临界上同调，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Theorem 7.2.4",
+     "why": "定理断言球面 2d COHA SH_{B_3=0}^{(Q_3, W_3), T_2} 存在唯一代数嵌入到洗牌代数 Sh 中，依赖 2d 等变 Borel-Moore COHA 的定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 7.3.1",
+     "why": "推论断言 Y^{\\ge 0} ⊗ Y^{\\le 0} 在 V_{r_1, r_2, r_3} 上的几何作用通过整个仿射 Yangian Y(\\widehat{gl(1)}) 分解，依赖等变临界上同调及升降对应算子，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 8.1.2",
+     "why": "命题涉及中心扩张代数 SH^{\\vec{c}}（其正部由无限变量对称函数环上 Sekiguchi 微分算子与 Jack 多项式定义）到仿射 Yangian 的同态及其通过 SH^{(r_1, r_2, r_3)} 在等变临界上同调 V_{r_1, r_2, r_3} 上的作用，Mathlib v4.36.0 缺少 Jack 多项式、Sekiguchi 算子与等变临界上同调。"
+    },
+    {
+     "label": "Lemma 8.2.1",
+     "why": "引理断言 SH^{\\vec{c}} 中由迭代伴随定义的 {B_{-l}, B_l, B_0, G_0} 构成 Heisenberg 子代数，依赖由 Sekiguchi 微分算子定义的 SH^{\\vec{c}}，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Proposition 8.2.2",
+     "why": "命题断言 SH^{\\vec{c}} 具 Hopf 代数结构并给出含无穷级数 \\sum_{l \\ge 1} l B_l ⊗ B_{-l} 的余积公式 \\Delta^{\\vec{c}}，依赖 Sekiguchi 算子定义的 SH^{\\vec{c}} 与完备张量积，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma 8.3.1",
+     "why": "引理断言光滑商簇 M_r(n) 关于子环面 A 的吸引集 A_{M_r(n)} 是不动点集 M_r(n)^A 上的仿射丛且秩等于余维数，依赖 GIT 商簇与 Bialynicki-Birula 吸引集/仿射丛理论，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 8.3.3",
+     "why": "命题断言导出范畴中双曲限制函子满足 p_* ∘ \\eta^! ∘ \\varphi_W C_{M_r} ≅ \\varphi_W C_{M_r^A}[2d]，依赖可构造层导出范畴、六函子形式与消失周圈函子，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma 8.3.4",
+     "why": "引理断言 p_* \\eta^! 与消失周圈函子 \\varphi_W 交换且在常数层上移位维数，依赖可构造层导出范畴、近旁/消失周圈函子与六函子形式，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 8.3.6",
+     "why": "命题断言余积 \\Delta^{\\vec{c}} 与等变临界上同调上的双曲局部化映射 h : V_r -> V_{r'} ⊗ V_{r''} 相容，依赖 SH^{\\vec{c}} 与双曲限制上同调映射，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Theorem 10.0.1",
+     "why": "定理断言 SH^{\\vec{c}} 在 V_{r_1, r_2, r_3} 上的作用通过顶点算子代数 W_{r_1, r_2, r_3} 分解，依赖 SH^{\\vec{c}}、由屏蔽流核定义的 VOA W_{r_1, r_2, r_3} 及等变临界上同调，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 10.2.1",
+     "why": "命题断言 SH^{(0,0,2)} 在 V_{0,0,1} ⊗ V_{0,0,1} 上的作用通过 VOA W_{0,0,2} 分解，依赖 SH^{(0,0,2)}、VOA W_{0,0,2} 与临界上同调 V_{0,0,1}，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition 10.3.1",
+     "why": "命题断言 SH^{(0,1,1)} 在 V_{0,1,0} ⊗ V_{0,0,1} 上的作用通过 VOA W_{0,1,1} 分解，依赖 SH^{(0,1,1)}、VOA W_{0,1,1} 与临界上同调，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma B.0.2",
+     "why": "引理给出重言向量丛拉回等式 p^*(V_{n'} ⊠ V_{n''}) = \\eta^* V_n、p^*(E_{r'} ⊠ E_{r''}) = \\eta^* E_{r''}（原文有印刷笔误 r'' 实为 r）及 Drinfeld 余积在 H^0 上与 l 的相容性，依赖等变 K-理论与临界上同调，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma B.0.3",
+     "why": "引理给出对偶对应 Z_{(0,r)}(1,n)^{st} 与 Z_{(r,0)}(n,1)^{op} 上等变临界上同调推前拉回的交换公式，依赖等变临界上同调与等变 Euler 类，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma B.0.4",
+     "why": "引理断言路径 2 的等变临界上同调卷积给出 \\Delta^{Dr}(\\alpha) • l(x)，依赖等变临界上同调卷积与 Drinfeld 余积，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma C.2.1",
+     "why": "引理断言存在代数同态 SH^{\\vec{c}} -> Y_{(Q_3^{fr}, W_3^{fr})} 与其在 \\bigoplus V_r 上的作用交换，依赖 SH^{\\vec{c}}、由几何 R-矩阵与 RTT 关系定义的 Maulik-Okounkov Yangian 及等变临界上同调，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma C.3.1",
+     "why": "引理断言可构造层导出范畴中维数约化同构与双曲限制自然变换的交换图，依赖可构造层导出范畴、六函子形式与消失周圈函子，Mathlib v4.36.0 均缺失。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3062": {
+   "id": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "issue": 3062,
+   "at": "2026-12-13T08:50:21Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Proposition 2.4",
+     "why": "Mathlib v4.36.0 缺少分次环上的 Cohen-Macaulay 模与序列 Cohen-Macaulay（sequentially Cohen-Macaulay）滤过定义，无法忠实形式化边环 $R/I(C_n)$ 的序列 Cohen-Macaulay 性。"
+    },
+    {
+     "label": "Theorem 2.5",
+     "why": "Mathlib v4.36.0 缺少序列 Cohen-Macaulay 分次模与单纯复形可剥壳性（shellability）的代数理论。"
+    },
+    {
+     "label": "Theorem 2.6",
+     "why": "Mathlib v4.36.0 缺少序列 Cohen-Macaulay 集族（边环）的定义，以及各子类（弦图、补图、单纯树、仙人掌图、线性商理想等）的同调性质库。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "Mathlib v4.36.0 缺少多项式环上分次模的极小分次自由分解、分次 Betti 数、Castelnuovo-Mumford 正则度 $\\mathrm{reg}$ 与分次投射维数 $\\mathrm{pd}$。"
+    },
+    {
+     "label": "Corollary 3.3",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$ 与分次投射维数 $\\mathrm{pd}$ 的定义与 Terai 对偶公式。"
+    },
+    {
+     "label": "Proposition 3.4",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$ 以及分次张量积的 K\\\"unneth 公式。"
+    },
+    {
+     "label": "Lemma 3.5",
+     "why": "Mathlib v4.36.0 缺少分次模的 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$ 与分次投射维数 $\\mathrm{pd}$。"
+    },
+    {
+     "label": "Example 3.6",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I)$ 及极小分次自由分解，无法形式化特征 2 与特征 3 下正则度的差异；此外须特别指出印刷版存在明显笔误：正文声明 $I \\subset R = K[x_1,\\ldots,x_{10}]$，但列出的生成元包含 $x_2x_{11}, x_3x_{11}, x_4x_{11}, x_8x_{11}, x_9x_{11}, x_{10}x_{11}$，引用了不在 $R$ 中的变量 $x_{11}$。"
+    },
+    {
+     "label": "Theorem 3.7",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$、分次 Betti 数及极小分次自由分解，该定理全部条目均涉及 $\\mathrm{reg}$ 与 $\\mathrm{pd}$。"
+    },
+    {
+     "label": "Proposition 3.8",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I(\\mathcal{C}))$。"
+    },
+    {
+     "label": "Corollary 3.9",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I(\\mathcal{C}))$。"
+    },
+    {
+     "label": "Corollary 3.10",
+     "why": "Mathlib v4.36.0 缺少分次环 $R/I_c(\\mathcal{C})$ 的 Cohen-Macaulay 性与 Castelnuovo-Mumford 正则度（证明依赖 Eagon-Reiner 定理及 $\\mathrm{reg}$）。"
+    },
+    {
+     "label": "Example 3.11",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I(G))$ 以及 $R/I_c(G)$ 的 Cohen-Macaulay 性质。"
+    },
+    {
+     "label": "Lemma 3.12",
+     "why": "Mathlib v4.36.0 缺少有限生成分次 $R$-模的 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$。"
+    },
+    {
+     "label": "Theorem 3.14",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I(G))$。"
+    },
+    {
+     "label": "Corollary 3.15",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I(G))$。"
+    },
+    {
+     "label": "Proposition 3.16",
+     "why": "Mathlib v4.36.0 缺少单项式理想的 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$。"
+    },
+    {
+     "label": "Corollary 3.17",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$。"
+    },
+    {
+     "label": "Corollary 3.18",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$ 与 co-CM 集族（即 $R/I_c(\\mathcal{C})$ 的 Cohen-Macaulay 性）的定义。"
+    },
+    {
+     "label": "Theorem 3.19",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I(G))$。"
+    },
+    {
+     "label": "Theorem 3.20",
+     "why": "Mathlib v4.36.0 缺少 Hilbert 级数的 $a$-不变量 $a(R/I)$、Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I)$ 以及 Cohen-Macaulay 分次环定义。"
+    },
+    {
+     "label": "Theorem 3.21",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$、分次投射维数 $\\mathrm{pd}$ 及算术秩 $\\mathrm{ara}(I)$。"
+    },
+    {
+     "label": "Theorem 3.22",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(I)$ 以及理想的算术次数 $\\mathrm{arith\\text{-}deg}(I)$。"
+    },
+    {
+     "label": "Conjecture 3.23",
+     "why": "Eisenbud-Goto 猜想（非已证定理，且一般情形已被 McCullough-Peeva 否定），同时 Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}$ 与分次环次数 $\\deg(R/\\mathfrak{p})$。"
+    },
+    {
+     "label": "Theorem 3.24",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I)$ 与分次环次数 $\\deg(R/I)$。"
+    },
+    {
+     "label": "Theorem 3.26",
+     "why": "Mathlib v4.36.0 缺少单纯复形 $i$-骨架 $\\Delta^i$ 的 Cohen-Macaulay 性（Reisner 判准 / Stanley-Reisner 环深度刻画）。"
+    },
+    {
+     "label": "Theorem 3.28",
+     "why": "Mathlib v4.36.0 缺少单纯复形的序列 Cohen-Macaulay 性与 Cohen-Macaulay 性的定义（Duval 定理）。"
+    },
+    {
+     "label": "Corollary 3.29",
+     "why": "Mathlib v4.36.0 缺少分次环 $R/I(\\mathcal{C})$ 的 Cohen-Macaulay 与序列 Cohen-Macaulay 定义。"
+    },
+    {
+     "label": "Theorem 3.31",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I_c(\\mathcal{C}))$ 与序列 Cohen-Macaulay 环定义。"
+    },
+    {
+     "label": "Remark 3.32",
+     "why": "关于 Alexander 对偶与阻塞集族 $\\mathcal{C}^\\vee$ 记号 $\\alpha_0'(\\mathcal{C}), \\alpha_0'(\\mathcal{C}^\\vee)$ 的附注，依赖 Stanley-Reisner Alexander 对偶等式及非空边集约定，非独立主结论。"
+    },
+    {
+     "label": "Corollary 3.33",
+     "why": "Mathlib v4.36.0 缺少分次投射维数 $\\mathrm{pd}_R(R/I(\\mathcal{C}))$ 与序列 Cohen-Macaulay 环定义。"
+    },
+    {
+     "label": "Example 3.34",
+     "why": "Mathlib v4.36.0 缺少分次投射维数 $\\mathrm{pd}_R(R/I(G))$ 以及弦图序列 Cohen-Macaulay 性与 Auslander-Buchsbaum 公式。"
+    },
+    {
+     "label": "Corollary 3.35",
+     "why": "Mathlib v4.36.0 缺少 Castelnuovo-Mumford 正则度 $\\mathrm{reg}(R/I(\\mathcal{C}))$。"
+    },
+    {
+     "label": "Example 3.36",
+     "why": "Mathlib v4.36.0 缺少序列 Cohen-Macaulay 环定义与分次投射维数 $\\mathrm{pd}(R/I(C_6))$。"
+    },
+    {
+     "label": "Theorem 3.37",
+     "why": "Mathlib v4.36.0 缺少 Auslander-Buchsbaum 公式及 Stanley-Reisner 边环的深度上界 $\\mathrm{depth}\\, R/I(G) \\le \\beta_0'(G)$。"
+    },
+    {
+     "label": "Corollary 3.38",
+     "why": "Mathlib v4.36.0 缺少分次多项式商环的深度-维数不等式 $\\mathrm{depth}\\, R/I(G) \\le \\dim R/I(G)$ 以及边环维数公式 $\\dim R/I(G) = \\beta_0(G)$。"
+    },
+    {
+     "label": "Question 4.1",
+     "why": "开放研究问题（询问单项式理想稳定指标的有效上界），并非具有真值的数学命题。"
+    },
+    {
+     "label": "Question 4.2",
+     "why": "开放研究问题（询问哪些素理想属于充分大幂次的伴随素理想），并非具有真值的数学命题。"
+    },
+    {
+     "label": "Question 4.3",
+     "why": "开放研究问题（询问对单个伴随素理想 $\\mathfrak{p}$ 能否找到精确阈值 $N_{\\mathfrak{p}}$），并非具有真值的数学命题。"
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "Mathlib v4.36.0 缺少单项式理想伴随素理想稳定指标 $N$ 的代数理论与 Hoa 的整数规划/Graver 基上界框架。"
+    },
+    {
+     "label": "Theorem 4.6",
+     "why": "Mathlib v4.36.0 缺少交换环中理想幂的整闭包 $\\overline{I^t}$ 的定义与性质。"
+    },
+    {
+     "label": "Lemma 4.7",
+     "why": "Mathlib v4.36.0 缺少多项式环中理想幂的整闭包 $\\overline{I^t}$ 的定义与性质。"
+    },
+    {
+     "label": "Lemma 4.11",
+     "why": "Mathlib v4.36.0 缺少不相交变元块张量积环上单项式理想和幂次的伴随素理想分解定理（且需注意印刷版未排除 $I_1 = (0)$，此时若 $I_2$ 不具持久性则第二条结论失效）。"
+    },
+    {
+     "label": "Theorem 4.13",
+     "why": "依赖于非二分连通图通过 Proposition 4.12 递归生成的嵌入伴随素理想族 $\\mathrm{Ass}(R/I^t)^*$ 及稳定指标 $N$，Mathlib v4.36.0 无相应基础设施。"
+    },
+    {
+     "label": "Corollary 4.14",
+     "why": "直接依赖 Theorem 4.13 的稳定指标 $N$、嵌入伴随素理想族 $\\mathrm{Ass}(R/I^t)^*$ 以及带自环图的极化归约，Mathlib v4.36.0 无相应基础设施。"
+    },
+    {
+     "label": "Corollary 4.15",
+     "why": "直接依赖 Theorem 4.13 对 $(I_1, I_2)$ 稳定指标与 $\\mathrm{Ass}(R/I^t)^*$ 的结构性结论，Mathlib v4.36.0 无相应基础设施。"
+    },
+    {
+     "label": "Question 4.16",
+     "why": "开放研究问题（无平方单项式理想的持久性问题），并非断言性结论（后来已知一般情形为否）。"
+    },
+    {
+     "label": "Theorem 4.17",
+     "why": "Mathlib v4.36.0 缺少伴随分次环 $\\mathrm{gr}_I(R)$、Rees 代数 $R[It]$ 以及零阶局部上同调的 $a$-不变量 $a^0_{R[It]_+}(\\mathrm{gr}_I(R))$。"
+    },
+    {
+     "label": "Theorem 4.19",
+     "why": "Mathlib v4.36.0 缺少 Noether 环中理想幂的整闭包 $\\overline{I^t}$ 定义与 McAdam 理论。"
+    },
+    {
+     "label": "Example 4.21",
+     "why": "结论依赖强完美图定理及 Francisco-H\\`a-Van Tuyl 关于完美图覆盖理想幂次伴随素理想的完整刻画，Mathlib v4.36.0 缺少相关图论与代数理论。"
+    },
+    {
+     "label": "Lemma 4.22",
+     "why": "Mathlib v4.36.0 缺少伴随分次环 $\\mathrm{gr}_I(R) = \\bigoplus_{k \\ge 0} I^k/I^{k+1}$ 的分次环结构及其一次正则元理论。"
+    },
+    {
+     "label": "Theorem 4.27",
+     "why": "Mathlib v4.36.0 缺少有理多面体 $Q(A) = \\{x \\ge 0 : xA \\ge \\mathbf{1}\\}$ 的整性理论以及 Lehman 极小非理想集族定理。"
+    },
+    {
+     "label": "Example 4.28",
+     "why": "Mathlib v4.36.0 缺少 Rees 代数 $R[It]$、其整闭包 $\\overline{R[It]}$ 的正规性以及理想幂整闭包 $\\overline{I^i}$ 的定义。"
+    },
+    {
+     "label": "Conjecture 4.33",
+     "why": "著名的 Conforti-Cornu\\'ejols 公开猜想（至今未决），并非已证数学结论。"
+    },
+    {
+     "label": "Theorem 4.34",
+     "why": "Mathlib v4.36.0 缺少 Rees 代数 $R[It]$、符号 Rees 代数 $R_s(I)$、伴随分次环 $\\mathrm{gr}_I(R)$ 的约化性及理想幂整闭包 $\\overline{I^i}$。"
+    },
+    {
+     "label": "Conjecture 4.35",
+     "why": "关于填充性质蕴含 Rees 代数 $R[It]$ 正规性的公开猜想，且 Mathlib v4.36.0 缺少 Rees 代数正规性理论。"
+    },
+    {
+     "label": "Proposition 4.37",
+     "why": "Mathlib v4.36.0 缺少集合覆盖多面体 $Q(A)$ 整性的有理多面体几何定义与理论。"
+    },
+    {
+     "label": "Corollary 4.38",
+     "why": "证明依赖全幺模矩阵的 Hoffman-Kruskal 定理、多面体 $Q(A)$ 的 TDI 整性及 Theorem 4.34 对 $I$ 与对偶 $I^\\vee$ 的等价刻画，Mathlib v4.36.0 缺少全幺模性与有理多面体整性库。"
+    },
+    {
+     "label": "Proposition 4.39",
+     "why": "Mathlib v4.36.0 缺少集合覆盖多面体 $Q(A)$ 整性以及理想解析展度（analytic spread）$\\ell(I) = \\dim(R[It]/\\mathfrak{m}R[It])$。"
+    },
+    {
+     "label": "Theorem 4.40",
+     "why": "Mathlib v4.36.0 缺少理想解析展度 $\\ell(I)$、伴随分次环 $\\mathrm{gr}_I(R)$ 及其 Cohen-Macaulay 性（Burch 定理）。"
+    },
+    {
+     "label": "Theorem 4.41",
+     "why": "Mathlib v4.36.0 缺少 Cohen-Macaulay 环、Rees 代数 $R[It]$ 及伴随分次环 $\\mathrm{gr}_I(R)$ 的 Cohen-Macaulay 理论。"
+    },
+    {
+     "label": "Proposition 4.42",
+     "why": "Mathlib v4.36.0 缺少集合覆盖多面体 $Q(A)$ 整性及理想解析展度 $\\ell(I)$。"
+    },
+    {
+     "label": "Conjecture 4.43",
+     "why": "关于具填充性质的理想满足 $\\mathrm{depth}(R/I^i) \\ge 1$ 的公开猜想，非已证结论。"
+    },
+    {
+     "label": "Proposition 4.44",
+     "why": "证明依赖 Seymour 关于具填充性质的拟阵基集族结构定理与 Theorem 4.34 的代数等价，Mathlib v4.36.0 缺少拟阵基集族的排除子式/多面体理论。"
+    },
+    {
+     "label": "Proposition 4.45",
+     "why": "Mathlib v4.36.0 缺少伴随分次环 $\\mathrm{gr}_I(R)$ 的约化性与 Rees 代数 $R[It]$ 的正规性定义。"
+    },
+    {
+     "label": "Theorem 4.47",
+     "why": "Seymour 关于二元集族 MFMC 性质的 $\\mathcal{Q}_6$-排除子式定理，依赖正则拟阵分解理论，Mathlib v4.36.0 无相关基础设施。"
+    },
+    {
+     "label": "Corollary 4.48",
+     "why": "直接由 Seymour 的 Theorem 4.47 推出，依赖二元集族与正则拟阵排除子式理论，Mathlib v4.36.0 无相关基础设施。"
+    },
+    {
+     "label": "Proposition 4.49",
+     "why": "Mathlib v4.36.0 缺少有理多面体 $P(A) = \\{x \\ge 0 : xA \\le \\mathbf{1}\\}$ 与 $Q(A)$ 的整性理论。"
+    },
+    {
+     "label": "Theorem 4.50",
+     "why": "证明依赖 Meyniel 图的图论分解理论及极大团多面体的 TDI/整性理论，Mathlib v4.36.0 无相关基础设施。"
+    },
+    {
+     "label": "Theorem 4.52",
+     "why": "证明依赖关联矩阵列线性无关的 $\\alpha_0 = 2$ 一致集族集合覆盖多面体 $Q(A)$ 的顶点整性与 TDI 刻画，Mathlib v4.36.0 缺少有理多面体整性库。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -180634,6 +181072,566 @@
     "at": "2026-12-13T08:48:24Z",
     "module": "Audit.A3069",
     "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3065.claim_1": {
+   "id": "A3065.claim_1",
+   "form": "A3065",
+   "paper": "1810.10402",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1.1",
+   "original": "Lemma 3.1.1. For $1 \\leq a, b, c \\leq 3$, and $a, b, c$ are distinct, we have $\\frac{\\partial W^{fr}_3}{\\partial B_a} = \\mu_{bc}$, $\\frac{\\partial W^{fr}_3}{\\partial I_{ab}} = J_{ab} B_c$, $\\frac{\\partial W^{fr}_3}{\\partial J_{ab}} = B_c I_{ab}$.",
+   "plain": "对任意维数向量 (n, r_1, r_2, r_3) 与加框箭图表示 M = (B_i, I_{ab}, J_{ab}) ∈ M_{\\vec{r}}(n)，其中 \\mu_{12} = [B_1, B_2] + I_{12} J_{12}，\\mu_{13} = [B_1, B_3] + I_{13} J_{13}，\\mu_{23} = [B_2, B_3] + I_{23} J_{23}，势函数迹 tr(W^{fr}_3) = tr(B_3 \\mu_{12} + B_2 \\mu_{13} + B_1 \\mu_{23})。引理断言关于 B_a、I_{ab}、J_{ab} 的矩阵偏导数（按迹配对 d/dt|_{t=0} tr(W^{fr}_3(M + tX)) = tr(G X)，亦等价于路代数循环导数）满足 \\partial W^{fr}_3 / \\partial B_1 = \\mu_{23}、\\partial W^{fr}_3 / \\partial B_2 = \\mu_{13}、\\partial W^{fr}_3 / \\partial B_3 = \\mu_{12} 以及 \\partial W^{fr}_3 / \\partial I_{ab} = J_{ab} B_c、\\partial W^{fr}_3 / \\partial J_{ab} = B_c I_{ab}。按原文定义 \\mu_{13} = [B_1, B_3] + I_{13} J_{13}，该引理在 a = 2 处有实质符号错误：实际偏导为 [B_3, B_1] + I_{13} J_{13} = -[B_1, B_3] + I_{13} J_{13} ≠ \\mu_{13}（当 n = 2, r_1 = r_2 = r_3 = 0, B_1 = E_{01}, B_2 = 0, B_3 = E_{10}, X = E_{00} 时导数为 -1 ≠ 1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3065,
+    "at": "2026-12-13T08:49:24Z",
+    "module": "Audit.A3065",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3065.claim_2": {
+   "id": "A3065.claim_2",
+   "form": "A3065",
+   "paper": "1810.10402",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2.2",
+   "original": "Proposition 3.2.2. Assume $(B_i, I_{ab}, J_{ab})_{i \\in \\underline{3}, ab \\in \\overline{3}}$ is in the critical locus of $W^{fr}_3$. That is, $(B_i, I_{ab}, J_{ab})$ satisfies the following equations: $\\mu_{12} = [B_1, B_2] + I_{12} J_{12} = 0$, $\\mu_{13} = [B_1, B_3] + I_{13} J_{13} = 0$, $\\mu_{23} = [B_2, B_3] + I_{23} J_{23} = 0$, $J_{12} B_3 = 0$, $J_{13} B_2 = 0$, $J_{23} B_1 = 0$, $B_3 I_{12} = 0$, $B_2 I_{13} = 0$, $B_1 I_{23} = 0$. Then, the condition (3.1) is equivalent to (3.2).",
+   "plain": "对任意维数向量 (n, r_1, r_2, r_3) 与加框箭图表示 (B_i, I_{ab}, J_{ab}) ∈ M_{\\vec{r}}(n)，若其满足命题显式列出的 9 个方程 \\mu_{12} = \\mu_{13} = \\mu_{23} = 0、J_{12} B_3 = J_{13} B_2 = J_{23} B_1 = 0 与 B_3 I_{12} = B_2 I_{13} = B_1 I_{23} = 0（注：因 Lemma 3.1.1 在 B_2 处有符号笔误，W^{fr}_3 实际临界轨迹含 [B_3, B_1] + I_{13} J_{13} = 0，而命题正文以“That is”直接指明此 9 个方程），则稳定性条件 (3.1)（C<B_1, B_2, B_3> I_{12}(C^{r_3}) + C<B_1, B_2, B_3> I_{13}(C^{r_2}) + C<B_1, B_2, B_3> I_{23}(C^{r_1}) = C^n）与强稳定性条件 (3.2)（C<B_1, B_2> I_{12}(C^{r_3}) + C<B_1, B_3> I_{13}(C^{r_2}) + C<B_2, B_3> I_{23}(C^{r_1}) = C^n）等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3065,
+    "at": "2026-12-13T08:49:24Z",
+    "module": "Audit.A3065",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3065.claim_3": {
+   "id": "A3065.claim_3",
+   "form": "A3065",
+   "paper": "1810.10402",
+   "user": "lizaixi01",
+   "label": "Lemma 4.2.1",
+   "original": "Lemma 4.2.1. $\\operatorname{Crit}(\\operatorname{tr}(W_3)_n) = \\{(B_1, B_2, B_3) \\in \\mathfrak{gl}_n^3 \\mid [B_1, B_2] = 0, [B_2, B_3] = 0, [B_1, B_3] = 0\\}$.",
+   "plain": "对任意 n ∈ N 和三元组 (B_1, B_2, B_3) ∈ gl_n(C)^3，其为势函数迹 tr(W_3)_n(B_1, B_2, B_3) = tr(B_1 [B_2, B_3]) 的临界点（即沿所有方向 (X_1, X_2, X_3) ∈ gl_n(C)^3 的方向导数为 0）当且仅当 [B_1, B_2] = 0、[B_2, B_3] = 0 且 [B_1, B_3] = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3065,
+    "at": "2026-12-13T08:49:24Z",
+    "module": "Audit.A3065",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3065.claim_4": {
+   "id": "A3065.claim_4",
+   "form": "A3065",
+   "paper": "1810.10402",
+   "user": "lizaixi01",
+   "label": "Lemma 5.2.3",
+   "original": "Lemma 5.2.3. (1) Notations are as in (5.3). We have $p^{-1}(\\mathcal{M}_{\\vec{r}'}(n')^{st} \\times \\mathcal{M}_{\\vec{r}''}(n'')^{st}) \\subset \\eta^{-1}(\\mathcal{M}_{\\vec{r}}(n)^{st}) \\subset p^{-1}(\\mathcal{M}_{\\vec{r}'}(n') \\times \\mathcal{M}_{\\vec{r}''}(n'')^{st})$. (2) Notations are as in (5.2). We have $p^{-1}(\\mathcal{M}_{\\vec{r}'}(n')^{st} \\times \\mathcal{M}_{\\vec{r}''}(n'')^{st} \\times \\mathcal{M}_{\\vec{r}'''}(n''')^{st}) \\subset \\eta^{-1}(\\mathcal{M}_{\\vec{r}}(n)^{st})$.",
+   "plain": "(1) 设 V 与加框空间 E_1, E_2, E_3 为复向量空间并固定子空间 V_1 ⊆ V 与 (E_c)_1 ⊆ E_c，对保持该子空间对的加框表示 M ∈ Z：若子表示与商表示均稳定，则 M 本身稳定；反之若 M 稳定，则商表示稳定。(2) 固定两步旗 F_1 ⊆ F_2 ⊆ V 与 (E_c)_1 ⊆ (E_c)_2 ⊆ E_c，对保持该旗的加框表示 M ∈ F：若三个诱导子商表示（在 F_1、F_2/F_1、V/F_2 上）均稳定，则 M 本身稳定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3065,
+    "at": "2026-12-13T08:49:24Z",
+    "module": "Audit.A3065",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3065.claim_5": {
+   "id": "A3065.claim_5",
+   "form": "A3065",
+   "paper": "1810.10402",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1.1",
+   "original": "Lemma 6.1.1. The ADHM equations $[B_a, B_b] + I_{ab} J_{ab} = 0$, $B_a I_{bc} = 0$, $J_{ab} B_c = 0$, where $\\{a, b, c\\} = \\{1, 2, 3\\}$, imply $d_2 \\circ d_1 = 0$, and $d_3 \\circ d_2 = 0$.",
+   "plain": "对任意维数向量 (n, r_1, r_2, r_3) 与加框表示 (B_i, I_{ab}, J_{ab}) ∈ M_{\\vec{r}}(n)，若满足 ADHM 方程 [B_1, B_2] + I_{12} J_{12} = 0、[B_1, B_3] + I_{13} J_{13} = 0、[B_2, B_3] + I_{23} J_{23} = 0、B_3 I_{12} = B_2 I_{13} = B_1 I_{23} = 0、J_{12} B_3 = J_{13} B_2 = J_{23} B_1 = 0，则由原文显式分块矩阵给出的线性映射 d_1、d_2、d_3（注：原文箭头图第三项中 E_{r_1} 与 E_{r_3} 的书写次序与 d_2、d_3 显式矩阵块次序对调，形式化按显式矩阵块的良定直和次序）满足 d_2 ∘ d_1 = 0 与 d_3 ∘ d_2 = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3065,
+    "at": "2026-12-13T08:49:24Z",
+    "module": "Audit.A3065",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3065.claim_6": {
+   "id": "A3065.claim_6",
+   "form": "A3065",
+   "paper": "1810.10402",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1.2",
+   "original": "Lemma 6.1.2. The stability condition (3.1) implies the map $d_3$ is surjective.",
+   "plain": "对任意维数向量 (n, r_1, r_2, r_3) 与加框表示 M = (B_i, I_{ab}, J_{ab}) ∈ M_{\\vec{r}}(n)，若 M 满足稳定性条件 (3.1)，则线性映射 d_3 = [B_1, B_2, B_3, I_{12}, I_{13}, I_{23}] 为满射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3065,
+    "at": "2026-12-13T08:49:24Z",
+    "module": "Audit.A3065",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_1": {
+   "id": "A3062.claim_1",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Theorem 2.9",
+   "original": "If $G$ is a $B$-graph, then $\\beta_0(G) \\leq \\alpha_0(G)$.",
+   "plain": "若有限简单图 $G$ 是 $B$-图（无孤立顶点且存在由最大独立集构成的族覆盖 $G$ 的所有顶点），则 $G$ 的独立数 $\\beta_0(G)$ 不超过最小顶点覆盖数 $\\alpha_0(G)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_2": {
+   "id": "A3062.claim_2",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Lemma 3.30",
+   "original": "Let $\\mathcal{C}$ be a clutter and let $\\Delta = \\Delta_{\\mathcal{C}}$ be its independence complex. If $\\beta_0'(\\mathcal{C})$ is the cardinality of a smallest maximal independent set of $\\mathcal{C}$, then $\\Delta^{[i]} = \\Delta^i$ for $i \\leq \\beta_0'(\\mathcal{C}) - 1$.",
+   "plain": "设 $\\mathcal{C}$ 是有限集族（clutter），$\\Delta = \\Delta_{\\mathcal{C}}$ 是其独立复形，$\\beta_0'(\\mathcal{C})$ 是极小极大独立集的基数，则对任意整数 $i \\le \\beta_0'(\\mathcal{C}) - 1$，纯 $i$-骨架 $\\Delta^{[i]}$ 与 $i$-骨架 $\\Delta^i$ 相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_3": {
+   "id": "A3062.claim_3",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Proposition 3.39",
+   "original": "If $\\mathcal{C}$ is a $d$-uniform clutter and $I = I(\\mathcal{C})$, then $e(R/I) \\leq d^{\\alpha_0(\\mathcal{C})}$.",
+   "plain": "若 $\\mathcal{C}$ 是 $d$-一致集族（每条边恰好含 $d$ 个顶点），$I = I(\\mathcal{C})$ 是其边理想，则边环 $R/I$ 的重数 $e(R/I)$（即基数为 $\\beta_0(\\mathcal{C})$ 的独立集个数）不超过 $d^{\\alpha_0(\\mathcal{C})}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_4": {
+   "id": "A3062.claim_4",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Corollary 4.32",
+   "original": "If a clutter $\\mathcal{C}$ has the max-flow min-cut property, then $\\mathcal{C}$ has the packing property.",
+   "plain": "若集族 $\\mathcal{C}$ 具有最大流最小割（MFMC）性质，则 $\\mathcal{C}$ 具有填充（packing）性质（即其每个子式都满足 K\\\"onig 性质 $\\alpha_0 = \\beta_1$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_5": {
+   "id": "A3062.claim_5",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Lemma 4.4",
+   "original": "Let $I$ be a monomial ideal. Then $\\mathrm{Ass}(I^{t-1}/I^t) = \\mathrm{Ass}(R/I^t)$.",
+   "plain": "按印刷版原样形式化（取自然幂次 $t \\ge 1$）：对任意单项式理想 $I \\subseteq K[V]$，有 $\\mathrm{Ass}(I^{t-1}/I^t) = \\mathrm{Ass}(R/I^t)$。该陈述遗漏了 $I \\ne (0)$ 的前提：当 $I = (0)$ 且 $t = 2$ 时，$I^1/I^2 = 0$ 的伴随素理想集为空，而 $R/I^2 = R$ 有伴随素理想 $(0)$，故命题按印刷版不成立（已证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_6": {
+   "id": "A3062.claim_6",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Proposition 4.23",
+   "original": "Let $G$ be a graph containing a leaf $x$ and let $I = I(G)$ be its edge ideal. Then $\\mathrm{Ass}(R/I^t) \\subset \\mathrm{Ass}(R/I^{t+1})$ for all $t$. That is, the sets of associated primes of the powers of $I$ form an ascending chain.",
+   "plain": "设有限简单图 $G$ 包含一个叶顶点 $x$（恰有一个邻点），$I = I(G)$ 为其边理想，则对所有自然数 $t$，有 $\\mathrm{Ass}(R/I^t) \\subseteq \\mathrm{Ass}(R/I^{t+1})$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_7": {
+   "id": "A3062.claim_7",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Example 4.18",
+   "original": "Let $I = (x_1x_2^2x_3, x_2x_3^2x_4, x_3x_4^2x_5, x_4x_5^2x_1, x_5x_1^2x_2)$. If $\\mathfrak{m} = (x_1, x_2, x_3, x_4, x_5)$, then $\\mathfrak{m} \\in \\mathrm{Ass}(R/I^t)$ for $t = 1, 4$, but $\\mathfrak{m} \\notin \\mathrm{Ass}(R/I^t)$ for $t = 2, 3$.",
+   "plain": "对任意域 $K$ 上的多项式环 $K[x_1,\\dots,x_5]$ 中的单项式理想 $I = (x_1x_2^2x_3, x_2x_3^2x_4, x_3x_4^2x_5, x_4x_5^2x_1, x_5x_1^2x_2)$ 和极大齐次理想 $\\mathfrak{m} = (x_1,\\dots,x_5)$，有 $\\mathfrak{m} \\in \\mathrm{Ass}(R/I^t)$ 当 $t=1,4$，且 $\\mathfrak{m} \\notin \\mathrm{Ass}(R/I^t)$ 当 $t=2,3$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_8": {
+   "id": "A3062.claim_8",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Proposition 4.12",
+   "original": "Let $\\mathfrak{p} \\in \\mathrm{Ass}(R/I^t)$. Using the notation from above, assume $\\mathfrak{p}_1 = (I_1^t : c)$ for some monomial $c \\in R_a$ of degree at most $2t-1$. Let $x \\in \\mathfrak{p}_1$. Let $\\mathfrak{p}_1' = \\mathfrak{p}_1 \\cup N(x)$, and let $\\mathfrak{p}_2'$ be any minimal vertex cover of the edges of $G_2'$ where $G_2'$ is the induced subgraph of $G$ on the vertices $V \\setminus \\mathfrak{p}_1'$. Let $N_2' = \\bigcup_{x \\in \\mathfrak{p}_1'} N(x) \\setminus (\\mathfrak{p}_1' \\cup \\mathfrak{p}_2')$. Let $G_1'$ be the induced subgraph of $G$ with vertices in $\\mathfrak{p}_1' \\cup N_2'$. Then $\\mathfrak{p}' = (\\mathfrak{p}_1', \\mathfrak{p}_2') \\in \\mathrm{Ass}(R/I^{t+1})$.",
+   "plain": "沿用第 4 节紧邻前文的记号（$G$ 无孤立顶点，$t \\ge 1$，$\\mathfrak{p} \\in \\mathrm{Ass}(R/I^t)$，由 $I_{\\mathfrak{p}}$ 的一次与二次生成元定义 $\\mathfrak{p}_a, N_1, \\mathfrak{p}_1, N_2, I_1$）：若存在次数不超过 $2t-1$ 且仅含 $\\mathfrak{p}_a$ 中变量的单项式 $c$ 使得 $(I_1^t : c) = \\mathfrak{p}_1$，则对任意 $x \\in \\mathfrak{p}_1$、令 $\\mathfrak{p}_1' = \\mathfrak{p}_1 \\cup N(x)$，并对 $G$ 在 $V \\setminus \\mathfrak{p}_1'$ 上的导出子图 $G_2'$ 的任意极小顶点覆盖 $\\mathfrak{p}_2'$，均有 $(\\mathfrak{p}_1', \\mathfrak{p}_2') \\in \\mathrm{Ass}(R/I^{t+1})$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_9": {
+   "id": "A3062.claim_9",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Corollary 4.10",
+   "original": "Suppose $G$ is a connected graph containing an odd cycle of length $2k+1$ and suppose that every vertex of $G$ that is not in the cycle is a leaf. Then $\\mathrm{Ass}(R/I^t) = \\mathrm{Min}(R/I) \\cup \\{\\mathfrak{m}\\}$ if $t \\geq k+1$. Moreover, when $t \\geq k+1$, $\\mathfrak{m} = (I^t : c)$ for a monomial $c$ of degree $2t-1$.",
+   "plain": "按印刷版原样形式化：设 $G$ 是连通有限简单图，包含长为 $2k+1$（$k \\ge 1$）的奇圈（未要求为无弦/导出圈），且不在该圈上的每个顶点都是叶顶点，则对 $t \\ge k+1$ 有 $\\mathrm{Ass}(R/I^t) = \\mathrm{Min}(R/I) \\cup \\{\\mathfrak{m}\\}$ 且存在 $2t-1$ 次单项式 $c$ 使 $(I^t : c) = \\mathfrak{m}$。印刷版遗漏了奇圈必须无弦（导出）的前提：取含一条弦的 5-圈加一个叶顶点（6 顶点，$k=2, t=3$），存在非极小且非极大的嵌入伴随素理想，故命题按印刷版不成立（已证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_10": {
+   "id": "A3062.claim_10",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Theorem 4.24",
+   "original": "If $I$ is a square-free monomial ideal, every proper minor of $I$ is normally torsion-free, and $\\beta_1$ is the monomial grade of $I$, then (a) $\\mathfrak{m} \\notin \\mathrm{Ass}(R/I^t)$ for $t \\leq \\beta_1$; (b) If $I$ fails the packing property, then $\\mathfrak{m} \\in \\mathrm{Ass}(R/I^{\\beta_1+1})$; (c) If $I$ is unmixed and satisfies the packing property, then $I$ is normally torsion-free.",
+   "plain": "按印刷版原样形式化：设 $I = I(\\mathcal{C})$ 为无平方单项式理想，其每个真子式均正规无挠，$\\beta_1 = \\beta_1(\\mathcal{C})$ 为其单项式深度（最大两两不相交边数），则 (a) 对 $1 \\le t \\le \\beta_1$ 有 $\\mathfrak{m} \\notin \\mathrm{Ass}(R/I^t)$；(b) 若 $\\mathcal{C}$ 不满足填充性质，则 $\\mathfrak{m} \\in \\mathrm{Ass}(R/I^{\\beta_1+1})$；(c) 若 $\\mathcal{C}$ 均质且满足填充性质，则 $I$ 正规无挠。印刷版在 (a) 中遗漏了不含一次生成元（边长 $\\ge 2$）的前提：取 $I = (x_0, x_1) \\subset \\mathbb{Q}[x_0, x_1]$，所有真子式均正规无挠且 $\\beta_1 = 2$，但在 $t = 1 \\le \\beta_1$ 时 $\\mathfrak{m} = I \\in \\mathrm{Ass}(R/I^1)$，故按印刷版不成立（已证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_11": {
+   "id": "A3062.claim_11",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Theorem 4.25",
+   "original": "(a) If $I$ is the ideal of covers of a clutter $\\mathcal{C}$, and if the induced subclutter $\\mathcal{C}_{\\mathfrak{p}}$ on the vertices in $\\mathfrak{p}$ is critically $(d+1)$-chromatic, then $\\mathfrak{p} \\in \\mathrm{Ass}(R/I^d)$ but $\\mathfrak{p} \\notin \\mathrm{Ass}(R/I^t)$ for any $t \\leq d-1$. (b) If $I$ is the ideal of covers of a perfect graph $G$, then $\\mathfrak{p} \\in \\mathrm{Ass}(R/I^t)$ if and only if the induced graph on the vertices in $\\mathfrak{p}$ is a clique of size at most $t+1$.",
+   "plain": "按印刷版原样形式化：(a) 若 $I = I_c(\\mathcal{C})$ 是集族 $\\mathcal{C}$ 的覆盖理想，且 $\\mathfrak{p}$ 上导出子集族临界 $(d+1)$-色（$d \\ge 1$），则 $\\mathfrak{p} \\in \\mathrm{Ass}(R/I^d)$ 且对 $1 \\le t \\le d-1$ 有 $\\mathfrak{p} \\notin \\mathrm{Ass}(R/I^t)$；(b) 若 $I = I_c(G)$ 是完美图 $G$ 的覆盖理想，则对 $t \\ge 1$，$\\mathfrak{p} \\in \\mathrm{Ass}(R/I^t)$ 当且仅当 $\\mathfrak{p}$ 的顶点在 $G$ 中导出大小至多 $t+1$ 的团。印刷版在 (b) 中遗漏了团的大小至少为 $2$ 的下界：取完美图 $G = K_2$、单点团 $P = \\{0\\}$、$t = 1$，$|P| = 1 \\le 2$ 但 $(x_0) \\notin \\mathrm{Ass}(\\mathbb{Q}[x_0, x_1]/(x_0, x_1))$，故按印刷版不成立（已证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_12": {
+   "id": "A3062.claim_12",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Theorem 4.8",
+   "original": "Let $G$ be a graph and $I$ its edge ideal. Then $G$ is bipartite if and only if $I$ is normally torsion-free.",
+   "plain": "设 $G$ 是有限简单图，$I = I(G)$ 是其在任意域 $K$ 上多项式环中的边理想，则 $G$ 是二分图当且仅当 $I$ 是正规无挠的（即对所有 $i \\ge 1$ 有 $\\mathrm{Ass}(R/I^i) \\subseteq \\mathrm{Ass}(R/I)$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_13": {
+   "id": "A3062.claim_13",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Lemma 4.9",
+   "original": "Suppose $G$ is a cycle of length $n = 2k+1$ and $I$ is the edge ideal of $G$. Then $\\mathrm{Ass}(R/I^t) = \\mathrm{Min}(R/I)$ if $t \\leq k$ and $\\mathrm{Ass}(R/I^t) = \\mathrm{Min}(R/I) \\cup \\{\\mathfrak{m}\\}$ if $t \\geq k+1$. Moreover, when $t \\geq k+1$, $\\mathfrak{m} = (I^t : c)$ for a monomial $c$ of degree $2t-1$.",
+   "plain": "设 $G$ 是长为 $2k+1$（$k \\ge 1$）的奇圈，$I = I(G)$ 是其边理想，则当 $1 \\le t \\le k$ 时 $\\mathrm{Ass}(R/I^t) = \\mathrm{Min}(R/I)$；当 $t \\ge k+1$ 时 $\\mathrm{Ass}(R/I^t) = \\mathrm{Min}(R/I) \\cup \\{\\mathfrak{m}\\}$，且存在次数为 $2t-1$ 的单项式 $c$ 使得 $(I^t : c) = \\mathfrak{m}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3062.claim_14": {
+   "id": "A3062.claim_14",
+   "form": "A3062",
+   "paper": "1012.5329",
+   "user": "lizaixi01",
+   "label": "Theorem 4.51",
+   "original": "If $G$ is a comparability graph and $\\mathcal{C}$ is the clutter of maximal cliques of $G$, then the edge ideal $I(\\mathcal{C})$ is normally torsion free.",
+   "plain": "若有限简单图 $G$ 是可比图（其邻接关系来自某个偏序的可比性），$\\mathcal{C}$ 是 $G$ 的所有极大团构成的集族，则边理想 $I(\\mathcal{C})$ 是正规无挠的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3062,
+    "at": "2026-12-13T08:50:21Z",
+    "module": "Audit.A3062",
+    "name": "prove_claim_14",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",

@@ -1471,18 +1471,6 @@
   "user": "wanghaoyu-hue",
   "at": "2026-12-10T03:59:51Z"
  },
- "1012.5329": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:00:45Z",
-  "issue": 2619,
-  "lead_for": [
-   {
-    "label": "Example Gversusg-v: reg 3 in char 2, reg 2 in char 3 (ring as printed)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1504.01976": {
   "status": "done",
   "auditors": [
@@ -4297,13 +4285,6 @@
   "status": "claimed",
   "at": "2026-12-13T06:17:04Z",
   "issue": 2949,
-  "version": "v3"
- },
- "1810.10402": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T06:20:10Z",
-  "issue": 2954,
   "version": "v3"
  },
  "1810.00826": {
