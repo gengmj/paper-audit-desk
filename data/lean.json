@@ -30209,6 +30209,39 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2866": {
+   "id": "A2866",
+   "paper": "1006.5440",
+   "user": "lizaixi01",
+   "issue": 2866,
+   "at": "2026-12-13T05:56:15Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 3",
+     "why": "该引理断言在 BronKerboschDegeneracy 调用 BronKerboschPivot 时，可在 Word-RAM 与邻接表数据结构模型下于 O(d(|P|+|X|)) 时间内构造辅助子图 H_{P,X}（依赖数组标记实现 O(1) 顶点成员判断及出边邻接表遍历）。Mathlib v4.36.0 缺少标准的 Word-RAM 计算模型、可变数组/邻接表指针语义与命令式伪代码时间复杂度框架，若自定义人工计费函数会导致循环论证。"
+    },
+    {
+     "label": "Lemma 4",
+     "why": "该引理断言 BronKerboschPivot 递归调用中从辅助子图 H_{P,X} 依次构造各下层子图 H_{P∩Γ(v), X∩Γ(v)} 的总运行时间为 O(|P|^2(|P|+|X|))，依赖邻接表边集遍历与 O(1) 成员标记的 RAM 时间复杂度模型。Mathlib v4.36.0 缺少标准的命令式图算法与 RAM 数据结构时间复杂度模型，无法忠实形式化该时间界。"
+    },
+    {
+     "label": "Lemma 6",
+     "why": "该引理断言 BronKerboschPivot(P_v, {v}, X_v)（不含输出极大团的时间）的执行时间为 O((d+|X_v|) 3^{|P_v|/3})，其证明直接建立在 Lemma 4 的邻接表子图构造 RAM 时间开销与命令式递归调用计费之上。Mathlib v4.36.0 缺少标准的 Word-RAM 运行时间语义，无法忠实形式化算法执行时间界。"
+    },
+    {
+     "label": "Theorem 2",
+     "why": "该定理断言 BronKerboschDegeneracy 在 n 顶点、退化度为 d 的图上以 O(dn 3^{d/3}) 总时间报告全部极大团，其结论综合了退化序线性时间计算、Lemma 3 的子图初始化时间、Lemma 6 的递归执行时间及 O(dμ) 的输出报告时间，全部属于 Word-RAM 与邻接表数据结构的渐近运行时间界。Mathlib v4.36.0 缺少标准的 RAM 算法时间复杂度形式化框架，无法忠实表述。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -138229,6 +138262,174 @@
     "at": "2026-12-13T05:55:03Z",
     "module": "Audit.A2900",
     "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2866.claim_1": {
+   "id": "A2866.claim_1",
+   "form": "A2866",
+   "paper": "1006.5440",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "A graph $G=(V,E)$ with degeneracy $d$ has at most $d(n-\\frac{d+1}{2})$ edges.",
+   "plain": "任意 n 个顶点、退化度（degeneracy，即每个非空子图都含度数不超过 d 的顶点的最小非负整数 d）为 d 的简单无向图 G，其边数不超过 d * (n - (d + 1) / 2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2866,
+    "at": "2026-12-13T05:56:15Z",
+    "module": "Audit.A2866",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2866.claim_2": {
+   "id": "A2866.claim_2",
+   "form": "A2866",
+   "paper": "1006.5440",
+   "user": "lizaixi01",
+   "label": "Observation 1",
+   "original": "When processing a clique $R$ in the ordered variant of Bron--Kerbosch, the common neighbors of $R$ can be partitioned into the set $P$ of vertices that come after the last vertex of $R$, and the set $X$ of remaining neighbors, as shown in Figure 2.",
+   "plain": "在按任意固定顶点顺序 ord（v_1, v_2, ..., v_n）执行的无枢轴有序 Bron-Kerbosch 算法中，对于从初始调用 (V, ∅, ∅) 可达的任意非空团 R 的递归调用 (P, R, X)，R 的公共邻域被划分为不相交的两部分：P 恰为在顺序 ord 下排在 R 最后顶点之后的公共邻点，X 恰为其余公共邻点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2866,
+    "at": "2026-12-13T05:56:15Z",
+    "module": "Audit.A2866",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2866.claim_3": {
+   "id": "A2866.claim_3",
+   "form": "A2866",
+   "paper": "1006.5440",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "The Bron--Kerbosch algorithm using the Tomita et al. pivoting strategy generates all and only maximal cliques containing all vertices in $R$, some vertices in $P$, and no vertices in $X$, without duplication.",
+   "plain": "对任意有限简单图 G、任意满足 Tomita 等人枢轴规则（选取 u ∈ P ∪ X 使 |P ∩ Γ(u)| 最大）的枢轴函数和任意遍历顺序，当 (P, R, X) 满足 R 为团、P 与 R 与 X 两两不相交且 P ∪ X = Γ(R) 时，带枢轴的 Bron-Kerbosch 算法无重复地生成且仅生成所有满足 R ⊆ C ⊆ R ∪ P 且 C ∩ X = ∅ 的极大团 C（其中「some vertices in P」按算法语义包含 0 个顶点即 C = R 的情形）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2866,
+    "at": "2026-12-13T05:56:15Z",
+    "module": "Audit.A2866",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2866.claim_4": {
+   "id": "A2866.claim_4",
+   "form": "A2866",
+   "paper": "1006.5440",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "Algorithm BronKerboschDegeneracy generates all and only maximal cliques without duplication.",
+   "plain": "对任意非空有限简单图 G（n > 0）、其退化度 d 及任意退化序、任意 Tomita 枢轴函数和内层遍历顺序，算法 BronKerboschDegeneracy 无重复地生成且仅生成 G 的全部极大团（按图论惯例及算法外层循环 v_0, ..., v_{n-1} 的非空图假设 n > 0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2866,
+    "at": "2026-12-13T05:56:15Z",
+    "module": "Audit.A2866",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2866.claim_5": {
+   "id": "A2866.claim_5",
+   "form": "A2866",
+   "paper": "1006.5440",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Let $T$ be a function which satisfies the following recurrence relation: $T(p) \\leq \\max_k\\{kT(p-k)\\} + dp^2$ if $p>0$, $e$ if $p=0$. Where $p$ and $k$ are integers, such that $p\\geq k$, and $d,e$ are constants greater than zero. Then, $T(p) \\leq \\max_k\\{kT(p-k)\\} + dp^2 = O(3^{p/3})$.",
+   "plain": "对任意正实常数 d, e > 0 及任意函数 T : ℕ → ℝ，若 T(0) ≤ e 且对所有正整数 p > 0 有 T(p) ≤ max_{1 ≤ k ≤ p} (k * T(p - k)) + d * p^2（按递推关系及 Tomita 等人定理 3 的语义取正整数 1 ≤ k ≤ p），则存在常数 C > 0 使得对所有 p > 0 有 T(p) ≤ max_{1 ≤ k ≤ p} (k * T(p - k)) + d * p^2 ≤ C * 3^(p/3)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2866,
+    "at": "2026-12-13T05:56:15Z",
+    "module": "Audit.A2866",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2866.claim_6": {
+   "id": "A2866.claim_6",
+   "form": "A2866",
+   "paper": "1006.5440",
+   "user": "lizaixi01",
+   "label": "Theorem 3",
+   "original": "Let $d$ be a multiple of 3 and $n\\ge d+3$. Then the largest possible number of maximal cliques in an $n$-vertex graph with degeneracy $d$ is $(n-d)3^{d/3}$.",
+   "plain": "设 d 为 3 的倍数且 n ≥ d + 3，则所有 n 顶点、退化度恰为 d 的简单无向图的极大团个数均不超过 (n - d) * 3^(d/3)，且存在 n 顶点、退化度恰为 d 的简单无向图其极大团个数恰等于 (n - d) * 3^(d/3)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2866,
+    "at": "2026-12-13T05:56:15Z",
+    "module": "Audit.A2866",
+    "name": "prove_claim_6",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
