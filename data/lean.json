@@ -31917,6 +31917,24 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A2940": {
+   "id": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "issue": 2940,
+   "at": "2026-12-13T06:25:54Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -145757,6 +145775,606 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_1": {
+   "id": "A2940.claim_1",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1 (Rubinstein)",
+   "original": "For every $n$ that is an even perfect square, we can construct a Boolean $f$ on $n$ variables with $2 bs(f)={s(f)}^2=n$.",
+   "plain": "偶数完全平方数 n 上，存在 n 位布尔函数使 2bs=s²=n。这里用存在好行的函数作为见证，另行核对文中紧随其后的具体公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_2": {
+   "id": "A2940.claim_2",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2",
+   "original": "For every non-negative integer $k$ there exists a Boolean function $f$ of $n = (2k+1)^2$ variables, for which $s(f) = 2k+1$ and $bs(f) = (2k+1)(k+1)$.",
+   "plain": "对每个非负整数 k，包括 0，都在 (2k+1)² 个坐标上给出一个布尔函数，同时满足 s=2k+1、bs=(2k+1)(k+1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_3": {
+   "id": "A2940.claim_3",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1 (Rubinstein, displayed construction)",
+   "original": "For every $n$ that is an even perfect square, we can construct a Boolean $f$ on $n$ variables with $2 bs(f)={s(f)}^2=n$.\nLet $\\Delta_i$ denote the interval $\\Delta_i = \\{ (i-1) \\sqrt{n}+1, \\ldots, i \\sqrt{n} \\}$ ($i = 1, \\ldots, \\sqrt{n}$).\nLet $g_i$ denote the Boolean function defined as follows: $g_i(H) = 1$ exactly if $H \\cap \\Delta_i = \\{ 2j-1, 2j \\}$ for some $j$ such that $2j \\in \\Delta_i$.\nWe define $f$ to be join of all such $g_i$: $f(H) = g_1(H) \\wedge \\ldots \\wedge g_{\\sqrt{n}}(H)$.",
+   "plain": "按印刷的合取号逐行求与，检验所定义的具体函数是否对每个偶数平方长度都同时满足两个等式。边长 2 时，全 1 输入的四个坐标都敏感。此处只涉及显示的构造，存在性见第 1 条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_4": {
+   "id": "A2940.claim_4",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1 (Rubinstein, displayed construction) (intended)",
+   "original": "For every $n$ that is an even perfect square, we can construct a Boolean $f$ on $n$ variables with $2 bs(f)={s(f)}^2=n$.\nLet $\\Delta_i$ denote the interval $\\Delta_i = \\{ (i-1) \\sqrt{n}+1, \\ldots, i \\sqrt{n} \\}$ ($i = 1, \\ldots, \\sqrt{n}$).\nLet $g_i$ denote the Boolean function defined as follows: $g_i(H) = 1$ exactly if $H \\cap \\Delta_i = \\{ 2j-1, 2j \\}$ for some $j$ such that $2j \\in \\Delta_i$.\nWe define $f$ to be join of all such $g_i$: $f(H) = g_1(H) \\wedge \\ldots \\wedge g_{\\sqrt{n}}(H)$.",
+   "plain": "按文字 join 解释为或，只要有一行完整地选中一个相邻配对就输出 1。证明所有偶数边长上 2bs=s²=n，行列从 0 编号，配对为第 2j 和 2j+1 位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_5": {
+   "id": "A2940.claim_5",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, Theorem 2 construction and equality",
+   "original": "We will divide variables into $2k+1$ disjoint sections with $2k+1$ variables in each section. We define $f$ to be $1$ iff there is a section $x_1, x_2, \\ldots, x_{2k+1}$ such that either:\n\\item $x_{2i-1} = x_{2i} = 1$ for some $1 \\leq i \\leq k$ and all other $x_j$'s are $0$, or\n\\item $x_{2k+1} = 1$ and all other $x_j$'s are $0$.\nWe observe that for input $w = 0 \\ldots 0$ we have $s(f, w) = 2k+1$ and $bs(f, w) = (2k+1)(k+1)$. We will now prove that these are extremal values for sensitivity and block sensitivity, respectively.\nThis implies that for our function we have $bs(f) = \\frac{1}{2}{s(f)}^2+\\frac{1}{2} s(f)$.",
+   "plain": "行长 2k+1。每行的候选支集是每个固定配对以及末位单例。有一行支集恰为某个候选就输出 1。全零输入的两个局部量同时达到全局最大值，并且 2bs=s²+s。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_6": {
+   "id": "A2940.claim_6",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, maximal family count",
+   "original": "Assume that the maximal block sensitivity is achieved using $u$ blocks of size $1$ and $v$ blocks of size at least $2$. Number of blocks of size $1$ can't exceed the sensitivity of the function, therefore $u \\leq 2k+1$. The total size of all blocks is at most $u + 2v$, furthermore, the total size of all blocks can't exceed the total number of variables, therefore $u + 2v \\leq {(2k+1)}^2$.",
+   "plain": "对第 2 节构造的函数，取任意达到全局最大块敏感度的不交敏感块族。u 为单例数，v 为大小至少 2 的块数。保留印刷的总大小上界。对一般块族自然得到的是反向不等式，但此函数取到全局最大值时可以推出等号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_7": {
+   "id": "A2940.claim_7",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.3, experimental bound",
+   "original": "Our experiments show that for all functions with at most 12 variables $bs(f)$ does not exceed $\\frac{1}{2} {s(f)}^2 + \\frac{1}{2} s(f)$.",
+   "plain": "对每个 n≤12 的全部布尔函数证明 2bs≤s²+s。把原搜索的不可满足情形用不交计数和局部敏感度约束排除。小敏感度下分别分析单例、配对和极小三元块，未把猜想扩展到更大的 n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_8": {
+   "id": "A2940.claim_8",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Table 1 (unqualified caption)",
+   "original": "\\caption{All permissable $(n, s, bs)$ triples for $n \\leq 12$}\n$n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ \\\\\n$\\geq 4$ & $2$ & $3$ &  $\\geq 8$ & $4$ & $6$ &  $\\geq 10$ & $4$ & $7$ &  $\\geq 11$ & $9$ & $10$ \\\\\n$\\geq 5$ & $3$ & $4$ &  $\\geq 8$ & $6$ & $7$ &  $\\geq 10$ & $6$ & $8$ &  $12$ & $4$ & $8$ \\\\\n$\\geq 6$ & $4$ & $5$ &  $\\geq 9$ & $3$ & $6$ &  $\\geq 10$ & $8$ & $9$ &  $12$ & $6$ & $9$ \\\\\n$\\geq 7$ & $3$ & $5$ &  $\\geq 9$ & $5$ & $7$ &  $\\geq 11$ & $5$ & $8$ &  $12$ & $8$ & $10$ \\\\\n$\\geq 7$ & $5$ & $6$ &  $\\geq 9$ & $7$ & $8$ &  $\\geq 11$ & $7$ & $9$ &  $12$ & $10$ & $11$ \\\\",
+   "plain": "表题若按字面包括所有可行三元组，逐项表列条件应当等价于存在恰好有这两个量的函数。1 位恒等函数给出 s=bs=1，表中没有等值行。结合本节讨论分离的语境，严格分离的读法另列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_9": {
+   "id": "A2940.claim_9",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Table 1 (strict separation) (intended)",
+   "original": "\\caption{All permissable $(n, s, bs)$ triples for $n \\leq 12$}\n$n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ & $n$ & $s$ & $bs$ \\\\\n$\\geq 4$ & $2$ & $3$ &  $\\geq 8$ & $4$ & $6$ &  $\\geq 10$ & $4$ & $7$ &  $\\geq 11$ & $9$ & $10$ \\\\\n$\\geq 5$ & $3$ & $4$ &  $\\geq 8$ & $6$ & $7$ &  $\\geq 10$ & $6$ & $8$ &  $12$ & $4$ & $8$ \\\\\n$\\geq 6$ & $4$ & $5$ &  $\\geq 9$ & $3$ & $6$ &  $\\geq 10$ & $8$ & $9$ &  $12$ & $6$ & $9$ \\\\\n$\\geq 7$ & $3$ & $5$ &  $\\geq 9$ & $5$ & $7$ &  $\\geq 11$ & $5$ & $8$ &  $12$ & $8$ & $10$ \\\\\n$\\geq 7$ & $5$ & $6$ &  $\\geq 9$ & $7$ & $8$ &  $\\geq 11$ & $7$ & $9$ &  $12$ & $10$ & $11$ \\\\",
+   "plain": "按本节的分离问题理解，只列 bs>s。逐字编码 20 项，包括全部长度下界与 4 个长度 12 的条目。证明表列条件等价于严格分离且有函数精确实现 s、bs。构造允许添加无关输入，指标仍在全部 n 个坐标上取。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_10": {
+   "id": "A2940.claim_10",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.1, input translation",
+   "original": "We note that for any $T \\subseteq \\{1, \\ldots, n \\}$ and $g(x) = f(x^{T})$ we have $s(f) = s(g)$ and $bs(f) = bs(g)$.",
+   "plain": "对任意长度、任意函数和任意固定翻转集合，预先翻转这些坐标同时保持敏感度与块敏感度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_11": {
+   "id": "A2940.claim_11",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.1, normalization",
+   "original": "This permits us to assume, without loss of generality, that $f$ attains the maximal block sensitivity on input $0\\ldots0$, furthermore we can assume that $f(0\\ldots0) = 0$.",
+   "plain": "选择固定输入翻转集合，并在需要时将输出取反。两项全局量保持不变，全零点取值为 0 且达到最大块敏感度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_12": {
+   "id": "A2940.claim_12",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.1, reordering a given function",
+   "original": "This permits us to assume, without loss of generality, that $f$ attains the maximal block sensitivity on input $0\\ldots0$, furthermore we can assume that $f(0\\ldots0) = 0$. If $bs(f) \\geq bs$ then by reordering variables we can enforce $\\neg f(0\\ldots0) \\wedge \\bigwedge_{i}{f({{0\\ldots0}^{P_i}})}$ where $\\displaystyle P_i = \\{ \\sum_{j=1}^{i-1} p_j + 1, \\sum_{j=1}^{i-1} p_j + 2, \\ldots, \\sum_{j=1}^{i} p_j \\}$.",
+   "plain": "按固定已归一化的 f 来读，若 bs(f)≥b>0，则只重排坐标便能令覆盖 n 位的 b 个连续非空区间都敏感。两位异或在全零处达到最大值 2，但 b=1 时唯一分区要同时翻两位，任何重排均不改变函数值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_13": {
+   "id": "A2940.claim_13",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.1, satisfiability over functions",
+   "original": "In order to describe $bs(f) \\geq bs$ we constructed one SAT instance for each partition of $n$ into $bs$ parts $p_1, \\ldots, p_{bs}$. The semantic meaning for the constraint we will describe is ``there is a function which is sensitive on blocks of sizes $p_1, \\ldots, p_{bs}$''. The constraint $bs(f) \\geq bs$ is feasible if and only if there exists a partition for which the constraint described below is satisfiable. If $bs(f) \\geq bs$ then by reordering variables we can enforce $\\neg f(0\\ldots0) \\wedge \\bigwedge_{i}{f({{0\\ldots0}^{P_i}})}$ where $\\displaystyle P_i = \\{ \\sum_{j=1}^{i-1} p_j + 1, \\sum_{j=1}^{i-1} p_j + 2, \\ldots, \\sum_{j=1}^{i} p_j \\}$.",
+   "plain": "在搜索函数的存在性层面，给定 s 与正整数分块数 b，存在 s(f)≤s、bs(f)≥b 的函数，等价于某个 n 的 b 个正部件分拆对应的约束可满足，仍保留 s 的限制。区间用前缀和给出。未覆盖的输入可固定并补成无关位，因而允许更换见证函数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_14": {
+   "id": "A2940.claim_14",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.2, unary dynamic program",
+   "original": "The set of $a_i$'s was built incrementally using a dynamic programming table $\\{ c_{i,j} \\}$ ($0 \\leq i, j \\leq n$), where $c_{i,j} = 1$ iff at least $j$ of $b_1, \\ldots, b_i$ are $1$. Following the semantic meaning of $c_{i,j}$ we have the base conditions of $c_{i,0} = 1$ and $c_{i, j} = 0$ ($i < j$). Furthermore, the following recurrence holds: $c_{i,j} = (c_{i-1, j-1} \\wedge b_i) \\vee c_{i-1,j}$ ($1 \\leq j \\leq i \\leq n$).",
+   "plain": "对任意邻居值的比特串，前 i 项至少有 j 个 1 的语义满足两个边界条件和递推。反过来这些约束唯一确定 0 至 n 的整个表。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_15": {
+   "id": "A2940.claim_15",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.2, displayed output indices",
+   "original": "The set of $a_i$'s is exactly the last row of the matrix: $a_i = c_{i,n}$.",
+   "plain": "照印刷版逐项检验 a_i=c_{i,n}。排序后第一项可以为 1，但长度 2 时第一项中不可能已有两个 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_16": {
+   "id": "A2940.claim_16",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.2, last row (intended)",
+   "original": "That is, we introduced new Boolean variables $a_1, \\ldots, a_n$ and defined a set of constraints that force $a_1+a_2+\\ldots+a_n=b_1+b_2+\\ldots+b_n$ and $a_1 \\geq a_2 \\geq \\ldots \\geq a_n$, essentially sorting the $b_i$'s. The set of $a_i$'s is exactly the last row of the matrix: $a_i = c_{i,n}$.",
+   "plain": "按文字 last row 读取 c_{n,i}。证明存在降序且保留 1 的总数的序列，而且对任意满足递推的表，满足这两项要求恰好等价于逐位等于最后一行。布尔串中 1 的个数相等就是两个多重集相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_17": {
+   "id": "A2940.claim_17",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.2, local sensitivity constraint",
+   "original": "If $\\{ a_i \\}$ is a permutation of $\\{ b_i \\}$ sorted in descending order, then the constraint $s(f, w) \\leq s$ can be implemented as $(\\neg f(w) \\wedge \\neg a_{s+1}) \\vee (f(w) \\wedge a_{n-s})$.",
+   "plain": "对每个输入和任意满足排序要求的相邻值串，局部敏感度至多 s 等价于文中的析取式。两个下标都有效的范围是 0≤s<n，Lean 中转为从 0 编号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_18": {
+   "id": "A2940.claim_18",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3.2, global sensitivity constraint",
+   "original": "We constructed the constraint $s(f) \\leq s$ as a conjunction of constraints of the form $s(f, w) \\leq s$, where $w$ ranged over all $2^n$ inputs. If $\\{ a_i \\}$ is a permutation of $\\{ b_i \\}$ sorted in descending order, then the constraint $s(f, w) \\leq s$ can be implemented as $(\\neg f(w) \\wedge \\neg a_{s+1}) \\vee (f(w) \\wedge a_{n-s})$.",
+   "plain": "对任意 s，全局上界等价于全部输入的局部上界。对 s<n，再证明等价于对每一输入存在满足递推、末行读出及局部判据的辅助变量。s≥n 时所有局部上界自动成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_19": {
+   "id": "A2940.claim_19",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, function count",
+   "original": "The number of $12$-variable Boolean functions is $2^{4096}$ and a brute-force approach is clearly not feasible.",
+   "plain": "12 位输入共有 2^12 个，全部 12 变量布尔函数共有 2^4096 个。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2940.claim_20": {
+   "id": "A2940.claim_20",
+   "form": "A2940",
+   "paper": "1008.0521",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, one-bit changes in the construction",
+   "original": "\\item $f(w) = 0$. Then we claim that for each of $2k+1$ sections there is at most one bit whose change could flip the value of $f$.\nWe will call a pair ``incomplete'', if exactly one of its bits is set to $1$. We consider three cases based on the number of incomplete pairs in a section:\n\\item there are at least two ``incomplete'' pairs. Then we can't change the value of $f$ by flipping just one bit, because doing so will leave at least one ``incomplete'' pair.\n\\item there is exactly one ``incomplete'' pair $P$. We first note that we can't make the section ``good'' without flipping a bit in $P$. If unsetting the $1$-bit in $P$ makes the section ``good'', then $x_{2k+1} = 1$ or $x_{2i-1} = x_{2i} = 1$ for some $1 \\leq i \\leq k$ and setting the $0$-bit in $P$ will not make the section ``good''. If setting the $0$-bit in $P$ makes the section ``good'', then the only $1$-bit in $x$ is also in $P$ and unsetting it will not make the section ``good''. In either case there is at most one choice for the bit to alter.\n\\item there are no ``incomplete'' pairs. Then flipping any of $x_i$ for $1 \\leq i \\leq 2k$ will introduce an ``incomplete'' pair and the section will not become ``good''. Therefore there is at most one bit whose change could flip the value of $f$, namely, $x_{2k+1}$.\n\\item $f(w) = 1$. If there are two ``good'' sections, we can't change the value of $f$ by flipping just one input bit. If there is only one ``good'' section, we have at most $2k+1$ choices for the bit to alter.",
+   "plain": "当输出为 0，每行至多一个敏感坐标。若翻转某一位可使该行变好，原来不完整的配对恰是含该位的配对，故覆盖零个、一个和至少两个不完整配对的讨论。当输出为 1，每个敏感位必须同时属于所有好行，因此有两行好时没有单比特能改变输出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2940,
+    "at": "2026-12-13T06:25:54Z",
+    "module": "Audit.A2940",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
