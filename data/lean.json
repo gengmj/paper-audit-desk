@@ -22467,7 +22467,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -22622,7 +22622,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -22688,7 +22688,11 @@
     "harness_signal": "AI_AGENT",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   },
   "A2729": {
    "id": "A2729",
@@ -22816,6 +22820,22 @@
     "harness": "unknown",
     "harness_version": "unknown",
     "effort": "high"
+   },
+   "package": true
+  },
+  "A2734": {
+   "id": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "issue": 2734,
+   "at": "2026-12-13T01:55:37Z",
+   "version": "v3",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.2-sol",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
    },
    "package": true
   }
@@ -96542,6 +96562,217 @@
      "effort": "high"
     }
    }
+  },
+  "A2734.claim_1": {
+   "id": "A2734.claim_1",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.1 proof, printed tensor-power inequality after (9)",
+   "original": "$$(\\mathrm{LHS\\ of\\ (7)})^{M}\\leq 2^{-n}\\left(\\frac{(\\#X)^{n+1}}{\\prod_{i=1}^{n}\\#A_i}\\right)^{M}.$$",
+   "plain": "逐字保留印刷版的不等号。逐坐标组成的每条链，在 Lean 中由相邻坐标上的等像条件定义。只写分母各项正的有定义情形。取 n=1 且 X 和 A₁ 都为单元素集，任意正 M 的左右两边恒为 1 和 1/2，故反例也适用于原文所说的大 M。改正方向后的张量化已用于 Lemma 2.1 的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ZJYUESTC",
+    "issue": 2734,
+    "at": "2026-12-13T01:55:37Z",
+    "module": "Audit.A2734",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2734.claim_2": {
+   "id": "A2734.claim_2",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Equation (15)",
+   "original": "$a_0+b_0=a_1+b_1,\\quad a_0+b'_0=a_1+b'_1,\\quad b_1=b_2,\\quad b_2=b'_2.$",
+   "plain": "给定满足第 3 节假设且差映射单射的 G，以及原文集合 S 中的一条四元链，断言式 (15) 印出的四个等式同时成立。实现保留了末项 b₂=b′₂。反例使用 Z=ℤ、G={(0,0),(0,1)} 和四个均为 (0,0,1) 的叉形元素。f₂ 的第二个坐标实际给出 b′₁=b′₂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ZJYUESTC",
+    "issue": 2734,
+    "at": "2026-12-13T01:55:37Z",
+    "module": "Audit.A2734",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2734.claim_3": {
+   "id": "A2734.claim_3",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Theorem 1.1, (6)",
+   "original": "$\\#\\{a-b:(a,b)\\in G\\}\\leq N^{2-1/4}$.",
+   "plain": "保留阿贝尔群中有限子集的全部条件，群本身可以无限。N 是正整数，G 包含于 A×B，A、B、和值集、a+2b 投影集的基数都不超过 N。用原文等纤维对计数和编码单射证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2734,
+    "at": "2026-12-13T01:55:37Z",
+    "module": "Audit.A2734",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2734.claim_4": {
+   "id": "A2734.claim_4",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Theorem 1.1, (4)",
+   "original": "$\\#\\{a-b:(a,b)\\in G\\}\\leq N^{2-1/6}$.",
+   "plain": "N 是正整数，G 包含于 A×B，A、B 和和值集的基数均不超过 N。按第 3 节先取差值代表，再数四元链，使用实际 f₂ 给出的正确相等关系证明原文同一上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2734,
+    "at": "2026-12-13T01:55:37Z",
+    "module": "Audit.A2734",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2734.claim_5": {
+   "id": "A2734.claim_5",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.1, (7)",
+   "original": "$\\#\\{(x_0,\\ldots,x_n):f_i(x_{i-1})=f_i(x_i)\\}\\geq (\\#X)^{n+1}/\\prod_{i=1}^n\\#A_i$.",
+   "plain": "有限集合 X 与有限目标族 Aᵢ，链坐标从 x₀ 到 xₙ，映射下标从 1 到 n；公式中印刷的下限 0 将引用未定义的 f₀ 和 x₋₁。Lean 使用前一句定义的 1 至 n，目标基数为正以使商有定义。归纳时从左端而非右端选流行纤维，再用正确方向的张量增幂消除常数损失。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2734,
+    "at": "2026-12-13T01:55:37Z",
+    "module": "Audit.A2734",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2734.claim_6": {
+   "id": "A2734.claim_6",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Section 1, first digit construction",
+   "original": "$M\\geq7$; $N=3^n$; $\\#G=6^n$.",
+   "plain": "取原文 A=B 的三种数字 0、1、3 与各位不同的有序数对，按 M 进制组装。证明 A、和值像的大小为 3ⁿ，G 和差值像大小均为 6ⁿ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2734,
+    "at": "2026-12-13T01:55:37Z",
+    "module": "Audit.A2734",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2734.claim_7": {
+   "id": "A2734.claim_7",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Section 1, second digit construction",
+   "original": "$N^{\\log(8)/\\log(4)}$; $M>8$.",
+   "plain": "用原文列出的八种逐位数对，验证 A、B、和值和 a+2b 像大小均为 4ⁿ，差值像大小为 8ⁿ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2734,
+    "at": "2026-12-13T01:55:37Z",
+    "module": "Audit.A2734",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2734.claim_8": {
+   "id": "A2734.claim_8",
+   "form": "A2734",
+   "paper": "math/9906097",
+   "user": "ZJYUESTC",
+   "label": "Corollary 1.2",
+   "original": "Minkowski dimension: $(4n+3)/7$. Hausdorff dimension: $(6n+5)/11$.",
+   "plain": "对 n>1、在每个方向都含单位线段的 E，给出原文两个维数下界。Minkowski 采用上盒维数口径：每个低于所给下界的非负指数都不能作为所有足够小半径下球覆盖数的幂次上界。Hausdorff 维数直接使用 Mathlib 的 dimH。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已完成算术投影定理与维数结论的独立陈述。原文引用 Bourgain 的离散切片估计来从投影上界推出两种维数界；尚缺从球覆盖到有限切片、再到 Hausdorff 覆盖的正式论证。"
   }
  }
 }
