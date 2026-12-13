@@ -24069,9 +24069,69 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2580s31": {
+   "id": "A2580s31",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-13T03:51:42Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_31"
+  },
+  "A2573s5": {
+   "id": "A2573s5",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T03:51:42Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_5"
+  },
+  "A2573s6": {
+   "id": "A2573s6",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T03:51:42Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_6"
+  },
+  "A2573s7": {
+   "id": "A2573s7",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T03:51:42Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_7"
+  },
+  "A2573s9": {
+   "id": "A2573s9",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T03:51:42Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_9"
+  },
+  "A2573s10": {
+   "id": "A2573s10",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T03:51:42Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_10"
   }
  },
  "claims": {
@@ -70494,7 +70554,13 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1,
+    "errors": [
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+    ]
+   }
   },
   "A2573.claim_5": {
    "id": "A2573.claim_5",
@@ -70515,7 +70581,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s5.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s5"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -70545,7 +70618,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_6": {
    "id": "A2573.claim_6",
@@ -70596,7 +70672,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_7": {
    "id": "A2573.claim_7",
@@ -70647,7 +70726,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_8": {
    "id": "A2573.claim_8",
@@ -70693,7 +70775,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s9.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s9"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -70723,7 +70812,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_10": {
    "id": "A2573.claim_10",
@@ -70744,7 +70836,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s10.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s10"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -70774,7 +70873,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_11": {
    "id": "A2573.claim_11",
@@ -71564,11 +71666,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2580s11.lean:24:58: Application type mismatch: The argument",
-     "error: Sub/S2580s11.lean:24:40: Application type mismatch: The argument",
-     "error: Sub/S2580s11.lean:29:6: Type mismatch: After simplification, term"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -71953,9 +72053,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2580s7.lean:16:87: unsolved goals",
+     "error: Sub/S2580s7.lean:56:69: Application type mismatch: The argument",
+     "error: Sub/S2580s7.lean:57:37: Application type mismatch: The argument"
     ]
    }
   },
@@ -72013,9 +72115,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2580s16.lean:30:18: unsolved goals",
+     "error: Sub/S2580s16.lean:32:8: failed to synthesize instance of type class",
+     "error: Sub/S2580s16.lean:32:17: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
     ]
    }
   },
@@ -72139,11 +72243,9 @@
     ]
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2580s18.lean:189:10: Unknown constant `Finset.sum_eq_add_sum_diff_singleton`",
-     "error: Sub/S2580s18.lean:268:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-     "Full error:"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -72356,11 +72458,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2580s23.lean:48:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-     "Full error:",
-     "error: Sub/S2580s23.lean:52:20: Application type mismatch: The argument"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -72675,11 +72775,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2580s30.lean:215:8: unsolved goals",
-     "error: Sub/S2580s30.lean:219:6: Type mismatch",
-     "error: Sub/S2580s30.lean:224:17: don't know how to synthesize implicit argument `α`"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -72734,7 +72832,7 @@
    },
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
@@ -72792,6 +72890,14 @@
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2580s32.lean:46:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "Full error:",
+     "error: Sub/S2580s32.lean:46:35: Application type mismatch: The argument"
+    ]
    }
   },
   "A2580.claim_33": {
@@ -72846,6 +72952,12 @@
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "set_option 只允许 maxHeartbeats / maxRecDepth / synthInstance.* 加 in"
+    ]
    }
   },
   "A2580.claim_34": {
@@ -72899,7 +73011,7 @@
    },
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
@@ -72957,6 +73069,14 @@
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2580s35.lean:19:6: Tactic `simp` failed with a nested error:",
+     "error: Sub/S2580s35.lean:36:24: unsolved goals",
+     "error: Sub/S2580s35.lean:40:10: unsolved goals"
+    ]
    }
   },
   "A2580.claim_36": {
@@ -73830,9 +73950,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2582s4.lean:13:4: Tactic `decide` failed to reduce",
+     "error: build failed"
     ]
    }
   },
@@ -74184,9 +74305,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2582s13.lean:52:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     "error: Sub/S2582s13.lean:56:42: Unknown identifier `zpow_mul₀`",
+     "error: Sub/S2582s13.lean:39:66: unsolved goals"
     ]
    }
   },
@@ -74372,7 +74495,14 @@
      "at": "2026-12-12T15:06:03Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2582s18.claim_1",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s18"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74407,11 +74537,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
-    "errors": [
-     "error: Sub/S2582s18.lean:50:2: No goals to be solved",
-     "error: build failed"
-    ]
+    "tries": 2,
+    "errors": []
    }
   },
   "A2582.claim_19": {
@@ -85938,7 +86065,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -86045,7 +86172,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -86376,7 +86503,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -100699,7 +100826,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2582.claim_18",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s18"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -102075,6 +102209,111 @@
      "effort": "xhigh"
     }
    }
+  },
+  "A2580s31.claim_1": {
+   "id": "A2580s31.claim_1",
+   "form": "A2580s31",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 18, Mixed discriminant expansion, ksconclusion.tex L23–29",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2573s5.claim_1": {
+   "id": "A2573s5.claim_1",
+   "form": "A2573s5",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 5, Example 1, Fig. 1, figure:input-formats, 印版 Example 1",
+   "original": "Figure~\\ref{figure:input-formats} shows an example DRAT refutation. Consider the CNF formula $F=(a \\lor b \\lor \\bar c) \\land (\\bar a \\lor \\bar b \\lor c) \\land (b \\lor c \\lor \\bar d) \\land (\\bar b \\lor \\bar c \\lor d)\\land (a \\lor c \\lor d) \\land (\\bar a \\lor \\bar c \\lor \\bar d) \\land (\\bar a \\lor b \\lor d) \\land ( a \\lor \\bar b \\lor \\bar d)$, shown in DIMACS format in Fig.~\\ref{figure:input-formats} (left), where 1 represents $a$, 2 is $b$, 3 is $c$, 4 is $d$, and negative numbers represent negation. p cnf 4 8: 1 2 -3 0; -1 -2 3 0; 2 3 -4 0; -2 -3 4 0; -1 -3 -4 0; 1 3 4 0; -1 2 4 0; 1 -2 -4 0. DRAT proof (right): -1 0; d -1 2 4 0; 2 0; 0. The first clause in the proof, $(\\bar a)$, is a RAT clause with respect to $F$ because all possible resolvents are asymmetric tautologies: $F \\land (a) \\land (\\bar b) \\land (c) \\upone \\emptys$ using $(a \\lor b \\lor \\bar c)$; $F \\land (a) \\land (\\bar c) \\land (\\bar d) \\upone \\emptys$ using $(a \\lor c \\lor d)$; $F \\land (a) \\land (b) \\land (d) \\upone \\emptys$ using $(a \\lor \\bar b \\lor \\bar d)$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_5",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s5"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2573s6.claim_1": {
+   "id": "A2573s6.claim_1",
+   "form": "A2573s6",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 7, 5.1 Encode, 印版 5.1 Encode",
+   "original": "Formula $F_n$ expresses whether the natural numbers up to $n$ can be partitioned into two parts with no part containing a triple $(a,b,c)$ such that $a^2 + b^2 = c^2$. One set will be called the positive part, while the other will be called the negative part. $F_n$ uses Boolean variables $x_i$ with $i \\in \\{1, \\dots, n\\}$. The assignment $x_i$ to true / false, expresses that $i$ occurs in the positive / negative part, respectively. For each triple $(a,b,c)$ such that $a^2 + b^2 = c^2$, there is a constraint $\\textsc{NotEqual} (a,b,c)$ in $F_n$, or in clausal form: $(x_a \\lor x_b \\lor x_c) \\land (\\bar x_a \\lor \\bar x_b \\lor \\bar x_c)$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2573s7.claim_1": {
+   "id": "A2573s7.claim_1",
+   "form": "A2573s7",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 8, 5.2 Transform, BCE repair, 印版 5.2 Transform, BCE repair",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2573s9.claim_1": {
+   "id": "A2573s9.claim_1",
+   "form": "A2573s9",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 8, 5.2 Transform, symmetry breaking, 印版 5.2 Transform, symmetry breaking",
+   "original": "The second transformation is symmetry breaking~\\cite{Crawford}. The Pythagorean Triples encoding has one symmetry: the two parts are interchangeable. To break this, we can pick an arbitrary variable $x_i$ and assign it to true (or, equivalently, put in the positive part).",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_9",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s9"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2573s10.claim_1": {
+   "id": "A2573s10.claim_1",
+   "form": "A2573s10",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 9, Fig. 3, fig:tree, seven cubes, 印版 Fig. 3",
+   "original": "Figure~\\ref{fig:tree} shows such a partitioning as a binary tree with seven leaf nodes (left) and the corresponding list of seven cubes (right). The cubes are shown in the {\\tt inccnf} format that is used for incremental solvers to guide their search. a 5 -3 0 a 5 3 7 0 a 5 3 -7 0 a -5 2 0 a -5 -2 3 -6 0 a -5 -2 3 6 0 a -5 -2 -3 0 \\caption{A binary branching tree (left) with the decision variables in the nodes and the polarity on the edges. The corresponding cube file (right) in the {\\tt inccnf} format. The prefix {\\tt a} denotes {\\em assumptions}. Positive numbers express positive literals, while negative numbers express negative literals. Each cube (line) is terminated with a {\\tt 0}.}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_10",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s10"
+    }
+   ],
+   "reports": [],
+   "result": null
   }
  }
 }
