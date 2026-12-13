@@ -30541,6 +30541,55 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A2905": {
+   "id": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "issue": 2905,
+   "at": "2026-12-13T06:02:25Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Table 1 (historical bounds on S(T))",
+     "why": "表 1 是 Von Mangoldt, Grossmann, Backlund, Rosser 等外部历史结果的引用汇总, 本文不证明这些行; 它们不是本文的编号结论, 不作 claim."
+    },
+    {
+     "label": "Table 2 (values of alpha, eta, r)",
+     "why": "表 2 的 alpha, eta, r 数值依赖对结论节 a, b, c 三个显示公式在 eta 网格上的数值求值 (含 zeta 值与圆积分的数值界), 论文第 469 行仅断言 taking eta=0.06 and r=2.08 proves Theorem 1 而未展示验算; 该数值求值没有可在 Lean 内核复算的推导, 故它成为 claim_1 (已改为无条件 open 形式) 的卡点之一, 表 2 本身不作 claim."
+    },
+    {
+     "label": "Equation (Odl)",
+     "why": "(Odl) 是被引用的外部计算验证结果 (脚注: Gram's Law 对 0≤T≤280 与 Rosser's Rule 对 0≤T≤6.8*10^6, 引 Brent 与 ter Haase 等), 其证明是到高度 6.8*10^6 的零点计算核查, 无法在 Lean 内核中复算; 本包 claim_13 仍以其结论为假设, claim_1 的无条件形式亦以此为卡点之一."
+    },
+    {
+     "label": "Equations (Gestimate), (Best), (CGT2rep) and Cheng-Graham bounds (CGT3), (CGT2), (CGTconc)",
+     "why": "均为外部引用结果: (Gestimate) 引 Rademacher p.197 的 Gamma 比界, (Best) 引 Backlund 1918 年 (53) 的 |zeta(1+it)|<=log t, (CGT2rep) 引 Lehman Lemma 2, (CGT3)/(CGT2) 引 Cheng-Graham Theorem 3 且 (CGTconc) 还含其计算核查; Mathlib 有 Gamma 与 zeta 函数但无这些显式界, 故只作 claim_14 等拼装步的假设输入."
+    },
+    {
+     "label": "Bounds (bound0)-(bound4) for the five arc integrals",
+     "why": "R_0,...,R_4 上 a(s) 的边界估计 (bound4), (bound3), (bound2), (bound1), (bound0) 分别依赖被引估计与小 t 的 computational check (第 339, 387, 391 行明言 computation check shows), 这些有限验证未给出可复算的证书, Lean 内核无法复算; 其实质 (Lemma 3 的应用) 已由 claim_5 与 claim_14 的拼装覆盖, 各 bound 本身不单独作 claim."
+    },
+    {
+     "label": "Equation (Rost) and bound (f0) for log|f(1+eta)|",
+     "why": "(Rost) 的极限论证选取使 N*psi 模 2pi 趋于 0 的 N 列, (f0) 又用被引的不等式 |zeta(s)|≥zeta(2sigma)/zeta(sigma); 其中的 o(1) 极限步与该被引估计使 (nbound) 的输入无法在不发明新基础设施的情况下形式化, 故 claim_9 只以 (JF1) 本意模形式 (见 claim_17; 印刷形式见已证伪的 claim_3) 与 (finalae) 为展开假设拼装."
+    },
+    {
+     "label": "Estimate (Etake): E <= 4.4/T0",
+     "why": "第 219 行称 One can show G(delta,T) 在 T 中递减, 在 delta 中递增, 但未给出证明; 且 G(sqrt2,T0)≤4.4/T0 要对 (Gdef) 的显式 arctan 与 log 项作数值估计, 论文未展示; 故 E≤4.4/T0 不再作为 claim_4 的假设 (Lemma 2 只假设 |Δ+arg a(s)+Δ−arg a(s)|<Efun δ T0), 本身不作独立结论 claim."
+    },
+    {
+     "label": "Section 5 Improvements",
+     "why": "该节只陈述改进方向 (寻求 theta<=1/6 的显式界, 及 zeta(1+it)=O(log t/log log t) 的显式化), 作者明言 both approaches are being investigated, 没有可形式化的断言命题."
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -140026,6 +140075,430 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A2905.claim_1": {
+   "id": "A2905.claim_1",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "$|S(T)| \\leq 0.111\\log T + 0.275\\log\\log T + 2.450$, for $T\\geq e$.",
+   "plain": "无条件形式: S(T) 不再取任意函数/系数, 而由论文显示关系 (sdeee) (第144行) 编码: 对 σ1∈(1,2], πS(T)=Δ_C1 arg ζ + Δ_C2 arg a(s) − Δ_C2 arg(s−1), 其中 a(s)=(s−1)ζ(s) (第129行), C1 为 0 到 σ1+iT 的对角段, C2 为 σ1+iT 到 1/2+iT 的水平段; Δ 沿段以连续提升 θ (相应函数在段(u)处等于‖·‖·exp(iθ(u)), θ 在 [0,1] 上连续) 编码, 公式只含 θ 的差值故与提升的 2π 平移无关. 段上遇零点时提升不存在则该 T 的前提不满足 (论文 Δ 记号隐含段上无零点的常规约定). 本条 open, 卡点见 open 字段; 原参数化拼装读法已按判词删除, 不以假设冒充结论.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: 无条件主定理在 Lean 内不可证: 大 T 段系数界 0.111/0.275/2.450 依赖对 (Sfinal) 的 a,b,c 显示公式在 η=0.06、r=2.08 的数值求值 (论文第469行仅断言 taking η=0.06 and r=2.08 proves Theorem 1, 未展示验算, 见 skipped 的 Table 2 项), 小 T 段依赖到 6.8×10^6 的外部计算核查 (Odl), 中间弧段界 (bound0)-(bound4) 含 computation check; 本包证明链缺少这些数值步. 反例方向: 主定理为已接受的显式界, 无已知反例; 已核对 T=e 时右端 0.111+2.450>0, 且与 (Odl) 的 |S(T)|≤2 在重叠高度无方向矛盾."
+  },
+  "A2905.claim_2": {
+   "id": "A2905.claim_2",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Corollary 1",
+   "original": "For $T\\geq T_0\\geq e$, $\\left|N(T) - \\frac{T}{2\\pi}\\log\\frac{T}{2\\pi e} -\\frac{7}{8}\\right| \\leq 0.111\\log T + 0.275\\log\\log T + 2.450 + \\frac{0.2}{T_0}$.",
+   "plain": "无条件形式: N(T) 以实际 ζ 零点编码: ∑ᶠ 计 0<Re ρ<1 且 0<Im ρ<T 的 ρ 处 (meromorphicOrderAt riemannZeta ρ).untop0.toNat (重数: untop0 后转 ℕ), S(T) 由同一 σ1、T 下 claim_1 的 (sdeee) 三段连续提升差值编码. 结论为印刷 Corollary 1 原样 (T≥T0≥e, 右端含 0.2/T0). 本条 open: 依赖 claim_1 (Theorem 1) 与 (3.11) 的完整推导, 见 open 字段; 原任意 S、N 假设读法已按判词删除.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: 本条无条件形式依赖 claim_1 (本包 open) 与 (3.11) 的完整推导: (3.11) 的 Stirling 项估计、Δ_C arg Γ(s/2) 与 Δ_C1 arg ζ(s) 的处理在论文第146-154行只给出纲要, 本包仅证其数值末步 (claim_6); 另 N(T) 的 finsum 表达式要求高度 T 以下零点集有限以使 finsum 非平凡, Mathlib 无 ζ 零点有限性的现成定理. 反例方向: Corollary 为 Theorem 1 的推论, 无反例方向; 已核对其中 0.2/T≤0.2/T0 的单调拼装本身成立 (原拼装证明随读法删除, 见 STATUS.md 本轮修复节)."
+  },
+  "A2905.claim_3": {
+   "id": "A2905.claim_3",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Lemma 1",
+   "original": "Lemma 1 (Jensen's Formula): Let $f(z)$ be holomorphic for $|z-a|\\leq R$ and non-vanishing at $z=a$, zeros $z_k$ ($k=1,\\ldots,n$) inside the circle, $|z_k-a|=r_k$. Then $\\log\\frac{R^n}{|r_1\\cdots r_n|} = \\frac{1}{2\\pi}\\int_0^{2\\pi}\\log f(a+Re^{i\\phi})\\,d\\phi - \\log|f(a)|$ (equation (JF1)).",
+   "plain": "照印刷版原样写: (JF1) 积分号内印为 log f(a+Re^{iφ}) 未带绝对值号, 按复主值 Complex.log 读, 等式在 ℂ 中读 (左端与末项 −log|f(a)| 的 cast 形式). 本条已证伪: 取常值函数 f≡Complex.I、n=0、R=1、a=0, 左端 log 1 = 0, 右端平均 log I = iπ/2 减 log‖I‖=0, 得 iπ/2≠0 (见 refute_claim_3, divisor 条件由 MeromorphicOn.divisor_const 验证). 印刷漏绝对值号疑为笔误; 本意模形式另立 claim_17 (Lemma 1 (intended)) 并已证. 零点 z_k 按重数以 divisor 条件编码同前, R>0 为半径的隐含约定.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_4": {
+   "id": "A2905.claim_4",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Lemma 2",
+   "original": "Lemma 2: (i) Let $N$ be a positive integer, $T\\geq T_0\\geq 1$, $|\\Delta_+\\arg a(s)+\\Delta_-\\arg a(s)|<E$ with $E=E(\\delta,T_0)$. If there are $n$ zeroes of $\\Re a(\\sigma+iT)^N$ for $\\sigma\\in[\\frac12,\\sigma_1]$, then there are at least $n-1-[NE/\\pi]$ zeroes in $\\sigma\\in[1-\\sigma_1,\\frac12]$. (ii) With the zeroes ordered as printed ($\\frac12\\leq a_n\\leq\\cdots\\leq a_1\\leq\\sigma_1$ and $1-\\sigma_1\\leq a_1'\\leq\\cdots\\leq\\frac12$), $a_\\nu\\geq 1-a_\\nu'$ for $\\nu=1,\\ldots,n-1-[NE/\\pi]$, and if $\\sigma_1=\\frac12+\\sqrt2(\\eta+\\frac12)$ then $\\prod_{\\nu=1}^{n}|1+\\eta-a_\\nu|\\prod_{\\nu=1}^{n-1-[NE/\\pi]}|1+\\eta-a_\\nu'|\\leq(\\frac12+\\eta)^{2n-1-[NE/\\pi]}$ (equation (finalae)).",
+   "plain": "按判词改为实际量编码: a(s)=(s−1)·riemannZeta(s) (第129行), N 为正整数 (0<N); Δ±arg a(s) 由 σ 段连续提升编码: θp 为 σ∈[1/2,1/2+δ] 上 a(σ+iT) 的提升、θm 为 σ∈[1/2−δ,1/2] 上者 (Δ± 按第188行定义为端点差), 假设 |Δ++Δ−|<Efun δ T0 (E=E(δ,T0) 以函数 Efun 编码, 不再假设后来的 (Etake) 界 E≤4.4/T0); 右段零点 u 按印刷序编码为 [1/2,σ1] 内 injective 且关于 Fin 序不增, 左段零点 v 为存在性结论中 injective 且不减, 反射按同序配对读, 乘积指数照印刷 2n−1−[NE/π] 以整数幂 zpow 写; 计数关系以整数等式 (m:ℤ)=(n:ℤ)−1−(mf:ℤ) 及 mf=Nat.floor(N·Efun δ T0/π) 给出, 避免自然数减法截断. 本条 open.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: Lemma 2 的证明在论文中仅引 [TrudDed, Lemma 2] (Dirichlet L 函数版) 并称对 a(s)=(s−1)ζ(s) 的证明相同 (第208行), 未展开 Re a(σ+iT)^N 的符号变化与零点计数的对应、反射不等式 a_ν≥1−a_ν′ 的来源 (函数方程对称性), 以及 Δ±arg 在 σ 段穿过 a 的零点时的提升约定; 这些无 Mathlib 定理. 本包已证 claim_10: 在反射不等式与 σ1 公式假设下乘积界 (finalae) 由配对二次估计得到; 反射与 (i) 计数未证. 反例方向: 已核对退化情形 (m=0 或指数非正时 zpow 右端≥1 (底 1/2+η∈(1/2,1]、指数≤0)) 乘积界无方向矛盾; 未在 Lean 中构造小例寻找反射失败的反例 (需具体化 (s−1)ζ(s) 在某高度 T 的零点分布, 论文无数值表可依)."
+  },
+  "A2905.claim_5": {
+   "id": "A2905.claim_5",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Lemma 3",
+   "original": "Lemma 3: Let $a,b,Q,k$ be real numbers with $Q+a>1$, $f(s)$ regular analytic in the strip $a\\leq\\sigma\\leq b$ with $|f(s)|<C\\exp\\{e^{k|t|}\\}$ for $0<k<\\pi/(b-a)$, and $|f(s)|\\leq |A||Q+s|^{\\alpha_1}(\\log|Q+s|)^{\\alpha_2}$ for Re(s)=a, $|f(s)|\\leq |B||Q+s|^{\\beta_1}(\\log|Q+s|)^{\\beta_2}$ for Re(s)=b, where $\\alpha_1\\geq\\beta_1$ and $\\alpha_1,\\alpha_2,\\beta_1,\\beta_2\\geq 0$. Then $|f(s)|\\leq \\{A|Q+s|^{\\alpha_1}|\\log(Q+s)|^{\\alpha_2}\\}^{(b-\\sigma)/(b-a)}\\{B|Q+s|^{\\beta_1}|\\log(Q+s)|^{\\beta_2}\\}^{(\\sigma-a)/(b-a)}$ throughout the strip.",
+   "plain": "照印刷版原样保留两处不一致: 边假设中的 (log|Q+s|)^alpha 是实数 rpow (|Q+s|>=Re(Q+s)>=Q+a>1 故 log 为正), 结论中的 |log(Q+s)|^alpha 是复主值对数模的 rpow; f 的解析性读为开条内可微且闭条上连续; 增长条件照印刷用严格小于. 参数 A, B 照印刷未加正性假设.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: Mathlib 的 PhragmenLindelof.vertical_strip 只提供边 majorant 为常数 C 的版本, 而本引理的边 majorant A|Q+s|^alpha1 (log|Q+s|)^alpha2 随 |t| 多项式增长, 不能直接套用. 论文证明 (第 293-299 行) 引用 Rademacher (pp.66-67) 的辅助函数 phi(s;Q) 并以 A=E e^{nu a}, B=E e^{nu b} 等因子归约, 该辅助函数构造与归约细节本文未给出, Mathlib 无对应定理. 已核对: 增长条件 exp(exp(k|t|)) 且 0<k<pi/(b-a) 与 Mathlib PL 的 IsBigO 假设形状一致, 缺的只有 s 依赖边 majorant 的归约步; 边上结论右端的 |log(Q+s)|>=log|Q+s| 使结论弱于假设, 未见直接矛盾, 故无 refute."
+  },
+  "A2905.claim_6": {
+   "id": "A2905.claim_6",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: equation (3.11) numerical bound",
+   "original": "Equation (3.11), second inequality: $\\frac{1}{4\\pi}\\tan^{-1}\\frac{1}{2T} + \\frac{T}{4\\pi}\\log\\left(1 + \\frac{1}{4T^2}\\right) + \\frac{1}{3\\pi T} + |S(T)| \\leq \\frac{0.2}{T} + |S(T)|$ (for $T\\geq 1$).",
+   "plain": "只写该行中三项数值部分的亦即 0.2/T 的来源步: tan^{-1} 读为 Real.arctan; 证明用 arctan x<=x 与 log(1+x)<=x, 三项系数和为 (25/48)/pi<=0.2 (用 pi>3.14). 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_7": {
+   "id": "A2905.claim_7",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: equation (3.333) numerical bound",
+   "original": "Equation (3.333), second inequality: $|S(T)| \\leq \\frac{(n+1)}{N} + \\frac{1}{\\pi}\\log\\zeta(\\sigma_1) + \\frac{1}{\\pi}\\tan^{-1}\\frac{1}{2T} + \\frac{1}{\\pi}\\tan^{-1}\\frac{\\sigma_1}{T} \\leq \\frac{(n+1)}{N} + \\frac{1}{\\pi}\\log\\zeta(\\sigma_1) + \\frac{0.8}{T}$.",
+   "plain": "只写末步的数值部分: sigma1 在 (1,2] 为第 136 行约定, T>=1 为 (3.11) 语境; arctan x<=x 给出 (1/pi)(1/(2T)+sigma1/T)<=(5/2)/(pi T)<=0.8/T (用 pi>3.14). 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_8": {
+   "id": "A2905.claim_8",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: interval argument bound after (wwbw)",
+   "original": "On each interval $\\arg a(\\sigma + iT)^N$ can increase by at most $\\pi$, whence $|\\Delta_{\\mathcal{C}_2} \\arg a(s)| = \\frac{1}{N} |\\Delta_{\\mathcal{C}_2} \\arg a(s)^N| \\leq \\frac{(n+1)\\pi}{N}$.",
+   "plain": "inc i 为 n 个零点把 C2 段分成的 n+1 个子区间上 arg a(σ+iT)^N 的增量, 每段至多 π 为印刷断言 (作假设); N 改为正整数 (0<N, 以 (N:ℝ) cast 入分母, 删原任意正实数读法) (第158行 for some positive integer N); 结论同时写印刷等式 |Δ_C2 arg a(s)|=(1/N)|Δ_C2 arg a(s)^N| (此处以 ∑inc 记 Δarg a^N 的总量、(∑inc)/N 记 Δarg a) 与界 ≤(n+1)π/N. 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_9": {
+   "id": "A2905.claim_9",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: derivation of (nbound) from (JF1) and (finalae)",
+   "original": "It follows from (JF1) and (finalae) that $n \\leq \\frac{1}{4\\pi\\log r} J - \\frac{1}{2\\log r} \\log |f(1+\\eta)| +\\frac{1}{2} + \\frac{NE}{2\\pi}$ (equation (nbound)), where $J$ is as in (71).",
+   "plain": "按判词以印刷 (nbound) 的字面量编码: n 为右段零点数 (ℕ), f 为 (wwbw) 的函数, J 为 (71) 的圆积分 (在命题与结论中以 ∫_{−π/2}^{3π/2} log|f(1+η+r(1/2+η)e^{iφ})|dφ 原式出现), log|f(1+η)| 以 Real.log‖f((1+η:ℝ):ℂ)‖ 出现; 两个假设为展开形的 (JF1) 本意模形式等式 (cnt·log R − log(零点距离乘积) = J/(2π) − log|f(1+η)|, R=r(1/2+η), cnt=n+m) 与展开对数形的 (finalae) (log 乘积 ≤ cnt·log(1/2+η)); 计数关系 m=n−1−mf 以实数等式给出, (mf:ℝ)≤NE/π. 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_10": {
+   "id": "A2905.claim_10",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: product bound (finalae) from reflection",
+   "original": "$a_\\nu \\geq 1-a_\\nu'$ (equation (jenpre)) and $\\prod_{\\nu = 1}^{n} |1 + \\eta - a_{\\nu}| \\prod_{\\nu = 1}^{n -1 - [NE/\\pi]} |1 + \\eta - a_{\\nu}'|\\leq (\\tfrac{1}{2} + \\eta)^{2n-1 - [NE/\\pi]}$ (equation (finalae)), for $\\sigma_1 = \\frac{1}{2} + \\sqrt{2}(\\eta + \\frac{1}{2})$.",
+   "plain": "u, v 以自然数索引读 nu=1,2,... 对应 Finset.range. 配对估计: x 在 [1/2, sigma1] 时 |1+eta-x|(eta+x)<=(1/2+eta)^2, 分 x<=1+eta (恒等式 (1/2+eta)^2-(x-1/2)^2) 与 x>=1+eta (乘积在 sigma1 处取等号, 用 sqrt2^2=2) 两段; 未配对因子 <=1/2+eta 用 sigma1<=3/2+2eta (sqrt2<=2). 总指数 n+m 在 Lemma 2 语境等于 2n-1-[NE/pi]. 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_11": {
+   "id": "A2905.claim_11",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: norm of complex logarithm identity before (schle2)",
+   "original": "$|\\log z| = |\\log |z|| \\left\\{ 1 + \\left(\\frac{\\arg z}{\\log |z|}\\right)^2\\right\\}^{1/2}$ (identity displayed before (schle2)).",
+   "plain": "写为平方形式 ||log z||^2=(log||z||)^2+(arg z)^2, 由 Complex.log 的实部虚部公式; z 非零 (论文语境 Q+s 实部大于 1). 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_12": {
+   "id": "A2905.claim_12",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: equation (schle)",
+   "original": "If $Q = Q_0\\leq 1000$ and $T\\geq T_0\\geq 10^6$ then $|\\log|Q_0 + s| - \\log T| \\leq \\frac{6}{T_0} \\leq 10^{-5}$ (equation (schle)).",
+   "plain": "按判词补全: 结论直接写 ‖(Q0:ℂ)+s‖ (u 不再是自由实参数), Q0≤1000 为印刷假设, T≥T0≥10^6; s 在 R_1,...,R_4 圆弧上 (t≥T 且圆半径 r(1/2+η)≤2) 故 T²≤‖Q0+s‖²≤(T+2)²+1002² 作假设; 结论补印刷第二段 ≤10^{-5} (以 1/100000 写, 由 6/T0≤6/10^6 得), 与第一段 ≤6/T0 合取. 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_13": {
+   "id": "A2905.claim_13",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: (Odl) range consequence",
+   "original": "$|S(T)| \\leq 1$, for $0\\leq T \\leq 280$, $|S(T)|\\leq 2$, for $0\\leq T\\leq 6.8 \\cdot10^6$ (equation (Odl)).",
+   "plain": "小 T 段拼装步: e<=T<=6.8*10^6 时 (Odl) 给出 |S(T)|<=2, 而 Theorem 1 右端在该范围 >=2.450 (log T>=1, log log T>=0), 故结论成立; (Odl) 本身为外部计算引用见 skipped. 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_14": {
+   "id": "A2905.claim_14",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: zeta at it bound assembly (Gestimate) and (Best)",
+   "original": "$|\\zeta(it)|\\leq \\left(\\frac{|1 + it|}{2\\pi}\\right)^{\\frac{1}{2}}\\log t$, for $t\\geq 50$, from the functional equation (functe), the estimate (Gestimate) and Backlund's estimate (Best) $|\\zeta(1+it)|\\leq \\log t$ for $t\\geq 50$.",
+   "plain": "按判词以实际 riemannZeta 与印刷域编码: 域 t≥50; 第一个假设 ‖ζ(it)‖≤√(‖1+it‖/(2π))·‖ζ(1+it)‖ 合并函数方程 (functe) 在 s=it 的模 (π^{-1/2} 与 ζ(1−it), 其模与 ζ(1+it) 因共轭相等故合并入此假设) 与 (Gestimate) 在 σ=0∈[−1/2,1/2] 的应用 ((|1+s|/2)^{1/2−σ} 于 σ=0 取 1/2 次幂); 第二个假设即 Backlund 的 (Best) ‖ζ(1+it)‖≤log t (t≥50). 结论为印刷估计 ‖ζ(it)‖≤(|1+it|/(2π))^{1/2}·log t. 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_15": {
+   "id": "A2905.claim_15",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: ordering of phi_1, phi_2, phi_3",
+   "original": "$\\phi_1 = \\sin^{-1} \\frac{\\eta}{r(\\frac{1}{2} + \\eta)}, \\quad \\phi_2 = \\sin^{-1} \\frac{1}{r}, \\quad \\phi_3 = \\sin^{-1} \\frac{1+\\eta}{r(\\frac{1}{2} + \\eta)}$.",
+   "plain": "由 arcsin 单调性得 phi_1<=phi_2<=phi_3 与 0<=phi_1, phi_3<=pi/2; 假设 1+eta<=r(1/2+eta) 为 phi_3 的 arcsin 论元 <=1 的隐含定义域条件 (论文应用 eta=0.06, r=2.08 满足). 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_16": {
+   "id": "A2905.claim_16",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Proof step: equation (schle2)",
+   "original": "$|\\log (Q_0 + s)|\\leq 1.007\\log T, \\quad\\quad \\log|\\log (Q_0 + s)| \\leq\\log\\log T + 0.007$ (equation (schle2)), using (schle) and $|\\arg (Q_0 + s) |\\leq \\frac{\\pi}{2}$ on $R_1,\\ldots,R_4$.",
+   "plain": "z 读为 Q0+s; |arg z|<=pi/2 为第 305 行印刷断言 (Q0>=1 时实部为正); (schle) 以 |log||z||-log T|<=6/T0 为假设 (即 claim_12 结论的第一个合取项); 13.8<=log T 为 T>=T0>=10^6 时 log T>=log(10^6) 约 13.8 的数值下界, 作假设给出 (未在 Lean 内证 log(10^6)>=13.8). 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2905.claim_17": {
+   "id": "A2905.claim_17",
+   "form": "A2905",
+   "paper": "1208.5846",
+   "user": "ff66ccff",
+   "label": "Lemma 1 (intended)",
+   "original": "Lemma 1 (Jensen's Formula): Let $f(z)$ be holomorphic for $|z-a|\\leq R$ and non-vanishing at $z=a$, zeros $z_k$ ($k=1,\\ldots,n$) inside the circle, $|z_k-a|=r_k$. Then $\\log\\frac{R^n}{|r_1\\cdots r_n|} = \\frac{1}{2\\pi}\\int_0^{2\\pi}\\log |f(a+Re^{i\\phi})|\\,d\\phi - \\log|f(a)|$ (equation (JF1)).",
+   "plain": "Lemma 1 的本意读法: (JF1) 积分号内为 log|f| (与 (71) 中 J 的定义用 log|f| 一致). 按规则与照印刷版的 claim_3 并存: claim_3 记印刷漏写绝对值号并已证伪, 本条检查作者本意并已证 (Mathlib AnalyticOnNhd.circleAverage_log_norm). 零点 z_k 按重数列出: Lean 中以 divisor 条件编码 (对每点 u, MeromorphicOn.divisor 在闭圆盘上的值等于 #{k : z_k=u}), R>0 为圆半径的隐含约定. 已 prove.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2905,
+    "at": "2026-12-13T06:02:25Z",
+    "module": "Audit.A2905",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
