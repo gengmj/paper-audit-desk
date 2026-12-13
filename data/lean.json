@@ -28110,6 +28110,27 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2836": {
+   "id": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "issue": 2836,
+   "at": "2026-12-13T05:11:13Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 22",
+     "why": "Theorem 22 (thm-quadra) 的陈述在 $i=0$ 处存在未定义项：原文对 $0\\le i\\le N_1-1$ 定义 $i_2:=v_l(i)$（即 $l^{i_2}\\parallel i$）与 $i_1:=i/l^{i_2}\\in(\\mathbb{Z}/l^{\\lambda-i_2}\\mathbb{Z})^*$，对 $i=0$ 并无满足 $l^{i_2}\\parallel 0$ 的有限整数且未说明 $i_2=\\lambda$ 的特殊约定，强行用 Lean 的 `padicValNat l 0 = 0` 会引入默认值陷阱；此外其公式直接引用了 Lemma 4 中存在印刷错误（$G(\\psi^{\\lambda-t})$ 指数笔误且 $A_t^{(s,\\lambda)},B_t^{(s,\\lambda)}$ 实际为半整数而非原文所称的整数）的记号，且 Mathlib v4.36.0 尚缺 Yang-Xia [Y-X10] 指标 2 高斯和的完整理论，故不予强行改写。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -127255,6 +127276,716 @@
     "at": "2026-12-13T05:05:54Z",
     "module": "Audit.A2830",
     "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_1": {
+   "id": "A2836.claim_1",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Let $\\chi$ be a nontrivial additive character of $\\gf(q)$ with $q$ odd, and let $f(x)=a_2x^2+a_1x+a_0\\in\\gf(q)[x]$ with $a_2\\neq 0$. Then $\\sum_{c\\in\\gf(q)}\\chi(f(c))=\\chi(a_0-a_1^2(4a_2)^{-1})\\eta(a_2)G(\\eta)$.",
+   "plain": "对任意奇素数幂 $q=p^s$、有限域 $\\mathrm{GF}(q)$ 上任意非平凡加性特征 $\\chi$ 及二次多项式 $f(x)=a_2x^2+a_1x+a_0$（$a_2\\neq 0$），有 $\\sum_{c\\in\\mathrm{GF}(q)}\\chi(f(c))=\\chi(a_0-a_1^2(4a_2)^{-1})\\eta(a_2)G(\\eta)$。按第 2.1 节记号约定，$G(\\eta)$ 表示典范加性特征下的高斯和 $G(\\eta,\\chi_1)$；印刷版漏写了与 $\\chi$ 的依赖（应为 $G(\\eta,\\chi)$），按印刷版在 $q=3,\\chi=\\chi_2,f(x)=x^2$ 时差一个负号而证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_2": {
+   "id": "A2836.claim_2",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "Assume that $N\\neq2$ and there exists a positive integer $j$ such that $p^j \\equiv -1 \\pmod{N}$, and the $j$ is the least such. Let $q=p^{2j\\gamma}$ for some integer $\\gamma$. Then the Gaussian sums of order $N$ over $\\gf(q)$ are given by $G(\\psi)=(-1)^{\\gamma-1}\\sqrt{q}$ if $p=2$, and $(-1)^{\\gamma-1+\\frac{\\gamma(p^j+1)}{N}}\\sqrt{q}$ if $p\\geqslant 3$.",
+   "plain": "设 $p$ 为素数，$N>1$ 且 $N\\neq 2$，$j$ 为满足 $p^j\\equiv -1\\pmod{N}$ 的最小正整数，$q=p^{2j\\gamma}$（$\\gamma\\ge 1$），$\\psi$ 为 $\\mathrm{GF}(q)$ 上阶为 $N$ 的乘性特征，则半本原高斯和 $G(\\psi)$ 在 $p=2$ 时等于 $(-1)^{\\gamma-1}\\sqrt{q}$，在 $p\\ge 3$ 时等于 $(-1)^{\\gamma-1+\\gamma(p^j+1)/N}\\sqrt{q}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "半本原情形高斯和的求值（Stickelberger 定理，见文献 [BEW]）：$\\gamma=1$ 可由子域迹正交直接计算，但一般 $\\gamma\\ge 2$ 依赖 Hasse-Davenport 提升定理，Mathlib v4.36.0 尚无 Hasse-Davenport 定理。已在 $p=2,3,5,7,11$ 及 $N=3,4,6,10,12,\\gamma=1,2$ 数值检验均成立，无反例。"
+  },
+  "A2836.claim_3": {
+   "id": "A2836.claim_3",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "Let notations be defined as in Lemma \\ref{lemma1-semi}. For $1\\leqslant i\\leqslant N-1$, the Gaussian sums $G(\\psi^i)$ are given by $G(\\psi^i)=(-1)^i\\sqrt{q}$ if $N$ is even, $p,\\gamma$ and $\\frac{p^j+1}{N}$ are odd; and $(-1)^{\\gamma-1}\\sqrt{q}$ otherwise.",
+   "plain": "沿用 Lemma 2 的记号，对任意 $1\\le i\\le N-1$，高斯和 $G(\\psi^i)$ 当 $N$ 为偶数且 $p,\\gamma,(p^j+1)/N$ 均为奇数时等于 $(-1)^i\\sqrt{q}$，其余情形等于 $(-1)^{\\gamma-1}\\sqrt{q}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由 Stickelberger 定理与 Hasse-Davenport 提升定理推出（文献 [BEW]），Mathlib v4.36.0 缺乏 Hasse-Davenport 提升定理与 Stickelberger 理想分解，故一般 $\\gamma\\ge 2$ 暂无法直接形式化证明。已在 $(p,N,j,\\gamma)=(3,4,1,1),(3,4,1,2),(7,4,1,1),(5,6,1,1),(3,10,2,1)$ 等多组参数验证全部 $1\\le i\\le N-1$ 均成立。"
+  },
+  "A2836.claim_4": {
+   "id": "A2836.claim_4",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 4",
+   "original": "Let $N_1=l^\\lambda$ where $3\\neq l\\equiv 3\\pmod{4}$ is a prime and $\\lambda$ is a positive integer. Let $f=\\ord_{N_1}(p),\\ r=p^{fs}$ for some positive integer $s$, and $\\psi$ be a primitive multiplicative character of order $N_1$ over $\\gf(r)^*$. Assume that $f=\\frac{\\varphi(N_1)}{2}$, which means that $p$ generates the quadratic residues modulo $N_1$, then, for $1\\leqslant t\\leqslant \\lambda$, we have that $G(\\psi^{\\lambda-t})=(-1)^{s-1}\\cdot p^{\\frac{s(f-hl^{\\lambda-t})}{2}}\\cdot (\\frac{a+b\\sqrt{-l}}{2})^{sl^{\\lambda-t}}$, where $h$ is the ideal class number of $\\mathbb{Q}(\\sqrt{-l})$, the integers $a, b$ are given by $a^2+lb^2=4p^h$ and $a\\equiv -2p^{\\frac{l-1+2h}{4}}\\pmod{l}$.",
+   "plain": "设 $N_1=l^\\lambda$，其中 $l\\equiv 3\\pmod 4$ 为异于 $3$ 的素数，$\\lambda\\ge 1$，$f=\\mathrm{ord}_{N_1}(p)=\\varphi(N_1)/2$，$r=p^{fs}$，$\\psi$ 为 $\\mathrm{GF}(r)^*$ 上阶为 $N_1$ 的本原乘性特征，$h$ 为虚二次域 $\\mathbb{Q}(\\sqrt{-l})$ 的理想类数，整数 $a,b$ 满足 $a^2+lb^2=4p^h$ 与 $a\\equiv -2p^{(l-1+2h)/4}\\pmod l$，则对任意 $1\\le t\\le \\lambda$ 有印刷版等式 $G(\\psi^{\\lambda-t})=(-1)^{s-1}p^{s(f-hl^{\\lambda-t})/2}((a+b\\sqrt{-l})/2)^{sl^{\\lambda-t}}$。印刷版左端指数 $\\lambda-t$ 实为笔误（原文献应为 $l^{\\lambda-t}$）：取 $t=\\lambda$ 时左端为 $G(\\psi^0)=-1$（模长 $1$），而右端模长恒为 $p^{sf/2}=\\sqrt{r}>1$（与 $h$ 无关），由此在 $p=2,l=7,\\lambda=1,s=1,t=1$ 证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_5": {
+   "id": "A2836.claim_5",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Let $r-1=nN$ and let $q$ be a prime power. Then $\\sum_{u=0}^{N-1} (u,u+k)^{(N,r)} = n-1$ if $k=0$, and $n$ if $k\\neq 0$.",
+   "plain": "沿用第 2.2 节记号，设 $r=q^m$（$q=p^s$），$r-1=nN$ 且 $n>1,N>1$，$\\alpha$ 为 $\\mathrm{GF}(r)^*$ 的本原元，则对任意 $0\\le k<N$，分圆数之和 $\\sum_{u=0}^{N-1}(u,u+k)^{(N,r)}$ 在 $k=0$ 时等于 $n-1$，在 $k\\neq 0$ 时等于 $n$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_6": {
+   "id": "A2836.claim_6",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 6",
+   "original": "Let $e_1$ be a positive divisor of $r-1$ and let $i$ be any integer with $0\\le i<e_1$. We have the following multiset equality: $\\{xy: y\\in\\gf(q)^*, x\\in C_i^{(e_1,r)}\\} = \\frac{(q-1)\\gcd((r-1)/(q-1), e_1)}{e_1}*C_i^{(\\gcd((r-1)/(q-1),e_1),r)}$.",
+   "plain": "设 $e_1$ 为 $r-1$ 的正因子，$0\\le i<e_1$，记 $d=\\gcd((r-1)/(q-1), e_1)$，则多重集 $\\{xy : y\\in\\mathrm{GF}(q)^*, x\\in C_i^{(e_1,r)}\\}$ 等于将分圆陪集 $C_i^{(d,r)}$ 中每个元素重复 $(q-1)d/e_1$ 次得到的多重集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_7": {
+   "id": "A2836.claim_7",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 7",
+   "original": "Let symbols be the same as before. Then we have (1) $\\sum_{i=0}^{N-1}\\eta_i=-1$; (2) $\\sum_{i=0}^{N-1}\\eta_i\\eta_{i+k}=r\\theta_k-n$ for all $k\\in\\{0,1,\\cdots,N-1\\}$, where $\\theta_k=1$ if $n$ is even and $k=0$, $1$ if $n$ is odd and $k=N/2$, and $0$ otherwise, and equivalently $\\theta_k=1$ if and only if $-1\\in C_k^{(N,r)}$.",
+   "plain": "设 $r-1=nN$（$n>1,N>1$），高斯周期 $\\eta_i=\\eta_i^{(N,r)}$ 满足：(1) $\\sum_{i=0}^{N-1}\\eta_i=-1$；(2) 对所有 $0\\le k<N$，按印刷版分段定义 $\\theta_k=1$（若 $n$ 偶且 $k=0$，或 $n$ 奇且 $2k=N$）否则为 $0$，有 $\\sum_{i=0}^{N-1}\\eta_i\\eta_{i+k}=r\\theta_k-n$，且声称 $\\theta_k=1\\iff -1\\in C_k^{(N,r)}$。在特征 $2$ 下（如 $r=16,n=5,N=3,k=0$），$n,N$ 均奇故分段式给出 $\\theta_0=0$，但 $-1=1\\in C_0^{(3,16)}$，分段式与等价宣称均不成立而证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_8": {
+   "id": "A2836.claim_8",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 8",
+   "original": "Let $N=3$. Let $c$ and $d$ be defined by $4r=c^2+27d^2$, $c\\equiv 1\\pmod{3}$, and, if $p\\equiv 1\\pmod{3}$, then $\\gcd(c,p)=1$. These restrictions determine $c$ uniquely, and $d$ up to sign. Then we have $\\psi_{(3,r)}(X)=X^3+X^2-\\frac{r-1}{3}X-\\frac{(c+3)r-1}{27}$.",
+   "plain": "设 $N=3\\mid(r-1)$，则存在唯一整数 $c$（以及仅差符号的整数 $d$）满足 $4r=c^2+27d^2$、$c\\equiv 1\\pmod 3$ 且当 $p\\equiv 1\\pmod 3$ 时 $\\gcd(c,p)=1$，并且三次周期多项式 $\\psi_{(3,r)}(X)=X^3+X^2-\\frac{r-1}{3}X-\\frac{(c+3)r-1}{27}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "三次高斯周期多项式公式（Myerson [Myer]）：需证明 $p\\equiv 1\\pmod 3$ 时三次 Jacobi 和 $J(\\psi,\\psi)=(c+3d\\sqrt{-3})/2$ 满足 $\\gcd(c,p)=1$（需 Stickelberger 定理对 $\\mathbb{Z}[\\omega]$ 中素理想分解的刻画），Mathlib v4.36.0 尚缺此部分。已在 $r=4,7,16,49,64,343$ 检验公式与唯一性均成立。"
+  },
+  "A2836.claim_9": {
+   "id": "A2836.claim_9",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 9",
+   "original": "Let $N=3$. We have the following results on the factorization of $\\psi_{(3,r)}(X)$. (a) If $p\\equiv 2\\pmod{3}$, then $ms$ is even, and $\\psi_{(3,r)}(X)=3^{-3}(3X+1+2\\sqrt{r})(3X+1-\\sqrt{r})^2$ if $sm/2$ even, $3^{-3}(3X+1-2\\sqrt{r})(3X+1+\\sqrt{r})^2$ if $sm/2$ odd. (b) If $p\\equiv 1\\pmod{3}$, and $sm\\not\\equiv 0\\pmod{3}$, then $\\psi_{(3,r)}(X)$ is irreducible over the rationals. (c) If $p\\equiv 1\\pmod{3}$, and $sm\\equiv 0\\pmod{3}$, then $\\psi_{(3,r)}(X)=\\frac{1}{27}(3X+1-c_1r^{1/3})(3X+1+\\frac{1}{2}(c_1+9d_1)r^{1/3})(3X+1+\\frac{1}{2}(c_1-9d_1)r^{1/3})$, where $4p^{sm/3}=c_1^2+27d_1^2$, $c_1\\equiv 1\\pmod{3}$ and $\\gcd(c_1,p)=1$.",
+   "plain": "设 $N=3\\mid(r-1)$，则三次周期多项式 $\\psi_{(3,r)}(X)$ 依 $p\\bmod 3$ 及 $sm\\bmod 3$ 具有 (a)(b)(c) 三种分解形态，其中 (b) 在 $\\mathbb{Q}[X]$ 上不可约，(c) 给出由 $4p^{sm/3}=c_1^2+27d_1^2$ 确定的三个一次因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "三次周期多项式的因式分解（Myerson [Myer]）：依赖 Lemma 8（三次 Jacobi 和与 Stickelberger 定理）及 Hasse-Davenport 提升定理（用于由 $p^{sm/3}$ 的参数 $c_1,d_1$ 推出 $p^{sm}$ 的参数 $c$），Mathlib v4.36.0 尚无相关定理。已在 $r=4,7,16,49,343,7^6$ 数值核验三种分支均成立。"
+  },
+  "A2836.claim_10": {
+   "id": "A2836.claim_10",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 10",
+   "original": "Let $N=4$. Let $u$ and $v$ be defined by $r=u^2+4v^2$, $u\\equiv 1\\pmod{4}$, and, if $p\\equiv 1\\pmod{4}$, then $\\gcd(u,p)=1$. These restrictions determine $u$ uniquely, and $v$ up to sign. If $n$ is even, then $\\psi_{(4,r)}(X)=X^4+X^3-\\frac{3r-3}{8}X^2+\\frac{(2u-3)r+1}{16}X+\\frac{r^2-(4u^2-8u+6)r+1}{256}$. If $n$ is odd, then $\\psi_{(4,r)}(X)=X^4+X^3+\\frac{r+3}{8}X^2+\\frac{(2u+1)r+1}{16}X+\\frac{9r^2-(4u^2-8u-2)r+1}{256}$.",
+   "plain": "设 $N=4\\mid(r-1)$，$n=(r-1)/4$，则存在唯一整数 $u$（及仅差符号的整数 $v$）满足 $r=u^2+4v^2$、$u\\equiv 1\\pmod 4$ 且当 $p\\equiv 1\\pmod 4$ 时 $\\gcd(u,p)=1$，并且四次周期多项式 $\\psi_{(4,r)}(X)$ 按 $n$ 的奇偶性分别由两式给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "四次周期多项式公式（Myerson [Myer]）：证明需要四次高斯和与四次 Jacobi 和在 $\\mathbb{Z}[i]$ 中的精确求值及 Stickelberger 理想分解（特别用于 $\\gcd(u,p)=1$），Mathlib v4.36.0 尚缺此部分。已在 $r=5,9,25,625$ 等奇偶 $n$ 情形数值核验均成立。"
+  },
+  "A2836.claim_11": {
+   "id": "A2836.claim_11",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 11",
+   "original": "Let $N=4$. We have the following results on the factorization of $\\psi_{(4,r)}(X)$: (a) $p\\equiv 3\\pmod 4$; (b) $p\\equiv 1\\pmod 4$ and $sm$ odd; (c) $p\\equiv 1\\pmod 4$ and $sm\\equiv 2\\pmod 4$; (d) $p\\equiv 1\\pmod 4$ and $sm\\equiv 0\\pmod 4$.",
+   "plain": "设 $N=4\\mid(r-1)$，则四次周期多项式 $\\psi_{(4,r)}(X)$ 依 $p\\bmod 4$ 及 $sm\\bmod 4$ 具有 (a)(b)(c)(d) 四种分解形态，其中 (b) 在 $\\mathbb{Q}[X]$ 不可约，(c) 分解为两个在 $\\mathbb{Q}[X]$ 不可约的二次因子，(d) 分解为由 $p^{sm/2}=u_1^2+4v_1^2$ 给出的四个一次因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "四次周期多项式的因式分解（Myerson [Myer]）：依赖 Lemma 10 及四次高斯和的 Hasse-Davenport 提升定理，Mathlib v4.36.0 尚无相应定理。已在 $r=5,9,25,625$ 检验所有四条分支的代数恒等式与不可约性均成立。"
+  },
+  "A2836.claim_12": {
+   "id": "A2836.claim_12",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 12",
+   "original": "When $N=2$, the Gaussian periods are given by $\\eta_0^{(2,r)}=\\frac{-1+(-1)^{sm-1}r^{1/2}}{2}$ if $p\\equiv 1\\pmod 4$, and $\\frac{-1+(-1)^{sm-1}(\\sqrt{-1})^{sm}r^{1/2}}{2}$ if $p\\equiv 3\\pmod 4$, and $\\eta_1^{(2,r)}=-1-\\eta_0^{(2,r)}$.",
+   "plain": "当 $N=2\\mid(r-1)$ 时，二次高斯周期 $\\eta_0^{(2,r)}$ 按 $p\\bmod 4$ 分别等于 $\\frac{-1+(-1)^{sm-1}\\sqrt{r}}{2}$（$p\\equiv 1\\pmod 4$）或 $\\frac{-1+(-1)^{sm-1}i^{sm}\\sqrt{r}}{2}$（$p\\equiv 3\\pmod 4$），且 $\\eta_1^{(2,r)}=-1-\\eta_0^{(2,r)}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由二次高斯和精确符号公式 $G(\\eta)=(-1)^{sm-1}i^{...}\\sqrt{r}$ 推出；Mathlib v4.36.0 虽有 $G(\\eta)^2=\\eta(-1)r$，但尚缺高斯对 $\\mathbb{F}_p$ 上二次高斯和符号的确定以及到 $\\mathbb{F}_{p^{sm}}$ 的 Hasse-Davenport 提升。已在 $r=3,5,7,9,25$ 验证均成立。"
+  },
+  "A2836.claim_13": {
+   "id": "A2836.claim_13",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Lemma 13",
+   "original": "Assume that $N>2$ and there exists a positive integer $j$ such that $p^j\\equiv -1\\pmod{N}$, and the $j$ is the least such. Let $r=p^{2j\\gamma}$ for some integer $\\gamma$. (a) If $\\gamma$, $p$ and $(p^j+1)/N$ are all odd, then $\\eta_{N/2}^{(N,r)}=\\frac{(N-1)\\sqrt{r}-1}{N}$ and $\\eta_k^{(N,r)}=-\\frac{\\sqrt{r}+1}{N}$ for $k\\neq N/2$. (b) In all other cases, $\\eta_0^{(N,r)}=\\frac{(-1)^{\\gamma+1}(N-1)\\sqrt{r}-1}{N}$ and $\\eta_k^{(N,r)}=\\frac{(-1)^\\gamma\\sqrt{r}-1}{N}$ for $k\\neq 0$.",
+   "plain": "设 $N>2$，$j$ 为满足 $p^j\\equiv -1\\pmod N$ 的最小正整数，$r=p^{2j\\gamma}$（$\\gamma\\ge 1$），则半本原情形的高斯周期 $\\eta_k^{(N,r)}$ 由 (a)(b) 两式给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由 Lemma 3（半本原高斯和）结合离散傅里叶变换公式 (6) 直接推出；卡在 Lemma 3 对一般 $\\gamma\\ge 2$ 所需的 Hasse-Davenport 提升定理在 Mathlib v4.36.0 中尚未形式化。已在 $(p,N,j,\\gamma)=(3,4,1,1),(2,3,1,1),(2,3,1,2),(7,4,1,1)$ 检验全部高斯周期均完全吻合。"
+  },
+  "A2836.claim_14": {
+   "id": "A2836.claim_14",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 14",
+   "original": "Let $N_1=\\gcd((r-1)/(q-1), N)$. Then, for all $i$ with $0\\le i\\le N_1-1$, we have (i) $\\eta_i^{(N_1,r)}\\in\\mathbb{Z}$; (ii) $N_1\\eta_i^{(N_1,r)}+1\\equiv 0\\pmod{q}$; and (iii) $|\\eta_i^{(N_1,r)}+\\frac{1}{N_1}|\\leqslant \\lfloor\\frac{(N_1-1)\\sqrt{r}}{N_1}\\rfloor$.",
+   "plain": "设 $N>1$ 整除 $r-1$，$N_1=\\gcd((r-1)/(q-1),N)$，则对所有 $0\\le i<N_1$：(i) $\\eta_i^{(N_1,r)}\\in\\mathbb{Z}$；(ii) $N_1\\eta_i^{(N_1,r)}+1\\equiv 0\\pmod q$；(iii) 按印刷版有 $|\\eta_i^{(N_1,r)}+1/N_1|\\le \\lfloor (N_1-1)\\sqrt{r}/N_1\\rfloor$。其中 (i)(ii) 及去掉外层取整的界均成立，但印刷版 (iii) 在右端对非整数加了向下取整，在 $q=3,m=2,r=9,N=2$（$N_1=2$）时 $|\\eta_i+1/2|=3/2>1=\\lfloor 3/2\\rfloor$ 而证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_15": {
+   "id": "A2836.claim_15",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 15",
+   "original": "Let $N_1=\\gcd((r-1)/(q-1), N)$. Then the Hamming weight of every codeword in the irreducible cyclic code of (\\ref{eqn-irrecode}) is divisible by $\\frac{q-1}{\\gcd(q-1, N/N_1)}$.",
+   "plain": "设 $N>1$ 整除 $r-1$，$N_1=\\gcd((r-1)/(q-1),N)$，则不可约循环码 $\\mathcal{C}(r,N)$ 中每个码字的汉明重量均可被 $(q-1)/\\gcd(q-1, N/N_1)$ 整除。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_16": {
+   "id": "A2836.claim_16",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 16",
+   "original": "Let $N$ be a positive divisor of $r-1$ such that $\\gcd((r-1)/(q-1), N)=1$. Then the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[(q^m-1)/N, m, (q-1)q^{m-1}/N]$ constant-weight code with the weight enumerator $1 + (r-1)x^{\\frac{(q-1)q^{m-1}}{N}}$.",
+   "plain": "设 $N$ 为 $r-1$ 的正因子且 $\\gcd((r-1)/(q-1),N)=1$，则 $\\mathcal{C}(r,N)$ 是 $[(q^m-1)/N, m, (q-1)q^{m-1}/N]$ 等重码，其重量枚举多项式为 $1+(r-1)x^{(q-1)q^{m-1}/N}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_17": {
+   "id": "A2836.claim_17",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 17",
+   "original": "Let $N$ be a positive divisor of $r-1$. Then the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[(q^m-1)/N, m]$ constant-weight code if and only if $\\gcd((r-1)/(q-1), N)=1$.",
+   "plain": "设 $N$ 为 $r-1$ 的正因子，则 $\\mathcal{C}(r,N)$ 是 $[(q^m-1)/N, m]$ 等重码当且仅当 $\\gcd((r-1)/(q-1),N)=1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_18": {
+   "id": "A2836.claim_18",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 18",
+   "original": "Let $N$ be a positive divisor of $r-1$. If $\\gcd((r-1)/(q-1), N)=2$, then the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[(q^m-1)/N, m, (q-1)(r-\\sqrt{r})/Nq]$ two-weight code with the weight enumerator $1 + \\frac{r-1}{2}x^{\\frac{(q-1)(r-\\sqrt{r})}{qN}} + \\frac{r-1}{2}x^{\\frac{(q-1)(r+\\sqrt{r})}{qN}}$.",
+   "plain": "设 $N$ 为 $r-1$ 的正因子，若 $\\gcd((r-1)/(q-1),N)=2$，则 $\\mathcal{C}(r,N)$ 是 $[(q^m-1)/N, m, (q-1)(r-\\sqrt{r})/(Nq)]$ 两重码，重量枚举多项式为 $1+\\frac{r-1}{2}x^{\\frac{(q-1)(r-\\sqrt{r})}{qN}}+\\frac{r-1}{2}x^{\\frac{(q-1)(r+\\sqrt{r})}{qN}}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_19": {
+   "id": "A2836.claim_19",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 19",
+   "original": "Let $N$ be a divisor of $r-1$. When $\\gcd((r-1)/(q-1), N)=3$ and $p\\equiv 1\\pmod{3}$, the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[(q^m-1)/N, m]$ code with the weight distribution $1 + \\frac{r-1}{3}x^{\\frac{(q-1)(r-c_1r^{1/3})}{Nq}} + \\frac{r-1}{3}x^{\\frac{(q-1)[r+\\frac{1}{2}(c_1+9d_1)r^{1/3}]}{Nq}} + \\frac{r-1}{3}x^{\\frac{(q-1)[r+\\frac{1}{2}(c_1-9d_1)r^{1/3}]}{Nq}}$, where $c_1$ and $d_1$ are uniquely given by $4q^{m/3}=c_1^2+27d_1^2$, $c_1\\equiv 1\\pmod{3}$ and $\\gcd(c_1,p)=1$.",
+   "plain": "设 $N>1$ 整除 $r-1$，$\\gcd((r-1)/(q-1),N)=3$ 且 $p\\equiv 1\\pmod 3$，则存在整数 $c_1,d_1$ 满足 $4q^{m/3}=c_1^2+27d_1^2$、$c_1\\equiv 1\\pmod 3$ 与 $\\gcd(c_1,p)=1$（注：原文写 $d_1$ 唯一，实为仅差正负号，重量分布对 $\\pm d_1$ 对称），使得 $\\mathcal{C}(r,N)$ 维数为 $m$ 且重量分布如上式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 Lemma 9(c)（三次高斯周期的显式求值），需要三次 Jacobi 和与 Hasse-Davenport 提升定理，Mathlib v4.36.0 尚无相关定理。已在 $q=7,m=3,N=6,18$（修正 Example 8 的笔误后）及 $q=49,m=3$ 检验重量分布完全吻合。"
+  },
+  "A2836.claim_20": {
+   "id": "A2836.claim_20",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 20",
+   "original": "Let $N$ be a divisor of $r-1$. Suppose that $\\gcd((r-1)/(q-1), N)=3$ and $p\\equiv 2\\pmod{3}$. If $sm\\equiv 0\\pmod{4}$, then $\\C(r,N)$ is a $[(r-1)/N, m, (q-1)(r-\\sqrt{r})/Nq]$ code with weight distribution $1+\\frac{2(r-1)}{3}x^{\\frac{(q-1)(r-\\sqrt{r})}{Nq}}+\\frac{r-1}{3}x^{\\frac{(q-1)(r+2\\sqrt{r})}{Nq}}$. If $sm\\equiv 2\\pmod{4}$, then $\\C(r,N)$ is a $[(r-1)/N, m, (q-1)(r-2\\sqrt{r})/Nq]$ code with weight distribution $1+\\frac{r-1}{3}x^{\\frac{(q-1)(r-2\\sqrt{r})}{Nq}}+\\frac{2(r-1)}{3}x^{\\frac{(q-1)(r+\\sqrt{r})}{Nq}}$.",
+   "plain": "设 $N>1$ 整除 $r-1$，$\\gcd((r-1)/(q-1),N)=3$ 且 $p\\equiv 2\\pmod 3$，按 $sm\\bmod 4$ 为 $0$ 或 $2$ 分别给出 $\\mathcal{C}(r,N)$ 的维数 $m$、最小距离与两重重量分布。印刷版遗漏了保证维数为 $m$ 的条件 $\\sqrt{r}>2$（即 $r>4$，对照 Theorem 24 的条件 $\\sqrt{r}+(-1)^\\gamma(N_1-1)>0$）：取 $q=2,m=2,r=4,N=3$ 时码长 $n=(4-1)/3=1$，维数至多为 $1<2=m$，由此证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_21": {
+   "id": "A2836.claim_21",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 21",
+   "original": "Let $N$ be a divisor of $r-1$. If $\\gcd((r-1)/(q-1), N)=4$ and $p\\equiv 1\\pmod{4}$, $\\C(r,N)$ is a $[(r-1)/N, m]$ code with the four-weight distribution in terms of $u_1,v_1$. If $\\gcd((r-1)/(q-1), N)=4$ and $p\\equiv 3\\pmod{4}$, $\\C(r,N)$ is a $[(r-1)/N, m]$ code over $\\gf(q)$ with the weight distribution $1+\\frac{3(r-1)}{4}x^{\\frac{(q-1)(r-\\sqrt{r})}{Nq}}+\\frac{r-1}{4}x^{\\frac{(q-1)(r+3\\sqrt{r})}{Nq}}$.",
+   "plain": "设 $N>1$ 整除 $r-1$ 且 $\\gcd((r-1)/(q-1),N)=4$，按 $p\\equiv 1\\pmod 4$ 与 $p\\equiv 3\\pmod 4$ 分别给出 $\\mathcal{C}(r,N)$ 的重量分布。印刷版 $p\\equiv 3\\pmod 4$ 分支遗漏了 $sm\\equiv 2\\pmod 4$ 的情形（仅写了 $sm\\equiv 0\\pmod 4$ 的公式）：取 $q=7,m=2,r=49,N=12$ 时 $n=4$，公式断言存在 $12$ 个重量为 $5>4$ 的码字（且与论文第 1088 行给出的正确重量分布 $1+12x^2+36x^4$ 矛盾），由此证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_22": {
+   "id": "A2836.claim_22",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 23",
+   "original": "Let $q=p^s$. Let $t$ be an odd prime and $\\ell$ be a positive integer. Assume that the multiplicative order of $q$ modulo $t^\\ell$ is $t^d$, where $0\\le d<\\ell$. Define $m=t^d$ and $N=(q^m-1)/t^j$ for any $j$ with $1\\le j\\le\\ell$. If $j\\le\\ell-d$, then $\\C(r,N)$ is a $[t^j, 1, t^j]$ constant-weight code with weight enumerator $1+(q-1)x^{t^j}$. If $j>\\ell-d$, then $\\C(r,N)$ is a $[t^j, t^{j-(\\ell-d)}]$ cyclic code with weight enumerator $\\sum_{w=0}^{t^{r-\\ell+d}} \\binom{t^{j-\\ell+d}}{w} x^{t^{\\ell-d}w}$.",
+   "plain": "设 $q=p^s$，$t$ 为奇素数，$\\ell\\ge 1$，$\\mathrm{ord}_{t^\\ell}(q)=t^d$（$0\\le d<\\ell$），$m=t^d$，$N=(q^m-1)/t^j$（$1\\le j\\le\\ell$），按 $j\\le\\ell-d$ 与 $j>\\ell-d$ 给出 $\\mathcal{C}(r,N)$ 的维数与重量枚举多项式。印刷版第二情形漏乘了因子 $(q-1)^w$（且求和上限误印为 $t^{r-\\ell+d}$）：取 $q=7,t=3,\\ell=2,d=1,j=2$ 时维数为 $3$ 故码字总数为 $7^3=343$，而印刷版多项式在 $x=1$ 处的值仅为 $2^3=8\\neq 343$，由此证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_23": {
+   "id": "A2836.claim_23",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 24",
+   "original": "Let $p$ be a prime and $sm$ be even. Let $N$ be a positive divisor of $r-1$ and $N_1=\\gcd((r-1)/(q-1), N)>2$. Assume there exists a positive integer $j$ such that $p^j\\equiv -1\\pmod{N_1}$, and the $j$ is the least such. Define $\\gamma=sm/2j$. (a) If $\\gamma,p,(p^j+1)/N_1$ are all odd, then $\\C(r,N)$ is a $[(q^m-1)/N, m]$ code with weight enumerator $1+\\frac{r-1}{N_1}x^{\\frac{(q-1)(r-(N_1-1)\\sqrt{r})}{qN}}+\\frac{(r-1)(N_1-1)}{N_1}x^{\\frac{(q-1)(r+\\sqrt{r})}{qN}}$, provided $N_1<\\sqrt{r}+1$. (b) In all other cases, $\\C(r,N)$ is a $[(q^m-1)/N, m]$ code with weight enumerator $1+\\frac{r-1}{N_1}x^{\\frac{(q-1)(r+(-1)^\\gamma(N_1-1)\\sqrt{r})}{qN}}+\\frac{(r-1)(N_1-1)}{N_1}x^{\\frac{(q-1)(r-(-1)^\\gamma\\sqrt{r})}{qN}}$, provided $\\sqrt{r}+(-1)^\\gamma(N_1-1)>0$.",
+   "plain": "设 $p$ 为素数，$sm$ 为偶数，$N$ 为 $r-1$ 的正因子，$N_1=\\gcd((r-1)/(q-1),N)>2$，$j$ 为满足 $p^j\\equiv -1\\pmod{N_1}$ 的最小正整数，$\\gamma=sm/(2j)$，则在保证维数为 $m$ 的附加条件下，半本原及相关情形的 $\\mathcal{C}(r,N)$ 具有 (a)(b) 给出的两重重量分布。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由重量主公式 (10) 与 Lemma 13 直接推出；卡在 Lemma 13 对一般 $\\gamma\\ge 2$ 所需的 Hasse-Davenport 提升定理（Mathlib v4.36.0 尚无此定理）。已在 $(q,m,N)=(7,2,12),(4,3,3),(4,3,9),(4,6,3),(4,6,9)$ 等实例全面验证公式与附加条件均成立。"
+  },
+  "A2836.claim_24": {
+   "id": "A2836.claim_24",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Theorem 25",
+   "original": "Let $N$ be a positive divisor of $r-1$ and define $N_1=\\gcd((r-1)/(q-1), N)$. Let $m_0$ be the multiplicative order of $q$ modulo $n$. Then the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[(q^m-1)/N, m_0]$ cyclic code over $\\gf(q)$ in which the weight $w$ of every nonzero codeword satisfies $w_H(c(\\beta))\\ge (q-1)\\lceil\\frac{r-\\lfloor(N_1-1)\\sqrt{r}\\rfloor}{qN}\\rceil$ and $w_H(c(\\beta))\\le (q-1)\\lfloor\\frac{r+\\lfloor(N_1-1)\\sqrt{r}\\rfloor}{qN}\\rfloor$. In particular, if $N_1(N_1-1)<r$, then $m_0=m$.",
+   "plain": "设 $N$ 为 $r-1$ 的正因子，$N_1=\\gcd((r-1)/(q-1),N)$，$m_0=\\mathrm{ord}_n(q)$，则 $\\mathcal{C}(r,N)$ 维数为 $m_0$，每个非零码字的汉明重量满足印刷版上下界 $(q-1)\\lceil(r-\\lfloor(N_1-1)\\sqrt{r}\\rfloor)/(qN)\\rceil\\le w\\le (q-1)\\lfloor(r+\\lfloor(N_1-1)\\sqrt{r}\\rfloor)/(qN)\\rfloor$，且 $N_1(N_1-1)<r\\implies m_0=m$。印刷版将因子 $(q-1)$ 错提到取整号外面，而当 $(q-1)\\nmid w$ 时上下界均可能被违反：在 $q=3,m=3,N=2$（$n=13,N_1=1$，实为表 1 第 5 行参数）时下界为 $10$、上界为 $8$，对任意非零码字给出 $10\\le w\\le 8$ 的矛盾而证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_25": {
+   "id": "A2836.claim_25",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Example 2",
+   "original": "Let $q=3$, $m=4$, $N=2$. Then the irreducible cyclic code of (\\ref{eqn-irrecode}) over $\\gf(q)$ has length 40, dimension 4, and the following weight distribution: $1+40x^{24}+40x^{30}$. So by Theorem \\ref{thm-gaussianp}, 2 is a common divisor of all nonzero weights. Note that $\\gcd(24,30)=6$.",
+   "plain": "取 $q=3,m=4,N=2$，则 $\\mathbb{F}_3$ 上的不可约循环码 $\\mathcal{C}(81,2)$ 码长为 $40$、维数为 $4$、重量分布为 $1+40x^{24}+40x^{30}$，所有重量均被 $2$ 整除，且 $\\gcd(24,30)=6$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_26": {
+   "id": "A2836.claim_26",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Example 5",
+   "original": "Let $q=3$, $m=4$, and $N=q-1=2$. Then $\\gcd((r-1)/(q-1), N)=2$. All the conditions of Theorem \\ref{thm-2wt1} are satisfied. The set $\\C(r,2)$ is then a $[40, 4, 24]$ code over $\\gf(3)$ with the weight distribution $1+40x^{24}+40x^{30}$.",
+   "plain": "取 $q=3,m=4,N=2$，则 $\\mathcal{C}(81,2)$ 是 $\\mathbb{F}_3$ 上的 $[40,4,24]$ 码，重量分布为 $1+40x^{24}+40x^{30}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_27": {
+   "id": "A2836.claim_27",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Example 8",
+   "original": "Let $q=7$, $m=3$ and $N=3(q-1)=18$. Then the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[19, 3, 15]$ code with the weight distribution $1+114x^{15}+114x^{16}+114x^{27}$.",
+   "plain": "取 $q=7,m=3,N=18$，印刷版宣称 $\\mathcal{C}(343,18)$ 是 $[19,3,15]$ 码且重量分布为 $1+114x^{15}+114x^{16}+114x^{27}$。印刷版将第三重量 $54/3=18$ 误印为 $27$，超过了码长 $19$，因此 $x^{27}$ 系数必为 $0\\neq 114$ 而证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_28": {
+   "id": "A2836.claim_28",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Example 14",
+   "original": "Let $q=5$, $m=4$ and $N=4(q-1)=16$. Then the set $\\C(r,q-1)$ in (\\ref{eqn-irrecode}) is a $[39, 4, 28]$ code over $\\gf(5)$ with the weight distribution $1+156x^{28}+156x^{31}+156x^{32}+156x^{34}$.",
+   "plain": "取 $q=5,m=4,N=16$，印刷版将码误写作 $\\mathcal{C}(r,q-1)=\\mathcal{C}(625,4)$ 并宣称其为 $[39,4,28]$ 码。实际上 $\\mathcal{C}(625,4)$ 的码长为 $(625-1)/4=156\\neq 39$，由此证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_28",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_29": {
+   "id": "A2836.claim_29",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Example 15",
+   "original": "Let $q=2$, $m=42$ and $N=7^2=49$. Then the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[89756051247, 42, 44877307904]$ code over $\\gf(2)$ with the weight distribution $1+x^{44877307904}+3x^{44877832192}+21x^{44877979648}+21x^{44878086144}+3x^{44878356480}$.",
+   "plain": "取 $q=2,m=42,N=49$，印刷版宣称 $\\mathcal{C}(2^{42},49)$ 维数为 $42$ 且重量分布为 $1+x^{44877307904}+3x^{44877832192}+21x^{44877979648}+21x^{44878086144}+3x^{44878356480}$。印刷版漏乘了每个分圆陪集的大小 $n=89756051247$，导致在 $x=1$ 处求值仅为 $50\\neq 2^{42}$ 而证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_29",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2836.claim_30": {
+   "id": "A2836.claim_30",
+   "form": "A2836",
+   "paper": "1108.3887",
+   "user": "lizaixi01",
+   "label": "Example 16",
+   "original": "Let $q=3$, $m=55$ and $N=11^2=121$. Then the set $\\C(r,N)$ in (\\ref{eqn-irrecode}) is a $[1441729016604299000588186, 55, 961152677733830625644778]$ code over $\\gf(3)$ with the weight distribution $1+6x^{961152677733830625644778}+55x^{961152677735964537698190}+55x^{961152677736445713945528}+5x^{961152677738914357301436}$.",
+   "plain": "取 $q=3,m=55,N=121$，印刷版宣称 $\\mathcal{C}(3^{55},121)$ 维数为 $55$ 且重量分布系数为 $1,6,55,55,5$。印刷版漏乘了每个分圆陪集的大小 $n=1441729016604299000588186$，导致在 $x=1$ 处求值仅为 $122\\neq 3^{55}$ 而证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2836,
+    "at": "2026-12-13T05:11:13Z",
+    "module": "Audit.A2836",
+    "name": "refute_claim_30",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",

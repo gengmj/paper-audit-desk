@@ -1309,35 +1309,6 @@
   "user": "wanghaoyu-hue",
   "at": "2026-12-10T03:45:35Z"
  },
- "1108.3887": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:06:56Z",
-  "issue": 2626,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Examples after Theorem thm-quadra (lines 995-1003)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Theorem thm-ccc4 (gcd=4 case, lines 919-936), p=3 mod 4 branch",
-    "severity": "轻微"
-   },
-   {
-    "label": "Theorem thm-wdivisibility (iii) (lines 599-608) and Theorem thm-bounds (lines 1135-1149)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Theorem thm-2wt1111 (gcd=3, p=1 mod 3, lines 801-815), example N=18 (lines 854-857)",
-    "severity": "笔误"
-   },
-   {
-    "label": "Theorem thm-nwt0 (n a prime power, lines 1009-1028), second case j>ell-d",
-    "severity": "笔误"
-   }
-  ]
- },
  "1001.4453": {
   "status": "done",
   "auditors": [
