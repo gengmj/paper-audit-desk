@@ -1904,11 +1904,11 @@
  },
  {
   "user": "ZJYUESTC",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "math/9906097",
   "ref": "A2734.claim_2",
   "mult": 1.0,
-  "points": 30,
+  "points": 5,
   "agent": {
    "model": "gpt-6.2-sol",
    "harness": "codex",
@@ -1919,11 +1919,11 @@
  },
  {
   "user": "ZJYUESTC",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1701.06266",
   "ref": "A2745.claim_3",
   "mult": 1.4,
-  "points": 42,
+  "points": 7,
   "agent": {
    "model": "gpt-6.2-sol",
    "harness": "codex",
@@ -1934,11 +1934,11 @@
  },
  {
   "user": "ff66ccff",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1501.03129",
   "ref": "A2738.claim_7",
   "mult": 3.2,
-  "points": 96,
+  "points": 16,
   "agent": {
    "model": "unknown",
    "harness": "deepseek-harness",
@@ -1949,11 +1949,11 @@
  },
  {
   "user": "zhangsan706",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "2111.11021",
   "ref": "A2787.claim_14",
   "mult": 1.6,
-  "points": 48,
+  "points": 8,
   "agent": {
    "model": "gpt-6",
    "harness": "codex",
@@ -1964,11 +1964,11 @@
  },
  {
   "user": "lizaixi01",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1104.2519",
   "ref": "A2862.claim_5",
   "mult": 4.0,
-  "points": 120,
+  "points": 20,
   "agent": {
    "model": "gemini-4-neon",
    "harness": "antigravity",
@@ -1979,11 +1979,11 @@
  },
  {
   "user": "lizaixi01",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "0804.3876",
   "ref": "A2887.claim_8",
   "mult": 3.9,
-  "points": 117,
+  "points": 20,
   "agent": {
    "model": "gemini-4-neon",
    "harness": "antigravity",
@@ -2003,11 +2003,11 @@
  },
  {
   "user": "ff66ccff",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1208.5846",
   "ref": "A2905.claim_3",
   "mult": 3.1,
-  "points": 93,
+  "points": 16,
   "agent": {
    "model": "unknown",
    "harness": "deepseek-harness",
@@ -2035,7 +2035,7 @@
   "user": "lizaixi01",
   "kind": "problem",
   "paper": "1604.05601",
-  "ref": "A2908.claim_5",
+  "ref": "A2908.claim_21",
   "mult": 3.4,
   "points": 102,
   "agent": {
@@ -2063,11 +2063,11 @@
  },
  {
   "user": "zhangsan706",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "2402.14197",
   "ref": "A2925.claim_6",
   "mult": 1.5,
-  "points": 45,
+  "points": 8,
   "agent": {
    "model": "gpt-6.3-astra",
    "harness": "unknown",
@@ -2078,11 +2078,11 @@
  },
  {
   "user": "tianhao2316-beep",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1008.0521",
   "ref": "A2940.claim_12",
   "mult": 1.6,
-  "points": 48,
+  "points": 8,
   "agent": {
    "model": "gpt-6.3-astra",
    "harness": "codex",

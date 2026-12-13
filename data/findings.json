@@ -765,6 +765,193 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "math/9906097",
+  "sev": "笔误",
+  "title": "Equation (15)",
+  "text": "给定满足第 3 节假设且差映射单射的 G，以及原文集合 S 中的一条四元链，断言式 (15) 印出的四个等式同时成立。实现保留了末项 b₂=b′₂。反例使用 Z=ℤ、G={(0,0),(0,1)} 和四个均为 (0,0,1) 的叉形元素。f₂ 的第二个坐标实际给出 b′₁=b′₂。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2734.claim_2",
+  "issue": 2734,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "1701.06266",
+  "sev": "笔误",
+  "title": "Theorem 6",
+  "text": "检查 arXiv v1 中未经取整的实数下界。取三点 (0,0)、(1,0)、(0,1)。三点非共线，任何点不在其余两点的连线上，因此每点最多经过两条确定直线，小于 3/26+2。期刊版本在 n/26 外加了向下取整，此反例针对 arXiv v1。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2745.claim_3",
+  "issue": 2745,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "1501.03129",
+  "sev": "笔误",
+  "title": "Homomorphism criterion as printed: s ≥ χ(H)",
+  "text": "照印刷版：右端 χ(H) 中的 H 在该句中无绑定，按字面读作 s≥χ(H)，以 H.Colorable s 表达（有限图 s≥χ(H) 等价于可 s-着色）。按印刷版为假：取 F=K2、H 为 2 点无边图、s=1，则不存在 F 到 K1 的同态（K2 的边映到无环的单点图），但 H 可 1-着色。此处 χ(H) 疑为 χ(F) 的笔误，意图版见 claim_8。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2738.claim_7",
+  "issue": 2738,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "2111.11021",
+  "sev": "笔误",
+  "title": "§3 Examples, ζ₅, (7,5), p=2",
+  "text": "对任意本原五次单位根，检验 (7,5) 在 p=2 的原印加权和。一次项照录 784，未作改动。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2787.claim_14",
+  "issue": 2787,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "1104.2519",
+  "sev": "笔误",
+  "title": "Lemma 5.3 (proof, converse display)",
+  "text": "照印刷版形式化引理 5.3 证明中反向推导的显示等式（第 436–439 行，对应命题 5.2 证明中的无编号引理）：对 $2 \\le k \\le r$（使倒数第二项 $e_{F_{k-1}}$ 与末项 $e_{F_k}$ 均有定义）、满足 $l_1>\\dots>l_k>0$ 的初始递减平坦旗及一般位置向量 $0<v_1<\\dots<v_n$，令 $x_l=v_{l_j}$（若 $l\\in F_j\\setminus F_{j-1}$）且 $x_l=0$（若 $l\\notin F_k$）。印刷版倒数第二项系数写作 $(v_{l_{k-1}}-v_k)$（疑似漏写下标 $l$，应为 $v_{l_k}$）；照印刷版该等式一般不成立，例如 $n=4,r=4,k=3,\\mathbb{M}=\\mathbb{U}_4,F_1=\\{4\\},F_2=\\{3,4\\},F_3=\\{2,3,4\\}$ 时 $l_3=2\\ne 3$，对任意满足 $0<v_1<v_2<v_3<v_4$ 的 $v$ 第 3 坐标均不相等。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2862.claim_5",
+  "issue": 2862,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "0804.3876",
+  "sev": "笔误",
+  "title": "Equation (5.5)",
+  "text": "照印刷版形式化式 (5.5)（\\label{eq.norm.0.lambda}）：对任意 $d \\ge 1$、$n$ 与 $d$ 行 $n$ 格杨图 $\\lambda$，归一化最高权向量 $|\\mathbf{0}, \\lambda\\rangle = y_\\lambda f_{\\mathbf{0}} / \\|y_\\lambda f_{\\mathbf{0}}\\|$ 等于 $(\\prod_{i=1}^d \\lambda_i! \\sqrt{i^{\\lambda_i - \\lambda_{i+1}}})^{-1} y_\\lambda f_{\\mathbf{0}}$。按印刷版该式为假：因漏写阶乘（应为 $\\sqrt{(i!)^{\\lambda_i - \\lambda_{i+1}}}$），取 $d = 3, \\lambda = (1, 1, 1)$ 时左端范数为 $1$，而右端范数为 $\\sqrt{6}/\\sqrt{3} = \\sqrt{2} \\neq 1$。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2887.claim_8",
+  "issue": 2887,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "1606.00134",
+  "sev": "实质性",
+  "title": "Proposition 4.10",
+  "text": "1≤r≤q+1，n=(q−1)r 或 (q−1)r+1。q>2，gcd(r,q)=1。保留递推原有三支，缺失位置没有另设数值。存在固定非零乘子和互异节点，h(0)=0。每个 1≤k≤n 存在正整数 i，(i−1)(q−1)<k≤i(q−1)。k=(i−1)(q−1) 时 h 不变，(i−1)(q−1)+1<k≤q(i−1)+i+1 时减一，q(i−1)+i+1<k≤i(q−1) 时加一。q=4，r=1，n=k=3。分块条件强制 i=1，末支要求 h(3)=h(2)+1。Vandermonde 满秩使 h(3)=0，矛盾。反证不依赖缺失的首步，也适用于再要求乘子互异的读法。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2889.claim_17",
+  "issue": 2889,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "1208.5846",
+  "sev": "笔误",
+  "title": "Lemma 1",
+  "text": "照印刷版原样写: (JF1) 积分号内印为 log f(a+Re^{iφ}) 未带绝对值号, 按复主值 Complex.log 读, 等式在 ℂ 中读 (左端与末项 −log|f(a)| 的 cast 形式). 本条已证伪: 取常值函数 f≡Complex.I、n=0、R=1、a=0, 左端 log 1 = 0, 右端平均 log I = iπ/2 减 log‖I‖=0, 得 iπ/2≠0 (见 refute_claim_3, divisor 条件由 MeromorphicOn.divisor_const 验证). 印刷漏绝对值号疑为笔误; 本意模形式另立 claim_17 (Lemma 1 (intended)) 并已证. 零点 z_k 按重数以 divisor 条件编码同前, R>0 为半径的隐含约定.",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2905.claim_3",
+  "issue": 2905,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "1604.05601",
+  "sev": "实质性",
+  "title": "Theorem 20",
+  "text": "中心阶乘数 $T(n,k)$ 由第 2 节式 (CT-1) 的生成函数 $F_T(t,k)=\\frac{1}{(2k)!}(e^t+e^{-t}-2)^k=\\sum_{n=0}^\\infty T(n,k)\\frac{t^{2n}}{(2n)!}$ 定义（亦满足文中给出的 $T(n,1)=1$）。按印刷版陈述对任意非负整数 $n,k$ 有 $T(n,k)=2^{-n}(2k)!\\sum_{j=0}^n\\binom{n}{j}y_2(j,k;1)T(n-j,k)$。注：证明第 1730 行误将 $\\frac{t^{2n}}{(2n)!}$ 写成 $\\frac{t^n}{n!}$，在 $n=1,k=1$ 时左端为 $T(1,1)=1$、右端为 $2$，故按印刷版不成立。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2908.claim_21",
+  "issue": 2908,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "2402.14197",
+  "sev": "笔误",
+  "title": "Corollary 1.4",
+  "text": "按独立陈述的印刷版，未写 n≥2，因此对每个正整数 n 量化。红色记为 true；或者有步长为 1 的红色三项等差数列，或者任意两个不同点都能用同一个平移向量移到两个蓝点。反例是实直线以整数部分的奇偶性染色：相距 1 的两点总异色，红色等差数列与 {0,1} 的蓝色平移都不可能出现。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2925.claim_6",
+  "issue": 2925,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
+  "paper": "1008.0521",
+  "sev": "笔误",
+  "title": "Section 3.1, reordering a given function",
+  "text": "按固定已归一化的 f 来读，若 bs(f)≥b>0，则只重排坐标便能令覆盖 n 位的 b 个连续非空区间都敏感。两位异或在全零处达到最大值 2，但 b=1 时唯一分区要同时翻两位，任何重排均不改变函数值。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2940.claim_12",
+  "issue": 2940,
+  "at": "2026-12-13T10:34:10Z"
+ },
+ {
   "paper": "1707.02477",
   "sev": "笔误",
   "title": "Section III.D, Eq. (16) (Approximate model S-subproblem closed-form update via printed soft-thresholding operator)",
