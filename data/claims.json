@@ -757,14 +757,12 @@
   ]
  },
  "2109.14793": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-09T14:47:55Z",
-  "leads": [
+  "user": "Zinczinc67",
+  "status": "claimed",
+  "at": "2026-12-13T06:59:49Z",
+  "issue": 3001,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Tables (tab:bounds)+(tab:finalbounds): norm, |b| and final explicit bounds, m=13 row",
     "severity": "实质性"
