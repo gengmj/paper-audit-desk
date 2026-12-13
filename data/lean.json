@@ -23147,6 +23147,43 @@
    "version": "v4",
    "skipped": [],
    "second_of": "A2580.claim_30"
+  },
+  "A2745": {
+   "id": "A2745",
+   "paper": "1701.06266",
+   "user": "ZJYUESTC",
+   "issue": 2745,
+   "at": "2026-12-13T02:46:43Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Conjecture 2",
+     "why": "这是背景中转述的原 Dirac 猜想。正文引用 Grünbaum 的反例，但没有提供对应点集或构造；不能用另一个构造或未验证坐标代替其证伪。"
+    },
+    {
+     "label": "Conjecture 3",
+     "why": "这是作为背景提出的强猜想，本文没有给出普适常数或证明，未将其当作本文已建立的定理。"
+    },
+    {
+     "label": "Conjecture 4",
+     "why": "这是作为背景介绍的弱猜想及其历史。其存在常数版若用本文主定理可推出，目前主定理仍依赖开放的 Langer 引用。"
+    },
+    {
+     "label": "Theorem 5",
+     "why": "这是引用的 Payne–Wood 结果。正文没有展开交叉引理与平面关联估计的推导，目前缺 Mathlib 中这条具体常数界的形式化证明。"
+    },
+    {
+     "label": "Theorem 7",
+     "why": "这是引用的经典 Hirzebruch 不等式，不是下文计数所用的定理 8。正文只有其断言和代数几何背景，目前未引入相应复射影曲面构造与 Chern 数界。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.2-sol",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -99721,6 +99758,148 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A2745.claim_1": {
+   "id": "A2745.claim_1",
+   "form": "A2745",
+   "paper": "1701.06266",
+   "user": "ZJYUESTC",
+   "label": "Lemma 10",
+   "original": "$\\sum_{r\\ge 2}\\binom{r}{2}l_r=\\binom{n}{2}$.",
+   "plain": "P 是实平面中的有限点集。由 P 中两个不同点确定的仿射直线按集合去重。直线上恰有 r 个 P 中的点才计入 lᵣ。按二点集的仿射张成分组，纤维是该直线上 P 中点的所有二点子集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2745,
+    "at": "2026-12-13T02:46:43Z",
+    "module": "Audit.A2745",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2745.claim_2": {
+   "id": "A2745.claim_2",
+   "form": "A2745",
+   "paper": "1701.06266",
+   "user": "ZJYUESTC",
+   "label": "Lemma 11",
+   "original": "$\\sum_{P\\in\\mathcal P}d(P)=\\sum_{r\\ge 2}rl_r$.",
+   "plain": "左边对点数经过的确定直线，右边对确定直线数在其上的点。交换有限关联和，再按每条直线上的点数分组。两边的 r 和只需取从 2 到点集大小。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2745,
+    "at": "2026-12-13T02:46:43Z",
+    "module": "Audit.A2745",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2745.claim_3": {
+   "id": "A2745.claim_3",
+   "form": "A2745",
+   "paper": "1701.06266",
+   "user": "ZJYUESTC",
+   "label": "Theorem 6",
+   "original": "$n/26+2$",
+   "plain": "检查 arXiv v1 中未经取整的实数下界。取三点 (0,0)、(1,0)、(0,1)。三点非共线，任何点不在其余两点的连线上，因此每点最多经过两条确定直线，小于 3/26+2。期刊版本在 n/26 外加了向下取整，此反例针对 arXiv v1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ZJYUESTC",
+    "issue": 2745,
+    "at": "2026-12-13T02:46:43Z",
+    "module": "Audit.A2745",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2745.claim_4": {
+   "id": "A2745.claim_4",
+   "form": "A2745",
+   "paper": "1701.06266",
+   "user": "ZJYUESTC",
+   "label": "Theorem 1",
+   "original": "$\\sqrt n$",
+   "plain": "任意非共线有限点集里，有一点经过的确定直线数至少为 sqrt(n)。设最大关联数为 D；每条确定直线取一个线外点，线上的各点给出线外点经过的不同直线，故每条线上至多 D 个点。再从达到 D 的点分组其余点，得 n−1≤D(D−1)，推出下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2745,
+    "at": "2026-12-13T02:46:43Z",
+    "module": "Audit.A2745",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2745.claim_5": {
+   "id": "A2745.claim_5",
+   "form": "A2745",
+   "paper": "1701.06266",
+   "user": "ZJYUESTC",
+   "label": "Theorem 8",
+   "original": "$l_2+3l_3/4\\ge n+\\sum_{r\\ge 5}(r^2/4-r)l_r$.",
+   "plain": "每条实仿射直线所含的点不超过 floor(2n/3)。计数只用由点集确定的直线。下界使用有理数精确表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留完整不等式。原文引用 Bojanowski 的学位论文和 Langer 的代数几何结果，尚缺这一射影直线排列不等式的无公理 Lean 推导。"
+  },
+  "A2745.claim_6": {
+   "id": "A2745.claim_6",
+   "form": "A2745",
+   "paper": "1701.06266",
+   "user": "ZJYUESTC",
+   "label": "Theorem 9",
+   "original": "$\\lceil n/3\\rceil+1$",
+   "plain": "任意非共线实平面有限点集，都有一点经过至少 ceil(n/3)+1 条确定直线。自然数表达式 (n+2)/3+1 等于该整数门槛。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已形式化原文从定理 8 到主定理的完整推导，包括大共线子集的线外点分支及小共线子集的加权关联数估计。仍缺定理 8 的独立 Lean 证明。"
   }
  }
 }
