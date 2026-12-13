@@ -22838,6 +22838,22 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A2736": {
+   "id": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "issue": 2736,
+   "at": "2026-12-13T01:56:21Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -96773,6 +96789,303 @@
    "reports": [],
    "result": null,
    "open": "已完成算术投影定理与维数结论的独立陈述。原文引用 Bourgain 的离散切片估计来从投影上界推出两种维数界；尚缺从球覆盖到有限切片、再到 Hausdorff 覆盖的正式论证。"
+  },
+  "A2736.claim_1": {
+   "id": "A2736.claim_1",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Observation 1",
+   "original": "If $\\Psi$ is a suited proper $c$-coloring of $\\mathcal{E}_c(\\Gamma)$, then $\\Psi(\\varphi)\\in\\operatorname{Im}\\varphi$.",
+   "plain": "指数图按 ExpAdj 读：两映射不同且对 Gamma 的每条边 (x,y) 有 phi(x) 不等于 psi(y)；proper 按 ExpProper 读 (相邻映射异色)；suited 按 Suited 读 (常值映射取常值 i 得色 i)。Gamma 编码为对称二元关系 R (允许环)，因为 Mathlib 的 SimpleGraph 无环不能表达 Gamma_G 的全环。附加 Nonempty V：V 为空时所有映射同为唯一空函数、Psi(phi) 不在空像中而不合，原文语境中 Gamma 非空 (下文 v 的存在性亦然)，故显式带上。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_2": {
+   "id": "A2736.claim_2",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Claim 2",
+   "original": "Consider a graph $\\Gamma$ with $|V(G)|=n$ and a suited proper $c$-coloring $\\Psi$ of $\\mathcal{E}_c(\\Gamma)$. Then there is a vertex $v=v(\\Psi)$ of $\\Gamma$ such that $\\ge c-\\sqrt[n]{n^3c^{n-1}}$ color classes $\\Psi^{-1}(b)$ are $v$-robust, which means that, for any $\\varphi_b\\in\\Psi^{-1}(b)$, there is a $w\\in N(v)$ satisfying $\\varphi_b(w)=b$, where $N(v)$ stands for the closed neighborhood of $v$ in $\\Gamma$.",
+   "plain": "印刷版 |V(G)| 中的 G 未定义，按 Gamma 读 (n 为 |V(Gamma)|，下同)；额外显式假设 V 非空 (v 的存在性隐含)。鲁棒按 Robust 读：闭邻域 N(v) 为 {v} 与经 R 与 v 相邻的点之并。界按实数根式照印刷版写：鲁棒色数 robustCount (Nat.card 的子类型计数) 大于等于 c 减 (n^3 c^(n-1)) 的 n 次根 (Real.rpow，指数为 n 的倒数)；由本包 claim_5 至 claim_8 的整数步可得等价整数形 (c-k)^n 小于等于 n^3 c^(n-1)，此处保留印刷实数形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在拼装步：本包已证大类鲁棒性 claim_5 (含避开映射的计数引理)、覆盖界 claim_6、避开映射乘积计数 claim_7 与最小因子乘积界 claim_8，但尚未拼成主结论——需由反设 (每 v 的非鲁棒色超过根式) 经 claim_5 的逆否把可用色数下界转成乘积下界并与覆盖界 n^3 c^(n-1) 对碰，其中实数根式与整数幂的等价转换及 n=1 边界 (此时阈值截断、且单点图每色皆鲁棒) 未形式化。反例方向：未做极小参数穷举 (n=2,3 的路、圈、完全图及其指数图全部 suited 染色规模过大)；印刷界在 n=1 时为 c-1 且与单点图全鲁棒不矛盾，未见可证伪证据。"
+  },
+  "A2736.claim_3": {
+   "id": "A2736.claim_3",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Claim 3",
+   "original": "Let $G$ be a finite simple graph with finite girth $\\ge 6$. Then, for sufficiently large $q$, one has $\\chi\\left(\\mathcal{E}_c(G\\boxtimes K_q)\\right)>c$ with $c=\\lceil 3.1q\\rceil$.",
+   "plain": "围长按 6 小于等于 G.egirth 读：egirth 为最短圈长 (无圈时为无穷大)，Mathlib 的 girth 在无圈时取 0 为垃圾值故不用。强乘积按 StrongAdj 读：(u,i) 与 (v,j) 相邻当且仅当 {u,v} 为 G 的边 (不要求 i、j 不同，照印刷版) 或 u=v 且 i 不等于 j；其作为简单图为 strongGraph。充分大 q 按存在 q0 使一切 q 大于等于 q0 皆成立读；c 按 cval31 读即 (31q/10) 的 Nat.ceil；chi 大于 c 按不存在 ExpProper 染色读 (ChiLeExp 的否定)，指数图的底图关系取 StrongAdj。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在多步未形式化：(1) 围长至少 6 到距离层推论 (距 v 为 1 的两点不相邻、距为 0 或 2 的两点不相邻；需从两条长至多 2 的路与一条边抽出长小于 6 的圈，Mathlib 无此抽取引理)，此为 mu_t 成团的前提；(2) mu_t 族的团邻接性核验；(3) 非鲁棒色类 o(q) 个与 c-q 大于等于 2.1q 的选择 (鸽巢得 tau、另选 sigma)；(4) nu 与 mu_tau 邻接及 Lambda(nu)=tau (用 Observation 1)。另注：文中所称 Lemma 2 即本 claim_2 (鲁棒定义处)。反例方向：命题对充分大 q 陈述，无有限穷举范围，未试小参数定理值；仅核对 c-q 大于等于 2.1q 恒大于 2q 使鸽巢步的算术成立，未见可证伪证据。"
+  },
+  "A2736.claim_4": {
+   "id": "A2736.claim_4",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: suited relabeling (paragraph before Observation 1)",
+   "original": "So a relabeling of colors can turn any proper $c$-coloring $\\Psi:\\mathcal{E}_c(\\Gamma)\\to\\{1,\\ldots,c}$ into a suited one, in which a color $i$ is assigned to the constant mapping sending every vertex of $\\Gamma$ to $i$.",
+   "plain": "常值映射两两相邻 (值不同即邻接条件恒立，V 非空时它们互不相同)，故 Psi 在常值映射上的取值为单射、从而为 Fin c 的置换；新染色为该置换的逆与 Psi 的复合，proper 保持且常值映射 i 得色 i。非空假设理由同 claim_1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_5": {
+   "id": "A2736.claim_5",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: large class is robust (proof of Claim 2, paragraph 1)",
+   "original": "Assume that $I(u,b)$ is a large class, that is, it contains more than $n^2c^{n-2}$ elements... so we can actually find a $\\psi_{ub}\\in I(u,b)$ under which $u$ is an only vertex taking the color $b$ and also the intersection of the images is {b}. In other words, the equality $\\Psi(\\varphi)=b$ cannot hold unless there is a vertex $w\\in N(u)$ satisfying $\\varphi(w)=b$.",
+   "plain": "类 I(u,b) 按 ClassSet 读。阈值 n^2 c^(n-2) 中指数 n-2 在 n 小于 2 时为自然数截断，计数引理 (对坏映射选见证点并编码为见证值与去两点限制) 对一切 n 成立。邻接步：psi(u)=b 且 u 以外取值避开 phi 的像、且 phi 在闭邻域无 b 时，psi 与 phi 在指数图中相邻 (x=u 时用闭邻域含端点 y，x 不为 u 时用像避开)，与同色矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_6": {
+   "id": "A2736.claim_6",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: cover bound (proof of Claim 2, paragraph 2)",
+   "original": "None of these mappings belongs to a large class $I(u,b)$, but the non-large classes are too small to cover all of them.",
+   "plain": "抽象覆盖步：集合 S 中每元 phi 都落在某个类 I(u, Psi phi) 中且该类大小至多 N，则 S 至多并上 n*c 个类得 |S| 小于等于 n*c*N。Claim 2 证明中取 N=n^2c^(n-2)，S 为避开映射集：其每元由 Observation 1 有 phi(u)=Psi phi 的见证 u，该类必非大类 (否则 Psi phi 在 L_u 中与避开矛盾，见 claim_7)，总界即 n^3 c^(n-1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_7": {
+   "id": "A2736.claim_7",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: number of avoiding mappings (proof of Claim 2, paragraph 2)",
+   "original": "Conversely, we can define more than $n^3c^{n-1}$ mappings $\\varphi$ from $V(\\Gamma)$ to colors for which the value of $\\varphi$ on a vertex $w$ does not equal those colors $b$ for which $I(w,b)$ is large.",
+   "plain": "L(w) 记使 I(w,b) 为大类的颜色集；逐点避开的映射数等于逐点可用色数之积 c-|L(w)|，按子类型与逐点子类型 pi 的等价计数 (Fintype.card_pi)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_8": {
+   "id": "A2736.claim_8",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: product lower bound (proof of Claim 2, paragraph 2)",
+   "original": "... more than $n^3c^{n-1}$ mappings ... (from: at least $c-\\sqrt[n]{n^3c^{n-1}}$ colors are $v$-robust for the chosen $v$, applied at every vertex in the converse)",
+   "plain": "最小因子步：V 非空时取 m 的最小值点，各因子不小于最小值，乘积不小于最小值的 n 次幂；若每因子满足 K 小于 m(v)^n 则乘积大于 K。空 V 时结论假 (空积为 1) 故带非空假设，呼应 claim_2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_9": {
+   "id": "A2736.claim_9",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: restriction to exponential graph of Gamma_G (proof of Claim 3)",
+   "original": "The restriction of a suited proper coloring $\\Lambda$ on the exponential graph of $G\\boxtimes K_q$ to the mappings that are constant on the cliques $\\{g}\\times K_q$ is a proper coloring of the exponential graph of $\\Gamma_G$ up to the identification of every such clique with $g$.",
+   "plain": "Gamma_G 按关系 (G.Adj 或相等) 读 (加全环)。纤维常值提升 phi 拉回为 (g,i) 处取 phi(g)。强乘积边两类：G 边给出 Gamma_G 边；同 g 不同 i 给出 Gamma_G 的环边 (相等支)，故限制保持 proper。附加 0 小于 q：q=0 时纤维为空、提升不区分映射，此步为假，原文在充分大 q 语境使用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_10": {
+   "id": "A2736.claim_10",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: evaluation coloring of the tensor product (final paragraph)",
+   "original": "... the mapping $(u,\\varphi)\\to\\varphi(u)$ is a proper $c$-coloring of any graph of the form $\\Gamma\\times \\mathcal{E}_c(\\Gamma)$.",
+   "plain": "张量积邻接读作两因子同时相邻：底图 Gamma 的边与指数图邻接 (ExpAdj)。求值色 phi(u) 由指数邻接在边 (u,v) 处直接给出不同，故 c 色可染 (本条只给上界一侧，与 claim_12 合用)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_11": {
+   "id": "A2736.claim_11",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Proof step: inequality (H) lift (introduction)",
+   "original": "$\\chi(G\\times H)\\le\\min\\{\\chi(G),\\chi(H)\\}.$ ... a proper coloring $\\Psi$ of the graph $G$ can be lifted to the coloring $(g, h)\\to\\Psi(g)$ of $G\\times H$.",
+   "plain": "G 的 proper c-染色提升为 (g,h) 处取 Psi(g)，张量积边含 G 边故异色；此为 (H) 不等号一侧 (对 H 同理)，等号的严格性由 claim_12 陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2736,
+    "at": "2026-12-13T01:56:21Z",
+    "module": "Audit.A2736",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2736.claim_12": {
+   "id": "A2736.claim_12",
+   "form": "A2736",
+   "paper": "1905.02167",
+   "user": "ff66ccff",
+   "label": "Main result: strictness of (H) (final paragraph)",
+   "original": "We show that the inequality (H) can be strict for finite simple graphs. ... we can find a graph $G$ of girth at least $6$ that satisfies $\\chi_f(G)>3.1$. We set $c=\\lceil 3.1q\\rceil$ and pass to sufficiently large $q$; we immediately get chi of the strong product at least $q\\cdot\\chi_f(G)>c$ and also chi of the exponential graph exceeds $c$ by Claim 3.",
+   "plain": "最终结论按色数存在性陈述：存在有限简单图 G 与正整数 q、c=cval31 q，使强乘积 G 强乘 K_q 无 c-染色、其指数图无 c-染色 (二者均大于 c)，而张量积有 c-染色 (claim_10 给出)，这与 (H) 等号对两因子同时要求时矛盾。chi_f 未出现在命题中：它在原文中只用作选取 G 的中间量 (强乘积色数大于 c 由 q 乘 chi_f 大于 c 取整得到)，存在性本身见 open。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在分数色数与存在性两处：Mathlib 没有分数色数 chi_f 的定义，也没有不等式 chi(G 强乘 K_q) 大于等于 q 乘 chi_f(G) 与 Erdős [Erd] 的存在性定理 (任意大围长且 chi_f 大于 3.1 的图)；本条另依赖 claim_3 (本包 open) 的指数图色数下界。本包已证 claim_9 与 claim_10 的限制、求值步，但无法据此完成存在性拼装。反例方向：仅核对最终陈述两否定项的来源链 (Claim 3 与 q 乘 chi_f 大于 ceil(3.1q)) 的算术在小 q 成立，未见可证伪证据。"
   }
  }
 }
