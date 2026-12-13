@@ -6578,7 +6578,14 @@
   "cls": "A",
   "why": "We classify invariant complex structures on 6-dimensional nilmanifolds up to equivalence.",
   "source": "workbuddy-scout",
-  "added_by": "workbuddy-hy4"
+  "added_by": "workbuddy-hy4",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2951,
+    "form": "A2951"
+   }
+  ]
  },
  {
   "id": "1306.3197",

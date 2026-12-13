@@ -31953,6 +31953,141 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2951": {
+   "id": "A2951",
+   "paper": "1111.5873",
+   "user": "lizaixi01",
+   "issue": 2951,
+   "at": "2026-12-13T06:28:15Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Theorem 2.1",
+     "why": "六维幂零 Lie 代数存在复结构当且仅当同构于 h_1,…,h_16,h_19^-,h_26^+ 之一（引自 [S,U]）；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价，且需 34 个六维 NLA 的结构方程分类。"
+    },
+    {
+     "label": "Proposition 2.3",
+     "why": "幂零复结构存在约化基 (nilpotentJ)；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 2.4",
+     "why": "2 步 NLA（b_1≥4）上非复平行化复结构的约化形式与 h_2,h_4,h_5,h_6,h_8 判别；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "三元组 (1,λ,D)∼(1,t,E) 定义为相应复结构等价（存在保持 g^{1,0} 的 Lie 代数自同构）；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Corollary 2.7",
+     "why": "同上，关系 ∼ 依赖复结构等价的定义；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Lemma 2.8",
+     "why": "同上，关系 ∼ 依赖复结构等价的定义；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价（另注：印刷版对任意固定 e≠0 断言等价，与 Corollary 2.7 在 λ=0,t=1,D=i,e=1 时矛盾，原意应为存在 e）。"
+    },
+    {
+     "label": "Corollary 2.9",
+     "why": "同上，关系 ∼ 依赖复结构等价的定义；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 2.10",
+     "why": "h_2、h_4 上非交换复结构的分类需复结构等价类及 Lie 代数同构类型；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Lemma 2.11",
+     "why": "h_5 上非交换、非复平行化复结构的族分类；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 2.12",
+     "why": "h_5 上复结构等价类的唯一代表；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 2.13",
+     "why": "ε=1 的幂零复结构对应 Lie 代数同构类型（h_7 等）判定；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Lemma 2.14",
+     "why": "ε=1 时幂零复结构在等价下的约化形式；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Corollary 2.15",
+     "why": "交换复结构 (reduced-abel-1/2) 对应 Lie 代数为 h_15 或 h_9；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 2.16",
+     "why": "由 (reduced-noabel-nilp) 给出的 3 步 NLA 中心维数与 h_16 判定；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Lemma 2.17",
+     "why": "dim g^2（下中心列）依参数 c,B 的判定，需由复结构方程构造实 Lie 代数；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 2.18",
+     "why": "c=|B-1|≠0 时 g≅h_10,h_11,h_12 的判别；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 2.19",
+     "why": "c≠|B-1| 时 g≅h_13,h_14,h_15 的判别；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Corollary 3.1",
+     "why": "交换复结构在 2 步 NLA 上的约化基；Mathlib v4.36.0 没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Theorem 4.1",
+     "why": "六维幂零流形上不变复结构的 Frölicher 谱序列退化层级；Mathlib v4.36.0 没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象。"
+    },
+    {
+     "label": "Proposition 4.3",
+     "why": "h_6 上不变复结构 E_1≅E_∞ 与 Hodge 数；Mathlib v4.36.0 没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象。"
+    },
+    {
+     "label": "Proposition 4.4",
+     "why": "Frölicher 谱序列在形变下的稳定性；Mathlib v4.36.0 没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象，且无复结构的全纯形变族。"
+    },
+    {
+     "label": "Corollary 4.7",
+     "why": "Iwasawa 流形上复结构可形变为 E_1≅E_∞ 的结构；Mathlib v4.36.0 没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象，且无全纯形变族。"
+    },
+    {
+     "label": "Corollary 4.9",
+     "why": "dim E_2^{0,2}(J_t) 不上半连续；Mathlib v4.36.0 没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "幂零流形上 sG 度量存在当且仅当存在不变 sG 度量（对称化过程需紧群上 Haar 平均与微分形式）；Mathlib v4.36.0 没有复流形上的 Hermitian 度量及 sG（strongly Gauduchon）、balanced 条件（需 ∂∂̄、Hodge 星与 (n-1,n-1) 形式）。"
+    },
+    {
+     "label": "Corollary 5.2",
+     "why": "交换复结构下不变 Hermitian 结构 sG 当且仅当 balanced；Mathlib v4.36.0 没有复流形上的 Hermitian 度量及 sG（strongly Gauduchon）、balanced 条件（需 ∂∂̄、Hodge 星与 (n-1,n-1) 形式）。"
+    },
+    {
+     "label": "Proposition 5.3",
+     "why": "六维幂零流形 sG 度量存在的 Lie 代数刻画；Mathlib v4.36.0 没有复流形上的 Hermitian 度量及 sG（strongly Gauduchon）、balanced 条件（需 ∂∂̄、Hodge 星与 (n-1,n-1) 形式），且没有 Lie 代数上的（可积）复结构 J、复化对偶 g*_C=g^{1,0}⊕g^{0,1} 的分解以及 Chevalley-Eilenberg 微分 d 在 Λ^{p,q} 上的双次数分解，因此无法表述“由结构方程 dω^j 给出的复结构”及其等价。"
+    },
+    {
+     "label": "Proposition 5.5",
+     "why": "无 balanced 度量但有 sG 度量的情形分类；Mathlib v4.36.0 没有复流形上的 Hermitian 度量及 sG（strongly Gauduchon）、balanced 条件（需 ∂∂̄、Hodge 星与 (n-1,n-1) 形式）。"
+    },
+    {
+     "label": "Theorem 5.6",
+     "why": "存在 sG 度量蕴含 Frölicher 谱序列在 E_2 退化；Mathlib v4.36.0 没有复流形上的 Hermitian 度量及 sG（strongly Gauduchon）、balanced 条件（需 ∂∂̄、Hodge 星与 (n-1,n-1) 形式），并且没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象。"
+    },
+    {
+     "label": "Theorem 5.9",
+     "why": "存在紧复流形全纯族 (M,J_a)_{a∈Δ}，balanced/sG 性质在 a=0 处不闭；Mathlib 没有紧复流形的全纯形变族、balanced 与 sG 度量。"
+    },
+    {
+     "label": "Corollary 5.11",
+     "why": "h_4 上交换复结构的全纯形变族中 E_1 退化性质不闭；Mathlib v4.36.0 没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象，且无全纯形变族。"
+    },
+    {
+     "label": "Corollary 5.12",
+     "why": "“Frölicher 谱序列在 E_2 退化”不是开性质；Mathlib v4.36.0 没有幂零流形 Γ\\G（紧商）上的不变复结构、Dolbeault 上同调、Frölicher 谱序列 E_r^{p,q}、Hodge 数等对象，且无复流形全纯形变族的开性概念。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
