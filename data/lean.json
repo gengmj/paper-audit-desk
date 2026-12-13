@@ -31480,6 +31480,22 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2933": {
+   "id": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "issue": 2933,
+   "at": "2026-12-13T06:15:59Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -144920,6 +144936,260 @@
    "reports": [],
    "result": null,
    "open": "该引理为 Bourbaki (AC IX, p. 41, Corollaire) 的经典局部环剩余域扩张（gonflement）构造，需要 Cohen 结构定理/完备局部环上超越基与超限归纳构造平坦局部扩张，Mathlib v4.36.0 缺少相关构造基础设施；已核验有限单扩张与纯超越扩张情形均成立，无反例。"
+  },
+  "A2933.claim_1": {
+   "id": "A2933.claim_1",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "When $N=2$, the Gauss periods are given by $\\eta_0^{(2, r)}=\\frac{-1+(-1)^{sm-1} \\sqrt r}{2}$ if $p \\equiv 1 \\pmod 4$, and $\\frac{-1+(-1)^{sm-1} (\\sqrt{-1})^{sm} \\sqrt r}{2}$ if $p \\equiv 3 \\pmod 4$, and $\\eta_1^{(2, r)}=-1-\\eta_0^{(2, r)}$.",
+   "plain": "当 N = 2、r = q^m = p^{sm} 且 2 ∣ (r - 1)（p 为奇素数）时，有限域 F_r^* 上 2 阶高斯周期满足：若 p ≡ 1 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} √r) / 2；若 p ≡ 3 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} i^{sm} √r) / 2；且 η_1^{(2,r)} = -1 - η_0^{(2,r)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需要素域 F_p 上二次高斯和的精确符号确定（Gauss 定理，Mathlib 仅含平方关系 gaussSum_sq 而未形式化其符号）以及扩域上的 Davenport-Hasse 提升关系；已在 F_3, F_5, F_7, F_9, F_11, F_13, F_25, F_27, F_49 上数值验证全部成立，未发现反例。"
+  },
+  "A2933.claim_2": {
+   "id": "A2933.claim_2",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "Assume that there exists a least positive integer $e$ such that $p^e \\equiv -1\\pmod N$. Let $r=p^{2ef}$ for some positive integer $f$. (1) If $f, p$, and $\\frac{p^e+1}{N}$ are all odd, then $\\eta_{N/2}^{(N, r)}=\\frac{(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=-\\frac{\\sqrt r+1}{N}$ for $i \\neq N/2$. (2) In all other cases, $\\eta_0^{(N, r)}=\\frac{(-1)^{f+1}(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=\\frac{(-1)^f\\sqrt r-1}{N}$ for $i \\neq 0$.",
+   "plain": "半本原情形的高斯周期：设 e 为使 p^e ≡ -1 (mod N) 的最小正整数，r = p^{2ef}（f ≥ 1）。若 f, p 与 (p^e + 1)/N 均为奇数，则 η_{N/2}^{(N,r)} = ((N - 1)√r - 1)/N 且对 i ≠ N/2 有 η_i^{(N,r)} = -(√r + 1)/N；其余情形下 η_0^{(N,r)} = ((-1)^{f+1}(N - 1)√r - 1)/N 且对 i ≠ 0 有 η_i^{(N,r)} = ((-1)^f √r - 1)/N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "半本原高斯周期（Stickelberger 定理）在 f > 1 时需借助 Davenport-Hasse 关系将 F_{p^{2e}} 上的特征和提升至 F_{p^{2ef}}，当前 Mathlib v4.36.0 尚无 Davenport-Hasse 定理；已在 9 组参数（覆盖奇偶两分支）上数值验证全部成立，未发现反例。"
+  },
+  "A2933.claim_3": {
+   "id": "A2933.claim_3",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "Let $N > 3$ be a prime with $N \\equiv 3 \\pmod 4$, $p$ a prime such that $[\\mathbb Z_N^\\ast : \\langle p \\rangle]=2$, and $r=p^{\\frac{N-1}{2} k}$ for some positive integer $k$. Let $h$ be the class number of $\\mathbb Q(\\sqrt{-N})$ and $a,b$ the integers satisfying $4p^h=a^2+Nb^2$, $a \\equiv -2p^{\\frac{N-1+2h}{4}} \\pmod N$, $b>0, p \\nmid b$. Then the Gauss periods of order $N$ are given by $\\eta_0^{(N, r)}=\\frac{1}{N}(P^{(k)}A^{(k)}(N-1)-1)$, $\\eta_u^{(N,r)}=\\frac{-1}{N}(P^{(k)}A^{(k)}+P^{(k)}B^{(k)}N+1)$ if $(\\frac{u}{N})=1$, and $\\eta_u^{(N,r)}=\\frac{-1}{N}(P^{(k)}A^{(k)}-P^{(k)}B^{(k)}N+1)$ if $(\\frac{u}{N})=-1$, where $P^{(k)}=(-1)^{k-1}p^{\\frac{k}{4}(N-1-2h)}$, $A^{(k)}=\\mathrm{Re}(\\frac{a+b\\sqrt{-N}}{2})^k$, $B^{(k)}=\\mathrm{Im}(\\frac{a+b\\sqrt{-N}}{2})^k/\\sqrt N$.",
+   "plain": "指数 2 情形的高斯周期（按原文直译）：设素数 N > 3 且 N ≡ 3 (mod 4)，素数 p 满足 [Z_N^* : <p>] = 2，r = p^{((N-1)/2)k}，h 为 Q(√(-N)) 的类数，整数 a, b 满足 4p^h = a^2 + Nb^2、a ≡ -2p^{(N-1+2h)/4} (mod N)、b > 0 且 p ∤ b，则对第 2 节任意固定的本原元 α ∈ F_r^*，高斯周期 η_0^{(N,r)} 与 η_u^{(N,r)}（依勒让德符号 (u/N) = ±1）由文中公式给出。实质性缺陷（已证伪）：原文同时固定任意本原元 α（第 2 节）与 b > 0（引理 2.3），但更换 α ↦ α^3 会对调二次剩余类与非剩余类（等价于改变 b 的符号）；在 N = 7, p = 2, k = 1, r = 8、F_8 = F_2[x]/(x^3+x+1)、α = x、h(Q(√(-7))) = 1、a = -1, b = 1 时，实际 η_1^{(7,8)} = 1 而公式给出 -1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2933.claim_4": {
+   "id": "A2933.claim_4",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "Let each $g_i$ be of order $n_i$, $r-1=n_1N_1=\\cdots=n_uN_u$ and $\\gcd(n_i,n_j)=1$ for $1\\le i\\ne j\\le u$, then the weight of the codeword $c(a_1, a_2, \\ldots, a_u)$ as (1.2) is $\\frac{(q-1)n}{q}-\\frac{1}{q} \\sum_{y \\in \\mathbb F_q^\\ast} \\sum_{x_1 \\in C_0^{(N_1, r)}}\\psi(y a_1x_1) \\cdots \\sum_{x_u \\in C_0^{(N_u, r)}}\\psi(y a_ux_u)$.",
+   "plain": "设 r = q^m，每个 g_i ∈ F_r^* 的阶为 n_i，r - 1 = n_1 N_1 = ... = n_u N_u，且对 i ≠ j 有 gcd(n_i, n_j) = 1，n = n_1 ... n_u。则码字 c(a_1, ..., a_u) 的汉明重量等于 ((q-1)n)/q - (1/q) ∑_{y ∈ F_q^*} ∏_{j=1}^u ∑_{x_j ∈ C_0^{(N_j,r)}} ψ(y a_j x_j)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2933.claim_5": {
+   "id": "A2933.claim_5",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Corollary 3.2",
+   "original": "The assumptions are as Theorem 3.1. If $q=2$, then the weight of codeword $c(a_1,\\ldots, a_u)$ is $\\frac{n}{2}-\\frac{1}{2}\\overline{\\eta}_{a_1}\\cdots \\overline{\\eta}_{a_u}$, where $\\overline{\\eta}_{a_i}=n_i$ if $a_i=0$ and $\\eta_j^{(N_i, r)}$ if $a_i\\in C_{j}^{(N_i, r)}$.",
+   "plain": "在 Theorem 3.1 的假设下且 q = 2 时，码字 c(a_1, ..., a_u) 的汉明重量为 n/2 - (1/2) ∏_{i=1}^u η̄_{a_i}，其中若 a_i = 0 则 η̄_{a_i} = n_i，若 a_i ∈ C_{j_i}^{(N_i, r)} 则 η̄_{a_i} = η_{j_i}^{(N_i, r)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2933.claim_6": {
+   "id": "A2933.claim_6",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $H$ and $K$ be two subgroups of a finite Abelian group $G$. (1) Then $h_1K=h_2K$ if and only if $h_1(H \\cap K)=h_2(H \\cap K)$ for $h_1, h_2 \\in H$. Moreover, there is an isomorphism of groups: $HK/K \\cong H/(H \\cap K)$ and $[HK : K]=[H :(H \\cap K)]$, where $HK=\\{hk : h \\in H, k \\in K\\}$. (2) Then there is an isomorphism of groups: $(H \\times K)/\\Delta \\cong HK$, where $H \\times K=\\{(h, k) : h \\in H, k \\in K\\}$ and $\\Delta=\\{(h, h^{-1}) : h \\in H \\cap K\\}$. Moreover, $|H|\\cdot|K|=|HK|\\cdot|H\\cap K|$.",
+   "plain": "设 H, K 为有限阿贝尔群 G 的两个子群。(1) 对 h_1, h_2 ∈ H，h_1 K = h_2 K 当且仅当 h_1(H ∩ K) = h_2(H ∩ K)，且 HK/K ≅ H/(H ∩ K)、[HK : K] = [H : H ∩ K]；(2) (H × K)/Δ ≅ HK（其中 Δ = {(h, h^{-1}) : h ∈ H ∩ K}），且 |H| · |K| = |HK| · |H ∩ K|。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2933.claim_7": {
+   "id": "A2933.claim_7",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 4.2",
+   "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2)}$ is given by Table 1.",
+   "plain": "设 gcd(n_1, n_2) = 1，N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)，则循环码 C_{(q,m,n_1,n_2)} 的重量分布由 Table 1 给出。实质性缺陷（已证伪）：定理遗漏了 deg(h_1) = deg(h_2) = m（即参数映射 (a, b) ↦ c(a, b) 单射）的条件，Table 1 实际给出的是全部 r^2 个参数对 (a, b) ∈ F_r^2 的多重集重量分布而非码字集合 C 的重量分布；在论文自身的 Example 4.3（q=4, m=2, n_1=5, n_2=3）中，g_2 ∈ F_4^* 导致 |C| ≤ 64，而 Table 1 频数总和为 256（且重量 0 总频数为 4 而非 1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2933.claim_8": {
+   "id": "A2933.claim_8",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Corollary 4.7",
+   "original": "Note that $c(a_1, b)=c(a_2, b)$ if $\\mathrm{Tr}_{r/q}(a_1)=\\mathrm{Tr}_{r/q}(a_2)$. Then the weight distribution of $\\mathcal C_{(q, m, 1, n_2)}$ is given by Table 2.",
+   "plain": "循环码 C_{(q,m,1,n_2)} 的重量分布由 Table 2 给出（注：原文 Table 2 标题误写为 C_{(q,m,n_1,1)}）。实质性缺陷（已证伪）：推论仅消去了 g_1 = 1 引起的 r/q 重数，仍遗漏了 deg(h_2) = m 的条件；当 q = 4, m = 2, n_2 = 3 时 g_2 ∈ F_4^* 导致 |C| ≤ 16，而 Table 2 频数总和为 q r = 64。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2933.claim_9": {
+   "id": "A2933.claim_9",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 5.1",
+   "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 3.",
+   "plain": "设 gcd(n_1, n_2) = 1，N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)，则循环码 C_{(q,m,n_1,n_2,1)} 的重量分布由 Table 3 给出。实质性缺陷（已证伪）：定理仅消去了常数项 c 引起的 r/q 重数，仍遗漏了 deg(h_1) = deg(h_2) = m 的条件；在论文自身的 Example 5.2（q=4, m=2, n_1=5, n_2=3）中，g_2 ∈ F_4^* 导致 |C| ≤ 256，而 Table 3 频数总和为 q r^2 = 1024。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2933.claim_10": {
+   "id": "A2933.claim_10",
+   "form": "A2933",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 5.4",
+   "original": "If $q=2$ and $\\gcd(n_1, n_2)=1$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 4.",
+   "plain": "若 q = 2 且 gcd(n_1, n_2) = 1，则循环码 C_{(q,m,n_1,n_2,1)} 的重量分布由 Table 4 给出（历史线索记作 Theorem 5.2 (Table 4)）。实质性错误（已证伪）：Table 4 最后两行将频数误印为 (r - 1)/N_2（漏掉了因子 n_1 = (r - 1)/N_1，正确参数频数应为 (r - 1)^2 / (N_1 N_2)），致使频数总和为 2 + 4(r-1) + 2 N_1 (r-1)；在论文自身的 Example 5.5（q=2, m=4, n_1=5, n_2=3）中，Table 4 频数总和为 152，既不等于真实码字数 |C| = 128，也不等于参数总数 512，甚至不是 2 的幂次（而二元线性码的基数必为 2^k）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2933,
+    "at": "2026-12-13T06:15:59Z",
+    "module": "Audit.A2933",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }

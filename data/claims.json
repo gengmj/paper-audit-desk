@@ -3965,19 +3965,6 @@
    }
   ]
  },
- "1306.5809": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:05:41Z",
-  "issue": 2841,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Theorem 5.2 (Table 4)",
-    "severity": "实质性"
-   }
-  ]
- },
  "1808.01195": {
   "user": "cxc654321",
   "status": "claimed",
