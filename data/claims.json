@@ -4694,5 +4694,12 @@
   "at": "2026-12-13T05:56:10Z",
   "issue": 2913,
   "version": "v1"
+ },
+ "1907.12466": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T06:00:55Z",
+  "issue": 2922,
+  "version": "v5"
  }
 }
