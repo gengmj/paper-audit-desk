@@ -29239,6 +29239,275 @@
     }
    ],
    "all_skipped": true
+  },
+  "A2891": {
+   "id": "A2891",
+   "paper": "1412.1533",
+   "user": "lizaixi01",
+   "issue": 2891,
+   "at": "2026-12-13T05:48:17Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1.2",
+     "why": "构造约化群 𝐆 的超收敛上同调特征簇 𝒳_{𝐆, K^p}（刚性解析空间、权空间 𝒲_{K^p}、解析映射 w 与 Hecke 代数同态），Mathlib v4.36.0 缺少刚性解析几何、类群局部对称空间与超收敛上同调基础设施。"
+    },
+    {
+     "label": "Theorem 1.1.3",
+     "why": "超收敛上同调的 Hecke 等变第二象限 Tor 谱序列，Mathlib v4.36.0 缺少刚性解析 affinoid 代数上的超收敛分布模、斜率分解复形以及一般双复形 Tor 谱序列。"
+    },
+    {
+     "label": "Conjecture 1.1.4",
+     "why": "关于特征簇不可约分支维数的未证明猜想（非本文主张一般成立的定理），且涉及 Mathlib v4.36.0 缺失的刚性解析特征簇与经典点概念。"
+    },
+    {
+     "label": "Theorem 1.1.5",
+     "why": "在缺陷 l(𝐆) ≤ 1 时证明 Conjecture 1.1.4 及 l(𝐆) ≥ 1 时的不可约分支维数估计，依赖 Theorem 4.5.1 与刚性解析特征簇的局部几何，Mathlib v4.36.0 缺少刚性解析空间与超收敛上同调。"
+    },
+    {
+     "label": "Theorem 1.1.6",
+     "why": "Newton 关于特征簇不可约分支维数下界 dim 𝒳_i ≥ dim 𝒲_{K^p} - l(x) 的定理（附录 B Proposition B.1 的引言陈述），依赖刚性解析特征簇与超收敛上同调谱序列，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Conjecture 1.2.2",
+     "why": "关于特征簇点关联半单 Galois 表示的未证明猜想，涉及 Mathlib v4.36.0 缺失的刚性解析特征簇、局部-整体相容性与 p-进 Galois 表示。"
+    },
+    {
+     "label": "Conjecture 1.2.3",
+     "why": "关于 𝒳[ρ] 非空当且仅当 ρ 在 p 处三角化（trianguline）的未证明猜想，涉及 Mathlib v4.36.0 缺失的 (φ, Γ)-模与特征簇理论。"
+    },
+    {
+     "label": "Conjecture 1.2.4",
+     "why": "关于三角化参数 δ 对应唯一特征簇点的未证明猜想，涉及 Mathlib v4.36.0 缺失的三角化 Galois 表示与特征簇。"
+    },
+    {
+     "label": "Conjecture 1.2.5",
+     "why": "关于特征簇上对应集合 𝒯[ρ] 的精确 Weyl 群轨道刻画的未证明猜想，涉及 Mathlib v4.36.0 缺失的刚性空间 𝒯_{n,F} 与三角化参数。"
+    },
+    {
+     "label": "Theorem 1.2.6",
+     "why": "n = 2 情形下对绝对不可约剩余 Galois 表示验证 Conjecture 1.2.5，依赖模曲线特征曲线、p-进自守形式与 Kisin 结晶周期定理，Mathlib v4.36.0 缺少这些算术几何基础设施。"
+    },
+    {
+     "label": "Theorem 1.2.7",
+     "why": "对 sym² ρ_f 验证 Conjecture 1.2.4，依赖 GL₃ 特征簇的对称平方提升（Theorem 5.4.1）与三角化 Galois 表示理论，Mathlib v4.36.0 缺少刚性解析特征簇与模形式 Galois 表示。"
+    },
+    {
+     "label": "Theorem 1.2.8",
+     "why": "对 ρ_f ⊗ ρ_g 验证 Conjecture 1.2.4，依赖 GL₄ 特征簇的 Rankin-Selberg 提升（Theorem 5.5.1）与三角化 (φ, Γ)-模理论，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Theorem 1.3.1",
+     "why": "从特征曲线尖点轨迹到 GL₃ 特征簇的对称平方有限态射（Theorem 5.4.1 的引言版本），Mathlib v4.36.0 缺少刚性解析特征簇与自守表示理论。"
+    },
+    {
+     "label": "Theorem 1.3.2",
+     "why": "从特征曲线乘积到 GL₄ 特征簇的 Rankin-Selberg 有限态射（Theorem 5.5.1 的引言版本），Mathlib v4.36.0 缺少刚性解析特征簇与模形式特征曲线。"
+    },
+    {
+     "label": "Proposition 2.1.1",
+     "why": "局部对称空间 Y(K_f) 上局部系统上同调与 Borel-Serre 复形群上同调的典范同构，Mathlib v4.36.0 缺少约化代数群的局部对称空间与 Borel-Serre 紧化。"
+    },
+    {
+     "label": "Proposition 2.2.1",
+     "why": "局部解析函数模 𝐀_Ω^s 与分布模 𝐃_Σ^s 之间的拓扑对偶同构，Mathlib v4.36.0 缺少刚性解析 affinoid 代数上的 p-进局部解析函数空间与 Fréchet/Banach 对偶。"
+    },
+    {
+     "label": "Proposition 2.3.2",
+     "why": "Ash-Stevens 关于 A[u]-模与复形斜率 ≤ h 分解的函子性与正合性（引用 [AS, Proposition 4.1.2]），Mathlib v4.36.0 缺少 p-进 Banach 模上的斜率分解理论。"
+    },
+    {
+     "label": "Proposition 2.3.3",
+     "why": "紧算子作用在可正交化 Banach A[u]-模有界复形上时局部存在斜率 ≤ h 分解，依赖 affinoid 子域、Fredholm 行列式与 Buzzard/Ash-Stevens 理论，Mathlib v4.36.0 均未形式化。"
+    },
+    {
+     "label": "Proposition 2.3.4",
+     "why": "Banach A-代数基变换保持可正交化 Banach 模的斜率 ≤ h 分解，Mathlib v4.36.0 缺少完备张量积与 Banach 模斜率分解定义。"
+    },
+    {
+     "label": "Proposition 2.3.5",
+     "why": "有限 Banach A-模与带斜率 ≤ h 分解模的完备张量积及连续同态空间继承斜率分解，Mathlib v4.36.0 缺少 Banach A-模范畴与斜率分解定义。"
+    },
+    {
+     "label": "Proposition 3.1.1",
+     "why": "超收敛链复形上紧算子 U_t 的 Fredholm 级数 F_Ω^s(X) 与解析半径 s 无关，Mathlib v4.36.0 缺少 p-进局部解析模、Borel-Serre 复形与 Fredholm 行列式。"
+    },
+    {
+     "label": "Proposition 3.1.2",
+     "why": "斜率 ≤ h 子复形 C_•(K^p, 𝐀_Ω^s)_{≤ h} 与 s 无关且与 affinoid 子域限制相容，Mathlib v4.36.0 缺少 affinoid 代数与超收敛链复形。"
+    },
+    {
+     "label": "Proposition 3.1.3",
+     "why": "斜率 ≤ h 超收敛同调在 affinoid 子域基变换下的平坦基变换同构，Mathlib v4.36.0 缺少 affinoid 域与超收敛同调。"
+    },
+    {
+     "label": "Proposition 3.1.4",
+     "why": "斜率数据 (U_t, Ω, h) 下局部解析函数复形与同调的斜率 ≤ h 分解及与有限 s 版本的典范同构，Mathlib v4.36.0 缺少超收敛同调与斜率数据。"
+    },
+    {
+     "label": "Proposition 3.1.5",
+     "why": "刚性 Zariski 闭子空间 Σ ⊂ Ω 上超收敛分布复形与上同调的斜率 ≤ h 分解，Mathlib v4.36.0 缺少刚性空间与超收敛分布上同调。"
+    },
+    {
+     "label": "Proposition 3.2.1",
+     "why": "尖点上同调 H^*_cusp(Y(K_f), ℒ_λ)_ℂ 的自守表示与 (𝔤, K_∞)-上同调 Matsushima 分解，Mathlib v4.36.0 缺少自守形式、Lie 代数 (𝔤, K_∞)-上同调与局部对称空间。"
+    },
+    {
+     "label": "Theorem 3.2.5",
+     "why": "Ash-Stevens 与 Urban 的小斜率经典性定理，Mathlib v4.36.0 缺少算术权、超收敛分布上同调与经典局部系统上同调。"
+    },
+    {
+     "label": "Theorem 3.3.1",
+     "why": "超收敛分布上同调的 Tor 与 Ext 万有系数谱序列，Mathlib v4.36.0 缺少刚性 Zariski 闭子空间上的超收敛上同调与超同调谱序列。"
+    },
+    {
+     "label": "Proposition 4.1.2",
+     "why": "Coleman-Mazur 与 Conrad 关于相对析因刚性空间上 Fredholm 级数唯一不可约分解的命题，Mathlib v4.36.0 缺少刚性解析空间与 Fredholm 级数。"
+    },
+    {
+     "label": "Proposition 4.1.3",
+     "why": "Fredholm 超曲面 𝒵 在权空间 𝒲 中像 w(𝒵) 为 Zariski 开集，Mathlib v4.36.0 缺少 Fredholm 超曲面与刚性解析几何。"
+    },
+    {
+     "label": "Proposition 4.1.4",
+     "why": "斜率适应 affinoid 族构成任意 Fredholm 超曲面的容许覆盖（引用 [BuEigen, §4]），Mathlib v4.36.0 缺少刚性解析 Grothendieck 拓扑与 Fredholm 超曲面。"
+    },
+    {
+     "label": "Theorem 4.2.2",
+     "why": "由一般特征簇数据 𝔇 构造特征簇 𝒳(𝔇) 及其有限态射 π : 𝒳 → 𝒵，Mathlib v4.36.0 缺少刚性解析空间、相干解析层与特征簇数据。"
+    },
+    {
+     "label": "Proposition 4.3.1",
+     "why": "Fredholm 超曲面 𝒵 上存在唯一相干解析层复形 𝒦^• 粘贴所有斜率适应上链复形，Mathlib v4.36.0 缺少刚性解析相干层与超收敛复形。"
+    },
+    {
+     "label": "Theorem 4.3.3",
+     "why": "特征簇 𝒳_{𝐆, K^p}(ℚ̄_p) 的点与有限斜率 Hecke 特征包（eigenpackets）的双射，Mathlib v4.36.0 缺少特征簇与超收敛特征包。"
+    },
+    {
+     "label": "Theorem 4.4.1",
+     "why": "超收敛同调与上同调作为 𝒪(Ω)-模的忠实性等价以及 ℚ-各向异性情形的挠性定理，依赖 Ext 谱序列与 (𝔤, K_∞)-上同调离散系列，Mathlib v4.36.0 均未形式化。"
+    },
+    {
+     "label": "Theorem 4.5.1",
+     "why": "非临界内点经典点处特征簇局部几何、余维数与平坦性定理，依赖 Theorem 3.3.1 与刚性解析局部环，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Proposition 4.5.2",
+     "why": "特征包 φ 在全权空间超收敛上同调与纤维超收敛上同调中出现的最大与最小次数一致，依赖 Theorem 3.3.1 谱序列，Mathlib v4.36.0 缺少超收敛上同调。"
+    },
+    {
+     "label": "Theorem 5.1.2",
+     "why": "推广的 Chenevier 特征簇插值定理，依赖刚性解析特征簇数据、Fredholm 超曲面与很 Zariski 稠密经典点集，Mathlib v4.36.0 缺少刚性解析几何。"
+    },
+    {
+     "label": "Lemma 5.1.3",
+     "why": "affinoid 代数 A 的有限代数 B 中理想在 Zariski 稠密极大理想集上交为零的引理，依赖刚性解析 Tate/affinoid 代数理论（Jacobson 环与最大谱拓扑），Mathlib v4.36.0 缺少 affinoid 代数定义。"
+    },
+    {
+     "label": "Lemma 5.1.4",
+     "why": "affinoid 子域态射 A → B 在极大约化等维商上保持极小素理想非零性与单射性，Mathlib v4.36.0 缺少 affinoid 代数与 affinoid 子域理论。"
+    },
+    {
+     "label": "Theorem 5.1.6",
+     "why": "满足局部整除条件的双特征簇数据之间的插值态射定理，依赖 Theorem 5.1.2 与刚性解析特征簇数据，Mathlib v4.36.0 缺少刚性解析几何。"
+    },
+    {
+     "label": "Proposition 5.2.1",
+     "why": "GL_n(ℚ_p) 无分歧主系列表示的 Iwahori 不变空间中对应 Weyl 群置换 σ ∈ S_n 的 Hecke 特征向量存在性，Mathlib v4.36.0 缺少 p-进约化群光滑表示与 Iwahori-Hecke 代数。"
+    },
+    {
+     "label": "Theorem 5.3.1",
+     "why": "四元数代数特征曲线到 GL₂ 特征曲线的 Jacquet-Langlands 闭浸入，Mathlib v4.36.0 缺少四元数代数自守形式与特征曲线。"
+    },
+    {
+     "label": "Theorem 5.4.1",
+     "why": "从无 CM 特征曲线到 GL₃ 特征簇的对称平方提升态射，依赖 Gelbart-Jacquet 提升与 Theorem 5.1.6，Mathlib v4.36.0 缺少自守表示与特征簇。"
+    },
+    {
+     "label": "Lemma 5.4.2",
+     "why": "非 CM 新形式对称平方提升在超收敛上同调中的小斜率实现引理，依赖局部 Langlands 对应与 Gelbart-Jacquet 提升，Mathlib v4.36.0 缺少自守形式理论。"
+    },
+    {
+     "label": "Theorem 5.5.1",
+     "why": "从特征曲线乘积到 GL₄ 特征簇的 Rankin-Selberg 提升态射，依赖 Ramakrishnan 提升与 Theorem 5.1.6，Mathlib v4.36.0 缺少特征簇与自守形式。"
+    },
+    {
+     "label": "Lemma 5.5.2",
+     "why": "Rankin-Selberg 乘积表示 Π(f ⊗ g)_p 的 Iwahori 不变向量上 𝒜_p 与 U_p 的特征值计算，Mathlib v4.36.0 缺少 GL₄(ℚ_p) 表示论与 Iwahori-Hecke 代数。"
+    },
+    {
+     "label": "Lemma 5.5.3",
+     "why": "Rankin-Selberg 提升在 GL₄ 超收敛分布上同调中的小斜率实现引理，依赖 Lemma 5.5.2 与小斜率经典性同构，Mathlib v4.36.0 缺少超收敛上同调。"
+    },
+    {
+     "label": "Theorem 6.1.2",
+     "why": "Fontaine-Cherbonnier-Colmez-Berger 范畴等价：G_K 的 L-线性 Galois 表示与 Robba 环上 étale (φ, Γ_K)-模的等价，Mathlib v4.36.0 缺少 Robba 环与 (φ, Γ)-模理论。"
+    },
+    {
+     "label": "Theorem 6.1.3",
+     "why": "一秩 (φ, Γ_K)-模由连续特征 δ : K^× → L^× 分类（Colmez-Nakamura），Mathlib v4.36.0 缺少 Robba 环与 (φ, Γ_K)-模。"
+    },
+    {
+     "label": "Proposition 6.1.5",
+     "why": "二维 de Rham 表示三角化与在阿贝尔扩张上半稳定等价（Berger-Colmez-Nakamura），Mathlib v4.36.0 缺少 p-进 Hodge 理论与三角化表示。"
+    },
+    {
+     "label": "Theorem (Kisin)",
+     "why": "引用的 Kisin 定理：有限斜率特征形式 Galois 表示的结晶周期空间 D_crys^+(ρ_f)^{φ=α_f} 非零，Mathlib v4.36.0 缺少 p-进 Hodge 理论与模形式 Galois 表示。"
+    },
+    {
+     "label": "Conjecture 6.2.3",
+     "why": "整体三角化轨迹与局部三角化轨迹相等的未证明猜想 𝒯[ρ] = 𝒯[ρ]^{loc}，涉及 Mathlib v4.36.0 缺失的三角化变形环与特征簇。"
+    },
+    {
+     "label": "Conjecture 6.2.4",
+     "why": "剩余表示固定特征簇上点的局部参数落在局部三角化轨迹的未证明猜想，涉及 Mathlib v4.36.0 缺失的刚性特征簇与 (φ, Γ)-模。"
+    },
+    {
+     "label": "Proposition 6.3.1",
+     "why": "二维有限斜率特征形式的降水平（Level-lowering）命题，依赖 Ribet/Buzzard-Taylor/Kisin 模性提升与特征曲线，Mathlib v4.36.0 缺少模形式与 Galois 变形理论。"
+    },
+    {
+     "label": "Proposition A.1",
+     "why": "投射维数 projdim_R(M) ≥ n 当且仅当存在模 N 使 Ext_R^n(M, N) ≠ 0（引用 Matsumura [Matcrt, p. 280]），Mathlib v4.36.0 缺少交换环模的投射维数与一般导出函子 Ext^n_R 的标准交换代数接口。"
+    },
+    {
+     "label": "Proposition A.2",
+     "why": "诺特环上有限模的投射维数等于其在极大支集局部化处投射维数的上确界，依赖 Proposition A.1 与 Ext_R^n 在局部化下的交换性，Mathlib v4.36.0 缺少投射维数与 Ext 局部化定理。"
+    },
+    {
+     "label": "Proposition A.3",
+     "why": "诺特环上有限模投射维数的 Tor_i^R(M, R/𝔪) 与 Ext_R^i(M, R) 刻画，依赖 [Matcrt, Lemma 19.1] 与 Proposition A.2，Mathlib v4.36.0 缺少有限模投射维数与局部环 Tor/Ext 刻画。"
+    },
+    {
+     "label": "Proposition A.4",
+     "why": "Cohen-Macaulay 环上有限投射维数模的相伴素理想高度等于局部投射维数 ht(𝔭) = projdim_{R_𝔭}(M_𝔭)，证明依赖 Cohen-Macaulay 环定义与 Auslander-Buchsbaum 公式，Mathlib v4.36.0 均未形式化。"
+    },
+    {
+     "label": "Proposition A.6",
+     "why": "诺特环上完备模（perfect module，grade = projdim = d）在局部化下保持完备及在 Cohen-Macaulay 环上传递 Cohen-Macaulay 性，依赖模的 grade、depth、Cohen-Macaulay 模与 Auslander-Buchsbaum 公式，Mathlib v4.36.0 均未形式化。"
+    },
+    {
+     "label": "Proposition B.1",
+     "why": "Newton 附录主命题：特征簇 𝒳_{𝐆, K^p} 过点 x 的任一不可约分支维数 ≥ dim(𝒲_{K^p}) - l(x)，依赖超收敛分布上同调 Tor 谱序列与刚性解析局部环，Mathlib v4.36.0 均未形式化。"
+    },
+    {
+     "label": "Lemma B.3",
+     "why": "沿正则序列截断刚性闭子空间 Σ_d 后局部化上同调 H^{r-d}(K^p, 𝒟_{Σ_d})_{≤ h, 𝒫} 非零的归纳引理，依赖 Theorem 3.3.1 的局部化 Tor 谱序列，Mathlib v4.36.0 缺少超收敛上同调与谱序列。"
+    },
+    {
+     "label": "Corollary B.4",
+     "why": "由 Lemma B.3 与 Proposition 4.5.2 推出 r - d ≥ q 及 d ≤ l，进而得特征簇不可约分支维数下界，依赖 Lemma B.3 与超收敛上同调，Mathlib v4.36.0 均未形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -133183,6 +133452,62 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A2891.claim_1": {
+   "id": "A2891.claim_1",
+   "form": "A2891",
+   "paper": "1412.1533",
+   "user": "lizaixi01",
+   "label": "Proposition 4.4.2",
+   "original": "Let $R$ be a Noetherian ring, and let $M$ be a finite $R$-module. If $\\mathrm{Spec}(R)$ is reduced and irreducible, the following are equivalent: i) $M$ is faithful (i.e. $\\mathrm{ann}(M)=0$), ii) $M$ has full support, iii) $M$ has nonempty open support, iv) $\\mathrm{Hom}_{R}(M,R)\\neq 0$, v) $M\\otimes_{R}K\\ne 0$, $K=\\mathrm{Frac}(R)$.",
+   "plain": "设 R 为交换诺特环且 Spec(R) 既约又不可约（即 R 为约化环且素谱 PrimeSpectrum R 为不可约拓扑空间），M 为有限生成 R-模，K = Frac(R) 为 R 的分式环。则以下五条等价：(i) M 忠实（零化子 ann_R(M) = 0）；(ii) M 具有全支集（Supp_R(M) = Spec(R)）；(iii) M 的支集非空且在 Zariski 拓扑下为开集；(iv) Hom_R(M, R) ≠ 0（非平凡）；(v) M ⊗_R K ≠ 0（非平凡）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2891,
+    "at": "2026-12-13T05:48:17Z",
+    "module": "Audit.A2891",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2891.claim_2": {
+   "id": "A2891.claim_2",
+   "form": "A2891",
+   "paper": "1412.1533",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1.5",
+   "original": "Let $\\mathbf{T}$ be a commutative $\\mathbf{Q}_{p}$-algebra, $L/\\mathbf{Q}_{p}$ a finite extension, and $M_{1},M_{2}$ a pair of $\\mathbf{T}\\otimes_{\\mathbf{Q}_{p}}L$-modules finite over $L$. For any $t\\in\\mathbf{T}$ set $D_{i}(X,t)=\\det(1-Xt)|M_{i}\\in L[X]$. If $D_{1}(X,t)|D_{2}(X,t)$ in $L[X]$ for any $t\\in\\mathbf{T}$, then the same divisibility holds for any $t\\in\\mathbf{T}\\otimes_{\\mathbf{Q}_{p}}L$.",
+   "plain": "设 p 为素数，𝐓 为交换 ℚ_p-代数，L/ℚ_p 为有限扩张，M₁, M₂ 为 𝐓 ⊗_{ℚ_p} L-模且作为 L-向量空间有限维（L-作用与 1 ⊗ L 兼容）。对任意 t ∈ 𝐓 ⊗_{ℚ_p} L，记 D_i(X, t) = det(1 - Xt | M_i) ∈ L[X]（即线性映射 1 - X · t 在 L[X] ⊗_L M_i 上的行列式）。若对任意 t ∈ 𝐓（经 t ↦ t ⊗ 1 嵌入）均有 D₁(X, t) ∣ D₂(X, t) 于 L[X] 中，则该整除性对任意 t ∈ 𝐓 ⊗_{ℚ_p} L 均成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2891,
+    "at": "2026-12-13T05:48:17Z",
+    "module": "Audit.A2891",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
