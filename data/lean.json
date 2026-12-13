@@ -34523,6 +34523,147 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3022": {
+   "id": "A3022",
+   "paper": "1106.1301",
+   "user": "lizaixi01",
+   "issue": 3022,
+   "at": "2026-12-13T07:40:39Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 2.7",
+     "why": "命题涉及 Gorenstein 环（Q(R̂) 为 Gorenstein 环）与典范理想（I ≅ K_R，其中 K_R 通过局部上同调 H^1_{m̂}(R̂) 与内射包 E_{R̂}(R̂/m̂) 定义）。Mathlib v4.36.0 缺少 Gorenstein 环、内射包及典范模 K_R 的定义与理论。"
+    },
+    {
+     "label": "Corollary 2.8",
+     "why": "推论涉及典范模 K_R 与典范理想 I ≅ K_R，Mathlib v4.36.0 尚未定义典范模 K_R 及内射包 Matlis 对偶。"
+    },
+    {
+     "label": "Corollary 2.9",
+     "why": "推论涉及 Q(R̂) 为 Gorenstein 环以及与典范模 K_R 同构的分数理想 K，Mathlib v4.36.0 缺少 Gorenstein 环与典范模 K_R 的定义。"
+    },
+    {
+     "label": "Proposition 2.12",
+     "why": "命题第 (1)、(2) 条涉及 Q(R̂) 与 m:m 的 Gorenstein 性质以及典范理想 I ≅ K_R，Mathlib v4.36.0 缺少 Gorenstein 环与典范模的定义。"
+    },
+    {
+     "label": "Corollary 2.13",
+     "why": "推论涉及 Q(R̂) 为 Gorenstein 环以及对 R 的所有典范理想 I 而言 e_1(I) 不依赖 I 的选取，Mathlib v4.36.0 缺少 Gorenstein 环与典范理想的定义。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "命题刻画几乎 Gorenstein 环（Definition 3.1，依赖典范理想 I ≅ K_R）在平坦局部同态下的升降，Mathlib v4.36.0 缺少典范模与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Lemma 3.5",
+     "why": "引理在 Setting 3.4 下陈述，依赖分数典范模 K ≅ K_R（R ⊆ K ⊆ R̄）与典范理想 I = aK，Mathlib v4.36.0 缺少典范模 K_R 的定义。"
+    },
+    {
+     "label": "Proposition 3.6",
+     "why": "命题在 Setting 3.4 下陈述，给出典范理想 I = aK 与导体 c = R:S 的长度不等式，Mathlib v4.36.0 缺少典范模 K_R 的定义。"
+    },
+    {
+     "label": "Theorem 3.7",
+     "why": "定理在 Setting 3.4 下给出 Gorenstein 环的 8 条等价刻画，依赖 Gorenstein 环与典范模 K_R，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary 3.8",
+     "why": "推论在 Setting 3.4 下讨论非 Gorenstein 环与 S = R[K] 的 Gorenstein 性质，Mathlib v4.36.0 缺少 Gorenstein 环与典范模 K_R 的定义。"
+    },
+    {
+     "label": "Proposition 3.9",
+     "why": "命题在 Setting 3.4 下用 Ext_R^1(T, R) = 0 刻画 Gorenstein 环，Mathlib v4.36.0 缺少 Gorenstein 环与典范模 K_R 的定义。"
+    },
+    {
+     "label": "Corollary 3.10",
+     "why": "推论（Rego 定理）断言解析无分歧环满足 Ext_R^1(R:R̄, R) = 0 必为 Gorenstein 环，Mathlib v4.36.0 缺少 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Theorem 3.11",
+     "why": "定理在 Setting 3.4 下刻画几乎 Gorenstein 环（m K ⊆ R ⇔ m I = m Q），Mathlib v4.36.0 缺少典范模与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Corollary 3.12",
+     "why": "推论断言若 m R̄ ⊆ R 则 R 为几乎 Gorenstein 环，Mathlib v4.36.0 缺少典范模与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Corollary 3.14",
+     "why": "推论断言正特征完备 F-pure 环为几乎 Gorenstein 环，Mathlib v4.36.0 缺少典范模与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Lemma 3.15",
+     "why": "引理在 Setting 3.4 下陈述，其第 (1) 条涉及分数典范模 K ≅ K_R、典范理想 I = aK 及 S = R[K]，Mathlib v4.36.0 缺少典范模 K_R 的定义。"
+    },
+    {
+     "label": "Theorem 3.16",
+     "why": "定理在 Setting 3.4 下给出非 Gorenstein 几乎 Gorenstein 环的 6 条等价刻画，并在 (c) 中涉及伴随分次环 G 的 Buchsbaum 性质及 Buchsbaum 不变量 I(G)，Mathlib v4.36.0 缺少 Gorenstein 环、典范模、几乎 Gorenstein 环及 Buchsbaum 环的定义。"
+    },
+    {
+     "label": "Claim 1",
+     "why": "Theorem 3.16(c) 证明中的内部断言 I ≠ I^2 :_R a，假设 Setting 3.4 且 R 为非 Gorenstein 的几乎 Gorenstein 环，Mathlib v4.36.0 缺少相关定义。"
+    },
+    {
+     "label": "Corollary 3.17",
+     "why": "推论在 Setting 3.4 下断言典范理想 I 满足 e_1(I) ≠ 1、e_1(I) ≤ 3 ⇒ R 几乎 Gorenstein 及 e_1(I) ≠ r(R) + 1，Mathlib v4.36.0 缺少典范理想与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Theorem 4.1",
+     "why": "定理研究非 Gorenstein 的三生成数值半群环 T = k[t^{a_1}, t^{a_2}, t^{a_3}] 的分次典范理想及 Herzog 矩阵参数 α, β, γ, α', β', γ'，Mathlib v4.36.0 缺少 Gorenstein 环、分次典范模及 Herzog 矩阵/Hilbert-Burch 定理基础设施。"
+    },
+    {
+     "label": "Corollary 4.2",
+     "why": "推论用 Herzog 矩阵刻画 k[[t^{a_1}, t^{a_2}, t^{a_3}]] 为几乎 Gorenstein 环的充要条件，Mathlib v4.36.0 缺少几乎 Gorenstein 环与 Herzog 矩阵的定义。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "定理断言 m : m 为 Gorenstein 环当且仅当 R 为几乎 Gorenstein 环且 v(R) = e(R)，Mathlib v4.36.0 缺少 Gorenstein 环与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Claim 2",
+     "why": "Theorem 5.1 证明中的内部断言，假设 A = m : m 是 Gorenstein 环与 Setting 3.4，Mathlib v4.36.0 缺少 Gorenstein 环与典范模的定义。"
+    },
+    {
+     "label": "Claim 3",
+     "why": "Theorem 5.1 证明中的内部断言 ℓ_A(S/A) = ℓ_A(m/c)，假设 A = m : m 为 Gorenstein 环及 Setting 3.4 中的 S = R[K]，Mathlib v4.36.0 缺少 Gorenstein 环与典范模的定义。"
+    },
+    {
+     "label": "Proposition 6.1",
+     "why": "命题刻画理想化 R ⋉ I^∨（其中 I^∨ = Hom_R(I, K_R)）为几乎 Gorenstein 环的充要条件，Mathlib v4.36.0 缺少典范模 K_R 与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Corollary 6.2",
+     "why": "推论断言非 DVR 时 R ⋉ (Q :_R m)^∨（关于典范模 K_R 的对偶）为几乎 Gorenstein 环，Mathlib v4.36.0 缺少典范模与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Theorem 6.3",
+     "why": "定理刻画 R ⋉ M（M 为极大 Cohen-Macaulay 模）为几乎 Gorenstein 环的条件 M ≅ Hom_R(I, K_R)，Mathlib v4.36.0 缺少典范模 K_R、Cohen-Macaulay 模及几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Corollary 6.4",
+     "why": "推论假设 R 为 Gorenstein 环并刻画 R ⋉ M 为几乎 Gorenstein 环当且仅当 M ≅ R 或 M ≅ m，Mathlib v4.36.0 缺少 Gorenstein 环、Cohen-Macaulay 模与几乎 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Theorem 6.5",
+     "why": "定理（含引言无编号预告定理）断言 R ⋉ m 为几乎 Gorenstein 环当且仅当 R 为几乎 Gorenstein 环，Mathlib v4.36.0 缺少几乎 Gorenstein 环与典范模的定义。"
+    },
+    {
+     "label": "Lemma 6.6",
+     "why": "引理断言 R ⋉ m 为 Gorenstein 环当且仅当 R 为离散赋值环，Mathlib v4.36.0 缺少 Gorenstein 环的定义。"
+    },
+    {
+     "label": "Corollary 6.9",
+     "why": "推论假设 R 为非 Gorenstein 的几乎 Gorenstein 环并刻画 S = R[K] 为 Gorenstein 环及 R ⋉ S 为几乎 Gorenstein 环的等价条件，Mathlib v4.36.0 缺少 Gorenstein 环、几乎 Gorenstein 环与典范模 K_R 的定义。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -160733,6 +160874,105 @@
    "reports": [],
    "result": null,
    "open": "原文第 4.2 节仅陈述存在这样一个 97 顶点、含 78 个 Moser 纺锤的平面单位距离图，明确标注“(not shown)”且未给出该图的顶点坐标或具体选取的平移/60°旋转集合，故此处忠实形式化其存在性命题而将显式构造与核验留为 open。"
+  },
+  "A3022.claim_1": {
+   "id": "A3022.claim_1",
+   "form": "A3022",
+   "paper": "1106.1301",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "Lemma 2.1. $\\mathrm{e}_0(I) = \\ell_R(R/Q)$ and $0 \\le \\mathrm{e}_1(I) = \\ell_R(I^r/Q^r) = \\ell_R(S/R) \\le \\ell_R(\\overline{R}/R)$.",
+   "plain": "设 (R, m) 是一维 Cohen-Macaulay 局部环（即 Noether 局部环且 Krull 维数与深度均为 1），I 为 m-准素理想，a ∈ I 使 Q = (a) 是 I 的约化（存在 r ≥ 0 使 I^{r+1} = Q I^r），r = red_Q(I) 为最小这样的非负整数，S = R[I/a] ⊆ Q(R)，R̄ 为 R 在全商环 Q(R) 中的整闭包。则 I 的 Hilbert 系数 e_0(I), e_1(I) 满足 e_0(I) = ℓ_R(R/Q) 以及 0 ≤ e_1(I) = ℓ_R(I^r/Q^r) = ℓ_R(S/R) ≤ ℓ_R(R̄/R)（长度在 ℕ∞ 中比较，以兼容 R̄/R 长度可能为无穷的情形）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3022,
+    "at": "2026-12-13T07:40:39Z",
+    "module": "Audit.A3022",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3022.claim_2": {
+   "id": "A3022.claim_2",
+   "form": "A3022",
+   "paper": "1106.1301",
+   "user": "lizaixi01",
+   "label": "Proposition 2.2",
+   "original": "Proposition 2.2. $r \\le \\mathrm{e}_1(I)$ and $\\mu_R(I/Q) = \\mu_R(I) - 1 \\le \\ell_R(I/Q) = \\mathrm{e}_0(I) - \\ell_R(R/I) \\le \\mathrm{e}_1(I)$. We furthermore have: (1) $\\mu_R(I/Q) = \\ell_R(I/Q)$ iff $\\mathfrak{m}I \\subseteq Q$, i.e., $\\mathfrak{m}I = \\mathfrak{m}Q$; (2) $\\ell_R(I/Q) = \\mathrm{e}_1(I)$ iff $I^2 = QI$.",
+   "plain": "在 Lemma 2.1 相同的 Section 2 假设下（(R, m) 是一维 Cohen-Macaulay 局部环，I 为 m-准素理想，Q = (a) 是 I 的约化，r = red_Q(I)）：有 r ≤ e_1(I) 及 μ_R(I/Q) = μ_R(I) - 1 ≤ ℓ_R(I/Q) = e_0(I) - ℓ_R(R/I) ≤ e_1(I)；且 (1) μ_R(I/Q) = ℓ_R(I/Q) 当且仅当 m I ⊆ Q，亦等价于 m I = m Q；(2) ℓ_R(I/Q) = e_1(I) 当且仅当 I^2 = Q I。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3022,
+    "at": "2026-12-13T07:40:39Z",
+    "module": "Audit.A3022",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3022.claim_3": {
+   "id": "A3022.claim_3",
+   "form": "A3022",
+   "paper": "1106.1301",
+   "user": "lizaixi01",
+   "label": "Corollary 2.5",
+   "original": "Corollary 2.5. (1) Let $I$ and $J$ be $\\mathfrak{m}$-primary ideals of $R$ and suppose that $I$ contains a reduction $Q=(a)$. If $I \\subseteq J \\subseteq \\overline{I}$, then $\\mathrm{e}_1(I) \\le \\mathrm{e}_1(J)$. (2) Suppose that $R$ is not a discrete valuation ring. Then $\\mathrm{e}_1(Q :_R \\mathfrak{m}) = \\mathrm{r}(R)$ for every parameter ideal $Q=(a)$ of $R$, where $\\mathrm{r}(R)$ denotes the Cohen-Macaulay type of $R$.",
+   "plain": "设 (R, m) 是一维 Cohen-Macaulay 局部环。(1) 若 I, J 为 m-准素理想，I 含主约化 Q = (a) 且 I ⊆ J ⊆ Ī（Ī 为理想 I 的整闭包），则 e_1(I) ≤ e_1(J)。(2) 若 R 不是离散赋值环，则对每个参数理想 Q = (a)（即主 m-准素理想），I = Q :_R m 满足 e_1(Q :_R m) = r(R) = ℓ_R(Ext_R^1(R/m, R))（在 WithTop ℤ 中相等）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3022,
+    "at": "2026-12-13T07:40:39Z",
+    "module": "Audit.A3022",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3022.claim_4": {
+   "id": "A3022.claim_4",
+   "form": "A3022",
+   "paper": "1106.1301",
+   "user": "lizaixi01",
+   "label": "Lemma 2.11",
+   "original": "Lemma 2.11 ([Bo, AC IX, p. 41, Corollaire]). Let $(R, \\mathfrak{m})$ be a Noetherian local ring with $k = R/\\mathfrak{m}$. Then for each extension $k_1/k$ of fields, there exists a flat local homomorphism $(R, \\mathfrak{m}) \\to (R_1, \\mathfrak{m}_1)$ of Noetherian local rings such that (a) $\\mathfrak{m}_1 = \\mathfrak{m} R_1$, (b) $R_1/\\mathfrak{m}_1 \\cong k_1$ as $k$-algebras.",
+   "plain": "设 (R, m) 为 Noether 局部环，k = R/m 为剩余域，k_1/k 为任意域扩张，则存在 Noether 局部环的平坦局部同态 φ : (R, m) → (R_1, m_1)，使得 (a) m_1 = m R_1，且 (b) R_1/m_1 作为 k-代数同构于 k_1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该引理为 Bourbaki (AC IX, p. 41, Corollaire) 的经典局部环剩余域扩张（gonflement）构造，需要 Cohen 结构定理/完备局部环上超越基与超限归纳构造平坦局部扩张，Mathlib v4.36.0 缺少相关构造基础设施；已核验有限单扩张与纯超越扩张情形均成立，无反例。"
   }
  }
 }
