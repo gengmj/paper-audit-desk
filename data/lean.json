@@ -214822,7 +214822,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T09:19:41Z"
+   "notified": "2026-12-13T09:19:41Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3191,
+    "at": "2026-12-13T11:33:28Z",
+    "status": "open"
+   }
   },
   "A3064.claim_22": {
    "id": "A3064.claim_22",
