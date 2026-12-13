@@ -2123,15 +2123,12 @@
   ]
  },
  "1512.02475": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "jty1379",
-   "qyssz"
-  ],
-  "user": "qyssz",
-  "at": "2026-12-10T07:14:34Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T06:24:15Z",
+  "issue": 2956,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "Eq. (C-bound-mertens): original bound",
     "severity": "轻微"
