@@ -34463,6 +34463,45 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3023": {
+   "id": "A3023",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "issue": 3023,
+   "at": "2026-12-13T07:35:22Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Section 2, main thesis (Theorem 1 and Theorem 2 of [Suman2024] are incorrect)",
+     "why": "本文的核心断言是「[6] 的 Theorem 1（以及 Theorem 2）的证明有错」，这是关于他人论文证明正确性的元数学断言：要写成 Lean 命题，必须先有 [6]（arXiv:2407.07121v6）的完整定义、递推与推导，而这篇短评只引用并分析了其中一步，没有重述 [6] 的全文。本文对其可独立陈述的数学内容已拆成 claim_2（Eq. (47) 的确有整数解）与 claim_3（n=1 时 a=2b 或 a=b，故归纳的基点不成立）。"
+    },
+    {
+     "label": "Section 2 (divisibility criterion inside the quoted passage of [6])",
+     "why": "引文块内属于 [6] 的推理步骤：「Since (d_n,2d_n)=d_n, the above linear Diophantine equation has an integral solution if and only if d_n | k_i b」是 Suman 自己的论述（原文用 quote 环境引用，并以 Suman argues as follows 引出），本文只引用它来展开反驳，不是本文的结论；其数学内容是一般线性丢番图方程的可解性判据，无独立价值。"
+    },
+    {
+     "label": "Introduction and Section 3, cited background (Euler, Lindemann, Apery, Beukers, Ball-Rivoal, Zudilin)",
+     "why": "第 1 节引用的都是他人结果：Euler 的 zeta(2n) 公式、Lindemann 关于 pi 超越、Apery 的 zeta(3) 无理、Beukers 的初等证明、Ball-Rivoal 的维数下界 dim_Q >= (1/3)log(2n+1)、Zudilin 的「zeta(5),zeta(7),zeta(9),zeta(11) 之一无理」，以及 Waldschmidt 与 Zudilin 的书，均为引用而非本文结论。第 3 节「zeta(2m+1) 的无理性仍是公开问题」是关于知识状态的陈述，不是可形式化的数学命题。"
+    },
+    {
+     "label": "Section 4, cited results of Calegari-Dimitrov-Tang (Theorem A, Corollary B, Theorem C)",
+     "why": "第 4 节介绍的是 [calegari2024linearindependence1zeta2] 的 Theorem A、Corollary B、Theorem C（L(2,chi_-3) 的无理性与 Q-线性无关、log(1+1/m)log(1+1/n) 的无理性等），是引用他人结果，不是本文的结论。"
+    },
+    {
+     "label": "Section 3, numerical remark about the integral in [6, Lemma 1]",
+     "why": "原文只说做了数值核验，未给出所用的归一化、误差增长率与公分母增长率的数值或证书，无法据原文忠实写成关于 Proposition 3.1 第 (3) 项的具体渐近断言。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -160299,6 +160338,96 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3023.claim_1": {
+   "id": "A3023.claim_1",
+   "form": "A3023",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Proposition 3.1",
+   "original": "Suppose that we can construct sequences of pairs of rational numbers $a_n, b_n$ with the following properties: (1) There is a small number $0<\\varepsilon<1$ such that $$0<\\left|a_n\\alpha-b_n\\right|<\\varepsilon^n$$ for all sufficiently large $n$. (2) Let $d_n\\in\\mathbb{N}$ be the common denominator of $a_n,b_n$: $$d_na_n\\in\\mathbb{Z},\\quad d_nb_n\\in\\mathbb{Z}.$$ Assume that $d_n<D^n$ for some $D\\in\\mathbb{R}$. (3) $D$ is not too big: $$D\\varepsilon<1.$$ Then $\\alpha$ is irrational.",
+   "plain": "采用正文的全部三项前提：误差为正且最终严格小于 epsilon 的 n 次幂；每个正整数 n 处都有正的整数公分母 d_n，且 d_n 严格小于 D 的 n 次幂；(3) D epsilon 小于 1。按正文反证法，把非零误差放大为非零整数，再利用几何收敛使该整数的绝对值小于 1。关于 d_n>0：原文写 d_n 属于 N 且是 a_n、b_n 的公分母，公分母必为正；这个条件不能省——若允许 d_n=0，取 alpha=1/2、a_n=1+1/n!、b_n=1/2、d_n=0，则三项前提全部成立（0*a_n、0*b_n 都是整数，0<D^n），但 alpha 是有理数，命题为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3023,
+    "at": "2026-12-13T07:35:22Z",
+    "module": "Audit.A3023",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3023.claim_2": {
+   "id": "A3023.claim_2",
+   "form": "A3023",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Section 2, note's assertion (existence of solutions to Eq. (47) of [6])",
+   "original": "Suman claims that the linear Diophantine equation [6, Eq. (47)] has no integer solution, which he uses to derive the irrationality of $\\zeta(5)$. However, we show that [6, Eq. (47)] indeed admits integer solutions, invalidating his conclusion.",
+   "plain": "这是本文自己的断言（不是引文块里的内容）。核对独立的丢番图方程及 [6, Eq. (47)] 的限制，包括正分母 b、n >= b、1 <= k <= d_n-1 以及 d_n 整除 k b。注意：原文第 2 节没有给出 d_n 的定义（它来自 [6]），这里按 [6] 中 d_n = lcm(1,...,n) 重建，Lean 的 commonLCM n 就是这个最小公倍数；本条陈述的是该取法下方程确有整数解。Lean 见证为 n=4、a=7、b=4、k=3（lcm(1..4)=12，12*7-2*12*4=-12=-3*4）。此条只陈述方程可解性，和第 2 节讨论的 zeta(5) 有理性问题分开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3023,
+    "at": "2026-12-13T07:35:22Z",
+    "module": "Audit.A3023",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3023.claim_3": {
+   "id": "A3023.claim_3",
+   "form": "A3023",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Section 2, note's assertion (base case n=1 of Eq. (48) of [6])",
+   "original": "For $n=1$, the equation becomes: $$a-2b=-k_ib,\\quad \\text{where } 0\\leq k_i\\leq 1 \\text{ and } 1\\mid k_ib.$$ Solving this, Suman correctly concludes that the possible solutions are: $$a-2b=0\\quad\\text{or}\\quad a-2b=-b.$$ This implies that $a=2b$ or $a=b$, both of which are valid integer solutions.",
+   "plain": "这是本文自己的断言（第 2 节正文，不是引文块）。n=1 时 d_n=lcm(1)=1（任何合理的 d_1 都等于 1，所以这一条不依赖 claim_2 里对 d_n 的重建）。对正分母 b，存在符合原文 0<=k<=1 和整除前提的整数 k 使方程成立，当且仅当 a=2b 或 a=b。证明按 k 的两个可能值分类。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3023,
+    "at": "2026-12-13T07:35:22Z",
+    "module": "Audit.A3023",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
     }
    }
   }
