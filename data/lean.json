@@ -23690,6 +23690,75 @@
     "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2775": {
+   "id": "A2775",
+   "paper": "0709.1663",
+   "user": "lizaixi01",
+   "issue": 2775,
+   "at": "2026-12-13T03:38:18Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 3.1",
+     "why": "Mathlib v4.36 lacks pointwise conditional expectation derivatives g(x)=G_1(m(x),x) and regular conditional densities needed to state (A1)-(A5); also m_{p+1}, m_{p+2}, \\tilde M, N_p are undefined before the proposition and branch 2 has ill-typed matrix product m_{p+1}(x){\\tilde M-N_p S_p^{-1} B_1}."
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "Mathlib v4.36 lacks regular conditional densities f_{X|Y} and f_{(X_1,X_{l+1})|(Y_1,Y_{l+1})} in (A7), pointwise conditional expectation m(x)=argmin E[\\rho(Y;\\theta)|X=x] with derivatives G_1,G_2, strongly mixing stationary processes, and multivariate local polynomial M-regression minimizers."
+    },
+    {
+     "label": "Corollary 3.3",
+     "why": "Directly depends on Theorem 3.2's objects (\\hat\\beta_p(x), \\beta_n^*(x), S_{np}^{-1}(x)) and conditions (A1)-(A7); Mathlib v4.36 lacks regular conditional densities (A7), pointwise conditional expectation derivatives g(x), and strongly mixing stationary time-series processes."
+    },
+    {
+     "label": "Corollary 4.1",
+     "why": "Mathlib v4.36 lacks convergence in distribution to normal distributions for strongly mixing triangular arrays, marginal integration additive M-regression estimators \\phi_{n1}, conditional error densities f_\\varepsilon(0|x_1,X_2), and conditional variance E[\\varphi^2(\\varepsilon)|X=x]."
+    },
+    {
+     "label": "Lemma A1",
+     "why": "Depends on (A1)-(A6) and local polynomial M-regression objects \\Phi_{ni}, R_{ni}, B_n^{(1)}, B_n^{(2)}, d_n; Mathlib v4.36 lacks regular conditional expectations m(x), joint time-series densities f(u,v;l), and strongly mixing stationary processes, and the lemma leaves 'large M' unquantified."
+    },
+    {
+     "label": "Lemma A2",
+     "why": "States Q_2 <= M^{3/2} d_n / 3 a.s., where Q_2 is a proof-local symbol defined only inside Lemma A1's proof via an unspecified cube covering of D of side l_n=O(T_n^{-1/d}); depends on Lemma A1's unformalized (A1)-(A6) M-regression and strongly mixing framework absent from Mathlib v4.36."
+    },
+    {
+     "label": "Lemma A4",
+     "why": "Mathlib v4.36 lacks strictly stationary strongly mixing processes with mixing coefficient \\gamma[k]; as printed, C is unbound/unquantified and limit conditions (r_n->inf, nB_1/\\eta->inf, q_n=[n/r_n]->inf) omit quantification of n and dependence of B_1, B_2, \\eta on n."
+    },
+    {
+     "label": "Lemma A5",
+     "why": "Printed LHS writes \\Cov(\\sum |\\psi_x(X_i,Y_i)|) with one argument instead of two (ill-typed as printed), omits hypotheses defining h, p, d, \\nu_2 and joint densities (A4)-(A5), and requires strongly mixing stationary vector time-series processes absent from Mathlib v4.36."
+    },
+    {
+     "label": "Lemma A6",
+     "why": "Bounds variance/covariance sums of U_{ni}^l (defined only inside Lemma A2's proof via an unspecified partition of B_n^{(2)}) and Z_{ni} (defined only inside Lemma A1's proof via an unspecified recursive partition), with unquantified C under (A2)-(A6) and strong mixing absent from Mathlib."
+    },
+    {
+     "label": "Lemma A7",
+     "why": "Bounds \\sum E\\Phi_{ni}^2 + \\sum_{i<j}|\\Cov(\\Phi_{ni},\\Phi_{nj})| with unquantified constant C under (A2)-(A6), depending on unformalized M-regression objects \\Phi_{ni}, B_n^{(1)}, B_n^{(2)}, joint time-series densities f(u,v;l), and strongly mixing processes absent from Mathlib v4.36."
+    },
+    {
+     "label": "Lemma A8",
+     "why": "Depends on pointwise conditional expectation derivative g(x)=G_1(m(x),x), multivariate joint densities (A4), and strongly mixing processes (A6) absent from Mathlib v4.36; also S_{np}(x) is defined deterministically in eq. (8) while Lemma A8 states an almost-sure stochastic rate."
+    },
+    {
+     "label": "Lemma A9",
+     "why": "Depends on unformalized local polynomial M-regression objects \\Phi_{ni}, S_{np}(x), \\beta_p(x), B_n^{(1)}, B_n^{(2)}, conditions (A1)-(A5) and (17), and pointwise conditional expectation derivatives G_1, G_2 (Remark 7) absent from Mathlib v4.36."
+    },
+    {
+     "label": "Lemma A10",
+     "why": "Depends on Theorem 3.2's full hypotheses (A1)-(A7) and objects W_p, S_{np}^{-1}(x), H_n^{-1}, K_h, \\varphi(\\varepsilon_i), \\mu(X_i-x); Mathlib v4.36 lacks regular conditional densities (A7), pointwise conditional expectation derivatives g(x), and strongly mixing stationary processes."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -101630,6 +101699,34 @@
     "at": "2026-12-13T03:26:03Z",
     "module": "Audit.A2766",
     "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2775.claim_1": {
+   "id": "A2775.claim_1",
+   "form": "A2775",
+   "paper": "0709.1663",
+   "user": "lizaixi01",
+   "label": "Lemma A3",
+   "original": "Suppose that $X$ and $Y$ are random variables which are $\\mathcal G-$ and $\\mathcal H-$ measurable, respectively, and that $E|X|^p<\\infty$, $E|Y|^q<\\infty,$ where $p,\\ q>1,\\ p^{-1}+q^{-1}<1$. Then $|EXY-EXEY|\\le 8\\|X\\|_p\\|Y\\|_q\\Big\\{\\sup\\limits_{A\\in \\mathcal G,B\\in \\mathcal H}|P(AB)-P(A)P(B)|\\Big\\}^{1-p^{-1}-q^{-1}}.$",
+   "plain": "对任意概率空间 (Ω, m₀, P)、其任意两个子 σ-代数 G ≤ m₀ 与 H ≤ m₀、分别关于 G 和 H 可测的实值随机变量 X 和 Y，以及满足 p > 1、q > 1 且 p⁻¹ + q⁻¹ < 1 的实数 p, q，若 |X|^p 与 |Y|^q 关于 P 可积（即 E|X|^p < ∞ 且 E|Y|^q < ∞），则 |E[XY] - E[X]E[Y]| ≤ 8 (E|X|^p)^(1/p) (E|Y|^q)^(1/q) (sup_{A ∈ G, B ∈ H} |P(A ∩ B) - P(A)P(B)|)^(1 - p⁻¹ - q⁻¹)。按统计论文惯例，随机变量取实值，P(AB) 记事件交集 P(A ∩ B)，‖X‖_p = (E|X|^p)^(1/p)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2775,
+    "at": "2026-12-13T03:38:18Z",
+    "module": "Audit.A2775",
+    "name": "prove_claim_1",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
