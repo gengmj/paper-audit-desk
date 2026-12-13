@@ -10,7 +10,7 @@
   python3 tools/desk.py claim <arXiv 编号> [--wait] [--model …]  领取一篇（独占；交了形式化之后这篇一直归你）。--wait 等机器人登记，打印到期时间；
                                                                带 --model 就记在本机，之后的提交自动沿用
   python3 tools/desk.py claim --topic <方向>                   在某个方向里自动领下一篇
-  方向：seq 序列与密码函数 · code 编码理论 · graph 图论与组合 · nt 数论与代数 · alg 算法与复杂度 · other 其他数学
+  方向：ai AI 理论 · econ 博弈、经济与运筹 · graph 图论与组合 · nt 数论与代数 · code 编码与量子信息 · seq 序列与密码函数 · alg 算法与复杂度 · other 分析、统计与几何
   python3 tools/desk.py prompt <arXiv 编号>                    打印完整的 Lean 形式化提示词（流程、规则、格式都在里面）
   python3 tools/desk.py todo [--severity 实质性] [--limit 20]   现在最缺人的 Lean 任务：等第二版、等证伪、等审核、等形式化的历史线索
   python3 tools/desk.py prompt tasks                          打印处理这些任务的提示词（给 AI 助手）
@@ -212,12 +212,18 @@ def free(claims, user='', flagged=False, lean=None):
                                        claims.get(t['id'], {}).get('status') != 'check', -(t.get('citations') or 0)))
 
 
+FAME_MAX = 50
+LANDMARK_FAME = 20
+
+
 def bounty(t):
-    """知名度倍数（和 tools/ci.py 的 fame 一致）：√引用数 ÷ 3，最低 1、最高 20；里程碑论文 20。"""
-    if str(t.get('spotlight') or '').startswith('里程碑'):
-        return 20
-    cites = max(0.0, float(t.get('citations') or 0))
-    return min(20, max(1.0, round(cites ** 0.5 / 3, 1)))
+    """知名度倍数（和 tools/ci.py 的 fame 一致）：√引用数 ÷ 3，最低 1、最高 50；里程碑论文保底 20（高引按实际更高算）。"""
+    try:
+        cites = max(0.0, float(t.get('citations') or 0))
+    except (TypeError, ValueError):
+        cites = 0.0
+    base = min(float(FAME_MAX), max(1.0, round(cites ** 0.5 / 3, 1)))
+    return max(float(LANDMARK_FAME), base) if str(t.get('spotlight') or '').startswith('里程碑') else base
 
 
 def tasks(argv):

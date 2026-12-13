@@ -1,23 +1,23 @@
 [
  {
-  "id": "seq",
-  "name": "序列与密码函数",
-  "desc": "差分谱、布尔函数、相关性、互补序列",
-  "color": "#b3261e",
-  "audited": 15,
-  "open": 115,
-  "issues": 3,
-  "pending": 4
+  "id": "ai",
+  "name": "AI 理论",
+  "desc": "差分隐私、优化收敛、泛化界、RL、表达力与对齐",
+  "color": "#c2410c",
+  "audited": 0,
+  "open": 45,
+  "issues": 0,
+  "pending": 0
  },
  {
-  "id": "code",
-  "name": "编码理论",
-  "desc": "MDS 码、极化码、循环码、量子纠错码",
-  "color": "#1f6f8b",
-  "audited": 25,
-  "open": 265,
-  "issues": 1,
-  "pending": 5
+  "id": "econ",
+  "name": "博弈、经济与运筹",
+  "desc": "博弈论、拍卖机制、匹配、在线优化与控制论",
+  "color": "#0f766e",
+  "audited": 0,
+  "open": 93,
+  "issues": 0,
+  "pending": 0
  },
  {
   "id": "graph",
@@ -25,7 +25,7 @@
   "desc": "图、设计、拉姆齐与极值组合、排列",
   "color": "#2e7d4f",
   "audited": 20,
-  "open": 570,
+  "open": 586,
   "issues": 1,
   "pending": 1
  },
@@ -35,27 +35,47 @@
   "desc": "素数、多项式、有限域、矩阵与群",
   "color": "#a86b00",
   "audited": 21,
-  "open": 605,
+  "open": 612,
   "issues": 0,
+  "pending": 4
+ },
+ {
+  "id": "code",
+  "name": "编码与量子信息",
+  "desc": "MDS 码、极化码、循环码、量子纠错码与量子算法",
+  "color": "#1f6f8b",
+  "audited": 25,
+  "open": 263,
+  "issues": 1,
+  "pending": 5
+ },
+ {
+  "id": "seq",
+  "name": "序列与密码函数",
+  "desc": "差分谱、布尔函数、相关性、互补序列",
+  "color": "#b3261e",
+  "audited": 15,
+  "open": 112,
+  "issues": 3,
   "pending": 4
  },
  {
   "id": "alg",
   "name": "算法与复杂度",
-  "desc": "算法、复杂度、AI 理论、博弈与机制设计",
+  "desc": "算法正确性、数据结构与通信复杂度下界",
   "color": "#6b4fa0",
   "audited": 0,
-  "open": 214,
+  "open": 99,
   "issues": 0,
   "pending": 0
  },
  {
   "id": "other",
-  "name": "其他数学",
-  "desc": "分析不等式、几何、概率、优化与控制",
+  "name": "分析、统计与几何",
+  "desc": "压缩感知、分析不等式、概率统计与几何",
   "color": "#5f6b64",
   "audited": 30,
-  "open": 684,
+  "open": 643,
   "issues": 0,
   "pending": 5
  }
