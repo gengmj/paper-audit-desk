@@ -28500,6 +28500,39 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2862": {
+   "id": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "issue": 2862,
+   "at": "2026-12-13T05:30:20Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "Mathlib v4.36.0 缺少射影簇乘积 $\\mathbb{P}^n \\times \\mathbb{P}^n$ 的周同调群 $A_r(\\mathbb{P}^n \\times \\mathbb{P}^n)$、有理映射（Cremona 变换）图像闭包 $[\\widetilde{V}]$ 以及代数闭链类理论，无法忠实形式化该定理。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "Mathlib v4.36.0 缺少光滑完备环面簇 $X(\\Delta)$、周同调群 $A_r(X)$、操作周上同调群 $A^*(X)$、代数子簇与轨道闭包的相交度数 $\\deg([Y]\\cdot[V(\\sigma)])$ 以及帽积 $c \\cap [X]$，无法忠实形式化。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "Mathlib v4.36.0 缺少代数闭域上光滑完备环面簇 $X(\\Delta)$、不可约代数子簇的庞加莱对偶、等变周上同调映射 $\\iota^* : A_T^*(X) \\to A^*(X)$、nef 线丛与代数几何中的 Khovanskii-Teissier 不等式框架，无法忠实形式化。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "Mathlib v4.36.0 缺少代数环面 $T$ 中超平面配置补集 $V^\\circ$ 的初始退化 $\\operatorname{in}_v(V^\\circ)$ 与热带化 $\\operatorname{Trop}(V^\\circ)$（含热带重数与多面体扇结构）的形式化定义，无法忠实形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -129171,6 +129204,189 @@
      "effort": "xhigh"
     }
    }
+  },
+  "A2862.claim_1": {
+   "id": "A2862.claim_1",
+   "form": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "label": "Proposition 2.4",
+   "original": "We have the following expression for $\\mu^k$, $\\mu^k = |S_k|$.",
+   "plain": "设 $\\mathbb{M}$ 是基础集 $E = \\{0, \\dots, n\\}$ 上秩为 $r+1$ 的简单拟阵（按第 2 节全局约定），$\\overline{\\chi}_{\\mathbb{M}}(q) = \\chi_{\\mathbb{M}}(q)/(q-1) = \\sum_{i=0}^r (-1)^i \\mu^i q^{r-i}$ 为约化特征多项式，$S_k$ 为所有初始递减 $k$ 步平坦旗 $\\emptyset \\subsetneq F_1 \\subsetneq \\dots \\subsetneq F_k$（满足 $r(F_i)=i$ 且 $\\min(F_1)>\\dots>\\min(F_k)>0$）的集合。则对所有 $0 \\le k \\le r$，有 $\\mu^k = |S_k|$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2862,
+    "at": "2026-12-13T05:30:20Z",
+    "module": "Audit.A2862",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2862.claim_2": {
+   "id": "A2862.claim_2",
+   "form": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $\\mathbb{M}$ be a rank $r+1$ matroid on $E=\\{0,\\dots,n\\}$. Then, $\\alpha \\cup \\Delta_{\\mathbb{M}} = \\Delta_{\\operatorname{Trunc}_{r-1}(\\mathbb{M})}$ in $A^*(X(\\Delta_{\\mathbb{U}_n}))$.",
+   "plain": "按第 2 节与第 3 节约定：设 $\\mathbb{M}$ 是 $E=\\{0,\\dots,n\\}$ 上秩为 $r+1$ 的简单拟阵且 $r \\ge 1$（以使截断 $\\operatorname{Trunc}_{r-1}(\\mathbb{M})$ 有定义），通过 Fulton-Sturmfels 同构将 $A^*(X(\\Delta_{\\mathbb{U}_n}))$ 视为 $\\Delta_{\\mathbb{U}_n}$ 上的 Minkowski 权，并以第 3 节 Allermann-Rau 公式定义分段线性函数 $\\alpha(x)=\\min\\{0,x_1,\\dots,x_n\\}$ 与 Minkowski 权的杯积 $\\alpha \\cup -$。则对所有 $(r-1)$ 维锥 $\\tau \\in \\Delta_{\\mathbb{U}_n}$，有 $(\\alpha \\cup \\Delta_{\\mathbb{M}})(\\tau) = \\Delta_{\\operatorname{Trunc}_{r-1}(\\mathbb{M})}(\\tau)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2862,
+    "at": "2026-12-13T05:30:20Z",
+    "module": "Audit.A2862",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2862.claim_3": {
+   "id": "A2862.claim_3",
+   "form": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "label": "Proposition 5.2",
+   "original": "The coefficients of $\\overline{\\chi}_{\\mathbb{M}}(q)$ are given by $\\mu^k = \\deg(\\Delta_{\\operatorname{Trunc}_{n-k}(\\mathbb{U}_n)} \\cup \\operatorname{Crem}^*(\\Delta_{\\operatorname{Trunc}_k(\\mathbb{M})}))$.",
+   "plain": "设 $\\mathbb{M}$ 是 $E=\\{0,\\dots,n\\}$ 上秩为 $r+1$ 的简单拟阵，$0 \\le k \\le r$。按第 3 节的 Fulton-Sturmfels 扇位移法则（对任意一般位置位移向量 $v \\in \\mathbb{R}^n$，即 $v$ 避开所有非横截锥对张成子空间之有限并）及零维类度数定义 $\\deg(c)=c(0)$，有 $\\mu^k = \\deg(\\Delta_{\\operatorname{Trunc}_{n-k}(\\mathbb{U}_n)} \\cup \\operatorname{Crem}^*(\\Delta_{\\operatorname{Trunc}_k(\\mathbb{M})}))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2862,
+    "at": "2026-12-13T05:30:20Z",
+    "module": "Audit.A2862",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2862.claim_4": {
+   "id": "A2862.claim_4",
+   "form": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3",
+   "original": "The following are equivalent. (1) $|\\Delta_{\\operatorname{Trunc}_{n-k}(\\mathbb{U}_n)}| \\cap (-\\sigma_{\\mathcal{F}}+v)$ is a singleton set. (2) $|\\Delta_{\\operatorname{Trunc}_{n-k}(\\mathbb{U}_n)}| \\cap (-\\sigma_{\\mathcal{F}}+v)$ is nonempty. (3) $\\min(F_1)>\\min(F_2)>\\dots>\\min(F_k)>0$. If one of the above holds, then $N_{\\sigma_{\\mathcal{I}}}+N_{-\\sigma_{\\mathcal{F}}}=N$ for the unique top-dimensional cone $\\sigma_{\\mathcal{I}}$ of $\\Delta_{\\operatorname{Trunc}_{n-k}(\\mathbb{U}_n)}$ intersecting $-\\sigma_{\\mathcal{F}}+v$.",
+   "plain": "命题 5.2 证明中的引理 5.3：设 $\\mathbb{M}$ 是 $E=\\{0,\\dots,n\\}$ 上秩为 $r+1$ 的简单拟阵，$0 \\le k \\le r$，$v=(v_1,\\dots,v_n)\\in \\mathbb{R}^n$ 是满足 $0<v_1<\\dots<v_n$ 的一般位置向量，$\\mathcal{F}=\\{\\emptyset \\subsetneq F_1 \\subsetneq \\dots \\subsetneq F_k\\}$ 为 $\\operatorname{Trunc}_k(\\mathbb{M})$ 的 $k$ 步满秩平坦旗。则 (1) $|\\Delta_{\\operatorname{Trunc}_{n-k}(\\mathbb{U}_n)}|\\cap (-\\sigma_{\\mathcal{F}}+v)$ 为单点集、(2) 该交非空、(3) $\\min(F_1)>\\dots>\\min(F_k)>0$ 三者等价；且当其成立时，存在唯一的 $\\Delta_{\\operatorname{Trunc}_{n-k}(\\mathbb{U}_n)}$ 顶维锥 $\\sigma_{\\mathcal{I}}$ 与 $-\\sigma_{\\mathcal{F}}+v$ 相交，并满足格和 $N_{\\sigma_{\\mathcal{I}}}+N_{-\\sigma_{\\mathcal{F}}}=N$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2862,
+    "at": "2026-12-13T05:30:20Z",
+    "module": "Audit.A2862",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2862.claim_5": {
+   "id": "A2862.claim_5",
+   "form": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3 (proof, converse display)",
+   "original": "Conversely, suppose $l_1>l_2>\\cdots>l_k>0$ so that $v_{l_j}$ is an increasing sequence. Let $x=(x_1,\\ldots,x_n) \\in \\mathbb{R}^n$ be the point obtained by setting $x_l=v_{l_j}$ for $l \\in F_j \\setminus F_{j-1}$. Then $x$ is contained in $\\sigma_{\\mathcal{F}}$ because $x=(v_{l_1}-v_{l_2})e_{F_1}+\\cdots+(v_{l_{k-1}}-v_{k})e_{F_{k-1}}+(v_{l_k})e_{F_k}$.",
+   "plain": "照印刷版形式化引理 5.3 证明中反向推导的显示等式（第 436–439 行，对应命题 5.2 证明中的无编号引理）：对 $2 \\le k \\le r$（使倒数第二项 $e_{F_{k-1}}$ 与末项 $e_{F_k}$ 均有定义）、满足 $l_1>\\dots>l_k>0$ 的初始递减平坦旗及一般位置向量 $0<v_1<\\dots<v_n$，令 $x_l=v_{l_j}$（若 $l\\in F_j\\setminus F_{j-1}$）且 $x_l=0$（若 $l\\notin F_k$）。印刷版倒数第二项系数写作 $(v_{l_{k-1}}-v_k)$（疑似漏写下标 $l$，应为 $v_{l_k}$）；照印刷版该等式一般不成立，例如 $n=4,r=4,k=3,\\mathbb{M}=\\mathbb{U}_4,F_1=\\{4\\},F_2=\\{3,4\\},F_3=\\{2,3,4\\}$ 时 $l_3=2\\ne 3$，对任意满足 $0<v_1<v_2<v_3<v_4$ 的 $v$ 第 3 坐标均不相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2862,
+    "at": "2026-12-13T05:30:20Z",
+    "module": "Audit.A2862",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2862.claim_6": {
+   "id": "A2862.claim_6",
+   "form": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1",
+   "original": "\\mu^{k} = \\deg(\\alpha^{r-k} \\cup (\\operatorname{Crem}^*\\alpha)^{k} \\cup \\Delta_{\\mathbb{M}}).",
+   "plain": "设 $\\mathbb{M}$ 是 $E=\\{0,\\dots,n\\}$ 上秩为 $r+1$ 的简单拟阵，$0 \\le k \\le r$。通过第 3 节的 Allermann-Rau 公式将 $(\\operatorname{Crem}^*\\alpha)\\cup -$ 迭代作用 $k$ 次、再将 $\\alpha \\cup -$ 迭代作用 $r-k$ 次于 Minkowski 权 $\\Delta_{\\mathbb{M}}$ 上，取零维锥 $\\emptyset$ 处的度数，恰好等于 $\\mu^k$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2862,
+    "at": "2026-12-13T05:30:20Z",
+    "module": "Audit.A2862",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2862.claim_7": {
+   "id": "A2862.claim_7",
+   "form": "A2862",
+   "paper": "1104.2519",
+   "user": "lizaixi01",
+   "label": "Theorem 6.2",
+   "original": "If $\\mathbb{M}$ is realizable, then the numbers $\\mu^k$ form a log-concave sequence.",
+   "plain": "主定理（Theorem 6.2）：设 $\\mathbb{M}$ 是 $E=\\{0,\\dots,n\\}$ 上秩为 $r+1$ 的简单拟阵。若 $\\mathbb{M}$ 在某个域 $K$（因为有限拟阵的实现仅涉及有限个矩阵元，等价于在 Type 0 的域上实现）上可实现——即存在 $(r+1)$ 维子空间 $W \\subseteq K^{n+1}$ 使得对任意 $I \\subseteq E$ 有 $r(I) = \\dim_K W - \\dim_K(W \\cap \\{z \\mid \\forall i \\in I, z_i = 0\\})$——则约化特征多项式系数序列 $\\mu^0,\\dots,\\mu^r$ 对数凹，即对所有 $1 \\le i \\le r-1$ 有 $\\mu^{i-1}\\mu^{i+1} \\le (\\mu^i)^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文对该主定理的证明核心依赖于引理 3.3（代数闭域上光滑完备环面簇的 Khovanskii-Teissier 霍奇型不等式，见 Lazarsfeld Example 1.6.4）以及不可约射影簇在环面簇中的庞加莱对偶，Mathlib v4.36.0 缺少环面簇、周环与代数簇的霍奇指标/Khovanskii-Teissier 定理，故无法形式化证明；该定理为著名的 Huh-Katz 定理，已在均匀拟阵、小规模图拟阵与射影平面配置上检验对数凹性，不存在反例。"
   }
  }
 }

@@ -2427,18 +2427,6 @@
   "user": "gengmj",
   "at": "2026-12-10T07:22:48Z"
  },
- "1104.2519": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:11:47Z",
-  "issue": 2633,
-  "lead_for": [
-   {
-    "label": "Unnamed lemma in proof of Proposition p:computation, converse display (lines 436-439): printed middle coefficient (v_{l_{k-1}}-v_k)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1005.5578": {
   "status": "done",
   "auditors": [
