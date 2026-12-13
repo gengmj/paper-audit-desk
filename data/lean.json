@@ -31100,6 +31100,27 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2924": {
+   "id": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "issue": 2924,
+   "at": "2026-12-13T06:11:26Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Concluding remarks after Corollary 6: O(√n) repetitions and n−o(n) transversals for Theorem 2 arrays",
+     "why": "构造在大块 R*×C* 上允许任意填入剩余的 A 类符号，未给出均匀分布条件或具体填法。若按所有允许的填法理解，同一 A 符号可集中于同一行的整个 C*（至少 3n/4 格），与 O(√n) 不符；若按可选某种填法理解，须额外构造满足行列上界的填法。原文没有区分这两种量词，未将它替换为另加均匀假设的较弱命题，后续 n−o(n) 应用同样依赖于此。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -143681,6 +143702,486 @@
      "harness_confidence": "medium"
     }
    }
+  },
+  "A2924.claim_1": {
+   "id": "A2924.claim_1",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Conjecture 1 (Stein)",
+   "original": "Let S be an n × n array filled with the symbols 1, …, n so that each number occurs exactly n times. Then S has a partial transversal of size n−1.",
+   "plain": "对任意阶数及每种符号恰出现 n 次的方阵，存在 n−1 个格子，行、列和符号各不重复。n−1 表示所选格子数；反例使用充分大的正阶数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_2": {
+   "id": "A2924.claim_2",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Theorem 2",
+   "original": "For all sufficiently large n, there exist n × n arrays filled with the symbols 1, …, n so that each symbol occurs exactly n times, which have no partial transversals larger than n − (ln n)/42.",
+   "plain": "存在统一门槛；对每个不小于门槛的 n，构造一个 n×n 方阵，每种符号恰有 n 个，其任一部分横截的大小均不超过 n−ln(n)/42。 原证明第4页印作对 min(2zᵢ−1,0) 求和，这不能推出印刷的下界；证明改用未用符号数同时 ≥0 和 ≥2zᵢ−1，直接得 ≥zᵢ。|B| 的取整估计也需要更大的起始门槛；这不改变定理的“充分大”与常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_3": {
+   "id": "A2924.claim_3",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Proof of Theorem 2, page 3, lower bound for |B|",
+   "original": "|B| = ⌊(1/20) ln n⌋ ≥ (1/21) ln n.",
+   "plain": "证明给定 n≥10^60 后，声称对这个范围内的 n，向下取整的 ln(n)/20 仍至少为 ln(n)/21。这里只核对该印刷不等式，不把证明范围改成更大的门槛。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_4": {
+   "id": "A2924.claim_4",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Equation (3), proof of Lemma 3",
+   "original": "(1/3) Σ_{i=1}^t √(n/i) = (√n/3)(1+Σ_{i=2}^t 1/√i) ≤ (√n/3)(1+∫₁ᵗ dx/√x) = (√n/3)(1+2(√t−1)) ≤ 2√(nt)/3.",
+   "plain": "在引理的整数 n≥10^60 和任意正整数 t 上，保留式 (3) 的两条等式、两条不等式及定积分。求和指标 i 从 0 开始，原式中的指标为 i+1；t=1 时第二个和为空。证明用单调递减函数的积分比较和实幂积分公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_5": {
+   "id": "A2924.claim_5",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Lemma 3, inequalities (1) and (2)",
+   "original": "n ≥ 10^60, x_t = ⌊√(n/t)/3⌋. For all t, x_t Σ_{i=1}^t x_i ≤ n/4 and Σ_{i=1}^n x_i² ≥ n ln n/10.",
+   "plain": "对所有整数 n≥10^60，令 xᵢ 为 √(n/i)/3 的下取整。任意正整数 t（不限制 t≤n）都满足 (1)，并有对前 n 项平方和的下界 (2)。除法、平方根和对数在实数上计算，索引 0 不出现在公式中。证明由式 (3)、下取整的平方下界、调和和的积分下界以及 ln n≥120 得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_6": {
+   "id": "A2924.claim_6",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Proof of Lemma 3, opening sum–integral comparison (as printed)",
+   "original": "For the decreasing function f(x), ∫ₐᵇ f(x) dx ≤ Σ_{i=a}^b f(i) ≤ ∫_{a−1}ᵇ f(x) dx.",
+   "plain": "按字面读作整数端点 a≤b、函数在 [a−1,b] 上单调不增，未加非负假设。严格递减的 f(x)=−x 在 a=1、b=2 时左侧积分是 −3/2，和为 −3，故下界不成立。补充 f(b)≥0 即可消除此问题。引理 3 实际应用的两个函数为正，(1)、(2)、(3) 的证明不依赖错误的泛化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_7": {
+   "id": "A2924.claim_7",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Proof section, opening observation before Lemma 3",
+   "original": "a_t = 1/√t, b_t = a_t Σ_{i=1}^t a_i converges as t → ∞ while c_t = Σ_{i=1}^t a_i² diverges.",
+   "plain": "对正整数 t，所给 b 序列存在有限实极限，而 c 序列趋向正无穷。第一部分用递减函数的积分比较，将 b 夹在 2−2/√t 和 2 之间；第二部分用调和和的对数下界。零下标的取值不影响趋于无穷时的极限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_8": {
+   "id": "A2924.claim_8",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Claim 4",
+   "original": "If T contains s entries in Fᵢ, then T contains at most 2xᵢ − 2s entries in Hᵢ ∪ Jᵢ.",
+   "plain": "T 是行、列和符号均不重复的部分横截。取大小均为 x 的行、列块 R、C，R′、C′ 表示与之分别不交的后续行、列（含余块）。Fᵢ＝R×C，Hᵢ∪Jᵢ＝(R×C′)∪(R′×C)。若 Fᵢ 中选了 s 格，则横纵两臂共至多选 2x−2s 格。把 2s 移到左侧，避免自然数减法截断。证明按行列分别计数，交集中的每格同时占用一行一列，不需要对横截的总大小作假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_9": {
+   "id": "A2924.claim_9",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Unnumbered corollary following Theorem 2 (pp. 1–2)",
+   "original": "We remark that a corollary of the above theorem is that Erdős and Spencer’s result cannot be strengthened to hold when the number of occurrences of each symbol in the array is “≤ n − (1/85) ln n” rather than “≤ (n − 1)/16”.",
+   "plain": "有任意大的阶数 N，使得某个 N×N 方阵中每个符号出现至多 N−ln(N)/85 次，却不存在大小为 N 的横截。符号可任意多，用不相交的两类表示原方阵的符号和新增格子的专属符号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_10": {
+   "id": "A2924.claim_10",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Theorem 5 (Rödl, cited as printed on p. 4)",
+   "original": "For fixed ε>0 and r∈ℕ, sufficiently large n and d, every r-uniform d-regular n-vertex hypergraph with pair codegrees ≤o(n) has a matching with (1−ε)n/r edges.",
+   "plain": "按印刷版对不同顶点的共度要求是 o(n)，不是 o(d)。按惯例把匹配大小读作至少该实数，r 为正。统一渐近量词：每个 ε,r 存在 δ>0、门槛 N，对所有 n,d≥N，共度≤δn 即足够；这等价于对任意 n,d→∞ 且最大共度/n→0 的序列最终成立。用有限顶点、有限边和关联关系描述简单超图，强制不同边有不同的顶点集。反例取 r=4、ε=1/4；k 个块各有左右各 k 个三元组，边在同块左右各选一个三元组、各删一个点。n=6k²、d=6k，共度≤6k；每个匹配在同一左三元组至多用一条边，故大小≤k²，达不到 9k²/8。这只否定文中引用的表述，不否定使用其他共度条件的原定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_11": {
+   "id": "A2924.claim_11",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Corollary 6",
+   "original": "For fixed ε>0, every equi-n-square with at most o(n) occurrences of each symbol in each row and each column has a partial transversal of size (1−ε)n.",
+   "plain": "对任意 ε>0，存在 δ>0 和 N，使每个 n≥N 时、每个符号恰出现 n 次且每行和每列中该符号的出现次数至多 δn 的方阵都有至少 (1−ε)n 个两两不同行、列、符号的格子。此统一形式等价于沿任意行列最大重复数为 o(n) 的方阵序列最终成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原证明需要三部三一致正则超图的近完美匹配结论；印刷版定理5一般不成立，d=n、顶点数3n的应用可望由共度 o(d) 的正确版本得到，但缺少该匹配定理的内核证明。已按符号重命名穷举 n=1,2,3 的 1、3、280 个等频方阵，小阶数据不足以判定渐近命题。"
+  },
+  "A2924.claim_12": {
+   "id": "A2924.claim_12",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Theorem 7 (Montgomery, Pokrovskiy, Sudakov, cited [13])",
+   "original": "If each symbol occurs ≤(1−o(1))n times and no symbol repeats in any row or column, the square has a transversal.",
+   "plain": "按极值组合学中可趋零的充分余量理解：对任意固定 ε>0，充分大 n 时，符号重数≤(1−ε)n 且行列不重复即保证全横截。等价于存在某个趋零的正余量函数可用，并非任意趋零余量都可用。符号重命名为自然数，个数不限于 n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "本文引用 [13] 而没有给出独立证明。已验证由更强的不交横截结论可推出本条，但未能证明所需的彩虹完美匹配存在定理。穷举 n≤3、符号重数≤n−1 且行列不重的方阵，按重命名共 371 类，均存在全横截。"
+  },
+  "A2924.claim_13": {
+   "id": "A2924.claim_13",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Concluding remarks, p. 5, strengthening of Theorem 7 cited in [13]",
+   "original": "Under the hypotheses of Theorem 7 the square has (1−o(1))n disjoint transversals.",
+   "plain": "对任意固定正余量 ε 和任意正误差 η，充分大 n、每个符号重数≤(1−ε)n 且行列无重复时，有至少 (1−η)n 个两两不共用格子的全横截。用独立的 ε、η 表达两个渐近量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺少 [13] 中把适当着色的完全二部图近似分解为彩虹完美匹配的证明。按重命名穷举 n=3、重数≤2 且行列不重的 370 类方阵，最大不交横截数为1、2、3的分别有18、225、127类，未得到渐近反例。"
+  },
+  "A2924.claim_14": {
+   "id": "A2924.claim_14",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Conjecture 8 (Hahn, [11]), p. 5, as printed",
+   "original": "In every edge-colouring of K_n with ≤ n/2−1 edges of each colour, there is a rainbow path of length n−1. Here ‘rainbow path’ means a path in the graph all of whose edges have the same colour.",
+   "plain": "按紧接着的印刷定义，rainbow path 指各边同色，而非通常的各边异色。无向边以较小端点在前的有序对表示，限制按 2|E_a|+2≤n 计算。四个顶点、每边独立用色时，同色简单路最多一条边。此反例只针对文中读法，不是对通常术语下 Hahn 猜想的独立判定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_15": {
+   "id": "A2924.claim_15",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Concluding remarks, p. 5, path bound after Conjecture 8",
+   "original": "Graphs satisfying the assumptions of Conjecture 8 without rainbow paths longer than n−(ln n)/42.",
+   "plain": "对所有充分大的 n，有满足每色边数上界的完全图，使任意印刷定义里的同色简单路的边数都不超过 n−ln(n)/42。直接以无向边作颜色给出见证；此处使用论文紧前的 same colour，而非通常的异色定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_16": {
+   "id": "A2924.claim_16",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Conjecture 9 (Aharoni, Barat, Wanless, [2]), p. 5",
+   "original": "Let G be a bipartite graph with > Δ(G)+1 edges of each colour. Then G has a rainbow matching using every colour.",
+   "plain": "有限二分图中 d 同时上界左右所有度，且每色边数严格大于 d+1，结论是每色各选一边且左右端点分别互异。全称量化 d 与取最大度等价。反例由六个互不相交的双星组成，中心边共用一色，每个分量余下六边用本分量专色，度至多四。选任一中心边都挡住其分量的全部专色边。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_17": {
+   "id": "A2924.claim_17",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Concluding remarks, p. 5, bipartite correspondence",
+   "original": "A transversal in S corresponds to a rainbow matching in K_{n,n}.",
+   "plain": "格子 (i,j) 直接对应边 x_i y_j，颜色为格中符号。任意格子子集的行、列、符号均无重复，当且仅当其对应边集两两不共享端点且颜色互异；同一集合的表示保留大小，故也覆盖满横截。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_18": {
+   "id": "A2924.claim_18",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Concluding remarks, p. 5, symmetric-array correspondence",
+   "original": "Partial transversals in K_n correspond to rainbow maximum degree 2 subgraphs in K_n.",
+   "plain": "按前一句将首个 K_n 读为该图对应的对称方阵 S，格子映到无向边（端点排序），rainbow 子图取通常的异色、最大度不超过 2。原文未限制横截避开对角线；若不补条件，则一阶阵唯一格子构成横截，映到的自环却不在简单完全图内。这里的反例指出对应表述缺少条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2924,
+    "at": "2026-12-13T06:11:26Z",
+    "module": "Audit.A2924",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2924.claim_19": {
+   "id": "A2924.claim_19",
+   "form": "A2924",
+   "paper": "1711.00429",
+   "user": "zhangsan706",
+   "label": "Concluding remarks, p. 5, deleting two cyclic diagonals after Conjecture 9",
+   "original": "A colouring of this (n−2)-regular graph with n−2 colours such that each colour has n edges, but there is no rainbow matching of size n−(ln n)/42.",
+   "plain": "对一切充分大的 n，删去主对角线及循环后一条对角线后，每顶点度 n−2；存在 n−2 色边染色，每色 n 条边，任意异色匹配的大小严格小于 n−ln(n)/42。将文中实数大小按达到该门槛理解，未把它改成常数亏损。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按模差着色逐一试过 n=3 至 100，各色恰 n 条，因 n−2 仍小于目标门槛而无反例。一般 n 不能靠颜色数界：尚需把定理 2 的分块填色改为删去两条对角线后的容量证明，并按 n−2 色完成填充；双星反例不具这种正则结构。"
   }
  }
 }

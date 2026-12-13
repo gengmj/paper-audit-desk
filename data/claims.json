@@ -1388,15 +1388,12 @@
   "at": "2026-12-10T03:38:35Z"
  },
  "1507.07855": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "gengmj",
-   "qyssz"
-  ],
-  "user": "gengmj",
-  "at": "2026-12-10T05:19:26Z",
-  "leads": [
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T06:11:12Z",
+  "issue": 2939,
+  "version": "v3",
+  "lead_for": [
    {
     "label": "Theorem 4.4 (eta=theta=0 case)",
     "severity": "轻微"
@@ -4572,13 +4569,6 @@
   "at": "2026-12-13T05:37:13Z",
   "issue": 2886,
   "version": "v2"
- },
- "1711.00429": {
-  "user": "zhangsan706",
-  "status": "claimed",
-  "at": "2026-12-13T05:50:16Z",
-  "issue": 2901,
-  "version": "v3"
  },
  "1706.00112": {
   "user": "lizaixi01",
