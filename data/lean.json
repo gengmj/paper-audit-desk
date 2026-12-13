@@ -30395,6 +30395,55 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2902": {
+   "id": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "issue": 2902,
+   "at": "2026-12-13T05:59:48Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Conjecture 1.2 (Depth Conjecture)",
+     "why": "Stanley 深度与 Stanley 分解是 Z^n-分级 S-模上的代数不变量，Mathlib 有模的深度但无 Stanley 分解与 Stanley 深度定义，无法忠实编码对所有分级模的陈述；411行 Herzog-Jahan-Yassemi 等价（CM 复形的 Stanley-Reisner 环上 sdepth>=depth 当且仅当复形可 partitionable）为被引结果，其推论（本文反例给出 Depth Conjecture 反例）一并跳过。101-107行与409-415行同。"
+    },
+    {
+     "label": "Definition 2.4 (shelling) and shellable assertions in the text",
+     "why": "shelling 作为 facet 全序的谓词未编码：292行 B 的 shelling 序、302行 closure(Q) 的 shelling 序、303行 A、364行 X 与 A 为 shellable 球均为对序逐项验证的断言，本包未定义 shelling 谓词亦未逐项验证；其 Cohen-Macaulay 后果在 claim_3、claim_5、claim_7、claim_8 中以 IsCM 假设承接，不作独立结论。"
+    },
+    {
+     "label": "Definition 2.7 (constructible) and Remark 3.7",
+     "why": "constructible 是递归谓词（以自身在维数递降下分解定义），本包未编码为归纳谓词；398行 C3 constructible 仅称 easily seen 无展开证明，415行 Stanley 深度计算依赖被引算法（Katthan 与 Ichim-Zarojanu），均跳过。"
+    },
+    {
+     "label": "Example 2.6 (non-Cohen-Macaulay part and h-vector)",
+     "why": "226行称顶点1处 Reisner 条件失败，验证需对该具体复形做链复形约化同调计算，Mathlib 无单纯链复形同调基础设施；228行 h=(1,3,0,1) 的计数随之跳过。可 partitionable 部分已作 claim_19。"
+    },
+    {
+     "label": "Remark 3.6 (smaller relative complex Q')",
+     "why": "391行 Q' 的相对 Cohen-Macaulay 依赖被引的 Stanley_relative 推论5.4（A' 为非 induced 子复形，相对 Reisner 准则的应用未展开），392行无 partitionable 分解仅称 can check directly 无论证展开，两部分均无可形式化展开内容，跳过。"
+    },
+    {
+     "label": "Questions 4.1, 4.2, 4.3",
+     "why": "421、430、438行为开放问题（球是否可 partitionable、平衡 CM 复形是否可 partitionable、h 向量数什么），不是可形式化断言，跳过。"
+    },
+    {
+     "label": "Concrete f- and h-vector values (lines 310-313, 370, 381)",
+     "why": "closure(Q)、A、Q、C25、C3 的 f 向量与 h 向量显示值需要对显式面表做 powerset 并集的逐维基数计数；Lean 内核 decide 在 Finset (Fin 10) 字面量上超出递归深度（本包探针实测失败），Mathlib 无承接此规模枚举的计数 API。132-133行的 h_k 公式本身是定义，未作独立 claim；claim_7 中 A.card<25 以364行 A 共24面为假设形式给出。"
+    },
+    {
+     "label": "Cited external results (Ziegler ball, Munkres, Stanley_relative corollaries, HJY equivalence)",
+     "why": "283-284行 Ziegler 球的性质（nonshellable 而 partitionable、CM、constructible，引 Ziegler 与 Hachimori）、158行球/球面推出 CM（引 Munkres）、292行相对 CM 推论（引 Art1 Corollary 3.2）、391行推论（引 Stanley_relative Corollary 5.4）、411行 HJY 等价均为外部引用结果，本文不证明；其形式化后果以 IsCM 等假设承接（见各 claim 的 plain），不作独立结论。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -139314,6 +139363,460 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A2902.claim_1": {
+   "id": "A2902.claim_1",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Conjecture 1.1",
+   "original": "Every Cohen-Macaulay simplicial complex is partitionable.",
+   "plain": "具体读法：Cohen-Macaulay 以 IsCM 编码——本文件给出该谓词的具体实现：链群为 ℤ 系数定向链（ChainNat/boundaryChain，符号为面内较小顶点数决定的 (-1)^j，顶点按线性序定向），RedVanishNat n 表示约化次数 n-1 的约化同调消失（圈即边界，次数 -1 即增广核），n∈ℕ 即次数≥-1 且 n≤dim(link) 等价于原文 i<dim(link)；partitionable 以Definition 2.5的布尔区间分解谓词 IsPartitionable 编码。不再以任意谓词参数化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：论文本身以 Theorem 3.5 的 C3 反驳此猜想；在 Lean 内证伪需对具体 C3 验证 IsCM，即计算其各 link 的定向链复形约化同调——ChainNat 已给出定义，但对 C3 各 link 的具体同调消失计算未形式化（Mathlib 无单纯链复形同调基础设施），383行明言 C3 不同胚于球、158行的球/球面判据不适用。本包路线：claim_6 已证 Q 不可 partitionable，claim_8 给出 C3 组装方向。381行称不知是否存在更小反例且 C2 可 partitionable，无更小证伪方向可试。"
+  },
+  "A2902.claim_2": {
+   "id": "A2902.claim_2",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Theorem 2.1",
+   "original": "A simplicial complex $\\Delta$ is Cohen--Macaulay if for every face $\\sigma \\in \\Delta$, $\\tilde{H}_i(\\mathrm{link}_\\Delta(\\sigma))=0$ for $i<\\dim\\mathrm{link}_\\Delta(\\sigma)$ (Reisner). Similarly, a relative complex $\\Phi=(\\Delta,\\Gamma)$ is Cohen--Macaulay if for every $\\sigma\\in\\Delta$, $H_i(\\mathrm{link}_\\Delta(\\sigma),\\mathrm{link}_\\Gamma(\\sigma))=0$ for $i<\\dim\\mathrm{link}_\\Delta(\\sigma)$ (Stanley).",
+   "plain": "论文第149行明言 we will take this criterion as our definition，故本条即该定义在具体链复形实现下的展开（Iff.rfl）：IsCM/IsRelCM 按 RedVanishNat/RedRelVanishNat 的消失条件定义，reduced 次数以 n=i+1（n∈ℕ）参数化即 i≥-1，条件 (n:ℤ)≤cdim(link) 等价于 i<dim(link)；相对版中 sigma 不在 Gamma 时 link_Gamma(sigma) 按137-138行约定为空面族（void），与 linkOf 的过滤定义一致。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_3": {
+   "id": "A2902.claim_3",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Lemma 2.2",
+   "original": "Let $\\Delta_1$ and $\\Delta_2$ be $d$-dimensional Cohen--Macaulay simplicial complexes on disjoint vertex sets. Let $\\Gamma$ be a Cohen--Macaulay simplicial complex of dimension $d$ or $d-1$, and suppose that each $\\Delta_i$ contains a copy of $\\Gamma$ as an induced subcomplex. Then the complex $\\Omega$ obtained by identifying the two copies of $\\Gamma$ is Cohen--Macaulay.",
+   "plain": "具体读法：Δ1,Δ2 为 d 维纯 CM 复形，Γ 为 CM 复形且为整数维度 d 或 d-1 的纯复形（IsPureZ，无自然数减法截断，d=0 时维度 -1 即空面复形），各 Δi 含 Γ 的 induced 拷贝（IsInduced Γ Δi）；识别后 Γ=Δ1∩Δ2、Ω=Δ1∪Δ2（原文168行同一化）；CM 以具体 IsCM（定向链约化同调）编码。两类 link 恒等式见 claim_9、claim_10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：具体定向链复形的 Mayer-Vietoris 消失推论（原文182-187行）未形式化——需证链层短正合列（或链层追逐：边界平方为零、按面归属 Δ1/Δ2/Γ 分解链并调整），Mathlib 无单纯复形链复形的 MV 基础设施；旧的参数化读法（任意同调谓词+MV假设+额外维数界假设）已按判词撤除，不以假设冒充结论。"
+  },
+  "A2902.claim_4": {
+   "id": "A2902.claim_4",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proposition 2.3",
+   "original": "Let $\\Delta_1,\\ldots,\\Delta_n$ be $d$-dimensional Cohen--Macaulay simplicial complexes on disjoint vertex sets. Let $\\Gamma$ be a Cohen--Macaulay simplicial complex of dimension $d-1$ or $d$, and suppose that each $\\Delta_i$ contains a copy of $\\Gamma$ as an induced subcomplex. Then the complex $\\Omega$ obtained from $\\Delta_1,\\ldots,\\Delta_n$ by identifying the $n$ copies of $\\Gamma$ is Cohen--Macaulay.",
+   "plain": "具体读法：n 个拷贝以 Fin n 索引，均纯 d 维且 CM（IsCM 具体实现）；Γ CM 且为整数维度 d-1 或 d 的纯复形（IsPureZ，无自然数减法）；每拷贝含 Γ 为 induced 子复形（IsInduced Γ (D i)）；识别条件编码为两两交恰为 Γ，Omega 为面族并集。无 arbitrary H 参数、无 MV 假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：逐次迭代 claim_3 时，部分并集 Ω_k 的纯性与 CM 以及逐步 link 维数界未在陈述中逐段给出，原文仅称 iterating immediately（190行）；claim_3 本身 open（根源为具体链复形的 MV 论证未形式化）。本条按原文命题忠实陈述，不以逐步假设冒充结论。方向：对 n 归纳并逐步证明部分并集为纯 CM 复形。"
+  },
+  "A2902.claim_5": {
+   "id": "A2902.claim_5",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Theorem 3.1",
+   "original": "Let $Q=(X,A)$ be a relative complex such that (i) $X$ and $A$ are Cohen--Macaulay; (ii) $A$ is an induced subcomplex of $X$ of codimension at most 1; and (iii) $Q$ is not partitionable. Let $k$ be the total number of faces of $A$, let $N>k$, and let $C=C_N$ be the simplicial complex constructed from $N$ disjoint copies of $X$ identified along $A$. Then $C$ is Cohen--Macaulay and not partitionable.",
+   "plain": "具体读法：X、A 均 CM（IsCM 具体实现）；A 为 X 的 induced 子复形（IsInduced A X，原文(ii)）且 cdim 意义下余维至多1；Q=X\\A 按相对版区间分解编码不可 partitionable（221行相对版与绝对版同形）；k=A 的面数、N>k；C 为 N 个 X 的真实拷贝沿 A 识别所得：每拷贝为复形、CM、含 A 为 induced、且为 X 的拷贝（IsCopyOf：顶点置换逐点固定 A 的顶点并把 X 映为该拷贝），拷贝两两交恰 A，C 为并集且为复形。已撤除 partitionable 等价假设（由拷贝条件承接）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：CM 部分依赖 Proposition 2.3（claim_4，open，根源在 claim_3 的具体 MV 链层论证）；不可 partitionable 部分依赖259-264行的限制论证：由 N>k 的 pigeonhole（已证 claim_13）选出无 facet 匹配到 A 中面的拷贝 X_N，再把 C 的分解限制到 X_N\\A=Q 上，此限制步骤（区间与拷贝的相交性、等式(oops)）未形式化。不以限制假设承接，故保留 open。结论为构造存在性，未见证伪方向。"
+  },
+  "A2902.claim_6": {
+   "id": "A2902.claim_6",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Theorem 3.3",
+   "original": "The relative complex $Q$ is not partitionable.",
+   "plain": "具体读法：Qfaces 按294-307行印刷面表定义（Qlist 14 个 facets 的下闭包去掉 Alist 5 个 facets 的下闭包）；partitionable 按 Definition 2.5 的相对版（221行）以区间对 Finset 编码，facets 为 Qfaces 的最大面（claim_18）。证明为334-361行区间追逐的逐字形式化：489 只在1489的区间中，148 不在其中（否则 48=148交489 在其中但 48 不在 Q），故148在1458的区间中；458、45 不在该区间（否则 48 或 458 在其中）；45、57 只可能在1457或4578的区间且由457的归属与区间凸性（claim_12）锁定同区间，得5在其中之一；tau=(0 7)(2 4)(6 8) 镜像侧同理得5在0125或0256的区间中，两侧区间不同故矛盾。361行原文此处仅一句 (must belong to the same interval)，形式化中以 claim_12 的凸性补齐。已 prove（chase 辅助定理对偶侧各实例化一次，面表事实为 claim_17）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_7": {
+   "id": "A2902.claim_7",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Theorem 3.4",
+   "original": "Let $X=\\bar{Q}$ be the combinatorial closure of $Q$, and let $A=X\\setminus Q$. That is, $X$ and $A$ are the absolute simplicial complexes whose facets are listed in (Qfacets) and (Afacets), respectively. Then the simplicial complex $C_{25}$ constructed in Theorem 3.1 is Cohen--Macaulay and non-partitionable.",
+   "plain": "具体化读法：印刷的 Fin 10 例（X=ClQ、A=Afaces、Q=Qfaces）经任一双射 ι:Fin 10≃V 输运到任意顶点类型 V（complexImage）；X 与 A 的 CM 性由302-303行与364行 shellable 球断言承接为假设（shelling 谓词未编码，见 skipped），A 在 X 中 induced（303行 A=ClQ 在 {0,2,3,4,6,7,8} 上的限制），A 的面数 24<25 由364行以输运后假设给出；输运后 Q 不可 partitionable（即 claim_6 已证内容的输运）；25 个拷贝均为输运后 X 的真实拷贝（IsCopyOf 固定 A 顶点）、复形、CM、含输运 A 为 induced，两两交恰输运 A，C 为并集且为复形。已撤除 partitionable 等价假设，不再以任意谓词/任意拷贝陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：组装依赖 Theorem 3.1（claim_5，open），其 CM 部分根源于 claim_4/claim_3 的具体 MV 论证；另 A 的面数24的计数以假设形式给出（具体计数见 skipped 的 f/h 向量条）。反例方向：无（C25 的 f 向量370行由公式给出）。"
+  },
+  "A2902.claim_8": {
+   "id": "A2902.claim_8",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Theorem 3.5",
+   "original": "Let $Q$, $A$, and $X=\\bar{Q}$ be as described above. Then the simplicial complex $C_3$ obtained by gluing together three copies of $X$ along $A$ is Cohen--Macaulay and non-partitionable.",
+   "plain": "具体化读法：同 claim_7（输运 ι、真实拷贝、induced、CM、两两交恰 A），拷贝数取3；已删除旧的限制假设（IsPartitionable C → 某拷贝去掉 A 后可 partitionable），其条件由378行精细论证承接，不作陈述假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：CM 部分依赖 Proposition 2.3（claim_4，open）；378行的精细 pigeonhole 与限制论证（边48与26是 Theorem 3.3 论证中仅出现的两个 A 的面，必有一拷贝无 facet 匹配到这两边、该拷贝上 Theorem 3.3 论证仍适用）未形式化；N=25 的粗计数不能直接降到3。不以限制假设冒充，故保留 open。方向：把 claim_6 的 chase 推广为对带标记拷贝的相对论证，并在 Lean 中对三拷贝的匹配计数做有限枚举。381行称不知更小反例是否存在、C2 可 partitionable，未见证伪方向。"
+  },
+  "A2902.claim_9": {
+   "id": "A2902.claim_9",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: link union, face outside second complex",
+   "original": "For $\\sigma \\in \\Delta_1\\setminus\\Delta_2$, $\\mathrm{link}_\\Omega(\\sigma)=\\mathrm{link}_{\\Delta_1}(\\sigma)$ (equation link-union-int, first case in the proof of Lemma 2.2).",
+   "plain": "即173-175行第一情形：tau 与 sigma 的并在 Delta_2 中会迫使 sigma 在 Delta_2 中（下闭性），故 link 只剩 Delta_1 一侧。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_10": {
+   "id": "A2902.claim_10",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: link union and meet over common subcomplex",
+   "original": "$\\mathrm{link}_\\Omega(\\sigma)=\\mathrm{link}_{\\Delta_1}(\\sigma)\\cup\\mathrm{link}_{\\Delta_2}(\\sigma)$ and $\\mathrm{link}_\\Gamma(\\sigma)=\\mathrm{link}_{\\Delta_1}(\\sigma)\\cap\\mathrm{link}_{\\Delta_2}(\\sigma)$ for $\\sigma\\in\\Gamma$ (equation link-union-int).",
+   "plain": "即173-175行第二情形，在 Gamma 与 Delta_1 交 Delta_2 同一化（168行）下逐项展开，混合情形由两侧下闭性落回一侧。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_11": {
+   "id": "A2902.claim_11",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: link of a facet",
+   "original": "If $\\sigma$ is a facet of $\\Delta$ then $\\mathrm{link}_\\Delta(\\sigma)=\\{\\emptyset\\}$ (preliminaries, line 138).",
+   "plain": "极大性给出 tau 并 sigma 等于 sigma，与不交性得 tau 为空；反之空面在下闭性下与 sigma 一起构成 link 的唯一元。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_12": {
+   "id": "A2902.claim_12",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: Boolean interval convexity",
+   "original": "Intervals $[R,F]$ in a partitioning are closed under faces between the bottom and a member and under meet of two members (used throughout the proof of Theorem 3.3).",
+   "plain": "纯集合理论一步：R 蕴含于两成员故蕴含于其交，交蕴含于成员再蕴含于 F；子面介于 R 与成员之间亦然。Theorem 3.3 中 48=148交489、5=45交57 等步均用此条。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_13": {
+   "id": "A2902.claim_13",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: pigeonhole in Theorem 3.1",
+   "original": "By the pigeonhole principle, since $N>k$, there is some copy of $X$ none of whose facets is matched to a face in $A$ (proof of Theorem 3.1).",
+   "plain": "抽象 pigeonhole：标签集基数小于拷贝数时两拷贝同标签（InjOn 计数论证）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_14": {
+   "id": "A2902.claim_14",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: Mayer-Vietoris vanishing consequence",
+   "original": "The reduced Mayer-Vietoris sequence implies $\\tilde{H}_i(\\mathrm{link}_\\Omega(\\sigma))=0$ when the neighbouring terms vanish (proof of Lemma 2.2, lines 182-187).",
+   "plain": "MV 假设取精确列的消失推论形式（H_i 两侧与 H_{i-1} 交项消失推出 H_i 并项消失），claim_3 中对 sigma 在 Gamma 情形直用。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_15": {
+   "id": "A2902.claim_15",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: link face size bound",
+   "original": "If $\\Delta^d$ is pure and $\\dim\\sigma=k$ then $\\dim\\mathrm{link}_\\Delta(\\sigma)=d-k-1$ (preliminaries, line 138).",
+   "plain": "只取上界半边：link 中 tau 与 sigma 不交，并扩张到 facet 后 tau、sigma 基数和至多 d+1（极大面扩张以基数最大化选取）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_16": {
+   "id": "A2902.claim_16",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Remark 3.2",
+   "original": "A subcomplex $A\\subset X$ is an induced subcomplex if and only if every minimal face of $X\\setminus A$ has dimension 0.",
+   "plain": "维数0即单点面（基数1）。正向：最小面若非单点，取不在 W 中的顶点得更小面在 X\\A 中；反向：取 W 为单点面在 A 中的顶点集，X\\A 中任一面必含最小单点面故不在 W 内。极小面存在性以有限集基数最小化给出。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_17": {
+   "id": "A2902.claim_17",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: facet containment table for Q",
+   "original": "Facet containments for the faces used in the proof of Theorem 3.3 over the printed facet list (Qfacets), e.g. 489 lies only in facet 1489, 45 lies only in facets 1458, 1457, 4578.",
+   "plain": "十条包含关系逐项对14个印刷 facets 穷举核对（每条 rcases 后 simp_all），为 claim_6 的 chase 提供唯一性事实。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_18": {
+   "id": "A2902.claim_18",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Proof step: facets of Q are the printed fourteen",
+   "original": "The facets of $Q$ are the fourteen facets listed in (Qfacets) (lines 294-307, with $Q=\\bar{Q}\\setminus A$).",
+   "plain": "正向：Q 的最大面含于某印刷 facet，而印刷 facets 均在 Q 中（基数4大于 A 的 facets 基数3故不在 A 中）故相等；反向同理。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2902.claim_19": {
+   "id": "A2902.claim_19",
+   "form": "A2902",
+   "paper": "1504.04279",
+   "user": "ff66ccff",
+   "label": "Example 2.6 (partitionable part)",
+   "original": "Let $\\Delta$ be the pure 2-dimensional complex with facets $123,124,134,234,156$. It is partitionable: $\\Delta=[\\emptyset,156]\\cup[2,123]\\cup[3,134]\\cup[4,124]\\cup[234,234]$.",
+   "plain": "只取 Example 2.6 的 partitionable 断言部分（非 Cohen-Macaulay 断言与 h 向量见 skipped）；顶点直接采用印刷标签 1,2,3,4,5,6（即 Fin 7 的元素，不作减1重编号），facets 为 123,124,134,234,156，印刷分解 [∅,156]∪[2,123]∪[3,134]∪[4,124]∪[234,234] 逐字验证覆盖与不交。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2902,
+    "at": "2026-12-13T05:59:48Z",
+    "module": "Audit.A2902",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
