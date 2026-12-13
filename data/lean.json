@@ -21918,9 +21918,54 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2706": {
+   "id": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "issue": 2706,
+   "at": "2026-12-13T00:24:22Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Section 3 nonexistence list, equation (nonexistence), seven cases",
+     "why": "七个参数（S2[2,3,7] Galois 群、S2[3,4,8] Singer、S2[2,4,10] 与 S2[2,4,13] 和 S2[3,4,10] 正规化子、S3[2,3,7] Singer、S5[2,3,7] 正规化子）断言不存在容许所列群的 q-Steiner 系统，论文仅述为计算机搜索结果，未给出 Kramer-Mesner 矩阵、搜索树或无解证书；Mathlib 没有 Kramer-Mesner 矩阵、轨道关联矩阵与精确覆盖不可解证书的接口，无法从论文文本写出可核验的陈述与证明。"
+    },
+    {
+     "label": "Section 4 general-q difference family paragraph after Theorem 7",
+     "why": "论文在 Theorem 7 证明后称更一般结果成立（任意素数幂 q 的 ((q^n-1)/(q-1),(q^k-1)/(q-1),1) 差族）并明言省略证明；文中未定义射影点商 F_{q^n}^*/F_q^* 上的对数映射 phi 如何延拓、差族的块在 Z_{(q^n-1)/(q-1)} 中的确切代表元约定，照印刷版无法忠实写出一般 q 版本的命题（Theorem 7 本身的 q=2 版本已由 claim_9 覆盖）。"
+    },
+    {
+     "label": "Introduction and Section 4: A_2(13,4,3)=1597245",
+     "why": "等式左边 A_q(n,d,k) 仅借记号定义为最大子空间码大小，上界依赖 EV11a Theorem 1（论文只引结论、未在本文给出证明或子空间距离约定），下界依赖本文构造；Mathlib 没有子空间码 A_q(n,d,k) 记号与 Grassmann 距离编码界，无法仅凭本文文本忠实写出该等式命题。"
+    },
+    {
+     "label": "Introduction and Section 4: Steiner system S(3,8,8192) from EV11b Theorem 3.2",
+     "why": "该结果由引用外部 EV11b Theorem 3.2 得到（经典 Steiner 系统 S(3,8,8192)），被引定理的陈述与证明均未在本文复现，本文只给一句引用；Mathlib 没有组合 Steiner 系统 S(t,k,n) 的定义与本文构造（特征向量）到经典系统的接口，无法照印刷版从本文单独写出命题。"
+    },
+    {
+     "label": "Introduction and Section 4: diameter-perfect codes in Grassmann graph",
+     "why": "论文只断言新 S2[2,3,13] 还给出 Grassmann 图中的 diameter-perfect codes 并引 AAK、SE，未在本文定义 Grassmann 图、直径或 diameter-perfect code；Mathlib 没有 Grassmann 图与直径完美码概念，无法照印刷版写出该命题。"
+    },
+    {
+     "label": "Section 3: 401 distinct solutions giving 401 nonisomorphic systems",
+     "why": "401 个解是作者用 dancing links 算法跑约一个月得到的搜索枚举输出，论文未列出这 401 个解（仅给出第一个解即式(4)），也没有可核验的搜索证书；非同构结论依赖 Theorem 5 应用于未提供的搜索输出。Mathlib 没有精确覆盖搜索枚举的接口，论文文本不足以写出关于未点名 401 个解的忠实命题。"
+    },
+    {
+     "label": "Section 3, equation (4): the fifteen listed subspaces form S_2[2,3,13]",
+     "why": "该断言是 Theorem 1 的见证构造本身（15 个指数集合在 A_alpha 下轨道构成系统），命题内容已由 claim_1 的存在性陈述覆盖（同一参数），不在此重复单列；见证的精确覆盖核验卡点与 claim_1 相同（Python 已全量验算、Lean 内核不可行），故记在此处说明覆盖关系而非另起命题。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -90593,6 +90638,559 @@
     "at": "2026-12-12T23:43:44Z",
     "module": "Audit.A2703",
     "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_1": {
+   "id": "A2706.claim_1",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "There exist nontrivial $q$-Steiner systems with $t \\geq 2$.",
+   "plain": "按印刷版全称读法：存在有限域扩张 F 与 E、参数 t,k,n 与集合 S，使 S 中每块都是 E 的 k 维 F 子空间，每个 t 维 F 子空间恰包含于 S 的恰一块，且 2<=t<k<n、finrank F E=n。有限域用任意有限域扩张的 Type 存在量词写（不限于 GF(q) 标量写法），以免漏掉素数幂 q 的情形；论文证明给出的见证参数是 q=2,t=2,k=3,n=13（式(4)的15个轨道代表）。非平凡按引言 t<k<n 读。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在计算机精确覆盖的 Lean 内核重演：已用 Python 全量验算 GF(2^13)（多项式 x^13+x^12+x^10+x^9+1，alpha 取 x，8191 为素数故 alpha 为本原元）：15 个代表集合均为 3 维子空间，其在 Singer 平移（指数加常数）与 Frobenius（指数乘 2 的幂）作用下的轨道共 15*106483=1597245 个块、每块 7 条 2 子空间，生成的 11180715 个 2 子空间键两两不同，恰等于 2 子空间总数，故精确覆盖成立、无反例。但把约160万块与约1118万条 2 子空间的轨道展开放进 Lean 内核 decide 不可行且 native_decide 被禁；Mathlib 没有 Kramer-Mesner 矩阵与精确覆盖（dancing links）的接口，无法在内核中重演搜索。陈述本身可写，卡在证明重演一步。"
+  },
+  "A2706.claim_2": {
+   "id": "A2706.claim_2",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "Let $A_\\alpha$ be the normalizer of a Singer subgroup $C_\\alpha$ in $GL(n,q)$. Then $A_\\alpha$ has order $n(q^n-1)$ and is isomorphic to the semidirect product of $Gal(\\F_{q^n}/\\F_q)$ and $C_\\alpha$.",
+   "plain": "第二节全局约定 q 为素数，故标量取 ZMod p（p 即文中 q）、E=GaloisField p n，GL(n,q) 写成 E 的 ZMod p 线性自等价群，Singer 子群 C_alpha 是乘 alpha 线性映射生成的循环子群（alpha 为本原元，即非零元皆为其幂），A_alpha 为其在该群中的正规化子（按 Subgroup.normalizer）。半直积结论按内部分解写法：A_alpha 等于乘 alpha 与 Frobenius 生成的子群、且与 Frobenius 循环子群的交平凡（Disjoint），与阶公式一起等价于印刷的半直积同构陈述。alpha 量化为本原元，n 任意（本原元存在性迫使 n>=1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在逆向包含（正规化子至多由 Singer 乘法与 Frobenius 生成）：正向包含（生成的子群整除正规化子、阶计数、两子群交平凡）可由 claim_11 与 Frobenius 阶数拼装；逆向需要分类：任意与 Singer 子群共轭归一的 Fq 线性映射必为域自同构与乘法的复合，即半线性自同构分类（Frobenius 幂），Mathlib 无 Singer 循环、正规化子定理与半线性群分类接口（基本定理亦缺），论文此处仅引 H67 第187-188页无证明。已核对小情形无反例：n=2,q=2 时阶公式给 6=|GL(2,2)|，n=3,q=2 时给 21，与已知群一致。"
+  },
+  "A2706.claim_3": {
+   "id": "A2706.claim_3",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Theorem 3",
+   "original": "Let $n$ be an odd prime. Then the normalizer of a Singer subgroup is a maximal subgroup of $GL(n,q)$.",
+   "plain": "A_alpha 与 claim_2 同读法；n 同时取素数且为奇数（Nat.Prime n 与 Odd n），q 为素数。极大按子群格写法：A_alpha 小于顶子群，且任意含 A_alpha 的子群或等于 A_alpha 或为全群。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在极大性本身：论文以引用 Kantor 1980 的一般结果加 [D] 的显式陈述给出，无证明；有限线性群极大子群的分类（Singer 正规化子何时极大）不在 Mathlib 中，Mathlib 无极大子群的任何分类定理，也无 Singer 子群的共轭分类。本命题陈述可写（正规化子子群），证明缺分类定理这一步；小情形 n=3,q=2 时 A_alpha 阶21 是 PSL(2,7)（阶168）的极大子群，与极大子群表一致，未找到反例。"
+  },
+  "A2706.claim_4": {
+   "id": "A2706.claim_4",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Lemma 4",
+   "original": "The normalizer $A_\\alpha$ of a Singer subgroup is self-normalizing in $GL(n,q)$. That is, $A_\\alpha = N_{GL(n,q)}(A_\\alpha)$.",
+   "plain": "A_alpha 按 claim_2 读法（Singer 子群在 GL(n,q) 中的正规化子）；自正规化按子群等式写：A_alpha 的正规化子等于 A_alpha 本身。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在唯一性一步：论文证明用 CR04 Proposition 2.5（A_alpha 含唯一 Singer 子群）推出共轭仍是同一 Singer 子群，这是外部引用且 Mathlib 无对应定理（无 Singer 子群在正规化子中的唯一性、无 Singer 子群共轭分类）；其余群论步骤（g^{-1} C_alpha g 小于等于 A_alpha 蕴含 g^{-1} C_alpha g 等于 C_alpha）本身平凡。陈述可写，未找到反例。"
+  },
+  "A2706.claim_5": {
+   "id": "A2706.claim_5",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Theorem 5",
+   "original": "Suppose that $n \\geq 3$ and $q$ are primes, and let $A_\\alpha$ be the normalizer of a Singer subgroup in $GL(n,q)$. Then distinct nontrivial $q$-Steiner systems $\\dS_q[t,k,n]$ admitting $A_\\alpha$ as a group of automorphisms are nonisomorphic.",
+   "plain": "n 取素数且 n>=3（连同素数假设即奇素数），q 为素数；alpha 为本原元，A_alpha 按 claim_2 的正规化子读。非平凡 q-Steiner 系统按 isQSteiner（每块 k 维、每个 t 维子空间恰在一块中）加 t<k<n 读；容许 A_alpha 按每个 A_alpha 元素都保持集合 S（imageSub 等式）读；同构写成不存在线性自等价 g 使 S1 在 g 下像等于 S2。S1 与 S2 不同、参数 t,k,n 相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明链卡在两个输入：其一，Aut(S_i)=A_alpha 需要 Theorem 3 的极大性（claim_3，open）与非平凡时 Aut(S) 为 GL 的真子群；其二，由同构 g 推出 g 属于 A_alpha 的正规化子再用 Lemma 4（claim_4，open）得 g 属于 A_alpha。群作用计算一步本身已形式化为 claim_16 并证出；补上 claim_3、claim_4 后全文可拼（论文证明即这两步加群论计算），缺这两个分类/唯一性输入时无法在 Lean 闭合。未找到反例。"
+  },
+  "A2706.claim_6": {
+   "id": "A2706.claim_6",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Lemma 6 (1)",
+   "original": "Lemma 6 (1): If two $k$-subspaces $X$, $Y$ of $\\F_q^n$ are in the same orbit under the action of $Gal(\\F_{q^n}/\\F_q)$ then $inv_F(X)=inv_F(Y)$.",
+   "plain": "轨道按 Frobenius 生成元的幂作用读：存在 i<n 使 Y 等于 X 在 Frobenius 第 i 次幂线性等价下的像（Galois 群由 Frobenius 循环生成）。inv_F 按论文定义：X 的非零元写成 alpha 的幂指数后取最小循环代表 rho 的集合；rho(x) 为 x 乘 q^i（0<=i<n）模 (q^n-1) 的最小值。alpha 固定为本原元，q 为素数。结论对任意 k 与满足维数条件的 X、Y 成立（证明实际不需维数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_7": {
+   "id": "A2706.claim_7",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Lemma 6 (2)",
+   "original": "Lemma 6 (2): If two $k$-subspaces $X$, $Y$ of $\\F_q^n$ are in the same orbit under the action of the Singer subgroup $C_\\alpha$ then $inv_S(X)=inv_S(Y)$.",
+   "plain": "轨道按 Singer 子群元素（乘 alpha^i 的线性映射）作用读；inv_S 为同一子空间非零元指数两两作差的集合（指标不同即元素不同）。alpha 为本原元。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_8": {
+   "id": "A2706.claim_8",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Lemma 6 (3)",
+   "original": "Lemma 6 (3): If two $k$-subspaces $X$, $Y$ of $\\F_q^n$ are in the same orbit under the action of the normalizer $A_\\alpha$ of the Singer subgroup $C_\\alpha$ then $inv_N(X)=inv_N(Y)$.",
+   "plain": "A_alpha 轨道按其生成元读：元素写成乘 beta（beta 非零任意）继而 Frobenius 第 i 次幂的复合（i<n）。这一读法依据 Theorem 2：正规化子即 Galois 群与 Singer 子群的半直积生成；论文 Lemma 6 证明也只用了 Singer 平移与 Frobenius 乘 q 两个作用。inv_N 为作差后取 rho 的集合。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_9": {
+   "id": "A2706.claim_9",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Theorem 7",
+   "original": "Let $k$ and $n$ be coprime, and suppose there exists an $\\dS_2[2,k,n]$ $q$-Steiner system admitting a Singer subgroup $C_\\alpha$ as a group of automorphisms. Then there exists a $(2^n-1,2^k-1,1)$ difference family over $\\Z_{2^n-1}$.",
+   "plain": "照印刷版：k 与 n 互素（Nat.Coprime），系统取 q=2、t=2；容许 Singer 子群按每个乘 alpha^i 都保持集合 S 读（alpha 为 F_{2^n} 本原元）。差族按显式定义写：存在的块族 B_j 是 Z_{2^n-1} 的子集，每块基数 2^k-1，且每个非零 a 在所有块的有序差 x-y（x,y 同块、x 不等于 y）中恰出现一次（Finset 过滤计数等于 1）。印刷版未写 n>=1，为维度记号必然的隐含约定，另加 0<n 读法并在此点明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在三步：(1) 互素推出 Singer 轨道全长：稳定子乘 beta（beta 不为1）保持 k 子空间须用子域维数论证（该子空间是 F2(beta) 向量空间，次数同时整除 k 与 n），Mathlib 无此不变子空间次数论证的现成接口；(2) 把块集按 Singer 作用分轨道并计数 s=(2^{n-1}-1)/((2^k-1)(2^{k-1}-1))，轨道划分与计数骨架在集合层面可开发但未写完；(3) 每个非零 a 至少出现一次需把 Steiner 唯一包含性沿轨道搬运。已形式化其中的差对计数（claim_17）、总差数恒等式（claim_18）与 2 子空间引理（claim_21）；Python 侧核对 (k,n)=(3,13) 时 s=15 且式(4)15集的 Frobenius 平移共195集确为 (8191,7,1) 差族，未找到反例；另查退化参数：互素已排除 k=n>1 的计数障碍。"
+  },
+  "A2706.claim_10": {
+   "id": "A2706.claim_10",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Conjecture 8",
+   "original": "If $n \\geq 13$ is a prime such that $n \\equiv 1 \\pmod 6$ then there exists a $q$-Steiner system $\\dS_2[2,3,n]$.",
+   "plain": "q 在 S_2 记号中固定为2；n 为素数、n>=13、n mod 6 = 1；系统为 isQSteiner 取 t=2,k=3（非平凡性由 3<n 在 n>=13 时自动满足，另在解读中点明）。按印刷存在性断言量化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "这是论文明确提出的猜想、至今无构造亦无反例可用：已核对最小未决情形 n=19（素数、19 mod 6=1）的必要计数：[19 2]_2/[3 2]_2 为整数（同余条件正是必要条件3的整除要求），不存在性障碍未见；存在性方面对 S_2[2,3,19] 做带 Singer/正规化子约束的 Kramer-Mesner 精确覆盖搜索规模远超式(4)的情形（矩阵列数以百万计），论文未给出任何证书。陈述可写，证明与反例均无从下手，按 open 记录。"
+  },
+  "A2706.claim_11": {
+   "id": "A2706.claim_11",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof step (Section 2): Singer subgroup order",
+   "original": "The subgroup generated by the Singer cycle is cyclic of order $q^n-1$; its elements correspond to multiplication by $\\alpha^i$ for $i=0,1,\\ldots,q^n-2$.",
+   "plain": "循环子群指乘 alpha 的线性等价在自等价群中生成的 zpowers 子群；阶按 Nat.card 写。alpha 为本原元时乘 alpha 的阶等于 alpha 在乘法群中的阶 q^n-1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_12": {
+   "id": "A2706.claim_12",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof step (Section 2): Frobenius iteration",
+   "original": "The Frobenius automorphism $\\phi(\\beta)=\\beta^q$ generates $Gal(\\F_{q^n}/\\F_q)$.",
+   "plain": "只取证明实际用到的迭代事实：任意元的 q^n 次幂等于自身（有限域 x^(card)=x，card=q^n），即 Frobenius 第 n 次幂为恒等。未声称生成性本身（阶恰为 n），那是 claim_2 陈述的一部分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_13": {
+   "id": "A2706.claim_13",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 6: Singer generator shifts exponents",
+   "original": "The action of the generator of $C_\\alpha$ on $X$ increases $x_1,\\ldots,x_m$ by one modulo $q^n-1$.",
+   "plain": "乘 alpha 后指数加1：在 ZMod (q^n-1) 中 elog(alpha*x)=elog(x)+1（x 非零，alpha 本原元）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_14": {
+   "id": "A2706.claim_14",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 6: Frobenius multiplies exponents",
+   "original": "The action of the Frobenius automorphism $\\phi$ on $X$ multiplies each $x_i$ by $q$ modulo $q^n-1$.",
+   "plain": "x 非零时 elog(x^p)=p*elog(x)（ZMod (q^n-1) 中乘法），p 即文中 q 素数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_15": {
+   "id": "A2706.claim_15",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 6: cyclotomic representative",
+   "original": "Frobenius leaves each exponent in the same cyclotomic coset.",
+   "plain": "rho 按论文定义（x 乘 p^i 模 p^n-1 的最小值，0<=i<n）：rho(p*x)=rho(x)，p 为素数大于1、n>=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_16": {
+   "id": "A2706.claim_16",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 5: conjugation step (aux2)",
+   "original": "Since $\\dS_2^{g^{-1}ag}=\\dS_1^{ag}=\\dS_1^g=\\dS_2$, we conclude $g^{-1}ag \\in Aut(\\dS_2)$.",
+   "plain": "纯群作用计算：设 S2 是 S1 在 g 下的像、a 保持 S1，则复合 g^{-1} 先行、再 a、再 g 的元素保持 S2（按线性等价复合顺序写）。不预设 Aut 相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_17": {
+   "id": "A2706.claim_17",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 7: difference representations",
+   "original": "$a$ can be obtained as a difference of two group elements in exactly $2^n-1$ ways: $(a+i)-i$ for $i=0,1,\\ldots,2^n-2$.",
+   "plain": "有序对计数：ZMod (2^n-1) 中差等于 a 的有序对恰有 2^n-1 个（与 a 无关），n>=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_18": {
+   "id": "A2706.claim_18",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 7: total differences identity",
+   "original": "The total number of differences is $s(2^k-1)(2^k-2) = 2^n-2$ where $s=(2^{n-1}-1)/((2^k-1)(2^{k-1}-1))$.",
+   "plain": "有理数恒等式：k>=2、n>=1 时按 s 的公式代入的乘积等于 2^n-2（分母非零由 k>=2 保证）。原文在整数中陈述，此处在 Q 中写以避开整除性中间结论；恒等式本身与原文等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_19": {
+   "id": "A2706.claim_19",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Section 3 counts: Gaussian binomial values",
+   "original": "(rows $\\G{13}{2}=11180715$, columns $\\G{13}{3}=3269560515$, $|\\dS_2[2,3,13]|=\\G{13}{2}/\\G{3}{2}=1597245$)",
+   "plain": "Gaussian 二项式按商积公式定义（q=2）：数值在证明中展开计算。第三式即块数公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_20": {
+   "id": "A2706.claim_20",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Section 3 counts: Kramer-Mesner matrix size",
+   "original": "$\\G{13}{2}/106483=105$ rows, $\\G{13}{3}/106483=30705$ columns; exact cover consisting of $15$ columns.",
+   "plain": "轨道数算术：两个矩阵维数与精确覆盖列数 15，107 等数据照印刷版（行数 11180715/106483 等）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_21": {
+   "id": "A2706.claim_21",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 7: 2-subspace from a pair",
+   "original": "To each pair $\\{a+i,i\\}$ there corresponds a 2-subspace $\\{0,\\alpha^i,\\alpha^{a+i},\\alpha^i+\\alpha^{a+i}\\}$.",
+   "plain": "F2 上由两向量生成的子空间维数为2（a 非零时两向量线性无关；标量只有0、1，和等于其中之一将导致指数相等即 a=0）。alpha 为 F_{2^n} 本原元，i、a 为 ZMod (2^n-1) 指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_22": {
+   "id": "A2706.claim_22",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 6: inv_N under Singer generator",
+   "original": "The action of the generator of $C_\\alpha$ increases each exponent by one, thereby preserving the differences between them.",
+   "plain": "Singer 生成元（乘 alpha）作用下 inv_N 不变：作差不变故 rho 不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2706.claim_23": {
+   "id": "A2706.claim_23",
+   "form": "A2706",
+   "paper": "1304.1462",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 6: inv_N under Frobenius",
+   "original": "The action of the Frobenius automorphism multiplies each exponent by $q$, thereby leaving it in the same cyclotomic coset.",
+   "plain": "Frobenius 第 i 次幂作用下 inv_N 不变：作差乘 p^i 后 rho 不变（claim_15 迭代）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2706,
+    "at": "2026-12-13T00:24:22Z",
+    "module": "Audit.A2706",
+    "name": "prove_claim_23",
     "agent": {
      "model": "unknown",
      "harness": "deepseek-harness",

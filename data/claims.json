@@ -4537,13 +4537,6 @@
    }
   ]
  },
- "1304.1462": {
-  "user": "ff66ccff",
-  "status": "claimed",
-  "at": "2026-12-12T23:24:05Z",
-  "issue": 2702,
-  "version": "v2"
- },
  "1301.0369": {
   "status": "done",
   "auditors": [
