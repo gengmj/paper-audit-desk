@@ -22823,7 +22823,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -22843,7 +22843,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -22863,9 +22863,139 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2584s3": {
+   "id": "A2584s3",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "issue": 2584,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2584.claim_3"
+  },
+  "A2583s2": {
+   "id": "A2583s2",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "issue": 2583,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2583.claim_2"
+  },
+  "A2583s3": {
+   "id": "A2583s3",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "issue": 2583,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2583.claim_3"
+  },
+  "A2583s4": {
+   "id": "A2583s4",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "issue": 2583,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2583.claim_4"
+  },
+  "A2583s5": {
+   "id": "A2583s5",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "issue": 2583,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2583.claim_5"
+  },
+  "A2583s6": {
+   "id": "A2583s6",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "issue": 2583,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2583.claim_6"
+  },
+  "A2583s7": {
+   "id": "A2583s7",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "issue": 2583,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2583.claim_7"
+  },
+  "A2583s9": {
+   "id": "A2583s9",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "issue": 2583,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2583.claim_9"
+  },
+  "A2582s1": {
+   "id": "A2582s1",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2582,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2582.claim_1"
+  },
+  "A2582s4": {
+   "id": "A2582s4",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2582,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2582.claim_4"
+  },
+  "A2582s8": {
+   "id": "A2582s8",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2582,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2582.claim_8"
+  },
+  "A2582s13": {
+   "id": "A2582s13",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2582,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2582.claim_13"
+  },
+  "A2582s15": {
+   "id": "A2582s15",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2582,
+   "at": "2026-12-13T02:09:25Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2582.claim_15"
   }
  },
  "claims": {
@@ -72324,7 +72454,14 @@
      "at": "2026-12-12T15:06:03Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2582s1.claim_1",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s1"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -72354,7 +72491,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:06:03Z"
+   "frozen_at": "2026-12-12T15:06:03Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2582.claim_2": {
    "id": "A2582.claim_2",
@@ -72481,7 +72621,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:06:03Z"
+   "frozen_at": "2026-12-12T15:06:03Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2582.claim_5": {
    "id": "A2582.claim_5",
@@ -72630,7 +72773,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:06:03Z"
+   "frozen_at": "2026-12-12T15:06:03Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2582.claim_9": {
    "id": "A2582.claim_9",
@@ -72812,7 +72958,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:06:03Z"
+   "frozen_at": "2026-12-12T15:06:03Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2582.claim_14": {
    "id": "A2582.claim_14",
@@ -72893,7 +73042,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:06:03Z"
+   "frozen_at": "2026-12-12T15:06:03Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2582.claim_16": {
    "id": "A2582.claim_16",
@@ -73220,7 +73372,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:09:16Z"
+   "frozen_at": "2026-12-12T15:09:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2583.claim_3": {
    "id": "A2583.claim_3",
@@ -73241,7 +73396,14 @@
      "at": "2026-12-12T15:09:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2583s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73271,7 +73433,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:09:16Z"
+   "frozen_at": "2026-12-12T15:09:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2583.claim_4": {
    "id": "A2583.claim_4",
@@ -73292,7 +73457,14 @@
      "at": "2026-12-12T15:09:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2583s4.claim_1",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s4"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73322,7 +73494,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:09:16Z"
+   "frozen_at": "2026-12-12T15:09:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2583.claim_5": {
    "id": "A2583.claim_5",
@@ -73373,7 +73548,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:09:16Z"
+   "frozen_at": "2026-12-12T15:09:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2583.claim_6": {
    "id": "A2583.claim_6",
@@ -73394,7 +73572,14 @@
      "at": "2026-12-12T15:09:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2583s6.claim_1",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s6"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73424,7 +73609,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:09:16Z"
+   "frozen_at": "2026-12-12T15:09:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2583.claim_7": {
    "id": "A2583.claim_7",
@@ -73445,7 +73633,14 @@
      "at": "2026-12-12T15:09:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2583s7.claim_1",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s7"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73475,7 +73670,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:09:16Z"
+   "frozen_at": "2026-12-12T15:09:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2583.claim_8": {
    "id": "A2583.claim_8",
@@ -73534,7 +73732,14 @@
      "at": "2026-12-12T15:09:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2583s9.claim_1",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s9"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73564,7 +73769,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:09:16Z"
+   "frozen_at": "2026-12-12T15:09:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2584.claim_1": {
    "id": "A2584.claim_1",
@@ -73736,7 +73944,14 @@
      "at": "2026-12-12T15:13:59Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2584s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73766,7 +73981,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:13:59Z"
+   "frozen_at": "2026-12-12T15:13:59Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2584.claim_4": {
    "id": "A2584.claim_4",
@@ -74197,6 +74415,13 @@
    "frozen_at": "2026-12-12T15:35:29Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2586s3.lean:57:6: unsolved goals",
+     "error: build failed"
+    ]
    }
   },
   "A2586.claim_4": {
@@ -74440,6 +74665,14 @@
    "frozen_at": "2026-12-12T15:35:29Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2586s7.lean:30:8: Type mismatch: After simplification, term",
+     "error: Sub/S2586s7.lean:131:47: Application type mismatch: The argument",
+     "error: build failed"
+    ]
    }
   },
   "A2586.claim_8": {
@@ -74876,6 +75109,14 @@
    "frozen_at": "2026-12-12T15:35:29Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2586s14.lean:98:10: mod_cast has type",
+     "error: Sub/S2586s14.lean:107:10: mod_cast has type",
+     "error: build failed"
+    ]
    }
   },
   "A2586.claim_15": {
@@ -76386,7 +76627,14 @@
      "at": "2026-12-12T16:13:31Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2596s1.claim_1",
+     "user": "desk-ai",
+     "issue": 2596,
+     "module": "Sub.S2596s1"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -76421,10 +76669,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 3,
+    "errors": []
    }
   },
   "A2596.claim_2": {
@@ -76603,9 +76849,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "禁止使用 sorry"
     ]
    }
   },
@@ -76663,9 +76909,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2596s5.lean:15:6: failed to synthesize",
+     "error: Sub/S2596s5.lean:19:6: failed to synthesize",
+     "error: Sub/S2596s5.lean:27:6: Tactic `decide` proved that the proposition"
     ]
    }
   },
@@ -77111,9 +77359,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2596s12.lean:70:4: unsolved goals",
+     "error: Sub/S2596s12.lean:110:8: mod_cast has type",
+     "error: Sub/S2596s12.lean:116:8: mod_cast has type"
     ]
    }
   },
@@ -80730,7 +80980,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2596.claim_1",
+     "user": "desk-ai",
+     "issue": 2596,
+     "module": "Sub.S2596s1"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -83582,7 +83839,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -84064,7 +84321,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -84198,7 +84455,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -97098,6 +97355,237 @@
    "reports": [],
    "result": null,
    "open": "证明卡在分数色数与存在性两处：Mathlib 没有分数色数 chi_f 的定义，也没有不等式 chi(G 强乘 K_q) 大于等于 q 乘 chi_f(G) 与 Erdős [Erd] 的存在性定理 (任意大围长且 chi_f 大于 3.1 的图)；本条另依赖 claim_3 (本包 open) 的指数图色数下界。本包已证 claim_9 与 claim_10 的限制、求值步，但无法据此完成存在性拼装。反例方向：仅核对最终陈述两否定项的来源链 (Claim 3 与 q 乘 chi_f 大于 ceil(3.1q)) 的算术在小 q 成立，未见可证伪证据。"
+  },
+  "A2584s3.claim_1": {
+   "id": "A2584s3.claim_1",
+   "form": "A2584s3",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "label": "Proposition 3.3",
+   "original": "Let $T:[0,1]^2 \\rightarrow [0,1]$ be a general pseudo-homogeneous t-norm for a binary function $F:[0,1]^2 \\rightarrow[0,1]$. Then the following statements are equivalent: (i) $T=T_M$. (ii) $F(x,y)=xy$ for all $x,y\\in[0,1]$. (iii) $F$ is commutative. (iv) $F(x,1)=x$ for all $x\\in[0,1]$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2584.claim_3",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2583s2.claim_1": {
+   "id": "A2583s2.claim_1",
+   "form": "A2583s2",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "label": "Corollary 1.3",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2583s3.claim_1": {
+   "id": "A2583s3.claim_1",
+   "form": "A2583s3",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "label": "Lemma 2.1",
+   "original": "Let $r$ be a prime, and let $m,n$ be positive integer. Then $$\\Phi_{mr^n}(X)=\\Phi_{mr}(X^{r^{n-1}}).$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2583.claim_3",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2583s4.claim_1": {
+   "id": "A2583s4.claim_1",
+   "form": "A2583s4",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "label": "Lemma 2.2 (first part)",
+   "original": "Let $n$ be a positive integer. Then $$X^n-1=\\prod_{d\\mid n}\\Phi_{d}(X).$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2583.claim_4",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s4"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2583s5.claim_1": {
+   "id": "A2583s5.claim_1",
+   "form": "A2583s5",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "label": "Lemma 2.3(a)",
+   "original": "Let $p$ be a prime and $a\\ge 2$ be an integer. Denote by $v_p(n)$ the $p$-adic valuation of the positive integer $n$. The following are true for any positive integer $k$. (a) If $p$ is odd and $p\\mid (a-1)$, then $$v_p(a^k-1)=v_p(a-1)+v_p(k).$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2583s6.claim_1": {
+   "id": "A2583s6.claim_1",
+   "form": "A2583s6",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "label": "Lemma 2.3(b)",
+   "original": "Let $p$ be a prime and $a\\ge 2$ be an integer. Denote by $v_p(n)$ the $p$-adic valuation of the positive integer $n$. The following are true for any positive integer $k$. (b) If $p=2$ and $a$ is odd, then $v_2(a^k-1)=\\begin{cases} v_2(a-1),&\\text{if}\\ k\\ \\text{is\\ odd},\\\\ v_2(a^2-1)+v_2(k)-1,&\\text{if}\\ k\\ \\text{is\\ even}. \\end{cases}$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2583.claim_6",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s6"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2583s7.claim_1": {
+   "id": "A2583s7.claim_1",
+   "form": "A2583s7",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "label": "Lemma 2.4",
+   "original": "Let $m_1,m_2\\ge 2$ be integers with $\\gcd(m_1,m_2)=1$. Then for any positive $a$ with $\\gcd(m_1,a)=1$ and $\\gcd(m_2,a)=1$, we have $$\\text{ord}_{m_1m_2}(a)=\\lcm(\\text{ord}_{m_1}(a),\\text{ord}_{m_2}(a)).$$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2583.claim_7",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s7"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2583s9.claim_1": {
+   "id": "A2583s9.claim_1",
+   "form": "A2583s9",
+   "paper": "2507.06655",
+   "user": "desk-ai",
+   "label": "Lemma 2.7",
+   "original": "\\cite[Lemma 2]{[BMOV15]} Let $m$ and $n$ be positive integers, and let $a\\in\\mathbb{F}_q^*$ be of order $M$ in the group $\\mathbb{F}_q^*$. Then $X^m-a$ divides $X^n-1$ if and only if $mM$ divides $n$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2583.claim_9",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s9"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2582s1.claim_1": {
+   "id": "A2582s1.claim_1",
+   "form": "A2582s1",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Eq. (RabRba)",
+   "original": "$R_{\\mathbf{b},\\mathbf{a}}(-\\tau)=R_{\\mathbf{a},\\mathbf{b}}^{*}(\\tau)$, where $(\\cdot)^{*}$ denotes the conjugate of complex.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2582.claim_1",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s1"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2582s4.claim_1": {
+   "id": "A2582s4.claim_1",
+   "form": "A2582s4",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example (§2 EBF)",
+   "original": "Let $m=2$ and $q=3$. The associated sequences for extended Boolean functions of $x_1,x_2,x_1x_2+1$ are $\\mathbf{x}_1 :=(0,1,2,0,1,2,0,1,2)$, $\\mathbf{x}_2 :=(0,0,0,1,1,1,2,2,2)$, $\\mathbf{x}_1\\mathbf{x}_2+\\mathbf{1} :=(1,1,1,1,2,0,1,0,2)$, respectively.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2582s8.claim_1": {
+   "id": "A2582s8.claim_1",
+   "form": "A2582s8",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example after Theorem th-css (CSS)",
+   "original": "Let $q=5$, $m=2$, $\\alpha=1$, $\\pi(1)=2$, $\\pi(2)=1$, $c_0=0$, $(c_{1,1},c_{1,2})=(1,3)$, $(c_{2,1},c_{2,2})=(2,4)$, $(c_{3,1},c_{3,2})=(1,1)$, $(c_{4,1},c_{4,2})=(0,3)$. Then we can get a CSS with size $5$ and of length $25$ based on Theorem \\ref{th-css}, i.e., $\\mathbf{f}_1=(0,4,3,3,0,1,1,1,2,0,3,4,0,2,1,4,1,3,1,1,2,0,3,2,3)$, $\\mathbf{f}_2=(0,4,3,3,0,2,2,2,3,1,0,1,2,4,3,2,4,1,4,4,1,4,2,1,2)$, $\\mathbf{f}_3=(0,4,3,3,0,3,3,3,4,2,2,3,4,1,0,0,2,4,2,2,0,3,1,0,1)$, $\\mathbf{f}_4=(0,4,3,3,0,4,4,4,0,3,4,0,1,3,2,3,0,2,0,0,4,2,0,4,0)$, $\\mathbf{f}_5=(0,4,3,3,0,0,0,0,1,4,1,2,3,0,4,1,3,0,3,3,3,1,4,3,4)$. It is easy to verify that sequence set $\\mathbf{F}=\\{\\mathbf{f}_n\\}_{n=1}^{5}$ is a $(5,25)$-CSS.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2582s13.claim_1": {
+   "id": "A2582s13.claim_1",
+   "form": "A2582s13",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example ex-zccs (Table 1)",
+   "original": "Taking $q=3$, $m=3$, $v=1$, $\\pi(1)=1,~\\pi(2)=2$, $\\alpha=2$, $\\beta=1$, $c_0=0$, $(c_{1,1},c_{1,2},c_{1,3})=(1,2,1)$, $(c_{2,1},c_{2,2},c_{2,3})=(0,1,2)$. Then, in Table \\ref{ta-1}, we obtain a family of sequence set $\\mathcal{S}=\\{\\mathbf{S}^0,\\mathbf{S}^1,\\cdots,\\mathbf{S}^8\\}$ by Theorem \\ref{th-zccs}, it is easy to verify that $\\mathcal{S}$ is a ternary $(9,3,27,9)$-ZCCS. Table caption: $(9,3,27,9)$-ZCCS in Example \\ref{ex-zccs}",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2582s15.claim_1": {
+   "id": "A2582s15.claim_1",
+   "form": "A2582s15",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Theorem th-escss",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }

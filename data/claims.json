@@ -4556,5 +4556,19 @@
   "at": "2026-12-13T02:07:14Z",
   "issue": 2737,
   "version": "v1"
+ },
+ "1910.01281": {
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-13T02:24:14Z",
+  "issue": 2742,
+  "version": "v3"
+ },
+ "1008.0884": {
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-13T02:24:25Z",
+  "issue": 2743,
+  "version": "v1"
  }
 }
