@@ -405,5 +405,44 @@
   "issue": 3088,
   "at": "2026-12-13T08:35:09Z",
   "status": "pending"
+ },
+ {
+  "id": "0807.3917",
+  "title": "Channel polarization: A method for constructing capacity-achieving codes for symmetric binary-input memoryless channels",
+  "year": 2008,
+  "field": "cs.IT",
+  "topic": "code",
+  "abstract": "A method is proposed, called channel polarization, to construct code sequences that achieve the symmetric capacity $I(W)$ of any given binary-input discrete memoryless channel (B-DMC) $W$. The symmetric capacity is the highest rate achievable subject to using the input letters of the channel with equal probability. Channel polarization refers to the fact that it is possible to synthesize, out of $N$ independent copies of a given B-DMC $W$, a second set of $N$ binary-input channels $\\{W_N^{(i)}:1\\le i\\le N\\}$ such that, as $N$ becomes large, the fraction of indices $i$ for which $I(W_N^{(i)})$ is near 1 approaches $I(W)$ and the fraction for which $I(W_N^{(i)})$ is near 0 approaches $1-I(W)$. The polarized channels $\\{W_N^{(i)}\\}$ are well-conditioned for channel coding: one need only send data at rate 1 through those with capacity near 1 and at rate 0 through the remaining. Codes constructed on the basis of this idea are called polar codes. The paper proves that, given any B-DMC $W$ with $I(W)&gt;0$ and any target rate $R &lt; I(W)$, there exists a sequence of polar codes $\\{{\\mathscr C}_n;n\\ge 1\\}$ such that ${\\mathscr C}_n$ has block-length $N=2^n$, rate $\\ge R$, and probability of block error under successive cancellation decoding bounded as $P_{e}(N,R) \\le \\bigoh(N^{-\\frac14})$ independently of the code rate. This performance is achievable by encoders and decoders with complexity $O(N\\log N)$ for each.",
+  "note": "建议审计 Proposition 5 的式 (26)–(28)，在论文的单步极化变换下，二元输入信道满足 Z(W⁺)=Z(W)²、Z(W⁻)≤2Z(W)−Z(W)² 及 Z(W⁻)≥Z(W)≥Z(W⁺)，这些极化码的核心递推关系可由转移概率、平方根与求和直接表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 3087,
+  "at": "2026-12-13T08:36:45Z",
+  "status": "pending"
+ },
+ {
+  "id": "1111.0837",
+  "title": "Exponential Lower Bounds for Polytopes in Combinatorial Optimization",
+  "year": 2011,
+  "field": "math.CO",
+  "topic": "graph",
+  "abstract": "We solve a 20-year old problem posed by Yannakakis and prove that there exists no polynomial-size linear program (LP) whose associated polytope projects to the traveling salesman polytope, even if the LP is not required to be symmetric. Moreover, we prove that this holds also for the cut polytope and the stable set polytope. These results were discovered through a new connection that we make between one-way quantum communication protocols and semidefinite programming reformulations of LPs.",
+  "note": "建议审计 Theorem 12，完全图的旅行商巡回关联向量的凸包 TSP(n) 的扩展复杂度为 2^{Ω(√n)}，可写成存在 c>0 和 N 使对所有 n≥N，任何投影恰为该凸包的线性扩展表述至少含 2^(c√n) 条不等式，等式不计数，直接刻画精确 LP 表述的规模下界。",
+  "user": "KEYLUNdhdh",
+  "issue": 3086,
+  "at": "2026-12-13T08:38:03Z",
+  "status": "pending"
+ },
+ {
+  "id": "1306.1154",
+  "title": "Sparse Representation of a Polytope and Recovery of Sparse Signals and Low-rank Matrices",
+  "year": 2013,
+  "field": "cs.IT",
+  "topic": "code",
+  "abstract": "This paper considers compressed sensing and affine rank minimization in both noiseless and noisy cases and establishes sharp restricted isometry conditions for sparse signal and low-rank matrix recovery. The analysis relies on a key technical tool which represents points in a polytope by convex combinations of sparse vectors. The technique is elementary while leads to sharp results. It is shown that for any given constant $t\\ge {4/3}$, in compressed sensing $δ_{tk}^A &lt; \\sqrt{(t-1)/t}$ guarantees the exact recovery of all $k$ sparse signals in the noiseless case through the constrained $\\ell_1$ minimization, and similarly in affine rank minimization $δ_{tr}^\\mathcal{M}&lt; \\sqrt{(t-1)/t}$ ensures the exact reconstruction of all matrices with rank at most $r$ in the noiseless case via the constrained nuclear norm minimization. Moreover, for any $ε&gt;0$, $δ_{tk}^A&lt;\\sqrt{\\frac{t-1}{t}}+ε$ is not sufficient to guarantee the exact recovery of all $k$-sparse signals for large $k$. Similar result also holds for matrix recovery. In addition, the conditions $δ_{tk}^A &lt; \\sqrt{(t-1)/t}$ and $δ_{tr}^\\mathcal{M}&lt; \\sqrt{(t-1)/t}$ are also shown to be sufficient respectively for stable recovery of approximately sparse signals and low-rank matrices in the noisy case.",
+  "note": "建议审计 Lemma 1.1，对 α>0 和正整数 s，实向量 v 满足 ‖v‖∞≤α 且 ‖v‖₁≤sα 当且仅当 v 属于所有满足 supp(u)⊆supp(v)、支撑大小≤s、‖u‖₁=‖v‖₁、‖u‖∞≤α 的 u 的凸包，这是稀疏恢复的关键引理，可用有限求和、支撑集和 convexHull 表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 3089,
+  "at": "2026-12-13T08:38:17Z",
+  "status": "pending"
  }
 ]

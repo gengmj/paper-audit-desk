@@ -4164,13 +4164,6 @@
   "issue": 2813,
   "version": "v1"
  },
- "1401.4159": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T04:40:56Z",
-  "issue": 2820,
-  "version": "v2"
- },
  "1606.09575": {
   "user": "ff66ccff",
   "status": "claimed",
@@ -4331,13 +4324,6 @@
    }
   ]
  },
- "1307.6490": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:19:51Z",
-  "issue": 2855,
-  "version": "v1"
- },
  "1012.2381": {
   "user": "lizaixi01",
   "status": "claimed",
@@ -4442,13 +4428,6 @@
   "at": "2026-12-13T06:33:02Z",
   "issue": 2972,
   "version": "v1"
- },
- "1307.3965": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T06:33:53Z",
-  "issue": 2973,
-  "version": "v2"
  },
  "1805.04759": {
   "user": "ZXHYCZX",
@@ -4670,5 +4649,24 @@
   "at": "2026-12-13T08:32:09Z",
   "issue": 3083,
   "version": "v1"
+ },
+ "1506.06830": {
+  "status": "done",
+  "auditors": [
+   "ZXHYCZX",
+   "ff66ccff"
+  ],
+  "user": "ZXHYCZX",
+  "at": "2026-12-10T03:11:41Z",
+  "leads": [
+   {
+    "label": "Example example-planar-even (p=3,m=6) as printed",
+    "severity": "轻微"
+   },
+   {
+    "label": "Theorems Th-Main1 and Th-Main2 as printed for all positive m (boundary m=1; m=2,eps=-1)",
+    "severity": "轻微"
+   }
+  ]
  }
 }
