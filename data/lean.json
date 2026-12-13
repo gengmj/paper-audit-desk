@@ -25764,6 +25764,43 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2806": {
+   "id": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "issue": 2806,
+   "at": "2026-12-13T04:33:12Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Proposition 1.3",
+     "why": "命题断言对任意数值函数组存在 quasi-projective scheme 上的 flat surjective flag 概形族，证明引用 multigraded Hilbert scheme 后取 incidence 子概形。Mathlib 没有 multigraded Hilbert scheme 的构造，也没有以 Hilbert 函数刻画的 flat surjective 概形族与闭点对应可写出的语言，无法在不发明新基础设施的前提下忠实写出一般形式。"
+    },
+    {
+     "label": "Proposition 1.4",
+     "why": "命题关于 flat family 中 fully admissible 点的 global cone 只取可数值，证明用光滑性开性、Ehresmann 定理与 valuation 像在去掉可数个真闭子集后恒定的结论。Mathlib 没有 flat 概形族的光滑纤维开性定理，也没有 valuation 像恒定性，所需的 family 与 admissible fibre 均无对应定义；其结论在 Theorem 1.1 的参数化假设中作为输入。"
+    },
+    {
+     "label": "Theorem B (sufficiency)",
+     "why": "充分性由 toric 曲面构造：由边法向量造完备光滑 fan 与不变除子使多面体等于目标多边形，再用 toric Okounkov body 刻画断言两者相等。Mathlib 没有 toric 曲面的 fan 与除子对应及 Okounkov body 的 toric 刻画，无法忠实写出存在性结论；必要性方向为 claim_2。"
+    },
+    {
+     "label": "Proposition 2.2 (3) surface realization",
+     "why": "结尾的存在性用 K3 曲面 Picard 格实现定理与 Cutkosky 关于系数被四整除时两锥重合的结论。Mathlib 没有 K3 曲面、Picard 格实现定理与 nef 与 pseudo-effective 锥重合的结论；代数根构造已由 claim_7 覆盖，曲面实现本身不作 claim。"
+    },
+    {
+     "label": "Proposition 3.5",
+     "why": "命题先断言吹起构造的三fold 是 Mori dream space 且抗典范类 effective，再断言一般 ample 的 Okounkov body 非多面体；证明用 BCHM 的 big 与 dlt 判据、抗典范类的 nef 与 big 性计算及 nef 边界的二次锥结构。Mathlib 没有 Mori dream space、BCHM 判据与该吹起序列的相交理论，无法忠实写一般形式。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -112089,6 +112126,441 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A2806.claim_1": {
+   "id": "A2806.claim_1",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Theorem A",
+   "original": "The collection of all Okounkov bodies is countable. That is, for any natural number $n\\geq 1$, there exists a countable set of bounded convex bodies $(\\Delta_i)_{i\\in\\N}\\subset \\R^n$ such that for any complex smooth projective variety $X$ of dimension $n$, any big line bundle $\\mathcal{L}$ on $X$ and any admissible flag $Y_{\\bullet}$ on $X$, the body $\\Delta_{Y_{\\bullet}}(X;\\mathcal{L}) = \\Delta_i$ for some $i\\in\\N$.",
+   "plain": "参数化拼装读法：Mathlib 无 Okounkov body、global cone 与 admissible flag 的定义，body 取为抽象指标集上的集值函数，cone 为按 Picard 数与自然数指标参数化的族，cls 为有理数值类。输入正是论文由 LM08 切片等式与 Theorem 1.1 推出 Theorem A 的链条（body 是相应 global cone 在有理类处的切片，cone 只需可数多个），结论由可数指标的像拼装得到，凸性与有界性一并保留。已 prove（拼装步）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_2": {
+   "id": "A2806.claim_2",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Theorem B (necessity)",
+   "original": "The Okounkov body of an $\\R$-divisor on a smooth projective surface with respect to some flag is a finite polygon. Up to translation, a real polygon $\\Delta\\subseteq\\R^{2}_+$ is the Okounkov body of an $\\R$-divisor $D$ on a smooth projective surface $S$ with respect to a complete flag $(C,x)$ if and only if $\\Delta = \\{ (t,y)\\in \\mathbb{R}^2\\ | \\ \\nu\\leq t\\leq \\mu, \\alpha(t)\\leq y\\leq \\beta(t)\\}$ for certain real numbers $0\\leq \\nu \\leq \\mu$ and certain continuous piecewise linear functions $\\alpha , \\beta :[\\nu, \\mu ] \\rightarrow \\R_{+}$ with rational slopes such that $\\beta$ is concave and $\\alpha$ is increasing and convex.",
+   "plain": "只写必要性方向（充分性的 toric 构造见 skipped）。参数化读法：区域等式、连续性、α 单调凸、β 凹、α≤β、α≥0 与有限分段线性有理斜率（ℕ 索引断点表示）作输入，这些正是论文由 LM08 Theorem 6.4 与 Proposition 2.1 得到的断言，结论即 Theorem B 的区域形式。已 prove（拼装步）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_3": {
+   "id": "A2806.claim_3",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Theorem 1.1",
+   "original": "There exists a countable set of closed convex cones $\\Delta_i \\subseteq \\R^n\\times \\R^\\rho$ with $i\\in\\N$ with the property that for any smooth, irreducible, projective variety $X$ of dimension $n$ and Picard number $\\rho$ and any admissible flag $Y_{\\bullet}$ on $X$, there is an integral linear isomorphism $\\psi_X: \\R^\\rho \\rightarrow N^1(X)_{\\R}$, depending only on $X$, such that $(\\mathrm{id}_{\\R^n}\\times\\psi^{-1}_X)(\\Delta_{Y_{\\bullet}}(X))$ is equal to $\\Delta_i$ for some $i\\in\\N$.",
+   "plain": "参数化拼装：X 与 flag 抽象为指标，pic 为 Picard 数，coneOf 为转移后的 global cone，fam 为 Proposition 1.4 给出的可数锥族，覆盖假设即 Proposition 1.3 的结论（skipped）。整性同构由论文的嵌入构造给出并吸收进 coneOf。结论由 Σ 型可数指标的像拼装，所有锥的闭性、凸性与锥性保留。已 prove（拼装步）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_4": {
+   "id": "A2806.claim_4",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proposition 2.1 (decreasing)",
+   "original": "The function $s\\mapsto N'_s$ is decreasing on the interval $[0, \\mu-\\nu]$, i.e. for each $0\\leq s'< s\\leq \\mu-\\nu$ the divisor $N'_{s'}-N'_s$ is effective.",
+   "plain": "系数化读法：N'_s 的系数向量在不可约分支加上 flag 曲线（末分量）上，effective 读作系数非负，M 为相交矩阵，nef 为抽象谓词。假设即论文证明用到的 minimality、正部 nef 与分解唯一性：先证末分量恒零（若某处为正则由唯一性在右端点得到正系数，与 ν 的定义矛盾），再以 w=N'_{s'}+(s-s')C 代入 minimality 得逐系数递减。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_5": {
+   "id": "A2806.claim_5",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proposition 2.1 (piecewise linear)",
+   "original": "If $n$ is the number of irreducible components of $N'_0$, then there is a partition $(p_i)_{0\\leq i\\leq k}$ of the interval $[0, \\mu-\\nu]$, for some $k\\leq n$, and there exist divisors $A_i$ and $B_i$ with $B_i$ rational such that $N'_s=A_i+sB_i$ for all $s\\in [p_i,p_{i+1}]$.",
+   "plain": "系数化读法同 claim_4；支持方程、固定支持下唯一性与非退化相交矩阵给出的可解性为论文证明的输入，结论为分区仿射形式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点在分区构造与端点延拓：论文以 sup 时刻定出断点，在开区间上由支持恒定与唯一性得仿射，再用 Zariski 分解连续性（引 BKS04 Proposition 1.14，Mathlib 无此定理）延拓到闭区间。本包未形式化由有限个 sup 时刻排序成分区（k≤n）的构造，也没有连续性定理可用；线性代数核心已证（claim_10），标量仿射性已证（claim_11）。反例方向：已核对 L=0、n=0 与支持为空的退化情形均由常值仿射满足，无方向矛盾；具体曲面数值反例未构造，论文亦无数值例可依。"
+  },
+  "A2806.claim_6": {
+   "id": "A2806.claim_6",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proposition 2.2 (1)(2)",
+   "original": "(1) all the vertices of the polygon $\\Delta(D)$ contained in the set $\\{[\\nu,\\mu)\\times \\R\\}$ have rational coordinates. (2) $\\mu (D)$ is either rational or satisfies a quadratic equation over $\\Q$.",
+   "plain": "(1) 断点有理为 BKS04 的 rational polyhedral 输入，ν 与 α(ν),β(ν) 有理来自 Q-divisor 正负部有理；归纳得各断点处 α,β 值有理，即 [ν,μ) 内顶点坐标有理。(2) 输入为面积是 μ 的有理系数二次多项式且面积有理（体积为面积的一半且有理），拼装得有理系数二次方程。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_7": {
+   "id": "A2806.claim_7",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Proposition 2.2 (3) root construction",
+   "original": "If an irrational number $a>0$ satisfies a quadratic equation over $\\Q$ and the conjugate $\\overline{a}$ of $a$ over $\\Q$ is strictly larger than $a$, then there exists a smooth, projective surface $S$, an ample $\\Q$-divisor $D$ and an admissible flag on $S$ such that $\\mu(D)=a$.",
+   "plain": "只写代数构造步：a 为正二次无理数、共轭 ā>a 以 a+ā 与 aā 皆有理编码。由公共分母构造整数 u,v,w（w>0）使 u-2va+wa²=0 且 (v-√(v²-uw))/w=a、2v/w-a=ā，即论文 μ 公式在整数 (D²)=u、(D·C)=v、(C²)=w 下的较小根。曲面实现部分见 skipped。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_8": {
+   "id": "A2806.claim_8",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proposition 3.1",
+   "original": "Let $X$ be a smooth projective variety of dimension $n$ equipped with an admissible flag $Y_{\\bullet}$. Suppose that $D$ is a divisor such that $D-sY_{1}$ is ample. Then $\\Delta_{Y_{\\bullet}}(X;D)\\cap \\(\\{s\\}\\times \\mathbb{R}^{n-1}\\)= \\Delta_{Y_{\\bullet}}(Y_1;(D-sY_{1})|_{Y_{1}}).$ In particular, if $\\overline{\\mathrm{Eff}}(X)_{\\mathbb{R}} = \\mathrm{Nef}(X)_{\\mathbb{R}}$ then on setting $\\mu (D;Y_1)=\\sup\\{ \\ t>0 \\ | \\ D-tY_{1}\\mbox{ ample }\\}$ we have that the Okounkov body $\\Delta_{Y_{\\bullet}}(X;D)$ is the closure in $\\R^n$ of $\\{ (s,\\underline{v}) \\ | \\ 0\\leq s< \\mu (D;Y_1), \\underline{v}\\in \\Delta_{Y_{\\bullet}}(Y_1;(D-sY_{1})|_{Y_{1}})\\}$.",
+   "plain": "参数化拼装：以 R×R^m 编码，slice_s 为切片体。输入为论文的 restricted body 等式、齐次性与 Serre vanishing 给出的切片等式，一般 s 由切片连续性假设给出；Eff=Nef 情形的 μ 定义给出范围与逼近假设。闭包等式由 closure_minimal 与度量闭包 characterization 拼装。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_9": {
+   "id": "A2806.claim_9",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Corollary 3.2",
+   "original": "Let $X$ be a smooth three-fold and $Y_{\\bullet}=(X,S,C, x)$ an admissible flag on $X$. Suppose that $\\overline{\\mathrm{Eff}}(X)_{\\mathbb{R}} = \\mathrm{Nef}(X)_{\\mathbb{R}}$ and $\\overline{\\mathrm{Eff}}(S)_{\\mathbb{R}} = \\mathrm{Nef}(S)_{\\mathbb{R}}$. The Okounkov body of any ample divisor $D$ with respect to the admissible flag $Y_{\\bullet}$ can be described as $\\Delta_{Y_{\\bullet}}(X;D) = \\{(r,t,y)\\in\\R^3 \\ | \\ 0\\leq r \\leq \\mu (D;S), 0\\leq t \\leq f(r), 0\\leq y\\leq g(r,t) \\}$ where $f(r) = \\sup\\{ \\ s>0 \\ | \\ (D-rS)|_S-sC \\text{ is ample }\\}$ and $g(r,t)=(C.(D-rS)|_S)-t(C^2)$.",
+   "plain": "参数化拼装：假设为 Proposition 3.1 切片两次后的描述与 LM08 Theorem 6.4 的曲面描述（论文 Remark 明言由此拼装），f 与 g 的定义被吸收进曲面描述的右端。结论由集合外延得到。已 prove（拼装步）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_10": {
+   "id": "A2806.claim_10",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Proposition 2.1 linear equations",
+   "original": "As the intersection matrix of the curves $C_{i+1},\\ldots ,C_{n}$ is non-degenerate, there are unique divisors $A_i$ and $B_i$ supported on $\\cup_{j=i+1}^n C_j$ such that $A_i\\cdot C_j \\equ D'\\cdot C_j$ and $B_i\\cdot C_j= C\\cdot C_j$ for all $i+1\\leq j\\leq n$. Note that $B_i$ is a rational divisor.",
+   "plain": "相交矩阵取有理可逆矩阵 M，逆给出 A=M⁻¹d、B=M⁻¹c，对一切有理参数 s 有 M(A+sB)=d+sc，有理性在 ℚ 上自动保持。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_11": {
+   "id": "A2806.claim_11",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Proposition 2.1 to alpha and beta",
+   "original": "$\\alpha$ is an increasing function of $t$ by Proposition 2.1, because $N_t= N'_{\\mu-s}$ and $\\alpha (t)= {\\rm ord}_x(N_t|C)$.",
+   "plain": "ord 函数与交数对系数是线性泛函且对 effective 序单调，此处由非负权点积编码：N' 逐系数递减给出 α 关于 t 单调（参数反转 μ-t），N' 在区间仿射给出标量仿射性。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_12": {
+   "id": "A2806.claim_12",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Theorem 1.1 Hilbert tuples",
+   "original": "the multigraded Hilbert functions $P_{Y_i}$ are polynomials with rational coefficients. There are therefore only countably many $(n+1)$-tuples of numerical functions $\\mathbf{P}$ which appear as the multigraded Hilbert function of a smooth $n$-dimensional subvariety of $W$, equipped with an admissible flag.",
+   "plain": "多重分次 Hilbert 函数取为有理系数多项式，Fin(n+1) 元组在可数多项式类型上可数。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_13": {
+   "id": "A2806.claim_13",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Remark on Seshadri constants",
+   "original": "if $\\epsilon (D,x)$ is irrational, then $\\epsilon(D,x)=\\mu(\\pi^*(D))$ with respect to any flag of the form $(E,y)$. Indeed, the Nakai--Moishezon criterion implies that either there is a curve $C\\subseteq \\widetilde{S}$ such that $C\\cdot(\\pi^*(D)-\\epsilon E)=0$ or $((\\pi^*(D)-\\epsilon E)^2)=0$. But since $C\\cdot \\pi^*(D)$ and $C\\cdot E$ are both rational, $C\\cdot(\\pi^*(D)-\\epsilon E)=0$ is impossible if $\\epsilon$ is irrational. Therefore $(\\pi^*(D) -\\epsilon E)^2=0$, hence $\\pi^*(D) -\\epsilon E$ is not big and therefore $\\epsilon=\\mu\\notin\\Q$.",
+   "plain": "曲线以指标编码，两个交数有理且不同时为零；二择与平方 (π*D-εE)²=D2-ε²（交叉项为零、E²=-1）作输入。若交数方程成立且交数对非零则 ε 有理，矛盾，故平方为零，再由 not-big 给出的 μ≤ε 与 ε≤μ 得等式。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_14": {
+   "id": "A2806.claim_14",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Example (Fano) intersection number g",
+   "original": "A simple calculation gives us $g(r,t) = (C.(D|_{Y_1}-rY_2)|_{Y_2})-t(C^2) = 24-18r-6t$.",
+   "plain": "相交形取 (f1,f2,Δ_E) 基的矩阵（对角为零、两两交为一），C=(1,1,1)，(D-rY2)|_{Y2}=(9-9r,3,0) 为论文 ample 表达式在 s=0 处的坐标（对 r 线性）。双线性求值即得。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_15": {
+   "id": "A2806.claim_15",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Example (Fano) ampleness bound",
+   "original": "for positive $s$ the divisor $(9-9r-s)f_1+(3-s)f_2-s\\Delta_E$ is ample if and only if $s < (4-3r-\\sqrt{9r^2-15r+7})$.",
+   "plain": "输入为印刷的 Nef(E×E)={x+y+z≥0, xy+xz+yz≥0} 与 ample 为内部。二次式分解为 3(s-s_-)(s-s_+)（判别式 36(9r²-15r+7)），结合线性条件得到等价。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2806.claim_16": {
+   "id": "A2806.claim_16",
+   "form": "A2806",
+   "paper": "1008.4431",
+   "user": "ff66ccff",
+   "label": "Proof step: Example (Fano) square-root boundary",
+   "original": "the Okounkov body of $D$ on $Y_1$, $\\Delta_{Y_{\\bullet}}(Y_1;D)$, has the following description $\\{ (r,t,y)\\in\\mathbb{R}^3 | 0\\leq r\\leq 1, 0\\leq t\\leq 4-3r-\\sqrt{9r^2-15r+7}, 0\\leq y\\leq 24-18r-6t \\}$. As this body is non-polyhedral, the same can be said about the Okounkov body $\\Delta_{Y_{\\bullet}}(X;D)$.",
+   "plain": "只写解析核心步：边界函数 4-3r-√(9r²-15r+7) 在任何非平凡区间上都不是单仿射函数。由辅助引理（√(9r²-15r+7) 严格中点凸，恒等式 4AB-(4M-A-B)²=27(x-y)²），该函数严格中点凹，而仿射函数在中点取平均值，矛盾。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2806,
+    "at": "2026-12-13T04:33:12Z",
+    "module": "Audit.A2806",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
