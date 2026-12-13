@@ -22087,6 +22087,31 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A2599.claim_16"
+  },
+  "A2717": {
+   "id": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "issue": 2717,
+   "at": "2026-12-13T01:13:42Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 2.4",
+     "why": "Theorem 2.4 中的 support 区域 T_i 只由一句话加 Figure 2 定义（conv(X) 之外由线段 x_i x_{i+1} 与两条邻边直线围成的区域），循环指标约定 x_{k+1}=x_1、x_{k+2}=x_2 只写了正向的两个（i=1 时的 x_0 等负向指标未在文字中定义），且区域是无界楔形区域，用半平面交集编码时边条件与楔形/条带的选择无法从印刷文字唯一恢复；Mathlib 没有 cup/cap 的 support 区域定义，强行写出半平面版本有改变 |T_i 交 P| 语义的风险，故按规则放入 skipped 点名缺失概念（support region of a cup/cap），不写弱化命题。"
+    },
+    {
+     "label": "Observation 3.1",
+     "why": "Observation 3.1 的陈述依赖第3节证明语境中定义的 support 区域 T_i、链序定义（经由 B_i 线段）与左右 cap 定义，Q_{i-1}、Q_i 是该语境中相邻区域内的链；脱离 support 区域机器无法忠实写出其单个陈述的假设（任意两个集合的孤立表述为假），且其证明用了 Lemma 2.1 加三条直线交 B_i 线段的图形论证；Mathlib 没有 support 区域与区域内链序的定义，故放入 skipped 点名缺失概念（support regions 与区域内的链序），不写弱化命题。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -92801,6 +92826,303 @@
    ],
    "reports": [],
    "result": null
+  },
+  "A2717.claim_1": {
+   "id": "A2717.claim_1",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Theorem 1.1",
+   "original": "For all $n \\geq n_0$, where $n_0$ is a large absolute constant, $ES(n) \\leq 2^{n + 6n^{2/3}\\log n}.$",
+   "plain": "ES(n) 按第1节定义读作 sInf{N | ESProp n N}：ESProp n N 表示任意 N 元一般位置（无三点共线）点集都含 n 元凸位置子集；凸位置按 ConvexPos 读作每一点不在其余点凸包内；n>=3 取自第1节 ES(n) 的定义域（另有 n>=n0）；对数按第1节脚注为底2对数 Real.logb 2，n 的 2/3 次幂为实数 rpow；不等式为实数不等式（ES 为整数，故等价于 ES<=该实数的整数部分）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在多处：第3节对 Theorem 2.4（本包 skipped，support 区域）的应用（参数 k+3 与区域计数 N/2^(40k)）、Case 1 的线不交 B_i 与区域分离、Case 2 的左右 cap 传递性与 Observation 3.1（本包 skipped）的粘合，以及指数链（Case 1 的 2^(3n^(2/3)log n+15n^(1/3)log^2 n) 界、式(p1) 的 2^(n+2n^(2/3)log n-15n^(1/3)log^2 n) 界）均未形式化；本包只形式化了其中的二项界、指标算术、并集计数与取整乘积步（claim_6 至 claim_10、claim_12），Dilworth 替代步为整数形式 claim_5。反例方向：对指数链做了数值核验（Python，n=10^2 至 10^15）：40k<n^(2/3)log n 与两个指数下界在小 n 不成立，但在 n=10^15 时全部成立，与存在大常数 n0 的印刷口径一致，未发现可证伪证据。"
+  },
+  "A2717.claim_2": {
+   "id": "A2717.claim_2",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Lemma 2.1",
+   "original": "Let $X$ be a finite point set in the plane in general position such that every four members in $X$ are in convex position. Then $X$ is in convex position.",
+   "plain": "一般位置按 GenPos 读作无三点共线（Collinear 取否）；凸位置按 ConvexPos 读作每一点不在删去该点的其余点集的凸包内；对 |X|<4 的情形原假设为空真、结论在一般位置下亦成立，本条按此全称形式书写。证明用凸包 Caratheodory 定理：任一点如在余下点凸包内，取仿射独立子集至多3点，逐情形与一般位置及四元假设矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_3": {
+   "id": "A2717.claim_3",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Theorem 2.2",
+   "original": "Let $f(k,\\ell)$ be the smallest integer $N$ such that any $N$-element planar point set in the plane in general position contains a $k$-cup or an $\\ell$-cap. Then $$f(k,\\ell) = {k + \\ell - 4\\choose k - 2} + 1.$$",
+   "plain": "fVal 读作 sInf{N | CupCapProp k l N}，即原文最小整数 N 的下确界写法；cup/cap 按原文紧接着的 iff 特征刻画读作：凸位置且每点都有一条过该点、斜率有限的支撑线使余点都在该线之上（cup）或之下（cap），分别写为 IsCup/IsCap 的斜率不等式；k,l>=2 为 cup/cap 点数范围（原文公式以 k-2 为下指标，隐含于 cup/cap 的定义语境）；原文第2、3节均默认点可按横坐标从左到右排序，故 XDistinct（横坐标两两不同）作为印刷版隐含约定显式写出：字面支撑线读法下竖直二点组既非 cup 也非 cap，会与 f(2,2)=2 矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 Erdős-Szekeres 1935 年 cups-caps 定理本身：原文只引用不证明，其对 k+l 的归纳（按斜率排序的二项计数上界）与极值构型下界均未在 Mathlib 中形式化（Mathlib 无 cups-caps 定理或平面支撑线计数引理），本条无法照原文证明附证。反例方向：在 4x4 整格点中枚举全部一般位置且横坐标互异的三元组（228 组）与四元组（162 组），逐组按 IsCup/IsCap 斜率可行性核对：三元组皆为 cup 或 cap、四元组皆含 3-cup 或为 4-cap，与 f(3,3)=3、f(3,4)=4 一致，未见反例（有限网格枚举不能判定全称命题）。"
+  },
+  "A2717.claim_4": {
+   "id": "A2717.claim_4",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Theorem 2.3",
+   "original": "Let $g(k,\\ell)$ denote the minimum integer $N$ such that, for every transitive 2-coloring on the triples of $\\{1,2,\\ldots,N\\}$, there exists a red clique of size $k$ or a blue clique of size $\\ell$. Then $$g(k,\\ell) = f(k,\\ell) = {k + \\ell - 4\\choose k - 2} + 1.$$",
+   "plain": "三元组染色读作 Finset (Fin N) 到 Bool 的函数（Fin N 按 1..N 的序读，红=true、蓝=false）；传递性按原文定义对 i1<i2<i3<i4 的两色蕴含写为 TransColor；红（蓝）团读作子集大小为 k（l）且所有三元组同色；gVal 与 fVal 均用 sInf 写原文最小整数；等式右端二项式同 claim_3 的公式，k,l>=2 同 claim_3 的隐含范围。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在原文的等价性观察本身：原文称此为 Hubard 等的组合重述（只给引用 [7] 与 [9,16]，未在本文给出证明），把三元组按斜率着色得到传递染色的构造与由传递染色回到几何 cup/cap 的转换均不在 Mathlib 中，本包未形式化该转换，故无法照原文证明附证。反例方向：对 (k,l)=(3,3)、N=3 与 (3,4)、N=4 穷举全部传递 2-染色（分别为 2 与 10 种），逐一核对红 3 团或蓝团存在，无反例；较大参数的穷举规模过大未做。"
+  },
+  "A2717.claim_5": {
+   "id": "A2717.claim_5",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: Dilworth alternative in the proof of Theorem 1.1",
+   "original": "By Dilworth's Theorem [dil], $P_i$ contains either a chain of size at least $|P_i|^{1-\\alpha}$ or an antichain of size at least $|P_i|^{\\alpha}$ with respect to $\\prec$.",
+   "plain": "整数形式 Mirsky 后果：有限偏序集 P 与正整数 r，要么有元素数>=r 对任意两元可比的链，要么有反链 A 使 |P|<=|A|*r；原文取 r 约为 |P|^(1-alpha) 时后者给出 |A|>=|P|^alpha，两情形同原文。偏序按 Preorder 加反对称假设分解书写（ChainOf/AntichainOf 为本文自定义的链/反链谓词），DecidableEq/DecidableLE 为有限集上的可判定实例，不是额外数学假设。证明用 Mirsky 分层：以最长链结束点的链长为等级分层，各层为反链，无 r 链时层数<r，由计数得所需反链。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_6": {
+   "id": "A2717.claim_6",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: binomial bound in equation (p2)",
+   "original": "For all $i \\leq \\lceil n^{1/3}\\rceil$ we have $${n + K - 4\\choose iK - 2} \\leq 2^{n + \\lceil n^{2/3}\\rceil -4}.$$ (equation (p2))",
+   "plain": "纯二项式平凡界：任意 n、k 有 C(n,k)<=2^n（k>n 时左端为0亦成立）；原文式 (p2) 中 K=ceil(n^(2/3))、上指标 n+K-4 与下指标 iK-2 均满足该全称形式，右端指数即上指标本身。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_7": {
+   "id": "A2717.claim_7",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: f(iK, n-iK+K) index arithmetic",
+   "original": "$$|Q_i| \\geq {n + K - 4 \\choose iK -2} +1= f(iK, n-iK + K ).$$ (proof of Theorem 1.1)",
+   "plain": "指标算术步：f(a,b)=C(a+b-4,a-2)+1（Theorem 2.2 公式），取 a=iK、b=n-iK+K 时 a+b-4=n+K-4；原文 b 在整数中书写，Lean 自然数中在假设 iK<=n+K（大 n 时成立的范围）下写为 n+K-iK，故上指标恒等为 n+K-4；假设已显式写在命题中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_8": {
+   "id": "A2717.claim_8",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: disjoint union counting in Case 1",
+   "original": "$$|S| = |S_{j_1} ∪ \\cdots ∪ S_{j_{t}}| \\geq \\frac{n^{1/3}}{2}(2n^{2/3}) = n.$$ (Case 1)",
+   "plain": "抽象计数步：s 为两两不交（PairwiseDisjoint id）的有限集族，每块元素数至少 m，则并集元素数至少 s.card*m（card_biUnion 加逐项求和）；原文中 S_jr 分属不同区域 T_jr 故两两不交、每块为大小 ceil(2n^(2/3)) 的 cap，t 为所选区域块数，与 claim_9 的乘积下界合起来即 |S|>=n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_9": {
+   "id": "A2717.claim_9",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: ceiling product in Case 1",
+   "original": "there are $t = \\lceil\\frac{n^{1/3}}{2}\\rceil$ parts; $|S| \\geq \\frac{n^{1/3}}{2}(2n^{2/3}) = n.$ (Case 1)",
+   "plain": "取整乘积步：对任意自然数 n，ceil(n^(1/3)/2)*ceil(2n^(2/3))>=n，其中 ceil 为 Nat.ceil、幂为实数 rpow；由两因子分别>=对应实数、乘积实数部分 (n^(1/3)/2)*(2n^(2/3))=n（rpow 指数相加）并回代自然数得到。原文 ceil(2n^(2/3))-cap 的大小至少 2n^(2/3) 的用法与此一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_10": {
+   "id": "A2717.claim_10",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: ceiling product at the end of Case 2",
+   "original": "Hence for $i = \\lceil n^{1/3} \\rceil$, we can conclude that $Q_{\\lceil n^{1/3} \\rceil}$ contains an $n$-left-cap. (Case 2)",
+   "plain": "取整乘积步：对任意自然数 n，ceil(n^(1/3))*ceil(n^(2/3))>=n；原文终步 i=ceil(n^(1/3))、K=ceil(n^(2/3)) 时 (iK)-left-cap 的点数 iK>=n，取 n 个点即得 n-left-cap（原文在此用同一乘积估计）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_11": {
+   "id": "A2717.claim_11",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: monotonicity of the ES threshold predicate",
+   "original": "In their classic 1935 paper, Erdős and Szekeres proved that, for every integer $n\\geq 3$, there is a minimal integer $ES(n)$, such that any set of $ES(n)$ points in the plane in general position contains $n$ points in convex position.",
+   "plain": "ESProp 单调步：ESProp n N 且 N<=M 则 ESProp n M（大集合中先取 N 元子集再用 ESProp）；这是第1节 ES(n) 最小性定义的直接后果，也是 claim_1 中以 sInf 写 ES(n) 的读法依据：任意大小>=ES(n) 的一般位置集都含 n 元凸位置子集由子集存在性得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2717.claim_12": {
+   "id": "A2717.claim_12",
+   "form": "A2717",
+   "paper": "1604.08657",
+   "user": "ff66ccff",
+   "label": "Proof step: ceil(n^(2/3)) <= n",
+   "original": "Set $k = \\lceil n^{2/3}\\rceil$. (proof of Theorem 1.1)",
+   "plain": "参数范围步：对任意自然数 n 有 ceil(n^(2/3))<=n（n>=1 时由 rpow 指数 <=1 得 n^(2/3)<=n 再取 ceil；n=0 时两端为0）；原文记 K=k=ceil(n^(2/3))，第3节的 n-K、n-iK+K 等量均在整数中书写，此步保证其非负范围，并与 claim_7 的假设 iK<=n+K 在大 n 时相容。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2717,
+    "at": "2026-12-13T01:13:42Z",
+    "module": "Audit.A2717",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
