@@ -22996,6 +22996,22 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A2582.claim_15"
+  },
+  "A2740": {
+   "id": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "issue": 2740,
+   "at": "2026-12-13T02:25:58Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -97586,6 +97602,361 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A2740.claim_1": {
+   "id": "A2740.claim_1",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Lemma 1",
+   "original": "Given the buyers' action profile $\\mathbf{a}', for each buyer $i$ and for any $r_i^\\prime, r_i^\\prime\\prime \\in \\mathcal{P}(r_i)$, if $r_i^\\prime \\subseteq r_i^\\prime\\prime$, then the corresponding $d_i$, denoted by $d_i^\\prime$ and $d_i^\\prime\\prime$, satisfy $d_i^\\prime \\subseteq d_i^\\prime\\prime$.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 本条即 Lemma 1 原句: 只改 i 自己的扩散集为 r' 包含于 r'', 他人 diff 不变, 则相应的 dSet 单调包含。证明见 prove_claim_1: 删去 i 出边的两个剖面相同(均为 update diff0 i 空集), 且可达集在扩散集逐点包含下单调, 故临界性保持。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_2": {
+   "id": "A2740.claim_2",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "The VCG mechanism is individually rational and incentive compatible.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 按纸面 IR/IC 定义形式化: IR 为 i 真实报告估值(允许任一扩散集 r' 包含于 nb i)时效用非负; IC 为同时真实报告估值并全扩散(diff 调为 nb i)时效用不小于任一偏离(报告 x 非负与扩散 r' 同时改, 他人剖面不变并重算可达即 f)。效用为 vcgAlloc 乘真实估值减 vcgPay, vcgPay 照式(1): 参与者付 W(-d_i) 减 (W 减配置指示乘报告), 非参与者付 0(纸面式(1)只对参与者定义, 非参与者支付按机制惯例取 0 并在此点明)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点在拼装而非单一步: 本包已证 claim_9 的 IR、claim_10 固定扩散下真实报告的抽象最大步、claim_11 的 W(-d_i) 无关、claim_1 的 d 单调与参与单调(经 reachSet_mono), 但未拼出全量 IC: 纸面估值步明言省略, 扩散步只断言更扩散只会增 W, 同时偏离时赢家与参与集按 f 重算、平局高效配置的选择对效用在等号价的处理, 均未在纸面证明中展开, 本包亦未完成该拼装(需对 update bid/diff 后的 vcgWinner 重算逐案处理 M 与平局)。反例方向: IR 与估值步已在抽象层证明无反例; 未做有限网络数值穷举(报告为连续实数, 穷举需先离散化, 本包未做)。"
+  },
+  "A2740.claim_3": {
+   "id": "A2740.claim_3",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proposition 1",
+   "original": "The VCG mechanism is not weakly budget balanced.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 形式化为存在反例剖面: 买家数 l 不小于 2 的链上卖家在链头, 仅末位买家估值 1 其余 0, 全部参与且每个中间买家都是末位买家的扩散临界节点, 则 VCG 总收入小于 0。证明取纸面例的最小情形 l=2(卖家-买家0-买家1, 估值 0 与 1, 依次全扩散): 两买家均可达、买家0 删出边后买家1 不可达(decide 核验 reachSet 与 dSet), 赢家为唯一最大者买家1, 由 claim_15 的一般收入公式得总收入等于负的(参与数减 1)即 -1 小于 0。纸面一般 l 的收入由同一公式给出, 命题本身为全称否定只需一个反例, 故取 l=2 不改变结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_4": {
+   "id": "A2740.claim_4",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Lemma 2",
+   "original": "For all $\\mathbf{a}^\\prime \\in A$, all $i\\in N_{-s}$, $p_i^{idm}($\\mathbf{a}^\\prime)$ is independent of $v_i^\\prime$.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。IDM 编码: 纸面 C_m 是 m 的扩散临界序列(全部临界节点加 m 本人, 按 d 严格递减排序), 配置与支付公式中的后继与首位都是序列位置而非买家编号。本包以自然数索引的 seq 编码该序列: IdmSeqGood 要求长度 n 为正、末位为最高报告者 m、seq 取值恰为 dSet m 的元素、互不重复、相邻 dSet 递减; IdmWinnerIdx 的 wp 为满足分配规则(首个使该位报告等于其后继 -d 集最高报告、或 wp 为末位 m)的最小位置, 对应平局取最小下标; C_w 取 seq 的前 wp+1 位前缀; IdmPayRel 以析取关系写支付规则: 赢家付 -d_self 最高报告、seq 前段成员付相邻两项之差、其余付 0。纸面称临界序列存在唯一性不难验证但未给出证明, 本包主 IDM 命题把满足上述定义的 seq/wp/pay 作数据量化, 其存在性本身未形式化(见各 open)。 本条照印刷句形式化: 固定 init、全部扩散集与他人报告, 只把 i 的报告从 bid i 改为任意 x 非负(update), 则两剖面下满足 IDM 数据与支付关系的任一支付函数在 i 处取值相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "本条按印刷全称句写(IdmPayExists 对任意满足 IDM 数据的两剖面)。纸面证明先固定买家状态(倒霉/普通/在途/赢家)再论支付两项不含 i 的报告(本包 claim_12 只证固定集合时 topVal 不变), 但改报告可改变最高报告者 m、临界序列与赢家状态: 纸面注释中有普通买家把报告提到 15 即成为赢家的例子, 其支付由 0 变为正的 -d 最高报告, 与印刷无关性结论方向冲突; Theorem 2 的证明亦单独处理报告改变状态的情形, 恰说明 Lemma 2 的证明默认了状态不变。卡点: 本包 IDM 支付是关系式(IdmPayExists)而非可计算函数, 构造一例同时满足两剖面 IdmData/IdmPayRel 且支付不同的有限反例需先实例化 IdmSeqGood 与首赢家位置并逐项验证, 本包未完成此构造, 故不附 refute、记 open。反例方向: 上述普通买家高报成赢家即候选机制, 但未在 Lean 中建成具体有限例。"
+  },
+  "A2740.claim_5": {
+   "id": "A2740.claim_5",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Lemma 3",
+   "original": "Given the buyers' action profile $\\mathbf{a}^\\prime$, if $i\\notin C_w$ under $r_i^\\prime = r_i$, then $i\\notin C_w$ under any $r_i^\\prime \\neq r_i$.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。IDM 编码: 纸面 C_m 是 m 的扩散临界序列(全部临界节点加 m 本人, 按 d 严格递减排序), 配置与支付公式中的后继与首位都是序列位置而非买家编号。本包以自然数索引的 seq 编码该序列: IdmSeqGood 要求长度 n 为正、末位为最高报告者 m、seq 取值恰为 dSet m 的元素、互不重复、相邻 dSet 递减; IdmWinnerIdx 的 wp 为满足分配规则(首个使该位报告等于其后继 -d 集最高报告、或 wp 为末位 m)的最小位置, 对应平局取最小下标; C_w 取 seq 的前 wp+1 位前缀; IdmPayRel 以析取关系写支付规则: 赢家付 -d_self 最高报告、seq 前段成员付相邻两项之差、其余付 0。纸面称临界序列存在唯一性不难验证但未给出证明, 本包主 IDM 命题把满足上述定义的 seq/wp/pay 作数据量化, 其存在性本身未形式化(见各 open)。 本条照印刷句形式化: 固定报告 bid 与他人扩散, 基础剖面中 i 全扩散(diff0 i 等于 nb i)且其 IDM 序列前段(C_w 前缀, 位置不大于 wp)不含 i; 把 i 扩散集减为任一 r' 包含于 nb i 后, 新剖面 IDM 序列前段也不含 i。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点: 纸面证明断言倒霉买家状态对任何 r'_i 不变、普通买家时 C_m 包含于 -d_i 故 C_w 与 r'_i 无关, 但减少 i 的扩散会改变可达集、最高报告者所处的扩散图、临界序列与赢家位置, C_w 前缀在 reduced 剖面是否保持不含 i 需要对两个剖面的序列前缀作比较, 本包 Lemma 1 只给出单个 d_i 的单调, 不能直接推出前缀成员资格的保持(赢家本身也可能改变)。本包未构造满足 IdmData 的两剖面比较定理, 也未做小网络枚举寻找 i 在 reduced 剖面新进入 C_w 的反例(枚举需先固定网络与序列实例化, 本包未做), 故记 open。"
+  },
+  "A2740.claim_6": {
+   "id": "A2740.claim_6",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "The information diffusion mechanism is individually rational and incentive compatible.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。IDM 编码: 纸面 C_m 是 m 的扩散临界序列(全部临界节点加 m 本人, 按 d 严格递减排序), 配置与支付公式中的后继与首位都是序列位置而非买家编号。本包以自然数索引的 seq 编码该序列: IdmSeqGood 要求长度 n 为正、末位为最高报告者 m、seq 取值恰为 dSet m 的元素、互不重复、相邻 dSet 递减; IdmWinnerIdx 的 wp 为满足分配规则(首个使该位报告等于其后继 -d 集最高报告、或 wp 为末位 m)的最小位置, 对应平局取最小下标; C_w 取 seq 的前 wp+1 位前缀; IdmPayRel 以析取关系写支付规则: 赢家付 -d_self 最高报告、seq 前段成员付相邻两项之差、其余付 0。纸面称临界序列存在唯一性不难验证但未给出证明, 本包主 IDM 命题把满足上述定义的 seq/wp/pay 作数据量化, 其存在性本身未形式化(见各 open)。 按纸面 IR/IC 定义对三剖面量化: 真实报告任一扩散集的剖面效用非负(IR), 真实报告全扩散剖面效用不小于任一偏离剖面(IC)。每剖面的赢家项为(i 等于 seq wp 时取真实估值否则 0)减支付, 支付由该剖面的 IdmPayRel 给出, 偏离时三者均按偏离剖面重算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "IR 部分的在途/赢家非负性有 claim_13 给出, 但全量 IR 还需把 IdmPayRel 按序列分组求和到各买家身份(序列互异性与前缀对应), 本包未拼装。IC 部分纸面为四情形(报告偏离)加三情形(扩散偏离)状态分析, 依赖 Lemma 2 与 Lemma 3(本包均为 open)、且赢家报告偏离情形使用正文未定义的第二高估值符号, 在途买家降扩散时断言新序列后继的 -d 含于旧者亦未证明。本包未完成对三剖面 IdmData/pay 的逐情形拼装, 亦未枚举小例找反例(需实例化序列与赢家选择), 故记 open。反例方向: 在抽象层已核对在途效用公式两项的来源, 未见直接代数反例。"
+  },
+  "A2740.claim_7": {
+   "id": "A2740.claim_7",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Theorem 3",
+   "original": "The information diffusion mechanism is weakly budget-balanced and its revenue is always greater than or equal to the revenue of the VCG in social networks.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。IDM 编码: 纸面 C_m 是 m 的扩散临界序列(全部临界节点加 m 本人, 按 d 严格递减排序), 配置与支付公式中的后继与首位都是序列位置而非买家编号。本包以自然数索引的 seq 编码该序列: IdmSeqGood 要求长度 n 为正、末位为最高报告者 m、seq 取值恰为 dSet m 的元素、互不重复、相邻 dSet 递减; IdmWinnerIdx 的 wp 为满足分配规则(首个使该位报告等于其后继 -d 集最高报告、或 wp 为末位 m)的最小位置, 对应平局取最小下标; C_w 取 seq 的前 wp+1 位前缀; IdmPayRel 以析取关系写支付规则: 赢家付 -d_self 最高报告、seq 前段成员付相邻两项之差、其余付 0。纸面称临界序列存在唯一性不难验证但未给出证明, 本包主 IDM 命题把满足上述定义的 seq/wp/pay 作数据量化, 其存在性本身未形式化(见各 open)。 形式化为: 任一满足 IDM 数据与支付关系的剖面, IDM 总收入(全体买家支付和)非负且不小于 VCG 总收入(同一剖面同一 bid/diff, VCG 支付照式(1)以 vcgWinner 计)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点在两处拼装: (1) IDM 收入: claim_14 只证望远镜恒等式, 需再把 IdmPayRel 对全体买家按序列位置分组(序列外支付为 0、赢家项与在途差项)并用 IdmSeqGood 的互异性重排求和, 本包未做此分组。 (2) VCG 收入比较: 纸面收入比较式对 C_m 求和并重排下标、断言 C_m 外买家 VCG 支付为 0 与各项福利化为含 -d 的最高报告, 未给出证明; 本包 vcgPay 是逐人定义, 该总收入公式未证, 故收益不低于 VCG 的后半未拼出。反例方向: 在途差项为非负(claim_13), 望远镜给出收入为首项最高报告非负的方向无代数反例; 未做有限实例枚举比较两机制收入。"
+  },
+  "A2740.claim_8": {
+   "id": "A2740.claim_8",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: participants minus d_i (proof of Theorem 1)",
+   "original": "since $-d_i$ is not affected by $i$'s action $r_i'$, $W($\\mathbf{a}'_{-d_i})$ does not depend on $r_i'$. (proof of Theorem 1)",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 集合恒等式一步: 参与集减 dSet i 恰等于删去 i 出边后的可达集再删去 {i}。证明: j 不同于 i 且不在 dSet i 当且仅当 j 可达且删 i 出边后仍可达(临界性定义取否定)。此为 Theorem 1 扩散步中 -d_i 独立性的集合层内核。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_9": {
+   "id": "A2740.claim_9",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: VCG individual rationality (proof of Theorem 1, paragraph 1)",
+   "original": "If buyer $i$ reports her valuation truthfully (i.e. $v_i^\\prime = v_i$), we get $u_i(a_i,$\\mathbf{a}', (\\pi^*, p^{vcg})) = W($\\mathbf{a}') - W($\\mathbf{a}'_{-d_i})$. It is evident that $W($\\mathbf{a}') \\geq W($\\mathbf{a}'_{-d_i})$ because the allocation $\\pi^*$ is efficient. Therefore, $i$'s utility is non-negative when $i$ reports her valuation truthfully (no matter who she spreads the information to). That is, the VCG mechanism is individually rational.",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 照此步形式化: i 报告真实估值、扩散任取 r' 包含于 nb i 时, 效用代数化为 topVal(参与集) 减 topVal(参与集减 d_i), 后者集合包含于前者且报告非负, 故 topVal 单调给出非负; i 未参与时支付与配置均为 0(赢家指示若在 i 处取 1 则 i 必在参与集, 矛盾)亦非负。配置指示项因报告等于真实估值而消去, 与具体平局选择无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_10": {
+   "id": "A2740.claim_10",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: VCG truthful reporting maximizes utility (proof of Theorem 1, step 1)",
+   "original": "For each buyer $i$, fixing $r_i^\\prime$, $i$'s utility is maximized by reporting $v_i$ truthfully. ... (1) $i$'s payment does not depend on $i$'s reported valuation $v_i^\\prime$ and (2) $i$'s utility is maximized by reporting $v_i$ truthfully. Since the VCG is known to be incentive compatible in this setting, we will omit the proof here.",
+   "plain": "把纸面省略的传统 VCG 估值步写成抽象实数最大步: 记 M 为他人参与者最高报告(与 i 报告无关), T 为 W(-d_i) 类与 i 报告无关的常数项, a(t) 为报告 t 时 i 的高效配置指示(取 0 或 1, 取 1 时必有 M 不大于 t, 且 M 小于 t 时必取 1)。则效用 max(t,M) 加 a(t)(v-t) 减 T 在 t 等于 v 处不小于任意报告 x 处。此抽象形式同时覆盖平局情形, 不预设具体平局选择。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_11": {
+   "id": "A2740.claim_11",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: W(-d_i) independence (proof of Theorem 1, step 2)",
+   "original": "since $-d_i$ is not affected by $i$'s action $r_i'$, $W($\\mathbf{a}'_{-d_i})$ does not depend on $r_i'$. By Lemma \\ref{membership_di}, diffusing to more neighbors will get more buyers to participate, which will potentially increase $W($\\mathbf{a}')$. (proof of Theorem 1, step 2)",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 由 claim_8 的集合恒等式与删 i 出边的剖面只依赖他人扩散得: 只改 i 扩散集为 r' 或 r'' 时, 两个剖面的 topVal(参与集减 d_i) 相等, 即纸面 W(a'_{-d_i}) 与 r'_i 无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_12": {
+   "id": "A2740.claim_12",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: IDM payment terms exclude own bid (proof of Lemma 2)",
+   "original": "Since $i \\notin {-d_i}$, $v^*_{-d_i}$ does not depend on $v_i'$. Since she is not the winner, we have $v^*_{-d_{i+1}}\\ne v'_i$. Therefore, the payment of an on-path buyer is independent of $v_i'$. (proof of Lemma 2)",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 固定集合层内核: 只要 i 属于 dSet j(此处 j 为 i 本人或其序列后继), 则参与集减 dSet j 不含 i, 该集 topVal 在把 bid 于 i 处改为任意 x 后不变。这正是 Lemma 2 证明中两项最高报告的无关性论证; 状态随报告改变的问题不在本步范围内(见 Lemma 2 的 open)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_13": {
+   "id": "A2740.claim_13",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: IDM on-path utility nonnegative (proof of Theorem 2, IR part)",
+   "original": "If she is an on-path buyer, her utility is $u_i(a_i,$\\mathbf{a}',(\\pi^{idm},p^{idm})) = v^*_{-d_{i+1}} - v^*_{-d_i}$. Since $d_i \\supset d_{i+1}$, we have $-d_i \\subset {-d_{i+1}}$ which leads to $v^*_{-d_{i+1}} \\geq v^*_{-d_i}$. Therefore for an on-path buyer, $u_i\\geq 0$. (proof of Theorem 2)",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 照此步形式化(对 IDM 序列中任意相邻两项及赢家项通用): 若 dSet j 包含于 dSet i 且报告非负, 则参与集减 d_i 的 topVal 不大于参与集减 d_j 的 topVal, 即差值非负。由补集包含反转与 topVal 单调。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_14": {
+   "id": "A2740.claim_14",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: IDM revenue telescope (proof of Theorem 3)",
+   "original": "the seller's revenue in IDM is $\\sum\\nolimits_{i \\in C_w\\setminus\\{w}} {(v^*_{-d_i} - v^*_{-d_{i+1}})} + v^*_{-d_w} = v^*_{-d_1}$, where buyer 1 is the first buyer in $C_w$. Since $v^*_{-d_1}$ is non-negative, IDM is weakly budget balanced. (proof of Theorem 3)",
+   "plain": "纯望远镜恒等式: 对任意自然数列 a 与长度 n, range n 上 (a k 减 a(k+1)) 之和加 a n 等于 a 0, 归纳证明。Theorem 3 中取 a k 为序列第 k 位的 -d 最高报告、n 为赢家位置, 即得纸面收入化简; 把该恒等式与 IdmPayRel 按序列分组求和拼成总收入等式不在本步内(见 Theorem 3 open)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2740.claim_15": {
+   "id": "A2740.claim_15",
+   "form": "A2740",
+   "paper": "1702.03627",
+   "user": "ff66ccff",
+   "label": "Proof step: VCG revenue in sole-positive-bidder example (proof of Proposition 1)",
+   "original": "all buyers, except the one located at the other end of the line, have a valuation zero, and the only non-zero valuation is 1. The buyer with valuation 1 receives the item and her payment is zero. All the other buyers do not receive the item, but each of them will receive 1 according to the payment policy, because without any of them, the buyer with valuation 1 will not be able to participate. Thus, the revenue of the seller is $-(l-1)$. (proof of Proposition 1)",
+   "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。 一般收入计算(不预设链结构): 任一剖面中赢家 w 报告为 1、其余参与者报告为 0、且每个非赢家参与者 i 都是 w 的临界节点(w 属于 dSet i)时, 每个非赢家支付 -1、赢家支付 0、非参与者支付 0, 故 VCG 总收入等于负的(参与数减 1)。证明对每 i 计算 topVal(参与减 d_i)(非赢家处该集不含 w 故全 0; 赢家处不含自身故全 0)与赢家指示后求和。Proposition 1 的应用见 claim_3(l 等于 2 实例)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2740,
+    "at": "2026-12-13T02:25:58Z",
+    "module": "Audit.A2740",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
