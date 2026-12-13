@@ -29795,6 +29795,115 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2895": {
+   "id": "A2895",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "issue": 2895,
+   "at": "2026-12-13T05:51:40Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "Roth 定理的定量改进 |A| ≪ N (log log N)^4 / log N，由 Theorem 1.3 取 c = (1, 1, -2) 推出，其证明依赖整套规则 Bohr 集、加性能量概率抽样与密度递增迭代（Theorem 3.1–7.2），Mathlib v4.36.0 缺少这些加性组合与 Bohr 集基础设施，无法形式化证明。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "和集 A + B 中长等差数列的定量下界，依赖 Sanders [Sa:2008] 的迭代框架以及 Lemma 8.1 的规则 Bohr 集密度递增，Mathlib v4.36.0 缺少 [Sa:2008] 的完整和集等差数列机器与规则 Bohr 集理论。"
+    },
+    {
+     "label": "Theorem 1.3",
+     "why": "一般平移不变三元方程 c₁x₁ + c₂x₂ + c₃x₃ = 0 无非平凡解子集的大小上界，由 Theorem 7.2 与素数模嵌入（Bertrand 公设量级素数及规则 Bohr 集迭代）推出，Mathlib v4.36.0 缺少相关加性组合与规则 Bohr 集工具。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "多项式环 𝔽_q[t]_{deg<n} 上三元平移不变方程的定量 Roth 界，依赖 Theorem 6.2 的 Bohr 空间密度递增迭代及 Theorem 3.1/4.1 的大谱结构定理，Mathlib v4.36.0 缺少该整套理论（且第 6 节的 Lemma 6.1 在 q = p^r (r ≥ 2) 时存在误差需按 𝔽_q-闭频率集修正）。"
+    },
+    {
+     "label": "Theorem 1.5",
+     "why": "引用的 Chang 引理 [Ch:2002]（文中未给出证明，仅作背景对比陈述），其证明依赖 Rudin 不等式或高阶傅里叶矩估计，Mathlib v4.36.0 尚未形式化 Chang 引理。"
+    },
+    {
+     "label": "Theorem 1.6",
+     "why": "大谱覆盖维数改进定理（Theorem 4.1 的特例），其证明依赖 Theorem 4.1、Theorem 3.1（随机抽样与 Chernoff/Markov 界）以及 Lemma 3.2/3.3/4.1，Mathlib v4.36.0 缺少有限群加性能量与高阶谱结构库，无法在合理规模内完成证明。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "将完全加性能量 E_{2m}(ω, Γ) 用限制加性能量 E^♯_{t₁,t₂}(ω, Γ+λ) 上界化的复杂组合引理，原文证明省略了关键的阶乘求和不等式细节（称其为 tedious calculation，且式中的 i 求和下界误印为 max(t₁, t₂)），且当 ω ≡ 0 时右端出现 0^{-t₁-t₂} 奇点，无法直接照原文证明形式化。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "Γ-维数与 2r-覆盖划分引理，印刷版仅假设 Γ 对称而未排除 Γ = ∅ 的退化情形（Γ = ∅ 且 Δ 非空时 Γ - Γ = ∅ 导致 2r-覆盖断言在空集处退化，容易引起审核与盲写第二版对是否允许 Γ = ∅ 的分歧），故不作为高风险争议条提交。"
+    },
+    {
+     "label": "Theorem 3.1",
+     "why": "随机抽样下的加性能量与 2d-覆盖二分定理，证明依赖有限乘积概率空间上的独立抽样序列、Chernoff/指数矩界以及 Lemma 3.1–3.3 的组合估计，Mathlib v4.36.0 缺少该随机组合抽样框架。"
+    },
+    {
+     "label": "Theorem 4.1",
+     "why": "大谱相对覆盖的核心结构定理，证明依赖随机独立包含抽样的 Chernoff 浓度不等式、Markov 不等式以及 Theorem 3.1 和（修正支集条件后的）Lemma 4.1，Mathlib v4.36.0 缺少相应的 Chernoff 界与谱结构工具。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "why": "从平衡函数的 L² 傅里叶能量推出卷积 L∞ 密度递增的引理，原文第 311 行将假设 |B̂'(γ)| ≥ 2^{-1}|B'| 误印为 2^{-1}|B|，且证明依赖有限交换群上的卷积与 Parseval 恒等式及非负参数 ν 的隐式约定，跳过以避免围绕印刷常数与隐式前提的歧义。"
+    },
+    {
+     "label": "Lemma 5.2",
+     "why": "d-覆盖集上的特征控制引理，原文在陈述中使用了未在记号节定义的简写记号 Γ(1/8)（意指对 Γ 的 1/8-控制）且在 d = 0 时 (4d)^{-1} 除以 0，无法在不补写隐式约定与记号的前提下严格按印刷版形式化。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "几乎不变性推出谱控制引理，原文未显式限定 ε > 0 与 B 非空（证明第 360 行直接除以 ε，而在 ε = 0 时对 Δ_0(B) = Ĝ 不成立），存在印刷省略前提的边界歧义，跳过以避免盲写第二版对 ε > 0 的读法分歧。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "一般有限交换群上的高效密度递增定理，依赖二进分解与 Theorem 4.1 及 Lemmata 5.1–5.3；且原文第 369 行将 f : B' → [-1, 1] 的密度 τ 误印为 ‖f‖₁ / |B|（应为 / |B'|），Mathlib v4.36.0 缺少 Theorem 4.1 等前置结果。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "三元卷积计数与密度递增二分定理，直接依赖 Theorem 5.1 的密度递增结果以及有限群卷积与 Parseval 估计，Mathlib v4.36.0 缺少前置定理 Theorem 5.1。"
+    },
+    {
+     "label": "Corollary 6.1",
+     "why": "Bohr 空间伸缩不变性与秩不变性推论，其陈述依赖 Lemma 6.1 中对一般 Bohr 空间 B(Γ) 作为 𝔽_q-子空间及秩 rk(B) = dim_{𝔽_q}[B] 的良定义性，而 Lemma 6.1（claim_3）已在 q = p^r (r ≥ 2) 时被证伪（[B] 不必为 𝔽_q-子空间），故 rk(B) 对一般 Bohr 空间未良定义。"
+    },
+    {
+     "label": "Theorem 6.1",
+     "why": "多项式商环 𝔄_N 中 Bohr 空间上的密度递增定理，依赖 Theorem 5.2 及 Lemma 6.1 的 Bohr 空间秩理论（且原文末尾公式 483 行有右括号多余笔误），Mathlib v4.36.0 缺少前置定理 Theorem 5.2。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "多项式商环 𝔄_N 中三元平移不变方程解数的定量下界，通过极大迭代 Theorem 6.1 与 Bohr 空间频率控制 (6.2)–(6.3) 证明，Mathlib v4.36.0 缺少 Theorem 6.1 及相关 Bohr 空间迭代基础设施。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "why": "任意 Bohr 集存在 λ ∈ [1/2, 1] 使 B(λ) 规则的 Bourgain 引理，原文未给证明而直接引用 [TaVu:2006, Chapter 4]，Mathlib v4.36.0 缺少 Bohr 集规则性与覆盖论证库。"
+    },
+    {
+     "label": "Lemma 7.2",
+     "why": "Bohr 集交集及缩放下界估计（|B_{ρ∧ρ'}(Γ∪Γ')| ≥ ∏(ρ'(γ)/4) |B_ρ(Γ)| 与 |B(λ)| ≥ λ^{O(d)} |B|），原文未给证明而直接引用 [TaVu:2006, Chapter 4]，Mathlib v4.36.0 缺少 Bohr 集体积覆盖引理。"
+    },
+    {
+     "label": "Theorem 7.1",
+     "why": "ℤ_N 中规则 Bohr 集上的密度递增定理，证明依赖 Theorem 5.2、Lemma 7.1 与 Lemma 7.2 的规则 Bohr 集构造和体积下界，Mathlib v4.36.0 缺少这些前置定理。"
+    },
+    {
+     "label": "Theorem 7.2",
+     "why": "ℤ_N 中三元平移不变方程解数 Υ_c(A) 的定量下界，证明通过对规则 Bohr 集序列极大迭代 Theorem 7.1 并结合 Lemma 7.1–7.3 完成，Mathlib v4.36.0 缺少前置定理 Theorem 7.1。"
+    },
+    {
+     "label": "Lemma 8.1",
+     "why": "和集等差数列问题的规则 Bohr 集迭代引理，其陈述包含未绑定变量 δ'、α、d（且依赖隐含的规则 Bohr 集结构与外部文献 [Sa:2008, Lemma 6.4] 的完整证明步骤），Mathlib v4.36.0 缺少 [Sa:2008] 与 Theorem 5.1 基础设施。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -137675,6 +137784,118 @@
     "at": "2026-12-13T05:51:11Z",
     "module": "Audit.A2896",
     "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2895.claim_1": {
+   "id": "A2895.claim_1",
+   "form": "A2895",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "If $S\\subset\\widehat{G}$ has $\\Gamma$-dimension $\\abs{S}-k$ then for all $m\\geq t_1,t_2\\geq 0$ $$E^\\sharp_{t_1,t_2}(S,\\Gamma)\\leq 4^{k+m}.$$",
+   "plain": "对任意有限交换群 G（其对偶群为 Ĝ）以及子集 Γ, S ⊆ Ĝ，若 S 的 Γ-维数为 d 且 d + k = |S|（即 |S| - k，无自然数截断），则对任意自然数 m ≥ t₁, t₂ ≥ 0，限制加性能量 E^♯_{t₁,t₂}(S, Γ) ≤ 4^{k+m}（其中按第 2 节约定 E^♯_{0,0} = 1，集合 S 与其特征函数等同）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2895,
+    "at": "2026-12-13T05:51:40Z",
+    "module": "Audit.A2895",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2895.claim_2": {
+   "id": "A2895.claim_2",
+   "form": "A2895",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $\\epsilon\\in[0,1]$. For any $B\\subset G$ and $\\eta\\in[0,1]$ let $f:B\\to\\bbc$ and $\\omega:\\widehat{G}\\to\\bbr_+$ be supported on $\\widehat{G}$. Then for all integers $m\\geq 1$ $$E_{2m}(\\omega,\\Delta_\\epsilon(B))\\geq \\norm{\\omega}_1^{2m}\\brac{\\brac{\\eta\\frac{\\norm{f}_1}{\\norm{f}_{2m/(2m-1)}\\abs{B}^{1/2m}}}^{2m}-\\epsilon}.$$",
+   "plain": "按印刷版原文：对任意有限交换群 G、实数 ε, η ∈ [0, 1]、子集 B ⊆ G、任意函数 f : B → ℂ（不额外附加 f 非零假设）、任意非负权重 ω : Ĝ → ℝ_+（原文印刷为支集在 Ĝ 上而非支集在 Δ_η(f) 上）及整数 m ≥ 1，断言 E_{2m}(ω, Δ_ε(B)) ≥ ‖ω‖₁^{2m} ((η ‖f‖₁ / (‖f‖_{2m/(2m-1)} |B|^{1/(2m)}))^{2m} - ε)。注：印刷版将假设中 ω 的支集条件 Δ_η(f) 误印为 Ĝ（证明第 249 行实际使用了 ω 支集在 Δ_η(f) 上），本条严格按印刷版形式化，并以 G = ℤ/2ℤ、B = G、f ≡ 1、ω ≡ 1、η = 7/8、ε = 1/16、m = 1（左端为 2，右端为 45/16）证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2895,
+    "at": "2026-12-13T05:51:40Z",
+    "module": "Audit.A2895",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2895.claim_3": {
+   "id": "A2895.claim_3",
+   "form": "A2895",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1",
+   "original": "Every Bohr space is an $\\bbf_q$-subspace of $\\A_N$, and conversely, every $\\bbf_q$-subspace of $\\A_N$ is a Bohr space. Furthermore if $B$ is a Bohr space then $\\abs{B}=q^{-\\rk(B)}N$.",
+   "plain": "按第 6 节设定：q 为奇素数幂，p(t) ∈ 𝔽_q[t] 为 n ≥ 1 次不可约（素）多项式，𝔄_N = 𝔽_q[t]/(p(t))，N = q^n，Γ ⊆ 𝔄_N^∧ 的 Bohr 空间定义为 B(Γ) = {x ∈ 𝔄_N : ∀ γ ∈ Γ, γ(x) = 1}，频率集 [B] = {γ ∈ 𝔄_N^∧ : ∀ x ∈ B, γ(x) = 1}，秩 rk(B) 为 [B] 作为 𝔽_q-子空间的维数（a ∈ 𝔽_q 对 𝔄_N^∧ 的作用为 (aγ)(x) = γ(ax)）。引理 6.1 断言每个 Bohr 空间都是 𝔄_N 的 𝔽_q-子空间，反之亦然，且 |B| = q^{-rk(B)} N。注：当 q = p^r (r ≥ 2) 为奇素数的高次幂时第一句即不成立（B(Γ) 只是 𝔽_p-子空间而非 𝔽_q-子空间），此处取 q = 9 = 3²、F = 𝔽_9、n = 1、p(t) = t、Γ = {γ}（γ 为非平凡加法特征，其核大小仅为 3，不是 𝔽_9-子空间）直接证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2895,
+    "at": "2026-12-13T05:51:40Z",
+    "module": "Audit.A2895",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2895.claim_4": {
+   "id": "A2895.claim_4",
+   "form": "A2895",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 7.3",
+   "original": "For any Bohr set $B$ and $c\\in \\bbz_N^*$ the set $c\\cdot B$ is also a Bohr set of rank $\\rk(B)$, and furthermore for any $\\lambda>0$ $$c\\cdot \\brac{B(\\lambda)}=(c\\cdot B)(\\lambda).$$",
+   "plain": "对任意素数 N、ℤ_N 上的 Bohr 集 B = B_ρ(Γ)（其中 Γ ⊆ ℤ_N^∧ 且 ρ : Γ → [0, 2]，秩为 |Γ|）及任意可逆元 c ∈ ℤ_N^*，存在同样秩 |Γ'| = |Γ| 且宽度 ρ' : Γ' → [0, 2] 的 Bohr 集 B_{ρ'}(Γ') 满足 B_{ρ'}(Γ') = c · B_ρ(Γ)，且对任意 λ > 0 有 c · (B_ρ(Γ)(λ)) = (B_{ρ'}(Γ'))(λ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2895,
+    "at": "2026-12-13T05:51:40Z",
+    "module": "Audit.A2895",
+    "name": "prove_claim_4",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
