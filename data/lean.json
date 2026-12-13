@@ -22416,6 +22416,27 @@
     "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2724": {
+   "id": "A2724",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "issue": 2724,
+   "at": "2026-12-13T01:44:12Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Section 3, numerical remark about the integral in [6, Lemma 1]",
+     "why": "原文只说做了数值核验，未给出所用的归一化、误差增长率与公分母增长率的数值或证书，无法据原文忠实写成关于 Proposition 3.1 第 (3) 项的具体渐近断言。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.2-sol",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -93945,6 +93966,118 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A2724.claim_1": {
+   "id": "A2724.claim_1",
+   "form": "A2724",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Proposition 3.1",
+   "original": "Then $\\alpha$ is irrational.",
+   "plain": "采用正文的全部三项前提：误差为正且最终严格小于 epsilon 的 n 次幂；每个正整数 n 处都有正的整数公分母 d_n，且 d_n 严格小于 D 的 n 次幂；D epsilon 小于 1。按正文反证法，把非零误差放大为非零整数，再利用几何收敛使该整数的绝对值小于 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2724,
+    "at": "2026-12-13T01:44:12Z",
+    "module": "Audit.A2724",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2724.claim_2": {
+   "id": "A2724.claim_2",
+   "form": "A2724",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Section 2 (existence of solutions to Eq. (47) of [6])",
+   "original": "admits integer solutions",
+   "plain": "核对独立的丢番图方程及 [6, Eq. (47)] 的限制，包括正分母 b、n ≥ b、1 ≤ k ≤ d_n−1 以及 d_n 整除 k b；d_n 定义为 1 到 n 的最小公倍数。Lean 见证为 n=4、a=7、b=4、k=3。此条只陈述方程可解性，和 §2 讨论的 ζ(5) 有理性问题分开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2724,
+    "at": "2026-12-13T01:44:12Z",
+    "module": "Audit.A2724",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2724.claim_3": {
+   "id": "A2724.claim_3",
+   "form": "A2724",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Section 2 (base case of Eq. (48) of [6])",
+   "original": "a = 2b or a = b",
+   "plain": "n=1 时 d_n=1。对正分母 b，存在符合原文 0≤k≤1 和整除前提的整数 k 使方程成立，当且仅当 a=2b 或 a=b。证明按 k 的两个可能值分类。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2724,
+    "at": "2026-12-13T01:44:12Z",
+    "module": "Audit.A2724",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2724.claim_4": {
+   "id": "A2724.claim_4",
+   "form": "A2724",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Section 2 (divisibility criterion preceding Eq. (47) of [6])",
+   "original": "has an integral solution if and only if",
+   "plain": "固定符合原文取值范围的 n、b、k 后，关于整数 a 的线性方程有解当且仅当 d_n 整除 k b。必要性重排方程得到整除见证；充分性把见证代回方程。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2724,
+    "at": "2026-12-13T01:44:12Z",
+    "module": "Audit.A2724",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
