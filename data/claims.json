@@ -2883,14 +2883,12 @@
   ]
  },
  "2002.03293": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "qyssz"
-  ],
-  "user": "qyssz",
-  "at": "2026-12-10T08:19:03Z",
-  "leads": [
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-13T00:06:22Z",
+  "issue": 2707,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "Conjugate formulas F*(u), G*(v) (lines 107-108)",
     "severity": "笔误"
