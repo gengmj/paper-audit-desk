@@ -23285,7 +23285,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -82840,7 +82840,7 @@
    "label": "Section III.C Step 3, Eq. (8) (F-subproblem closed-form update via printed soft-thresholding operator)",
    "original": "$\\mathcal{F}^{(k+1)} = \\argmin_{\\mathcal{F}} \\tau\\|\\mathcal{F}\\|_1 + \\langle \\Gamma_3^{(k)}, D_w(\\mathcal{Z}^{(k+1)})-\\mathcal{F} \\rangle + \\frac{\\mu}{2}\\|D_w(\\mathcal{Z}^{(k+1)})-\\mathcal{F}\\|^2_F$. By introducing the so-called soft-thresholding operator: $\\mathcal{R}_\\Delta(x) = x - \\Delta$ if $x > \\Delta$, $x + \\Delta$ if $x < \\Delta$, $0$ otherwise, where $x \\in \\mathbb{R}$ and $\\Delta > 0$, then we can update $\\mathcal{F}^{k+1}$ as $\\mathcal{F}^{k+1} = \\mathcal{R}_{\\frac{\\tau}{\\mu}}(D_w(\\mathcal{Z}^{(k+1)}) + \\frac{\\Gamma_3^{(k)}}{\\mu})$.",
    "plain": "按印刷版软阈值算子定义（当 x > Δ 时取 x - Δ，当 x < Δ 时取 x + Δ，其余取 0；第二分支漏写了负号，应为 x < -Δ），对任意正维数 I₁, I₂, I₃、τ > 0、μ > 0、非负权重 w₁, w₂, w₃ 及张量 Z, Γ₃（取第 3.C 节第 2 步块循环结构对应的三维周期一阶差分算子 D_w），式 (8) 给出的 F* = R_{τ/μ}(D_w(Z) + Γ₃/μ) 是 F-子问题的全局极小点。因印刷版第二分支写为 x < Δ 而非 x < -Δ，该命题不成立（例如 Z = 0, Γ₃ = 0, τ = μ = 1 时 F* 各分量为 1 而非最优解 0；此反例对任意边界条件的线性差分算子均成立）。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -82849,11 +82849,33 @@
      "note": "Equation (8) uses the soft-thresholding operator printed earlier as “x+Δ, & if x<Δ,” and the Lean statement faithfully retains that erroneous second branch. Consequently the assertion is false: already when D_wZ=0 and Γ₃=0, the printed operator returns Δ rather than the true minimizer zero, as the file's refutation demonstrates. Additionally, the paper does not specify cyclic boundary conditions, whereas the Lean D_w uses prevIdx and therefore silently chooses a periodic convention.",
      "readback": "For positive dimensions, positive τ and μ, nonnegative directional weights, and arbitrary Z and Γ₃, the tensor obtained by applying the printed threshold—x−Δ for x>Δ, x+Δ for x<Δ, and zero otherwise—to D_wZ+Γ₃/μ is asserted to minimize the F-subproblem objective for every competitor F, using cyclic backward differences in D_w.",
      "at": "2026-12-12T19:28:20Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2764,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper defines the printed operator by cases 'x-Delta, if x>Delta; x+Delta, if x<Delta; 0 otherwise' and states Eq. (8) as 'F^{k+1}=R_{tau/mu}(D_w(Z^{(k+1)})+Gamma_3^{(k)}/mu)'. The Lean uses exactly x<Delta rather than the intended x<-Delta, the same objective terms, and the same threshold tau/mu with tau,mu>0 so Delta>0. It therefore faithfully reproduces the printed, mathematically incorrect operator rather than silently correcting it.",
+     "readback": "For all positive dimensions I1,I2,I3, all parameters tau and mu positive and weights w1,w2,w3 nonnegative, and for all tensors Z and Gamma3, the block tensor obtained by applying the printed soft-thresholding function with threshold tau/mu elementwise to Dw(Z) plus Gamma3/mu minimizes tau*||F||_1 + <Gamma3, Dw(Z)-F> + (mu/2)||Dw(Z)-F||_F^2 over all blocks F.",
+     "at": "2026-12-13T03:20:28Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2670,
+    "at": "2026-12-13T03:20:28Z",
+    "module": "Audit.A2670",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -82873,8 +82895,11 @@
     "user": "lizaixi01",
     "issue": 2764,
     "at": "2026-12-13T03:17:29Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-13T03:20:28Z",
+   "severity": "实质性"
   },
   "A2670.claim_4": {
    "id": "A2670.claim_4",
@@ -83106,7 +83131,7 @@
    "label": "Section III.D, Eq. (16) (Approximate model S-subproblem closed-form update via printed soft-thresholding operator)",
    "original": "Solving $\\mathcal{S}$ subproblem for the LRTDTV approximate model (\\ref{app_model}): $\\mathcal{S}^{k+1} = \\mathcal{R}_{\\frac{\\lambda}{\\mu}}(\\mathcal{Y}-\\mathcal{X}^{(k+1)}+\\frac{\\Gamma_1^{(k)}}{\\mu})$.",
    "plain": "在近似模型 (12) 中，使用第 3.C 节印刷版软阈值算子 R_Δ（第二分支印作 x < Δ 而非 x < -Δ），对任意正维数 I₁, I₂, I₃、λ > 0、μ > 0 及任意三阶张量 Y, X, Γ₁，式 (16) 给出的 S* = R_{λ/μ}(Y - X + Γ₁/μ) 是近似模型 S-子问题 λ ‖S‖₁ + ⟨Γ₁, Y - X - S⟩ + (μ/2) ‖Y - X - S‖_F² 的全局极小点。因印刷版 R_Δ 的条件笔误，该命题不成立（例如 Y = X = Γ₁ = 0, λ = μ = 1 时 S* 各分量为 1，目标值大于取 S = 0 时的 0）。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -83115,11 +83140,33 @@
      "note": "Equation (16) is “S^(k+1)=R_(λ/μ)(Y−X^(k+1)+Γ₁^(k)/μ),” with R defined earlier using the printed branch “x+Δ, & if x<Δ.” The Lean statement preserves that formula, but the resulting optimality assertion is false: taking Y−X+Γ₁/μ=0 makes the printed update equal λ/μ rather than the minimizer zero.",
      "readback": "For positive dimensions, positive λ and μ, and arbitrary Y, X and Γ₁, applying the printed threshold—x−Δ for x>Δ, x+Δ for x<Δ, and zero otherwise—with Δ=λ/μ to Y−X+Γ₁/μ is asserted to globally minimize the approximate S-subproblem objective over every tensor S.",
      "at": "2026-12-12T19:28:20Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2763,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states '\\mathcal{S}^{k+1}=\\mathcal{R}_{\\frac{\\lambda}{\\mu}}\\Big(\\mathcal{Y}-\\mathcal{X}^{(k+1)}+\\frac{\\Gamma_1^{(k)}}{\\mu}\\Big)' and defines the printed operator by '{x}+\\Delta, if \\quad\\mathbf{x} < \\Delta' with 'x\\in\\mathbb{R} and \\Delta >0'. The Lean preserves this printed second branch x<Delta rather than the intended x<-Delta, uses lambda,mu>0 to ensure Delta>0, and states exactly that this elementwise update minimizes the approximate-model S-subproblem objective; no printed term is silently corrected.",
+     "readback": "For all positive tensor dimensions, all positive real parameters lambda and mu, and all tensors Y, X and Gamma_1, the tensor obtained by applying the printed soft-thresholding operator with threshold lambda/mu elementwise to Y-X+Gamma_1/mu minimizes lambda times the l1 norm plus the inner product with Gamma_1 and the quadratic Frobenius term over every tensor S.",
+     "at": "2026-12-13T03:20:28Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2670,
+    "at": "2026-12-13T03:20:28Z",
+    "module": "Audit.A2670",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -83139,8 +83186,11 @@
     "user": "lizaixi01",
     "issue": 2763,
     "at": "2026-12-13T03:16:47Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-13T03:20:28Z",
+   "severity": "实质性"
   },
   "A2670.claim_9": {
    "id": "A2670.claim_9",

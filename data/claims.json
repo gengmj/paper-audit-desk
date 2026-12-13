@@ -4231,14 +4231,12 @@
   "version": "v2"
  },
  "2111.11021": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "zhangsan706"
-  ],
   "user": "zhangsan706",
-  "at": "2026-12-09T14:31:42Z",
-  "leads": [
+  "status": "claimed",
+  "at": "2026-12-13T03:24:58Z",
+  "issue": 2770,
+  "version": "v5",
+  "lead_for": [
    {
     "label": "Eq.(1b1) and zeta_5 example values s_{zeta_5,p}(7,5), p=0..5",
     "severity": "笔误"
