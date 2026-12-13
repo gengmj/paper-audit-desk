@@ -181926,7 +181926,13 @@
      "harness_confidence": "high"
     }
    },
-   "notified": "2026-12-13T08:37:10Z"
+   "notified": "2026-12-13T08:37:10Z",
+   "appeal": {
+    "user": "tianhao2316-beep",
+    "issue": 3129,
+    "at": "2026-12-13T09:45:42Z",
+    "status": "open"
+   }
   },
   "A3034.claim_12": {
    "id": "A3034.claim_12",
@@ -185234,7 +185240,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T09:00:29Z"
+   "notified": "2026-12-13T09:00:29Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3127,
+    "at": "2026-12-13T09:43:12Z",
+    "status": "open"
+   }
   },
   "A3049.claim_2": {
    "id": "A3049.claim_2",
@@ -187211,7 +187223,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T09:00:29Z"
+   "notified": "2026-12-13T09:00:29Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3128,
+    "at": "2026-12-13T09:44:16Z",
+    "status": "open"
+   }
   },
   "A3054.claim_7": {
    "id": "A3054.claim_7",
