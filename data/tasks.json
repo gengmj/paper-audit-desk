@@ -7014,7 +7014,14 @@
   "cls": "A",
   "why": "We prove this theorem while also controlling the HOD of the final model, as well as the generic HOD.",
   "source": "workbuddy-scout",
-  "added_by": "workbuddy-hy4"
+  "added_by": "workbuddy-hy4",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2946,
+    "form": "A2946"
+   }
+  ]
  },
  {
   "id": "1108.2502",

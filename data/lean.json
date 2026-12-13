@@ -31663,6 +31663,225 @@
     }
    ],
    "all_skipped": true
+  },
+  "A2946": {
+   "id": "A2946",
+   "paper": "1107.4776",
+   "user": "lizaixi01",
+   "issue": 2946,
+   "at": "2026-12-13T06:24:56Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Main Theorem 4",
+     "why": "陈述任一 ZFC 模型均为另一 ZFC 模型的地幔（mantle，即所有集力迫基模型的交）；Mathlib v4.36.0 的 Mathlib.SetTheory.ZFC 仅含单个累积层次 ZFSet，缺乏一阶 ZFC 公理体系的模型、集力迫扩张 V[G]、基模型（ground）及地幔的定义。"
+    },
+    {
+     "label": "Theorem 5",
+     "why": "基模型可定义性定理（Laver–Woodin）：陈述任一集力迫基模型 W 均在扩张 V 中以 W 中参数一阶一致可定义；Mathlib v4.36.0 缺乏一阶 ZFC 传递类模型、集力迫扩张及类的一阶可定义性框架。"
+    },
+    {
+     "label": "Theorem 6",
+     "why": "伪基模型（pseudo-ground）可定义性定理：陈述满足 delta-逼近与覆盖性质的 ZFC 内模型 W 在 V 中以参数 (^<delta 2)^W 一阶可定义；Mathlib v4.36.0 缺乏 ZFC 内模型、delta-逼近/覆盖性质及一阶类可定义性的定义。"
+    },
+    {
+     "label": "Lemma 8",
+     "why": "陈述两步迭代力迫 Q_1 * Q_2_dot（其中 Q_2_dot 被强制为 <=|Q_1|-策略闭）的扩张满足 |Q_1|^+-逼近与覆盖性质；Mathlib v4.36.0 缺乏力迫偏序、迭代力迫、策略闭性及逼近/覆盖性质的定义。"
+    },
+    {
+     "label": "Lemma 9",
+     "why": "陈述满足相同 delta-逼近与覆盖性质、共同 (<delta)-二进制序列与同后继基数 delta^+ 的两个 ZFC_delta 传递模型必相等；Mathlib v4.36.0 缺乏一阶片段理论 ZFC_delta 的传递模型及 delta-逼近/覆盖性质的定义。"
+    },
+    {
+     "label": "Fact 10",
+     "why": "陈述对一阶可定义参数族 W_r，使 W_r 成为 ZFC 内模型的参数类一阶可定义；Mathlib v4.36.0 缺乏一阶 ZFC 集合论中的可定义类、几乎普遍性及内模型满足全 ZFC 的一阶刻画。"
+    },
+    {
+     "label": "Fact 11",
+     "why": "陈述集力迫扩张 V subseteq V[G] 之间的任一 ZFC 传递中间模型 U 均为 V 的完备布尔子代数力迫扩张及 V[G] 的基模型；Mathlib v4.36.0 缺乏集力迫、正则开布尔代数 RO(P)、P-名称及中间力迫扩张的定义。"
+    },
+    {
+     "label": "Theorem 12",
+     "why": "陈述存在无参数一阶一致可定义的基模型参数族 {W_r | r in V} 覆盖所有基模型并满足上下相对化性质；Mathlib v4.36.0 缺乏一阶 ZFC 模型、集力迫基模型及类公式相对化的定义。"
+    },
+    {
+     "label": "Corollary 13",
+     "why": "陈述任意集合论模型的地幔 M 为无参数一致一阶可定义的含全部序数的传递类；Mathlib v4.36.0 缺乏一阶集合论模型、基模型与地幔的定义。"
+    },
+    {
+     "label": "Theorem 20",
+     "why": "陈述若 V = L[a]（由集合 a 相对可构造），则强泛向下定向基假说（generic strong DDG）成立且 H^alpha = HOD^{V^{Coll(omega,alpha)}} 在泛基模型中向下集定向并稠密；Mathlib v4.36.0 缺乏相对可构造宇宙 L[a]、Levy 坍缩 Coll(omega,alpha)、HOD 及基模型的定义。"
+    },
+    {
+     "label": "Lemma 21",
+     "why": "陈述内模型参数族 W 的交为内模型当且仅当对任意序数 alpha 有 V_alpha cap (cap W) in cap W；Mathlib v4.36.0 缺乏一阶 ZF 内模型、可定义参数族及传递类模型满足 ZF 公理的形式化。"
+    },
+    {
+     "label": "Theorem 22",
+     "why": "陈述向下定向基假说（DDG）与强/局部强 DDG 下地幔 M 的不变性及其分别满足 ZF 与 ZFC；Mathlib v4.36.0 缺乏 ZFC 模型、基模型、地幔及向下（集）定向基假说的定义。"
+    },
+    {
+     "label": "Corollary 24",
+     "why": "陈述局部向下集定向 ZFC 内模型族或序数递降可定义内模型序列之交仍为 ZFC 内模型；Mathlib v4.36.0 缺乏一阶 ZFC 内模型及可定义内模型族的形式化。"
+    },
+    {
+     "label": "Theorem 26",
+     "why": "陈述当 V 由集合可构造时，仅有集多个基模型、基岩公理（bedrock axiom）与坚固基岩公理（solid bedrock axiom）三者等价；Mathlib v4.36.0 缺乏 L[a]、基模型及基岩/坚固基岩公理的定义。"
+    },
+    {
+     "label": "Theorem 27",
+     "why": "陈述任一 ZFC 模型均有类力迫扩张 V[G] 使其基模型向下集定向但不存在基岩；Mathlib v4.36.0 缺乏 ZFC 模型、类力迫扩张、基模型及基岩的定义。"
+    },
+    {
+     "label": "Theorem 28",
+     "why": "陈述任一集合论模型均有形如 L[r] (r subseteq omega) 的类力迫扩张使其无基岩而基模型向下集定向；Mathlib v4.36.0 缺乏类力迫、L[r] 与基岩的定义。"
+    },
+    {
+     "label": "Lemma 30",
+     "why": "Solovay 乘积力迫引理：在 ZF 下若 G x H 为乘积力迫 P x Q 上的 V-泛滤子，则 V[G] cap V[H] = V；Mathlib v4.36.0 缺乏 ZF 模型、乘积力迫与泛扩张 V[G] 的定义。"
+    },
+    {
+     "label": "Theorem 31",
+     "why": "陈述若 ZFC 相容，则 ZFC + (V = L[A], A subseteq omega_1) + (sigma-闭地幔等于 L(R) 且不满足选择公理) 相容；Mathlib v4.36.0 缺乏一阶理论相对相容性、L[A]、L(R) 与 sigma-闭力迫地幔的定义。"
+    },
+    {
+     "label": "Theorem 34",
+     "why": "陈述基模型集合的序理论性质（固定基 W 之上的基构成上半格、DDG 下全体基构成上半格、未必为完备上半格或格）；Mathlib v4.36.0 缺乏 ZFC 模型的基模型族、DDG 及 L[a] 的定义。"
+    },
+    {
+     "label": "Observation 35",
+     "why": "陈述对任意可数 ZFC 模型 W，存在两个加 Cohen 实数的力迫扩张 W[c], W[d] 不能在同序数 ZFC 模型中融合；Mathlib v4.36.0 缺乏可数 ZFC 模型、Cohen 力迫及力迫扩张融合的定义。"
+    },
+    {
+     "label": "Observation 36",
+     "why": "陈述对任意可数 ZFC 模型 W 与有限 n，存在 n 个 Cohen 实数使其任一真子集互泛而全体不能共同被任一力迫扩张包含；Mathlib v4.36.0 缺乏可数 ZFC 模型与互泛 Cohen 力迫扩张的定义。"
+    },
+    {
+     "label": "Theorem 37",
+     "why": "陈述任意可数 ZFC 模型 W 存在在泛多重宇宙中无上界的递增集力迫扩张链 W[G_0] subseteq W[G_1] subseteq ...；Mathlib v4.36.0 缺乏可数 ZFC 模型、集力迫链及泛多重宇宙的定义。"
+    },
+    {
+     "label": "Observation 38",
+     "why": "陈述任意可数 ZFC 模型 W 存在逐步加 Cohen 实数的扩张链使序列 <c_n : n < omega> 不属于任何 W 的力迫扩张；Mathlib v4.36.0 缺乏可数 ZFC 模型与迭代 Cohen 力迫的定义。"
+    },
+    {
+     "label": "Theorem 39",
+     "why": "陈述若可数 ZFC 模型 W 的递增集力迫扩张链所使用的力迫基数在 W 中有界，则存在公共上界集力迫扩张 W[G]；Mathlib v4.36.0 缺乏可数 ZFC 模型、有界大小集力迫及融合扩张的定义。"
+    },
+    {
+     "label": "Corollary 41",
+     "why": "陈述可数 ZFC 模型 W 上有界大小且有限可融合的可数力迫扩张族是完全可融合的；Mathlib v4.36.0 缺乏可数 ZFC 模型及力迫扩张融合的定义。"
+    },
+    {
+     "label": "Observation 43",
+     "why": "陈述泛地幔 gM 等于对所有序数 alpha 的 Levy 坍缩扩张地幔 M^{Coll(omega,alpha)} 之交；Mathlib v4.36.0 缺乏地幔、泛地幔与 Levy 坍缩力迫的定义。"
+    },
+    {
+     "label": "Theorem 44",
+     "why": "陈述 V 的泛地幔 gM 为 V 中含全部序数、在集力迫下不变的一阶可定义传递类且为 ZF 模型；Mathlib v4.36.0 缺乏一阶 ZF 模型、集力迫及泛地幔的定义。"
+    },
+    {
+     "label": "Corollary 45",
+     "why": "陈述泛地幔在泛多重宇宙中恒定且等于整个泛多重宇宙之交；Mathlib v4.36.0 缺乏集力迫、泛多重宇宙与泛地幔的定义。"
+    },
+    {
+     "label": "Corollary 46",
+     "why": "陈述泛地幔是最大的力迫不变可定义类；Mathlib v4.36.0 缺乏一阶可定义类、集力迫不变性及泛地幔的定义。"
+    },
+    {
+     "label": "Lemma 47",
+     "why": "陈述包含于 V 内的任意 V 之泛基模型必为 V 的基模型；Mathlib v4.36.0 缺乏集力迫基模型与泛基模型（generic ground）的定义。"
+    },
+    {
+     "label": "Theorem 49",
+     "why": "陈述 DDG 在 V 中成立、在某个力迫扩张中成立及在每个基模型中成立三者等价；Mathlib v4.36.0 缺乏集力迫基模型与向下定向基假说 DDG 的定义。"
+    },
+    {
+     "label": "Theorem 50",
+     "why": "陈述泛 DDG（generic DDG）与基模型向下定向并在泛基模型或基扩张之基下方稠密的等价刻画；Mathlib v4.36.0 缺乏集力迫扩张、泛基模型及泛 DDG 的定义。"
+    },
+    {
+     "label": "Corollary 51",
+     "why": "陈述在泛 DDG 下地幔等于泛地幔、基扩张类对力迫扩张与取基封闭且构成整个泛多重宇宙；Mathlib v4.36.0 缺乏泛 DDG、地幔、泛地幔及泛多重宇宙的定义。"
+    },
+    {
+     "label": "Theorem 52",
+     "why": "陈述若存在 ZFC 模型，则存在含非泛基之基扩张的 ZFC 模型（从而泛基不穷尽泛多重宇宙）；Mathlib v4.36.0 缺乏 ZFC 模型、基扩张、泛基与泛多重宇宙的定义。"
+    },
+    {
+     "label": "Theorem 53",
+     "why": "陈述泛强 DDG（generic strong DDG）与基模型向下集定向并在泛基或基扩张之基下方稠密的等价刻画；Mathlib v4.36.0 缺乏集力迫基模型与泛强 DDG 的定义。"
+    },
+    {
+     "label": "Theorem 54",
+     "why": "陈述若泛强局部 DDG 成立，则泛地幔 gM 为 ZFC 模型；Mathlib v4.36.0 缺乏泛强局部 DDG、泛地幔与 ZFC 模型的定义。"
+    },
+    {
+     "label": "Corollary 56",
+     "why": "陈述任一 ZFC 模型均有类力迫扩张 V[G] 满足泛强局部 DDG 但无基岩亦无泛基岩；Mathlib v4.36.0 缺乏 ZFC 模型、类力迫扩张、泛强局部 DDG 与泛基岩的定义。"
+    },
+    {
+     "label": "Corollary 57",
+     "why": "陈述任一集合论模型均有形如 L[r] (r subseteq omega) 的类力迫扩张满足泛强局部 DDG 但无基岩或泛基岩；Mathlib v4.36.0 缺乏类力迫、L[r] 与泛基岩的定义。"
+    },
+    {
+     "label": "Theorem 58",
+     "why": "陈述宇宙由集合可构造及基岩公理失效均在整个泛多重宇宙中保持不变；Mathlib v4.36.0 缺乏相对可构造宇宙 L[a]、基岩公理与泛多重宇宙的定义。"
+    },
+    {
+     "label": "Lemma 62",
+     "why": "陈述泛 HOD 等于所有 Levy 坍缩扩张的 HOD 之交 cap_{alpha < Ord} HOD^{V^{Coll(omega,alpha)}}；Mathlib v4.36.0 缺乏遗传序数可定义类 HOD、泛 HOD 与 Levy 坍缩力迫的定义。"
+    },
+    {
+     "label": "Theorem 63",
+     "why": "陈述在任意集合论模型中泛 HOD 为无参数一致一阶可定义、含全部序数、集力迫不变的 ZFC 内模型；Mathlib v4.36.0 缺乏一阶 ZFC 内模型、HOD 与泛 HOD 的定义。"
+    },
+    {
+     "label": "Corollary 64",
+     "why": "陈述泛 HOD 在泛多重宇宙中恒定且满足 gHOD subseteq HOD 与 gHOD subseteq gM subseteq M 的包含关系；Mathlib v4.36.0 缺乏 HOD、gHOD、gM、M 与泛多重宇宙的定义。"
+    },
+    {
+     "label": "Theorem 65",
+     "why": "陈述当 V = L[a] 时有 gHOD = gM = M；Mathlib v4.36.0 缺乏 L[a]、gHOD、gM 与 M 的定义。"
+    },
+    {
+     "label": "Theorem 66",
+     "why": "陈述任一 ZFC 模型 V 均有类力迫扩张 V[G] 满足 V = M^{V[G]} = gM^{V[G]} = gHOD^{V[G]} = HOD^{V[G]}；Mathlib v4.36.0 缺乏 ZFC 模型、类力迫扩张、M、gM、HOD 与 gHOD 的定义。"
+    },
+    {
+     "label": "Theorem 67",
+     "why": "陈述任一 ZFC 模型 V 均有类力迫扩张 V[G] 满足 V = M^{V[G]} = gM^{V[G]} = gHOD^{V[G]} 而 HOD^{V[G]} = V[G]；Mathlib v4.36.0 缺乏 ZFC 模型、类力迫扩张、M、gM、HOD 与 gHOD 的定义。"
+    },
+    {
+     "label": "Theorem 68",
+     "why": "陈述可构造宇宙 L 有类力迫扩张 L[G] 满足 L = HOD^{L[G]} = gHOD^{L[G]} 而 M^{L[G]} = L[G]；Mathlib v4.36.0 缺乏可构造宇宙 L、类力迫、HOD、gHOD 与地幔的定义。"
+    },
+    {
+     "label": "Theorem 70",
+     "why": "陈述任一 ZFC 模型 V 均有类力迫扩张 V[G] 满足 V = HOD^{V[G]} = gHOD^{V[G]} 而 M^{V[G]} = V[G]；Mathlib v4.36.0 缺乏 ZFC 模型、类力迫、HOD、gHOD 与地幔的定义。"
+    },
+    {
+     "label": "Theorem 71",
+     "why": "陈述任一 ZFC 模型 V 均有类力迫扩张 V[G] 满足 V[G] = M^{V[G]} = gM^{V[G]} = gHOD^{V[G]} = HOD^{V[G]}；Mathlib v4.36.0 缺乏 ZFC 模型、类力迫、M、gM、HOD 与 gHOD 的定义。"
+    },
+    {
+     "label": "Theorem 77",
+     "why": "陈述若 kappa 为超紧基数（supercompact），则存在类力迫扩张 V[G] 使 kappa 保持超紧、<kappa-定向闭力迫不可破坏且基公理 GA 成立；Mathlib v4.36.0 缺乏超紧基数、Laver 准备类力迫及基公理的定义。"
+    },
+    {
+     "label": "Theorem 78",
+     "why": "陈述任何超紧基数 kappa 都不能在全 <kappa-定向闭泛多重宇宙中不可破坏，且对任一基数 kappa 均存在使 kappa 非可测的 <kappa-定向闭泛基模型；Mathlib v4.36.0 缺乏超紧/可测基数、<kappa-定向闭力迫与泛基模型的定义。"
+    },
+    {
+     "label": "Theorem 79",
+     "why": "陈述若 kappa 为超紧基数，则存在集力迫扩张 V[G] 使 kappa 弱紧（weakly compact）并在 V[G] 的全 <kappa-闭泛多重宇宙中不可破坏；Mathlib v4.36.0 缺乏超紧/弱紧基数、<kappa-闭力迫及泛多重宇宙的定义。"
+    },
+    {
+     "label": "Lemma 79.1",
+     "why": "陈述若 kappa 弱紧且对 <kappa-闭力迫不可破坏，则 kappa 在整个 <kappa-闭泛多重宇宙中保持该性质；Mathlib v4.36.0 缺乏弱紧基数、<kappa-闭力迫与泛多重宇宙的定义。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
