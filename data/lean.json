@@ -28053,6 +28053,47 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2826": {
+   "id": "A2826",
+   "paper": "1908.11518",
+   "user": "lizaixi01",
+   "issue": 2826,
+   "at": "2026-12-13T04:58:41Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1",
+     "why": "引用 Lin & Xiao (2015) [lin2015adaptive] Theorem 2 关于自适应加速近端梯度子程序 Algorithm 3 (AdapAPG)（嵌套调用命令式循环 Algorithm 1 LineSearch 与 Algorithm 2 AccelLineSearch 及动态重启机制）的近端梯度步数上界；论文未给证明，形式化完整命令式重启状态机及 Nesterov 估计序列复杂度超出 Mathlib v4.36.0 基础设施。"
+    },
+    {
+     "label": "Corollary 1",
+     "why": "凸约束情形总复杂度推论给出 Õ(1/ε^{5/2})，同时依赖未在 Mathlib 中形式化的 Theorem 1（AdapAPG 内部步数界）以及省略对数因子的非正式渐近记号 Õ（论文未给出显式常数与对数项界）。"
+    },
+    {
+     "label": "Theorem 3",
+     "why": "非凸约束非奇异条件下的收敛定理依赖命令式子程序 Algorithm 4 / AdapAPG 的运行轨迹，且其证明第 1438 行关键一步依赖实质性错误的 Lemma 5 断言 φ_k 在 γ_k = 2Γ_k 下为凸函数（例如对非仿射凸等式约束 c_1(x)=x^2-1 有 σ_1=0，γ_k 无法保证 φ_k 凸性，导致 AdapAPG 强凸前提失效），故既无法按论文证明亦不宜脱离 AdapAPG 完整语义强行形式化。"
+    },
+    {
+     "label": "Corollary 2",
+     "why": "非凸约束非奇异条件下的总复杂度推论 Õ(1/ε^3) 依赖 Theorem 3（受 Lemma 5 错误影响）、Theorem 1（AdapAPG 内部步数界）以及非正式省略对数因子的 Õ 记号。"
+    },
+    {
+     "label": "Theorem 4",
+     "why": "非凸约束初始可行解情形的收敛定理依赖命令式子程序 Algorithm 4 / AdapAPG，且其证明同样依赖实质性错误的 Lemma 5 断言取 γ_k = 2(ρ_0 + β ρ_c) 时 φ_k 为凸函数以应用 Lemma 1（对非仿射凸等式约束 c_j，σ_j = 0 时 φ_k 仍可能非凸），故无法忠实证明。"
+    },
+    {
+     "label": "Corollary 3",
+     "why": "非凸约束初始可行解情形的总复杂度推论 Õ(1/ε^4) 依赖 Theorem 4（受 Lemma 5 错误影响）、Theorem 1（AdapAPG 内部步数界）及非正式 Õ 记号（此外原文第 1723 行将 (1) 误引为 (21) 即 eq:gco-cvx）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -126442,6 +126483,174 @@
     "at": "2026-12-13T04:56:44Z",
     "module": "Audit.A2823",
     "name": "prove_claim_28",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2826.claim_1": {
+   "id": "A2826.claim_1",
+   "form": "A2826",
+   "paper": "1908.11518",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Suppose $\\phi_k$ in \\eqref{eq:compositepart} is convex. Let $\\{\\bar\\bx^{(k)}\\}$ be generated from Algorithm~\\ref{alg:iPPP}. Then for any $\\bx\\in\\mathcal{X}$, it holds that $\\phi_k(\\bar\\bx^{(k+1)})+g(\\bar\\bx^{(k+1)})-\\phi_k(\\bx)-g(\\bx)\\leq \\hat{\\varepsilon}_k D,\\ \\forall k\\geq 0$, and $\\sum_{k=0}^{K-1}\\frac{\\gamma_k}{2}\\|\\bar \\bx^{(k+1)}-\\bar\\bx^{(k)}\\|^2+\\frac{\\beta_{K-1}}{2}\\left(\\|\\vc(\\bar \\bx^{(K)})\\|^2+\\big\\|[\\vf(\\bar \\bx^{(K)})]_+\\big\\|^2\\right) \\le 2B_{f_0}+2G+\\frac{\\beta_0}{2}\\bigl(\\|\\vc(\\bx^{(0)})\\|^2+\\big\\|[\\vf(\\bar \\bx^{(0)})]_+\\big\\|^2\\bigr) +\\frac{1}{2}\\sum_{k=1}^{K-1}(\\beta_k-\\beta_{k-1})\\bigl(\\|\\vc(\\bx^{(k)})\\|^2 +\\big\\|[\\vf(\\bar \\bx^{(k)})]_+\\big\\|^2\\bigr)+\\left(\\sum_{k=0}^{K-1}\\hat{\\varepsilon}_k\\right)D,\\ \\forall K\\geq 1$.",
+   "plain": "在全局假设 Assumption 1 下，若每个子问题平滑部分 φ_k 均为凸函数，且序列 {x̄^{(k)}} 落在紧致定义域 X 内并满足子问题求解器终止条件（存在次梯度 ξ ∈ ∂g(x̄^{(k+1)}) 使 ‖∇φ_k(x̄^{(k+1)}) + ξ‖ ≤ ε̂_k），则对任意 k ≥ 0 和 x ∈ X 有 φ_k(x̄^{(k+1)}) + g(x̄^{(k+1)}) - φ_k(x) - g(x) ≤ ε̂_k D（其中 D = diam(X)），且对任意 K ≥ 1 成立望远镜求和上界 (17)。（注：原文 (17) 中 c(x^{(0)})、c(x^{(k)}) 漏印上划线，显然指 c(x̄^{(0)})、c(x̄^{(k)})。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2826,
+    "at": "2026-12-13T04:58:41Z",
+    "module": "Audit.A2826",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2826.claim_2": {
+   "id": "A2826.claim_2",
+   "form": "A2826",
+   "paper": "1908.11518",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "Let $\\{\\textbf{S}_{k+1}\\}$ be defined in \\eqref{eq:def-S}. Then for any $K\\ge1$, $\\frac{1}{K}\\sum_{k=0}^{K-1}\\textbf{S}_{k+1} \\leq \\frac{1}{K}\\sum_{k=0}^{K-1}\\hat\\varepsilon_k+\\frac{1}{K}\\sum_{k=0}^{K-1}\\gamma_k\\| \\bar\\bx^{(k+1)}-\\bar\\bx^{(k)}\\|$.",
+   "plain": "设 S_{k+1} 按 (14a) 定义为 ∇f_0(x̄^{(k+1)}) + J_f(x̄^{(k+1)})^T λ̄^{(k+1)} + J_c(x̄^{(k+1)})^T ȳ^{(k+1)} 到 -∂g(x̄^{(k+1)}) 的距离，其中 ȳ^{(k+1)} = β_k c(x̄^{(k+1)})、λ̄^{(k+1)} = β_k [f(x̄^{(k+1)})]_+，且序列满足子问题终止条件 ‖∇φ_k(x̄^{(k+1)}) + ξ‖ ≤ ε̂_k（ξ ∈ ∂g(x̄^{(k+1)})）及 γ_k > 0。则对任意 K ≥ 1，(1/K) ∑_{k=0}^{K-1} S_{k+1} ≤ (1/K) ∑_{k=0}^{K-1} ε̂_k + (1/K) ∑_{k=0}^{K-1} γ_k ‖x̄^{(k+1)} - x̄^{(k)}‖。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2826,
+    "at": "2026-12-13T04:58:41Z",
+    "module": "Audit.A2826",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2826.claim_3": {
+   "id": "A2826.claim_3",
+   "form": "A2826",
+   "paper": "1908.11518",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "Suppose Assumptions~\\ref{assume:stochastic} and \\ref{assume:convexconstraint} hold. Let $(\\widehat\\bx^{(k)},\\widehat\\by^{(k)}, \\widehat\\blambda^{(k)})$ be the solution satisfying the conditions in \\eqref{eq:KKTproxk} for $k\\ge 0$. Then $\\|\\widehat\\blambda^{(k)}\\|\\leq M_\\lambda(\\gamma_k):=\\frac{Q_k}{\\min_{i}|f_i(\\bx_{\\mathrm{feas}})| }$ and $\\|\\widehat\\by^{(k)}\\|\\leq M_y(\\gamma_k):=\\frac{Q_k\\sqrt{\\lambda_{\\max}(\\bA\\bA^\\top)}}{\\lambda_{\\min}(\\bA\\bA^\\top)}\\left(\\frac{1}{D}+\\frac{1}{\\mathrm{dist}(\\bx_{\\mathrm{feas}},\\partial\\mathcal{X})}+\\frac{\\max_{i}B_{f_i}}{\\min_{i}|f_i(\\bx_{\\mathrm{feas}})| }\\right)$, where $Q_k=D(B_{f_0}+\\gamma_k D+M)$.",
+   "plain": "在 Assumption 1、Assumption 2（含 Slater 点 x_feas ∈ int(X) 与凸不等式约束 f_1,...,f_m，m ≥ 1）及行满秩矩阵 A ∈ R^{n×d}（n ≥ 1）条件下，若 (x̂^{(k)}, ŷ^{(k)}, λ̂^{(k)}) 满足凸近端子问题 (22) 的 KKT 条件 (23) 且 γ_k > 0，则对偶乘子范数满足 ‖λ̂^{(k)}‖ ≤ M_λ(γ_k) 与 ‖ŷ^{(k)}‖ ≤ M_y(γ_k)，其中 Q_k = D(B_{f_0} + γ_k D + M)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2826,
+    "at": "2026-12-13T04:58:41Z",
+    "module": "Audit.A2826",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2826.claim_4": {
+   "id": "A2826.claim_4",
+   "form": "A2826",
+   "paper": "1908.11518",
+   "user": "lizaixi01",
+   "label": "Lemma 4",
+   "original": "Suppose Assumptions~\\ref{assume:stochastic} and \\ref{assume:convexconstraint} hold. Given $\\gamma_k>\\rho_0$ and $\\beta_k>0$ for $k\\ge0$, let $\\phi_k$ be defined in \\eqref{eq:compositepart} with $\\vc(\\bx)=\\bA\\bx-\\bb$, $\\widehat\\bx^{(k)}$ be defined in \\eqref{eq:phit}, and $\\bar\\bx^{(k+1)}$ be generated as in Algorithm~\\ref{alg:iPPP}. Then for any $k\\geq0$, $\\|\\bA\\bar\\bx^{(k+1)}-\\bb\\|^2+\\big\\|[\\vf(\\bar\\bx^{(k+1)})]_+\\big\\|^2\\leq \\frac{4 \\hat{\\varepsilon}_kD}{\\beta_k}+\\frac{4\\|\\widehat\\by^{(k)}\\|^2}{\\beta_k^2}+\\frac{4\\|\\widehat\\blambda^{(k)}\\|^2}{\\beta_k^2}$.",
+   "plain": "在 Assumption 1 与 Assumption 2 下，设 c(x) = Ax - b、γ_k > ρ_0、β_k > 0，(x̂^{(k)}, ŷ^{(k)}, λ̂^{(k)}) 满足 (22) 的 KKT 条件 (23)，且 x̄^{(k+1)} ∈ X 满足子问题终止条件 ‖∇φ_k(x̄^{(k+1)}) + ξ‖ ≤ ε̂_k（ξ ∈ ∂g(x̄^{(k+1)})）。则约束违背量满足 ‖A x̄^{(k+1)} - b‖^2 + ‖[f(x̄^{(k+1)})]_+‖^2 ≤ 4 ε̂_k D / β_k + 4 ‖ŷ^{(k)}‖^2 / β_k^2 + 4 ‖λ̂^{(k)}‖^2 / β_k^2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2826,
+    "at": "2026-12-13T04:58:41Z",
+    "module": "Audit.A2826",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2826.claim_5": {
+   "id": "A2826.claim_5",
+   "form": "A2826",
+   "paper": "1908.11518",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "Suppose that Assumptions~\\ref{assume:stochastic} and \\ref{assume:convexconstraint} hold and the parameters $\\{\\gamma_k\\}$, $\\{\\beta_k\\}$ and $\\{\\hat{\\varepsilon}_k\\}$ in Algorithm~\\ref{alg:iPPP} are chosen as $\\gamma_k=\\gamma>\\rho_0,\\ \\beta_k=\\beta\\sqrt{k+1},\\ \\hat{\\varepsilon}_k= \\frac{1}{\\beta_k (k+1)}$, where $\\beta>0$ is a constant. If $\\{R_k\\}$ is generated by Option I, it holds for any $K\\ge1$ that $\\max\\{\\textbf{S}_{R_K},\\textbf{F}_{R_K},\\textbf{C}_{R_K}\\} \\leq \\frac{3}{\\beta K}+\\sqrt{\\frac{2\\gamma\\mathcal{C}_1}{K}}+\\frac{4\\sqrt{D+M_y^2+M_{\\lambda}^2}}{\\beta \\sqrt{K}}+ \\frac{8(D+M_y^2+M_\\lambda^2)}{\\beta \\sqrt{K}}$, where $\\mathcal{C}_1=2B_{f_0}+2G+\\frac{\\beta}{2}\\|\\bA\\bar \\bx^{(0)}-\\bb\\|^2+\\frac{\\beta}{2}\\|[\\vf(\\bar \\bx^{(0)})]_+\\|^2+\\frac{3}{\\beta}(2D+M_y^2+M_\\lambda^2)$.",
+   "plain": "凸约束情形主定理：在 Assumption 1、Assumption 2 与行满秩 A（m, n ≥ 1）下，取参数 γ_k = γ > ρ_0、β_k = β √(k+1)（β > 0）、ε̂_k = 1/(β_k (k+1))，序列 {x̄^{(k)}} ⊆ X 满足子问题终止条件，且 R_K 按 Option I 选取为 1 ≤ l ≤ K 中使 max{S_l, F_l, C_l} 最小的指标。则对任意 K ≥ 1 成立收敛率上界 (29)。（证明直接由 Slater 条件与 Hahn-Banach 分离定理构造每步的对偶乘子，无需额外假设 KKT 存在性。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2826,
+    "at": "2026-12-13T04:58:41Z",
+    "module": "Audit.A2826",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2826.claim_6": {
+   "id": "A2826.claim_6",
+   "form": "A2826",
+   "paper": "1908.11518",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Suppose Assumptions~\\ref{assume:stochastic} and \\ref{assume:nonconvexconstraintnew} hold. For any $\\beta>0$, the function $\\frac{\\beta}{2}[f_i(\\bx)]_+^2$ is $(\\beta\\rho_iB_{f_i})$-weakly convex for $i=1,\\dots,m$, and $\\frac{\\beta}{2}[c_j(\\bx)]^2$ is $(\\beta\\sigma_j B_{c_j})$-weakly convex for $j=1,\\ldots,n$.",
+   "plain": "按印刷版形式化 Lemma 5：在 Assumption 1（含 C^1、L-光滑性、紧凸定义域 X、次微分界与方程 (7) 的函数值/梯度上界 B_{f_i}, B_{c_j}）和 Assumption 3（f_i 为 ρ_i-弱凸，c_j 为 σ_j-弱凸）下，断言对任意 β > 0，(β/2)[f_i(x)]_+^2 是 (β ρ_i B_{f_i})-弱凸的，且 (β/2)[c_j(x)]^2 是 (β σ_j B_{c_j})-弱凸的。该结论对等式惩罚项实质性错误：当 c_j(x) < 0 时，乘以 c_j(x') 会反转弱凸不等号方向，此时需要上界（光滑常数 L_{c_j} / 弱凹常数）而非弱凸常数 σ_j。反例：d=m=n=1，X=[-1,1]，g=0，f_0=f_1=0，c_1(x)=x^2-1（2-光滑且 0-弱凸即凸，在 X 上 B_{c_1}=2），β=1；引理断言 h(x)=(1/2)(x^2-1)^2 是 0-弱凸（即凸）函数，但即使在 X 内部取 x=-1/2, 0, 1/2 ∈ X 亦有 h(0)=1/2 > 9/32 = (h(-1/2)+h(1/2))/2，矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2826,
+    "at": "2026-12-13T04:58:41Z",
+    "module": "Audit.A2826",
+    "name": "refute_claim_6",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
