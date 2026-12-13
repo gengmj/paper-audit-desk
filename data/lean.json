@@ -35495,6 +35495,273 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3043": {
+   "id": "A3043",
+   "paper": "1501.01014",
+   "user": "lizaixi01",
+   "issue": 3043,
+   "at": "2026-12-13T08:27:17Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 2.4",
+     "why": "依赖 Faddeev 非紧量子双对数函数 $\\Phi_{\\mathsf{b}}(z)$（其在带域 $|\\operatorname{Im} z| < |\\operatorname{Im} c_{\\mathsf{b}}|$ 上由围道积分定义并解析延拓至亚纯函数）、由其构造的 Schwartz 函数 $\\Psi_{a_1,a_2}(x)$ 及 Ramanujan 积分恒等式；Mathlib v4.36.0 尚无 Faddeev 量子双对数函数及其复围道积分理论，无法忠实形式化该 $L^2$ 范数恒等式。"
+    },
+    {
+     "label": "Remark 2.5",
+     "why": "给出 $|\\Psi_{a_1,a_2}(t)|^2$ 的 Fourier 变换用归一化量子双对数函数 $\\phi_{\\mathsf{b}}(z)$ 表示的恒等式；Mathlib v4.36.0 缺少 Faddeev 量子双对数函数 $\\Phi_{\\mathsf{b}}$、$\\phi_{\\mathsf{b}}$ 及其解析延拓与 Ramanujan 积分公式，无法在 Lean 中忠实形式化。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "涉及 $L^2(\\mathbb{R})$ 上无界自伴 Heisenberg 算子 $\\mathsf{p}, \\mathsf{q}$ 的无界指数算子 $e^{2\\pi\\mathsf{b}\\mathsf{q}}$ 以及 Faddeev 量子双对数函数 $\\Phi_{\\mathsf{b}}(\\mathsf{p}), \\Phi_{\\mathsf{b}}(\\mathsf{q})$ 的无界泛函演算恒等式；Mathlib v4.36.0 既缺少无界自伴算子的谱定理/Borel 泛函演算，也缺少 Faddeev 量子双对数函数，无法忠实形式化。"
+    },
+    {
+     "label": "Theorem 2.7",
+     "why": "断言由三项无界自伴指数算子 $\\mathsf{O}_{m,n} = e^{\\mathsf{x}}+e^{\\mathsf{y}}+e^{-m\\mathsf{x}-n\\mathsf{y}}$ 求逆得到的算子 $\\rho_{m,n} = \\mathsf{O}_{m,n}^{-1}$ 是正定迹类算子；Mathlib v4.36.0 缺少 Weyl 量子化下的无界自伴算子定义域/本质自伴性/无界算子求逆理论，也缺少 Hilbert 空间上的迹类（trace-class / Schatten 1-类）算子 API，无法忠实形式化。"
+    },
+    {
+     "label": "Proposition 2.8",
+     "why": "给出逆算子 $\\rho_{m,n} = \\mathsf{O}_{m,n}^{-1}$ 在动量表象下的积分核 $(x|\\rho_{m,n}|y)$ 用 $\\Psi_{a,c}$ 与双曲余弦表示的公式；依赖于无界算子逆 $\\rho_{m,n}$、Faddeev 量子双对数函数 $\\Phi_{\\mathsf{b}}$ 及广义特征态 Dirac 记号下的动量表象积分核，Mathlib v4.36.0 尚无相应基础设施。"
+    },
+    {
+     "label": "Proposition 2.9",
+     "why": "断言参数变换 $(m,n,\\hbar) \\sim ((m+n)^2/m, n/m, m\\hbar)$ 在三种参数条件下对应于无界算子 $\\mathsf{O}_{m,n}(\\hbar)$ 在 $L^2(\\mathbb{R})$ 上的酉等价（由酉算子 $\\Phi_{\\mathsf{b}}(\\mathsf{p}-\\mathsf{q})$ 实现）；Mathlib v4.36.0 缺少无界自伴算子的谱泛函演算及 Faddeev 量子双对数算子，无法忠实形式化。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "给出 $\\operatorname{Tr}((f(\\mathsf{q})g(\\mathsf{p}))^L)$ 等于含 Dirac $\\delta$ 分布 $\\delta(x_1+\\dots+x_L)$ 的 $L$ 重积分公式；Mathlib v4.36.0 缺少 $L^2(\\mathbb{R})$ 迹类算子的算子迹 $\\operatorname{Tr}$ 理论，且原文使用广义函数 $\\delta(x_1+\\dots+x_L)$ 在超平面上的形式积分（此外仅假设 $f,g \\in L^1(\\mathbb{R})$ 并不足以保证 $f(\\mathsf{q})g(\\mathsf{p})$ 为有界或迹类算子），无法在 Mathlib v4.36.0 中忠实形式化。"
+    },
+    {
+     "label": "Remark 3.3",
+     "why": "断言当 $\\mathsf{b}^2 = (k+1)/(l+\\frac{1}{2}-\\frac{\\varepsilon}{6})$（满足互素条件）时，局部 $\\mathbb{P}^2$ 算子迹 $\\operatorname{Tr}\\rho_{1,1}$ 可化简为有限 $q$-Pochhammer 符号比值的显式公式；依赖无界算子逆 $\\rho_{1,1}$ 的算子迹及 Faddeev 量子双对数函数在有理 $\\mathsf{b}^2$ 处的求值公式，Mathlib v4.36.0 尚无相应定义与理论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3048": {
+   "id": "A3048",
+   "paper": "2004.14115",
+   "user": "lizaixi01",
+   "issue": 3048,
+   "at": "2026-12-13T08:27:56Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 2.6",
+     "why": "Mathlib v4.36.0 缺少抽象/具体算子系统（operator system）、完全有界范数 ‖·‖_cb、完全正映射与完全等距同构的统一理论框架。"
+    },
+    {
+     "label": "Proposition 2.8",
+     "why": "依赖单位算子系统之间的完全等距完全正同构及其在矩阵序与算子空间范数下的刻画，Mathlib v4.36.0 无算子系统与完全等距理论。"
+    },
+    {
+     "label": "Fact 2.9",
+     "why": "依赖算子系统纯态向包含它的 C*-代数的弱*紧凸延拓集 V_φ 以及 Choquet/Krein–Milman 延拓理论与算子系统态空间接口，Mathlib v4.36.0 尚未建立算子系统与 C*-代数态延拓 API。"
+    },
+    {
+     "label": "Lemma 2.10",
+     "why": "涉及一般算子空间 E 上矩阵级态空间 S_n(E) 及其放缩集 S̃_n(E) 的弱*紧性（Banach–Alaoglu 定理用于矩阵序算子空间），Mathlib v4.36.0 缺少矩阵序算子空间定义。"
+    },
+    {
+     "label": "Proposition 2.12",
+     "why": "构造非单位矩阵序算子空间的单位化 E^♯（Werner 单位化）并证明其满足 Choi–Effros 算子系统公理及泛性质，Mathlib v4.36.0 缺少矩阵序算子空间与单位化框架。"
+    },
+    {
+     "label": "Lemma 2.13",
+     "why": "依赖非单位矩阵序算子空间上的数值半径 ν_E^0 与 2×2 分块矩阵诱导范数 ν_E 的矩阵范数比较，Mathlib v4.36.0 无算子空间数值半径理论。"
+    },
+    {
+     "label": "Corollary 2.14",
+     "why": "直接推论自 Proposition 2.12 与 Lemma 2.13，依赖矩阵序算子空间的单位化函子 E ↦ E^♯ 与完全序同构，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Fact 2.16",
+     "why": "涉及单位 C*-代数纯态的乘性核刻画及与理想/完全正映射相关的 C*-代数态理论，Mathlib v4.36.0 缺少 C*-代数纯态乘性域（multiplicative domain）API。"
+    },
+    {
+     "label": "Proposition 2.17",
+     "why": "Choi–Effros 对偶定理：有限维抽象算子系统 E 的对偶空间 E^d 配备对偶矩阵序和序单位 χ 后构成抽象算子系统，Mathlib v4.36.0 缺少抽象算子系统与矩阵序对偶定义。"
+    },
+    {
+     "label": "Lemma 2.18",
+     "why": "依赖 Proposition 2.17 构造的有限维算子系统二次对偶 (E^d)^d 与 E 之间的完全序同构，Mathlib v4.36.0 无抽象算子系统理论。"
+    },
+    {
+     "label": "Proposition 2.19",
+     "why": "刻画一般算子系统间线性映射 φ 与对偶映射 φ^d 的完全正性等价，依赖抽象算子系统对偶矩阵序，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Corollary 2.20",
+     "why": "推论自 Proposition 2.17–2.19，给出算子系统正锥极射线与对偶系统纯态的一一对应，依赖算子系统对偶与态空间框架，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 2.22",
+     "why": "涉及单位算子系统的 C*-延拓与最小（essential/C*-envelope）延拓的定义，Mathlib v4.36.0 无 C*-延拓与 Šilov/Hamana 包络理论。"
+    },
+    {
+     "label": "Theorem 2.25",
+     "why": "Hamana 定理（非单位及单位算子系统的 C*-包络存在唯一性，经由内射包络与极大刚性完全正投影构造），Mathlib v4.36.0 缺少内射算子系统与 Hamana 包络理论。"
+    },
+    {
+     "label": "Corollary 2.26",
+     "why": "推论自 Theorem 2.25 与单位化 E^♯，刻画 C*_env(E) 为 E 在 C*_env(E^♯) 中生成的 C*-子代数，Mathlib v4.36.0 缺少 C*-包络理论。"
+    },
+    {
+     "label": "Proposition 2.30",
+     "why": "Arveson–Hamana Šilov 边界理想存在唯一性及商 C*-代数 A/J ≅ C*_env(E)，Mathlib v4.36.0 缺少边界理想（boundary ideal）与 C*-包络 API。"
+    },
+    {
+     "label": "Corollary 2.31",
+     "why": "推论自 Proposition 2.30：若 C*-延拓 A 为单 C*-代数则 C*_env(E) ≅ A，Mathlib v4.36.0 缺少 C*-包络与单 C*-代数延拓框架。"
+    },
+    {
+     "label": "Proposition 2.37",
+     "why": "刻画算子系统极小张量积稳定化 E ⊗_min 𝒦（𝒦 为紧算子 C*-代数）的 C*-包络及其与稳定等价的关系，Mathlib v4.36.0 缺少算子系统极小张量积与紧算子 C*-代数理论。"
+    },
+    {
+     "label": "Corollary 2.38",
+     "why": "推论自 Proposition 2.37：两单位 C*-代数作为算子系统稳定等价当且仅当作为 C*-代数稳定等价，Mathlib v4.36.0 缺少算子系统稳定等价与 C*-包络理论。"
+    },
+    {
+     "label": "Proposition 2.41",
+     "why": "证明算子系统的传播数 prop(E)（在 C*_env(E) 中生成整个代数所需的最小乘积阶数）是完全等距完全序同构不变量，Mathlib v4.36.0 缺少 C*-包络与传播数定义。"
+    },
+    {
+     "label": "Proposition 2.42",
+     "why": "证明传播数在稳定化 E ⊗_min 𝒦 下不变，依赖 Proposition 2.37 与 C*-包络及紧算子张量积，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "将 3×3 正 Toeplitz 矩阵截断基 B 的拓扑边界 ∂B 显式参数化为 T^2 × [0,1] 上由 γ(x) 线性插值给出的映射 σ 的像，依赖 3×3 秩亏 Toeplitz 矩阵的 Carathéodory 分解与代数超曲面奇点几何分析，Mathlib v4.36.0 无 Toeplitz 截断边界与代数超曲面奇点理论。"
+    },
+    {
+     "label": "Proposition 3.4",
+     "why": "证明凸集 O_{+,1} 的极端点恰好构成圆周曲线 Γ，依赖 Lemma 3.3 的边界参数化与 3×3 秩 1 Toeplitz 矩阵极端性分析。"
+    },
+    {
+     "label": "Lemma 3.5",
+     "why": "证明 3×3 Toeplitz 算子系统态空间 S 的边界 ∂S 包含于四元四次判别式超曲面 K = {d(W,X,Y,Z) = 0}，涉及四次多项式判别式与半正定对偶锥边界代数几何刻画，Mathlib v4.36.0 缺少实代数超曲面边界与对偶锥判别式工具。"
+    },
+    {
+     "label": "Theorem 3.6",
+     "why": "证明映射 ε : T^2 → O^* 给出态空间 S 极端点集 E 的满二重覆盖，且 E 同胚于 Möbius 带并等于超曲面 K 的奇异点集，依赖 Lemma 3.5 及代数曲面奇点与商拓扑（T^2/S_2 ≅ Möbius 带）分类，Mathlib v4.36.0 缺少现成的实代数奇异轨迹与商流形同胚库。"
+    },
+    {
+     "label": "Proposition 4.2",
+     "why": "计算一般 Toeplitz 算子系统的 C*-包络 C*_env(C(S^1)^(n)) ≅ M_n(ℂ) 及传播数 prop(C(S^1)^(n)) = 2，依赖 Corollary 2.31 与 C*-包络、传播数定义，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 4.3",
+     "why": "刻画 Fejér–Riesz 算子系统 C(S^1)_n 上的 S^1 完全序自同构作用、Šilov 边界为 {0} 及 C*_env(C(S^1)_n) ≅ C(S^1)，依赖 Šilov 边界理想与 C*-包络理论，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "Riesz–Fejér 定理：单位圆上非负三角/Laurent 多项式 p(z) = ∑_{k=-m}^m p_k z^k 在任意长度为 m+1 的区间 I 上可分解为 q(z)q(z)^*（其中 q 支集含于 I），依赖复分析中对称零点配对与单位圆内外根因式分解，Mathlib v4.36.0 尚未内置 Fejér–Riesz 因式分解定理。"
+    },
+    {
+     "label": "Proposition 4.5",
+     "why": "利用 Lemma 4.4 刻画算子系统 C(S^1)_n 正锥的极射线及纯态空间，依赖 Fejér–Riesz 分解与算子系统态空间框架，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Proposition 4.6",
+     "why": "证明 Toeplitz 算子系统 C(S^1)^(n) 与 Fejér–Riesz 算子系统 C(S^1)_n 的对偶 (C(S^1)_n)^d 之间存在完全序同构，依赖 Proposition 2.17 的有限维算子系统对偶理论与矩阵级 Fejér–Riesz 分解，Mathlib v4.36.0 缺失。"
+    },
+    {
+     "label": "Lemma 4.7",
+     "why": "刻画半正定二次型 Q 的根与核重合，以及与正泛函 φ 相关的正零化子 (φ^⊥)_+ 等于 {ξ^* * ξ : ξ ∈ ker Q}（由 Riesz–Fejér 分解得出），依赖 Lemma 4.4 与算子系统对偶配对。"
+    },
+    {
+     "label": "Proposition 4.8",
+     "why": "利用 Proposition 4.5–4.6 及 Corollary 2.20 的算子系统对偶给出 C(S^1)^(n)_+ 的极射线（秩 1 Toeplitz 矩阵）与纯态空间 P(C(S^1)^(n)) ≅ T^{n-1}/S_{n-1} 的刻画，依赖算子系统对偶与 Fejér–Riesz 定理。"
+    },
+    {
+     "label": "Lemma 4.9",
+     "why": "推广 Lemma 3.2 至任意 n×n 正 Toeplitz 矩阵锥 C(S^1)^(n)_+，但论文原文将超曲面写为 H := {T ∈ C(S^1)^(n) : det(T) = 0}（未显式写自伴下标），且一般维度证明依赖 Hermitian 矩阵特征值连续映射与实对称多项式，Mathlib v4.36.0 缺少一般维度特征值连续变化定理。"
+    },
+    {
+     "label": "Lemma 4.10",
+     "why": "证明对 C(S^1)_n 上任意正线性泛函 φ，φ^⊥_+ 是 (C(S^1)_n)_+ 的面且 (φ^⊥_+)^⊥_+ 是 C(S^1)^(n)_+ 中由 φ 生成的面，依赖 Proposition 4.6 的算子系统对偶与双极定理。"
+    },
+    {
+     "label": "Theorem 4.12",
+     "why": "证明秩 r ≤ n-1 的正 Toeplitz 矩阵 T 所生成的面是以 r 维单纯形为底的锥（极端点由对应于 ker Q 的 r 个单位圆点 λ_i 决定），依赖 Lemma 4.4、Lemma 4.7、Proposition 4.8 与 Lemma 4.10 的整套算子系统对偶链条。"
+    },
+    {
+     "label": "Corollary 4.13",
+     "why": "秩 r ≤ n-1 正 Toeplitz 矩阵的 Carathéodory–Vandermonde 分解 T = V Δ V^*，直接推论自 Theorem 4.12 与 Minkowski/Carathéodory 凸锥分解定理。"
+    },
+    {
+     "label": "Theorem 4.14",
+     "why": "任意秩 n×n Toeplitz 矩阵半正定当且仅当存在 Vandermonde 分解 T = V Δ V^*（含秩 n 情形减去最小特征值降秩），依赖 Corollary 4.13 与 Hermitian 矩阵最小特征值理论。"
+    },
+    {
+     "label": "Theorem 4.15",
+     "why": "证明正 Toeplitz 矩阵锥边界上行列式超曲面 H 的奇异点重数分层与矩阵秩分层完全一致（重数 m 当且仅当秩为 n - m），依赖实代数超曲面切锥/重数理论与 Theorem 4.14 的 Vandermonde 分解，Mathlib v4.36.0 缺少代数簇奇异重数理论。"
+    },
+    {
+     "label": "Proposition 4.16",
+     "why": "刻画由圆周 Dirac 算子诱导的微分映射 ∂ : C(S^1)^(n)_sa / ℝ1 → C(S^1)^(n)_{sa,0} 及其转置 ∂^t 对偶作用于 C(S^1)_n^0 的同构与保范/对偶性质，依赖 Proposition 4.6 的算子系统对偶和算子谱三元组结构。"
+    },
+    {
+     "label": "Lemma 4.17",
+     "why": "利用双极定理刻画 C(S^1)_n^0 中集合 C_- 的极集与态空间 S、以及凸包 C_+ 的双极关系，依赖 Proposition 4.16 与局部凸空间双极定理在算子系统对偶上的实现。"
+    },
+    {
+     "label": "Proposition 4.18",
+     "why": "证明 C(S^1)_n^0 关于对偶 Lipschitz 范数 ‖·‖^D 的单位球等于 ∂^t S 与 -∂^t S 的凸包，直接依赖 Lemma 4.17 的双极刻画与算子系统谱距离范数。"
+    },
+    {
+     "label": "Proposition 4.19",
+     "why": "比较 Fejér–Riesz 算子系统对偶范数 ‖a‖^* 与单位圆上 Laurent 级数 L^1 积分范数，以及 Lipschitz 截断范数不等式，依赖算子系统对偶范数、Fourier 级数 L^1 测度积分与 Riesz–Fejér 分解。"
+    },
+    {
+     "label": "Theorem 4.20",
+     "why": "刻画 Toeplitz 算子系统态空间 S 上的 Connes 谱距离 d(φ,ψ)（以原像 Φ, Ψ 及对偶范数表示），并给出其与 Monge–Kantorovich/Wasserstein 距离的比较，依赖 Proposition 4.16–4.19 与量子度量空间框架。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "在算子系统对偶意义下证明有限循环群 C*-代数 C*(C_m) 自对偶以及 C*(C_m) 与 l^∞(C_m) 的有限 Fourier 变换配对对偶，依赖 Proposition 2.17 的有限维算子系统矩阵序对偶定义，Mathlib v4.36.0 缺失抽象算子系统对偶框架。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3044": {
+   "id": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "issue": 3044,
+   "at": "2026-12-13T08:28:36Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Example 4",
+     "why": "Example 4 (label example-kasa-even-2) asserts not only that C_{D_Q} for p=5, m=4, Q(x)=Tr_1^4(x^{26}) has parameters [104,4,80] and weight enumerator 1+520z^{80}+104z^{100}, but also that the best [104,4] linear code over F_5 has minimum weight 81 (hence C_{D_Q} is almost optimal). However, the Griesmer bound for [104,4,82]_5 is 82+17+4+1=104 (which does not rule out d=82), and proving nonexistence of [104,4,82]_5 linear codes requires projective geometry / minihyper classification results over PG(3,5) that are absent from Mathlib v4.36.0; omitting the almost-optimality assertion would weaken the printed statement."
+    },
+    {
+     "label": "Example 7",
+     "why": "Example 7 (duplicate label example-kasa-even at line 755) asserts that the punctured codes C_{\\overline{D}_Q} from Examples 1, 5, 6 have parameters [40,5,24] and weight enumerator 1+90z^{24}+80z^{27}+72z^{30}, and further asserts (citing van Eupen, IEEE Trans. Inform. Theory 41, 1995) that no ternary [40,5,d] linear code exists with minimum distance d >= 25. The Griesmer bound for [40,5,25]_3 is 25+9+3+1+1=39 <= 40 and does not exclude d=25; establishing nonexistence of [40,5,25]_3 codes relies on van Eupen's specialized ternary code classification absent from Mathlib v4.36.0, and omitting the optimality assertion would weaken the printed statement."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -168247,6 +168514,790 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3043.claim_1": {
+   "id": "A3043.claim_1",
+   "form": "A3043",
+   "paper": "1501.01014",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "For any $f,g\\in L^2(\\mathbb{R})$, the operator $\\mathsf{G}\\equiv f(\\mathsf{q})g(\\mathsf{p})$ is a Hilbert--Schmidt operator.",
+   "plain": "对任意复值平方可积函数 $f, g \\in L^2(\\mathbb{R})$（关于 Lebesgue 测度），按论文第 2.2 节坐标/动量表象约定 $\\langle x|y) = e^{2\\pi i x y}$ 与 $(y|\\psi\\rangle = (\\mathcal{F}\\psi)(y) = \\int_{\\mathbb{R}} e^{-2\\pi i x y}\\psi(x)\\,dx$ 定义的混合积分核有界线性算子 $\\mathsf{G} = f(\\mathsf{q})g(\\mathsf{p})$（即 $(\\mathsf{G}\\psi)(x) = f(x)\\int_{\\mathbb{R}} e^{2\\pi i x y} g(y)(\\mathcal{F}\\psi)(y)\\,dy$）是 $L^2(\\mathbb{R})$ 上的 Hilbert–Schmidt 算子，即对 $L^2(\\mathbb{R})$ 的任意标准正交基 $(b_i)_{i\\in\\iota}$，级数 $\\sum_{i\\in\\iota}\\|\\mathsf{G}(b_i)\\|^2$ 收敛。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3043,
+    "at": "2026-12-13T08:27:17Z",
+    "module": "Audit.A3043",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3043.claim_2": {
+   "id": "A3043.claim_2",
+   "form": "A3043",
+   "paper": "1501.01014",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "If $f(x)\\equiv \\frac{e^{2\\pi hx}}{2\\cosh(\\pi\\mathsf{b} x)}$, then the function $J_f(x_1,\\dots,x_L)$ defined by the equation $J_f(x_1,\\dots,x_L)\\equiv \\int_{\\mathbb{R}}f(x_1+t)\\dots f(x_L+t)\\operatorname{d}\\! t$ has the following explicit form $J_f(x_1,\\dots,x_L)=\\frac{1}{2^L\\mathsf{b}\\sin(\\pi L(\\frac12-\\frac{h}{\\mathsf{b}}))}\\sum_{j=1}^L\\prod_{k\\ne j}\\frac{e^{2\\pi h(x_k-x_j)}}{\\sinh(\\pi\\mathsf{b}(x_k-x_j))}$.",
+   "plain": "按论文第 2–3 节全局约定（$\\mathsf{b} > 0$，$L \\in \\mathbb{Z}_{>0}$，以及使 $f \\in L^1(\\mathbb{R})$ 且与 $h = a+c-nc$ 一致的收敛条件 $|h| < \\mathsf{b}/2$），设 $f(t) = \\frac{e^{2\\pi h t}}{2\\cosh(\\pi\\mathsf{b} t)}$。在右端表达式各分母均非零的自然定义域上（即 $x_1, \\dots, x_L \\in \\mathbb{R}$ 互不相同以保证 $\\sinh(\\pi\\mathsf{b}(x_k-x_j))\\ne 0$，且 $\\sin(\\pi L(\\frac{1}{2}-\\frac{h}{\\mathsf{b}})) \\ne 0$，这与原文证明中一阶极点假设和 $1-\\lambda^{2L}\\ne 0$ 一致，并避免 Lean 中除以零返回 $0$ 的默认值陷阱），恒有 $\\int_{\\mathbb{R}}\\prod_{j=1}^L f(x_j+t)\\,dt = \\frac{1}{2^L\\mathsf{b}\\sin(\\pi L(\\frac{1}{2}-\\frac{h}{\\mathsf{b}}))}\\sum_{j=1}^L\\prod_{k\\ne j}\\frac{e^{2\\pi h(x_k-x_j)}}{\\sinh(\\pi\\mathsf{b}(x_k-x_j))}$。注：原文引理叙述未显式写出 $x_j$ 互异与 $\\sin(\\pi L(\\frac{1}{2}-\\frac{h}{\\mathsf{b}}))\\ne 0$，在这些可去 $0/0$ 奇点处右端需理解为极限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3043,
+    "at": "2026-12-13T08:27:17Z",
+    "module": "Audit.A3043",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3048.claim_1": {
+   "id": "A3048.claim_1",
+   "form": "A3048",
+   "paper": "2004.14115",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "The cone $O_+$ of positive elements is the closure of the open component of $(0,0,0,0,1)$ in the complement of the hypersurface $H := \\{(a,b,c,d,u) \\mid 2 a^2 c - 2 a^2 u + 4 a b d - 2 b^2 c - 2 b^2 u - c^2 u - d^2 u + u^3 = 0\\}$.",
+   "plain": "自伴 3×3 Toeplitz 矩阵空间 O（由 (a,b,c,d,u) ∈ ℝ^5 参数化，对角元为 u，次对角元为 a ± ib，角元为 c ± id）中的半正定矩阵锥 O_+，等于 (0,0,0,0,1) 在行列式零点超曲面 H = {(a,b,c,d,u) | 2a^2c - 2a^2u + 4abd - 2b^2c - 2b^2u - c^2u - d^2u + u^3 = 0} 补集中的连通分支的闭包。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3048,
+    "at": "2026-12-13T08:27:56Z",
+    "module": "Audit.A3048",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3048.claim_2": {
+   "id": "A3048.claim_2",
+   "form": "A3048",
+   "paper": "2004.14115",
+   "user": "lizaixi01",
+   "label": "Proposition 4.11",
+   "original": "The extreme rays of a face $F$ in a cone $K$ are extreme rays in $K$.",
+   "plain": "实向量空间 E 中凸锥 K 的面 F（即满足遗传性 x ∈ F 且 y, x - y ∈ K 蕴含 y ∈ F 的子锥）的任意极射线（由满足 0 ≤_F y ≤_F x 蕴含 y = t x (t ≥ 0) 的非零元 x 生成），都是大锥 K 中的极射线。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3048,
+    "at": "2026-12-13T08:27:56Z",
+    "module": "Audit.A3048",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3048.claim_3": {
+   "id": "A3048.claim_3",
+   "form": "A3048",
+   "paper": "2004.14115",
+   "user": "lizaixi01",
+   "label": "Proposition 5.2",
+   "original": "Let $m \\geq 2n-1$. Then any Toeplitz matrix $T \\in C(S^1)^{(n)}$ can be obtained as the compression of an $m \\times m$ circulant matrix $C$ to the upper-left $n \\times n$ corner: $T = P_n C P_n$ where $P_n$ projects onto the linear span of the first $n$ canonical basis vectors. In other words, conjugation by $P$ induces a completely positive map $C^*(C_m) \\to C(S^1)^{(n)}$.",
+   "plain": "对任意正整数 n > 0（论文 §3.1 固定 n > 0）与满足 m ≥ 2n - 1 的正整数 m，任意 n×n 复 Toeplitz 矩阵 T 均可作为某个 m×m 循环矩阵 C 的左上角 n×n 压缩 P_n C P_n 得到；反之任意 m×m 循环矩阵的左上角 n×n 压缩均为 Toeplitz 矩阵；且该压缩映射在循环矩阵代数 C*(C_m) 到 n×n Toeplitz 算子系统上是完全正的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3048,
+    "at": "2026-12-13T08:27:56Z",
+    "module": "Audit.A3048",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3048.claim_4": {
+   "id": "A3048.claim_4",
+   "form": "A3048",
+   "paper": "2004.14115",
+   "user": "lizaixi01",
+   "label": "Proposition 5.3",
+   "original": "If $2n-1$ is a prime number, then the map $\\phi$ is a completely positive bijection on the minimal tensor product $l^\\infty(C_{2n-1}) \\otimes_{\\min} C(S^1)^{(n)} \\cong M_{2n-1}(\\mathbb{C})$.",
+   "plain": "若 2n - 1 为素数，则由 φ(f ⊗ T) = ∑_{k ∈ C_{2n-1}} f_k S^k (T ⊕ 0_{n-1}) S^{-k} 定义的线性映射 φ : l^∞(C_{2n-1}) ⊗_min C(S^1)^(n) → M_{2n-1}(ℂ)（其中 S 为循环移位矩阵，极小张量积按论文证明实现为 ℬ(l^2(C_{2n-1}) ⊗ ℂ^n) 中的分块对角算子系统）是双射且完全正的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3048,
+    "at": "2026-12-13T08:27:56Z",
+    "module": "Audit.A3048",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3048.claim_5": {
+   "id": "A3048.claim_5",
+   "form": "A3048",
+   "paper": "2004.14115",
+   "user": "lizaixi01",
+   "label": "Lemma 5.4",
+   "original": "Let $C_{2n-1}$ be a cyclic group of prime order $p = 2n-1$. (i) Let $X \\subset C_{2n-1}$ be a non-empty subset $X \\neq C_{2n-1}$ and $\\chi \\in \\hat{C}_{2n-1}$ a character of $C_{2n-1}$. Then $\\sum_{g \\in X} \\chi(g) \\neq 0$. (ii) Let $0 < Q < 1$ be a self-adjoint idempotent in $\\ell^\\infty(C_{2n-1})$. Then the linear space generated by the conjugates $S^k Q S^{-k}$ (under the action of $C_{2n-1}$ on itself) is $\\ell^\\infty(C_{2n-1})$.",
+   "plain": "设 C_{2n-1} 为素数阶 p = 2n - 1 的循环群：(i) 对任意非空真子集 X ⊂ C_{2n-1} 及群特征 χ : C_{2n-1} → ℂ^×，有 ∑_{g ∈ X} χ(g) ≠ 0；(ii) 对 l^∞(C_{2n-1})（表示为对角矩阵子空间）中任意满足 0 < Q < 1 的自伴幂等元 Q，共轭族 S^k Q S^{-k}（k ∈ C_{2n-1}）的复线性张成等于整个 l^∞(C_{2n-1})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3048,
+    "at": "2026-12-13T08:27:56Z",
+    "module": "Audit.A3048",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_1": {
+   "id": "A3044.claim_1",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Let $Q(x)$ be a quadratic form over $\\mathbb{F}_p$ of rank $r$ in $m$ variables. Then $Q(x)$ is equivalent (under a change of coordinates) to one of the following three standard types: Type I: $B_r(\\bar{x})$, $r$ even; Type II: $B_{r-1}(\\bar{x}) + \\mu x_m^2$, $r$ odd; Type III: $B_{r-2}(\\bar{x}) + x_{r-1}^2 - \\varsigma x_r^2$, $r$ even; where $\\mu \\in \\{1, \\varsigma\\}$ and $\\varsigma$ is a fixed nonsquare in $\\mathbb{F}_p$. Furthermore, for any $\\zeta \\in \\mathbb{F}_p$, the number of solutions $\\bar{x} \\in \\mathbb{F}_p^m$ to the equation $Q(\\bar{x}) = \\zeta$ is: Type I: $p^{m-1} + \\nu(\\zeta)p^{m-r/2-1}$; Type II: $p^{m-1} + \\eta(\\mu\\zeta)p^{m-(r+1)/2}$; Type III: $p^{m-1} - \\nu(\\zeta)p^{m-r/2-1}$; where $\\eta$ is the quadratic (multiplicative) character of $\\mathbb{F}_p$ and $\\eta(0)$ is assumed to be $0$.",
+   "plain": "对任意奇素数 $p$、正整数 $m$ 及 $\\mathbb{F}_p$ 上 $m$ 元秩为 $r$ 的二次型 $Q$，固定 $\\mathbb{F}_p$ 中一个非平方元 $\\varsigma$，则 $Q$ 在线性坐标变换下必等价于 Type I（$r$ 偶，$B_r$）、Type II（$r$ 奇，$B_{r-1} + \\mu x_m^2$，注：原文印刷版写成 $x_m^2$ 与 $x_r^2$ 在坐标置换下等价，Lean 忠实按 $x_m^2$ 即最后坐标编码，对 $r \\le m$ 均合法）或 Type III（$r$ 偶，$r \\ge 2$，$B_{r-2} + x_{r-1}^2 - \\varsigma x_r^2$）之一，且对每个 $\\zeta \\in \\mathbb{F}_p$，方程 $Q(\\bar{x}) = \\zeta$ 的解数满足对应的精确公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_2": {
+   "id": "A3044.claim_2",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "Let $Q(x)$ be a quadratic form from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$ with full rank $m$. Then $|\\sum_{x \\in \\mathbb{F}_{p^m}} \\omega_p^{Q(x) - \\mathrm{Tr}_1^m(\\lambda x)}| = p^{m/2}$ for any $\\lambda \\in \\mathbb{F}_{p^m}$.",
+   "plain": "对任意奇素数 $p$、正整数 $m$、$p^m$ 元有限域 $F$ 及满秩（秩为 $m$）二次型 $Q : F \\to \\mathbb{F}_p$，对任意 $\\lambda \\in F$，其 Walsh 变换模长 $|\\sum_{x \\in F} \\omega_p^{Q(x) - \\mathrm{Tr}_1^m(\\lambda x)}|$ 等于 $p^{m/2}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_3": {
+   "id": "A3044.claim_3",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "Let $Q(x)$ be a quadratic Bent function from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. Define $D_Q = \\{x \\in \\mathbb{F}_{p^m}^* : Q(x) = 0\\}$. Then $|D_Q| = p^{m-1} - 1$ if $m$ is odd, and otherwise $|D_Q| = p^{m-1} + \\epsilon(p-1)p^{(m-2)/2} - 1$, where $\\epsilon = 1$ if $Q(x)$ is equivalent to Type I and $\\epsilon = -1$ if $Q(x)$ is equivalent to Type III.",
+   "plain": "设 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 为二次 Bent 函数，$D_Q = \\{x \\in \\mathbb{F}_{p^m}^* : Q(x) = 0\\}$。若 $m$ 为奇数，则 $|D_Q| = p^{m-1} - 1$；若 $m$ 为偶数，则 $|D_Q| = p^{m-1} + \\epsilon (p-1) p^{(m-2)/2} - 1$，其中 $Q$ 等价于 Type I 时 $\\epsilon = 1$，等价于 Type III 时 $\\epsilon = -1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_4": {
+   "id": "A3044.claim_4",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Lemma 4",
+   "original": "Let $Q(x)$ be a quadratic Bent function from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. For any $b \\in \\mathbb{F}_{p^m}$, define $D_{Q,b} = \\{x \\in \\mathbb{F}_{p^m}^* : Q(x) = 0 \\text{ and } \\mathrm{Tr}_1^m(bx) = 0\\}$ and $N_b = |D_{Q,b}|$. Then $N_b$ has the distribution: for even $m$, $p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1$ ($1$ time), $p^{m-2}-1$ ($(p-1)(p^{m-1}-\\epsilon p^{(m-2)/2})$ times), $p^{m-2}+\\epsilon(p-1)p^{(m-2)/2}-1$ ($p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1$ times); for odd $m$, $p^{m-1}-1$ ($1$ time), $p^{m-2}-1$ ($p^{m-1}-1$ times), $p^{m-2}+(p-1)p^{(m-3)/2}-1$ ($\\frac{p-1}{2}(p^{m-1}+p^{(m-1)/2})$ times), $p^{m-2}-(p-1)p^{(m-3)/2}-1$ ($\\frac{p-1}{2}(p^{m-1}-p^{(m-1)/2})$ times).",
+   "plain": "设 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 为二次 Bent 函数，$N_b = |\\{x \\in \\mathbb{F}_{p^m}^* : Q(x)=0, \\mathrm{Tr}_1^m(bx)=0\\}|$。当 $b$ 遍历 $\\mathbb{F}_{p^m}$ 时，$N_b$ 的多重集分布（在有理数 $\\mathbb{Q}$ 上以整数次幂表示以兼顾 $m=1$ 时 $p^{m-2}$ 和 $p^{(m-3)/2}$ 的边界）与引理 4 给出的偶 $m$ / 奇 $m$ 精确重数公式一致（即使 $m=1$ 时各项重数之和仍为 $p$，且非零重数对应的有理数值恰好相消为 $0$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_5": {
+   "id": "A3044.claim_5",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "If $m$ is odd, then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1.",
+   "plain": "对任意奇素数 $p$、正奇数 $m$ 及二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$，线性码 $\\mathcal{C}_{D_Q}$ 是 $\\mathbb{F}_p$ 上长度为 $p^{m-1}-1$、维数为 $m$ 的三重量码，且其重量分布如表 1 所示。注：印刷版全局约定为任意正整数 $m$，遗漏了 $m \\ge 3$ 的条件；当 $m=1$ 时 $D_Q = \\emptyset$，码长与维数均为 $0$（非 $m=1$），非零重量数为 $0$（非三重量码），因此印刷版命题不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_6": {
+   "id": "A3044.claim_6",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "If $m$ is even, then $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2, where $\\epsilon=1$ if $Q(x)$ is equivalent to Type I and $\\epsilon=-1$ if $Q(x)$ is equivalent to Type III.",
+   "plain": "对任意奇素数 $p$、正偶数 $m$ 及二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$，线性码 $\\mathcal{C}_{D_Q}$ 是 $\\mathbb{F}_p$ 上长度为 $p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1$、维数为 $m$ 的两重量码，且其重量分布如表 2 所示。注：印刷版遗漏了当 $\\epsilon=-1$ 时需要 $m \\ge 4$ 的条件；当 $m=2$ 且 $Q$ 为 Type III（$\\epsilon=-1$）时 $|D_Q|=0$，码为 $0$ 维且无非零重量码字，故印刷版命题不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_7": {
+   "id": "A3044.claim_7",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Corollary 1",
+   "original": "Let $\\pi(x)$ be any planar function listed above and $Q(x)=\\mathrm{Tr}_1^m(c\\pi(x))$, where $c \\in \\mathbb{F}_{p^m}^*$. Then (1) $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1 if $m$ is odd; and (2) $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2 if $m$ is even. Furthermore, $\\epsilon=\\eta(c)(-1)^{((p-1)/2)^2 (m/2)+1}$ for the planar functions listed in (a) and (b).",
+   "plain": "设 $\\pi(x)$ 为文中列出的五类平面函数 (a)–(e) 之一，$c \\in \\mathbb{F}_{p^m}^*$，$Q(x)=\\mathrm{Tr}_1^m(c\\pi(x))$。若 $m$ 为奇数，则 $\\mathcal{C}_{D_Q}$ 为表 1 的三重量 $[p^{m-1}-1, m]$ 码；若 $m$ 为偶数，则 $\\mathcal{C}_{D_Q}$ 为表 2 的两重量 $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ 码，且对 (a)、(b) 类有 $\\epsilon=\\eta(c)(-1)^{((p-1)/2)^2 (m/2)+1}$。注：印刷版允许 $m=1$（如 $p=3, m=1, \\pi(x)=x^2, c=1$），此时 $D_Q=\\emptyset$，维数为 $0 \\neq 1$，故印刷版命题不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_8": {
+   "id": "A3044.claim_8",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Example 1",
+   "original": "Let $p=3$, $m=5$, and $Q(x)=\\mathrm{Tr}_1^m(x^{10}-x^6-x^2)$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$, which agrees with the result in Corollary 1.",
+   "plain": "当 $p=3, m=5$ 且 $Q(x)=\\mathrm{Tr}_1^5(x^{10}-x^6-x^2)$ 时，对任意 $3^5$ 元域，线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[80,5,48]$ 且重量分布为 $1+90z^{48}+80z^{54}+72z^{60}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_9": {
+   "id": "A3044.claim_9",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Example 2",
+   "original": "Let $p=3$, $m=6$, $\\beta$ be a primitive element of $\\mathbb{F}_{3^6}$. When $Q(x)=\\mathrm{Tr}_1^m(x^{p^2+1})$, the Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[224,6,144]$ and weight enumerator $1+504z^{144}+224z^{162}$. When $Q(x)=\\mathrm{Tr}_1^m(\\beta x^{p^2+1})$, the Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[260,6,162]$ and weight enumerator $1+260^{162}+468z^{180}$. The computer experimental data agrees with the result in Corollary 1.",
+   "plain": "当 $p=3, m=6$ 且 $\\beta$ 为 $\\mathbb{F}_{3^6}$ 的本原元时，原文声称 $Q_1(x)=\\mathrm{Tr}_1^6(x^{10})$ 给出参数 $[224,6,144]$、重量多项式 $1+504z^{144}+224z^{162}$ 的码，而 $Q_2(x)=\\mathrm{Tr}_1^6(\\beta x^{10})$ 给出参数 $[260,6,162]$、重量多项式 $1+260z^{162}+468z^{180}$ 的码（原文第 537 行还漏印了字母 $z$，印作 $1+260^{162}+468z^{180}$）。实际上两个情形恰好写反：由推论 1 公式 $\\epsilon = \\eta(c)(-1)^{1^2 \\cdot 3 + 1} = \\eta(c)$，$c=1$ 对应 $\\epsilon=+1$，码长为 $3^5 + 2 \\cdot 3^2 - 1 = 260 \\neq 224$，而 $c=\\beta$ 对应 $\\epsilon=-1$，码长为 $224 \\neq 260$，故印刷版命题不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_10": {
+   "id": "A3044.claim_10",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Corollary 2",
+   "original": "Let $Q(x)$ be defined as $Q(x)=\\mathrm{Tr}_1^m(c x^{p^j+1})$ with $c=\\alpha^t$, $\\alpha$ primitive in $\\mathbb{F}_{p^m}$, $0\\le t\\le p^m-2$, $j\\in\\{1,\\dots,m\\}$, and $p^{\\gcd(2j,m)}-1 \\nmid \\frac{p^m-1}{2} - t(p^j-1)$. Then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1 if $m$ is odd, and for even $m$, $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2.",
+   "plain": "对任意满足 Gold 类 Bent 条件 (8) 的 $Q(x)=\\mathrm{Tr}_1^m(\\alpha^t x^{p^j+1})$，若 $m$ 为奇数则 $\\mathcal{C}_{D_Q}$ 为表 1 的三重量 $[p^{m-1}-1,m]$ 码；若 $m$ 为偶数则存在 $\\epsilon \\in \\{1,-1\\}$ 使 $\\mathcal{C}_{D_Q}$ 为表 2 的两重量 $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1,m]$ 码。注：印刷版允许 $m=1$（如 $p=3, m=1, \\alpha=2, t=0, j=1$ 满足 $2 \\nmid 1$），此时 $|D_Q|=0$，码维数为 $0 \\neq 1$，故印刷版命题不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_11": {
+   "id": "A3044.claim_11",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Corollary 3",
+   "original": "Let $m$ be even and $Q(x)=\\mathrm{Tr}_1^m(cx^{p^{m/2}+1})$ with $c+c^{p^{m/2}}\\ne 0$. Then $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2 where $\\epsilon=-1$.",
+   "plain": "对任意奇素数 $p$、正偶数 $m$ 及满足 $c+c^{p^{m/2}} \\neq 0$ 的 $c \\in \\mathbb{F}_{p^m}$，令 $Q(x)=\\mathrm{Tr}_1^m(c x^{p^{m/2}+1})$，则 $\\mathcal{C}_{D_Q}$ 为 $\\epsilon=-1$ 对应的表 2 两重量 $[p^{m-1}-(p-1)p^{(m-2)/2}-1, m]$ 码。注：当 $m=2$（如 $p=3, m=2, c=1$，$c+c^3=2 \\neq 0$）时 $|D_Q|=3-2-1=0$，码长为 $0$、维数为 $0 \\neq 2$ 且无非零重量，故印刷版遗漏 $m \\ge 4$ 条件而不成立，可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_12": {
+   "id": "A3044.claim_12",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Example 3",
+   "original": "Let $p=3$, $m=4$ and $Q(x)=\\mathrm{Tr}_1^m(x^{p^2+1})$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[20,4,12]$ and weight enumerator $1+60z^{12}+20z^{18}$, which agrees with the result in Corollary 3. This code is optimal due to the Griesmer bound.",
+   "plain": "当 $p=3, m=4$ 且 $Q(x)=\\mathrm{Tr}_1^4(x^{10})$ 时，线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[20,4,12]$ 及重量分布 $1+60z^{12}+20z^{18}$，且由 Griesmer 界（对 $d=13$ 有 $\\sum_{i=0}^3 \\lceil 13/3^i \\rceil = 13+5+2+1=21 > 20$）不存在任何 $\\mathbb{F}_3$ 上参数为 $[20,4,d]$（$d \\ge 13$）的线性码，故该码在 Griesmer 界意义下最优。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_13": {
+   "id": "A3044.claim_13",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Let $H(x)$ be the HG function defined by $H(x)=\\mathrm{Tr}_1^m(\\sum_{i=0}^\\ell u_i x^{(p^{2i}+1)/2})$ where $m=2\\ell+1$, $1 \\le s \\le 2\\ell$, $\\gcd(s,2\\ell+1)=1$, $b_0=1$, $b_{is}=(-1)^i$, $b_i=b_{2\\ell+1-i}$, $u_0=b_0/2=(p+1)/2$, $u_i=b_{2i}$ for $i=1,\\dots,\\ell$ (indexes of $b$ taken mod $2\\ell+1$). Then $Q(x)=H(x^2)$ is a quadratic Bent function.",
+   "plain": "设 $m=2\\ell+1$，$1 \\le s \\le 2\\ell$ 且 $\\gcd(s,2\\ell+1)=1$，系数 $b_k \\in \\mathbb{F}_p$ 满足 $b_0=1$、$b_{is \\bmod m}=(-1)^i$、$b_i=b_{m-i}$，$u_0=(p+1)/2$、$u_i=b_{2i \\bmod m}$（$1 \\le i \\le \\ell$），则 Helleseth–Gong 函数复合平方 $Q(x)=H(x^2)=\\mathrm{Tr}_1^m(\\sum_{i=0}^\\ell u_i x^{p^{2i}+1})$ 是 $\\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 上的二次 Bent 函数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_14": {
+   "id": "A3044.claim_14",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Corollary 4",
+   "original": "Let $m$ be odd and $Q(x)=H(x^2)$ where $H(x)$ is the HG function defined by (10). Then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1.",
+   "plain": "设 $m=2\\ell+1$ 为满足 HG 函数参数条件（含 $1 \\le s \\le 2\\ell$，从而自然蕴含 $\\ell \\ge 1$ 即 $m \\ge 3$）的奇数，$Q(x)=H(x^2)$，则 $\\mathcal{C}_{D_Q}$ 是 $\\mathbb{F}_p$ 上参数为 $[p^{m-1}-1, m]$ 且重量分布如表 1 所示的三重量线性码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_15": {
+   "id": "A3044.claim_15",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Example 5",
+   "original": "Let $p=3$, $m=5$ and the HG function in (10) be given by $H(x)=\\mathrm{Tr}_1^5(2x+2x^5+x^{41})$. Then $Q(x)=\\mathrm{Tr}_1^5(2x^2+2x^{10}+x^{82})$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$, which agrees with the result in Corollary 4.",
+   "plain": "当 $p=3, m=5$ 时，取 $s=2$ 得到的 HG 函数满足 $Q(x)=H(x^2)=\\mathrm{Tr}_1^5(2x^2+2x^{10}+x^{82})$，其对应线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[80,5,48]$ 及重量分布 $1+90z^{48}+80z^{54}+72z^{60}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_16": {
+   "id": "A3044.claim_16",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Corollary 5",
+   "original": "Let $Q(x)$ be defined as $Q(x)=\\sum_{i=0}^{\\lfloor m/2 \\rfloor} \\mathrm{Tr}_1^m(c_i x^{p^i+1})$ with $c_i \\in \\mathbb{F}_{p^m}$. If $Q(x)$ is Bent, then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1 if $m$ is odd, and for even $m$, $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2.",
+   "plain": "设多项式形式的二次函数 $Q(x)=\\sum_{i=0}^{\\lfloor m/2 \\rfloor} \\mathrm{Tr}_1^m(c_i x^{p^i+1})$ 为 Bent 函数，则 $m$ 为奇数时 $\\mathcal{C}_{D_Q}$ 为表 1 的三重量 $[p^{m-1}-1, m]$ 码，$m$ 为偶数时 $\\mathcal{C}_{D_Q}$ 为表 2 的两重量 $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ 码。注：印刷版未排除 $m=1$（如 $p=3, m=1, c_0=1$ 时 $Q(x)=x^2$ 是 Bent 函数但 $D_Q=\\emptyset$，维数为 $0 \\neq 1$），故印刷版不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_17": {
+   "id": "A3044.claim_17",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Example 6",
+   "original": "Let $p=3$, $m=5$ and $Q(x)=\\mathrm{Tr}_1^m(x^2+2x^{p+1}+x^{p^2+1})$. According to Corollary 11 in [LiNian], $Q(x)$ is a Bent function in $\\mathbb{F}_{3^5}$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$, which agrees with the result in Corollary 5.",
+   "plain": "当 $p=3, m=5$ 时，$Q(x)=\\mathrm{Tr}_1^5(x^2+2x^4+x^{10})$ 是 $\\mathbb{F}_{3^5} \\to \\mathbb{F}_3$ 上的二次 Bent 函数，且其对应线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[80,5,48]$ 及重量分布 $1+90z^{48}+80z^{54}+72z^{60}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_18": {
+   "id": "A3044.claim_18",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Corollary 6",
+   "original": "Let $m$ be odd and $Q(x)$ be any quadratic Bent functions from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. Then $\\mathcal{C}_{\\overline{D}_Q}$ is a three-weight code over $\\mathbb{F}_p$ with parameters $[(p^{m-1}-1)/(p-1), m]$ and the weight distribution in Table 3.",
+   "plain": "对任意奇素数 $p$、正奇数 $m$、二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 以及满足 $D_Q = \\mathbb{F}_p^* \\overline{D}_Q$ 且不同元素之比不在 $\\mathbb{F}_p^*$ 中的子集 $\\overline{D}_Q$，删余码 $\\mathcal{C}_{\\overline{D}_Q}$ 是长度为 $(p^{m-1}-1)/(p-1)$、维数为 $m$、重量分布如表 3 所示的三重量线性码。注：印刷版遗漏 $m \\ge 3$ 条件，当 $m=1$ 时 $\\overline{D}_Q = \\emptyset$，维数为 $0 \\neq 1$，故印刷版命题不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_19": {
+   "id": "A3044.claim_19",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Corollary 7",
+   "original": "Let $m$ be even and $Q(x)$ be any quadratic Bent functions from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. Then $\\mathcal{C}_{\\overline{D}_Q}$ is a two-weight code with parameters $[(p^{m-1}-1)/(p-1)+\\epsilon p^{(m-2)/2}, m]$ and the weight distribution in Table 4.",
+   "plain": "对任意奇素数 $p$、正偶数 $m$、二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 及射影代表集 $\\overline{D}_Q$，删余码 $\\mathcal{C}_{\\overline{D}_Q}$ 是长度为 $(p^{m-1}-1)/(p-1) + \\epsilon p^{(m-2)/2}$、维数为 $m$、重量分布如表 4 所示的两重量线性码。注：印刷版遗漏当 $\\epsilon=-1$ 时需要 $m \\ge 4$ 的条件，当 $m=2$ 且 $Q$ 为 Type III（$\\epsilon=-1$）时 $\\overline{D}_Q = \\emptyset$，维数为 $0 \\neq 2$，故印刷版命题不成立并可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_20": {
+   "id": "A3044.claim_20",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Example 8",
+   "original": "Let $\\mathcal{C}_{D_Q}$ be the linear codes with parameters $[20,4,12]$ in Example 3. The Magma program shows that $\\mathcal{C}_{\\overline{D}_Q}$ has parameters $[10,4,6]$ and weight enumerator $1+60z^6+20z^9$ which agrees with the result in Corollary 7. This code is optimal due to the Griesmer bound.",
+   "plain": "对例 3（$p=3, m=4, Q(x)=\\mathrm{Tr}_1^4(x^{10})$）对应的任意射影删余集 $\\overline{D}_Q$，删余线性码 $\\mathcal{C}_{\\overline{D}_Q}$ 具有参数 $[10,4,6]$ 及重量分布 $1+60z^6+20z^9$，且由 Griesmer 界（对 $d=7$ 有 $\\sum_{i=0}^3 \\lceil 7/3^i \\rceil = 7+3+1+1=12 > 10$）不存在任何 $\\mathbb{F}_3$ 上参数为 $[10,4,d]$（$d \\ge 7$）的线性码，故该码在 Griesmer 界意义下最优。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3044.claim_21": {
+   "id": "A3044.claim_21",
+   "form": "A3044",
+   "paper": "1506.06830",
+   "user": "lizaixi01",
+   "label": "Example 9",
+   "original": "Let $\\mathcal{C}_{D_Q}$ be the linear codes with parameters $[104,4,80]$ in Example 4. The Magma program shows that $\\mathcal{C}_{\\overline{D}_Q}$ has parameters $[26,4,20]$ and weight enumerator $1+520z^{20}+104z^{25}$, which agrees with the result in Corollary 7. This code is optimal in the sense that it meets the Griesmer bound.",
+   "plain": "对例 4（$p=5, m=4, Q(x)=\\mathrm{Tr}_1^4(x^{26})$）对应的任意射影删余集 $\\overline{D}_Q$，删余线性码 $\\mathcal{C}_{\\overline{D}_Q}$ 具有参数 $[26,4,20]$ 及重量分布 $1+520z^{20}+104z^{25}$，且达到 Griesmer 界（$\\sum_{i=0}^3 \\lceil 20/5^i \\rceil = 20+4+1+1=26$，从而不存在 $[26,4,d]$ 且 $d \\ge 21$ 的五元线性码），故该码最优。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3044,
+    "at": "2026-12-13T08:28:36Z",
+    "module": "Audit.A3044",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }

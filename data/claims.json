@@ -1300,23 +1300,6 @@
   "user": "ff66ccff",
   "at": "2026-12-10T02:50:46Z"
  },
- "1506.06830": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:19:41Z",
-  "issue": 2641,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Example example-planar-even (p=3,m=6) as printed",
-    "severity": "轻微"
-   },
-   {
-    "label": "Theorems Th-Main1 and Th-Main2 as printed for all positive m (boundary m=1; m=2,eps=-1)",
-    "severity": "轻微"
-   }
-  ]
- },
  "1111.1200": {
   "status": "done",
   "auditors": [
@@ -4302,13 +4285,6 @@
   "issue": 2838,
   "version": "v5"
  },
- "2004.14115": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:06:34Z",
-  "issue": 2842,
-  "version": "v2"
- },
  "1207.5889": {
   "user": "lizaixi01",
   "status": "claimed",
@@ -4445,13 +4421,6 @@
   "at": "2026-12-13T06:10:11Z",
   "issue": 2938,
   "version": "v2"
- },
- "1501.01014": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T06:13:10Z",
-  "issue": 2941,
-  "version": "v3"
  },
  "1201.0419": {
   "user": "lizaixi01",
