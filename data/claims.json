@@ -4274,13 +4274,6 @@
   "issue": 2777,
   "version": "v1"
  },
- "1004.1435": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T03:45:12Z",
-  "issue": 2782,
-  "version": "v1"
- },
  "1010.3884": {
   "user": "wanghaoyu-hue",
   "status": "claimed",
@@ -4619,13 +4612,6 @@
   "at": "2026-12-13T05:37:13Z",
   "issue": 2886,
   "version": "v2"
- },
- "1707.05386": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:44:22Z",
-  "issue": 2893,
-  "version": "v3"
  },
  "1711.00429": {
   "user": "zhangsan706",
