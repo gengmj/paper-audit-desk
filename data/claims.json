@@ -3688,13 +3688,6 @@
    }
   ]
  },
- "1311.4600": {
-  "user": "wanghaoyu-hue",
-  "status": "claimed",
-  "at": "2026-12-12T10:49:05Z",
-  "issue": 2543,
-  "version": "v3"
- },
  "1701.04165": {
   "user": "jacobsu371-oss",
   "status": "claimed",
@@ -4615,5 +4608,11 @@
   "at": "2026-12-13T10:51:27Z",
   "issue": 3169,
   "version": "v2"
+ },
+ "math/0406456": {
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-13T11:07:57Z",
+  "issue": 3175
  }
 }
