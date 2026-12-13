@@ -28421,7 +28421,14 @@
    ],
    "why": "所有对象均为 ZMod 4 与 ZMod 2 上的有限线性子模、多项式环、Gray 映射与汉明距离，在 Mathlib 中可完全自洽地精确定义与验证。"
   },
-  "spotlight": "里程碑 · Z4 线性码"
+  "spotlight": "里程碑 · Z4 线性码",
+  "skip_reports": [
+   {
+    "user": "Zinczinc67",
+    "issue": 2962,
+    "form": "A2962"
+   }
+  ]
  },
  {
   "id": "1012.0621",

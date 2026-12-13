@@ -32946,6 +32946,133 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2962": {
+   "id": "A2962",
+   "paper": "math/0207208",
+   "user": "Zinczinc67",
+   "issue": 2962,
+   "at": "2026-12-13T06:39:39Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "[line 665] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 752] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 771] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 809] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 828] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 843] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 861] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 945] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 996] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1295] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1385] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1521] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1533] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1706] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1750] \\begin{theo}\\label{PD}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1848] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1864] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 1962] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2117] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2152] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2266] \\begin{lem}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2277] \\begin{lem}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2286] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2313] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2325] \\begin{lem}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2341] \\begin{lem}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2354] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2444] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    },
+    {
+     "label": "[line 2516] \\begin{theo}",
+     "why": "本论文结论全部依赖 Z_4-码、Gray 映射、Kerdock/Preparata/Goethals 码、双线性/二次型、weight enumerator 与 MacWilliams 恒等式等编码理论深层对象。Mathlib 没有 Z_4-线性码、Gray 映射、码的距离/权重枚举与 MacWilliams 变换的框架，无法在其中忠实写出这些结论并给出内核可查证明。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
