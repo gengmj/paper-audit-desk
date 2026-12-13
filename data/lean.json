@@ -24800,7 +24800,11 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 0,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   },
   "A2796": {
    "id": "A2796",
@@ -24909,7 +24913,11 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 0,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   },
   "A2797": {
    "id": "A2797",
@@ -24964,7 +24972,11 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 0,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
   }
  },
  "claims": {
