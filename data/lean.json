@@ -33648,6 +33648,24 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A2999": {
+   "id": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "issue": 2999,
+   "at": "2026-12-13T07:16:34Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -156350,6 +156368,936 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_1": {
+   "id": "A2999.claim_1",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, dimension and subspace metric",
+   "original": "$\\dim(X+Y)=\\dim X+\\dim Y-\\dim(X\\cap Y)$; $\\dist(X,Y):=\\dim(X+Y)-\\dim(X\\cap Y)=\\dim X+\\dim Y-2\\dim(X\\cap Y)$.",
+   "plain": "任意有限域 L 和正整数 m，L^m 维数是 m。对所有子空间证明和与交的维数关系及两种距离表达式，并核对非负、零距离当且仅当相同、对称和三角不等式。和是子模格的上确界，非负由自然数类型给出。d_compat 证明减法无截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_2": {
+   "id": "A2999.claim_2",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Definition 2.1, elementary abelian group and cardinality",
+   "original": "$\\C$ is a vector space over $\\F_2$ under $\\boxsum$, with scalar multiplication $0\\cdot X=0$ and $1\\cdot X=X$. In particular the cardinality of a linear subspace code is a power of $2$.",
+   "plain": "用有限交换群 A 单射编号子空间，word 的像就是码。零元对应零子空间，x+x=0，平移保持距离。这等价于在码字集合上给定原文的加法，不要求它是子空间的和，也不限定码为固定基构造。任意这样的码的加法都来自二元向量空间结构，大小正好是 2 的维数次幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_3": {
+   "id": "A2999.claim_3",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equation (1)",
+   "original": "$\\dim(X\\boxsum Y)=\\dist(X,Y)\\qquad (X,Y\\in\\C)$.",
+   "plain": "在任意有限域、任意正维数下，码中两个元素的群和所对应的子空间维数等于两个子空间的距离。将二者同时平移第二个码字即得。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_4": {
+   "id": "A2999.claim_4",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equation (2)",
+   "original": "$\\langle\\mathbf 1_X,\\mathbf 1_Y\\rangle=|X\\cap Y|=2^{\\dim(X\\cap Y)}$.",
+   "plain": "任意二元子空间的元素个数是 2 的维数次幂。两指示向量在全部环境向量上逐项相乘求和得到交的基数，并包括自内积公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_5": {
+   "id": "A2999.claim_5",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equations (3) and (4)",
+   "original": "$u_X=2^{-\\dim X/2}\\mathbf 1_X$, $\\langle u_X,u_Y\\rangle=2^{-(\\dim X+\\dim Y)/2}\\,2^{\\dim(X\\cap Y)}=2^{-\\dist(X,Y)/2}$.",
+   "plain": "weight k 表示 (√2)^k 的倒数，故奇维的半次幂也精确保留。验证单位化、缩放内积和按子空间距离取权的全部等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_6": {
+   "id": "A2999.claim_6",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equations (5) and (6), Gram matrix",
+   "original": "$M=(2^{-\\dist(X,Y)/2})_{X,Y\\in\\C}$, $M_{X,Y}=2^{-\\dist(X,Y)/2}=2^{-\\dim(X\\boxsum Y)/2}$.",
+   "plain": "任意二元线性子空间码的 M 是单位化指示向量列矩阵的共轭转置乘自身，半正定，非奇异等价于列线性无关，也等价于正定。对角元为 1，逐项的距离式等于群和维数式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_7": {
+   "id": "A2999.claim_7",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3.1",
+   "original": "If the Gram matrix $M$ of (5) is nonsingular, then $|\\C|\\le 2^n$.",
+   "plain": "对每个二元线性子空间码，若 M 可逆，则码字个数至多是 2^n。由列无关消去非零归一化因子后，用实函数空间的维数作上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_8": {
+   "id": "A2999.claim_8",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Definition 3.2, character values",
+   "original": "$\\chi(g)^2=\\chi(g+g)=\\chi(0)=1$, so $\\chi(g)\\in\\{+1,-1\\}$.",
+   "plain": "取复值加法特征标 AddChar，对任意有限交换群满足每个 g 都有 g+g=0，证明取值平方为 1 且为 ±1，实部 cv 恢复原复数。此处用作者公式中的指数整除 2 的条件。例 3.7 对阶数的字面断言另作检查。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_9": {
+   "id": "A2999.claim_9",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 3.3",
+   "original": "$|\\widehat G|=|G|$; $\\sum_{g\\in G}\\chi(g)\\psi(g)=|G|$ if $\\chi=\\psi$, and $0$ otherwise. The character vectors form an orthogonal basis of $\\mathbb R^G$.",
+   "plain": "对任意有限初等阿贝尔 2 群，特征标个数等于群阶。逐对计算无共轭的实内积，同一特征标时为群阶，不同时为零。这族向量构成实函数空间的基。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_10": {
+   "id": "A2999.claim_10",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3.4 and equation (7)",
+   "original": "$\\mu_\\chi=\\sum_{Z\\in\\C}2^{-\\dim Z/2}\\chi(Z)$; $M\\chi=\\mu_\\chi\\chi$. $M$ is nonsingular if and only if $\\mu_\\chi\\ne 0$ for every character $\\chi$.",
+   "plain": "所有特征标给出非零特征向量，特征值为式 (7) 的全群求和，向量构成基。M 可逆当且仅当没有零特征值，平凡特征标的特征值严格为正。证明用群平移换元和特征标基展开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_11": {
+   "id": "A2999.claim_11",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 3.5 and equation (8)",
+   "original": "If $M$ is singular, then there is a nontrivial character $\\chi$ of $(\\C,\\boxsum)$ with $\\sum_{X\\in\\C}\\chi(X)\\,2^{-\\dim X/2}\\,\\mathbf 1_X=0$ in $\\mathbb R^{V}$.",
+   "plain": "若 Gram 矩阵奇异，则存在非平凡特征标使单位化指示向量的带符号线性组合是整个零向量。用式 (7) 和列矩阵与其 Gram 矩阵的核相同来落实范数平方论证，范数等式也独立给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_12": {
+   "id": "A2999.claim_12",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equation (9), separation over the rationals",
+   "original": "$2^{-\\dim X/2}\\in\\mathbb Q$ for even $\\dim X$, and $2^{-\\dim X/2}=2^{-(\\dim X+1)/2}\\sqrt2$ for odd $\\dim X$.",
+   "plain": "对任意自然数 k 给出权重的精确有理数或有理数乘 √2 表达，各自只在能整除时用自然数除法。再证任意两个有理系数的和式 a+b√2 为零时两项系数分别为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_13": {
+   "id": "A2999.claim_13",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equations (10) and (11)",
+   "original": "$\\sum_{X\\in\\C,\\ v\\in X}\\chi(X)\\,2^{-\\dim X/2}=0$ implies $\\sum_{X\\in\\C,\\ v\\in X,\\ \\dim X\\ {\\rm even}}\\chi(X)\\,2^{-\\dim X/2}=0$.",
+   "plain": "对每个码、特征标和坐标 v，无条件给出线性组合该坐标的公式及有理部分，即只计含 v 的偶维码字的和。若该坐标为零，有理部分也为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_14": {
+   "id": "A2999.claim_14",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equations (12), (13) and (14)",
+   "original": "$1+\\sum_{X\\ne0,\\ \\dim X\\ {\\rm even}}\\chi(X)\\,2^{-\\dim X/2}=0$; $\\sum_{X\\ne0,\\ \\dim X\\ {\\rm even}}(2^{\\dim X}-1)\\chi(X)\\,2^{-\\dim X/2}=0$; $1+\\sum_{X\\ne0,\\ \\dim X\\ {\\rm even}}\\chi(X)\\,2^{\\dim X/2}=0$.",
+   "plain": "分开算 v=0、所有非零 v、再合并算总和。ep 恰为非零偶维码字。对任意特征标先证明三项恒等式和总和是 1 加偶整数，再由式 (8) 的假设推出原文三条零等式。由此导出的矛盾用于主定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_15": {
+   "id": "A2999.claim_15",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3.6, nonsingularity and positive definiteness",
+   "original": "No nontrivial character satisfies (8), equivalently $\\mu_\\chi\\ne0$ for every character $\\chi$. Since $M$ is nonsingular, it is positive definite.",
+   "plain": "对每个二元线性子空间码，任意特征标都不会导致零关系，所有特征值非零，Gram 矩阵可逆且正定。归一化和未归一化指示向量各自线性无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_16": {
+   "id": "A2999.claim_16",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.1, Conjecture 2.2 and Theorem 3.6",
+   "original": "Every binary linear subspace code $\\C\\subseteq\\PP_2(n)$ satisfies $|\\C|\\le 2^n$.",
+   "plain": "三处为同一命题。对所有正整数 n 和所有二元线性子空间码，码字数至多 2^n。没有加全空间是码字、交封闭、等距或一维码字数等条件。证明依次用 Gram 矩阵、特征标、有理部分分离、奇偶矛盾和命题 3.1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_17": {
+   "id": "A2999.claim_17",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Equality case following Theorem 3.6",
+   "original": "$|\\C|=2^n\\iff\\{2^{-\\dim X/2}\\mathbf1_X:X\\in\\C\\}\\text{ is a basis of }\\mathbb R^V\\iff\\{\\mathbf1_X:X\\in\\C\\}\\text{ is a basis of }\\mathbb R^V$.",
+   "plain": "取等分别等价于单位化指示向量形成实函数空间的一组基、原始指示向量形成一组基。FormsBasis 要求存在取值恰为该族的基。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_18": {
+   "id": "A2999.claim_18",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Fixed basis construction after Theorem 3.6",
+   "original": "For a basis $\\{e_1,\\dots,e_n\\}$ of $\\F_2^n$, the spans of all its subsets, with the symmetric difference of index sets as linear addition, form a linear subspace code of size $2^n$.",
+   "plain": "对任意基，所有指标子集与二元向量通过 bits 双射，群加法给出对称差。每个子集的码字是对应基向量的张成空间。此码有 2^n 个码字，包含全空间和每一条坐标线。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_19": {
+   "id": "A2999.claim_19",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Example 3.7, the seven planes",
+   "original": "$H_f=\\ker f$, $\\dim H_f=2$. Distinct nonzero $f,g$ give a surjection $v\\mapsto(f(v),g(v))$, $\\dim(H_f\\cap H_g)=1$, $\\dist(H_f,H_g)=2$.",
+   "plain": "三维二元空间的七个非零线性泛函的核恰好一一给出全部二维子空间。两个不同的非零泛函线性无关，二者组成的映射到二元域的二次笛卡尔积是满射，核的交维数为 1，距离为 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_20": {
+   "id": "A2999.claim_20",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Example 3.7, equality without a fixed basis",
+   "original": "$\\C_0=\\{0\\}\\cup\\{H_f:f\\in V^*\\setminus\\{0\\}\\}$; $0\\boxsum H_f=H_f$, $H_f\\boxsum H_g=H_{f+g}$ for $f\\ne g$. $|\\C_0|=8=2^3$.",
+   "plain": "将对偶空间的零元送到零子空间，其余泛函送到自己的核，码上运算由这一双射搬运。包括零字在内的任意不同码字距离为 2，平移保距。达到上界但没有一维码字，不含全空间，因而不来自固定基。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_21": {
+   "id": "A2999.claim_21",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Example 3.7, element orders (as printed)",
+   "original": "$(\\C_0,\\boxsum)$ is an elementary abelian $2$-group of order $8$, with identity $0$ and every element of order two.",
+   "plain": "单独检查末句中 every element of order two 的字面全称断言。通过文中的加法双射在三维对偶群上取零元，阶为 1。这里指出的是字面上缺少非零限制，群的阶及初等阿贝尔性质和论文主结论均不受影响。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_22": {
+   "id": "A2999.claim_22",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Example 3.7, element orders (intended)",
+   "original": "every element of order two",
+   "plain": "按上文的初等阿贝尔群语境，把该句理解为每个非零元素的阶都等于 2，利用 f+f=0 和 f≠0 证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_23": {
+   "id": "A2999.claim_23",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Introduction and Example 3.7, Basu's equality case",
+   "original": "For $n\\ge2$, equality occurs only for the Fano-plane code in dimension three. $\\C_0$ is the unique equidistant linear code of size $2^3$ in $\\PP_2(3)$.",
+   "plain": "按本文把码看作子空间集合的约定，唯一性指码字集相同。对所有 n≥2，二元等距码达到 2^n 必须 n=3 且距离为 2。三维时其像必等于例 3.7 的零子空间加全部二维子空间。文中仅引用这一结论，这里从指示向量基和交数双计数推导。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_24": {
+   "id": "A2999.claim_24",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Introduction and after Example 3.7, Pai–Rajan characterization",
+   "original": "Under the additional hypothesis that the full space is a codeword, ... a code meeting the bound must be derived from a fixed basis.",
+   "plain": "证明任一全空间码字 t 使每个 x 与 x+t 对应互补子空间，维数相加为环境维数。在此假设和取等条件下，构造一组基及从二元向量群到码字群的加法同构，各子集的像恰为对应张成空间。文中引用该结论，此处用互补分解得到同时适配所有码字的基。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_25": {
+   "id": "A2999.claim_25",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Sections 1, 2 and 4, non-binary fields",
+   "original": "For every prime power $q>2$, some $\\PP_q(n)$ contains an equidistant linear subspace code with more than $2^n$ codewords.",
+   "plain": "对所有元素数大于 2 的有限域，存在正维数及等距线性子空间码，大小严格大于 2^n。本文引用 Basu 的存在性结论，证明用共同含一条直线的二维空间族提供统一见证。命题的维数保留存在量词。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_26": {
+   "id": "A2999.claim_26",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Section 4, characterization of the field",
+   "original": "The bound $|\\C|\\le 2^n$ holds universally precisely over the binary field.",
+   "plain": "对任意有限域，所有正维数、所有线性子空间码满足界，当且仅当域的基数是 2。用域同构将任意二元域的码搬到 ZMod 2，反向用上一项的存在性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_27": {
+   "id": "A2999.claim_27",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, general Gram matrix fact before (5)",
+   "original": "The Gram matrix of a finite family of vectors in a real inner-product space ... is positive semidefinite, and it is nonsingular if and only if the vectors are linearly independent.",
+   "plain": "任意实内积空间任意有限向量族的 Gram 矩阵半正定，可逆当且仅当向量族线性无关。不限于本文的指示向量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_28": {
+   "id": "A2999.claim_28",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3.4 and Lemma 3.5, spectrum and norm calculation",
+   "original": "$\\operatorname{spec}(M)=\\{\\mu_\\chi\\}$; $\\|w\\|^2=\\mu_\\chi\\sum_{X\\in\\C}\\chi(X)^2$.",
+   "plain": "验证实谱作为集合完全等于全体特征值的像，且对每个特征标，所给线性组合的自身点积等于特征值乘特征标取值平方和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_29": {
+   "id": "A2999.claim_29",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, quadratic basis after (9)",
+   "original": "$\\{1,\\sqrt2\\}$ is a $\\mathbb Q$-basis of $\\mathbb Q(\\sqrt2)$.",
+   "plain": "以实数中生成的中间域表示 Q(√2)。一个实数属于这个域，当且仅当它有唯一的有理数对 (a,b) 表示成 a+b√2。同时证明了张成与线性无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_30": {
+   "id": "A2999.claim_30",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Introduction, Basu's normalized minimum distance",
+   "original": "Equidistant linear subspace codes ... attain the largest normalized minimum distance in his sense.",
+   "plain": "按原文引用的 Basu 定义（arXiv:2107.10820，第 2 页），d 是不同码字间实际最小距离，l 是最大码字维数，δ=d/(2l)。最小值要求由一对不同码字取到，故排除未定义的单字情形。证明 l>0、δ≤1/2，且取等恰对应等距。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2999.claim_31": {
+   "id": "A2999.claim_31",
+   "form": "A2999",
+   "paper": "2609.33719",
+   "user": "tianhao2316-beep",
+   "label": "Introduction, complementary dimension layers",
+   "original": "This translation map therefore pairs complementary dimension layers.",
+   "plain": "若 t 是全空间码字，对每个 0≤k≤n，平移 x↦x+t 在 k 维层和 n−k 维层之间给出双射，包括两层相同或都空的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2999,
+    "at": "2026-12-13T07:16:34Z",
+    "module": "Audit.A2999",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
