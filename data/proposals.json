@@ -386,12 +386,16 @@
   "year": 2008,
   "field": "cs.NI",
   "topic": "alg",
-  "abstract": "Distributed storage systems provide reliable access to data through redundancy spread over individually unreliable nodes. Application scenarios include data centers, peer-to-peer storage systems, and storage in wireless networks. Storing data using an erasure code, in fragments spread across nodes, requires less redundancy than simple replication for the same level of reliability. However, since fragments must be periodically replaced as nodes fail, a key question is how to generate encoded fragments in a distributed way while transferring as little data as possible across the network. For an erasure coded system, a common practice to repair from a node failure is for a new node to download subsets of data stored at a number of surviving nodes, reconstruct a lost coded block using the downloaded data, and store it at the new node. We show that this procedure is sub-optimal. We introduce the notion of regenerating codes, which allow a new node to download \\emph{functions} of the stored data from the surviving nodes. We show that regenerating codes can significantly reduce the repair bandwidth. Further, we show that there is a fundamental tradeoff between storage and repair bandwidth which we theoretically characterize using flow arguments on an appropriately constructed graph. By invoking constructive results in network coding, we introduce regenerating codes that can achieve any point in this optimal tradeoff.",
   "note": "建议审计 Lemma 2 的式 (11) 及取等构造，论文规定的信息流图中，连接 k 个输出节点的收集器与源之间的最小割至少为 ∑_{0≤i<min(d,k)} min{(d−i)β,α}，且存在图取等，这是再生码存储与修复带宽权衡的关键，可用有向割的容量下界与取等实例表述。",
   "user": "KEYLUNdhdh",
   "issue": 3085,
   "at": "2026-12-13T08:34:52Z",
-  "status": "pending"
+  "status": "rejected",
+  "tries": 1,
+  "why": "式(11)的有向图割部分可能可局部形式化，但主要结论还要求忠实定义再生码、修复函数、信息流图构造以及网络编码可达性；Mathlib 缺少网络编码/分布式存储再生码的成建前置理论，无法在 5–30 行内自包含严格写出。",
+  "claim": "",
+  "mathlib": [],
+  "decided_at": "2026-12-13T09:00:29Z"
  },
  {
   "id": "1311.2369",
@@ -399,12 +403,16 @@
   "year": 2013,
   "field": "cs.CC",
   "topic": "alg",
-  "abstract": "A popular method in combinatorial optimization is to express polytopes P, which may potentially have exponentially many facets, as solutions of linear programs that use few extra variables to reduce the number of constraints down to a polynomial. After two decades of standstill, recent years have brought amazing progress in showing lower bounds for the so called extension complexity, which for a polytope P denotes the smallest number of inequalities necessary to describe a higher dimensional polytope Q that can be linearly projected on P. However, the central question in this field remained wide open: can the perfect matching polytope be written as an LP with polynomially many constraints? We answer this question negatively. In fact, the extension complexity of the perfect matching polytope in a complete n-node graph is 2^Omega(n). By a known reduction this also improves the lower bound on the extension complexity for the TSP polytope from 2^Omega(n^1/2) to 2^Omega(n).",
   "note": "建议审计 Theorem 1，对充分大的偶数 n，完全图 Kₙ 的完美匹配多面体的扩展复杂度至少为 2^(cn)（某个统一的 c>0），可用每点恰关联一条选中边的 0/1 向量凸包、线性投影和不等式条数表述，检验完美匹配的精确 LP 表述规模下界。",
   "user": "KEYLUNdhdh",
   "issue": 3088,
   "at": "2026-12-13T08:35:09Z",
-  "status": "pending"
+  "status": "rejected",
+  "tries": 1,
+  "why": "论文核心结论依赖扩展复杂度、多面体线性投影与不等式表示数量等概念；Mathlib 没有现成可用定义，且要自包含形式化这些对象及其精确最低不等式数需大量前置理论，不适合直接忠实写成简短 Lean 命题。",
+  "claim": "",
+  "mathlib": [],
+  "decided_at": "2026-12-13T09:00:29Z"
  },
  {
   "id": "0807.3917",
@@ -412,12 +420,16 @@
   "year": 2008,
   "field": "cs.IT",
   "topic": "code",
-  "abstract": "A method is proposed, called channel polarization, to construct code sequences that achieve the symmetric capacity $I(W)$ of any given binary-input discrete memoryless channel (B-DMC) $W$. The symmetric capacity is the highest rate achievable subject to using the input letters of the channel with equal probability. Channel polarization refers to the fact that it is possible to synthesize, out of $N$ independent copies of a given B-DMC $W$, a second set of $N$ binary-input channels $\\{W_N^{(i)}:1\\le i\\le N\\}$ such that, as $N$ becomes large, the fraction of indices $i$ for which $I(W_N^{(i)})$ is near 1 approaches $I(W)$ and the fraction for which $I(W_N^{(i)})$ is near 0 approaches $1-I(W)$. The polarized channels $\\{W_N^{(i)}\\}$ are well-conditioned for channel coding: one need only send data at rate 1 through those with capacity near 1 and at rate 0 through the remaining. Codes constructed on the basis of this idea are called polar codes. The paper proves that, given any B-DMC $W$ with $I(W)&gt;0$ and any target rate $R &lt; I(W)$, there exists a sequence of polar codes $\\{{\\mathscr C}_n;n\\ge 1\\}$ such that ${\\mathscr C}_n$ has block-length $N=2^n$, rate $\\ge R$, and probability of block error under successive cancellation decoding bounded as $P_{e}(N,R) \\le \\bigoh(N^{-\\frac14})$ independently of the code rate. This performance is achievable by encoders and decoders with complexity $O(N\\log N)$ for each.",
   "note": "建议审计 Proposition 5 的式 (26)–(28)，在论文的单步极化变换下，二元输入信道满足 Z(W⁺)=Z(W)²、Z(W⁻)≤2Z(W)−Z(W)² 及 Z(W⁻)≥Z(W)≥Z(W⁺)，这些极化码的核心递推关系可由转移概率、平方根与求和直接表述。",
   "user": "KEYLUNdhdh",
   "issue": 3087,
   "at": "2026-12-13T08:36:45Z",
-  "status": "pending"
+  "status": "rejected",
+  "tries": 1,
+  "why": "该主要结论需要完整定义 B-DMC、互信息/对称容量、极化信道变换、极化码构造、逐次抵消解码及算法复杂度与渐近界，Mathlib 缺少这些信息论与编码算法前置且远非 5-30 行可补；Proposition 5 的递推不等式不等于论文主定理。",
+  "claim": "",
+  "mathlib": [],
+  "decided_at": "2026-12-13T09:00:29Z"
  },
  {
   "id": "1111.0837",
@@ -425,12 +437,16 @@
   "year": 2011,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "We solve a 20-year old problem posed by Yannakakis and prove that there exists no polynomial-size linear program (LP) whose associated polytope projects to the traveling salesman polytope, even if the LP is not required to be symmetric. Moreover, we prove that this holds also for the cut polytope and the stable set polytope. These results were discovered through a new connection that we make between one-way quantum communication protocols and semidefinite programming reformulations of LPs.",
   "note": "建议审计 Theorem 12，完全图的旅行商巡回关联向量的凸包 TSP(n) 的扩展复杂度为 2^{Ω(√n)}，可写成存在 c>0 和 N 使对所有 n≥N，任何投影恰为该凸包的线性扩展表述至少含 2^(c√n) 条不等式，等式不计数，直接刻画精确 LP 表述的规模下界。",
   "user": "KEYLUNdhdh",
   "issue": 3086,
   "at": "2026-12-13T08:38:03Z",
-  "status": "pending"
+  "status": "rejected",
+  "tries": 1,
+  "why": "该结论的核心对象是“TSP 多面体、线性扩展表述、投影、扩展复杂度、不等式条数下界”等有限维多面体/LP 概念，Mathlib 没有现成定义，且要忠实表达需大量构建多面体、扩展表述和 LP 可行域等前置理论。",
+  "claim": "",
+  "mathlib": [],
+  "decided_at": "2026-12-13T09:00:29Z"
  },
  {
   "id": "1306.1154",
@@ -438,11 +454,20 @@
   "year": 2013,
   "field": "cs.IT",
   "topic": "code",
-  "abstract": "This paper considers compressed sensing and affine rank minimization in both noiseless and noisy cases and establishes sharp restricted isometry conditions for sparse signal and low-rank matrix recovery. The analysis relies on a key technical tool which represents points in a polytope by convex combinations of sparse vectors. The technique is elementary while leads to sharp results. It is shown that for any given constant $t\\ge {4/3}$, in compressed sensing $δ_{tk}^A &lt; \\sqrt{(t-1)/t}$ guarantees the exact recovery of all $k$ sparse signals in the noiseless case through the constrained $\\ell_1$ minimization, and similarly in affine rank minimization $δ_{tr}^\\mathcal{M}&lt; \\sqrt{(t-1)/t}$ ensures the exact reconstruction of all matrices with rank at most $r$ in the noiseless case via the constrained nuclear norm minimization. Moreover, for any $ε&gt;0$, $δ_{tk}^A&lt;\\sqrt{\\frac{t-1}{t}}+ε$ is not sufficient to guarantee the exact recovery of all $k$-sparse signals for large $k$. Similar result also holds for matrix recovery. In addition, the conditions $δ_{tk}^A &lt; \\sqrt{(t-1)/t}$ and $δ_{tr}^\\mathcal{M}&lt; \\sqrt{(t-1)/t}$ are also shown to be sufficient respectively for stable recovery of approximately sparse signals and low-rank matrices in the noisy case.",
   "note": "建议审计 Lemma 1.1，对 α>0 和正整数 s，实向量 v 满足 ‖v‖∞≤α 且 ‖v‖₁≤sα 当且仅当 v 属于所有满足 supp(u)⊆supp(v)、支撑大小≤s、‖u‖₁=‖v‖₁、‖u‖∞≤α 的 u 的凸包，这是稀疏恢复的关键引理，可用有限求和、支撑集和 convexHull 表述。",
   "user": "KEYLUNdhdh",
   "issue": 3089,
   "at": "2026-12-13T08:38:17Z",
-  "status": "pending"
+  "status": "rejected",
+  "tries": 1,
+  "why": "推荐 Lemma 虽可形式化，但低秩分支依赖核范数/奇异值分解等 Mathlib 不现成对象，且摘要未给出稳定噪声界与 sharpness 的可精确形式化量化。",
+  "claim": "",
+  "mathlib": [
+   "Function.support",
+   "Real.sqrt",
+   "Matrix.rank",
+   "PiLp"
+  ],
+  "decided_at": "2026-12-13T09:00:29Z"
  }
 ]
