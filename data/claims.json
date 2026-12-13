@@ -3670,14 +3670,12 @@
   ]
  },
  "1205.2050": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "qyssz"
-  ],
-  "user": "qyssz",
-  "at": "2026-12-10T12:45:58Z",
-  "leads": [
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-13T04:37:39Z",
+  "issue": 2818,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "BPS charge sign statement (line841)",
     "severity": "笔误"
