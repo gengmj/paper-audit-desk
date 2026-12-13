@@ -27711,5 +27711,4927 @@
    "why": "t(N) 用几行定义即可，结论是确定的渐近式和显式不等式；c₀ 需按论文中的公式写出"
   },
   "spotlight": "陶哲轩"
+ },
+ {
+  "id": "math/0409186",
+  "title": "Robust Uncertainty Principles: Exact Signal Reconstruction from Highly Incomplete Frequency Information",
+  "year": 2004,
+  "field": "math.NA",
+  "topic": "other",
+  "citations": 17078,
+  "citations_checked": true,
+  "why": "证明当离散信号支撑集大小满足上界条件时，以至少 1-O(N^{-M}) 的概率可通过部分随机傅里叶系数上的 l1 极小化（及全变差极小化）精确重构信号。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Complex",
+    "Finset",
+    "Finset.sum",
+    "Finset.card",
+    "Real.log",
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "核心对象仅为有限维复向量空间上的离散傅里叶变换、l1 凸优化与有限概率空间，Mathlib 的有限和、复数与概率测度可直接支撑形式化。"
+  },
+  "spotlight": "里程碑 · 压缩感知"
+ },
+ {
+  "id": "1607.00133",
+  "title": "Deep Learning with Differential Privacy",
+  "year": 2016,
+  "field": "stat.ML",
+  "topic": "alg",
+  "citations": 10910,
+  "citations_checked": true,
+  "why": "在差分隐私框架下建立深度学习随机梯度训练的精细隐私代价分析与组合隐私预算上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "ProbabilityTheory.gaussianReal",
+    "MeasureTheory.integral",
+    "Real.exp",
+    "Real.log",
+    "Finset.sum"
+   ],
+   "why": "高斯机制、概率测度、对数矩生成函数组合性与尾部概率界均可直接基于 Mathlib 测度论与高斯分布形式化。"
+  },
+  "spotlight": "AI 理论 · 差分隐私"
+ },
+ {
+  "id": "math/0406456",
+  "title": "Least Angle Regression",
+  "year": 2004,
+  "field": "math.ST",
+  "topic": "other",
+  "citations": 10879,
+  "citations_checked": true,
+  "why": "证明最小角回归（LARS）算法的简单修正可精确计算全部 Lasso 解路径，另一修正则精确实现前向分步线性回归。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "EuclideanSpace",
+    "InnerProductSpace",
+    "ConvexOn",
+    "Finset.sum",
+    "Real"
+   ],
+   "why": "LARS、Lasso 与前向分步回归均为有限维欧氏空间上的线性代数与凸二次优化问题，KKT 最优性与分段线性路径可用 Mathlib 矩阵与凸分析工具刻画。"
+  },
+  "spotlight": "里程碑 · 最小角回归"
+ },
+ {
+  "id": "math/0502327",
+  "title": "Decoding by Linear Programming",
+  "year": 2005,
+  "field": "math.MG",
+  "topic": "other",
+  "citations": 7937,
+  "citations_checked": true,
+  "why": "在有限等距条件 δ_S + θ_S + θ_{S,2S} < 1 下，证明通过 ℓ₁ 最小化线性规划可从含稀疏误差的线性观测中精确恢复原信号。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "EuclideanSpace",
+    "Finset.sum",
+    "Finset.card",
+    "Real"
+   ],
+   "why": "核心对象是有限维实矩阵、向量支集基数与 ℓ₁/ℓ₂ 范数不等式，Mathlib 线性代数与有限和工具齐全。"
+  },
+  "spotlight": "陶哲轩 · 压缩感知"
+ },
+ {
+  "id": "math/0503066",
+  "title": "Stable Signal Recovery from Incomplete and Inaccurate Measurements",
+  "year": 2005,
+  "field": "math.NA",
+  "topic": "other",
+  "citations": 7859,
+  "citations_checked": true,
+  "why": "在受限等距条件 δ_{3S} + 3δ_{4S} < 2 下，证明带噪 ℓ₁ 约束优化对稀疏与可压缩信号均给出与噪声上界 ε 成正比的稳定恢复误差界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "EuclideanSpace",
+    "Finset.sum",
+    "Finset.card",
+    "Real.sqrt"
+   ],
+   "why": "定理完全建立在有限维欧氏向量、受限等距常数与范数三角不等式上，可用 Mathlib 线性代数与实分析自包含写出。"
+  },
+  "spotlight": "陶哲轩 · 稳定稀疏恢复"
+ },
+ {
+  "id": "0912.3599",
+  "title": "Robust Principal Component Analysis?",
+  "year": 2009,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 7455,
+  "citations_checked": true,
+  "why": "证明在适当条件下，求解核范数与 L1 范数加权和的凸优化问题（主成分追踪）可在正比例元素被任意破坏或缺失时精确恢复低秩与稀疏矩阵分量。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "Matrix.trace",
+    "Matrix.IsHermitian",
+    "Matrix.PosSemidef",
+    "ConvexOn",
+    "ProbabilityTheory.iIndepFun",
+    "Real.log"
+   ],
+   "why": "主成分追踪涉及有限维矩阵秩、半正定/迹刻画的核范数、凸对偶与有限样本概率集中不等式，核心对象可直接在 Mathlib 矩阵与概率框架下表达。"
+  },
+  "spotlight": "里程碑 · 鲁棒主成分"
+ },
+ {
+  "id": "1011.0686",
+  "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+  "year": 2010,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 4927,
+  "citations_checked": true,
+  "why": "证明将模仿学习与结构化预测归约到无悔在线学习后，迭代训练得到的平稳确定性策略在其自身诱导的观测分布下具有有保证的性能上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "PMF",
+    "Finset.sum",
+    "Real",
+    "ConvexOn",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.integral"
+   ],
+   "why": "有限时域序贯决策、诱导状态分布与在线学习遗憾界可用有限概率分布、有限和与凸分析直接定义并形式化。"
+  },
+  "spotlight": "CMU · 在线学习"
+ },
+ {
+  "id": "1812.06127",
+  "title": "Federated Optimization in Heterogeneous Networks",
+  "year": 2018,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 4925,
+  "citations_checked": true,
+  "why": "证明联邦优化框架 FedProx 在数据非独立同分布（统计异质性）和设备可变局部计算量（系统异质性）下的理论收敛性保证。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "HasGradientAt",
+    "LipschitzWith",
+    "Finset.sum",
+    "PMF",
+    "Real"
+   ],
+   "why": "有限设备采样下的光滑非凸近端优化收敛不等式仅需有限维欧氏空间、梯度 Lipschitz 条件与有限离散期望，可自包含形式化。"
+  },
+  "spotlight": "CMU · 联邦优化"
+ },
+ {
+  "id": "1610.02413",
+  "title": "Equality of Opportunity in Supervised Learning",
+  "year": 2016,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 4688,
+  "citations_checked": true,
+  "why": "提出监督学习中的机会均等公平准则，证明对任意已学预测器可通过最优后处理消除歧视，并刻画仅依赖联合统计量的无感知公平性检验的固有识别极限。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "PMF",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Finset",
+    "Finset.sum",
+    "convexHull",
+    "Real",
+    "Bool"
+   ],
+   "why": "二元标签、敏感属性与随机后处理预测器均定义于有限联合分布上，最优公平调整与无感知检验不可区分性可用 Mathlib 概率分布与凸包工具直接形式化。"
+  },
+  "spotlight": "AI 理论 · 机会均等公平"
+ },
+ {
+  "id": "1910.06378",
+  "title": "SCAFFOLD: Stochastic Controlled Averaging for Federated Learning",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 4551,
+  "citations_checked": true,
+  "why": "证明 FedAvg 在非独立同分布数据下因客户端漂移存在紧收敛速率瓶颈，并证明基于控制变量的 SCAFFOLD 算法收敛率不受数据异质性或采样影响且在二次目标上可利用数据相似性进一步加速。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "InnerProductSpace",
+    "ConvexOn",
+    "HasGradientAt",
+    "LipschitzWith",
+    "Finset.sum",
+    "ProbabilityTheory.variance",
+    "MeasureTheory.integral"
+   ],
+   "why": "联邦优化迭代算法、光滑凸函数及有限客户端随机梯度期望界均可在 Mathlib 的欧氏空间微积分与概率工具中自洽定义并形式化。"
+  }
+ },
+ {
+  "id": "1810.00826",
+  "title": "How Powerful are Graph Neural Networks?",
+  "year": 2018,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 4309,
+  "citations_checked": true,
+  "why": "刻画邻域聚合型图神经网络的图结构区分能力上限不超过 Weisfeiler-Lehman 图同构测试，证明 GCN 与 GraphSAGE 无法区分若干简单图结构，并构造出在可数特征下与 1-WL 同等强表达力的最优 GNN 架构。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "Multiset",
+    "Finset",
+    "Finset.sum",
+    "Fintype",
+    "Function.Injective",
+    "Real"
+   ],
+   "why": "有限简单图、邻域多重集、单射聚合函数与 1-WL 迭代细化均可用 Mathlib 的 SimpleGraph、Multiset 与 Function.Injective 在数十行内精确定义。"
+  },
+  "spotlight": "MIT · AI 理论"
+ },
+ {
+  "id": "1010.2955",
+  "title": "Robust Recovery of Subspace Structures by Low-Rank Representation",
+  "year": 2010,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 3774,
+  "citations_checked": true,
+  "why": "证明低秩表示（LRR）在无噪时精确捕获真实多子空间结构，在存在离群点时满足条件下可精确恢复原数据行空间并检测离群点，在任意误差下亦具近似恢复保证。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "Matrix.trace",
+    "Matrix.PosSemidef",
+    "Submodule",
+    "Subspace",
+    "ConvexOn",
+    "EuclideanSpace"
+   ],
+   "why": "核心对象为有限维实矩阵、线性子空间、矩阵秩与核范数凸优化，均可基于 Mathlib 矩阵与子模理论直接刻画。"
+  },
+  "spotlight": "北大 · 矩阵恢复"
+ },
+ {
+  "id": "2006.04779",
+  "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+  "year": 2020,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 3499,
+  "citations_checked": true,
+  "why": "证明保守 Q 学习（CQL）所学习的 Q 函数给出当前策略真实期望价值的下界，并在策略迭代中提供理论策略改进保证。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "PMF",
+    "Matrix",
+    "Matrix.mulVec",
+    "Finset.sum",
+    "Real"
+   ],
+   "why": "表格型有限状态动作 MDP、Bellman 算子与保守正则化价值下界完全属于有限维线性代数与离散概率，易于在 Lean 4 中自包含定义。"
+  },
+  "spotlight": "Berkeley · 强化学习"
+ },
+ {
+  "id": "1901.08573",
+  "title": "Theoretically Principled Trade-off between Robustness and Accuracy",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 3391,
+  "citations_checked": true,
+  "why": "将对抗鲁棒误差分解为自然分类误差与边界误差之和，利用分类校准损失给出在所有概率分布与可测预测器上一致最紧的可微上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.integral",
+    "ConvexOn",
+    "MetricSpace",
+    "Metric.ball",
+    "Real"
+   ],
+   "why": "基于概率测度空间、度量球邻域与一维凸代理损失的误差分解及紧性定理完全可利用 Mathlib 测度论与凸分析直接形式化。"
+  },
+  "spotlight": "CMU · 对抗鲁棒"
+ },
+ {
+  "id": "1803.01498",
+  "title": "Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates",
+  "year": 2018,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 3286,
+  "citations_checked": true,
+  "why": "在存在 α 比例拜占庭故障节点的分布式学习中，证明基于坐标中位数与截断均值的梯度聚合算法达到最优统计收敛速率。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "HasGradientAt",
+    "ConvexOn",
+    "Finset.sum",
+    "Real.sqrt",
+    "ProbabilityTheory.IndepFun"
+   ],
+   "why": "核心结论是有限维向量顺序统计量、光滑/强凸函数梯度下降与次高斯集中不等式，Mathlib 实分析与概率库完备。"
+  },
+  "spotlight": "Berkeley · 分布式学习"
+ },
+ {
+  "id": "1907.02189",
+  "title": "On the Convergence of FedAvg on Non-IID Data",
+  "year": 2019,
+  "field": "stat.ML",
+  "topic": "alg",
+  "citations": 2621,
+  "citations_checked": true,
+  "why": "在非独立同分布数据上的强凸光滑目标下，FedAvg 在全参与及部分设备参与方案下均具 O(1/T) 收敛率，且若学习率 η 不衰减则解距最优点至少偏离 Ω(η)。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "ConvexOn",
+    "HasGradientAt",
+    "LipschitzWith",
+    "Finset.sum",
+    "MeasureTheory.integral",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "FedAvg 迭代与强凸光滑假设可在有限维欧氏空间直接定义，收敛上界与常数步长下界仅需初等凸优化不等式与有限期望放缩。"
+  },
+  "spotlight": "北大 · 优化理论"
+ },
+ {
+  "id": "0903.1476",
+  "title": "The Power of Convex Relaxation: Near-Optimal Matrix Completion",
+  "year": 2009,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 2476,
+  "citations_checked": true,
+  "why": "证明对满足强非相干条件的低秩矩阵，仅随机观测 O(μ²nr log⁶ n) 个元素即可通过核范数凸松弛以高概率唯一精确恢复原矩阵。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "Matrix.trace",
+    "Matrix.PosSemidef",
+    "Real.log",
+    "MeasureTheory.Measure"
+   ],
+   "why": "涉及有限维矩阵秩、迹范数与有限样本随机采样概率界，Mathlib 矩阵与概率测度基础构件完备。"
+  },
+  "spotlight": "陶哲轩 · 矩阵补全"
+ },
+ {
+  "id": "0802.3922",
+  "title": "Constrained Consensus",
+  "year": 2008,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 2236,
+  "citations_checked": true,
+  "why": "在时变连通网络上为分布式投影一致算法建立收敛性与收敛速率定理，并分析带局部凸约束集合交集的分布式投影次梯度优化算法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "Convex",
+    "ConvexOn",
+    "Matrix",
+    "Finset.sum",
+    "Filter.Tendsto",
+    "dist"
+   ],
+   "why": "有限智能体的双随机加权矩阵、闭凸集投影与凸目标次梯度迭代收敛完全可在 Mathlib 有限维凸分析与序列极限框架下形式化。"
+  },
+  "spotlight": "MIT · 分布式优化"
+ },
+ {
+  "id": "1309.5549",
+  "title": "Stochastic First- and Zeroth-order Methods for Nonconvex Stochastic Programming",
+  "year": 2013,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 2235,
+  "citations_checked": true,
+  "why": "针对非凸光滑随机规划提出随机步停梯度法（RSG）及其零阶变体，严格证明到达 ε-近似驻点的期望梯度范数上界与近最优迭代复杂度。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "HasGradientAt",
+    "LipschitzWith",
+    "PMF",
+    "Finset.sum",
+    "Real.sqrt"
+   ],
+   "why": "仅依赖有限维光滑函数梯度、Lipschitz 梯度条件、离散停止分布 PMF 与求和不等式，Mathlib 零件齐全。"
+  },
+  "spotlight": "优化理论 · 非凸随机梯度"
+ },
+ {
+  "id": "quant-ph/9608006",
+  "title": "Quantum Error Correction via Codes over GF(4)",
+  "year": 1996,
+  "field": "quant-ph",
+  "topic": "code",
+  "citations": 2132,
+  "citations_checked": true,
+  "why": "证明量子纠错稳定子码构造可等价转化为有限域 GF(4) 上关于迹内积自正交的加性码问题，并给出若干新码构造与码参数上下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "GaloisField",
+    "FiniteField",
+    "Submodule",
+    "Subgroup",
+    "hammingNorm",
+    "hammingDist",
+    "Matrix",
+    "Fintype.card"
+   ],
+   "why": "GF(4) 有限域、加性子群、迹内积、Hamming 距离及有限维矩阵均在 Mathlib 中完备支持，概念可在极少代码内精确定义。"
+  },
+  "spotlight": "里程碑 · 量子纠错码"
+ },
+ {
+  "id": "1605.02541",
+  "title": "Mean Absolute Percentage Error for regression models",
+  "year": 2016,
+  "field": "stat.ML",
+  "topic": "alg",
+  "citations": 1906,
+  "citations_checked": true,
+  "why": "证明平均绝对百分比误差（MAPE）下最优回归模型的存在性、基于 MAPE 的经验风险最小化（ERM）的普遍一致性，以及 MAPE 最优化与加权 MAE 回归的等价性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.integral",
+    "ProbabilityTheory.iIndepFun",
+    "Filter.Tendsto",
+    "Real"
+   ],
+   "why": "最优预测器刻画、加权测度等价变换及经验风险收敛均仅涉及基础测度积分与独立同分布概率收敛，可直接基于 Mathlib 形式化。"
+  }
+ },
+ {
+  "id": "0808.3572",
+  "title": "Model-Based Compressive Sensing",
+  "year": 2008,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 1880,
+  "citations_checked": true,
+  "why": "建立基于结构化信号模型的压缩感知理论与受限放大性质（RAmP），证明在该充分条件下可对小波树和块稀疏等结构化可压缩信号给出具性能保证的稳健恢复并降低测量数。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "PiLp",
+    "Matrix",
+    "Matrix.mulVec",
+    "Submodule",
+    "ProbabilityTheory.HasSubgaussianMGF",
+    "Asymptotics.IsBigO",
+    "Real.log"
+   ],
+   "why": "结构化稀疏子空间并集、测量矩阵及模型 RIP/RAmP 条件均属于有限维欧氏空间线性代数与亚高斯浓度不等式范畴，Mathlib 具备完备基础。"
+  },
+  "spotlight": "Princeton · 压缩感知"
+ },
+ {
+  "id": "1803.01422",
+  "title": "DAGs with NO TEARS: Continuous Optimization for Structure Learning",
+  "year": 2018,
+  "field": "stat.ML",
+  "topic": "alg",
+  "citations": 1868,
+  "citations_checked": true,
+  "why": "提出实矩阵上光滑且精确的有向无环图（DAG）无环性代数刻画，从而将组合式贝叶斯网络结构学习精确转化为实矩阵上的连续优化问题。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.trace",
+    "Real",
+    "Rel",
+    "TransGen",
+    "Differentiable",
+    "HasGradientAt",
+    "tsum"
+   ],
+   "why": "有向图的无环性、实矩阵迹与矩阵指数幂级数及其梯度均可直接基于 Mathlib 的 Matrix、Rel、TransGen 与微分库简洁形式化。"
+  },
+  "spotlight": "CMU · 因果发现"
+ },
+ {
+  "id": "cs/0602007",
+  "title": "Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data",
+  "year": 2006,
+  "field": "cs.CR",
+  "topic": "seq",
+  "citations": 1812,
+  "citations_checked": true,
+  "why": "给出模糊提取器与安全草图的形式化安全定义，并针对汉明距离、编辑距离和集合对称差等度量构造近最优的纠错密钥提取方案并证明其安全性与熵损界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MetricSpace",
+    "dist",
+    "hammingDist",
+    "Fintype",
+    "Finset",
+    "PMF",
+    "Real.log",
+    "LinearMap"
+   ],
+   "why": "核心对象为有限度量空间、汉明距离、最小熵与线性纠错码，均可基于 Mathlib 度量空间、离散概率与线性映射直接定义。"
+  }
+ },
+ {
+  "id": "1710.08005",
+  "title": "Smart \"Predict, then Optimize\"",
+  "year": 2017,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 1686,
+  "citations_checked": true,
+  "why": "利用对偶理论构造“先预测后优化”决策误差（SPO 损失）的凸代理损失 SPO+，并证明在温和分布条件下 SPO+ 损失相对于 SPO 损失具有统计一致性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "InnerProductSpace",
+    "Convex",
+    "ConvexOn",
+    "IsCompact",
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.integral"
+   ],
+   "why": "线性目标优化的可行紧凸集、凸代理损失上界与期望风险一致性定理仅依赖有限维凸分析与测度积分，Mathlib 工具完备。"
+  },
+  "spotlight": "Berkeley · 优化理论"
+ },
+ {
+  "id": "math/0207208",
+  "title": "The Z_4-Linearity of Kerdock, Preparata, Goethals and Related Codes",
+  "year": 2002,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 1605,
+  "citations_checked": true,
+  "why": "证明 Nordstrom-Robinson、Kerdock、修正 Preparata 与 Goethals 等非线性二元码均为 Z_4 扩展循环线性码在 Gray 映射下的二元像，从而解释其距离不变性与对偶重量分布，并判定一二阶 Reed-Muller 码 Z_4 线性而 n≥32 扩展 Hamming 码与 Golay 码非 Z_4 线性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "ZMod",
+    "Submodule",
+    "hammingDist",
+    "hammingNorm",
+    "Polynomial",
+    "Finset.card",
+    "Finset.sum"
+   ],
+   "why": "所有对象均为 ZMod 4 与 ZMod 2 上的有限线性子模、多项式环、Gray 映射与汉明距离，在 Mathlib 中可完全自洽地精确定义与验证。"
+  },
+  "spotlight": "里程碑 · Z4 线性码"
+ },
+ {
+  "id": "1012.0621",
+  "title": "The Convex Geometry of Linear Inverse Problems",
+  "year": 2010,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 1450,
+  "citations_checked": true,
+  "why": "利用原子范数与切锥高斯宽度，建立线性逆问题凸松弛精确恢复的几何充分必要条件与所需随机高斯观测数上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "Convex",
+    "convexHull",
+    "LinearMap",
+    "MeasureTheory.Measure",
+    "ProbabilityTheory.gaussianReal"
+   ],
+   "why": "核心对象是有限维凸包、切锥、线性映射与标准高斯随机向量，Mathlib 凸分析与高斯测度工具可直接支撑。"
+  },
+  "spotlight": "MIT · 凸几何优化"
+ },
+ {
+  "id": "1005.2012",
+  "title": "Dual Averaging for Distributed Optimization: Convergence Analysis and Network Scaling",
+  "year": 2010,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 1434,
+  "citations_checked": true,
+  "why": "证明了网络上分布式对偶平均次梯度算法在确定性与随机设置下收敛迭代数与网络谱隙成反比，并给出匹配的理论下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "ConvexOn",
+    "StrictConvexOn",
+    "LipschitzWith",
+    "Matrix",
+    "Matrix.mulVec",
+    "EuclideanSpace",
+    "Finset.sum",
+    "MeasureTheory.integral"
+   ],
+   "why": "算法涉及有限维非光滑凸函数、双随机通信矩阵及其谱隙，可在 Mathlib 中用凸分析与有限维矩阵乘法完整形式化。"
+  },
+  "spotlight": "Berkeley · 优化理论"
+ },
+ {
+  "id": "1205.5073",
+  "title": "Secure estimation and control for cyber-physical systems under adversarial attacks",
+  "year": 2012,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 1433,
+  "citations_checked": true,
+  "why": "刻画线性系统在部分传感器或执行器遭对抗攻击时的状态估计抗攻击能力，分析抗攻击状态估计算法的恢复性能，并证明抗攻击输出反馈镇定问题满足估计与控制的分离原理。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "Matrix.rank",
+    "Subspace",
+    "Finset",
+    "Finset.card",
+    "ConvexOn",
+    "Filter.Tendsto"
+   ],
+   "why": "离散时间线性控制系统、稀疏攻击向量支持集、凸优化估计器与闭环渐近稳定性均可直接用 Mathlib 有限维线性代数与极限库精确表达。"
+  },
+  "spotlight": "MIT · 控制理论"
+ },
+ {
+  "id": "math/0701724",
+  "title": "Finite-Time Consensus Problems for Networks of Dynamic Agents",
+  "year": 2007,
+  "field": "math.DS",
+  "topic": "other",
+  "citations": 1209,
+  "citations_checked": true,
+  "why": "为连续时间多智能体网络提出两类分布式有限时间一致性协议，利用有限时间 Lyapunov 函数证明收敛充分条件与收敛时间上界，并证明其中一类协议适用于切换拓扑下的加权平均一致性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Connected",
+    "SimpleGraph.adjMatrix",
+    "Matrix.IsHermitian",
+    "Matrix.PosSemidef",
+    "HasDerivAt",
+    "Finset.sum",
+    "Real"
+   ],
+   "why": "多智能体通信拓扑与拉普拉斯矩阵可用 SimpleGraph 与半正定实对称矩阵表示，有限时间 Lyapunov 不等式与收敛时间上界仅需实微分 HasDerivAt 推导。"
+  },
+  "spotlight": "北大 · 控制与图论"
+ },
+ {
+  "id": "2310.12036",
+  "title": "A General Theoretical Paradigm to Understand Learning from Human Preferences",
+  "year": 2023,
+  "field": "cs.AI",
+  "topic": "alg",
+  "citations": 1204,
+  "citations_checked": true,
+  "why": "建立从人类成对偏好学习的统一 ΨPO 理论框架，证明 Bradley-Terry 模型下目标最优解的唯一性并分析 DPO 过拟合与 IPO 损失的全局最优性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "PMF",
+    "Fintype",
+    "Finset.sum",
+    "Real.exp",
+    "Real.log",
+    "StrictConvexOn"
+   ],
+   "why": "涉及有限动作集上的策略分布 PMF、对数几率变换与严格凸优化唯一性定理，Mathlib 概率质量函数与凸性库完备。"
+  },
+  "spotlight": "AI 理论 · RLHF 偏好学习"
+ },
+ {
+  "id": "0906.2220",
+  "title": "Rank-Sparsity Incoherence for Matrix Decomposition",
+  "year": 2009,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 1149,
+  "citations_checked": true,
+  "why": "定义稀疏子空间与低秩子空间的秩-稀疏非相干度，证明普遍不确定性原理 ξ(M)μ(M) ≥ 1 及在 μ(A*)ξ(B*) < 1/6 下凸半定规划唯一精确分解矩阵。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "Matrix.trace",
+    "Subspace",
+    "EuclideanSpace",
+    "Real"
+   ],
+   "why": "核心对象是有限维矩阵子空间投影算子范数、核范数与 ℓ₁ 范数对偶证书，Mathlib 线性代数与矩阵库齐全。"
+  },
+  "spotlight": "凸优化 · 矩阵秩稀疏分解"
+ },
+ {
+  "id": "cs/0703061",
+  "title": "Coding for Errors and Erasures in Random Network Coding",
+  "year": 2007,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 1126,
+  "citations_checked": true,
+  "why": "在有限域向量空间的子空间集上引入子空间度量并证明最小距离译码的纠错条件，建立有限域 Grassmannian 上定维子空间码的球堆积界、球覆盖界与广义 Singleton 界，并给出类 Reed-Solomon 码构造及译码算法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Submodule",
+    "Subspace",
+    "Module.finrank",
+    "MetricSpace",
+    "dist",
+    "Finset",
+    "Polynomial"
+   ],
+   "why": "有限域子空间、维数、子空间距离及多项式码构造完全落在 Mathlib 有限域线性代数与度量空间库的原生支持范围内。"
+  },
+  "spotlight": "里程碑 · 子空间码"
+ },
+ {
+  "id": "1906.04679",
+  "title": "Data-Driven Model Predictive Control with Stability and Robustness Guarantees",
+  "year": 2019,
+  "field": "eess.SY",
+  "topic": "other",
+  "citations": 1098,
+  "citations_checked": true,
+  "why": "基于行为系统理论的持续激励轨迹表示（Willems 基本引理），对未知线性时不变系统构造数据驱动模型预测控制（MPC）并严格证明递归可行性与闭环指数稳定性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "Matrix.PosDef",
+    "EuclideanSpace",
+    "Finset.sum",
+    "Real"
+   ],
+   "why": "核心是有限维 Hankel 矩阵秩条件、二次 Lyapunov 价值函数衰减与 LTI 离散状态递推，Mathlib 矩阵与实分析完备。"
+  },
+  "spotlight": "控制理论 · 数据驱动 MPC"
+ },
+ {
+  "id": "1901.08584",
+  "title": "Fine-Grained Analysis of Optimization and Generalization for Overparameterized Two-Layer Neural Networks",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 1075,
+  "citations_checked": true,
+  "why": "对随机初始化的过参数化两层 ReLU 神经网络，基于神经正切核 Gram 矩阵最小特征值给出梯度下降精确收敛速度与细粒度泛化误差界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "Matrix",
+    "Matrix.PosDef",
+    "Finset.sum",
+    "Real.sqrt",
+    "ProbabilityTheory.IndepFun"
+   ],
+   "why": "核心是有限样本 Gram 矩阵正定性、ReLU 激活分段线性函数与 Rademacher 复杂度上界，Mathlib 矩阵与实分析工具齐全。"
+  },
+  "spotlight": "Princeton/CMU · 深度学习理论"
+ },
+ {
+  "id": "1102.2950",
+  "title": "Kron Reduction of Graphs with Applications to Electrical Networks",
+  "year": 2011,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 1055,
+  "citations_checked": true,
+  "why": "证明带自环加权无向图的拉普拉斯矩阵关于节点子集的 Schur 补（Kron 约简）仍为图拉普拉斯矩阵，并给出 Kron 约简在图拓扑与代数结构上的系统性质。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Walk",
+    "Matrix",
+    "Matrix.PosSemidef",
+    "Matrix.PosDef",
+    "Finset.sum",
+    "Real"
+   ],
+   "why": "有限加权图、拉普拉斯矩阵、半正定性及分块矩阵 Schur 补均为有限维实线性代数与有限图论，可直接用 Mathlib 简洁形式化。"
+  }
+ },
+ {
+  "id": "1703.05449",
+  "title": "Minimax Regret Bounds for Reinforcement Learning",
+  "year": 2017,
+  "field": "stat.ML",
+  "topic": "alg",
+  "citations": 987,
+  "citations_checked": true,
+  "why": "对有限时域表格型 MDP 提出乐观值迭代算法 UCBVI，证明其高概率遗憾上界 O~(√(HSAT) + H²S²A) 并匹配极小极大下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "PMF",
+    "Real.sqrt",
+    "Real.log",
+    "MeasureTheory.Measure"
+   ],
+   "why": "有限状态动作空间 MDP、转移分布 PMF、Bellman 递推与集中不等式均可直接在 Mathlib 有限集与概率论中写出。"
+  },
+  "spotlight": "强化学习 · 极小极大遗憾界"
+ },
+ {
+  "id": "1902.09229",
+  "title": "A Theoretical Analysis of Contrastive Unsupervised Representation Learning",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 959,
+  "citations_checked": true,
+  "why": "建立对比无监督表征学习的理论分析框架，引入潜在类别分布并用 Rademacher 复杂度严格证明无监督对比损失对下游监督分类风险的显式上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "Finset.sum",
+    "MeasureTheory.Measure",
+    "ProbabilityTheory.IndepFun",
+    "Real.sqrt",
+    "Real.log"
+   ],
+   "why": "核心对象是有限类潜在分布、平均分类器风险分解与经验过程集中不等式，Mathlib 概率与实分析工具齐全。"
+  },
+  "spotlight": "Princeton/CMU · 对比学习理论"
+ },
+ {
+  "id": "1512.02673",
+  "title": "Speeding Up Distributed Machine Learning Using Codes",
+  "year": 2015,
+  "field": "cs.DC",
+  "topic": "alg",
+  "citations": 936,
+  "citations_checked": true,
+  "why": "证明在 n 个子任务耗时具指数尾的同构节点上编码矩阵乘法可获得 log n 倍加速，且当每节点缓存比例为 α 时编码混洗将通信开销缩减为未编码的 (α+1/n)γ(n) 倍。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "Finset.sum",
+    "Nat.choose",
+    "ProbabilityTheory.iIndepFun",
+    "MeasureTheory.integral",
+    "Real.exp",
+    "Real.log"
+   ],
+   "why": "编码矩阵乘法加速比与编码混洗通信开销分析归结为有限线性编码、组合计数与独立指数随机变量顺序统计量期望计算，Mathlib 均可直接表达。"
+  },
+  "spotlight": "Berkeley · 编码计算"
+ },
+ {
+  "id": "1106.3625",
+  "title": "On the Locality of Codeword Symbols",
+  "year": 2011,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 932,
+  "citations_checked": true,
+  "why": "建立了线性 [n,k,d]_q 码的冗余度 n-k 关于信息位局部性 r 与最小距离 d 的紧界，并证明了最优码的结构定理及校验位局部性与超距离删失纠错之间的紧权衡界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Submodule",
+    "FiniteField",
+    "Module.finrank",
+    "hammingDist",
+    "hammingNorm",
+    "Finset.card",
+    "Matroid",
+    "LinearMap"
+   ],
+   "why": "有限域线性码、汉明距离、坐标局部性与拟阵结构均可直接用 Mathlib 有限域子模与拟阵工具在十余行内精确定义并形式化证明。"
+  },
+  "spotlight": "里程碑 · 局部可修复码"
+ },
+ {
+  "id": "1105.6164",
+  "title": "How to Construct Polar Codes",
+  "year": 2011,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 921,
+  "citations_checked": true,
+  "why": "构造退化与升级信道近似方法夹逼极化比特信道，并证明对任意固定 epsilon > 0 及充分大码长 n，可在关于 n 的线性时间与空间内构造码率距信道容量在 epsilon 以内的极化码。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset",
+    "Finset.sum",
+    "PMF",
+    "Real.log",
+    "Real.sqrt",
+    "Asymptotics.IsBigO",
+    "Bool"
+   ],
+   "why": "离散无记忆信道、信道退化序、极化变换与渐近复杂度均仅涉及有限字母表上的离散概率与有限和，适合用 Mathlib 直接形式化。"
+  }
+ },
+ {
+  "id": "math/0507163",
+  "title": "Permutohedra, associahedra, and beyond",
+  "year": 2005,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 918,
+  "citations_checked": true,
+  "why": "给出置换多面体及由单纯形 Minkowski 和构造的广义置换多面体体积与格点数的多元多项式公式，并通过二叉树刻画混合欧拉数及其到欧拉数、Catalan 数与树计数等特化。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "convexHull",
+    "MvPolynomial",
+    "MeasureTheory.Measure",
+    "Finset.card",
+    "Finset.sum",
+    "Equiv.Perm",
+    "Nat.choose",
+    "Nat.factorial"
+   ],
+   "why": "欧氏空间多面体凸包、Minkowski 和、体积测度、格点计数与多元多项式组合公式均可在 Mathlib 中自洽表述而无需代数几何背景。"
+  },
+  "spotlight": "MIT · 组合"
+ },
+ {
+  "id": "1109.3799",
+  "title": "Consensus of Multi-Agent Systems with General Linear and Lipschitz Nonlinear Dynamics Using Distributed Adaptive Protocols",
+  "year": 2011,
+  "field": "eess.SY",
+  "topic": "other",
+  "citations": 880,
+  "citations_checked": true,
+  "why": "对具有一般线性与 Lipschitz 非线性动力学的多智能体系统构造完全分布式自适应相对状态协议，并证明对所有无向连通通信图（及领航-跟随拓扑）均达成一致性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Connected",
+    "SimpleGraph.adjMatrix",
+    "Matrix.PosDef",
+    "HasDerivAt",
+    "LipschitzWith",
+    "Filter.Tendsto"
+   ],
+   "why": "无向连通图拉普拉斯矩阵、正定 Lyapunov/Riccati 矩阵不等式、Lipschitz 动力学导数及 Barbalat 渐近收敛均可在 Mathlib 中用有限维矩阵与一维微积分形式化。"
+  },
+  "spotlight": "北大 · 控制理论"
+ },
+ {
+  "id": "math/0208004",
+  "title": "Packing Lines, Planes, etc.: Packings in Grassmannian Space",
+  "year": 2002,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 871,
+  "citations_checked": true,
+  "why": "将 m 维欧氏空间中的 n 维子空间等距嵌入 (m-1)(m+2)/2 维空间中的球面，并由此证明多族 Grassmannian 空间子空间填充达到最优。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Subspace",
+    "Module.finrank",
+    "EuclideanSpace",
+    "Matrix",
+    "Matrix.trace",
+    "Matrix.IsHermitian",
+    "InnerProductSpace",
+    "dist"
+   ],
+   "why": "子空间的正交投影矩阵表示、弦距离及球面单纯形上界完全属于有限维欧氏空间与对称矩阵线性代数，可直接在 Mathlib 中形式化。"
+  },
+  "spotlight": "Princeton · 组合"
+ },
+ {
+  "id": "1801.05039",
+  "title": "Global Convergence of Policy Gradient Methods for the Linear Quadratic Regulator",
+  "year": 2018,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 866,
+  "citations_checked": true,
+  "why": "证明线性二次调节器（LQR）的非凸策略优化目标满足梯度支配（PL）性质，从而直接策略梯度与自然策略梯度从任意稳定初始策略全局线性收敛。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.trace",
+    "Matrix.PosDef",
+    "Matrix.mulVec",
+    "HasGradientAt",
+    "Real"
+   ],
+   "why": "核心是有限维矩阵 Lyapunov 方程、正定矩阵迹不等式与梯度支配性质，Mathlib 矩阵与微积分库完备。"
+  },
+  "spotlight": "控制理论 · LQR 策略梯度"
+ },
+ {
+  "id": "1605.07112",
+  "title": "Harnessing Smoothness to Accelerate Distributed Optimization",
+  "year": 2016,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 860,
+  "citations_checked": true,
+  "why": "提出利用历史梯度估计平均梯度的分布式优化算法，证明光滑凸目标下达 O(1/t) 收敛率、强凸目标下达线性收敛率，并证明无历史信息的 DGD 类算法不可能实现线性收敛。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "ConvexOn",
+    "HasGradientAt",
+    "LipschitzWith",
+    "Matrix",
+    "Finset.sum",
+    "Asymptotics.IsBigO",
+    "Real"
+   ],
+   "why": "分布式凸优化迭代、梯度 Lipschitz 光滑性、强凸性与双随机权重矩阵收缩均能用 Mathlib 的 ConvexOn、HasGradientAt、LipschitzWith 与矩阵代数忠实刻画。"
+  },
+  "spotlight": "Harvard · 分布式优化"
+ },
+ {
+  "id": "1301.3791",
+  "title": "XORing Elephants: Novel Erasure Codes for Big Data",
+  "year": 2013,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 834,
+  "citations_checked": true,
+  "why": "构造一类面向分布式存储的高效局部可修复纠删码族，并在理论上证明其在局部性与最小距离权衡及存储开销上达到信息论最优。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Submodule",
+    "Matrix",
+    "Matrix.det",
+    "Matrix.rank",
+    "hammingDist",
+    "Finset.card"
+   ],
+   "why": "局部可修复码的生成矩阵、最小距离与局部修复约束本质上是有限域线性代数与编码论问题，可用 Mathlib 有限域与矩阵理论直接形式化。"
+  }
+ },
+ {
+  "id": "0805.3456",
+  "title": "Synchronization in Networks of Identical Linear Systems",
+  "year": 2008,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 818,
+  "citations_checked": true,
+  "why": "针对时变有向互联的同构线性状态空间系统网络，证明当解耦系统无指数不稳定模态且通信图一致连通时可构造动态输出反馈耦合实现同步，并给出静态扩散耦合同步的充分与部分必要条件。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "Matrix.PosDef",
+    "Module.End.HasEigenvalue",
+    "EuclideanSpace",
+    "HasDerivAt",
+    "Filter.Tendsto",
+    "convexHull"
+   ],
+   "why": "核心对象为有限维线性常微分系统、矩阵特征值与时变有向图一致性，可用 Mathlib 矩阵、导数、凸包与极限直接刻画。"
+  },
+  "spotlight": "Princeton · 控制理论"
+ },
+ {
+  "id": "1703.02930",
+  "title": "Nearly-tight VC-dimension and pseudodimension bounds for piecewise linear neural networks",
+  "year": 2017,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 809,
+  "citations_checked": true,
+  "why": "对含 W 个权重、L 层的分段线性（ReLU）深度神经网络，证明近紧的 VC 维与伪维上下界 Ω(WL log(W/L)) 与 O(WL log W)。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.card",
+    "Finset.sum",
+    "Real.log",
+    "Polynomial",
+    "Nat.choose"
+   ],
+   "why": "上界依赖实多项式符号模式计数，下界依赖比特提取分段线性构造，Mathlib 组合计数与多项式工具可直接支撑。"
+  },
+  "spotlight": "Berkeley · 神经网络 VC 维"
+ },
+ {
+  "id": "1503.05133",
+  "title": "Constant Composition Distribution Matching",
+  "year": 2015,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 787,
+  "citations_checked": true,
+  "why": "构造基于定组分与算术编码的定长可逆分布匹配器，证明随块长趋于无穷其编码速率渐近达到目标分布的香农熵，且输出与目标分布的归一化散度趋于零。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Bool",
+    "Finset.card",
+    "Nat.factorial",
+    "PMF",
+    "InformationTheory",
+    "Function.Injective",
+    "Real.log",
+    "Filter.Tendsto"
+   ],
+   "why": "定组分类型类大小、可逆映射及归一化散度均可由有限集合计数、阶乘、PMF 与对数极限直接定义和证明。"
+  }
+ },
+ {
+  "id": "math/0408064",
+  "title": "Deformations of Lie Algebras using $\\sigma$-derivations",
+  "year": 2004,
+  "field": "math.QA",
+  "topic": "other",
+  "citations": 768,
+  "citations_checked": true,
+  "why": "基于交换代数上的 sigma-导子构造 Witt 与 Virasoro 代数的形变，证明其生成元满足 sigma-扭曲 Jacobi 恒等式，建立相应中心扩张理论并导出 q-形变 Witt 与 Virasoro 代数及其 q-Jacobi 恒等式。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "CommRing",
+    "Field",
+    "Submodule",
+    "LinearMap",
+    "Polynomial",
+    "Basis"
+   ],
+   "why": "核心对象仅为交换环、线性映射、sigma-导子与显式双线性括号及 2-上循环，无需量子群或 Hopf 代数，可直接用 Mathlib 环模与多项式库形式化。"
+  }
+ },
+ {
+  "id": "1802.05296",
+  "title": "Stronger generalization bounds for deep nets via a compression approach",
+  "year": 2018,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 712,
+  "citations_checked": true,
+  "why": "提出基于参数压缩的深度网络泛化分析框架，证明可压缩至 q 个离散参数的模型满足 O(√(q log r / m)) 紧致泛化误差界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.card",
+    "Finset.sum",
+    "Real.log",
+    "Real.sqrt",
+    "ProbabilityTheory.IndepFun"
+   ],
+   "why": "核心对象是有限离散假设类、Hoeffding/McDiarmid 集中不等式与矩阵谱压缩界，Mathlib 有限集与概率工具齐全。"
+  },
+  "spotlight": "Princeton · 深度网络泛化"
+ },
+ {
+  "id": "1703.00573",
+  "title": "Generalization and Equilibrium in Generative Adversarial Nets (GANs)",
+  "year": 2017,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 709,
+  "citations_checked": true,
+  "why": "定义神经网络距离并证明 GAN 在标准散度下未必泛化但在神经网络距离下可泛化，同时证明有限混合策略生成对抗博弈存在近似纯均衡。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MetricSpace",
+    "Finset.sum",
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Real.sqrt",
+    "Real.log"
+   ],
+   "why": "涉及有限覆盖数、经验测度一致收敛与零和博弈极小极大不等式，Mathlib 测度论与度量空间工具完备。"
+  },
+  "spotlight": "Princeton · GAN 泛化与均衡"
+ },
+ {
+  "id": "0711.0708",
+  "title": "A Rank-Metric Approach to Error Control in Random Network Coding",
+  "year": 2007,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 703,
+  "citations_checked": true,
+  "why": "证明由秩度量码提升构造的常维子空间码保持距离性质，且在发生 μ 个删失与 δ 个偏差时只要 2t ≤ d - 1 + μ + δ 即可纠正秩为 t 的错误，并给出 Gabidulin 码的 O(dM) 译码算法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "Subspace",
+    "Submodule",
+    "Module.finrank",
+    "FiniteField",
+    "Polynomial",
+    "LinearMap"
+   ],
+   "why": "核心对象全为有限域上的矩阵、矩阵秩、向量子空间及线性化多项式，完全属于 Mathlib 已完备支持的有限维线性代数范畴。"
+  },
+  "spotlight": "编码理论 · 秩度量网络编码"
+ },
+ {
+  "id": "1710.01688",
+  "title": "On the Sample Complexity of the Linear Quadratic Regulator",
+  "year": 2017,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 676,
+  "citations_checked": true,
+  "why": "针对动力学未知的线性二次调节器提出 Coarse-ID 鲁棒控制框架，基于系统级综合（SLS）参数化严格证明端到端有限样本次优性界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.PosDef",
+    "Matrix.trace",
+    "EuclideanSpace",
+    "Real.sqrt",
+    "ProbabilityTheory.gaussianReal"
+   ],
+   "why": "核心对象是有限维状态空间矩阵、鲁棒控制稳定性条件与随机矩阵估计误差界，Mathlib 矩阵与高斯概率工具完备。"
+  },
+  "spotlight": "Berkeley · LQR 样本复杂度"
+ },
+ {
+  "id": "1912.10077",
+  "title": "Are Transformers universal approximators of sequence-to-sequence functions?",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 676,
+  "citations_checked": true,
+  "why": "证明带位置编码的常数头数与常数宽度 Transformer 网络在 L^p 范数下是紧支集连续序列到序列函数的万能逼近器，并刻画排列等变函数逼近定理。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "EuclideanSpace",
+    "ContinuousOn",
+    "IsCompact",
+    "Real.exp",
+    "Finset.sum"
+   ],
+   "why": "核心是有限维矩阵、softmax 指数映射、分段常数函数逼近与 L^p 距离不等式，Mathlib 实分析与线性代数工具完备。"
+  },
+  "spotlight": "MIT · Transformer 表达力"
+ },
+ {
+  "id": "1311.3284",
+  "title": "A family of optimal locally recoverable codes",
+  "year": 2013,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 662,
+  "citations_checked": true,
+  "why": "利用有限域上特殊多项式求值构造达到最优最小距离的局部可修复码（LRC）族，并在局部度等于维数时退化为 Reed-Solomon 码，同时构造具多组不相交修复集的码族。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Polynomial",
+    "Polynomial.degree",
+    "Polynomial.roots",
+    "Submodule",
+    "hammingDist",
+    "Finset",
+    "Fintype.card"
+   ],
+   "why": "有限域、多项式求值与根计数、线性子空间及 Hamming 距离均在 Mathlib 完备支持，证明仅需有限域多项式插值与组合计数。"
+  },
+  "spotlight": "编码理论 · Tamo–Barg 码"
+ },
+ {
+  "id": "quant-ph/0307205",
+  "title": "Self testing quantum apparatus",
+  "year": 2003,
+  "field": "quant-ph",
+  "topic": "alg",
+  "citations": 634,
+  "citations_checked": true,
+  "why": "若未知两体量子态与两侧对易测量装置在角度集合 {0, π/8, π/4} 对应的 9 组概率分布与贝尔态 Φ+ 规范一致，则该量子源与测量装置必在同构意义下等价于理想规范。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "InnerProductSpace",
+    "Complex",
+    "Complex.normSq",
+    "LinearMap",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "UnitaryGroup",
+    "Real.sqrt"
+   ],
+   "why": "命题与证明仅使用复内积空间、正交投影与酉同构的代数恒等式，无需量子场论或算子代数深层理论即可在 Lean 4 中忠实刻画。"
+  },
+  "spotlight": "姚期智 · 量子自检"
+ },
+ {
+  "id": "math/9807160",
+  "title": "The honeycomb model of GL(n) tensor products I: proof of the saturation conjecture",
+  "year": 1998,
+  "field": "math.RT",
+  "topic": "nt",
+  "citations": 611,
+  "citations_checked": true,
+  "why": "引入计算 Littlewood-Richardson 系数的蜂巢模型，证明给定整数边界条件下若存在实蜂巢则必存在性质良好的整数蜂巢，从而证明饱和猜想（并由此推得关于两 Hermitian 矩阵和之谱的 Horn 猜想）。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Fintype",
+    "MvPolynomial",
+    "Convex",
+    "convexHull",
+    "SimpleGraph",
+    "Matrix.IsHermitian",
+    "Real"
+   ],
+   "why": "蜂巢模型与 Littlewood-Richardson 系数可通过有限网格线性不等式、多胞体与多元多项式自包含定义，证明本身是初等组合与凸几何，无需重型代数几何。"
+  },
+  "spotlight": "陶哲轩 · 饱和猜想"
+ },
+ {
+  "id": "1603.01887",
+  "title": "Concentrated Differential Privacy",
+  "year": 2016,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 601,
+  "citations_checked": true,
+  "why": "提出集中差分隐私（CDP）定义，严格证明高斯机制满足 (μ²/2, μ)-CDP，并给出自适应组合定理与向 (ε, δ)-DP 的精确转化上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "ProbabilityTheory.gaussianReal",
+    "Real.exp",
+    "Real.log",
+    "Finset.sum"
+   ],
+   "why": "基于隐私损失随机变量的矩生成函数、次高斯性质与高斯分布显式积分，Mathlib 概率论与测度论直接覆盖。"
+  },
+  "spotlight": "差分隐私 · CDP 理论"
+ },
+ {
+  "id": "1906.00331",
+  "title": "On Gradient Descent Ascent for Nonconvex-Concave Minimax Problems",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 568,
+  "citations_checked": true,
+  "why": "严格分析非凸-强凹与非凸-凹极小极大优化中的两时间尺度梯度下降上升（GDA/SGDA）算法，证明其到达 ε-驻点的显式非渐近迭代复杂度界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "ConcaveOn",
+    "HasGradientAt",
+    "LipschitzWith",
+    "Finset.sum",
+    "Real.sqrt"
+   ],
+   "why": "仅用到有限维欧氏空间光滑函数、强凹对偶包络（Moreau/Danskin 引理）与步长递推不等式，Mathlib 微积分与凸性库齐全。"
+  },
+  "spotlight": "Berkeley/Princeton · 极小极大优化"
+ },
+ {
+  "id": "1709.02012",
+  "title": "On Fairness and Calibration",
+  "year": 2017,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 544,
+  "citations_checked": true,
+  "why": "刻画群体校准性与广义错误率均等的可行性边界，严格证明当不同群体基础阳性率不等时校准性与同时满足多种公平误差约束存在广义不可能性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Real",
+    "Finset.sum",
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Convex"
+   ],
+   "why": "核心结论是有限群体条件期望、线性概率恒等式与凸组合可行性，Mathlib 实数与概率测度基础即可完整表达。"
+  },
+  "spotlight": "Princeton · 公平性不可能性"
+ },
+ {
+  "id": "1605.07272",
+  "title": "Matrix Completion has No Spurious Local Minimum",
+  "year": 2016,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 538,
+  "citations_checked": true,
+  "why": "证明在满足非相干性与足够采样率的条件下，对称低秩矩阵补全的非凸优化目标不存在任何伪局部极小值，所有局部极小值均为全局最优解。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "Matrix.trace",
+    "Matrix.PosSemidef",
+    "HasGradientAt",
+    "Real.log"
+   ],
+   "why": "核心是有限维低秩矩阵内积集中界、二阶临界点 Hessian 负曲率检验与梯度恒等式，Mathlib 矩阵与微分库齐全。"
+  },
+  "spotlight": "Princeton · 非凸矩阵补全"
+ },
+ {
+  "id": "cs/0411003",
+  "title": "Applications of LDPC Codes to the Wiretap Channel",
+  "year": 2004,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 538,
+  "citations_checked": true,
+  "why": "给出窃听信道保密容量的新视角证明并表明容量可达码可用于实现任意窃听信道保密容量，进而对无噪主信道与二进制删除窃听信道构造基于 LDPC 码的线性时间可译保密码。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "ZMod",
+    "Submodule",
+    "LinearMap",
+    "Module.finrank",
+    "PMF",
+    "InformationTheory",
+    "Real.log",
+    "Filter.Tendsto"
+   ],
+   "why": "二元线性码、陪集结构与离散无记忆窃听信道的条件熵均属于有限域线性代数与离散信息论，可直接用 ZMod、Submodule 与 PMF 形式化。"
+  },
+  "spotlight": "Princeton · 编码安全"
+ },
+ {
+  "id": "1704.00708",
+  "title": "No Spurious Local Minima in Nonconvex Low Rank Problems: A Unified Geometric Analysis",
+  "year": 2017,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 532,
+  "citations_checked": true,
+  "why": "给出矩阵传感、矩阵补全与鲁棒主成分分析等非凸低秩优化问题的统一几何分析，证明在受限等距/非相干条件下所有局部极小值均全局最优且所有鞍点严格。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "Matrix.trace",
+    "HasGradientAt",
+    "EuclideanSpace",
+    "Real"
+   ],
+   "why": "基于有限维低秩矩阵一阶与二阶临界点条件、矩阵内积不等式与梯度流几何，Mathlib 矩阵与微积分库齐全。"
+  },
+  "spotlight": "Berkeley · 非凸低秩几何"
+ },
+ {
+  "id": "1903.04706",
+  "title": "Control Barrier Functions for Systems with High Relative Degree",
+  "year": 2019,
+  "field": "eess.SY",
+  "topic": "other",
+  "citations": 520,
+  "citations_checked": true,
+  "why": "将控制障碍函数推广至任意高相对阶约束（HOCBF），证明满足高阶障碍不等式的局部 Lipschitz 控制器确保高阶安全集合交集的前向不变性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "Differentiable",
+    "HasDerivAt",
+    "LipschitzWith",
+    "Real",
+    "Continuous"
+   ],
+   "why": "核心对象是有限维欧氏空间光滑函数高阶 Lie 导数、比较函数与微分不等式，Mathlib 微积分库可直接表达。"
+  },
+  "spotlight": "控制理论 · 高阶控制障碍函数"
+ },
+ {
+  "id": "1505.05114",
+  "title": "Solving Random Quadratic Systems of Equations Is Nearly as Easy as Solving Linear Systems",
+  "year": 2015,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 519,
+  "citations_checked": true,
+  "why": "提出求解随机二次方程组（相位恢复）的截断 Wirtinger 流算法，证明在最优样本数 m = O(n) 下从谱初始化出发以线性速率精确恢复原信号并对噪声稳定。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "Matrix",
+    "Matrix.mulVec",
+    "HasGradientAt",
+    "ProbabilityTheory.gaussianReal",
+    "Real.sqrt"
+   ],
+   "why": "核心是有限维高斯随机向量投影、局部正则性条件与梯度迭代收缩不等式，Mathlib 欧氏空间与高斯分布完备。"
+  },
+  "spotlight": "Stanford · 截断 Wirtinger 流"
+ },
+ {
+  "id": "0807.3806",
+  "title": "On the Rate of Channel Polarization",
+  "year": 2008,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 518,
+  "citations_checked": true,
+  "why": "证明对任意对称容量为 I(W) 的二进制输入离散无记忆信道及任意码率 R < I(W)，极化码在逐次消除译码下的块错概率对任意 β < 1/2 在块长 N 充分大时满足 P_e ≤ 2^{-N^β}。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Bool",
+    "PMF",
+    "InformationTheory",
+    "MeasureTheory.IsProbabilityMeasure",
+    "ProbabilityTheory.iIndepFun",
+    "Real.log",
+    "Real.exp",
+    "Filter.Tendsto"
+   ],
+   "why": "核心证明是对随机极化树上 Bhattacharyya 参数递归过程进行指数衰减估计，仅需离散信道、独立随机过程与初等实数对数分析。"
+  }
+ },
+ {
+  "id": "cs/0405020",
+  "title": "A proof of Alon's second eigenvalue conjecture and related problems",
+  "year": 2004,
+  "field": "cs.DM",
+  "topic": "graph",
+  "citations": 509,
+  "citations_checked": true,
+  "why": "证明了 Alon 第二特征值猜想：对任意固定整数 d > 2 与 ε > 0，随机 d-正则图邻接矩阵第二特征值大于 2√(d-1) + ε 的概率在顶点数 n → ∞ 时趋于 0（并在多类模型下按 1/n 多项式衰减）。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.degree",
+    "SimpleGraph.adjMatrix",
+    "Matrix.IsHermitian",
+    "Equiv.Perm",
+    "Real.sqrt",
+    "Filter.Tendsto",
+    "Fintype.card"
+   ],
+   "why": "随机 d-正则图、邻接矩阵、实对称矩阵特征值与有限计数概率均可用 Mathlib 的简单图、置换群与矩阵谱理论直接表达。"
+  },
+  "spotlight": "里程碑 · Alon 谱猜想"
+ },
+ {
+  "id": "1001.4475",
+  "title": "X-Armed Bandits",
+  "year": 2010,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 497,
+  "citations_checked": true,
+  "why": "针对一般可测空间上局部 Lipschitz 收益函数的 X-臂老虎机问题，构造层次乐观优化算法 HOO 并证明依赖近最优维数的累积遗憾上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MetricSpace",
+    "Finset.sum",
+    "Real.log",
+    "Real.sqrt",
+    "MeasureTheory.Measure",
+    "NNReal"
+   ],
+   "why": "核心对象是度量/不相似性空间上的树状划分、覆盖维数与 UCB 置信界集中不等式，Mathlib 度量与概率工具齐全。"
+  },
+  "spotlight": "在线学习 · X-臂老虎机"
+ },
+ {
+  "id": "cs/0604093",
+  "title": "Perfect Space Time Block Codes",
+  "year": 2006,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 492,
+  "citations_checked": true,
+  "why": "提出全速率、全分集、非零常数最小行列式、均匀平均发射能量与良好整形的完美空时分组码定义，并给出 2、3、4、6 根天线的显式代数构造及性质证明。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.det",
+    "Matrix.trace",
+    "Matrix.UnitaryGroup",
+    "Complex",
+    "Complex.normSq",
+    "Polynomial",
+    "ZMod"
+   ],
+   "why": "固定天线数 2、3、4、6 下的循环除法代数矩阵码族、非零行列式下界与酉整形条件仅涉及显式复矩阵、多项式域扩张及同余判别，可在 Mathlib 中直接验证。"
+  }
+ },
+ {
+  "id": "math/9310236",
+  "title": "The birth of the giant component",
+  "year": 1993,
+  "field": "math.PR",
+  "topic": "other",
+  "citations": 481,
+  "citations_checked": true,
+  "why": "导出 n 顶点约 n/2 条边的随机图稀疏连通分支极限分布，证明其仅含树、单圈与双圈分支的极限概率为 sqrt(2/3)*cosh(sqrt(5/18))、全演化中至多存在一个超树分支的极限概率为 5*pi/18，并给出平面性概率界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Connected",
+    "Finset.card",
+    "Nat.choose",
+    "Filter.Tendsto",
+    "Real.exp",
+    "Real.sqrt",
+    "tsum"
+   ],
+   "why": "有限随机图计数、连通分支圈复杂度、有限演化过程及精确渐近极限常数均可仅凭 Mathlib 的图论、有限组合计数与实分析工具忠实陈述。"
+  },
+  "spotlight": "Stanford · 随机图"
+ },
+ {
+  "id": "1806.00939",
+  "title": "Lagrange Coded Computing: Optimal Design for Resiliency, Security and Privacy",
+  "year": 2018,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 480,
+  "citations_checked": true,
+  "why": "提出面向任意多元多项式分布式计算的拉格朗日编码计算框架（LCC），并证明其在容忍掉队节点、抵御拜占庭敌手与保障合谋信息论隐私三者间达到最优权衡。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Polynomial",
+    "Polynomial.degree",
+    "MvPolynomial",
+    "FiniteField",
+    "hammingDist",
+    "PMF",
+    "Finset.card"
+   ],
+   "why": "核心构造与最优性证明完全基于有限域上的拉格朗日插值多项式、多元多项式次数界、Reed-Solomon 纠错与有限概率分布隐私，Mathlib 支持完备。"
+  }
+ },
+ {
+  "id": "math/9201305",
+  "title": "Alternating sign matrices and domino tilings",
+  "year": 1991,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 468,
+  "citations_checked": true,
+  "why": "给出 n 阶阿兹特克菱形多米诺骨牌密铺数的精确生成函数，同时刻画骨牌横纵朝向统计、局部翻转连通性以及与交错符号矩阵的对应关系。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "Fintype.card",
+    "SimpleGraph",
+    "SimpleGraph.IsBipartite",
+    "Matrix",
+    "Matrix.det"
+   ],
+   "why": "阿兹特克菱形网格、二分图完美匹配、交错符号矩阵与行列式/双射计数均为纯有限组合与矩阵对象，可用 Mathlib 有限集、图论与行列式库直接形式化。"
+  },
+  "spotlight": "Harvard · 组合"
+ },
+ {
+  "id": "math/9910045",
+  "title": "Special Values of Multiple Polylogarithms",
+  "year": 1999,
+  "field": "math.CA",
+  "topic": "other",
+  "citations": 468,
+  "citations_checked": true,
+  "why": "建立多重多对数与多重 Zeta 值特殊求值的统一分析框架，并证明包括 Don Zagier 猜想在内的若干多重 Zeta 值精确恒等式。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "tsum",
+    "Summable",
+    "MeasureTheory.integral",
+    "Real",
+    "Complex",
+    "Real.log",
+    "Nat.factorial"
+   ],
+   "why": "多重 Zeta 值级数与单位区间上的迭代积分恒等式可由 Mathlib 级数求和、勒贝格积分与初等复分析工具自包含定义与证明。"
+  }
+ },
+ {
+  "id": "quant-ph/9703048",
+  "title": "Nonbinary quantum codes",
+  "year": 1997,
+  "field": "quant-ph",
+  "topic": "code",
+  "citations": 462,
+  "citations_checked": true,
+  "why": "基于有限辛几何统一构造了非二元量子纠错码（涵盖 CSS 与 GF(4) 线性码推广），并给出任意字母表大小下的五位单纠错量子码及二次剩余类量子码族。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "ZMod",
+    "Submodule",
+    "LinearMap",
+    "Matrix",
+    "UnitaryGroup",
+    "hammingNorm",
+    "quadraticChar"
+   ],
+   "why": "非二元稳定子码、有限域/模环上的辛正交子模、汉明权与二次特征均可在 Mathlib 中用有限维线性代数与有限域直接形式化。"
+  }
+ },
+ {
+  "id": "1204.6595",
+  "title": "Hypergraph containers",
+  "year": 2012,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 460,
+  "citations_checked": true,
+  "why": "对任意 r-一致超图建立独立集的超图容器定理，并由此推出平均度为 d 的简单 r-一致超图列表色数下界 (1/(r-1)^2 + o(1)) log_r d 以及无 H 子超图类的容器计数界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Fintype",
+    "Nat.choose",
+    "Real.log",
+    "Asymptotics.IsLittleO",
+    "Finset.sum"
+   ],
+   "why": "一致超图、独立集、列表染色与容器族均可用有限集合 Finset 与基本对数/渐近符号在数十行内自包含形式化，属纯极值组合。"
+  },
+  "spotlight": "里程碑 · 超图容器"
+ },
+ {
+  "id": "1511.03171",
+  "title": "Skew braces and the Yang-Baxter equation",
+  "year": 2015,
+  "field": "math.QA",
+  "topic": "other",
+  "citations": 453,
+  "citations_checked": true,
+  "why": "将 Rump brace 推广到非交换斜 brace 结构以构造和刻画非退化（不必对合的）集合论 Yang-Baxter 方程解，并给出小阶经典与非经典 brace 的同构枚举与构造方法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Group",
+    "Subgroup",
+    "Equiv.Perm",
+    "Function.Bijective",
+    "Fintype"
+   ],
+   "why": "斜左 brace 仅为同一集合上满足相容恒等式的两个群结构，集合论 Yang-Baxter 解亦只需有限群与双射映射，Mathlib 群论完全覆盖。"
+  }
+ },
+ {
+  "id": "1811.01057",
+  "title": "Semidefinite relaxations for certifying robustness to adversarial examples",
+  "year": 2018,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 447,
+  "citations_checked": true,
+  "why": "提出用于认证两层神经网络对抗鲁棒性的半定规划（SDP）松弛，证明其上界有效性以及相对于谱范数界的严格紧致性间隙。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.PosSemidef",
+    "Matrix.trace",
+    "EuclideanSpace",
+    "Real.sqrt",
+    "Finset.sum"
+   ],
+   "why": "核心对象是有限维半正定矩阵、矩阵迹内积与 ReLU 二次不等式松弛，Mathlib Matrix.PosSemidef 与线性代数完备。"
+  },
+  "spotlight": "Stanford · SDP 鲁棒认证"
+ },
+ {
+  "id": "1204.6530",
+  "title": "Independent sets in hypergraphs",
+  "year": 2012,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 435,
+  "citations_checked": true,
+  "why": "证明一致超图独立集的容器结构定理（每个独立集几乎包含于少数稀疏容器之一），并由此推出 Kohayakawa-Łuczak-Rödl 猜想及稀疏版 Erdős-Frankl-Rödl H-自由图计数定理。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "SimpleGraph",
+    "SimpleGraph.CliqueFree",
+    "Nat.choose",
+    "Real",
+    "Real.exp"
+   ],
+   "why": "一致超图、独立集、共度条件与指纹容器算法均为纯有限离散组合结构，可用 Finset、SimpleGraph 与初等计数不等式自包含定义和证明。"
+  },
+  "spotlight": "里程碑 · 超图容器"
+ },
+ {
+  "id": "1802.05399",
+  "title": "Competitive caching with machine learned advice",
+  "year": 2018,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 434,
+  "citations_checked": true,
+  "why": "证明盲目信任预测预言机的缓存策略会失效，而改进的 Marker 在线缓存算法在缓存大小 k 下的竞争比既随预测误差减小而下降又始终不超过 O(log k)。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "PMF",
+    "Real.log",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "在线缓存请求序列、有限集合状态与离散随机化算法仅涉及有限集计数、离散概率分布与调和数不等式，完全可在 Lean 4 自包含定义。"
+  },
+  "spotlight": "算法 · 预测增强在线算法"
+ },
+ {
+  "id": "0710.3032",
+  "title": "Hypergraph regularity and the multidimensional Szemerédi theorem",
+  "year": 2007,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 432,
+  "citations_checked": true,
+  "why": "证明超图版本的 Szemerédi 正则引理与计数引理，并由此给出 Furstenberg-Katznelson 多维 Szemerédi 定理的首个带显式定量界的纯组合证明。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "Fintype",
+    "Fintype.card",
+    "Real",
+    "Real.exp"
+   ],
+   "why": "超图结构、划分正则性、密度增量与定量界全为有限集合上的初等组合与实分析推理，无需遍历论或重型缺失理论，可直接基于 Mathlib 形式化。"
+  },
+  "spotlight": "里程碑 · 超图正则引理"
+ },
+ {
+  "id": "quant-ph/9809039",
+  "title": "Quantum Cryptography with Imperfect Apparatus",
+  "year": 1998,
+  "field": "quant-ph",
+  "topic": "alg",
+  "citations": 427,
+  "citations_checked": true,
+  "why": "证明自检量子源的核心结构定理：希尔伯特空间中任意满足特定 EPR 型算子方程的量子态本质上必为 EPR 对的正交直和。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "InnerProductSpace",
+    "Complex",
+    "Complex.normSq",
+    "LinearMap",
+    "Submodule",
+    "Matrix.IsHermitian",
+    "UnitaryGroup"
+   ],
+   "why": "定理陈述与证明仅依赖复希尔伯特空间中的线性算子、内积恒等式与正交子空间分解，核心对象在 Mathlib 中均已具备。"
+  },
+  "spotlight": "姚期智 · 量子密码"
+ },
+ {
+  "id": "quant-ph/0604102",
+  "title": "On Quantum and Classical BCH Codes",
+  "year": 2006,
+  "field": "quant-ph",
+  "topic": "code",
+  "citations": 420,
+  "citations_checked": true,
+  "why": "证明长为 n 的 BCH 码包含其欧氏或厄米特对偶码仅当设计距离满足 d=O(sqrt(n)) 并在狭义 BCH 码情形证得逆命题，完全确定小设计距离狭义 BCH 码维数并改进量子 BCH 码参数界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Polynomial",
+    "Polynomial.roots",
+    "Submodule",
+    "Module.finrank",
+    "ZMod",
+    "hammingDist",
+    "Finset.card"
+   ],
+   "why": "BCH 码的分圆陪集、多项式根、对偶子空间及最小距离均为有限域多项式与模算术问题，Mathlib 组件完全齐备。"
+  }
+ },
+ {
+  "id": "math/0609184",
+  "title": "Faces of Generalized Permutohedra",
+  "year": 2006,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 411,
+  "citations_checked": true,
+  "why": "给出广义置换多面体（含巢多面体与图结合多面体）的 h-向量与 gamma-向量的下降统计显式公式，验证一大类旗单纯多面体的 Gal 非负性猜想，并建立 f-、h-、gamma-向量的上下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "SimpleGraph",
+    "Equiv.Perm",
+    "Polynomial",
+    "Nat.choose",
+    "convexHull"
+   ],
+   "why": "广义置换多面体、建筑集、嵌套集复形、置换下降统计与多项式向量均为离散组合与有限维凸包对象，可在 Mathlib 组合与多项式框架下自包含形式化。"
+  },
+  "spotlight": "MIT · 组合"
+ },
+ {
+  "id": "1103.3737",
+  "title": "MDS Array Codes with Optimal Rebuilding",
+  "year": 2011,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 396,
+  "citations_checked": true,
+  "why": "基于锯齿集（zigzag sets）划分与组合零点定理构造最优重建 MDS 阵列码，证明任意单系统节点失效时仅需读取剩余数据的最小比例 1/r 即可精确修复。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Field",
+    "FiniteField",
+    "MvPolynomial",
+    "Matrix",
+    "Fintype",
+    "Finset.card"
+   ],
+   "why": "核心对象是有限域矩阵、集合划分与多元多项式非零点构造，Mathlib 的 FiniteField、MvPolynomial 与 Finset 齐全。"
+  },
+  "spotlight": "编码理论 · MDS 阵列码"
+ },
+ {
+  "id": "0908.0302",
+  "title": "Polarization for arbitrary discrete memoryless channels",
+  "year": 2009,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 383,
+  "citations_checked": true,
+  "why": "将 Arıkan 的二元信道极化定理推广至任意素数阶与合数阶离散无记忆信道，证明多进制组合与分裂变换使信道对称容量与 Bhattacharyya 参数极化。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "ZMod",
+    "Nat.Prime",
+    "PMF",
+    "Real.log",
+    "Filter.Tendsto"
+   ],
+   "why": "基于有限字母表 ZMod p、离散概率分布 PMF、互信息与极限收敛，Mathlib 有限域与实分析工具齐全。"
+  },
+  "spotlight": "编码理论 · 多进制极化码"
+ },
+ {
+  "id": "0911.2974",
+  "title": "A Dynamic Near-Optimal Algorithm for Online Linear Programming",
+  "year": 2009,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 377,
+  "citations_checked": true,
+  "why": "在列随机到达顺序与温和右端项条件下，为在线线性规划设计按几何间隔动态更新对偶阈值价格的近最优算法，并给出最坏情形下界例证其竞争比近最优。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "Equiv.Perm",
+    "Finset.sum",
+    "Real.log",
+    "PMF",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "模型与分析完全基于有限维线性规划、随机排列概率分布、矩阵向量乘法与对数级竞争比界，可用 Mathlib 组合概率与矩阵工具精确刻画。"
+  },
+  "spotlight": "Stanford · 在线优化"
+ },
+ {
+  "id": "1703.07710",
+  "title": "Unifying PAC and Regret: Uniform PAC Bounds for Episodic Reinforcement Learning",
+  "year": 2017,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 371,
+  "citations_checked": true,
+  "why": "提出强化学习统一性能度量 Uniform-PAC，证明其严格蕴含高概率次线性遗憾与经典 PAC 界，并给出无法同时实现小 ε 下 PAC 与全时域次线性期望遗憾的不可能性定理。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "PMF",
+    "Real.log",
+    "Real.sqrt",
+    "MeasureTheory.Measure"
+   ],
+   "why": "建立在有限时域表格型 MDP、策略采样概率与停时集中界上，Mathlib 有限集、PMF 与测度论齐全。"
+  },
+  "spotlight": "CMU/Stanford · 统一 PAC 与遗憾"
+ },
+ {
+  "id": "0901.0536",
+  "title": "Polar Codes: Characterization of Exponent, Bounds, and Constructions",
+  "year": 2009,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 368,
+  "citations_checked": true,
+  "why": "对任意 ℓ×ℓ 极化核矩阵刻画二元极化码的精确极化指数 E(G)，证明对称信道下通用极化速率界并给出达到大极化指数的核矩阵构造。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Matrix",
+    "ZMod",
+    "PMF",
+    "Real.log",
+    "Filter.Tendsto"
+   ],
+   "why": "核心对象是二元域矩阵、部分距离序列、Bhattacharyya 参数递推与实数极限，Mathlib 矩阵与实分析库完备。"
+  },
+  "spotlight": "Stanford · 极化码指数"
+ },
+ {
+  "id": "1206.3804",
+  "title": "Locally Repairable Codes",
+  "year": 2012,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 361,
+  "citations_checked": true,
+  "why": "定义分布式存储局部修复码（LRC），严格证明其最小距离的广义 Singleton 上界 d ≤ n - ⌈M/α⌉ - ⌈M/(rα)⌉ + 2 并给出大有限域上的紧致存在性构造。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Submodule",
+    "Module.finrank",
+    "hammingDist",
+    "Finset.card",
+    "Nat"
+   ],
+   "why": "核心是有限域向量空间、线性码维数、汉明距离与计数上界，Mathlib 的 FiniteField、Submodule 与 hammingDist 直接覆盖。"
+  },
+  "spotlight": "编码理论 · 局部修复码"
+ },
+ {
+  "id": "2301.11270",
+  "title": "Principled Reinforcement Learning with Human Feedback from Pairwise or $K$-wise Comparisons",
+  "year": 2023,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 346,
+  "citations_checked": true,
+  "why": "建立成对与 K 元比较反馈下线性奖励 RLHF 的统计理论框架，证明 Bradley-Terry-Luce 与 Plackett-Luce 模型中 MLE 估计误差界及悲观策略的次优性保证。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "Matrix",
+    "Matrix.PosDef",
+    "Finset.sum",
+    "Real.exp",
+    "Real.log"
+   ],
+   "why": "核心对象是有限维欧氏向量、对数似然凹函数、样本协方差矩阵范数与集中不等式，Mathlib 矩阵与实分析工具完备。"
+  },
+  "spotlight": "Berkeley · RLHF 统计理论"
+ },
+ {
+  "id": "1209.3353",
+  "title": "Further Optimal Regret Bounds for Thompson Sampling",
+  "year": 2012,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 345,
+  "citations_checked": true,
+  "why": "对 N 臂随机多臂老虎机的 Thompson 采样算法同时证明渐近最优的问题相关对数遗憾界与 O(√(NT ln T)) 问题无关遗憾界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "PMF",
+    "Real.log",
+    "Real.sqrt",
+    "MeasureTheory.Measure"
+   ],
+   "why": "基于 Beta/高斯后验更新、KL 散度与有限臂期望遗憾分解，Mathlib 概率论与实分析工具齐全。"
+  },
+  "spotlight": "在线学习 · Thompson 采样"
+ },
+ {
+  "id": "0903.0307",
+  "title": "Polar Codes are Optimal for Lossy Source Coding",
+  "year": 2009,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 329,
+  "citations_checked": true,
+  "why": "证明极化码配合低复杂度逐次抵消编码在二元对称信源的有损压缩中严格达到率失真界 R = 1 - h₂(D) 且失真偏差以指数速率收敛。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "ZMod",
+    "PMF",
+    "hammingDist",
+    "Real.log",
+    "Filter.Tendsto"
+   ],
+   "why": "核心是二元对称信源、汉明失真度、二元熵函数与极化变换极限收敛，Mathlib 有限域、hammingDist 与实分析齐全。"
+  },
+  "spotlight": "编码理论 · 极化码有损信源"
+ },
+ {
+  "id": "1204.4710",
+  "title": "Regret in Online Combinatorial Optimization",
+  "year": 2012,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 328,
+  "citations_checked": true,
+  "why": "系统刻画组合集合 A ⊂ {0,1}^d 上在线线性优化的极小极大遗憾，证明 EXP2 在全信息下的次优下界以及在线随机镜像下降（OSMD）的最优遗憾上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "EuclideanSpace",
+    "ConvexOn",
+    "Real.log",
+    "Real.sqrt"
+   ],
+   "why": "核心对象是有限二进制动作集、Bregman 散度凸正则化与无偏损失估计求和不等式，Mathlib 有限集与凸分析工具完备。"
+  },
+  "spotlight": "Princeton · 组合在线优化"
+ },
+ {
+  "id": "0810.0068",
+  "title": "On the Index Coding Problem and its Relation to Network Coding and Matroid Theory",
+  "year": 2008,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 303,
+  "citations_checked": true,
+  "why": "严格建立网络编码、索引编码与拟阵可表示性之间的精确多项式归约等价关系，证明任意网络编码实例等价于对应的索引编码实例且拟阵多线性表示等价于完美线性索引码。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matroid",
+    "SimpleGraph",
+    "FiniteField",
+    "Submodule",
+    "LinearMap",
+    "Fintype"
+   ],
+   "why": "核心对象是有向图/网络、有限域线性子空间与拟阵 Matroid，Mathlib 的 Matroid、SimpleGraph 与 LinearMap 直接支撑。"
+  },
+  "spotlight": "编码理论 · 索引编码与拟阵"
+ },
+ {
+  "id": "1807.03907",
+  "title": "The Limit Points of (Optimistic) Gradient Descent in Min-Max Optimization",
+  "year": 2018,
+  "field": "math.OC",
+  "topic": "other",
+  "citations": 303,
+  "citations_checked": true,
+  "why": "刻画极小极大优化中梯度下降上升（GDA）与乐观梯度下降上升（OGDA）的局部稳定极限点集合，证明局部极小极大点与稳定不动点的包含关系及几乎必然避开不稳定点。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "HasGradientAt",
+    "HasFDerivAt",
+    "Matrix",
+    "LipschitzWith",
+    "MeasureTheory.Measure"
+   ],
+   "why": "核心对象是有限维二阶可微函数、Jacobian 矩阵特征值与稳定流形测度为零结论，Mathlib 微积分、矩阵与测度论基础齐全。"
+  },
+  "spotlight": "MIT · 乐观梯度动力学"
+ },
+ {
+  "id": "cs/0511072",
+  "title": "Explicit Codes Achieving List Decoding Capacity: Error-correction with Optimal Redundancy",
+  "year": 2005,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 300,
+  "citations_checked": true,
+  "why": "显式构造折叠 Reed-Solomon 码及多元多项式插值译码器，证明在任意码率 R ∈ (0,1) 下可达到 1 - R - ε 的最坏情况列表译码容量。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Polynomial",
+    "Polynomial.roots",
+    "Polynomial.degree",
+    "hammingDist",
+    "Finset.card"
+   ],
+   "why": "核心对象是有限域、单/多元多项式求根与汉明距离，Mathlib 的 FiniteField、Polynomial 与 hammingDist 直接覆盖。"
+  },
+  "spotlight": "里程碑 · 列表译码容量"
+ },
+ {
+  "id": "1401.2906",
+  "title": "An $L^p$ theory of sparse graph convergence I: limits, sparse random graph models, and power law distributions",
+  "year": 2014,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 287,
+  "citations_checked": true,
+  "why": "建立基于 L^p 图限的稀疏图序列极限理论，放宽无稠密子图假设以覆盖无界平均度与幂律度分布稀疏图，刻画其收敛性并构造对应的稀疏随机图模型。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "MeasureTheory.Measure",
+    "MeasureTheory.integral",
+    "IsCompact",
+    "MetricSpace",
+    "Filter.Tendsto",
+    "MeasureTheory.IsProbabilityMeasure"
+   ],
+   "why": "核心对象为有限图、单位正方形上的 L^p 可测函数、割度量空间及其紧致性与概率收敛，均已直接或可在数十行内基于 Mathlib 测度与度量空间库构造。"
+  },
+  "spotlight": "MIT · 组合"
+ },
+ {
+  "id": "quant-ph/9802061",
+  "title": "Enlargement of Calderbank Shor Steane quantum codes",
+  "year": 1998,
+  "field": "quant-ph",
+  "topic": "code",
+  "citations": 284,
+  "citations_checked": true,
+  "why": "证明若含对偶的经典线性码 C=[n,k,d] 可扩张为 C'=[n,k'>k+1,d']，则可构造参数为 [[n,k+k'-n,min(d,3d'/2)]] 的量子纠错码，并给出基于经典 BCH 码的显式实例。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "ZMod",
+    "Submodule",
+    "Module.finrank",
+    "hammingNorm",
+    "hammingDist",
+    "Matrix",
+    "FiniteField",
+    "Polynomial"
+   ],
+   "why": "CSS 扩展构造与 BCH 码实例完全基于二元有限域线性子空间、汉明重量与多项式，Mathlib 线性代数与有限域工具完备支持。"
+  },
+  "spotlight": "Oxford · 量子纠错码"
+ },
+ {
+  "id": "math/0107011",
+  "title": "The honeycomb model of GL(n) tensor products II: Puzzles determine facets of the Littlewood-Richardson cone",
+  "year": 2001,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 277,
+  "citations_checked": true,
+  "why": "引入组合拼图工具直接刻画零和三元组 Hermitian 矩阵谱锥（Littlewood-Richardson 锥）的全部刻面，并由刚性拼图刻画证明 Fulton 关于重数为 1 时的伸缩不变性猜想。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "MvPolynomial",
+    "Convex",
+    "Real"
+   ],
+   "why": "论文核心亮点在于绕开 Schubert 演算，完全以有限拼图、蜂巢多面体锥与对称多项式组合方法给出证明，对象均可在 Lean 4 中自包含定义。"
+  },
+  "spotlight": "陶哲轩"
+ },
+ {
+  "id": "1110.0025",
+  "title": "Computationally Feasible VCG Mechanisms",
+  "year": 2011,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 272,
+  "citations_checked": true,
+  "why": "系统刻画组合拍卖中基于 VCG 支付的占优策略激励相容（DSIC）机制，证明其分配算法必为某仿射/值域最大化器，并证明非最优 VCG 机制的不合理性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset",
+    "Finset.sum",
+    "Real",
+    "Function.Injective"
+   ],
+   "why": "完全基于有限竞拍者、有限物品集合上的估值函数、分配规则与实数支付不等式，Mathlib 有限集与实数工具即可自包含形式化。"
+  },
+  "spotlight": "机制设计 · VCG 刻画"
+ },
+ {
+  "id": "1304.3812",
+  "title": "Time-Optimal Interactive Proofs for Circuit Evaluation",
+  "year": 2013,
+  "field": "cs.CR",
+  "topic": "seq",
+  "citations": 269,
+  "citations_checked": true,
+  "why": "针对规整结构算术电路提出时间最优的交互式证明协议，证明基于多元低次扩展与和检（sum-check）协议的完备性、可靠性及验证者/证明者复杂度界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "MvPolynomial",
+    "Fintype",
+    "Finset.sum",
+    "Nat"
+   ],
+   "why": "核心是有限域上的多元多项式低次扩展、Schwartz-Zippel 根计数与有限求和恒等式，Mathlib 的 FiniteField 与 MvPolynomial 直接支持。"
+  },
+  "spotlight": "Harvard · 交互证明"
+ },
+ {
+  "id": "math/0501230",
+  "title": "Crossings and Nestings of Matchings and Partitions",
+  "year": 2005,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 269,
+  "citations_checked": true,
+  "why": "通过集合划分与摇摆杨表之间的双射，证明固定最小和最大块元素集合时划分的交叉数与嵌套数具有对称联合分布，从而 k-无交叉与 k-无嵌套的划分及匹配个数均相等。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Fintype",
+    "Fintype.card",
+    "Function.Bijective",
+    "LinearOrder",
+    "PartialOrder",
+    "Equiv.Perm"
+   ],
+   "why": "集合划分、匹配、交叉与嵌套数及杨表双射全为有限离散组合对象，可直接基于 Mathlib 有限集、全序与双射工具完成形式化。"
+  },
+  "spotlight": "MIT · 组合"
+ },
+ {
+  "id": "1612.03161",
+  "title": "Prophet Inequalities Made Easy: Stochastic Optimization by Pricing Non-Stochastic Inputs",
+  "year": 2016,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 256,
+  "citations_checked": true,
+  "why": "提出通过确定性平衡定价证明组合约束下在线随机最大化先知不等式（prophet inequalities）的统一扩展框架，并涵盖加性、拟阵及多选择组合分配问题。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset",
+    "Finset.sum",
+    "MeasureTheory.Measure",
+    "ProbabilityTheory.IndepFun",
+    "Real"
+   ],
+   "why": "核心对象是有限独立随机估值、平衡价格向量条件与期望收益下界不等式，Mathlib 有限集与独立随机变量工具齐全。"
+  },
+  "spotlight": "机制设计 · 先知不等式"
+ },
+ {
+  "id": "1007.1673",
+  "title": "Online Stochastic Matching: Online Actions Based on Offline Statistics",
+  "year": 2010,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 248,
+  "citations_checked": true,
+  "why": "对已知分布下的在线随机二部图匹配问题给出竞争比 0.702（整数到达率时为 0.705）的在线算法，并证明任何在线算法的竞争比均不超过 0.823。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.IsBipartite",
+    "Finset",
+    "Fintype",
+    "PMF",
+    "Finset.sum",
+    "Real.exp"
+   ],
+   "why": "有限二部图匹配、离散独立到达分布与竞争比上下界分析仅涉及有限组合与离散概率，完全可在 Mathlib 中自包含定义与证明。"
+  },
+  "spotlight": "MIT · 在线算法"
+ },
+ {
+  "id": "1905.10389",
+  "title": "Reinforcement Learning in Feature Space: Matrix Bandit, Kernels, and Regret Bound",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 244,
+  "citations_checked": true,
+  "why": "在线性转移核特征空间 MDP 中提出基于矩阵老虎机的乐观探索算法，严格证明样本复杂度与遗憾上界仅多项式依赖于特征维数而非状态数。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "EuclideanSpace",
+    "Fintype",
+    "Finset.sum",
+    "Real.sqrt",
+    "Real.log"
+   ],
+   "why": "核心是有限维矩阵核分解、岭回归置信椭球与 Bellman 误差求和界，Mathlib 矩阵与实分析工具齐全。"
+  },
+  "spotlight": "Princeton · 特征空间强化学习"
+ },
+ {
+  "id": "1506.02891",
+  "title": "Properties of Multiwinner Voting Rules",
+  "year": 2015,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 240,
+  "citations_checked": true,
+  "why": "系统公理化研究多胜者评分投票规则，证明每个可分离 k-委员会评分规则等价于某社会福利函数的 k-最优规则，并给出委员会单调性的精确充要刻画。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "LinearOrder",
+    "Equiv.Perm"
+   ],
+   "why": "完全建立在有限候选人、线性偏好排序与有限集评分求和公理上，Mathlib 的 Fintype、LinearOrder 与 Equiv.Perm 完美覆盖。"
+  },
+  "spotlight": "Oxford · 多胜者投票公理"
+ },
+ {
+  "id": "1207.5518",
+  "title": "Optimal Multi-Dimensional Mechanism Design: Reducing Revenue to Welfare Maximization",
+  "year": 2012,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 239,
+  "citations_checked": true,
+  "why": "将多维贝叶斯机制设计中的最优收益最大化归约至虚拟福利最大化，证明任意可行贝叶斯机制可表示为虚拟 VCG 机制上的凸组合分布。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "PMF",
+    "Convex",
+    "Real",
+    "LinearMap"
+   ],
+   "why": "核心对象是有限类型空间上的缩减型分配多面体、凸分离/线性规划对偶与期望收益公式，Mathlib 有限集与凸分析工具完备。"
+  },
+  "spotlight": "MIT · 多维机制设计"
+ },
+ {
+  "id": "1106.0961",
+  "title": "Bayesian Combinatorial Auctions: Expanding Single Buyer Mechanisms to Many Buyers",
+  "year": 2011,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 227,
+  "citations_checked": true,
+  "why": "提出将多买家贝叶斯组合拍卖归约至单买家子问题的通用框架，证明单买家最优收益基准的凹性以及凸规划松弛对多买家最优机制收益的紧致上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "ConcaveOn",
+    "Convex",
+    "PMF",
+    "Real"
+   ],
+   "why": "核心是有限类型分布、单买家分配概率凹包络与凸规划对偶上界，Mathlib 凸分析与概率质量函数工具齐全。"
+  },
+  "spotlight": "机制设计 · 贝叶斯组合拍卖"
+ },
+ {
+  "id": "math/0106066",
+  "title": "THe largest eigenvalue of sparse random graphs",
+  "year": 2001,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 227,
+  "citations_checked": true,
+  "why": "证明对所有边概率 p(n)，随机图 G(n,p) 邻接矩阵的最大特征值几乎必然满足 λ_1(G) = (1 + o(1)) max{√Δ, np}，其中 Δ 为最大度。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.adjMatrix",
+    "SimpleGraph.degree",
+    "Matrix.IsHermitian",
+    "Real.sqrt",
+    "Filter.Tendsto",
+    "Asymptotics.IsLittleO",
+    "MeasureTheory.IsProbabilityMeasure"
+   ],
+   "why": "Erdős-Rényi 随机图、邻接矩阵谱半径、顶点度与渐近几乎必然收敛均可在 Mathlib 中用简单图、实对称矩阵与有限概率空间清晰定义。"
+  },
+  "spotlight": "Princeton · 组合"
+ },
+ {
+  "id": "2101.04233",
+  "title": "Independent Policy Gradient Methods for Competitive Reinforcement Learning",
+  "year": 2021,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 226,
+  "citations_checked": true,
+  "why": "针对双人零和随机博弈给出独立策略梯度（无协调两时间尺度 SGDA）的全局非渐近收敛保证，证明按给定学习率比值可在多项式步数内收敛至 ε-纳什均衡。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "PMF",
+    "EuclideanSpace",
+    "Real.sqrt",
+    "LipschitzWith"
+   ],
+   "why": "建立在有限状态动作零和随机博弈、策略单纯形与两时间尺度随机梯度下降上升收敛分析上，Mathlib 有限集与实分析齐全。"
+  },
+  "spotlight": "MIT · 竞争强化学习收敛"
+ },
+ {
+  "id": "2106.01340",
+  "title": "Transaction Fee Mechanism Design",
+  "year": 2021,
+  "field": "cs.CR",
+  "topic": "seq",
+  "citations": 226,
+  "citations_checked": true,
+  "why": "建立区块链交易费机制设计的三元激励相容框架（UIC、MMIC、OCA-proof），证明可分支付配合收益最大化分配蕴含矿工激励相容，并给出无小费机制与 EIP-1559 的精确刻画。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset",
+    "Finset.sum",
+    "Real"
+   ],
+   "why": "完全基于有限交易集合、估值与费用燃烧/支付函数的实数不等式，Mathlib 有限集与实数运算可极其干净地自包含写出。"
+  },
+  "spotlight": "机制设计 · 交易费机制"
+ },
+ {
+  "id": "math/9908029",
+  "title": "A polytope related to empirical distributions, plane trees, parking functions, and the associahedron",
+  "year": 1999,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 224,
+  "citations_checked": true,
+  "why": "定义依赖正参数 x 的 n 维 Pitman-Stanley 多面体 Pi_n(x)，给出其体积及整数参数下格点数的显式组合公式，并构造与偏序锥及结合多面体相关的两种多面体剖分。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "convexHull",
+    "EuclideanSpace",
+    "MeasureTheory.Measure",
+    "Finset.card",
+    "Finset.sum",
+    "Nat.factorial",
+    "Nat.choose",
+    "PartialOrder"
+   ],
+   "why": "多面体由有限线性不等式直接定义，其体积积分、格点计数、停车函数与偏序锥剖分均可在 Mathlib 中以极简代码自洽形式化。"
+  },
+  "spotlight": "MIT · 组合"
+ },
+ {
+  "id": "0706.1725",
+  "title": "The two possible values of the chromatic number of a random graph",
+  "year": 2007,
+  "field": "math.PR",
+  "topic": "other",
+  "citations": 222,
+  "citations_checked": true,
+  "why": "证明稀疏随机图 G(n, d/n) 的色数几乎必然仅取 k_d 或 k_d + 1 两个值，其中 k_d 为满足 d < 2k log k 的最小正整数。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.chromaticNumber",
+    "Fintype",
+    "Finset",
+    "MeasureTheory.IsProbabilityMeasure",
+    "ProbabilityTheory.variance",
+    "Filter.Tendsto",
+    "Real.log"
+   ],
+   "why": "有限简单图色数、Erdős-Rényi 乘积伯努利测度及一二阶矩与集中性分析均基于有限组合概率与初等实分析，可在 Mathlib 中形式化。"
+  },
+  "spotlight": "Princeton · 随机图"
+ },
+ {
+  "id": "1901.03429",
+  "title": "On the Turing Completeness of Modern Neural Network Architectures",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 222,
+  "citations_checked": true,
+  "why": "证明 Transformer 与 Neural GPU 仅凭其内部稠密向量表示计算与访问能力（无需外部记忆）即具备图灵完备性，并刻画实现完备性所需的极小组件集合。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Turing",
+    "Computable",
+    "Matrix",
+    "Matrix.mulVec",
+    "Finset.sum",
+    "Real",
+    "EuclideanSpace"
+   ],
+   "why": "图灵机已在 Mathlib 中存在，Transformer 与 Neural GPU 的逐步离散模拟仅需有限维矩阵乘法、实数向量与有限和即可忠实定义。"
+  }
+ },
+ {
+  "id": "1006.1300",
+  "title": "A new proof of the graph removal lemma",
+  "year": 2010,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 220,
+  "citations_checked": true,
+  "why": "给出不依赖 Szemerédi 正则引理的图删除引理新证明并显著改进其定量界，同时将其推广以改进有向图与多色图删除引理的定量界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "Fintype",
+    "Real.log",
+    "Asymptotics.IsLittleO"
+   ],
+   "why": "有限图、子图拷贝计数及基于划分平均熵的密度增量论证全部属于初等有限组合与实对数不等式，完全适配 Mathlib 的 SimpleGraph 与 Finset 框架。"
+  },
+  "spotlight": "MIT · 极值图论"
+ },
+ {
+  "id": "math/0302311",
+  "title": "Roth's theorem in the primes",
+  "year": 2003,
+  "field": "math.NT",
+  "topic": "nt",
+  "citations": 215,
+  "citations_checked": true,
+  "why": "证明任何在素数集中具有正密度的子集均包含三项等差数列，并证明素数的限制定理与 Hardy-Littlewood 控制性质。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Nat.Prime",
+    "Nat.Coprime",
+    "Nat.totient",
+    "ArithmeticFunction.moebius",
+    "ZMod",
+    "AddChar",
+    "Finset.card",
+    "Finset.sum"
+   ],
+   "why": "定理陈述与证明仅需初等素数筛法、有限循环群加性特征傅里叶分析与 Mathlib 已具备的 Roth 定理框架，无需高深 L 函数解析理论。"
+  },
+  "spotlight": "Cambridge · 数论"
+ },
+ {
+  "id": "1910.12172",
+  "title": "Near-Optimal Bounds for Online Caching with Machine Learned Advice",
+  "year": 2019,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 212,
+  "citations_checked": true,
+  "why": "针对带机器学习下次到达预测的在线缓存问题（缓存大小 k、l_1 预测误差 η），提出竞争比为 O(1+min((η/OPT)/k,1)log k) 的改进算法，并证明 Ω(log min((η/OPT)/(k log k),k)) 的竞争比下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "PMF",
+    "Real",
+    "Real.log",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "在线缓存模型、预测误差、离线最优解与随机算法竞争比均为离散组合与有限概率问题，用 Finset、PMF 与渐近记号即可无障碍形式化。"
+  },
+  "spotlight": "MIT · 在线算法"
+ },
+ {
+  "id": "0908.0429",
+  "title": "The early evolution of the H-free process",
+  "year": 2009,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 208,
+  "citations_checked": true,
+  "why": "对严格 2-平衡图 H 与完全图 K_s (s>=5) 建立随机 H-free 图过程所得极大无 H 图的最小度下界与独立数上界，从而导出新的二部 Turán 数与 Ramsey 数 R(s,t) 下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.CliqueFree",
+    "SimpleGraph.degree",
+    "Finset",
+    "Fintype",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Filter.Tendsto",
+    "Real.log"
+   ],
+   "why": "离散步随机加边图过程、无子图约束、顶点度与独立集及差分方程法（离散鞅集中不等式）均属有限概率组合，无需连续偏微分方程理论。"
+  },
+  "spotlight": "CMU · 极值组合"
+ },
+ {
+  "id": "1604.03655",
+  "title": "A Discrete and Bounded Envy-Free Cake Cutting Protocol for Any Number of Agents",
+  "year": 2016,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 208,
+  "citations_checked": true,
+  "why": "构造适用于任意 n 名参与者的离散且查询次数有上界 B' = n^{n^{n^{n^{n^n}}}} 的 Robertson-Webb 无嫉妒分蛋糕协议并证明其无嫉妒性。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset",
+    "Finset.sum",
+    "MeasureTheory.Measure",
+    "Real",
+    "Nat"
+   ],
+   "why": "蛋糕区间切分、有限参与者估值测度与离散查询步数界均可用 Mathlib 实数、有限集与测度论工具自包含定义。"
+  },
+  "spotlight": "里程碑 · 无嫉妒分蛋糕"
+ },
+ {
+  "id": "math/0607788",
+  "title": "A New Upper Bound for Diagonal Ramsey Numbers",
+  "year": 2006,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 208,
+  "citations_checked": true,
+  "why": "证明对角二染色 Ramsey 数的新上界：存在常数 C > 0 使得 r(k+1, k+1) ≤ k^{-C log k / log log k} C(2k, k)。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.CliqueFree",
+    "Finset",
+    "Fintype.card",
+    "Nat.choose",
+    "Real",
+    "Real.log"
+   ],
+   "why": "二染色对角 Ramsey 数与准随机图计数仅涉及简单图无团条件、二项式系数及初等对数不等式，且论文尚未被公开 Lean 项目完整形式化。"
+  },
+  "spotlight": "Cambridge · 组合"
+ },
+ {
+  "id": "1011.3342",
+  "title": "Intersecting Families of Permutations",
+  "year": 2010,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 202,
+  "citations_checked": true,
+  "why": "证明 Deza-Frankl 猜想：对任意自然数 k 及充分大的 n，对称群 S_n 中最大的 k-相交置换族恰为 k 点稳定子群的陪集，并证明相应的 k-交叉相交置换族极值定理。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Equiv.Perm",
+    "Finset",
+    "Finset.card",
+    "Nat.factorial",
+    "Subgroup",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "Module.End.HasEigenvalue"
+   ],
+   "why": "对称群置换族、k-相交条件、稳定子陪集及谱矩阵特征值技术均为纯有限组合与有限维线性代数，Mathlib 支持完善。"
+  },
+  "spotlight": "Cambridge · 组合"
+ },
+ {
+  "id": "cs/0604037",
+  "title": "An O(n^3)-Time Algorithm for Tree Edit Distance",
+  "year": 2006,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 202,
+  "citations_checked": true,
+  "why": "给出有序标号树编辑距离的最坏 O(n^3) 时间算法，证明所有分解策略算法均满足匹配的 Ω(n^3) 下界，并得到不等大树（m<n）情形下匹配的 Θ(nm^2(1+log(n/m))) 上下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "Real",
+    "Real.log",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "有序标号树、编辑操作序列、动态规划分解策略与时间复杂度计数均为纯离散组合数据结构，可在 Lean 4 中用几十行归纳定义与渐近界精确刻画。"
+  },
+  "spotlight": "MIT · 算法理论"
+ },
+ {
+  "id": "0807.3590",
+  "title": "Counting the Faces of Randomly-Projected Hypercubes and Orthants, with Applications",
+  "year": 2008,
+  "field": "math.MG",
+  "topic": "other",
+  "citations": 201,
+  "citations_checked": true,
+  "why": "证明在对称连续随机矩阵投影下超立方体与正象限的 k 维面期望数精确满足 Ef_k/f_k=1-P_{N-n,N-k}，刻画渐近相变阈值，并给出傅里叶矩阵等确定性最优投影器。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "EuclideanSpace",
+    "Convex",
+    "convexHull",
+    "Nat.choose",
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "ProbabilityTheory.iIndepFun"
+   ],
+   "why": "核心对象为实随机矩阵、超立方体与正象限凸锥的面计数及组合二项概率（Wendel 定理），Mathlib 凸包、矩阵与概率测度可直接支撑。"
+  },
+  "spotlight": "Stanford · 凸几何"
+ },
+ {
+  "id": "1009.2556",
+  "title": "Securing Dynamic Distributed Storage Systems against Eavesdropping and Adversarial Attacks",
+  "year": 2010,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 199,
+  "citations_checked": true,
+  "why": "在存在节点失效修复与动态窃听/篡改攻击者的分布式存储系统中，证明安全存储容量的信息论上界，并在带宽受限区域给出达到紧界的显式码构造与恶意节点筛除方案。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Submodule",
+    "Module.finrank",
+    "Matrix",
+    "PMF",
+    "InformationTheory",
+    "Finset",
+    "Finset.sum"
+   ],
+   "why": "有限信息流网络、离散香农熵不等式与有限域线性再生码均可直接用 Mathlib 信息论、有限域子空间与矩阵工具自包含形式化。"
+  },
+  "spotlight": "Berkeley · 信息论"
+ },
+ {
+  "id": "math/0301110",
+  "title": "Trees, parking functions, syzygies, and deformations of monomial ideals",
+  "year": 2003,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 198,
+  "citations_checked": true,
+  "why": "为图 G 构造两个多项式商代数并证明其维数均等于 G 的生成树个数且由 G-停车函数对应单项式构成基，同时证明单调单项式理想的 Hilbert 级数被其形变上界控制。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "MvPolynomial",
+    "Submodule",
+    "Module.finrank",
+    "Basis",
+    "Finset",
+    "Finset.card",
+    "PartialOrder"
+   ],
+   "why": "简单图、生成树、停车函数与多元多项式环商空间及其维数/基均可在 Mathlib 中用 MvPolynomial、Submodule 与 Module.finrank 直接刻画。"
+  },
+  "spotlight": "MIT · 代数组合"
+ },
+ {
+  "id": "math/9702223",
+  "title": "Exact enumeration of 1342-avoiding permutations: A close link with labeled trees and planar maps",
+  "year": 1997,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 185,
+  "citations_checked": true,
+  "why": "通过与标号平面树的双射证明，求得避开 1342 模式的 n 元排列数 S_n(1342) 的精确公式与代数生成函数 H(x)，并证明 S_n(1342)^{1/n} 收敛于 8。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Equiv.Perm",
+    "Fintype",
+    "Finset",
+    "Finset.card",
+    "Nat.choose",
+    "Function.Bijective",
+    "Filter.Tendsto",
+    "Real"
+   ],
+   "why": "排列模式规避、有限计数、组合双射及数列极限均为纯计数组合与初等分析，可直接利用 Mathlib 的 Equiv.Perm、Finset 与 Filter.Tendsto 形式化。"
+  },
+  "spotlight": "MIT · 组合"
+ },
+ {
+  "id": "1509.04764",
+  "title": "Repairing Reed-Solomon Codes",
+  "year": 2015,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 184,
+  "citations_checked": true,
+  "why": "刻画具有线性修复方案的 MDS 码结构，证明满长 k 维 Reed-Solomon 码存在带宽为 (n-1)log((n-1)/(n-k)) 比特的精确修复方案且该带宽在所有线性修复 MDS 码中达到最优。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Polynomial",
+    "Polynomial.degree",
+    "Submodule",
+    "LinearMap",
+    "Module.finrank",
+    "Basis",
+    "Finset.sum"
+   ],
+   "why": "Reed-Solomon 码、有限域扩张上的线性映射、子空间维数与修复带宽上下界均为有限域线性代数，可在 Mathlib 中简洁形式化。"
+  },
+  "spotlight": "CMU · 编码理论"
+ },
+ {
+  "id": "1008.1843",
+  "title": "Mechanism Design via Correlation Gap",
+  "year": 2010,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 182,
+  "citations_checked": true,
+  "why": "用次模函数的相关间隙（correlation gap ≤ e/(e-1)）统一分析单维贝叶斯顺序标价机制，证明拟阵约束下贪心顺序标价机制达到相关间隙对应的期望收益近似比。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matroid",
+    "Fintype",
+    "Finset",
+    "Finset.sum",
+    "Real.exp",
+    "ProbabilityTheory.IndepFun"
+   ],
+   "why": "核心对象是拟阵 Matroid、单调次模集函数与独立分布期望比较，Mathlib 的 Matroid 与有限集概率工具直接支持。"
+  },
+  "spotlight": "Stanford · 相关间隙机制设计"
+ },
+ {
+  "id": "1011.0104",
+  "title": "On Roth's theorem on progressions",
+  "year": 2010,
+  "field": "math.CA",
+  "topic": "other",
+  "citations": 181,
+  "citations_checked": true,
+  "why": "证明 {1,...,N} 中任意不含非平凡三项等差数列的子集 A 满足密度上界 |A|=O(N/log^{1-o(1)} N)。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "ZMod",
+    "AddChar",
+    "Real.log",
+    "Asymptotics.IsBigO",
+    "Asymptotics.IsLittleO"
+   ],
+   "why": "属于纯有限加性组合与循环群离散傅里叶分析定理，核心工具 ZMod、加法特征 AddChar、有限集基数与渐近界在 Mathlib 中均已具备。"
+  },
+  "spotlight": "Cambridge · 组合"
+ },
+ {
+  "id": "0806.4375",
+  "title": "The triangle-free process",
+  "year": 2008,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 177,
+  "citations_checked": true,
+  "why": "确定无三角形随机图过程终止图边数的渐近量级，作为推论重新证得 Ramsey 数 R(3,t) 的下界，并将方法推广至无 K_4 过程以改进 R(4,t) 的已知最优下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.CliqueFree",
+    "Finset.card",
+    "PMF",
+    "Real.sqrt",
+    "Real.log",
+    "Filter.Tendsto",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "无三角形与无 K_4 有限步随机图过程、团自由图及 Ramsey 数下界均属有限离散概率与极值图论，可在 Mathlib 中直接定义。"
+  },
+  "spotlight": "CMU · 组合"
+ },
+ {
+  "id": "math/0501246",
+  "title": "Alcoved Polytopes I",
+  "year": 2005,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 170,
+  "citations_checked": true,
+  "why": "刻画仿射 Coxeter 超平面配置导出的小室多胞体（含超单纯形与多超单纯形拟阵多胞体），证明 Stanley 与 Sturmfels 超单纯形三角剖分的内在联系并给出小室多胞体体积的组合公式。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "convexHull",
+    "Convex",
+    "EuclideanSpace",
+    "Equiv.Perm",
+    "SimpleGraph",
+    "Matroid",
+    "Finset.card",
+    "MeasureTheory.Measure"
+   ],
+   "why": "小室多胞体由有限个整数差值线性不等式定义，三角剖分、邻接图、置换群、拟阵多胞体与欧氏体积均可基于 Mathlib 凸几何与测度工具直接定义。"
+  },
+  "spotlight": "MIT · 多胞体组合"
+ },
+ {
+  "id": "1301.7693",
+  "title": "Optimal Locally Repairable Codes and Connections to Matroid Theory",
+  "year": 2013,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 164,
+  "citations_checked": true,
+  "why": "建立最优局部修复码（LRC）与线性拟阵圈结构的精确充要联系，证明生成矩阵达到紧致最小距离 d = n - k - ⌈k/r⌉ + 2 当且仅当拟阵满足局部圈与秩条件。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matroid",
+    "FiniteField",
+    "Matrix",
+    "Submodule",
+    "Module.finrank",
+    "hammingDist"
+   ],
+   "why": "核心对象是有限域线性码生成矩阵、汉明距离与拟阵 Matroid，Mathlib 的 Matroid、FiniteField 与 Matrix 原生覆盖。"
+  },
+  "spotlight": "编码理论 · LRC 与拟阵"
+ },
+ {
+  "id": "math/0605185",
+  "title": "Automorphisms of finite Abelian groups",
+  "year": 2006,
+  "field": "math.GR",
+  "topic": "nt",
+  "citations": 164,
+  "citations_checked": true,
+  "why": "给出任意有限阿贝尔群 G 的自同构群 Aut(G) 的显式矩阵刻画，并推导出 |Aut(G)| 的精确闭式计数公式。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Group",
+    "Fintype",
+    "Fintype.card",
+    "ZMod",
+    "Matrix",
+    "Nat.Prime",
+    "Function.Bijective",
+    "Ring"
+   ],
+   "why": "完全属于初等有限群论与模素数幂整数环上的矩阵代数，Mathlib 群、有限集计数、ZMod 与矩阵工具齐备。"
+  },
+  "spotlight": "Berkeley · 群论"
+ },
+ {
+  "id": "math/0602109",
+  "title": "Tableaux combinatorics for the asymmetric exclusion process",
+  "year": 2006,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 162,
+  "citations_checked": true,
+  "why": "证明有限 n 位点部分非对称排斥过程（PASEP）的稳态分布概率本质上等于对应形状置换杨表的三统计量生成函数，并导出 PASEP 单调性及置换统计量枚举结果。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Bool",
+    "Matrix",
+    "Matrix.mulVec",
+    "PMF",
+    "Equiv.Perm",
+    "Finset.sum",
+    "MvPolynomial",
+    "Function.Bijective"
+   ],
+   "why": "n 位点 PASEP 是 2^n 状态的有限马尔可夫链（非连续极限），其平稳分布与置换杨表双射及多元多项式恒等式均可在 Mathlib 中完全自包含形式化。"
+  },
+  "spotlight": "Harvard · 组合"
+ },
+ {
+  "id": "1204.3873",
+  "title": "A Cheeger Inequality for the Graph Connection Laplacian",
+  "year": 2012,
+  "field": "math.SP",
+  "topic": "other",
+  "citations": 160,
+  "citations_checked": true,
+  "why": "针对 O(d) 群同步问题建立图联络拉普拉斯算子谱与同步最优误差之间的 Cheeger 型不等式，并据此给出谱同步算法的最坏情况性能保证。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.degree",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "Matrix.PosSemidef",
+    "Matrix.trace",
+    "Module.End.HasEigenvalue",
+    "Finset.sum"
+   ],
+   "why": "有限加权图、正交矩阵块构成的联络拉普拉斯矩阵、特征值与瑞利商界完全属于有限维谱图论，Mathlib 工具齐备。"
+  },
+  "spotlight": "Princeton · 谱图论"
+ },
+ {
+  "id": "1212.2668",
+  "title": "Lossless Data Compression at Finite Blocklengths",
+  "year": 2012,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 158,
+  "citations_checked": true,
+  "why": "证明有限块长定长到变长无损压缩在有/无前缀约束下的紧密耦合非渐近界、最优码长与信息谱的定量关系，以及混合与马尔可夫信源的熵方差率与高斯近似界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "PMF",
+    "InformationTheory",
+    "Real.log",
+    "Real.sqrt",
+    "ProbabilityTheory.variance",
+    "ProbabilityTheory.iIndepFun",
+    "ProbabilityTheory.gaussianReal",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "离散信源、信息谱、熵方差与非渐近高斯近似界基于有限离散概率、信息论与经典概率极限定理，Mathlib 均可直接表达。"
+  },
+  "spotlight": "Princeton · 信息论"
+ },
+ {
+  "id": "math/0703683",
+  "title": "Gaussian Bounds for Noise Correlation of Functions",
+  "year": 2007,
+  "field": "math.PR",
+  "topic": "other",
+  "citations": 158,
+  "citations_checked": true,
+  "why": "将傅里叶分析与低影响多线性多项式不变性原理推广到任意多个相关概率空间，证明相关概率空间上低影响函数乘积期望的紧致高斯界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "PMF",
+    "MvPolynomial",
+    "ProbabilityTheory.iIndepFun",
+    "ProbabilityTheory.variance",
+    "ProbabilityTheory.gaussianReal",
+    "MeasureTheory.integral",
+    "Real.exp"
+   ],
+   "why": "有限乘积概率空间上的多线性多项式、变量影响度与多维高斯期望均可由 MvPolynomial、PMF、gaussianReal 与 MeasureTheory.integral 直接刻画。"
+  },
+  "spotlight": "Berkeley · 离散傅里叶"
+ },
+ {
+  "id": "cs/9910010",
+  "title": "Communication Complexity Lower Bounds by Polynomials",
+  "year": 1999,
+  "field": "cs.CC",
+  "topic": "alg",
+  "citations": 154,
+  "citations_checked": true,
+  "why": "用多元多项式方法建立带或不带先验纠缠的量子通信复杂度对数秩下界 Q_c(f) ≥ log rank(f) + 1 与 Q*(f) ≥ (log rank(f))/2。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.rank",
+    "MvPolynomial",
+    "Bool",
+    "Real.log",
+    "Fintype"
+   ],
+   "why": "结论基于布尔函数通信矩阵秩、多元多项式次数与对数不等式，Mathlib 矩阵秩与多项式库可直接支撑。"
+  },
+  "spotlight": "量子通信复杂度"
+ },
+ {
+  "id": "0709.1074",
+  "title": "Johnson Type Bounds on Constant Dimension Codes",
+  "year": 2007,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 148,
+  "citations_checked": true,
+  "why": "证明常维码达到 Wang-Xing-Safavi-Naini 界当且仅当其为特定 Steiner 结构，推导两类 Johnson 型上界（其中 II 型改进了 WXS 界），并指出一族达到两类上界的最优 Steiner 常维码。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Subspace",
+    "Submodule",
+    "Module.finrank",
+    "Finset",
+    "Finset.card",
+    "Finset.sum"
+   ],
+   "why": "常维码本质上是有限域向量空间中固定维数子空间的组合族，子空间距离与计数上界可直接由 Mathlib 的 FiniteField、Subspace 与 Module.finrank 形式化。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "1703.02757",
+  "title": "Byzantine-Tolerant Machine Learning",
+  "year": 2017,
+  "field": "cs.DC",
+  "topic": "alg",
+  "citations": 143,
+  "citations_checked": true,
+  "why": "证明任意线性组合梯度聚合规则均无法容忍单个拜占庭工作节点，刻画保证拜占庭容错 SGD 收敛的弹性条件，并证明所提出的 Krum 规则满足该条件。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "InnerProductSpace",
+    "Finset",
+    "Finset.sum",
+    "HasGradientAt",
+    "LipschitzWith",
+    "MeasureTheory.IsProbabilityMeasure",
+    "dist"
+   ],
+   "why": "有限维欧氏向量距离排序聚合、线性不可容错反例构造及光滑随机梯度收敛性仅需 Mathlib 欧氏内积空间、有限和与基础概率工具。"
+  }
+ },
+ {
+  "id": "1302.5963",
+  "title": "Dynamic concentration of the triangle-free process",
+  "year": 2013,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 139,
+  "citations_checked": true,
+  "why": "确定无三角形随机图过程终止时的渐近边数与有界子图出现条件（最大密度不超过 2），并由独立数上界推出 Ramsey 数下界 R(3,t) > (1-o(1)) t^2 / (4 log t)。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.CliqueFree",
+    "Finset",
+    "Fintype.card",
+    "PMF",
+    "Real.log",
+    "Real.sqrt",
+    "Asymptotics.IsLittleO"
+   ],
+   "why": "无三角形图过程是有限顶点集上的离散马尔可夫链，动态集中与鞅不等式仅涉及有限图、无团性质、离散概率与渐近记号，适合 Lean 4 形式化。"
+  },
+  "spotlight": "Oxford · 组合"
+ },
+ {
+  "id": "0808.3760",
+  "title": "Hypergraph Ramsey numbers",
+  "year": 2008,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 132,
+  "citations_checked": true,
+  "why": "建立超图 Ramsey 数新界：证明 r_3(s,n)≤2^{n^{s-2}log n}、对 4≤s≤c_2 n 给出首个超指数下界 r_3(s,n)≥2^{c_1 sn log(n/s)}（解答 Erdős-Hajnal 公开问题），并改进三色下界为 r_3(n,n,n)≥2^{n^{c log n}}。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Fintype",
+    "Nat.choose",
+    "Real",
+    "Real.log",
+    "Real.exp"
+   ],
+   "why": "超图 k-元组染色与 Ramsey 数完全属于有限集合极值组合与离散概率方法，仅需 Finset、组合数与对数指数不等式即可精确形式化。"
+  },
+  "spotlight": "Cambridge · 组合"
+ },
+ {
+  "id": "1812.09019",
+  "title": "Euclidean and Hermitian Hulls of MDS Codes and Their Applications to EAQECCs",
+  "year": 2018,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 131,
+  "citations_checked": true,
+  "why": "通过广义 Reed-Solomon（GRS）码与扩展 GRS 码构造多类极大距离可分（MDS）码并精确确定其欧氏与厄米特包络（hull）维数，进而导出灵活参数的 MDS 纠缠辅助量子码族。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "GaloisField",
+    "Polynomial",
+    "Submodule",
+    "Module.finrank",
+    "hammingDist",
+    "Finset.sum"
+   ],
+   "why": "有限域多项式求值构造、欧氏/厄米特对偶子空间交集维数计算与 MDS 性质完全契合 Mathlib 有限域与线性代数库。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "1212.5796",
+  "title": "On the method of typical bounded differences",
+  "year": 2012,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 127,
+  "citations_checked": true,
+  "why": "证明典型有界差分集中不等式：当独立随机变量函数在高概率事件 Γ 上满足小差分 Lipschitz 条件且最坏差分较大时，仍对偏差 |f(X) - E[f(X)]| 成立显式指数尾界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "ProbabilityTheory.iIndepFun",
+    "ProbabilityTheory.HasSubgaussianMGF",
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.integral",
+    "Real.exp",
+    "Finset.sum"
+   ],
+   "why": "独立随机变量、概率测度、期望、次高斯矩母函数与有限和均已在 Mathlib 就绪，证明仅依赖高概率集上的 Lipschitz 延拓与 McDiarmid 不等式。"
+  },
+  "spotlight": "Cambridge · 组合"
+ },
+ {
+  "id": "1002.0115",
+  "title": "Left and right convergence of graphs with bounded degree",
+  "year": 2010,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 121,
+  "citations_checked": true,
+  "why": "证明有界度有限简单图序列的左收敛（局部邻域/同态计数收敛）与右收敛（目标加权图配分函数归一化对数收敛）在适当条件下等价。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.degree",
+    "SimpleGraph.dist",
+    "Fintype",
+    "Finset.sum",
+    "Matrix",
+    "Real.log",
+    "Filter.Tendsto"
+   ],
+   "why": "有界度有限图、邻域距离球、矩阵加权图同态配分函数及有限图上的簇展开/Dobrushin 收缩均属于离散图论与收敛级数范畴，可在 Mathlib 形式化。"
+  },
+  "spotlight": "Cambridge · 图论"
+ },
+ {
+  "id": "0811.3103",
+  "title": "Decompositions, approximate structure, transference, and the Hahn-Banach theorem",
+  "year": 2008,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 120,
+  "citations_checked": true,
+  "why": "利用有限维 Hahn-Banach 分离定理给出 Green-Tao 转移原理（稠密模型定理）及加性组合结构分解定理的统一简洁证明。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "EuclideanSpace",
+    "InnerProductSpace",
+    "Convex",
+    "convexHull",
+    "IsCompact",
+    "Finset",
+    "Finset.sum",
+    "Real"
+   ],
+   "why": "核心证明仅依赖有限维欧氏内积空间上的紧凸集超平面分离（Hahn-Banach）与有限求和估计，Mathlib 凸分析与内积空间库已完整支持。"
+  },
+  "spotlight": "Cambridge · 组合"
+ },
+ {
+  "id": "1107.4829",
+  "title": "Bounds for graph regularity and removal lemmas",
+  "year": 2011,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 114,
+  "citations_checked": true,
+  "why": "证明任意均匀 k 划分的非正则对数量紧下界 ck^2/log*k、强正则引理的 wowzer 型下界、导出图移除引理的塔型上界以及弱正则引理的 2^{Omega(epsilon^{-2})} 紧下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "Fintype.card",
+    "Real.exp",
+    "Real.log"
+   ],
+   "why": "有限图均匀划分、正则对密度、图移除计数与迭代指数函数均属纯有限组合极值图论，且 Mathlib 已有正则引理基础组件。"
+  },
+  "spotlight": "Cambridge · 组合"
+ },
+ {
+  "id": "1609.01136",
+  "title": "Constructions of Optimal Cyclic $(r,\\delta)$ Locally Repairable Codes",
+  "year": 2016,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 114,
+  "citations_checked": true,
+  "why": "构造码长满足 n | q-1 与 n | q+1 的两类达到 Singleton 型界的最优 q 元循环 (r, delta)-局部可修复码（LRC），以及码长 n | q+1 的最优 q 元循环 r-局部 LRC。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Submodule",
+    "Module.finrank",
+    "Polynomial",
+    "Polynomial.roots",
+    "hammingDist",
+    "hammingNorm",
+    "Finset"
+   ],
+   "why": "有限域循环线性码、生成多项式根集、Hamming 距离及 (r, delta)-局部性定义均可直接基于 Mathlib 有限域、多项式与编码距离库形式化。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "2003.02144",
+  "title": "Online metric algorithms with untrusted predictions",
+  "year": 2020,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 108,
+  "citations_checked": true,
+  "why": "针对一般度量任务系统（MTS）与直线上在线匹配提出带不可信预测的鲁棒在线框架，并证明针对缓存问题可设计性能随预测误差呈指数级优于一般 MTS 下界的算法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MetricSpace",
+    "dist",
+    "Fintype",
+    "Finset.sum",
+    "PMF",
+    "Real.log",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "有限度量空间上的度量任务系统、预测误差度量与随机竞争分析均可在 Mathlib 的 MetricSpace、PMF 与有限求和基础上简洁定义并验证。"
+  },
+  "spotlight": "Oxford · 在线算法"
+ },
+ {
+  "id": "0708.2456",
+  "title": "On the subset sum problem over finite fields",
+  "year": 2007,
+  "field": "math.NT",
+  "topic": "nt",
+  "citations": 106,
+  "citations_checked": true,
+  "why": "针对有限域上的子集和问题在若干重要情形下导出解个数的显式或渐近公式，并给出关于 Reed-Solomon 码译码问题的相应推论。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "GaloisField",
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "AddChar",
+    "Nat.choose",
+    "ArithmeticFunction.moebius"
+   ],
+   "why": "有限域子集计数、加法特征和、Möbius 反演及组合恒等式均已有成熟的 Mathlib 符号支持，可完全自包含形式化。"
+  },
+  "spotlight": "北大 · 数学"
+ },
+ {
+  "id": "1601.05595",
+  "title": "Bounds and Constructions of Locally Repairable Codes: Parity-check Matrix Approach",
+  "year": 2016,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 99,
+  "citations_checked": true,
+  "why": "基于校验矩阵方法建立 q 元最优局部修复码（LRC）最小距离关于域大小 q 的上界，证明达到类 Singleton 界的最优二元 LRC 仅存在 5 类可能参数并在码等价意义下完成完全分类枚举。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "ZMod",
+    "Submodule",
+    "Module.finrank",
+    "Matrix",
+    "Matrix.rank",
+    "hammingDist",
+    "Equiv.Perm"
+   ],
+   "why": "有限域线性码、校验矩阵秩、局部修复约束、类 Singleton 界及码等价均为有限维线性代数与组合计数，可在 Mathlib 中完全忠实形式化。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "1905.06513",
+  "title": "An Unified Approach on Constructing of MDS Self-dual Codes via Reed-Solomon Codes",
+  "year": 2019,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 68,
+  "citations_checked": true,
+  "why": "基于广义与扩张广义 Reed-Solomon 码建立构造有限域上 MDS 自对偶码的统一框架，以统一简洁方式导出既有结果并给出若干新码长的 MDS 自对偶码构造。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Submodule",
+    "Module.finrank",
+    "Polynomial",
+    "Polynomial.degree",
+    "hammingDist",
+    "quadraticChar",
+    "Finset"
+   ],
+   "why": "有限域多项式求值码、对偶子空间、MDS 距离条件与二次特征均已在 Mathlib 中原生支持，形式化完全自包含。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "1804.08213",
+  "title": "Some New Constructions of Quantum MDS Codes",
+  "year": 2018,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 67,
+  "citations_checked": true,
+  "why": "利用广义 Reed-Solomon 码与厄米特构造给出六类新的 q 元量子 MDS 码，其最小距离可超过 q/2+1 且在码长与最小距离上改进了已知结果。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "GaloisField",
+    "Polynomial",
+    "Polynomial.degree",
+    "Submodule",
+    "Module.finrank",
+    "hammingDist",
+    "Finset.sum"
+   ],
+   "why": "有限域 F_{q^2} 上的 GRS 码定义、厄米特自正交条件验证及 MDS 距离界全为初等有限域多项式代数，Mathlib 支持完善。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "math/0001178",
+  "title": "Derivation-Simple Algebras and the Structures of Generalized Lie Algebras of Witt Type",
+  "year": 2000,
+  "field": "math.QA",
+  "topic": "other",
+  "citations": 61,
+  "citations_checked": true,
+  "why": "分类特征 0 代数闭域上关于有限维交换局部有限导子子代数的所有导子单交换结合代数对，并显式确定广义 Witt 型单李代数的全部同构类及其结构空间。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Field",
+    "CommRing",
+    "LinearMap",
+    "LinearEquiv",
+    "Submodule",
+    "Module.finrank",
+    "Module.End.HasEigenvalue",
+    "MvPolynomial"
+   ],
+   "why": "核心对象仅涉及域上交换结合代数、线性导子、有限维特征空间分解与多元多项式代数，不依赖重型几何或上同调理论。"
+  },
+  "spotlight": "清华 · 代数"
+ },
+ {
+  "id": "2203.02883",
+  "title": "The Power of Multiple Choices in Online Stochastic Matching",
+  "year": 2022,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 60,
+  "citations_checked": true,
+  "why": "针对在线随机匹配提出多选择算法：将无权与点权竞争比提升至 0.716，借微分不等式将带自由丢弃边权竞争比提升至 0.706（首次突破 1-1/e），并证明无自由丢弃边权问题不存在 0.703 竞争比算法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.IsBipartite",
+    "Finset",
+    "Fintype",
+    "PMF",
+    "HasDerivAt",
+    "Real.exp",
+    "Finset.sum"
+   ],
+   "why": "有限二部图随机到达模型、在线相关选择与一维微分不等式分析均仅涉及有限组合、离散概率与初等微积分，适合在 Mathlib 中形式化审计。"
+  },
+  "spotlight": "清华 · 理论计算机"
+ },
+ {
+  "id": "1410.2702",
+  "title": "Generalized Hamming Weights of Irreducible Cyclic Codes",
+  "year": 2014,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 57,
+  "citations_checked": true,
+  "why": "利用高斯和给出不可约循环码广义汉明重量 d_r(C) 的两个一般公式，并在若干情形下完全确定其重量层次 {d_1(C), ..., d_k(C)}。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "GaloisField",
+    "Submodule",
+    "Module.finrank",
+    "hammingNorm",
+    "AddChar",
+    "MulChar",
+    "Finset.sum"
+   ],
+   "why": "不可约循环码子空间、维数、汉明重量以及有限域加性/乘性特征与高斯和在 Mathlib 中均有完备的原生定义。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "0911.5472",
+  "title": "Complete Solving for Explicit Evaluation of Gauss Sums in the Index 2 Case",
+  "year": 2009,
+  "field": "math.NT",
+  "topic": "nt",
+  "citations": 55,
+  "citations_checked": true,
+  "why": "完成有限域上指数 2 情形高斯和的完整分类，并对一般偶数阶 N = 2^r N_0 给出全部高斯和 G(chi^lambda) 的显式求值公式，彻底解决指数 2 情形高斯和的显式计算问题。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "AddChar",
+    "MulChar",
+    "Nat.Prime",
+    "Nat.Coprime",
+    "Nat.totient",
+    "ZMod",
+    "Complex"
+   ],
+   "why": "有限域加性/乘性特征、高斯和、模 N 剩余类群与 Euler 函数均在 Mathlib 中完备存在，属初等与代数数论范畴。"
+  },
+  "spotlight": "清华 · 数论"
+ },
+ {
+  "id": "1301.2479",
+  "title": "Weight Distribution of a Class of Cyclic Codes with Arbitrary Number of Zeros",
+  "year": 2013,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 50,
+  "citations_checked": true,
+  "why": "构造一类具有任意个数零点的有限域循环码，并精确测定其码字重量分布。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "GaloisField",
+    "Polynomial",
+    "Submodule",
+    "AddChar",
+    "MulChar",
+    "hammingNorm",
+    "Finset.card"
+   ],
+   "why": "有限域多项式理想/循环码、加法与乘法特征和及 Hamming 重量计数均直接存在于 Mathlib，可完整形式化重量分布公式。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "1911.03827",
+  "title": "Online Optimization with Predictions and Non-convex Losses",
+  "year": 2019,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 48,
+  "citations_checked": true,
+  "why": "在带切换代价的非凸在线优化中给出两条充分条件，证明同步固定时域控制（SFHC）算法利用 w 步预测可获得与维数无关的 1+O(1/w) 竞争比，并证明凸体追逐（CBC）不存在竞争比趋于 1 的在线算法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MetricSpace",
+    "dist",
+    "NormedSpace",
+    "Convex",
+    "Finset",
+    "Finset.sum",
+    "Real",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "在线命中代价、度量空间移动代价、有限时域求和与竞争比上下界均仅依赖度量/赋范空间、凸集与初等实分析不等式，可直接用 Mathlib 形式化。"
+  },
+  "spotlight": "清华 · 在线优化"
+ },
+ {
+  "id": "1602.01511",
+  "title": "Linear codes with a few weights from inhomogeneous quadratic functions",
+  "year": 2016,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 47,
+  "citations_checked": true,
+  "why": "利用奇素数有限域 F_p 上的非齐次二次函数构造几重线性码，并精确确定所得线性码的重量分布。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "ZMod",
+    "Nat.Prime",
+    "Submodule",
+    "LinearMap",
+    "hammingNorm",
+    "AddChar",
+    "quadraticChar",
+    "Finset.card"
+   ],
+   "why": "奇素数域上的二次函数、线性码子空间、汉明重量计数及二次特征求和均属于 Mathlib 成熟支持的有限域代数与组合范畴。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "1906.07368",
+  "title": "Characterization of subgroup perfect codes in Cayley graphs",
+  "year": 2019,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 46,
+  "citations_checked": true,
+  "why": "给出有限群 G 的子群 H 成为 G 的某个 Cayley 图中完美码的充要条件，并完全刻画了不存在非平凡子群完美码的所有有限群。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Group",
+    "Subgroup",
+    "Fintype",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.dist",
+    "Finset",
+    "Fintype.card"
+   ],
+   "why": "有限群、子群、Cayley 图与图距离均为 Mathlib 原生核心对象，充要刻画与有限群分类证明全为初等有限群论与图论。"
+  },
+  "spotlight": "北大 · 代数组合"
+ },
+ {
+  "id": "quant-ph/9812032",
+  "title": "NQP_{C} = co-C_{=}P",
+  "year": 1998,
+  "field": "quant-ph",
+  "topic": "alg",
+  "citations": 46,
+  "citations_checked": true,
+  "why": "证明即使量子图灵机的转移振幅取任意复数，非确定性量子多项式时间复杂度类 NQP_C 仍恒等于 co-C_=P，并由此推出无限制复振幅情形下 BQP 与 NQP 不等。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Turing",
+    "Computable",
+    "Complex",
+    "Complex.normSq",
+    "MvPolynomial",
+    "Polynomial",
+    "Field",
+    "Finset.sum"
+   ],
+   "why": "量子与非确定性图灵机、接受路径振幅平方和及复振幅向代数振幅归约的多元多项式代数引理均可在 Mathlib 中自洽刻画。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "1304.2910",
+  "title": "Quantum replication at the Heisenberg limit",
+  "year": 2013,
+  "field": "quant-ph",
+  "topic": "alg",
+  "citations": 45,
+  "citations_checked": true,
+  "why": "证明可将 N 个同态量子时钟概率超复制为 M 个近完美副本，只要 M 远小于 N^2 则误差迅速趋零，并证明二次复制率是量子力学与海森堡极限下的根本上界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Complex",
+    "Complex.normSq",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "Matrix.PosSemidef",
+    "Matrix.trace",
+    "InnerProductSpace",
+    "Nat.choose"
+   ],
+   "why": "量子时钟态与概率复制通道全部位于有限维复内积空间及其对称子空间内，仅需有限维正半定矩阵、迹、内积与二项系数分析即可形式化。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "1904.09222",
+  "title": "Tight Bounds for Online Edge Coloring",
+  "year": 2019,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 45,
+  "citations_checked": true,
+  "why": "针对二分图对抗顶点到达模型下的在线边着色问题（Δ=ω(log n)），已知 Δ 时给出 (1+o(1))Δ 色算法，未知 Δ 时证明 (e/(e-1)-Ω(1))Δ 下界并给出匹配的 (e/(e-1)+o(1))Δ 最优随机算法。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.IsBipartite",
+    "SimpleGraph.degree",
+    "PMF",
+    "Real.exp",
+    "Real.log",
+    "Asymptotics.IsLittleO"
+   ],
+   "why": "二分图、最大度、分数边着色松弛与在线随机舍入均为纯离散图论与有限概率分析，Mathlib 的 SimpleGraph、IsBipartite 与 PMF 足以直接形式化。"
+  },
+  "spotlight": "清华 · 在线算法"
+ },
+ {
+  "id": "1811.02351",
+  "title": "An Incentive Analysis of some Bitcoin Fee Designs",
+  "year": 2018,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 44,
+  "citations_checked": true,
+  "why": "证明比特币垄断价格（MP）交易费机制在任意独立同分布出价下随用户数增大渐近近似激励相容（含抗拆分出价攻击），并证明 MP 机制在收益上支配 RSOP 拍卖的猜想。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Fintype",
+    "Finset.sum",
+    "MeasureTheory.IsProbabilityMeasure",
+    "ProbabilityTheory.iIndepFun",
+    "MeasureTheory.integral",
+    "Filter.Tendsto",
+    "Real"
+   ],
+   "why": "有限拍卖机制、独立同分布随机出价的期望收益比较及渐近激励相容极限均可直接基于 Mathlib 概率积分与有限和形式化。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "2106.04224",
+  "title": "Improved Online Correlated Selection",
+  "year": 2021,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 43,
+  "citations_checked": true,
+  "why": "给出最优 semi-OCS 算法并实现 0.536 竞争比的在线二分图匹配，提出多路 semi-OCS 将竞争比提升至 0.593，并证明 OCS 最优负相关水平介于 0.167 与 0.25 之间。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.IsBipartite",
+    "Finset.sum",
+    "PMF",
+    "Real",
+    "Real.exp"
+   ],
+   "why": "在线相关选择、有限二分图匹配与离散随机化算法的竞争比和负相关上下界仅涉及有限概率分布 PMF 与初等实数分析。"
+  },
+  "spotlight": "清华 · 在线算法"
+ },
+ {
+  "id": "1502.06475",
+  "title": "Some bounds on the eigenvalues of uniform hypergraphs",
+  "year": 2015,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 42,
+  "citations_checked": true,
+  "why": "证明了均匀超图的邻接张量与无符号拉普拉斯张量谱半径关于顶点度的若干显式上下界。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Finset.card",
+    "Finset.sum",
+    "Real",
+    "Complex",
+    "NNReal",
+    "Fintype"
+   ],
+   "why": "均匀超图、顶点度与张量特征值方程均可用有限集与有限和在十余行内定义，证明仅需初等实数/非负张量不等式。"
+  },
+  "spotlight": "清华 · 超图谱理论"
+ },
+ {
+  "id": "0809.5110",
+  "title": "Weighted sum formula for multiple zeta values",
+  "year": 2008,
+  "field": "math.NT",
+  "topic": "nt",
+  "citations": 40,
+  "citations_checked": true,
+  "why": "将 Euler、Granville-Zagier 的多重 zeta 值和公式及 Ohno-Zudilin 的二维加权和公式推广为适用于任意维数的多重 zeta 值加权和恒等式。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "tsum",
+    "Summable",
+    "Real",
+    "Finset.sum",
+    "Finset",
+    "Nat.choose",
+    "MeasureTheory.integral"
+   ],
+   "why": "多重 zeta 值可直接定义为收敛正项级数（tsum），其加权和恒等式与初等组合及积分变换证明不依赖任何高深动机或 L 函数理论。"
+  },
+  "spotlight": "北大 · 数论"
+ },
+ {
+  "id": "1301.5004",
+  "title": "Planar functions and perfect nonlinear monomials over finite fields",
+  "year": 2013,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 39,
+  "citations_checked": true,
+  "why": "在 q>=(t-1)^4 条件下完全确定有限域 F_q 上所有单项平面（完全非线性）函数 c->c^t，从而证明 Hernando-McGuire-Monserrat 的两个猜想并给出 1971 年 Segre-Bartocci 单项超卵形猜想的新证明。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "GaloisField",
+    "Fintype.card",
+    "Function.Bijective",
+    "Polynomial",
+    "MvPolynomial"
+   ],
+   "why": "平面（PN）单项式定义与定理陈述仅涉及有限域、双射与多项式，属于 Mathlib 有限域与多项式代数高度适配的有限域密码函数问题。"
+  },
+  "spotlight": "清华 · 有限域组合"
+ },
+ {
+  "id": "1611.09968",
+  "title": "Cauchy MDS Array Codes With Efficient Decoding Method",
+  "year": 2016,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 39,
+  "citations_checked": true,
+  "why": "基于 Cauchy 矩阵构造一类仅使用异或运算、可纠正任意数量失效的新型 MDS 阵列码，提出高效译码方法并证明其编解码复杂度低于 Rabin-Like 码与 CRS 码。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "ZMod",
+    "Polynomial",
+    "Matrix",
+    "Matrix.det",
+    "Nat.Prime",
+    "Finset.card",
+    "Finset.sum"
+   ],
+   "why": "异或阵列码构建于二元多项式商环与 Cauchy 矩阵之上，MDS 性质等价于子矩阵可逆性与行列式非零，可用 Mathlib 矩阵与多项式代数直接形式化。"
+  },
+  "spotlight": "北大 · 编码理论"
+ },
+ {
+  "id": "1011.4857",
+  "title": "On explicit factors of Cyclotomic polynomials over finite fields",
+  "year": 2010,
+  "field": "math.NT",
+  "topic": "nt",
+  "citations": 37,
+  "citations_checked": true,
+  "why": "给出有限域 F_q 上 2^n r 次（及具体 2^n·5 次）分圆多项式由低阶分圆因子导出的显式不可约分解，并构造了项数少于 5 的 2^{n-2} 次稀疏不可约多项式族。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Polynomial",
+    "Polynomial.degree",
+    "Polynomial.roots",
+    "FiniteField",
+    "GaloisField",
+    "Nat.Coprime",
+    "Nat.totient",
+    "ZMod"
+   ],
+   "why": "有限域多项式、度数、互素与欧拉函数均为 Mathlib 代数核心组件，显式分解与不可约性证明完全自包含。"
+  },
+  "spotlight": "清华 · 有限域数论"
+ },
+ {
+  "id": "1805.12345",
+  "title": "Optimal cyclic $(r,\\delta)$ locally repairable codes with unbounded length",
+  "year": 2018,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 37,
+  "citations_checked": true,
+  "why": "构造具有无界码长的 q 元最优循环 (r,δ)-局部可修复码（达到 Singleton 型界），覆盖最小距离为 δ+1、δ+2、2δ 及 δ=3 时最小距离为 6 的多类显式构造。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "FiniteField",
+    "Polynomial",
+    "Polynomial.roots",
+    "Polynomial.degree",
+    "Submodule",
+    "Module.finrank",
+    "hammingDist",
+    "Nat.Coprime"
+   ],
+   "why": "循环码的生成多项式根集、维数、汉明距离与局部可修复性质均属于有限域多项式与线性码子空间，可直接基于 Mathlib 形式化。"
+  },
+  "spotlight": "清华 · 编码理论"
+ },
+ {
+  "id": "1904.05499",
+  "title": "On the 2-Adic Complexity of the Ding-Helleseth-Martinsen Binary Sequences",
+  "year": 2019,
+  "field": "cs.IT",
+  "topic": "seq",
+  "citations": 37,
+  "citations_checked": true,
+  "why": "对素数 q ≡ 5 (mod 8) 精确确定周期为 N=2q 的 Ding-Helleseth-Martinsen（DHM）二元序列的 2-进复杂度。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Nat.Prime",
+    "Nat.Coprime",
+    "ZMod",
+    "FiniteField",
+    "AddChar",
+    "MulChar",
+    "quadraticChar",
+    "Finset.sum"
+   ],
+   "why": "四阶分圆数、高斯周期、二次高斯和及模 2^N-1 互素性分析完全建立在 Mathlib 已有素数、有限域、加/乘法特征与二次特征库之上。"
+  },
+  "spotlight": "清华 · 编码序列"
+ },
+ {
+  "id": "0712.2163",
+  "title": "Generalized Tsirelson Inequalities, Commuting-Operator Provers, and Multi-Prover Interactive Proof Systems",
+  "year": 2007,
+  "field": "quant-ph",
+  "topic": "alg",
+  "citations": 34,
+  "citations_checked": true,
+  "why": "针对交换算子证明者模型发展非局域策略上界方法，对任意 n 导出紧致的 n 方广义 CHSH Tsirelson 界（可由标准纠缠策略达到），并将其应用于 NEXP 的三证明者单轮交互证明可靠性分析。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "InnerProductSpace",
+    "Complex",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "Matrix.PosSemidef",
+    "LinearMap",
+    "Finset.sum",
+    "Real.sqrt"
+   ],
+   "why": "交换算子非局域博弈与广义 Tsirelson 不等式完全基于复内积空间、厄米算子与有限和代数恒等式，Mathlib 内积空间与矩阵工具可直接表达。"
+  },
+  "spotlight": "清华 · 量子计算"
+ },
+ {
+  "id": "1012.1942",
+  "title": "On Rainbow-$k$-Connectivity of Random Graphs",
+  "year": 2010,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 33,
+  "citations_checked": true,
+  "why": "证明对任意固定整数 d >= 2 及 k <= O(log n)，p = (log n)^(1/d) / n^((d-1)/d) 是随机图 G(n,p) 满足彩虹 k-连通数 rc_k(G(n,p)) <= d 的尖锐阈值函数。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Adj",
+    "Finset",
+    "Fintype",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Filter.Tendsto",
+    "Real.log"
+   ],
+   "why": "有限简单图的边着色、点不交彩虹路径及 Erdős-Rényi 随机图阈值概率估计完全属于有限图论与初等概率组合，可在 Mathlib 中形式化。"
+  },
+  "spotlight": "清华 · 组合图论"
+ },
+ {
+  "id": "1612.09390",
+  "title": "Generalized Hamming weights of three classes of linear codes",
+  "year": 2016,
+  "field": "cs.IT",
+  "topic": "code",
+  "citations": 32,
+  "citations_checked": true,
+  "why": "确定了由定义集构造的三类有限域线性码在若干情形（含半本原情形）下的广义汉明重量显式公式，解决了 Yang 等人遗留的公开问题。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Submodule",
+    "FiniteField",
+    "GaloisField",
+    "Module.finrank",
+    "hammingNorm",
+    "AddChar",
+    "MulChar",
+    "Finset.card"
+   ],
+   "why": "有限域线性码子模、子空间支撑大小（广义汉明重量）以及有限域加乘特征和均已存在于 Mathlib，定理与证明高度代数化且自包含。"
+  },
+  "spotlight": "北大 · 编码理论"
+ },
+ {
+  "id": "2009.03581",
+  "title": "On Spectral Properties of Signed Laplacians with Connections to Eventual Positivity",
+  "year": 2020,
+  "field": "eess.SY",
+  "topic": "other",
+  "citations": 31,
+  "citations_checked": true,
+  "why": "利用 Kron 约简与多端口网络框架给出无向符号图拉普拉斯矩阵半正定的负权条件，刻画不定符号拉普拉斯矩阵的惯性指数，并建立其与广义 M-矩阵及最终指数正矩阵的联系。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Connected",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "Matrix.PosSemidef",
+    "Matrix.PosDef",
+    "Module.End.HasEigenvalue",
+    "Finset.sum"
+   ],
+   "why": "符号图拉普拉斯矩阵、Schur 补、矩阵半正定性、特征值惯性与矩阵指数正性完全属于有限维实矩阵谱分析，Mathlib 工具完备。"
+  },
+  "spotlight": "北大 · 谱图论"
+ },
+ {
+  "id": "1008.0271",
+  "title": "On Explicit Probability Densities Associated with Fuss-Catalan Numbers",
+  "year": 2010,
+  "field": "math.PR",
+  "topic": "other",
+  "citations": 30,
+  "citations_checked": true,
+  "why": "显式构造一族概率密度函数，并证明其各阶矩恰好等于 Fuss-Catalan 数。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MeasureTheory.integral",
+    "Nat.choose",
+    "Real",
+    "Complex",
+    "Finset.sum"
+   ],
+   "why": "显式实/复解析密度函数的非负性、归一性及矩积分等于二项式闭式表达式完全可用 Mathlib 勒贝格积分与组合数直接形式化。"
+  },
+  "spotlight": "北大 · 概率组合"
+ },
+ {
+  "id": "1503.02797",
+  "title": "Hankel determinants, Padé approximations, and irrationality exponents",
+  "year": 2015,
+  "field": "math.NT",
+  "topic": "nt",
+  "citations": 30,
+  "citations_checked": true,
+  "why": "结合 Hankel 行列式与 Padé 逼近方法，证明包括 Thue-Morse-Mahler 数、费马数倒数和、规则折纸数与 Stern 数在内的大类自动数与 Mahler 数的无理指数均精确等于 2。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Real",
+    "tsum",
+    "Summable",
+    "Matrix",
+    "Matrix.det",
+    "Polynomial",
+    "ZMod",
+    "DFA"
+   ],
+   "why": "自动序列、级数实数无理指数、Hankel 矩阵行列式与 Padé 多项式逼近均属初等丢番图逼近与线性代数，Mathlib 已内置自动机、行列式、多项式与级数。"
+  },
+  "spotlight": "清华 · 数论"
+ },
+ {
+  "id": "1904.09284",
+  "title": "Stochastic Online Metric Matching",
+  "year": 2019,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 30,
+  "citations_checked": true,
+  "why": "针对独立同分布到达的在线最小费用度量完美匹配问题，提出一般有限度量上的 O((log log log n)^2) 竞争比算法及直线与树度量上的 9-竞争算法，严格分离了 i.i.d. 与对抗/随机顺序模型。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MetricSpace",
+    "dist",
+    "Fintype",
+    "PMF",
+    "ProbabilityTheory.iIndepFun",
+    "Equiv.Perm",
+    "Real.log",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "有限度量空间、独立同分布离散请求流与完美匹配总费用期望全由 MetricSpace、PMF、iIndepFun 与排列组合精确描述，无重型缺失理论。"
+  },
+  "spotlight": "CMU · 在线算法"
+ },
+ {
+  "id": "2508.15271",
+  "title": "An edge-spectral Erdős-Stone-Simonovits theorem and its stability",
+  "year": 2025,
+  "field": "math.CO",
+  "topic": "graph",
+  "citations": 29,
+  "citations_checked": true,
+  "why": "证明色数为 r+1≥3 的禁用子图 F 的边谱 Erdős-Stone-Simonovits 定理 λ²(G) ≤ (1-1/r+o(1))2m 及其稳定性定理，并证明 λ(G) > √m 蕴含存在两点至少有 (1/2)√m - O(1) 个公共邻点。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.adjMatrix",
+    "SimpleGraph.chromaticNumber",
+    "SimpleGraph.degree",
+    "Matrix.IsHermitian",
+    "Module.End.HasEigenvalue",
+    "Real.sqrt",
+    "Asymptotics.IsLittleO"
+   ],
+   "why": "简单图邻接矩阵谱半径、色数、度数与二部/Turán 结构稳定性均直接对应 Mathlib 简单图、Hermitian 矩阵特征值与渐近分析库。"
+  },
+  "spotlight": "清华 · 图论"
+ },
+ {
+  "id": "quant-ph/0004017",
+  "title": "Quantum Bit Escrow",
+  "year": 2000,
+  "field": "quant-ph",
+  "topic": "alg",
+  "citations": 20,
+  "citations_checked": true,
+  "why": "提出量子比特托管协议并证明其绑定性与密封性的定量检测概率界，同时构造任何作弊方必以常数概率失败的量子有偏抛硬币协议。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Complex",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "Matrix.PosSemidef",
+    "Matrix.trace",
+    "UnitaryGroup",
+    "InnerProductSpace",
+    "Real.sqrt"
+   ],
+   "why": "协议量子态、酉演化、密度矩阵迹与作弊检测概率不等式均在有限维复希尔伯特空间中展开，可直接用 Mathlib 复矩阵与内积空间库形式化。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "1406.3278",
+  "title": "An n-to-1 Bidder Reduction for Multi-item Auctions and its Applications",
+  "year": 2014,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 16,
+  "citations_checked": true,
+  "why": "提出多物品拍卖的 n-to-1 竞拍者归约，证明独立物品下确定性机制可获最优随机收益的常数倍、独立估值下 DSIC 最优收益为 BIC 的常数倍，并在 i.i.d. 分布下给出最优收益闭式阶及二价捆绑机制实现。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "MeasureTheory.Measure",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.integral",
+    "ProbabilityTheory.iIndepFun",
+    "Finset",
+    "Finset.sum",
+    "Real",
+    "Asymptotics.IsBigO"
+   ],
+   "why": "多物品加性拍卖、DSIC/BIC 激励相容约束及期望收益积分均可直接基于 Mathlib 测度积分与独立随机变量库在数十行内忠实定义。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "0811.3723",
+  "title": "Tight Approximation Ratio of a General Greedy Splitting Algorithm for the Minimum k-Way Cut Problem",
+  "year": 2008,
+  "field": "cs.DS",
+  "topic": "alg",
+  "citations": 14,
+  "citations_checked": true,
+  "why": "证明最小 k-路割问题一般贪心分裂算法的精确紧近似比为 2-(∑_{i=1}^q C(h_i,2))/C(k,2)，并推导出均匀步长算法的近似比为 2-h/k+O(h^2/k^2)（当 (h-1)|(k-1) 时精确为 2-h/k）。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "SimpleGraph",
+    "SimpleGraph.Connected",
+    "Sym2",
+    "Fintype",
+    "Finset.sum",
+    "Nat.choose",
+    "Real"
+   ],
+   "why": "带权无向图、连通分量划分、边割权和与组合数紧界均为纯有限图论与组合优化，基于 SimpleGraph、Connected 与 Nat.choose 即可高保真形式化。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "2202.06054",
+  "title": "Towards Data-Algorithm Dependent Generalization: a Case Study on Overparameterized Linear Regression",
+  "year": 2022,
+  "field": "cs.LG",
+  "topic": "alg",
+  "citations": 12,
+  "citations_checked": true,
+  "why": "提出数据-算法相容性定义，对过参数化线性回归的梯度下降完整轨迹进行分析并给出早停迭代实现泛化的充分条件，证明其所需实例约束显著弱于传统末次迭代分析。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Matrix",
+    "Matrix.mulVec",
+    "Matrix.PosSemidef",
+    "Matrix.trace",
+    "EuclideanSpace",
+    "ProbabilityTheory.HasSubgaussianMGF",
+    "MeasureTheory.IsProbabilityMeasure",
+    "Real"
+   ],
+   "why": "过参数化线性回归、梯度下降矩阵递推与次高斯概率泛化界均在有限维欧氏空间与矩阵概率框架内，Mathlib 完备支持。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "1709.03223",
+  "title": "On Revenue Monotonicity in Combinatorial Auctions",
+  "year": 2017,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 10,
+  "citations_checked": true,
+  "why": "针对独立分布贝叶斯组合拍卖中的分数次加性（XOS）估值函数，证明当分布 G 随机占优于 F 时最优激励相容收益满足近似单调性 REV(v, G) >= c REV(v, F)（c > 0 为绝对常数）。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Finset",
+    "Fintype",
+    "Finset.sum",
+    "MeasureTheory.IsProbabilityMeasure",
+    "ProbabilityTheory.iIndepFun",
+    "MeasureTheory.integral",
+    "Real"
+   ],
+   "why": "有限物品与买家的 XOS 估值函数、乘积概率测度、随机占优及激励相容机制期望收益不等式均可直接基于 Mathlib 测度积分与有限组合形式化。"
+  },
+  "spotlight": "姚期智"
+ },
+ {
+  "id": "1607.03685",
+  "title": "On Solutions for the Maximum Revenue Multi-item Auction under Dominant-Strategy and Bayesian Implementations",
+  "year": 2016,
+  "field": "cs.GT",
+  "topic": "alg",
+  "citations": 5,
+  "citations_checked": true,
+  "why": "推导出 2 物品 n 买家独立同分布二点支撑估值下 DIC 与 BIC 拍卖最大收益的精确公式，证明两者相等当且仅当分开销售最优，并展示 k=n=2 时 BIC 比 DIC 收益高精确 2% 的首个差距实例及连续均匀分布情形。",
+  "source": "screened",
+  "added_by": "workbuddy-hy4",
+  "added_at": "2026-12-13T05:48:12Z",
+  "lean_ready": {
+   "mathlib": [
+    "Fintype",
+    "Finset.sum",
+    "PMF",
+    "Real",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.integral"
+   ],
+   "why": "有限估值空间上的 DIC/BIC 激励相容与个体理性约束及期望收益最大化是有限线性规划与初等积分问题，可用 Finset、PMF 与 MeasureTheory.integral 直接刻画。"
+  },
+  "spotlight": "姚期智"
  }
 ]

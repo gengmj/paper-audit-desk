@@ -5,27 +5,27 @@
   "desc": "差分谱、布尔函数、相关性、互补序列",
   "color": "#b3261e",
   "audited": 15,
-  "open": 111,
+  "open": 115,
   "issues": 3,
   "pending": 4
  },
  {
   "id": "code",
   "name": "编码理论",
-  "desc": "MDS 码、循环码、自对偶码、重量分布",
+  "desc": "MDS 码、极化码、循环码、量子纠错码",
   "color": "#1f6f8b",
   "audited": 25,
-  "open": 222,
+  "open": 265,
   "issues": 1,
   "pending": 5
  },
  {
   "id": "graph",
   "name": "图论与组合",
-  "desc": "图、设计、拉姆齐与 Zarankiewicz 数、排列",
+  "desc": "图、设计、拉姆齐与极值组合、排列",
   "color": "#2e7d4f",
   "audited": 20,
-  "open": 535,
+  "open": 570,
   "issues": 1,
   "pending": 1
  },
@@ -35,27 +35,27 @@
   "desc": "素数、多项式、有限域、矩阵与群",
   "color": "#a86b00",
   "audited": 21,
-  "open": 597,
+  "open": 605,
   "issues": 0,
   "pending": 4
  },
  {
   "id": "alg",
   "name": "算法与复杂度",
-  "desc": "算法正确性、复杂度界、优化与博弈",
+  "desc": "算法、复杂度、AI 理论、博弈与机制设计",
   "color": "#6b4fa0",
   "audited": 0,
-  "open": 146,
+  "open": 214,
   "issues": 0,
   "pending": 0
  },
  {
   "id": "other",
   "name": "其他数学",
-  "desc": "分析、几何、概率等",
+  "desc": "分析不等式、几何、概率、优化与控制",
   "color": "#5f6b64",
   "audited": 30,
-  "open": 653,
+  "open": 684,
   "issues": 0,
   "pending": 5
  }
