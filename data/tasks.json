@@ -6,7 +6,7 @@
   "field": "math.CO",
   "topic": "graph",
   "citations": 0,
-  "citations_checked": false,
+  "citations_checked": true,
   "why": "对每个 n≥8，把 Erdős 矩阵形式化为有理 doubly stochastic 矩阵且平方 Frobenius 范数等于最大排列对角和，则其 LCD 最大值 D_n 及不可分解子类最大值 D_n^{ind} 满足 e^{-4-10/n}n^{2n-2}≤D_n^{ind}≤D_n≤n^{2n-2}(1-1/n)^{4n-6}≤e^{-4+5/n}n^{2n-2}。。推荐理由：值得核对的结论：对每个 n≥8，Erdős 矩阵（平方 Frobenius 范数等于最大对角和的 doubly stochastic 矩阵）分母的最大值满足 e^{-4-10/n} n^{2n-2} ≤ D_n^{ind} ≤ D_n ≤ e^{-4+5/n} n^{2n-2}，且 D_n~D_n^{ind}~e^{-4} n^{2n-2}；对象（随机矩阵、排列、范数、最小公分母）都可在 Lean 中自包含定义。",
   "source": "user",
   "added_by": "Zinczinc67",

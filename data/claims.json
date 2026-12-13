@@ -4727,5 +4727,12 @@
   "at": "2026-12-13T07:42:24Z",
   "issue": 3037,
   "version": "v3"
+ },
+ "1709.02012": {
+  "user": "Taylor-Lai",
+  "status": "claimed",
+  "at": "2026-12-13T07:51:31Z",
+  "issue": 3042,
+  "version": "v2"
  }
 }
