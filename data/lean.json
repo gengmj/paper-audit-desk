@@ -214794,7 +214794,7 @@
    "label": "Theorem 20",
    "original": "$T(n,k)=2^{-n}(2k)!\\sum_{j=0}^{n}\\binom{n}{j}y_{2}(j,k;1)T(n-j,k)$.",
    "plain": "中心阶乘数 $T(n,k)$ 由第 2 节式 (CT-1) 的生成函数 $F_T(t,k)=\\frac{1}{(2k)!}(e^t+e^{-t}-2)^k=\\sum_{n=0}^\\infty T(n,k)\\frac{t^{2n}}{(2n)!}$ 定义（亦满足文中给出的 $T(n,1)=1$）。按印刷版陈述对任意非负整数 $n,k$ 有 $T(n,k)=2^{-n}(2k)!\\sum_{j=0}^n\\binom{n}{j}y_2(j,k;1)T(n-j,k)$。注：证明第 1730 行误将 $\\frac{t^{2n}}{(2n)!}$ 写成 $\\frac{t^n}{n!}$，在 $n=1,k=1$ 时左端为 $T(1,1)=1$、右端为 $2$，故按印刷版不成立。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -214803,11 +214803,33 @@
      "note": "The printed result is \"T(n,k)=2^{-n}(2k)!\\sum_{j=0}^{n}\\binom{n}{j} y_{2}(j,k;1)T(n-j,k)\", stated in Section 5 where the paper says \"For $\\lambda =1$, we have the central factorial numbers $T(n,k)=C(n,k;1)$\", and C(n,k;λ) is defined by F_C(t,k;λ)=Σ C(n,k;λ)t^n/n!; the proof of this theorem likewise compares coefficients of t^n/n!. With that (Section 5) normalisation the identity is exactly the coefficient form of F_T(t,k)F_{y2}(t,k)=F_T(2t,k)/(2k)! and is true. The Lean instead defines T_nk n k = (2n)![t^{2n}] (the (CT-1) indexing), doubling the index, so the formalised statement is a different, false assertion (refuted in the file at n=k=1: left side 1, right side 2). The sum, constants and quantifiers are otherwise copied correctly, but the index/normalisation of T is read wrong for this theorem.",
      "readback": "For all natural n and k, the quantity T_nk n k — defined in the file as (2n)! times the coefficient of t^{2n} in (e^t+e^{−t}−2)^k/(2k)!, i.e. the (CT-1) indexing of the central factorial numbers — equals 2^{−n}·(2k)!·Σ_{j=0}^{n} C(n,j)·y₂(j,k;1)·T_nk (n−j) k, with y₂ read from its EGF (e^t+e^{−t}+2)^k/(2k)!.",
      "at": "2026-12-13T09:19:41Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3191,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states: 'T(n,k)=2^{-n}(2k)!\\sum_{j=0}^{n}\\left(\\begin{array}{c}n\\\\j\\end{array}\\right) y_{2}(j,k;1)T(n-j,k).' The Lean universal quantifiers over n,k in \\mathbb{N}, the inclusive finite sum to n, the factor (2: \\mathbb{C})^{-(n:\\mathbb{Z})}(2k)!, and the definitions via CT-1 and C1 all match this printed statement. No hypothesis is added or omitted, and no printed term is altered.",
+     "readback": "For all natural numbers n and k, T_nk n k, defined as the (2n)!-scaled coefficient of (1/(2k)!)(e^t+e^-t-2)^k, equals 2^{-n} times (2k)! times the sum over j=0,...,n of binomial(n,j) y2 j k 1 T_nk (n-j) k, where y2 is defined by its exponential generating function at lambda=1.",
+     "at": "2026-12-13T11:36:53Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3064,
+    "at": "2026-12-13T11:36:53Z",
+    "module": "Audit.A3064",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -214827,8 +214849,11 @@
     "user": "lizaixi01",
     "issue": 3191,
     "at": "2026-12-13T11:33:28Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-13T11:36:53Z",
+   "severity": "实质性"
   },
   "A3064.claim_22": {
    "id": "A3064.claim_22",
