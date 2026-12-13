@@ -152690,7 +152690,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T06:51:44Z"
+   "notified": "2026-12-13T06:51:44Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3017,
+    "at": "2026-12-13T07:14:24Z",
+    "status": "open"
+   }
   },
   "A2945.claim_3": {
    "id": "A2945.claim_3",
