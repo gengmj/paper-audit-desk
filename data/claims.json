@@ -3065,14 +3065,12 @@
   "at": "2026-12-10T08:42:53Z"
  },
  "1211.5531": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T08:49:47Z",
-  "leads": [
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-13T02:38:50Z",
+  "issue": 2744,
+  "version": "v2",
+  "lead_for": [
    {
     "label": "式 (2.12) 与 f_{2A}, f_{3A} 的 q 展开",
     "severity": "笔误"
@@ -4538,5 +4536,32 @@
   "at": "2026-12-13T02:24:25Z",
   "issue": 2743,
   "version": "v1"
+ },
+ "1606.00134": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T04:39:30Z",
+  "leads": [
+   {
+    "label": "Proposition prop:hullGRS (Hermitian hull recursion for GRS codes)",
+    "severity": "实质性"
+   },
+   {
+    "label": "Corollaries after prop:hullGRS (dim Hull_h = k-1, k-2, k-3)",
+    "severity": "轻微"
+   },
+   {
+    "label": "Proposition prop:classicMDS (second MDS EAQECC parameters)",
+    "severity": "笔误"
+   },
+   {
+    "label": "Theorem thm:LCD (proof constructions for (N,c), s=2,3,4,5)",
+    "severity": "笔误"
+   }
+  ]
  }
 }

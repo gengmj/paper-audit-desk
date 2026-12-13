@@ -23013,7 +23013,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -23041,7 +23041,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -23072,7 +23072,81 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 2,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+   }
+  },
+  "A2582s18": {
+   "id": "A2582s18",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2582,
+   "at": "2026-12-13T02:37:36Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2582.claim_18"
+  },
+  "A2582s20": {
+   "id": "A2582s20",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "issue": 2582,
+   "at": "2026-12-13T02:37:36Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2582.claim_20"
+  },
+  "A2580s11": {
+   "id": "A2580s11",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-13T02:37:36Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_11"
+  },
+  "A2580s18": {
+   "id": "A2580s18",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-13T02:37:36Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_18"
+  },
+  "A2580s23": {
+   "id": "A2580s23",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-13T02:37:36Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_23"
+  },
+  "A2580s4": {
+   "id": "A2580s4",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-13T02:37:36Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_4"
+  },
+  "A2580s30": {
+   "id": "A2580s30",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-13T02:37:36Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_30"
   }
  },
  "claims": {
@@ -70420,7 +70494,14 @@
      "at": "2026-12-12T14:30:05Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580s10.claim_1",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s10"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -70453,6 +70534,10 @@
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2580.claim_11": {
@@ -70506,7 +70591,7 @@
    },
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "error: Audit/A2580s11.lean:33:4: failed to synthesize instance of type class",
      "error: Audit/A2580s11.lean:50:20: Function expected at",
@@ -70893,6 +70978,14 @@
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2580s7.lean:16:10: Application type mismatch: The argument",
+     "error: Sub/S2580s7.lean:28:2: Type mismatch: After simplification, term",
+     "error: Sub/S2580s7.lean:43:2: Type mismatch: After simplification, term"
+    ]
    }
   },
   "A2580.claim_16": {
@@ -70947,6 +71040,14 @@
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2580s16.lean:27:6: Type mismatch: After simplification, term",
+     "error: Sub/S2580s16.lean:33:8: Type mismatch: After simplification, term",
+     "error: Sub/S2580s16.lean:39:8: Type mismatch: After simplification, term"
+    ]
    }
   },
   "A2580.claim_17": {
@@ -71061,7 +71162,7 @@
    },
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "error: Audit/A2580s18.lean:20:6: Unknown constant `MvPolynomial.coeff`",
      "error: Audit/A2580s18.lean:25:37: failed to synthesize instance of type class",
@@ -71180,13 +71281,9 @@
    },
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Audit/A2580s21.lean:12:38: failed to synthesize instance of type class",
-     "error: Audit/A2580s21.lean:12:64: Application type mismatch: The argument",
-     "error: Audit/A2580s21.lean:41:39: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented",
-     "error: Audit/A2580s21.lean:41:19: failed to synthesize instance of type class",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -71277,7 +71374,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_24": {
    "id": "A2580.claim_24",
@@ -71456,7 +71556,14 @@
      "at": "2026-12-12T14:30:05Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580s4.claim_1",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s4"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -71486,7 +71593,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_29": {
    "id": "A2580.claim_29",
@@ -71575,7 +71685,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:30:05Z"
+   "frozen_at": "2026-12-12T14:30:05Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2580.claim_31": {
    "id": "A2580.claim_31",
@@ -72701,6 +72814,14 @@
    "frozen_at": "2026-12-12T15:06:03Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2582s4.lean:12:28: Tactic `decide` failed to reduce",
+     "error: Sub/S2582s4.lean:12:28: Tactic `decide` failed to reduce",
+     "error: Sub/S2582s4.lean:12:28: Tactic `decide` failed to reduce"
+    ]
    }
   },
   "A2582.claim_5": {
@@ -72820,7 +72941,14 @@
      "at": "2026-12-12T15:06:03Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2582s8.claim_1",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s8"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -72853,6 +72981,10 @@
    "frozen_at": "2026-12-12T15:06:03Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2582.claim_9": {
@@ -73038,6 +73170,14 @@
    "frozen_at": "2026-12-12T15:06:03Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2582s13.lean:44:12: Unknown identifier `zpow_add0`",
+     "error: Sub/S2582s13.lean:43:66: unsolved goals",
+     "error: build failed"
+    ]
    }
   },
   "A2582.claim_14": {
@@ -73122,6 +73262,13 @@
    "frozen_at": "2026-12-12T15:06:03Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2582s15.lean:50:34: unsolved goals",
+     "error: build failed"
+    ]
    }
   },
   "A2582.claim_16": {
@@ -73241,7 +73388,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:06:03Z"
+   "frozen_at": "2026-12-12T15:06:03Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2582.claim_19": {
    "id": "A2582.claim_19",
@@ -73292,7 +73442,14 @@
      "at": "2026-12-12T15:06:03Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2582s20.claim_1",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s20"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73322,7 +73479,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:06:03Z"
+   "frozen_at": "2026-12-12T15:06:03Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2582.claim_21": {
    "id": "A2582.claim_21",
@@ -73419,7 +73579,14 @@
      "at": "2026-12-12T15:09:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2583s2.claim_1",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s2"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73452,6 +73619,10 @@
    "frozen_at": "2026-12-12T15:09:16Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A2583.claim_3": {
@@ -73628,6 +73799,13 @@
    "frozen_at": "2026-12-12T15:09:16Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2583s5.lean:17:8: Type mismatch",
+     "error: build failed"
+    ]
    }
   },
   "A2583.claim_6": {
@@ -74494,10 +74672,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2586s3.lean:57:6: unsolved goals",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -74744,11 +74921,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2586s7.lean:30:8: Type mismatch: After simplification, term",
-     "error: Sub/S2586s7.lean:131:47: Application type mismatch: The argument",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -75153,7 +75328,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s14.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s14"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -75188,12 +75370,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
-    "errors": [
-     "error: Sub/S2586s14.lean:98:10: mod_cast has type",
-     "error: Sub/S2586s14.lean:107:10: mod_cast has type",
-     "error: build failed"
-    ]
+    "tries": 2,
+    "errors": []
    }
   },
   "A2586.claim_15": {
@@ -78040,7 +78218,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580.claim_10",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s10"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -84532,7 +84717,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 2,
+    "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -84660,6 +84845,10 @@
      "error: Sub/S2678s21.lean:94:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
      "Full error:"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2678.claim_22": {
@@ -84763,6 +84952,10 @@
      "error: Sub/S2678s23.lean:55:2: Type mismatch",
      "error: Sub/S2678s23.lean:70:34: Application type mismatch: The argument"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2678.claim_24": {
@@ -96660,7 +96853,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_14",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s14"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -97464,7 +97664,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2583.claim_2",
+     "user": "desk-ai",
+     "issue": 2583,
+     "module": "Sub.S2583s2"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -97632,7 +97839,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2582.claim_8",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s8"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -99365,6 +99579,118 @@
      "effort": "unknown"
     }
    }
+  },
+  "A2582s18.claim_1": {
+   "id": "A2582s18.claim_1",
+   "form": "A2582s18",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Remark after Theorem th-escss",
+   "original": "According to the result of \\cite{Shen-Yang-2020}, each $\\mathbf{A}^m$ in Theorem \\ref{th-escss} is a $(M/2,2L)$-ESCSS.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2582s20.claim_1": {
+   "id": "A2582s20.claim_1",
+   "form": "A2582s20",
+   "paper": "2105.10147",
+   "user": "desk-ai",
+   "label": "Example ex-zccs (ZCCS)",
+   "original": "Taking $q=3$, $m=3$, $v=1$, $\\pi(1)=1,~\\pi(2)=2$, $\\alpha=2$, $\\beta=1$, $c_0=0$, $(c_{1,1},c_{1,2},c_{1,3})=(1,2,1)$, $(c_{2,1},c_{2,2},c_{2,3})=(0,1,2)$. Then, in Table \\ref{ta-1}, we obtain a family of sequence set $\\mathcal{S}=\\{\\mathbf{S}^0,\\mathbf{S}^1,\\cdots,\\mathbf{S}^8\\}$ by Theorem \\ref{th-zccs}, it is easy to verify that $\\mathcal{S}$ is a ternary $(9,3,27,9)$-ZCCS.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2582.claim_20",
+     "user": "desk-ai",
+     "issue": 2582,
+     "module": "Sub.S2582s20"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2580s11.claim_1": {
+   "id": "A2580s11.claim_1",
+   "form": "A2580s11",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 6, Theorem 3.4, kspreliminaries.tex L101–108, thm:interlacing",
+   "original": "Let $S_{1}, \\dots , S_{m}$ be finite sets and let $\\setof{f_{s_{1}, \\dots , s_{m}} }$ be an interlacing family of polynomials. Then, there exists some $s_{1},\\dots , s_{m} \\in S_{1} \\times \\dots \\times S_{m}$ so that the largest root of $f_{s_{1}, \\dots , s_{m}}$ is at most the largest root of $f_{\\emptyset}$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2580s18.claim_1": {
+   "id": "A2580s18.claim_1",
+   "form": "A2580s18",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 10, Corollary 4.4, ksmixed.tex L177–180, cor:mixedStable",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2580s23.claim_1": {
+   "id": "A2580s23.claim_1",
+   "form": "A2580s23",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 12, Remark 5.6, ksbarriers.tex L104–110, rem:bivariate",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2580s4.claim_1": {
+   "id": "A2580s4.claim_1",
+   "form": "A2580s4",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 8, Trace cyclicity, kspreliminaries.tex L273–276",
+   "original": "The first is that for a $k$-by-$n$ matrix $A$ and an $n$-by-$k$ matrix $B$, \\[ \\trace{A B} = \\trace{B A}. \\]",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2580.claim_4",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s4"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2580s30.claim_1": {
+   "id": "A2580s30.claim_1",
+   "form": "A2580s30",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 18, Example D(A1), ksconclusion.tex L21–21",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
