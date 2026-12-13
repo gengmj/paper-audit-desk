@@ -9305,7 +9305,14 @@
   "citations": 90,
   "cls": "B",
   "why": "* We give a general framework for obtaining online algorithms with predictions that combines, in a \"black box\" fashion, existing online and offline al",
-  "source": "workbuddy-scout"
+  "source": "workbuddy-scout",
+  "skip_reports": [
+   {
+    "user": "lizaixi01",
+    "issue": 2936,
+    "form": "A2936"
+   }
+  ]
  },
  {
   "id": "1711.02141",
