@@ -138,9 +138,21 @@ def module_path(module):
     return LEAN / (module.replace('.', '/') + '.lean')
 
 
-def compile_and_query(module, source, queries):
-    """写入并编译 module，再在单独的检查文件里跑 queries（#check / example / #print axioms）。
-    返回 (ok, 报错, 检查输出, 是否超时)。"""
+def compile_and_query(module, source, queries, build=True):
+    """写入并编译 module，再跑 queries（#check / example / #print axioms）。
+    build=True（Audit.* 模块）：需要生成 .olean 供后续证明 import，先 lake build 再 lake env lean 查 queries。
+    build=False（Sub.* 叶子模块）：没人 import 它，直接把 queries 接在命名空间末尾跑一次 lake env lean，
+    省掉一整次 Mathlib 冷启动（编译耗时直接减半）。返回 (ok, 报错, 检查输出, 是否超时)。"""
+    check = LEAN / '.check' / (module.replace('.', '_') + '.lean')
+    check.parent.mkdir(parents=True, exist_ok=True)
+    if not build:
+        check.write_text(source + '\n\n' + '\n'.join(queries) + '\n', encoding='utf-8')
+        code, out, slow = _run(['lake', 'env', 'lean', str(check.relative_to(LEAN))], BUILD_SECONDS)
+        if slow:
+            return False, ['编译超时'], out, True
+        if code != 0 or re.search(r'(?m)^.*: error', out):
+            return False, _errors(out) or [out[-800:]], out, any(e in out for e in ENV_ERRORS)
+        return True, [], out, False
     path = module_path(module)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(source, encoding='utf-8')
@@ -149,8 +161,6 @@ def compile_and_query(module, source, queries):
         return False, ['编译超时'], out, True
     if code != 0:
         return False, _errors(out) or [out[-800:]], out, any(e in out for e in ENV_ERRORS)
-    check = LEAN / '.check' / (module.replace('.', '_') + '.lean')
-    check.parent.mkdir(parents=True, exist_ok=True)
     check.write_text(f'import {module}\n\n' + '\n'.join(queries) + '\n', encoding='utf-8')
     code, out, slow = _run(['lake', 'env', 'lean', str(check.relative_to(LEAN))], CHECK_SECONDS)
     if slow:
@@ -158,6 +168,67 @@ def compile_and_query(module, source, queries):
     if code != 0 or re.search(r'(?m)^.*: error', out):
         return False, _errors(out) or [out[-800:]], out, any(e in out for e in ENV_ERRORS)
     return True, [], out, False
+
+
+def check_formalisations_batch(items):
+    """批量校验多份独立的 Audit.A<n> 形式化（同论文批量盲写第二版用）：
+    items 为 [(n, src, claims), ...]。
+    1) 全部先过 guard()；
+    2) 合并进同一个临时文件（各自包在独立 namespace Audit.A<n> 内）跑一次 lake env lean 查类型与公理（只冷启一次 Mathlib）；
+    3) 全部通过后一次并行 lake build 生成各模块的 .olean 供后续 equiv import。
+    任一步失败都返回 ok=False 及报错（由上层重试或回退到单条检查）。"""
+    if not items:
+        return dict(ok=True, fault=False, errors=[], items={})
+    parsed, all_imports, blocks, queries = [], [], [], []
+    for n, src, claims in items:
+        module = f'Audit.A{n}'
+        problems = guard(src)
+        if problems:
+            return dict(ok=False, fault=False, errors=[f'{module}: ' + '; '.join(problems)])
+        if not claims or any(not re.fullmatch(r'claim_\d+', c) for c in claims):
+            return dict(ok=False, fault=False, errors=[f'{module}: 命题名必须是 claim_1、claim_2 …'])
+        imports, body = split_imports(src)
+        for m in imports:
+            if m not in all_imports:
+                all_imports.append(m)
+        wrapped = wrap(module, imports, body)
+        blocks.append(f'namespace {module}\n\n{body.strip()}\n\nend {module}\n')
+        for c in claims:
+            queries += [f'#check ({module}.{c} : Prop)', f'#print axioms {module}.{c}']
+        parsed.append((n, module, claims, wrapped))
+    head = '\n'.join(f'import {m}' for m in all_imports)
+    combined = f'{head}\n\nset_option autoImplicit false\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
+    check = LEAN / '.check' / f'batch_{threading.get_ident()}_{items[0][0]}.lean'
+    check.parent.mkdir(parents=True, exist_ok=True)
+    check.write_text(combined, encoding='utf-8')
+    try:
+        code, out, slow = _run(['lake', 'env', 'lean', str(check.relative_to(LEAN))], BUILD_SECONDS)
+    finally:
+        check.unlink(missing_ok=True)
+    if slow:
+        return dict(ok=False, fault=True, errors=['批量编译超时'])
+    if code != 0 or re.search(r'(?m)^.*: error', out):
+        return dict(ok=False, fault=any(e in out for e in ENV_ERRORS), errors=_errors(out) or [out[-800:]])
+    axioms = _axioms(out)
+    for _, module, claims, _ in parsed:
+        for c in claims:
+            bad = sorted(set(axioms.get(f'{module}.{c}', ['?'])) - ALLOWED_AXIOMS)
+            if bad:
+                return dict(ok=False, fault=False, errors=[f'{module}.{c} 用到了不允许的公理：{", ".join(bad)}'])
+    # 全部类型与公理检查通过后，写盘并一次并行 lake build 生成各模块 .olean（给后续 equiv import 用）
+    for _, module, _, wrapped in parsed:
+        path = module_path(module)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(wrapped, encoding='utf-8')
+    modules = [module for _, module, _, _ in parsed]
+    code, out, slow = _run(['lake', 'build', *modules], BUILD_SECONDS)
+    if slow:
+        return dict(ok=False, fault=True, errors=['批量生成 olean 超时'])
+    if code != 0:
+        return dict(ok=False, fault=any(e in out for e in ENV_ERRORS), errors=_errors(out) or [out[-800:]])
+    return dict(ok=True, fault=False, errors=[],
+                items={n: dict(ok=True, fault=False, module=module, errors=[], source=wrapped)
+                       for n, module, _, wrapped in parsed})
 
 
 ATTACHED = re.compile(r'(?m)^\s*theorem\s+(refute|prove)_(claim_\d+)\b')
@@ -236,7 +307,7 @@ def check_solution(n, goal, src, audit_modules):
     if not re.search(r'(?m)^\s*theorem\s+solution\b', body):
         return dict(ok=False, fault=False, module=module, errors=['正文里要有 theorem solution : <目标> := …'])
     queries = [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
-    ok, errors, out, slow = compile_and_query(module, wrap(module, imports, body), queries)
+    ok, errors, out, slow = compile_and_query(module, wrap(module, imports, body), queries, build=False)
     if not ok:
         return dict(ok=False, fault=slow, module=module, errors=errors)
     used = _axioms(out).get(f'{module}.solution')
