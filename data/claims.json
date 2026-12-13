@@ -4492,13 +4492,6 @@
   "issue": 3037,
   "version": "v3"
  },
- "1505.06411": {
-  "user": "ff66ccff",
-  "status": "claimed",
-  "at": "2026-12-13T07:59:09Z",
-  "issue": 3057,
-  "version": "v2"
- },
  "1302.0569": {
   "status": "done",
   "auditors": [
@@ -4568,5 +4561,12 @@
   "at": "2026-12-13T08:45:56Z",
   "issue": 3096,
   "version": "v3"
+ },
+ "1005.4471": {
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-13T08:51:54Z",
+  "issue": 3102,
+  "version": "v2"
  }
 }

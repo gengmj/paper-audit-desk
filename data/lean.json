@@ -38803,6 +38803,39 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3068": {
+   "id": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "issue": 3068,
+   "at": "2026-12-13T08:50:57Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Remark 1 (numerical experiments on Cayley graphs)",
+     "why": "Remark 是数值实验观察：未指明固定生成元集合、未给出 expander family 的常数与量化范围，照印刷版无法写成确定的 Lean 命题。其 connected 部分在 Conjecture 1 的传递性成立时可推出，已在 claim_1 的 open 中一并讨论，不另立条目。"
+    },
+    {
+     "label": "Hypothesis (strong variant of Chang-Poonen conjectures)",
+     "why": "本文仅提出该 Hypothesis 作为处理全部大素数的充分条件（would suffice），并未断言其成立；且条件中 subtorus 概念 Mathlib 没有定义，照印刷版无法忠实编码。相关缺口已写在 claim_3 的 open 中。"
+    },
+    {
+     "label": "Equation (3): Zagier asymptotic for the Markoff sequence",
+     "why": "式 (3) 是引自 Zagier [Zag82] 的外部结论，本文未证明；Mathlib 无 Markoff 计数渐近定理。Theorem 3 分母的计数对象已在 claim_4 中编码，式 (3) 本身作为引用公式不单独立条，理由与 claim_4 的 open 对应。"
+    },
+    {
+     "label": "Unnumbered general-surface assertions about Y, X_k and S_{A,B,C,D}",
+     "why": "该段为无编号的一般化论述：对任意整系数三次曲面 Y 断言有限轨道的确定性，依赖 Painleve VI 有限轨道分类、Lang 的 Gm 猜想等外部结果（文中引用 DM00、LT08、Lau83、SA94），本文未给出证明；Mathlib 无 Painleve VI 轨道分类。编号结论（Conjecture 1、Theorem 1-3）已全部入包，本段不另立条目。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -181637,6 +181670,318 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3068.claim_1": {
+   "id": "A3068.claim_1",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Conjecture 1",
+   "original": "For $p$ a prime, $\\Gamma$ acts on $X(p):=X(\\mathbb Z/p\\mathbb Z)$ with two orbits: $\\{0\\}$ and $X^*(p)=X(p)\\backslash\\{0\\}$.",
+   "plain": "编码：X(p) 为 ZMod p 上满足 Markoff 方程 x^2+y^2+z^2=3xyz 的三元组，X*(p) 为去掉零三元组的部分。gammaStep 定义为一步生成元（相邻坐标对换两个与三个 Vieta 对合，生成的轨道关系与原文由全部坐标置换和 R1、R2、R3 生成的群轨道相同；对换生成全对称群），orbitRel 为有限步可达关系。conjStatement p 部分照印刷版：任意素数 p、任意两个非零点在同一轨道；并附零点轨道为单点集（由 claim_9 证得）以完整表达恰两个轨道。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：这是本文提出而未证明的猜想（第114-116行），本文只证明 Theorem 2 的几乎所有素数版本（claim_3）；对 p^2-1 很光滑的素数，证明概览明言方法处理不了。Mathlib 无有限域曲线 RH 计数、SL2(Fp) 膨胀与模 p 轨道传递性的现成理论。已试方向：数值 BFS 计算 p<=500 的全部奇素数，(1,1,1) 的轨道均覆盖全部 X*(p)，p=2 全点枚举亦成立，未找到反例。"
+  },
+  "A3068.claim_2": {
+   "id": "A3068.claim_2",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "For $\\epsilon>0$ and $p$ large there is an orbit $\\mathcal C(p)$ of $X^*(p)$ for which $|X^*(p)\\setminus\\mathcal C(p)|\\leq p^\\epsilon$ (note $|X^*(p)|\\sim p^2$), and all $\\Gamma$ orbits $\\mathcal D(p)$ in $X^*(p)$ satisfy $|\\mathcal D(p)|\\gg\\log p$.",
+   "plain": "编码读法（印刷版未给出大素数阈值与隐含常数，plain 写明采用读法）：对任意 epsilon>0 存在阈值 P0 与常数 c>0（取与 p 无关），对一切素数 p>=P0，存在一非零轨道 C，其在 X*(p) 中的补集基数（Nat.card）不超过 p^epsilon（实数幂），且任一非零轨道 D 的基数至少 c*log p。轨道基数按 orbitRel 的可达集在全部三元组中计数。括号内 |X*(p)| 约为 p^2 的渐近注记，未单独编码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明仅为概览（第198-285行），关键步全部引用外部深定理：有限域曲线 RH（Weil）、SL2(Fp) 膨胀（BG08）、射影 Szemeredi-Trotter（Bou12）、Corvaja-Zannier 最大公约数估计（CZ13）、Chebotarev 定理与特征零有限轨道分析，Mathlib 均无对应结论；式 (5) 的计数在小阶情形只给出方法路线，未在本篇展开。已试方向：数值上 p<=500 时 X*(p) 实际只有一个轨道（强于定理的巨轨道结论），无反例；式 (5) 的平凡计数步单列 claim_13 并证得。"
+  },
+  "A3068.claim_3": {
+   "id": "A3068.claim_3",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "Let $E$ be the set of primes for which Conjecture 1 fails. For $\\epsilon>0$ the number of $p\\in E$ with $p\\leq x$ for which the Conjecture fails, is $O_\\epsilon(x^\\epsilon)$.",
+   "plain": "编码：E 按定义为 Conjecture 1 不成立的素数集（否定 conjStatement），计数为 p<=x 且 p 在 E 中的素数个数（Nat.card）。O_epsilon(x^epsilon) 按 Asymptotics.IsBigO 于 atTop 照印刷版：常数可依赖 epsilon。x 取自然数、x^epsilon 为实数幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：依赖 Theorem 1 的全部机器（claim_2）与 Chang、CKSZ 关于 Fp 上曲线小阶点数目的引用估计（第278-282行），本文只述路线；光滑性障碍（p^2-1 很光滑时式 (6) 路线失效）与第285-295行的 Hypothesis 是缺口。Mathlib 无大阶元估计与有限域曲线点计数结论。已试方向：数值 p<=500 未见 Conjecture 1 失败的素数（E 在该范围内为空），与 O_epsilon(x^epsilon) 界相容，未找到反例或证明路线。"
+  },
+  "A3068.claim_4": {
+   "id": "A3068.claim_4",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Theorem 3",
+   "original": "Almost all Markoff numbers are composite, that is $\\sum_{p\\in M^s,\\ p\\text{ prime},\\ p\\leq T}1=o\\Big(\\sum_{m\\in M^s,\\ m\\leq T}1\\Big)$.",
+   "plain": "编码读法：Ms 按第101行 Markoff 三元组最大坐标按重数计数读为：整数轨道中非负 Markoff 三元组以其最大坐标 <=T 的三元组个数计数（每三元组计一次），素数组为其中最大坐标为素数的三元组个数；两计数均为有限盒内子类型基数。o(...) 按 Asymptotics.IsLittleO atTop 照印刷版。三元组在轨道内自动满足方程（claim_8），编码中仍显式保留方程条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明需 Theorem 2 向合数模 q 的推广（第296-301行，依赖特殊锥截面与同余计数）、Hooley 筛法（引用）、Zagier 计数 (3) 向同余条件的推广（引用 BGS11、MR95、Mir15），本文均未展开；Mathlib 无 Markoff 三元组计数渐近、无仿射筛法。已试方向：式 (3) 的渐近计数在本文为引用结论（见 skipped），未单独立条；数值上 Markoff 三元组最大坐标 <=T 的计数随 T 缓慢增长，未见素数最大坐标占正比例的迹象。"
+  },
+  "A3068.claim_5": {
+   "id": "A3068.claim_5",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: Vieta involution R3 preserves the Markoff equation",
+   "original": "$R_3(x)=(x_1,x_2,3x_1x_2-x_3)$ and $X:\\Phi(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2-3x_1x_2x_3=0$ (1).",
+   "plain": "在任意交换环中，若 (a,b,c) 满足 Markoff 方程，则 R3 的像 (a,b,3ab-c) 亦满足：两式恒等（新值中 c 的部分 (3ab-c)^2-3ab(3ab-c) 与 c^2-3abc 相等）。已 prove（linear_combination）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_6": {
+   "id": "A3068.claim_6",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: Vieta involutions R1, R2 preserve the equation and R3 is an involution",
+   "original": "The Vieta involutions $R_1,R_2,R_3$, with $R_3(x)=(x_1,x_2,3x_1x_2-x_3)$ and $R_2,R_1$ defined similarly.",
+   "plain": "R1、R2 同理保持 Markoff 方程（任意交换环），且 Vieta 变换是对合：3ab-(3ab-c)=c。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_7": {
+   "id": "A3068.claim_7",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: coordinate permutations preserve the equation",
+   "original": "All members of the Markoff triples are gotten from $a=(1,1,1)$ by repeated applications of permutations of the coordinates and the Vieta involutions.",
+   "plain": "Markoff 方程对坐标置换不变：五种非平凡置换像均满足方程（任意交换环，表达式恒等）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_8": {
+   "id": "A3068.claim_8",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: every point of the integer orbit of (1,1,1) satisfies the equation",
+   "original": "All members of $\\mathcal M$ are gotten from $a=(1,1,1)$ by repeated applications of permutations of the coordinates and the Vieta involutions $R_1,R_2,R_3$.",
+   "plain": "整数轨道上传播：由 (1,1,1) 经 gammaStep 有限步可达的三元组必满足 Markoff 方程（归纳：基点 1+1+1-3=0，每步为对换或 Vieta 变换，分别用 claim_5、claim_6、claim_7 的恒等式）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_9": {
+   "id": "A3068.claim_9",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: the orbit of the zero point modulo p is a singleton",
+   "original": "$\\Gamma$ acts on $X(p):=X(\\mathbb Z/p\\mathbb Z)$ with two orbits: $\\{0\\}$ and $X^*(p)=X(p)\\backslash\\{0\\}$.",
+   "plain": "任一模 p 生成步都固定零三元组（对换与 Vieta 变换在零点处恒等），故由零点有限步可达的点只能是零三元组本身；归纳对 ReflTransGen 进行。已 prove，是 claim_1 中零点为一个轨道的依据。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_10": {
+   "id": "A3068.claim_10",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: equation (6) AM-GM step",
+   "original": "using the inequality between the geometric and arithmetic means, (6) has no nontrivial solutions for complex numbers with $|t_j|=1$, where (6) is $(t_1+t_1^{-1})^2+(t_2+t_2^{-1})^2+(t_3+t_3^{-1})^2=(t_1+t_1^{-1})(t_2+t_2^{-1})(t_3+t_3^{-1})$ with $t_j$ roots of unity.",
+   "plain": "实数形式：记 aj=tj+tj 的逆（|tj|=1 时 |aj|<=2），方程为 a^2+b^2+c^2=abc。由 (a^2+b^2+c^2)^3>=27a^2b^2c^2（恒等式分解：立方和部分与循环平方项之和，nlinarith 给出系数组合），若 abc 非零得 abc>=27，与 |abc|<=8 矛盾；故 a=b=c=0。已 prove，对应正文第268行由 AM-GM 得到无非平凡解的论断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_11": {
+   "id": "A3068.claim_11",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: integer Markoff triples reduce modulo p",
+   "original": "The Conjecture implies that the reduction mod p from $\\mathcal M$ to $X^*(p)$ is onto.",
+   "plain": "整数 Markoff 方程同余约化：(a,b,c) 为整数解则其像在 ZMod p 中亦为解（环同态作用于方程两边，push_cast 展开）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_12": {
+   "id": "A3068.claim_12",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: the orbit relation is symmetric",
+   "original": "$\\mathcal M=\\Gamma\\cdot a$ where $\\Gamma$ is the (nonlinear) group of affine morphisms generated by the permutations and the $R_j$ actions.",
+   "plain": "轨道关系对称：每一步生成元都是对合（对换自逆、Vieta 变换由 claim_6 的对合恒等式自逆），故单步关系对称，有限步可达关系经 ReflTransGen 归纳对称。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3068.claim_13": {
+   "id": "A3068.claim_13",
+   "form": "A3068",
+   "paper": "1505.06411",
+   "user": "ff66ccff",
+   "label": "Proof step: trivial bound 2|H2| for solutions of equation (5)",
+   "original": "$x+\\frac{b}{x}=y+\\frac{1}{y}$ with $x\\in H_1, y\\in H_2$ in $\\mathbb F_p^*$ (5); the trivial upper bound for the number of solutions to (5) is $2|H_2|$.",
+   "plain": "式 (5) 平凡计数界的证明：方程 x+b/x=y+1/y 的解按 y 分组（Finset.card_eq_sum_card_fiberwise），每组 x 满足二次方程 x^2-(y+y^{-1})x+b=0，两根至多两个（因子分解 (x-r)(x-(t-r))=0），故总数不超过 2|H2|。照印刷版编码。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3068,
+    "at": "2026-12-13T08:50:57Z",
+    "module": "Audit.A3068",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
