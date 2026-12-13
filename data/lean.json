@@ -22438,7 +22438,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -22462,6 +22462,157 @@
    "agent": {
     "model": "unknown",
     "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
+  },
+  "A2587s2": {
+   "id": "A2587s2",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "issue": 2587,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2587.claim_2"
+  },
+  "A2587s3": {
+   "id": "A2587s3",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "issue": 2587,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2587.claim_3"
+  },
+  "A2587s4": {
+   "id": "A2587s4",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "issue": 2587,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2587.claim_4"
+  },
+  "A2586s2": {
+   "id": "A2586s2",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_2"
+  },
+  "A2586s3": {
+   "id": "A2586s3",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_3"
+  },
+  "A2586s5": {
+   "id": "A2586s5",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_5"
+  },
+  "A2586s7": {
+   "id": "A2586s7",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_7"
+  },
+  "A2586s12": {
+   "id": "A2586s12",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_12"
+  },
+  "A2586s13": {
+   "id": "A2586s13",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_13"
+  },
+  "A2586s14": {
+   "id": "A2586s14",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_14"
+  },
+  "A2586s16": {
+   "id": "A2586s16",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_16"
+  },
+  "A2586s17": {
+   "id": "A2586s17",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "issue": 2586,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2586.claim_17"
+  },
+  "A2584s2": {
+   "id": "A2584s2",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "issue": 2584,
+   "at": "2026-12-13T01:49:18Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A2584.claim_2"
+  },
+  "A2725": {
+   "id": "A2725",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "issue": 2725,
+   "at": "2026-12-13T01:49:53Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark (specific WZ recurrence)",
+     "why": "印刷版只指向外部 Maple 程序的调用，没有给出其生成的三阶递推系数或 WZ 证书。未把某个任意的齐次递推冒充论文所指的具体递推。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.2-sol",
+    "harness": "codex",
     "harness_version": "unknown",
     "effort": "unknown"
    },
@@ -68590,7 +68741,7 @@
    "label": "THEOREM (A–C)",
    "original": "A) G is a unit interval graph. B) G is an interval graph with no induced K_{1,3}. C) G is a proper interval graph.",
    "plain": "对任意有限简单图，单位闭区间表示、无诱导爪的闭区间表示、适当闭区间表示两两等价。区间非空；proper 禁止严格包含，允许重合。",
-   "status": "disputed",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -68599,11 +68750,33 @@
      "note": "The printed THEOREM says, “The following statements are equivalent when G is a simple graph,” without imposing finiteness. The Lean proposition instead quantifies only over types V with [Finite V], thereby excluding infinite simple graphs; the interval, induced-claw, and properness definitions otherwise match. Even if finiteness is mathematically necessary or tacitly intended, adding it silently is an as-printed discrepancy.",
      "readback": "For every finite vertex type V and simple graph G, G has a representation by closed real intervals of length exactly 1 if and only if it has an interval representation and no induced claw K₁,₃, and this second condition is equivalent to having an interval representation in which no interval properly contains another.",
      "at": "2026-12-12T13:54:16Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2733,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states: \"The following statements are equivalent when $G$ is a simple graph,\" followed by unit interval graph, interval graph with no induced $K_{1,3}$, and proper interval graph. The Lean predicates encode closed-interval intersection for distinct vertices, exactly forbid a centre adjacent to three pairwise distinct and pairwise nonadjacent leaves, and forbid proper containment by forcing nested intervals to have equal endpoints. The finite framework and length-one normalization match the paper's graph setting and its proof, which speaks of \"adjusting all intervals to length 1.\"",
+     "readback": "For every finite type V and every simple graph G on V, G is equivalent between having a unit-length interval representation, having an interval representation with no induced claw, and having a proper interval representation with no interval properly containing another.",
+     "at": "2026-12-13T01:48:24Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2570,
+    "at": "2026-12-13T01:48:24Z",
+    "module": "Audit.A2570",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -68623,8 +68796,10 @@
     "user": "ZJYUESTC",
     "issue": 2733,
     "at": "2026-12-13T01:44:45Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-13T01:48:24Z"
   },
   "A2570.claim_2": {
    "id": "A2570.claim_2",
@@ -73251,7 +73426,14 @@
      "at": "2026-12-12T15:13:59Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2584s2.claim_1",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s2"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73281,7 +73463,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:13:59Z"
+   "frozen_at": "2026-12-12T15:13:59Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2584.claim_3": {
    "id": "A2584.claim_3",
@@ -73669,7 +73854,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s2.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s2"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73699,7 +73891,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_3": {
    "id": "A2586.claim_3",
@@ -73750,7 +73945,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_4": {
    "id": "A2586.claim_4",
@@ -73809,7 +74007,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s5.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s5"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73839,7 +74044,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_6": {
    "id": "A2586.claim_6",
@@ -73980,7 +74188,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_8": {
    "id": "A2586.claim_8",
@@ -74261,7 +74472,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s12.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s12"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74291,7 +74509,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_13": {
    "id": "A2586.claim_13",
@@ -74312,7 +74533,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s13.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s13"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74342,7 +74570,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_14": {
    "id": "A2586.claim_14",
@@ -74393,7 +74624,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_15": {
    "id": "A2586.claim_15",
@@ -74444,7 +74678,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s16.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s16"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74474,7 +74715,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_17": {
    "id": "A2586.claim_17",
@@ -74495,7 +74739,14 @@
      "at": "2026-12-12T15:35:29Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2586s17.claim_1",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s17"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74525,7 +74776,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:35:29Z"
+   "frozen_at": "2026-12-12T15:35:29Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2586.claim_18": {
    "id": "A2586.claim_18",
@@ -74846,7 +75100,14 @@
      "at": "2026-12-12T15:39:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2587s2.claim_1",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s2"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74876,7 +75137,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:39:16Z"
+   "frozen_at": "2026-12-12T15:39:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2587.claim_3": {
    "id": "A2587.claim_3",
@@ -74897,7 +75161,14 @@
      "at": "2026-12-12T15:39:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2587s3.claim_1",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s3"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74927,7 +75198,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:39:16Z"
+   "frozen_at": "2026-12-12T15:39:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2587.claim_4": {
    "id": "A2587.claim_4",
@@ -74948,7 +75222,14 @@
      "at": "2026-12-12T15:39:16Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2587s4.claim_1",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s4"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -74978,7 +75259,10 @@
      "effort": "max"
     }
    },
-   "frozen_at": "2026-12-12T15:39:16Z"
+   "frozen_at": "2026-12-12T15:39:16Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2587.claim_5": {
    "id": "A2587.claim_5",
@@ -75888,11 +76172,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2596s1.lean:67:36: unsolved goals",
-     "error: Sub/S2596s1.lean:366:50: Application type mismatch: The argument",
-     "error: Sub/S2596s1.lean:368:6: Type mismatch"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -76072,11 +76354,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2596s4.lean:67:56: Application type mismatch: The argument",
-     "error: Sub/S2596s4.lean:67:76: Application type mismatch: The argument",
-     "error: Sub/S2596s4.lean:73:42: Application type mismatch: The argument"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -76134,11 +76414,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2596s5.lean:13:67: Type mismatch",
-     "error: Sub/S2596s5.lean:33:90: failed to synthesize",
-     "error: Sub/S2596s5.lean:37:90: failed to synthesize"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -76584,10 +76862,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2596s12.lean:80:12: Type mismatch",
-     "error: build failed"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -77496,9 +77773,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2599s1.lean:115:50: unsolved goals",
+     "error: Sub/S2599s1.lean:146:17: failed to synthesize instance of type class",
+     "error: Sub/S2599s1.lean:148:72: unsolved goals"
     ]
    }
   },
@@ -77868,9 +78147,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2599s9.lean:15:51: failed to synthesize instance of type class",
+     "error: Sub/S2599s9.lean:15:53: failed to synthesize instance of type class",
+     "error: Sub/S2599s9.lean:15:74: Application type mismatch: The argument"
     ]
    }
   },
@@ -78979,9 +79260,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2601s12.lean:14:24: unsolved goals",
+     "error: Sub/S2601s12.lean:17:6: Type mismatch",
+     "error: Sub/S2601s12.lean:18:55: Type mismatch"
     ]
    }
   },
@@ -83050,7 +83333,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -83532,7 +83815,7 @@
     ]
    },
    "ai_differ": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -83664,6 +83947,10 @@
      "error: Sub/S2678s18.lean:86:6: Type mismatch: After simplification, term",
      "error: Sub/S2678s18.lean:88:56: unsolved goals"
     ]
+   },
+   "ai_differ": {
+    "tries": 1,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2678.claim_19": {
@@ -95600,6 +95887,314 @@
     "agent": {
      "model": "unknown",
      "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2587s2.claim_1": {
+   "id": "A2587s2.claim_1",
+   "form": "A2587s2",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "label": "Proposition 3.2",
+   "original": "Let $T:[0,1]^2 \\rightarrow [0,1]$ be a general pseudo-homogeneous t-norm for a binary function $F:[0,1]^2 \\rightarrow[0,1]$. Then $T$ is continuous if and only if $F$ is continuous.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2587.claim_2",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s2"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2587s3.claim_1": {
+   "id": "A2587s3.claim_1",
+   "form": "A2587s3",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "label": "Proposition 3.3",
+   "original": "Let $T:[0,1]^2 \\rightarrow [0,1]$ be a general pseudo-homogeneous t-norm for a binary function $F:[0,1]^2 \\rightarrow[0,1]$. Then the following statements are equivalent: (\\romannumeral 1) $T=T_M$. (\\romannumeral 2) $F(x,y)=xy$ for all $x,y\\in[0,1]$. (\\romannumeral 3) $F$ is commutative. (\\romannumeral 4) $F(x,1)=x$ for all $x\\in[0,1]$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2587.claim_3",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s3"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2587s4.claim_1": {
+   "id": "A2587s4.claim_1",
+   "form": "A2587s4",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "label": "Proposition 3.1",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2587.claim_4",
+     "user": "desk-ai",
+     "issue": 2587,
+     "module": "Sub.S2587s4"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2586s2.claim_1": {
+   "id": "A2586s2.claim_1",
+   "form": "A2586s2",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Lemma 3.1",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_2",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s2"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2586s3.claim_1": {
+   "id": "A2586s3.claim_1",
+   "form": "A2586s3",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Lemma 3.2",
+   "original": "Let $W,C_i$ be the same as in Lemma~\\ref{lem:ah}, and $L=(l(i,j))_{i,j=1}^t$ a Latin square of side $t$, where $t \\ge n$. Set $C_i=O$ for $i$ with $n+1 \\le i \\le t$ if $t>n$. Then $\\widetilde{W}=(C_{l(i,j)})_{i,j=1}^t$ is a weighing matrix of order $tn$ and weight $k^2$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2586s5.claim_1": {
+   "id": "A2586s5.claim_1",
+   "form": "A2586s5",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Example 3.4",
+   "original": "Let W=((0,1,1,1),(-1,0,1,-1),(-1,-1,0,1),(-1,1,-1,0)) be a weighing matrix of order 4 and weight 3. Let L1=((1,2,3,4,5),(2,3,4,5,1),(3,4,5,1,2),(4,5,1,2,3),(5,1,2,3,4)), L2=((1,3,5,2,4),(2,4,1,3,5),(3,5,2,4,1),(4,1,3,5,2),(5,2,4,1,3)) be suitable Latin squares of side 5. Then the matrices Ci (i in {1,2,...,5}) are as follows: C1=((0,0,0,0),(0,1,1,1),(0,1,1,1),(0,1,1,1)), C2=((1,0,-1,1),(0,0,0,0),(-1,0,1,-1),(1,0,-1,1)), C3=((1,1,0,-1),(1,1,0,-1),(0,0,0,0),(-1,-1,0,1)), C4=((1,-1,1,0),(-1,1,-1,0),(1,-1,1,0),(0,0,0,0)), C5=O. Then the resulting unbiased weighing matrices Wtilde1, Wtilde2 are given as follows: Wtilde1 has block rows (C1,C2,C3,C4,C5),(C2,C3,C4,C5,C1),(C3,C4,C5,C1,C2),(C4,C5,C1,C2,C3),(C5,C1,C2,C3,C4); Wtilde2 has block rows (C1,C3,C5,C2,C4),(C2,C4,C1,C3,C5),(C3,C5,C2,C4,C1),(C4,C1,C3,C5,C2),(C5,C2,C4,C1,C3).",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_5",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s5"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2586s7.claim_1": {
+   "id": "A2586s7.claim_1",
+   "form": "A2586s7",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Remark 3.5(b)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2586s12.claim_1": {
+   "id": "A2586s12.claim_1",
+   "form": "A2586s12",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Proposition 5.1",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_12",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s12"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2586s13.claim_1": {
+   "id": "A2586s13.claim_1",
+   "form": "A2586s13",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Remark 5.2(1)-(2)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_13",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s13"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2586s14.claim_1": {
+   "id": "A2586s14.claim_1",
+   "form": "A2586s14",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Remark 5.3",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2586s16.claim_1": {
+   "id": "A2586s16.claim_1",
+   "form": "A2586s16",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Proposition 6.2",
+   "original": "A pair of unbiased weighing matrices of order $13$ and weight $9$ exists. If $n \\le 9$ and $n=11$, then there exists no weighing matrix for order $n$ and weight $9$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_16",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s16"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2586s17.claim_1": {
+   "id": "A2586s17.claim_1",
+   "form": "A2586s17",
+   "paper": "2501.15444",
+   "user": "desk-ai",
+   "label": "Corollary 6.3",
+   "original": "The smallest order for which there exists a pair of unbiased weighing matrices of weight $9$ is $13$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2586.claim_17",
+     "user": "desk-ai",
+     "issue": 2586,
+     "module": "Sub.S2586s17"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2584s2.claim_1": {
+   "id": "A2584s2.claim_1",
+   "form": "A2584s2",
+   "paper": "2410.22351",
+   "user": "desk-ai",
+   "label": "Proposition 3.2",
+   "original": "Let $T:[0,1]^2 \\rightarrow [0,1]$ be a general pseudo-homogeneous t-norm for a binary function $F:[0,1]^2 \\rightarrow[0,1]$. Then $T$ is continuous if and only if $F$ is continuous.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2584.claim_2",
+     "user": "desk-ai",
+     "issue": 2584,
+     "module": "Sub.S2584s2"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2725.claim_1": {
+   "id": "A2725.claim_1",
+   "form": "A2725",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "label": "Theorem",
+   "original": "If n is a positive integer, then $\\sum_{k=1}^n k\\binom{n}{k}^2\\binom{n+k}{k}^2(\\frac1{2k}+\\sum_{i=1}^{n+k}\\frac1i+\\sum_{i=1}^{n-k}\\frac1i-2\\sum_{i=1}^k\\frac1i)=0$.",
+   "plain": "对每个正整数 n，按印刷版求 k 从 1 到 n 的有理数加权和，结果为零。x 处的分子取 x 乘以所有负整数节点因子平方的乘积，分母节点取 0 到 n。Lean 证明用值与一阶导数的插值约束确定首项系数，再用阶乘和调和和化简这些约束。原文通过 WZ 递推论证；这里独立证明的是同一个恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2725,
+    "at": "2026-12-13T01:49:53Z",
+    "module": "Audit.A2725",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2725.claim_2": {
+   "id": "A2725.claim_2",
+   "form": "A2725",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "label": "Remark (initial values)",
+   "original": "it holds for n=1,2,3 (check!)",
+   "plain": "正文注记要求核对的三个初值。逐个精确计算上述有理数和，n=1、2、3 均等于零；一般情形另在 Theorem 中完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2725,
+    "at": "2026-12-13T01:49:53Z",
+    "module": "Audit.A2725",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
      "harness_version": "unknown",
      "effort": "unknown"
     }
