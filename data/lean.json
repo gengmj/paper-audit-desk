@@ -23206,6 +23206,27 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2755": {
+   "id": "A2755",
+   "paper": "2202.08737",
+   "user": "KEYLUNdhdh",
+   "issue": 2755,
+   "at": "2026-12-13T03:06:00Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1",
+     "why": "Theorem 1 同时断言 ListPlex 对全部极大 k-plex 无重复且无遗漏，并给出以 n、k、退化度 D、最大度 Δ 和特征方程最大根 γ_k 为参数的时间上界。Mathlib 没有文中 ListPlex、BKPivot 的分支递归及输出轨迹定义，也没有与其伪代码的集合更新、枢轴选择和极大性检查相配的计步语义。缺少这些定义便无法将输出重数和渐近步数同时绑定到论文指定算法。仅断言存在某个枚举、给出递推不等式或单独证明根的界都会丢失原结论。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -99980,6 +100001,174 @@
      "effort": "high",
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2755.claim_1": {
+   "id": "A2755.claim_1",
+   "form": "A2755",
+   "paper": "2202.08737",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 1",
+   "original": "Any induced subgraph of a $k$-plex is still a $k$-plex.",
+   "plain": "对任意简单无向图、正整数 k 和有限顶点集 P ⊆ Q，如果 Q 诱导 k-plex，则 P 也诱导 k-plex。每个顶点在集合内的非邻居包含自身，限制到子集不会增加计数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 2755,
+    "at": "2026-12-13T03:06:00Z",
+    "module": "Audit.A2755",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2755.claim_2": {
+   "id": "A2755.claim_2",
+   "form": "A2755",
+   "paper": "2202.08737",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 2",
+   "original": "Any $k$-plex with at least $2k-1$ vertices is a connected graph with the diameter at most $2$. A $k$-plex with at most $2k-2$ vertices may be disconnected.",
+   "plain": "任意正整数 k，若 k-plex 的阶至少为 2k−1，则集合内任意两点相同、相邻或有公共邻点，且在诱导子图中由边的自反传递闭包可达。下半句 may 按附录的存在性例子处理。对每个 k≥2 取两个互不相连的 k−1 阶完全图，得到恰好 2k−2 个顶点的不连通见证。k=1 时界为 0，没有两个顶点可作不连通见证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 2755,
+    "at": "2026-12-13T03:06:00Z",
+    "module": "Audit.A2755",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2755.claim_3": {
+   "id": "A2755.claim_3",
+   "form": "A2755",
+   "paper": "2202.08737",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 3",
+   "original": "Given an ordering $\\eta$ of the vertices of $G$, let $G[P]$ be a $v_i$-leaded $k$-plex induced by $P$ and $|P|\\ge 2k-1$. Then $G[P]$ must be a subgraph of $G[\\{v_i\\}\\cup N_{\\succ_\\eta}(v_i)\\cup N^2_{\\succ_\\eta}(v_i)]$. Furthermore, $P$ contains at most $k-1$ vertices from $N^2_{\\succ_\\eta}(v_i)$.",
+   "plain": "两跳集合的作用域按印刷定义：先在全图 G 中取与 vi 距离恰为 2 的顶点，再与 vi 之后者相交；Lean 中用 V 中存在中间点且不直接相邻表示。结论一是 P⊆{vi}∪Nsucc∪N2succ；结论二是 P∩N2succ 的基数≤k-1。前提包含 P⊆V、P 是 vi-leaded、|P|≥2k-1、k>0 与任意阶序的无自反/传递/三分假设；证明中公共邻居取自 P，因而也属于全图的二跳定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 2755,
+    "at": "2026-12-13T03:06:00Z",
+    "module": "Audit.A2755",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2755.claim_4": {
+   "id": "A2755.claim_4",
+   "form": "A2755",
+   "paper": "2202.08737",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 4",
+   "original": "Assume $G[P]$ is a $k$-plex of $G=(V,E)$, $|P|\\ge l$. For any two vertices $u,v\\in P$, if $(u,v)\\in E$, then $|N(u)\\cap N(v)\\cap P|\\ge l-2k$, otherwise $|N(u)\\cap N(v)\\cap P|\\ge l-2k+2$.",
+   "plain": "简单无向图的 k-plex P 满足 |P|≥l。任取 P 中两个不同顶点 u、v，在 P 内的公共邻居数，相邻时至少为 l−2k，不相邻时至少为 l−2k+2。按附录从 P 中扣掉两个端点的计数方式把 two vertices 读作互异。阈值在整数上运算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 2755,
+    "at": "2026-12-13T03:06:00Z",
+    "module": "Audit.A2755",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2755.claim_5": {
+   "id": "A2755.claim_5",
+   "form": "A2755",
+   "paper": "2202.08737",
+   "user": "KEYLUNdhdh",
+   "label": "Prune Rule 1",
+   "original": "Assume $u\\in V_i$, if $u\\in N_{\\succ_\\eta}(v_i)$ and $|N(u)\\cap N(v_i)\\cap V_i|<l-2k$, or $u\\in N^2_{\\succ_\\eta}(v_i)$ and $|N(u)\\cap N(v_i)\\cap V_i|<l-2k+2$, then $u$ can be excluded from $G_i$ without affecting the correctness of ListPlex.",
+   "plain": "对任意全序和领头顶点 vi，在由 vi、后继一跳和后继二跳顶点组成的 Vi 内，若后继一跳点 u 与 vi 的公共邻点少于 l−2k，或后继二跳点少于 l−2k+2，则 Vi 中每个含 vi、大小至少 l 的 k-plex 都不含 u。这是原文删除 u 的安全性。它保留所有符合条件的候选及其合格扩张，因而不改变该分支需枚举的极大解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 2755,
+    "at": "2026-12-13T03:06:00Z",
+    "module": "Audit.A2755",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2755.claim_6": {
+   "id": "A2755.claim_6",
+   "form": "A2755",
+   "paper": "2202.08737",
+   "user": "KEYLUNdhdh",
+   "label": "Prune Rule 2",
+   "original": "Given a seed graph $G_i=(V_i,E_i)$, a seed set $P_s=\\{v_i\\}\\cup S$ where $S\\subseteq N^2_{\\succ_\\eta}(v_i)$ and $|S|\\le k-1$. Denote $C_s=N_{\\succ_\\eta}(v_i)$. For any two vertices $u,v\\in S$, if $(u,v)\\in E$ and $|N_{G_i}(u)\\cap N_{G_i}(v)\\cap C_s|<l-2k-\\max(k-3,0)$, or $(u,v)\\notin E$ and $|N_{G_i}(u)\\cap N_{G_i}(v)\\cap C_s|<l-2k+2-\\max(k-3,0)$, then $P_s$ is not in any maximal $v_i$-leaded $k$-plexes of size at least $l$.",
+   "plain": "设 vi 属于全序顶点集 V，S 为 vi 的后继二跳点的子集，大小至多 k−1，Cs 是其后继一跳点集。若 S 内有两个不同点 u、v，在 Cs 内的公共邻点数低于相应整数阈值（相邻 l−2k，不相邻 l−2k+2，再减 max(k−3,0)），则没有大小至少 l 的极大 vi-leaded k-plex 包含 {vi}∪S。极大性取 vi 及其后继诱导的尾图。证明允许解含 S 以外的二跳点，因解内 vi 的全部非邻点至多 k 个，去除 vi、u、v 后至多 k−3 个可贡献公共邻点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 2755,
+    "at": "2026-12-13T03:06:00Z",
+    "module": "Audit.A2755",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }
