@@ -23188,6 +23188,24 @@
     "tries": 3,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2754": {
+   "id": "A2754",
+   "paper": "math/9811036",
+   "user": "ZJYUESTC",
+   "issue": 2754,
+   "at": "2026-12-13T03:03:35Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -99904,6 +99922,66 @@
    "reports": [],
    "result": null,
    "open": "已形式化原文从定理 8 到主定理的完整推导，包括大共线子集的线外点分支及小共线子集的加权关联数估计。仍缺定理 8 的独立 Lean 证明。"
+  },
+  "A2754.claim_1": {
+   "id": "A2754.claim_1",
+   "form": "A2754",
+   "paper": "math/9811036",
+   "user": "ZJYUESTC",
+   "label": "THEOREM (A–C)",
+   "original": "A) G is a unit interval graph. B) G is an interval graph with no induced K_{1,3}. C) G is a proper interval graph.",
+   "plain": "对任意有限简单图，单位闭区间表示、无诱导爪的闭区间表示、适当闭区间表示两两等价。区间非空；proper 禁止严格包含，允许重合。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2754,
+    "at": "2026-12-13T03:03:35Z",
+    "module": "Audit.A2754",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2754.claim_2": {
+   "id": "A2754.claim_2",
+   "form": "A2754",
+   "paper": "math/9811036",
+   "user": "ZJYUESTC",
+   "label": "COROLLARY (A–D)",
+   "original": "A) P is a unit interval order. B) P is a semiorder. C) P is a interval order not containing 1+3. D) P is a proper interval order.",
+   "plain": "对任意有限偏序集，单位闭区间序、半序、不含诱导 1+3 的闭区间序、适当闭区间序两两等价。左边区间的右端严格小于右边区间的左端才构成严格偏序；1+3 中的孤立点与链上三点皆不可比。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2754,
+    "at": "2026-12-13T03:03:35Z",
+    "module": "Audit.A2754",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
   }
  }
 }
