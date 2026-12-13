@@ -38836,6 +38836,127 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3070": {
+   "id": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "issue": 3070,
+   "at": "2026-12-13T08:52:09Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 2.3",
+     "why": "指数 2 情形的高斯周期公式（引自外部文献 [DY, My]）在原文中同时固定第 2 节任一本原元 α 与引理 2.3 中的 b > 0，但当 (g/N) = -1 时更换本原元 α ↦ α^g 会互换二次剩余类 (u/N)=1 与非剩余类 (u/N)=-1 的两个分支（等价于改变 b 的符号）；原文未指明本原元 α 与 b > 0 的定向匹配约定，全称量化 ∀ α 在 N=7, p=2 处不成立，存在量化 ∃ α 又偏离第 2 节固定 α 的记号约定，因此存在未言明约定歧义，且其证明依赖 Stickelberger 定理与虚二次域 Q(√(-N)) 类群分解（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Example 4.3",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (4, 2, 5, 3) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 4.4",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (8, 2, 9, 7) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 4.5",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (9, 2, 5, 16) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 4.6",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (7, 2, 3, 16) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 5.2",
+     "why": "仅为 Theorem 5.1（Table 3）在具体数值 (q, m, n_1, n_2) = (4, 2, 5, 3) 下的有限特例代入，一般定理已完整形式化并证明于 claim_8。"
+    },
+    {
+     "label": "Example 5.3",
+     "why": "仅为 Theorem 5.1（Table 3）在具体数值 (q, m, n_1, n_2) = (8, 2, 9, 7) 下的有限特例代入，一般定理已完整形式化并证明于 claim_8。"
+    },
+    {
+     "label": "Example 5.5",
+     "why": "仅为 Theorem 5.4（Table 4）在具体数值 (q, m, n_1, n_2) = (2, 4, 5, 3) 下的有限特例代入，一般定理已形式化并证伪于 claim_9。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3071": {
+   "id": "A3071",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "issue": 3071,
+   "at": "2026-12-13T08:52:56Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark 2.2",
+     "why": "Remark 2.2 解释 Theorem 2.1 中同构判据的两种简化用法（共轭表示与交换自同构），属于方法性注记而非独立数学命题。"
+    },
+    {
+     "label": "Remark 2.3",
+     "why": "Remark 2.3 约定文中无点乘法表示环或矩阵乘法、点乘表示左括号乘法，属于记号约定注记。"
+    },
+    {
+     "label": "Remark 6.1",
+     "why": "Remark 6.1 解释处理不同剩余类环元素构成的混合矩阵计算时可先提升至 p-adic 整数环 Z_p 再按行约化，属于计算技巧说明而非独立数学命题。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3072": {
+   "id": "A3072",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "issue": 3072,
+   "at": "2026-12-13T08:53:38Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Section 2, main thesis (Theorem 1 and Theorem 2 of [Suman2024] are incorrect)",
+     "why": "本文的核心断言是「[6] 的 Theorem 1（以及 Theorem 2）的证明有错」，这是关于他人论文证明正确性的元数学断言：要写成 Lean 命题，必须先有 [6]（arXiv:2407.07121v6）的完整定义、递推与推导，而这篇短评只引用并分析了其中一步，没有重述 [6] 的全文。本文对其可独立陈述的数学内容已拆成 claim_2（Eq. (47) 的确有整数解）与 claim_3（n=1 时 a=2b 或 a=b，故归纳的基点不成立）。"
+    },
+    {
+     "label": "Section 2, assertion that Eq. (47) of [6] admits integer solutions",
+     "why": "原文第 2 节只说「However, we show that [6, Eq. (47)] indeed admits integer solutions, invalidating his conclusion.」，其中 d_n 未在本文定义（来自 [6]），也未声明 b>0；忠实陈述需要 [6] 的 d_n 定义与变量范围，而本文未给出，故不写成 claim。本文对该论断的展开（n=1 的基础情形）已由 claim_2 覆盖，对 [6] 的引用性质由本清单其它条目覆盖。"
+    },
+    {
+     "label": "Section 2 (divisibility criterion inside the quoted passage of [6])",
+     "why": "引文块内属于 [6] 的推理步骤：「Since (d_n,2d_n)=d_n, the above linear Diophantine equation has an integral solution if and only if d_n | k_i b」是 Suman 自己的论述（原文用 quote 环境引用，并以 Suman argues as follows 引出），本文只引用它来展开反驳，不是本文的结论；其数学内容是一般线性丢番图方程的可解性判据，无独立价值。"
+    },
+    {
+     "label": "Introduction and Section 3, cited background (Euler, Lindemann, Apery, Beukers, Ball-Rivoal, Zudilin)",
+     "why": "第 1 节引用的都是他人结果：Euler 的 zeta(2n) 公式、Lindemann 关于 pi 超越、Apery 的 zeta(3) 无理、Beukers 的初等证明、Ball-Rivoal 的维数下界 dim_Q >= (1/3)log(2n+1)、Zudilin 的「zeta(5),zeta(7),zeta(9),zeta(11) 之一无理」，以及 Waldschmidt 与 Zudilin 的书，均为引用而非本文结论。第 3 节「zeta(2m+1) 的无理性仍是公开问题」是关于知识状态的陈述，不是可形式化的数学命题。"
+    },
+    {
+     "label": "Section 4, cited results of Calegari-Dimitrov-Tang (Theorem A, Corollary B, Theorem C)",
+     "why": "第 4 节介绍的是 [calegari2024linearindependence1zeta2] 的 Theorem A、Corollary B、Theorem C（L(2,chi_-3) 的无理性与 Q-线性无关、log(1+1/m)log(1+1/n) 的无理性等），是引用他人结果，不是本文的结论。"
+    },
+    {
+     "label": "Section 3, numerical remark about the integral in [6, Lemma 1]",
+     "why": "原文只说做了数值核验，未给出所用的归一化、误差增长率与公分母增长率的数值或证书，无法据原文忠实写成关于 Proposition 3.1 第 (3) 项的具体渐近断言。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -181982,6 +182103,419 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3070.claim_1": {
+   "id": "A3070.claim_1",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "When $N=2$, the Gauss periods are given by $\\eta_0^{(2, r)}=\\frac{-1+(-1)^{sm-1} \\sqrt r}{2}$ if $p \\equiv 1 \\pmod 4$, and $\\frac{-1+(-1)^{sm-1} (\\sqrt{-1})^{sm} \\sqrt r}{2}$ if $p \\equiv 3 \\pmod 4$, and $\\eta_1^{(2, r)}=-1-\\eta_0^{(2, r)}$.",
+   "plain": "当 N = 2、r = q^m = p^{sm} 且 2 ∣ (r - 1)（p 为奇素数）时，有限域 F_r^* 上 2 阶高斯周期满足：若 p ≡ 1 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} √r) / 2；若 p ≡ 3 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} i^{sm} √r) / 2；且 η_1^{(2,r)} = -1 - η_0^{(2,r)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需要素域 F_p 上二次高斯和的精确符号确定（Gauss 定理，Mathlib 仅含平方关系 gaussSum_sq 而未形式化其符号）以及扩域上的 Davenport-Hasse 提升关系；已在 F_3, F_5, F_7, F_9, F_11, F_13, F_25, F_27, F_49 上数值验证全部成立，未发现反例。"
+  },
+  "A3070.claim_2": {
+   "id": "A3070.claim_2",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "Assume that there exists a least positive integer $e$ such that $p^e \\equiv -1\\pmod N$. Let $r=p^{2ef}$ for some positive integer $f$. (1) If $f, p$, and $\\frac{p^e+1}{N}$ are all odd, then $\\eta_{N/2}^{(N, r)}=\\frac{(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=-\\frac{\\sqrt r+1}{N}$ for $i \\neq N/2$. (2) In all other cases, $\\eta_0^{(N, r)}=\\frac{(-1)^{f+1}(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=\\frac{(-1)^f\\sqrt r-1}{N}$ for $i \\neq 0$.",
+   "plain": "半本原情形的高斯周期：设 e 为使 p^e ≡ -1 (mod N) 的最小正整数，r = p^{2ef}（f ≥ 1）。若 f, p 与 (p^e + 1)/N 均为奇数，则 η_{N/2}^{(N,r)} = ((N - 1)√r - 1)/N 且对 i ≠ N/2 有 η_i^{(N,r)} = -(√r + 1)/N；其余情形下 η_0^{(N,r)} = ((-1)^{f+1}(N - 1)√r - 1)/N 且对 i ≠ 0 有 η_i^{(N,r)} = ((-1)^f √r - 1)/N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "半本原高斯周期（Stickelberger 定理）在 f > 1 时需借助 Davenport-Hasse 关系将 F_{p^{2e}} 上的特征和提升至 F_{p^{2ef}}，当前 Mathlib v4.36.0 尚无 Davenport-Hasse 定理；已在 9 组参数（覆盖奇偶两分支）上数值验证全部成立，未发现反例。"
+  },
+  "A3070.claim_3": {
+   "id": "A3070.claim_3",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "Let each $g_i$ be of order $n_i$, $r-1=n_1N_1=\\cdots=n_uN_u$ and $\\gcd(n_i,n_j)=1$ for $1\\le i\\ne j\\le u$, then the weight of the codeword $c(a_1, a_2, \\ldots, a_u)$ as (1.2) is $\\frac{(q-1)n}{q}-\\frac{1}{q} \\sum_{y \\in \\mathbb F_q^\\ast} \\sum_{x_1 \\in C_0^{(N_1, r)}}\\psi(y a_1x_1) \\cdots \\sum_{x_u \\in C_0^{(N_u, r)}}\\psi(y a_ux_u)$.",
+   "plain": "设 r = q^m，每个 g_i ∈ F_r^* 的阶为 n_i，r - 1 = n_1 N_1 = ... = n_u N_u，且对 i ≠ j 有 gcd(n_i, n_j) = 1，n = n_1 ... n_u。则码字 c(a_1, ..., a_u) 的汉明重量等于 ((q-1)n)/q - (1/q) ∑_{y ∈ F_q^*} ∏_{j=1}^u ∑_{x_j ∈ C_0^{(N_j,r)}} ψ(y a_j x_j)。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_4": {
+   "id": "A3070.claim_4",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Corollary 3.2",
+   "original": "The assumptions are as Theorem 3.1. If $q=2$, then the weight of codeword $c(a_1,\\ldots, a_u)$ is $\\frac{n}{2}-\\frac{1}{2}\\overline{\\eta}_{a_1}\\cdots \\overline{\\eta}_{a_u}$, where $\\overline{\\eta}_{a_i}=n_i$ if $a_i=0$ and $\\eta_j^{(N_i, r)}$ if $a_i\\in C_{j}^{(N_i, r)}$.",
+   "plain": "在 Theorem 3.1 的假设下且 q = 2 时，码字 c(a_1, ..., a_u) 的汉明重量为 n/2 - (1/2) ∏_{i=1}^u η̄_{a_i}，其中若 a_i = 0 则 η̄_{a_i} = n_i，若 a_i ∈ C_{j_i}^{(N_i, r)} 则 η̄_{a_i} = η_{j_i}^{(N_i, r)}。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_5": {
+   "id": "A3070.claim_5",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $H$ and $K$ be two subgroups of a finite Abelian group $G$. (1) Then $h_1K=h_2K$ if and only if $h_1(H \\cap K)=h_2(H \\cap K)$ for $h_1, h_2 \\in H$. Moreover, there is an isomorphism of groups: $HK/K \\cong H/(H \\cap K)$ and $[HK : K]=[H :(H \\cap K)]$, where $HK=\\{hk : h \\in H, k \\in K\\}$. (2) Then there is an isomorphism of groups: $(H \\times K)/\\Delta \\cong HK$, where $H \\times K=\\{(h, k) : h \\in H, k \\in K\\}$ and $\\Delta=\\{(h, h^{-1}) : h \\in H \\cap K\\}$. Moreover, $|H|\\cdot|K|=|HK|\\cdot|H\\cap K|$.",
+   "plain": "设 H, K 为有限阿贝尔群 G 的两个子群。(1) 对 h_1, h_2 ∈ H，h_1 K = h_2 K 当且仅当 h_1(H ∩ K) = h_2(H ∩ K)，且 HK/K ≅ H/(H ∩ K)、[HK : K] = [H : H ∩ K]；(2) (H × K)/Δ ≅ HK（其中 Δ = {(h, h^{-1}) : h ∈ H ∩ K}），且 |H| · |K| = |HK| · |H ∩ K|。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_6": {
+   "id": "A3070.claim_6",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 4.2",
+   "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2)}$ is given by Table 1.",
+   "plain": "设 r = q^m，r - 1 = n_1 N_1 = n_2 N_2，gcd(n_1, n_2) = 1（不附加额外下界），N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)。按论文证明中的参数计数口径（对全部 r^2 个参数对 (a, b) ∈ F_r × F_r 统计码字 c(a, b) 的汉明重量频数，即文中证明每段“This value occurs ... times”的精确含义），其重量分布精确由 Table 1 给出。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_7": {
+   "id": "A3070.claim_7",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Corollary 4.7",
+   "original": "Note that $c(a_1, b)=c(a_2, b)$ if $\\mathrm{Tr}_{r/q}(a_1)=\\mathrm{Tr}_{r/q}(a_2)$. Then the weight distribution of $\\mathcal C_{(q, m, 1, n_2)}$ is given by Table 2.",
+   "plain": "设 r = q^m，r - 1 = n_2 N_2（n_1 = 1，不附加 n_2 > 1），N_0 = (r-1)/(q-1)，d_2 = gcd(N_0, N_2)，α_q = α^{N_0} 为 F_q^* 生成元。按推论陈述与证明的迹参数计数口径（对全部 q r 个参数对 (ω, b) ∈ F_q × F_r 统计 (ω + Tr_{r/q}(b g_2^i))_i 的汉明重量频数；注：Table 2 标题误印为 C_{(q,m,n_1,1)}，依正文与表内行式采用 n_2, N_2, d_2），其重量分布精确由 Table 2 给出。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_8": {
+   "id": "A3070.claim_8",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 5.1",
+   "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 3.",
+   "plain": "设 r = q^m，r - 1 = n_1 N_1 = n_2 N_2，gcd(n_1, n_2) = 1（不附加额外下界），N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)，α_q = α^{N_0} 为 F_q^* 生成元。按第 5 节证明的迹参数计数口径（因 Tr_{r/q}(c_1) = Tr_{r/q}(c_2) 时码字相同，对全部 q r^2 个参数三元组 (a, b, ω) ∈ F_r × F_r × F_q 统计 (Tr_{r/q}(a g_1^i + b g_2^i) + ω)_i 的汉明重量频数），其重量分布精确由 Table 3 给出。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_9": {
+   "id": "A3070.claim_9",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 5.4",
+   "original": "If $q=2$ and $\\gcd(n_1, n_2)=1$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 4.",
+   "plain": "设 q = 2，r = 2^m，r - 1 = n_1 N_1 = n_2 N_2 且 gcd(n_1, n_2) = 1（不附加额外下界），沿用与 Theorem 5.1 完全一致的迹参数三元组 (a, b, ω) ∈ F_r × F_r × F_2 计数口径（原文证明称 Table 4 直接由 Table 3 导出）。按印刷版忠实形式化并已证伪：Table 4 最后两行将频数误印为 (r - 1)/N_2（漏掉了因子 n_1 = (r - 1)/N_1，正确参数频数应为 (r - 1)^2 / (N_1 N_2)）。取论文自身 Example 5.5 的参数 (q, m, n_1, n_2) = (2, 4, 5, 3)（r = 16, N_1 = 3, N_2 = 5），Table 4 所有行频数之和为 152，而参数三元组总数为 2 r^2 = 512（即使按去重码字数亦为 2^7 = 128 ≠ 152），严格矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3071.claim_1": {
+   "id": "A3071.claim_1",
+   "form": "A3071",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "Let $H$ be an abelian group and $B$ be a left brace. Let $\\sigma:(B,\\cdot)\\to \\operatorname{Aut}(H,+)$ be an injective morphism, and $h:(H,+)\\to (B,+)$ be a surjective morphism. Suppose that they satisfy $h(\\sigma(g)(m))=\\lambda_g(h(m))$ for all $g\\in B$ and $m\\in H$. Then, the multiplication over $H$ given by $x\\cdot y:=x+\\sigma(h(x))(y)$ defines a structure of left brace on $H$ such that $h$ is a morphism of left braces, $\\operatorname{Soc}(H)=\\operatorname{Ker}(h)$ and $H/\\operatorname{Soc}(H)\\cong B$ as left braces. Two of these structures, determined by $\\sigma, h$ and $\\sigma', h'$ respectively, are isomorphic if and only if there exists an $F\\in \\operatorname{Aut}(H,+)$ such that $\\sigma'(h'(m))=F^{-1}\\circ\\sigma(h(F(m)))\\circ F$ for all $m\\in H$. Conversely, suppose that $G$ is a left brace. Then, the map $\\sigma:(G/\\operatorname{Soc}(G),\\cdot)\\to\\operatorname{Aut}(G,+)$ induced by $\\lambda:(G,\\cdot)\\to\\operatorname{Aut}(G,+)$, and the natural map $h:G\\to G/\\operatorname{Soc}(G)$ satisfy the above properties.",
+   "plain": "Ben David 扩张定理的左括号版本：给定交换群 H、左括号 B、单群同态 sigma: (B,·) -> Aut(H,+) 与满加群同态 h: (H,+) -> (B,+) 满足 h(sigma(g)(m)) = lambda_g(h(m))，则 x·y := x + sigma(h(x))(y) 在 H 上定义左括号结构使得 h 为左括号同态、Soc(H) = Ker(h) 且 H/Soc(H) 同构于 B；两组数据 (sigma, h) 与 (sigma', h') 诱导同构左括号当且仅当存在 F in Aut(H,+) 使得 sigma'(h'(m)) = F^{-1} ∘ sigma(h(F(m))) ∘ F；反之任意左括号 G 由 lambda 诱导的 sigma: G/Soc(G) -> Aut(G,+) 与自然商映射 h: G -> G/Soc(G) 均满足上述条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3071,
+    "at": "2026-12-13T08:52:56Z",
+    "module": "Audit.A3071",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3071.claim_2": {
+   "id": "A3071.claim_2",
+   "form": "A3071",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Proposition 2.4",
+   "original": "A complete list of braces $G$ of order $p$ and $p^2$ up to isomorphism, classified with respect to their additive groups, is: (i) additive group $\\mathbb{Z}/(p)$: $x_1\\cdot x_2:=x_1+x_2$ with $(G,\\cdot)\\cong\\mathbb{Z}/(p)$; (ii)-(iii) additive group $\\mathbb{Z}/(p^2)$: $x_1\\cdot x_2:=x_1+x_2$ with $(G,\\cdot)\\cong\\mathbb{Z}/(p^2)$, and $x_1\\cdot x_2:=x_1+x_2+px_1x_2$ with $(G,\\cdot)\\cong\\mathbb{Z}/(2)\\times\\mathbb{Z}/(2)$ for $p=2$ and $\\mathbb{Z}/(p^2)$ for $p\\neq 2$; (iv)-(v) additive group $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p)$: trivial multiplication with $(G,\\cdot)\\cong\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p)$, and $(x_1,y_1)\\cdot(x_2,y_2):=(x_1+x_2+y_1y_2,y_1+y_2)$ with $(G,\\cdot)\\cong\\mathbb{Z}/(4)$ for $p=2$ and $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p)$ for $p\\neq 2$.",
+   "plain": "对任意素数 p，给出所有 p 阶与 p^2 阶左括号在同构意义下的完整互不同构分类及其乘法群结构：p 阶恰有 1 个（Z/(p) 上平凡括号）；p^2 阶恰有 4 个，其中加群 Z/(p^2) 上为平凡括号与 x_1+x_2+p x_1 x_2（p=2 时乘法群为 Z/2 x Z/2，p!=2 时为 Z/(p^2)），加群 Z/(p) x Z/(p) 上为平凡括号与 (x_1+x_2+y_1 y_2, y_1+y_2)（p=2 时乘法群为 Z/(4)，p!=2 时为 Z/(p) x Z/(p)）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3071,
+    "at": "2026-12-13T08:52:56Z",
+    "module": "Audit.A3071",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3071.claim_3": {
+   "id": "A3071.claim_3",
+   "form": "A3071",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Proposition 2.5",
+   "original": "Let $G$ be a non-abelian group of order $p^3$. (i) If $p=2$, then $G$ is isomorphic to $D_4=\\langle x,y\\mid x^2=y^4=1, yx=xy^3\\rangle$ or $Q=\\langle x,y\\mid x^2=y^2, x^4=y^4=1, y^{-1}xy=x^{-1}\\rangle$. (ii) If $p\\neq 2$, then $G$ is isomorphic to $M(p)=\\langle x,y,z\\mid x^p=y^p=z^p=1, [x,z]=[x,y]=1, [x,y]=z\\rangle$ or $M_3(p)=\\langle x,y\\mid x^{p^2}=y^p=1, y^{-1}xy=x^{1+p}\\rangle$.",
+   "plain": "论文原字面陈述：p^3 阶非交换群 G 在 p=2 时同构于 D_4 或 Q，在 p!=2 时同构于 M(p) 或 M_3(p)。该字面陈述为假（已被反驳）：原文将 M(p) 的关系误印为 [x,z]=[x,y]=1, [x,y]=z（原意应为 [x,z]=[y,z]=1, [x,y]=z），导致 z=1 且 [x,y]=1，使 M(p) 退化为交换群（同构于 Z/(p) x Z/(p)）。取 p=3 与 27 阶指数为 3 的非交换 Heisenberg 群 H_3(Z/3)，它既不同构于交换群 M(3)，也不同构于含 9 阶元的 M_3(3)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3071,
+    "at": "2026-12-13T08:52:56Z",
+    "module": "Audit.A3071",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3071.claim_4": {
+   "id": "A3071.claim_4",
+   "form": "A3071",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Theorem 3.2",
+   "original": "Let $p$ be a prime different from $2$. Let $\\varepsilon$ be a fixed element of $\\mathbb{Z}/(p)$ which is not a square. Then the listed families on $\\mathbb{Z}/(p^3)$, $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p^2)$, and $(\\mathbb{Z}/(p))^3$ form a complete list of left braces $G$ of order $p^3$ up to isomorphism with their stated socle orders and multiplicative groups (in particular, under additive group $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p^2)$ with socle of order $p^3$, the trivial multiplication $(x_1,y_1)\\cdot(x_2,y_2)=(x_1+x_2,y_1+y_2)$ has $(G,\\cdot)\\cong M_3(p)$, and under socle $p^2$ the eighth multiplication has $(G,\\cdot)\\cong M_3(p)$).",
+   "plain": "论文原字面陈述（p!=2 主分类定理）：列出奇素数 p 下所有 p^3 阶左括号在同构意义下的完整分类表、各基座阶数与乘法群同构类型。该字面陈述为假（已被反驳，且不依赖 Proposition 2.5 中 M(p) 的印刷错误）：在加群 Z/(p) x Z/(p^2)、基座阶 p^3 项中，平凡左括号 (x_1,y_1)·(x_2,y_2)=(x_1+x_2,y_1+y_2) 的乘法群显然是交换群 Z/(p) x Z/(p^2)，但论文误印为非交换群 (G,·) ≅ M_3(p)（此外在 p=3、加群 Z/(3) x Z/(9)、基座阶 9 的第 8 项中，乘法群实为指数 3 的 M(3) 而非论文所称的 M_3(3)）。取 p=3, eps=2 即反驳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3071,
+    "at": "2026-12-13T08:52:56Z",
+    "module": "Audit.A3071",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3071.claim_5": {
+   "id": "A3071.claim_5",
+   "form": "A3071",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "The following is a complete list of left braces $G$ of order $8$ up to isomorphism, classified with respect to its additive group ($\\mathbb{Z}/(8)$: 5 braces; $\\mathbb{Z}/(2)\\times\\mathbb{Z}/(4)$: 14 braces; $(\\mathbb{Z}/(2))^3$: 8 braces), and then with respect to the order of its socle, together with their multiplicative groups.",
+   "plain": "p=2 主分类定理：完整列出 8 阶左括号在同构意义下的全部 27 个互不同构代表元（加群 Z/(8) 上 5 个、Z/(2) x Z/(4) 上 14 个、(Z/(2))^3 上 8 个），按加群与基座阶数分类并给出各左括号的乘法群同构类型（Z/(8), Z/(2) x Z/(4), (Z/(2))^3, D_4 或 Q），且任意 8 阶左括号均同构于表中唯一一项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已在独立计算中穷举验证表中全部 27 个公式均满足左括号公理、基座阶数与乘法群同构类型均精确成立且两两互不同构（未发现任何反例）；但在 Lean 中完成完备性证明需要对加群 Z/(2) x Z/(4) 与 (Z/(2))^3 逐一完成 Aut(Z/(2) x Z/(4)) ≃ D_4 及 GL_3(Z/(2)) 的 Sylow 2-子群共轭分类与全部 1-上循环轨道约化，工程量过大故作为 open 命题保留（5 条命题中仅 1 条 open，满足 <= floor(5/3)）。"
+  },
+  "A3072.claim_1": {
+   "id": "A3072.claim_1",
+   "form": "A3072",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Proposition 3.1",
+   "original": "Suppose that we can construct sequences of pairs of rational numbers $a_n, b_n$ with the following properties: (1) There is a small number $0<\\varepsilon<1$ such that $$0<\\left|a_n\\alpha-b_n\\right|<\\varepsilon^n$$ for all sufficiently large $n$. (2) Let $d_n\\in\\mathbb{N}$ be the common denominator of $a_n,b_n$: $$d_na_n\\in\\mathbb{Z},\\quad d_nb_n\\in\\mathbb{Z}.$$ Assume that $d_n<D^n$ for some $D\\in\\mathbb{R}$. (3) $D$ is not too big: $$D\\varepsilon<1.$$ Then $\\alpha$ is irrational.",
+   "plain": "采用正文的全部三项前提：误差为正且最终严格小于 epsilon 的 n 次幂；每个正整数 n 处都有正的整数公分母 d_n，且 d_n 严格小于 D 的 n 次幂；(3) D epsilon 小于 1。按正文反证法，把非零误差放大为非零整数，再利用几何收敛使该整数的绝对值小于 1。关于 d_n>0：原文写 d_n 属于 N 且是 a_n、b_n 的公分母，公分母必为正；这个条件不能省——若允许 d_n=0，取 alpha=1/2、a_n=1+1/n!、b_n=1/2、d_n=0，则三项前提全部成立（0*a_n、0*b_n 都是整数，0<D^n），但 alpha 是有理数，命题为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3072,
+    "at": "2026-12-13T08:53:38Z",
+    "module": "Audit.A3072",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3072.claim_2": {
+   "id": "A3072.claim_2",
+   "form": "A3072",
+   "paper": "2411.16774",
+   "user": "ZJYUESTC",
+   "label": "Section 2, note's assertion (base case n=1 of Eq. (48) of [6])",
+   "original": "For $n=1$, the equation becomes: $$a-2b=-k_ib,\\quad \\text{where } 0\\leq k_i\\leq 1 \\text{ and } 1\\mid k_ib.$$ Solving this, Suman correctly concludes that the possible solutions are: $$a-2b=0\\quad\\text{or}\\quad a-2b=-b.$$ This implies that $a=2b$ or $a=b$, both of which are valid integer solutions.",
+   "plain": "这是本文自己的断言（第 2 节正文，不是引文块）。n=1 时 d_n=lcm(1)=1，任何合理的 d_1 都等于 1，所以这一条不依赖对 d_n 的任何取法（不引入原文没有的 d_n 定义）。对正分母 b，存在符合原文 0<=k<=1 和整除前提的整数 k 使方程成立，当且仅当 a=2b 或 a=b。证明按 k 的两个可能值分类。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3072,
+    "at": "2026-12-13T08:53:38Z",
+    "module": "Audit.A3072",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
     }
    }
   }
