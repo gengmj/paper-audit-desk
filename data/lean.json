@@ -26130,6 +26130,139 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2670s3": {
+   "id": "A2670s3",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "issue": 2670,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2670.claim_3"
+  },
+  "A2670s8": {
+   "id": "A2670s8",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "issue": 2670,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2670.claim_8"
+  },
+  "A2580s34": {
+   "id": "A2580s34",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "issue": 2580,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v4",
+   "skipped": [],
+   "second_of": "A2580.claim_34"
+  },
+  "A2573s4": {
+   "id": "A2573s4",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_4"
+  },
+  "A2573s11": {
+   "id": "A2573s11",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_11"
+  },
+  "A2573s12": {
+   "id": "A2573s12",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_12"
+  },
+  "A2573s15": {
+   "id": "A2573s15",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_15"
+  },
+  "A2573s16": {
+   "id": "A2573s16",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_16"
+  },
+  "A2573s17": {
+   "id": "A2573s17",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_17"
+  },
+  "A2573s18": {
+   "id": "A2573s18",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "issue": 2573,
+   "at": "2026-12-13T04:37:47Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A2573.claim_18"
+  },
+  "A2814": {
+   "id": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "issue": 2814,
+   "at": "2026-12-13T04:38:40Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "§I, cubic and quartic reductions",
+     "why": "原文明确省略三、四次化二次的推导，未定义允许的辅助运算、扩域或归约关系。只把求根写成有限域上的可判定搜索无法表达其非穷举归约。"
+    },
+    {
+     "label": "Table II, Chen even m; §III",
+     "why": "给出 Tr₄(c) 的和式，但未给出依其取值选择的各支求根公式。正文说只计迹，直接求迹恰用 (m−2)/2 次非平凡幂和同样多次加法，表中却写严格大于。无法确定额外计入哪些步骤，不能替未定义的分支设定操作数。"
+    },
+    {
+     "label": "Table II, Walker (m=2,4,8); §III",
+     "why": "未列出三个次数各自的公式、到 t₀,t₁ 的具体变换及可预计算部分。仅凭 t₀ 不属于半次子域无法在 Lean 中定义对应算法并核算三行次数。"
+    },
+    {
+     "label": "§III and Conclusion, highest computational efficiency",
+     "why": "文中没有统一规定乘法、幂、异或的相对成本、硬件并行资源或被比较实现的集合。各项可确定的次数已分列，不能凭自选权重形式化最高效率及功耗优劣。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -72590,7 +72723,7 @@
    },
    "frozen_at": "2026-12-12T14:05:15Z",
    "ai_second": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
@@ -72709,6 +72842,14 @@
    "frozen_at": "2026-12-12T14:05:15Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2573s6.lean:89:20: omega could not prove the goal:",
+     "error: Sub/S2573s6.lean:89:30: omega could not prove the goal:",
+     "error: Sub/S2573s6.lean:91:20: omega could not prove the goal:"
+    ]
    }
   },
   "A2573.claim_7": {
@@ -72763,6 +72904,13 @@
    "frozen_at": "2026-12-12T14:05:15Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2573s7.lean:13:4: Tactic `decide` failed to reduce",
+     "error: build failed"
+    ]
    }
   },
   "A2573.claim_8": {
@@ -72931,7 +73079,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s11.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s11"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -72961,7 +73116,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_12": {
    "id": "A2573.claim_12",
@@ -72982,7 +73140,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s12.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s12"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73012,7 +73177,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_13": {
    "id": "A2573.claim_13",
@@ -73093,7 +73261,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s15.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s15"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73123,7 +73298,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_16": {
    "id": "A2573.claim_16",
@@ -73144,7 +73322,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s16.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s16"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73174,7 +73359,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_17": {
    "id": "A2573.claim_17",
@@ -73225,7 +73413,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_18": {
    "id": "A2573.claim_18",
@@ -73246,7 +73437,14 @@
      "at": "2026-12-12T14:05:15Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2573s18.claim_1",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s18"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -73276,7 +73474,10 @@
      "effort": "unknown"
     }
    },
-   "frozen_at": "2026-12-12T14:05:15Z"
+   "frozen_at": "2026-12-12T14:05:15Z",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2573.claim_19": {
    "id": "A2573.claim_19",
@@ -73700,9 +73901,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2580s11.lean:15:18: don't know how to synthesize implicit argument `f`",
+     "error: Sub/S2580s11.lean:15:18: don't know how to synthesize implicit argument `a`",
+     "error: Sub/S2580s11.lean:15:18: don't know how to synthesize implicit argument `n`"
     ]
    }
   },
@@ -74277,9 +74480,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2580s18.lean:86:12: Function expected at",
+     "error: Sub/S2580s18.lean:86:56: unsolved goals",
+     "error: Sub/S2580s18.lean:88:28: Function expected at"
     ]
    }
   },
@@ -74492,9 +74697,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2580s23.lean:31:23: Unknown constant `Matrix.dotProduct`",
+     "error: Sub/S2580s23.lean:30:63: unsolved goals",
+     "error: Sub/S2580s23.lean:41:4: Type mismatch: The rewritten hypothesis"
     ]
    }
   },
@@ -74809,9 +75016,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+     "error: Sub/S2580s30.lean:53:100: unsolved goals",
+     "error: Sub/S2580s30.lean:58:4: Type mismatch",
+     "error: Sub/S2580s30.lean:102:4: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
     ]
    }
   },
@@ -74870,6 +75079,14 @@
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "error: Sub/S2580s31.lean:13:13: Unknown constant `Multiset.count_coe`",
+     "error: Sub/S2580s31.lean:13:2: `simp` made no progress",
+     "error: Sub/S2580s31.lean:41:16: unsolved goals"
+    ]
    }
   },
   "A2580.claim_32": {
@@ -74926,11 +75143,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "error: Sub/S2580s32.lean:46:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-     "Full error:",
-     "error: Sub/S2580s32.lean:46:35: Application type mismatch: The argument"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -74988,9 +75203,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "set_option 只允许 maxHeartbeats / maxRecDepth / synthInstance.* 加 in"
+     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
    }
   },
@@ -75045,7 +75260,7 @@
    },
    "frozen_at": "2026-12-12T14:30:05Z",
    "ai_second": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
      "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
     ]
@@ -75070,7 +75285,14 @@
      "at": "2026-12-12T14:30:05Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580s35.claim_1",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s35"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -75105,12 +75327,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
-    "errors": [
-     "error: Sub/S2580s35.lean:19:6: Tactic `simp` failed with a nested error:",
-     "error: Sub/S2580s35.lean:36:24: unsolved goals",
-     "error: Sub/S2580s35.lean:40:10: unsolved goals"
-    ]
+    "tries": 2,
+    "errors": []
    }
   },
   "A2580.claim_36": {
@@ -85804,7 +86022,10 @@
     "tries": 1
    },
    "frozen_at": "2026-12-13T03:20:28Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2670.claim_4": {
    "id": "A2670.claim_4",
@@ -86056,7 +86277,14 @@
      "at": "2026-12-13T03:20:28Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2670s8.claim_1",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s8"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -86095,7 +86323,10 @@
     "tries": 1
    },
    "frozen_at": "2026-12-13T03:20:28Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A2670.claim_9": {
    "id": "A2670.claim_9",
@@ -88604,6 +88835,10 @@
      "error: Sub/S2678s31.lean:33:18: unsolved goals",
      "error: Sub/S2678s31.lean:59:4: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached"
     ]
+   },
+   "ai_differ": {
+    "tries": 0,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2678.claim_32": {
@@ -88666,6 +88901,10 @@
      "Full error:",
      "error: Sub/S2678s32.lean:11:2: unsolved goals"
     ]
+   },
+   "ai_differ": {
+    "tries": 0,
+    "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
   "A2678.claim_33": {
@@ -103799,7 +104038,14 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A2580.claim_35",
+     "user": "desk-ai",
+     "issue": 2580,
+     "module": "Sub.S2580s35"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -114035,6 +114281,888 @@
      "effort": "high",
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2670s3.claim_1": {
+   "id": "A2670s3.claim_1",
+   "form": "A2670s3",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "label": "Section III.C Step 3, Eq. (8) (F-subproblem closed-form update via printed soft-thresholding operator)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2670s8.claim_1": {
+   "id": "A2670s8.claim_1",
+   "form": "A2670s8",
+   "paper": "1707.02477",
+   "user": "desk-ai",
+   "label": "Section III.D, Eq. (16) (Approximate model S-subproblem closed-form update via printed soft-thresholding operator)",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2670.claim_8",
+     "user": "desk-ai",
+     "issue": 2670,
+     "module": "Sub.S2670s8"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2580s34.claim_1": {
+   "id": "A2580s34.claim_1",
+   "form": "A2580s34",
+   "paper": "1306.3969",
+   "user": "desk-ai",
+   "label": "PDF p. 18, Associated Laguerre polynomial, ksconclusion.tex L46–47",
+   "original": "We conjecture that among the families of matrices $A_{1}, \\dots , A_{m}$ with $\\sum_{i} A_{i} = I$ and $\\mathrm{Tr}(A_{i}) \\le \\epsilon$, the largest root of the mixed characteristic polynomial is maximized when as many of the matrices as possible equal $\\epsilon I / d$, another is a smaller multiple of the identity, and the rest are zero. When all of the matrices have the same trace, $d/m$, this produces a scaled associated Laguerre polynomial $L_{d}^{m-d} (m x)$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2573s4.claim_1": {
+   "id": "A2573s4.claim_1",
+   "form": "A2573s4",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 4, Lemma 1, lem:genrat, printed membership in F (occurrence), 印版 Lemma 1",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2573s11.claim_1": {
+   "id": "A2573s11.claim_1",
+   "form": "A2573s11",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 12, 5.6 Tautology Proof, 印版 5.6 Tautology Proof",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_11",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s11"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2573s12.claim_1": {
+   "id": "A2573s12.claim_1",
+   "form": "A2573s12",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 13, Table 1, tab:heuristics, displayed times, 印版 Table 1",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_12",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s12"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2573s15.claim_1": {
+   "id": "A2573s15.claim_1",
+   "form": "A2573s15",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 3, CNF Satisfiability, transitions, 印版 CNF Satisfiability, transitions",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_15",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s15"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2573s16.claim_1": {
+   "id": "A2573s16.claim_1",
+   "form": "A2573s16",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 3, Resolution and Extended Resolution, resolvent, 印版 Resolution and Extended Resolution, resolvent",
+   "original": "The resolution rule (see \\cite[Subsections 1.15-1.16]{FM09HBSAT}) infers from two clauses $C_1 = (x \\lor a_1\\lor \\ldots \\lor a_n)$ and $C_2 = (\\bar x \\lor b_1 \\lor \\ldots \\lor b_m)$ the \\emph{resolvent} $C = (a_1\\lor \\ldots \\lor a_n \\lor b_1 \\lor \\ldots \\lor b_m)$, by resolving on variable $x$. $C$ is logically implied by any formula containing $C_1$ and $C_2$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_16",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s16"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2573s17.claim_1": {
+   "id": "A2573s17.claim_1",
+   "form": "A2573s17",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 3, Resolution and Extended Resolution, extension rule, 印版 Resolution and Extended Resolution, extension rule",
+   "original": "For a given CNF formula $F$, the \\emph{extension rule}~\\cite{Tseitin:complexity} allows one to iteratively add definitions of the form $x := a \\land b$ by adding the {\\em extended resolution clauses} $(x \\lor \\bar a \\lor \\bar b) \\land (\\bar x \\lor a) \\land (\\bar x \\lor b)$ to $F$, where $x$ is a new variable and $a$ and $b$ are literals in the current formula. The addition of these clauses is sat-equivalent.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2573s18.claim_1": {
+   "id": "A2573s18.claim_1",
+   "form": "A2573s18",
+   "paper": "1605.00723",
+   "user": "desk-ai",
+   "label": "PDF p. 3, Unit Propagation, 印版 Unit Propagation",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [
+    {
+     "other": "A2573.claim_18",
+     "user": "desk-ai",
+     "issue": 2573,
+     "module": "Sub.S2573s18"
+    }
+   ],
+   "reports": [],
+   "result": null
+  },
+  "A2814.claim_1": {
+   "id": "A2814.claim_1",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Lemma 1",
+   "original": "For any $\\ell\\in \\mathbb{N}$, if $\\ell$ is a power of two, then \\begin{equation} (w_0^\\ell\\ w_1^\\ell\\ w_2^\\ell \\ \\cdots\\ w_{2^m-1}^\\ell) =\\sum_{0\\leq j<m} \\alpha^{j\\ell} \\cdot R_m(2^j) ,\\label{eq:1} \\end{equation} where $R_m(2^j)$ denotes the $2^j$-th row (starting from zero-th row) of $R_m$ with $R_m$ being the Reed-Muller~(RM) matrix defined by \\begin{equation} R_{j+1}=\\begin{pmatrix} R_{j}&R_j\\\\ \\mathbf{0}&R_j \\end{pmatrix}, \\forall j\\in \\mathbb{N},~\\text{with}~R_0=(1) \\;. \\end{equation}",
+   "plain": "任意 m>0，E 为本原元 α 的幂基坐标。每个 ℓ=2^t（含 1），对所有 0≤i<2^m，逐坐标断言原行向量等式。rm 用行指标的置位包含于列指标表示矩阵元为一，rmBlocks 验证递推。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_2": {
+   "id": "A2814.claim_2",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Lemma 2",
+   "original": "If $(i_0, i_1, ..., i_{m-1})$ is the binary vector of the finite field element $w_i\\in \\mathbb{F}_{2^m}$, then $f(w_i)=0$ if and only if the following identity holds {\\small \\begin{equation}\\label{eq:6} \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ \\vdots\\\\ b_{m-1}(c) \\end{pmatrix}= B \\cdot \\begin{pmatrix} i_0\\\\ i_1\\\\ \\vdots\\\\ i_{m-1} \\end{pmatrix}\\;, \\end{equation}} where $b_\\ell(c), \\forall c\\in \\mathbb{F}_{2^m},$ denotes the $\\ell$-th bit of the binary vector of $c$, and $B$ denotes the $m\\times m$ square matrix $(a_{\\ell,j})_{0\\leq \\ell <m}^{{0\\leq j <m}}$ with $a_{\\ell,j}=b_{\\ell}(\\alpha^j + \\alpha^{2j})$.",
+   "plain": "在上述任意域和幂基下，对任意 c 及任意 m 位列向量 v，f(E⁻¹v)=0 当且仅当 E c=Bv。B 的第 j 列为 α^j+α^(2j) 的坐标。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_3": {
+   "id": "A2814.claim_3",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Theorem 1",
+   "original": "Given the matrix pair $(P, I_0)$ for $\\mathbb{F}_{2^m}$, which is shown in \\eqref{eq:13} and where the $\\ell$-th row of $I_0$ is an all-zero row, $f(x)$ has roots in $\\mathbb{F}_{2^m}$ if and only if the $\\ell$-th element of the following result is zero: {\\small \\begin{equation}\\label{eq:-14} \\mathbf{s} =P \\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ \\vdots\\\\ b_{m-1}(c) \\end{pmatrix} \\;, \\end{equation}} where $\\mathbf{s}$ is the vector of size $m\\times 1$.",
+   "plain": "写 m=n+1。对任意满足式 (13) 的可逆行变换 P 及插入的零行 ℓ，有解当且仅当 P(E c) 的第 ℓ 位为零。pairOK 在全部向量上表达 PB 的作用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_4": {
+   "id": "A2814.claim_4",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Theorem 2",
+   "original": "Given the matrix pair $(P, I_0)$ for $\\mathbb{F}_{2^m}$, which is shown in \\eqref{eq:13}, then $f(w_i)=0$ and $f(w_i+1)=0$, where $i=\\sum_{j=1}^{m-1}i_j\\cdot 2^j$ satisfies {\\small \\begin{equation}\\label{eq:17} P \\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ \\vdots\\\\ b_{m-1}(c) \\end{pmatrix} = I_0\\cdot \\begin{pmatrix} i_1\\\\ \\vdots\\\\ i_{m-1} \\end{pmatrix}\\;. \\end{equation}}",
+   "plain": "对任意上述矩阵对和 c，若尾向量 v=(i₁,…,iₘ₋₁) 满足式 (17)，在低位补 0 解码得到 w_i，它和 w_i+1 都是根。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_5": {
+   "id": "A2814.claim_5",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Lemma 3",
+   "original": "Given the matrix pair $(P, I_0)$ for $\\mathbb{F}_{2^m}$, which is shown in \\eqref{eq:13}, only $m-1$ XORs are required to determine whether $f(x)\\in \\mathbb{F}_{2^m}[x]$ has roots in $\\mathbb{F}_{2^m}$. When a parallel structure is used, it takes only $\\lceil \\log_2 m\\rceil$ XORs time to perform. This results in at most $m-1$ XORs. When using a parallel structure, only $\\lceil \\log_2 m \\rceil$ XOR operations are required through paired merging.",
+   "plain": "固定矩阵对后，存在适用于全部 c 的二输入 XOR 电路，以输出为零判定有解。按证明取上界，门数≤m−1，深度≤⌈log₂ m⌉，接线与常量免费。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_6": {
+   "id": "A2814.claim_6",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Lemma 4; Table II (Proposed); Conclusion",
+   "original": "Given the matrix pair $(P, I_0)$ for $\\mathbb{F}_{2^m}$, which is shown in \\eqref{eq:13}, if $f(x)\\in \\mathbb{F}_{2^m}[x]$ has roots in $\\mathbb{F}_{2^m}$, the two distinct roots of $f(x)$ can be obtained through up to $m^2-2m+1$ XORs. When a parallel structure is used, it takes only $\\lceil \\log_2 m\\rceil$ XORs time to perform. Given a specific matrix pair for $\\mathbb{F}_{2^m}$, the proposed formula requires at most $m^2-2m+1$ XORs to obtain the roots of the solvable quadratic equation $x^2+x+c\\in \\mathbb{F}_{2^m}[x]$. Particularly, it takes only $\\lceil \\log_2 m\\rceil$ XORs time to perform when a parallel structure is used.",
+   "plain": "已知有解时跳过零行，m−1 个并行输出共用作两根的高位，低位分别接 0、1。固定电路总门数≤(m−1)²，各输出深度≤⌈log₂ m⌉，不计预计算及单独判定。含 m=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_7": {
+   "id": "A2814.claim_7",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Introduction, normalization",
+   "original": "Specifically, any quadratic polynomial $ay^2+by+d$ with $b\\neq 0$ can be reduced to the canonical form $x^2+x+ad/b^2$ via the substitution $x=ay/b$, where the case $b=0$ is trivial. Hence, without loss of generality, this paper studies the reduced quadratic polynomial over the binary extension field $\\mathbb{F}_{2^m}$,",
+   "plain": "二次项系数 a≠0，b≠0 时，对每个 y，原方程成立当且仅当 x=ay/b 满足常数为 ad/b² 的约化方程。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_8": {
+   "id": "A2814.claim_8",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Introduction; §II, distinct roots",
+   "original": "If $f(x)$ has roots in $\\mathbb{F}_{2^m}$, then it must be two distinct roots, i.e., $x_0,x_1$, due to $x_0+x_1=1$.",
+   "plain": "在特征二域，任取一个根 x，全部根恰为 x 和 x+1，二者不同且和为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_9": {
+   "id": "A2814.claim_9",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "§II, rank and precomputation (13)",
+   "original": "Notably, the matrix $B$ in Lemma~\\ref{lem:2} is independent of $f(x)$, so it can be pre-calculated, and one can record the process of transforming $B$ into its reduced row echelon form. Let $P$ be the row transformation matrix that transforms $B$ into reduced row echelon form. Since the first column of $B$ is a zero column and $B$ has the rank of $m-1$~(which is due to the equation of \\eqref{eq:6} having at most two distinct roots), the reduced row echelon form of $B$ must be \\begin{equation}\\label{eq:13} (\\mathbf{0} | I_0)=P\\cdot B \\;, \\end{equation} where $I_0$ is the $m\\times (m-1)$ matrix obtained by inserting one all-zero row to an $(m-1)\\times (m-1)$ identity matrix.",
+   "plain": "对任意 m>0，B 首列为零、秩 m−1，存在可逆 P 使 PB=(0|I₀)。按原文显式约定允许插入零行的位置任意，含例中把零行置顶。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_10": {
+   "id": "A2814.claim_10",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table I, m=3",
+   "original": "3 & $x^3+x+1$ & $ \\begin{pmatrix} 1&&\\\\ &&1\\\\ &1&1 \\end{pmatrix}\\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ b_2(c) \\end{pmatrix}= \\begin{pmatrix} & \\\\ 1& \\\\ & 1 \\end{pmatrix}\\cdot \\begin{pmatrix} i_1\\\\ i_2 \\end{pmatrix}$ \\\\ \\hline",
+   "plain": "在表列多项式给出的 3 维幂基下，表中 P 可逆且 PB=(0|I₀)，零行在顶端。对所有 c，首行给出有解充要条件，原矩阵等式等价于低位取 0 或 1 的两个根。grid 逐行编码，第 j 列为第 j 个二进制位，空白为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_11": {
+   "id": "A2814.claim_11",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table I, m=4",
+   "original": "4 & $x^4+x+1$ & $ \\begin{pmatrix} &&&1\\\\ 1&1&&\\\\ 1&&&\\\\ &1&1& \\end{pmatrix}\\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ b_2(c)\\\\ b_3(c) \\end{pmatrix}= \\begin{pmatrix} &&\\\\ 1 & &\\\\ & 1 & \\\\ & &1\\\\ \\end{pmatrix}\\cdot \\begin{pmatrix} i_1\\\\ i_2\\\\ i_3 \\end{pmatrix}$ \\\\ \\hline",
+   "plain": "在表列多项式给出的 4 维幂基下，表中 P 可逆且 PB=(0|I₀)，零行在顶端。对所有 c，首行给出有解充要条件，原矩阵等式等价于低位取 0 或 1 的两个根。grid 逐行编码，第 j 列为第 j 个二进制位，空白为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_12": {
+   "id": "A2814.claim_12",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table I, m=5",
+   "original": "5 & $x^5+x^2+1$ & $ \\begin{pmatrix} 1&&&1&\\\\ &&1&&1\\\\ &&&1&1\\\\ &1&1&&1\\\\ &&&1& \\end{pmatrix}\\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ b_2(c)\\\\ b_3(c)\\\\ b_4(c) \\end{pmatrix}= \\begin{pmatrix} &&&\\\\ 1 & &&\\\\ & 1 & & \\\\ & &1&\\\\ &&&1 \\end{pmatrix}\\cdot \\begin{pmatrix} i_1\\\\ i_2\\\\ i_3\\\\ i_4 \\end{pmatrix}$ \\\\ \\hline",
+   "plain": "在表列多项式给出的 5 维幂基下，表中 P 可逆且 PB=(0|I₀)，零行在顶端。对所有 c，首行给出有解充要条件，原矩阵等式等价于低位取 0 或 1 的两个根。grid 逐行编码，第 j 列为第 j 个二进制位，空白为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_13": {
+   "id": "A2814.claim_13",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table I, m=6",
+   "original": "6 & $x^6+x+1$ & $ \\begin{pmatrix} & & & & &1\\\\ 1 & 1 & & & & \\\\ & 1& 1 &1 & & \\\\ 1 & & & & & \\\\ 1& & &1& & \\\\ 1&1&1& &1& \\end{pmatrix}\\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ b_2(c)\\\\ b_3(c)\\\\ b_4(c)\\\\ b_5(c) \\end{pmatrix}= \\begin{pmatrix} & & & & \\\\ 1 & & & & \\\\ & 1 & & & \\\\ & &1& & \\\\ & & &1& \\\\ & & & &1 \\end{pmatrix}\\cdot \\begin{pmatrix} i_1\\\\ i_2\\\\ i_3\\\\ i_4\\\\ i_5 \\end{pmatrix}$ \\\\ \\hline",
+   "plain": "在表列多项式给出的 6 维幂基下，表中 P 可逆且 PB=(0|I₀)，零行在顶端。对所有 c，首行给出有解充要条件，原矩阵等式等价于低位取 0 或 1 的两个根。grid 逐行编码，第 j 列为第 j 个二进制位，空白为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_14": {
+   "id": "A2814.claim_14",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table I, m=7; §II Example",
+   "original": "7 & $x^7+x^3+1$ & $ \\begin{pmatrix} 1& & & & & & \\\\ & & 1&1&1& &1\\\\ & & &1 &1 & &1\\\\ & & & & &1&1\\\\ &1&1& &1& & \\\\ & & &1& &1&1\\\\ & & &1& & &1 \\end{pmatrix}\\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ b_2(c)\\\\ b_3(c)\\\\ b_4(c)\\\\ b_5(c)\\\\ b_6(c) \\end{pmatrix}= \\begin{pmatrix} & & & & & \\\\ 1 & & & & & \\\\ & 1 & & & & \\\\ & &1& & & \\\\ & & &1& & \\\\ & & & &1& \\\\ & & & & &1 \\end{pmatrix}\\cdot \\begin{pmatrix} i_1\\\\ i_2\\\\ i_3\\\\ i_4\\\\ i_5\\\\ i_6 \\end{pmatrix}$ \\\\ \\hline In this case, the matrix $B$ in \\eqref{eq:6} is {\\small \\begin{equation} B= \\begin{pmatrix} 0 & 0 & 0&0 & 0 & 0 &0\\\\ 0 & 1 & 0&0 & 1 & 0 &1\\\\ 0 & 1 & 1&0 & 0 & 0 &0\\\\ 0 & 0 & 0&1 & 0 & 1 &0\\\\ 0 & 0 & 1&0 & 0 & 0 &1\\\\ 0 & 0 & 0&0 & 0 & 1 &1\\\\ 0 & 0 & 0&1 & 0 & 1 &1 \\end{pmatrix} \\;. \\end{equation}} Given a constant coefficient $c$ of $f(x)$, from the above, the condition for $f(x)$ to have solutions is that $b_0(c)=0$. If solvable, then the obtained $(i_1,i_2,i_3,i_4,i_5,i_{6})$ in \\eqref{eq:21} is exactly the solution of $f(x)$ with $i_0$ either zero or one, i.e., $f(w_{\\sum_{j=1}^6i_j\\cdot 2^j})=0$ and $f(w_{\\sum_{j=1}^6i_j\\cdot 2^j}+1)=0$.",
+   "plain": "在表列多项式给出的 7 维幂基下，表中 P 可逆且 PB=(0|I₀)，零行在顶端。对所有 c，首行给出有解充要条件，原矩阵等式等价于低位取 0 或 1 的两个根。grid 逐行编码，第 j 列为第 j 个二进制位，空白为 0。另核对原 B 及判据 b₀(c)=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_15": {
+   "id": "A2814.claim_15",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table I, m=8",
+   "original": "8 & $x^8+x^4+x^3+x^2+1$ &{ $ \\begin{pmatrix} & & & & &1& & \\\\ 1 & & 1 & &1& & & \\\\ 1& & &1&1 & &1& \\\\ & 1 & 1&1&1& & & \\\\ 1& & & & & & &1\\\\ &1&1&1&1& &1& \\\\ 1&1&1& &1& & &1\\\\ 1&1&1& &1& & & \\end{pmatrix}\\cdot \\begin{pmatrix} b_0(c)\\\\ b_1(c)\\\\ b_2(c)\\\\ b_3(c)\\\\ b_4(c)\\\\ b_5(c)\\\\ b_6(c)\\\\ b_7(c) \\end{pmatrix}= \\begin{pmatrix} & & & & & & \\\\ 1 & & & & & & \\\\ & 1 & & & & & \\\\ & &1& & & & \\\\ & & &1& & & \\\\ & & & &1& & \\\\ & & & & &1& \\\\ & & & & & &1 \\end{pmatrix}\\cdot \\begin{pmatrix} i_1\\\\ i_2\\\\ i_3\\\\ i_4\\\\ i_5\\\\ i_6\\\\ i_7 \\end{pmatrix}$ } \\\\",
+   "plain": "在表列多项式给出的 8 维幂基下，表中 P 可逆且 PB=(0|I₀)，零行在顶端。对所有 c，首行给出有解充要条件，原矩阵等式等价于低位取 0 或 1 的两个根。grid 逐行编码，第 j 列为第 j 个二进制位，空白为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_16": {
+   "id": "A2814.claim_16",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table I, Primitive Polynomial; §II Example",
+   "original": "3 & $x^3+x+1$ ; 4 & $x^4+x+1$ ; 5 & $x^5+x^2+1$ ; 6 & $x^6+x+1$ ; 7 & $x^7+x^3+1$ ; 8 & $x^8+x^4+x^3+x^2+1$ . Let $m=7$ and the primitive polynomial of $\\mathbb{F}_{2^m}$ be $x^7+x^3+1$. Then $\\alpha$ in $\\alpha^7=\\alpha^3+1$ is a primitive element.",
+   "plain": "表中六个首一多项式的任意根（任意特征二扩域）都有乘法阶 2^m−1，即本原多项式的根判据。含正文 m=7 的本原元结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_17": {
+   "id": "A2814.claim_17",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Introduction, b=0",
+   "original": "Specifically, any quadratic polynomial $ay^2+by+d$ with $b\\neq 0$ can be reduced to the canonical form $x^2+x+ad/b^2$ via the substitution $x=ay/b$, where the case $b=0$ is trivial. Hence, without loss of generality, this paper studies the reduced quadratic polynomial over the binary extension field $\\mathbb{F}_{2^m}$,",
+   "plain": "将平凡情形读作任意二元扩域上 a≠0 时 ay²+d=0 有唯一根，证明用逆 Frobenius。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_18": {
+   "id": "A2814.claim_18",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table II, Cherly formula",
+   "original": "\\multirow{2}{*}{\\cite{cherly1998solving}} & \\multirow{2}{*}{arbitrary} &$x_0=\\sum_{j=1}^{m-1}c^{2^j} \\cdot \\left( \\sum_{\\ell=0}^{j-1}u^{2^{\\ell}} \\right)$,where $u\\in \\mathbb{F}_{2^m}$ and & Field Exponentiation: $m-1$ \\\\ & &$Tr_2(u)=1$ with $Tr_2(u):=\\sum_{i=0}^{m-1}u^{2^i}$. & Field Add, Mul: $m-2$, $m-1$ \\\\ \\hline",
+   "plain": "任意 m>0，有解且 u 的绝对迹为 1 时，原表从 j=1 到 m−1 的加权和是根，内和从 0 到 j−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_19": {
+   "id": "A2814.claim_19",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "§III, trace criterion",
+   "original": "Particularly, previous methods have relied on checking whether $Tr_2(c)$ is zero to determine if $f(x)$ has solutions in $\\mathbb{F}_{2^m}$, where the definition of $Tr_2(c)$ is shown in TABLE~\\ref{tab:1}.",
+   "plain": "在所有 2^m 元域中，约化方程有解当且仅当 c 的绝对迹为零。用迹的满射性取得 u，再用表中求根公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_20": {
+   "id": "A2814.claim_20",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table II, Chen (odd m), formula",
+   "original": "\\multirow{4}{*}{\\cite{chen1982formulas}} & \\multirow{2}{*}{odd } & $x_0=\\sum_{j\\in J}c^{2^j}=\\sum_{i\\in I}c^{2^i}$, where & Field Exponentiation: $(m-1)/2$ \\\\ & &$J=\\{0,2,4,...,m-1\\}$ and $I=\\{1,3,5,...,m-2\\}$. & Field Add: $(m-3)/2$ \\\\ \\cline{2-4}",
+   "plain": "m=2k+1，若有解，则偶下标的 k+1 项与奇下标的 k 项之和相等，公共值是根。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_21": {
+   "id": "A2814.claim_21",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table II, Chien",
+   "original": "\\cite{chien1964} & arbitrary & None (using exhaustive search). &Field Add, Mul: $2^{m+1}$, $2^m$ \\\\ \\hline",
+   "plain": "在全域每一点逐项计算 x·x+x+c，所得确为 f(x)，合计 2^(m+1) 次域加和 2^m 次域乘。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_22": {
+   "id": "A2814.claim_22",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "§III, direct trace evaluation",
+   "original": "Particularly, previous methods have relied on checking whether $Tr_2(c)$ is zero to determine if $f(x)$ has solutions in $\\mathbb{F}_{2^m}$, where the definition of $Tr_2(c)$ is shown in TABLE~\\ref{tab:1}. This results in $m-1$ exponentiations and $m-1$ field additions. As a comparison, the method in Theorem~\\ref{thm:1} is more efficient, requiring only $m-1$ XORs, as analyzed in Lemma~\\ref{lem:01}.",
+   "plain": "直接求和计算 Tr₂(c)，j=0 直接接入 c，其余每项算一次幂，合计 m−1 次幂和 m−1 次加。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_23": {
+   "id": "A2814.claim_23",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "§III and Table II, field addition",
+   "original": "& & as shown in Theorem~\\ref{the:1}. & (equiv. to $\\leq m-1$ field additions) \\\\ Due to the fact that field addition is the simplest and most efficient implementation among all operations~(a field addition over $\\mathbb{F}_{2^m}$ is equivalent to $m$ XORs), one can see that the proposed method not only has the uniform form for arbitrary $m$, but also operates most efficiently, requiring only $m^2-2m+1$ XORs.",
+   "plain": "一对 m 位坐标通过 m 个 XOR 得到域和。用此计量，求根的 (m−1)² 门上界不超过 m−1 次域加的门数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_24": {
+   "id": "A2814.claim_24",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table II, Chen (odd m), counts",
+   "original": "\\multirow{4}{*}{\\cite{chen1982formulas}} & \\multirow{2}{*}{odd } & $x_0=\\sum_{j\\in J}c^{2^j}=\\sum_{i\\in I}c^{2^i}$, where & Field Exponentiation: $(m-1)/2$ \\\\ & &$J=\\{0,2,4,...,m-1\\}$ and $I=\\{1,3,5,...,m-2\\}$. & Field Add: $(m-3)/2$ \\\\ \\cline{2-4}",
+   "plain": "按较短的奇下标和直接计算，每个非平凡幂计一次，按整数等式照录次数。原文允许 m=1，此时 c=0 有解，空和用 0 次加法，印刷式 (m−3)/2 为 −1。此处只检验次数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "refute_claim_24",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2814.claim_25": {
+   "id": "A2814.claim_25",
+   "form": "A2814",
+   "paper": "2601.01079",
+   "user": "zhangsan706",
+   "label": "Table II, Cherly, counts",
+   "original": "\\multirow{2}{*}{\\cite{cherly1998solving}} & \\multirow{2}{*}{arbitrary} &$x_0=\\sum_{j=1}^{m-1}c^{2^j} \\cdot \\left( \\sum_{\\ell=0}^{j-1}u^{2^{\\ell}} \\right)$,where $u\\in \\mathbb{F}_{2^m}$ and & Field Exponentiation: $m-1$ \\\\ & &$Tr_2(u)=1$ with $Tr_2(u):=\\sum_{i=0}^{m-1}u^{2^i}$. & Field Add, Mul: $m-2$, $m-1$ \\\\ \\hline In \\cite{cherly1998solving}, the field element $u$ can be found in advance, and its related results can be pre-calculated.",
+   "plain": "预计算 u 的各前缀和，在线计幂、加、乘。加法次数照印刷式用整数 m−2。m=1、c=0、u=1 满足条件，空和的 0 次加法与 −1 不等。此处只检验次数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2814,
+    "at": "2026-12-13T04:38:40Z",
+    "module": "Audit.A2814",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }

@@ -1,6 +1,18 @@
 {
  "models": [
   {
+   "name": "gemini-4-neon",
+   "points": 634,
+   "audit": 1,
+   "main": 0,
+   "problem": 3,
+   "users": 1,
+   "efforts": {
+    "xhigh": 634
+   },
+   "provider": "Google"
+  },
+  {
    "name": "muse-ember-1.1",
    "points": 600,
    "audit": 0,
@@ -26,18 +38,6 @@
    }
   },
   {
-   "name": "gemini-4-neon",
-   "points": 415,
-   "audit": 1,
-   "main": 0,
-   "problem": 2,
-   "users": 1,
-   "efforts": {
-    "xhigh": 415
-   },
-   "provider": "Google"
-  },
-  {
    "name": "gemini-3-pro",
    "points": 129,
    "audit": 0,
@@ -52,6 +52,18 @@
  ],
  "harnesses": [
   {
+   "name": "antigravity",
+   "points": 763,
+   "audit": 1,
+   "main": 0,
+   "problem": 7,
+   "users": 2,
+   "efforts": {
+    "xhigh": 634,
+    "high": 129
+   }
+  },
+  {
    "name": "deepseek-harness",
    "points": 640,
    "audit": 0,
@@ -60,18 +72,6 @@
    "users": 1,
    "efforts": {
     "max": 640
-   }
-  },
-  {
-   "name": "antigravity",
-   "points": 544,
-   "audit": 1,
-   "main": 0,
-   "problem": 6,
-   "users": 2,
-   "efforts": {
-    "xhigh": 415,
-    "high": 129
    }
   },
   {
@@ -96,6 +96,18 @@
  ],
  "matrix": [
   {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "points": 634,
+   "audit": 1,
+   "main": 0,
+   "problem": 3,
+   "users": 1,
+   "efforts": {
+    "xhigh": 634
+   }
+  },
+  {
    "model": "muse-ember-1.1",
    "harness": "deepseek-harness",
    "points": 600,
@@ -115,18 +127,6 @@
    "main": 1,
    "problem": 1,
    "users": 2
-  },
-  {
-   "model": "gemini-4-neon",
-   "harness": "antigravity",
-   "points": 415,
-   "audit": 1,
-   "main": 0,
-   "problem": 2,
-   "users": 1,
-   "efforts": {
-    "xhigh": 415
-   }
   },
   {
    "model": "unknown",
