@@ -32174,6 +32174,123 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2948": {
+   "id": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "issue": 2948,
+   "at": "2026-12-13T06:33:17Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.8",
+     "why": "定量 Gromov 多项式增长主定理，完整证明串联全篇第 3 至 14 节（标记有限生成群空间紧性归约、Kleiner 近似调和函数维数界、John 椭球近似酉表示、Solovay-Kitaev 换位子收缩、定量 Milnor-Wolf 定理及 Dobrowolski 代数整数 Mahler 测度下界），Mathlib v4.36.0 缺乏标记群空间拓扑、John 椭球定理、多循环群 Hirsch 长度与 Dobrowolski 定理等核心前置基础设施。"
+    },
+    {
+     "label": "Theorem 1.9",
+     "why": "完全定量弱 Gromov 定理（给出指数 ≤ exp(R_0^{exp(exp(d^C))}) 的多循环正规子群），直接依赖 Proposition 5.2（第 6-10 节 Kleiner 调和函数维数界与近似表示整套体系）及 Theorem 15.3 的递归归纳，Mathlib 缺乏对应前置基础设施。"
+    },
+    {
+     "label": "Corollary 1.10",
+     "why": "微弱超多项式增长蕴含几乎幂零，作为 Theorem 1.8 的直接推论依赖主定理 Theorem 1.8。"
+    },
+    {
+     "label": "Corollary 1.12",
+     "why": "单尺度多项式增长蕴含全尺度多项式增长，依赖主定理 Theorem 1.8 以及幂零群的 Hirsch 长度与 Bass-Guivarc'h 增长阶估计，Mathlib 均缺失。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "半定量 Gromov 定理（几乎 (C^d, C^d)-幂零），其证明直接组合 Proposition 5.2（Kleiner 增长降阶）、Proposition 5.3（半定量 Milnor-Wolf 定理）以及 Mal'cev 关于幂零群生成元与 Hirsch 长度的定理，Mathlib 均无对应基础设施。"
+    },
+    {
+     "label": "Proposition 5.2",
+     "why": "核心增长降阶命题（(G')^{(l)} 增长阶从 d 降至 d - 0.9），综合第 6 至 10 节的全部结果（Proposition 6.3、Theorem 7.1、Proposition 8.1-8.2、Theorem 9.3、Proposition 10.1、Corollary 10.2），依赖 John 椭球定理与无限维 ℓ^2(G) 谱投影。"
+    },
+    {
+     "label": "Proposition 5.3",
+     "why": "半定量 Milnor-Wolf 定理，依赖第 11 至 14 节的全部结果（Proposition 11.1-11.2、Proposition 13.1 中 Dobrowolski 测度下界、Mal'cev 无挠幂零群上中心列与 Hirsch 长度理论），Mathlib 缺乏多循环/幂零群 Hirsch 长度、Mal'cev 嵌入与 Dobrowolski 定理。"
+    },
+    {
+     "label": "Proposition 6.3",
+     "why": "有限或无限大群上存在非平凡 O(|S| R^{-1/3})-调和 Lipschitz 函数，原文证明在可和情形依赖无限维 Hilbert 空间 ℓ^2(G) 上自伴离散 Laplacian 算子的 Borel 谱测度与谱投影，Mathlib v4.36.0 缺乏无限维自伴算子谱测度与 Borel 函数演算基础设施。"
+    },
+    {
+     "label": "Theorem 7.1",
+     "why": "定量 Kleiner 定理，依赖 Proposition 7.4-7.5、Corollary 7.6 的多尺度 Gram 行列式体积收缩迭代及贪心基构造，证明链条涉及带多重隐含绝对常数的体积比几何迭代，Mathlib 缺乏相关有限群图分析基础设施。"
+    },
+    {
+     "label": "Proposition 7.4",
+     "why": "高维 ε-调和函数族的 Gram 行列式体积收缩命题，依赖最大 2δR-分离网、子空间 V' 的 Gram-Schmidt 正交化与伴随矩阵/Cramer 法则对正交基系数范数的逐项界定，同时原文式 (7.2) 之后依赖大量隐含常数追踪与 Gram 体积不变性细节。"
+    },
+    {
+     "label": "Proposition 7.5",
+     "why": "多尺度体积上界命题，通过对 Proposition 7.4 进行 N ≈ κ log R_0 步多尺度迭代得到，直接依赖 Proposition 7.4。"
+    },
+    {
+     "label": "Corollary 7.6",
+     "why": "体积界推论，直接依赖 Proposition 7.5。"
+    },
+    {
+     "label": "Proposition 8.1",
+     "why": "带平移稳定好尺度 R_1 的商空间定量 Kleiner 定理，依赖 Theorem 7.1、二次型联合对角化与逐维正交消去迭代。"
+    },
+    {
+     "label": "Proposition 8.2",
+     "why": "近似表示矩阵 U_g 的近似乘法性，其对象 U_g = (t_{g,j,i}) 依赖 Proposition 8.1 构造的商空间 V̄ 上对称凸体 Ω 的 John 椭球主轴分解，Mathlib v4.36.0 缺乏 John 椭球定理。"
+    },
+    {
+     "label": "Lemma 9.1",
+     "why": "近似表示矩阵的换位子二次收缩界，其陈述直接涉及由 Proposition 8.1-8.2 与 John 椭球半径 λ_i 定义的加权矩阵大 O 记号 O_λ, O_λ^λ 与具体矩阵族 U_g，无法脱离 John 椭球构造独立形式化。"
+    },
+    {
+     "label": "Lemma 9.2",
+     "why": "近似表示矩阵族的抽屉原理引理，直接依赖第 8 节通过 John 椭球定义的矩阵族 U_g 及其加权记号 O_λ^λ 与凸体覆盖数估计，Mathlib 缺乏 John 椭球与对应基础设施。"
+    },
+    {
+     "label": "Theorem 9.3",
+     "why": "调和 Lipschitz 函数在迭代换位子方向上的近似不变性定理，综合依赖 Proposition 8.1-8.2、Lemma 9.1-9.2 及 John 椭球主轴分解。"
+    },
+    {
+     "label": "Proposition 10.1",
+     "why": "非退化几乎调和函数在球 B_S(R) 上振幅下界命题，依赖 Theorem 7.1（定量 Kleiner 定理）及对随机点对 (g_i, g_j) 的对角占优矩阵矛盾论证。"
+    },
+    {
+     "label": "Corollary 10.2",
+     "why": "单尺度增长降阶推论，直接综合依赖 Proposition 6.3、Theorem 9.3 与 Proposition 10.1。"
+    },
+    {
+     "label": "Proposition 11.1",
+     "why": "半定量 Milnor-Wolf 定理第一归约（交换商群情形），依赖 Proposition 11.2 及多循环/幂零群的 Hirsch 长度理论，Mathlib 缺失。"
+    },
+    {
+     "label": "Proposition 11.2",
+     "why": "半定量 Milnor-Wolf 定理第二归约（循环商群情形），证明在 Section 14 中依赖无挠有限指标幂零子群的存在性、上中心列商群同构于 ℤ^{d_i} 的 Mal'cev 定理、词长与商群范数平方根下界以及 Proposition 13.1（Dobrowolski 测度下界），Mathlib 均缺失。"
+    },
+    {
+     "label": "Proposition 13.1",
+     "why": "SL_D(ℤ) 矩阵周期性与指数增长二分命题，给出多项式阶速率 c N / D^{O(1)} 依赖 Dobrowolski (1979) 关于非单位根代数整数 Mahler 测度的深层下界 1 + c (log log D / log D)^3 / D，Mathlib v4.36.0 缺乏 Dobrowolski 定理及代数整数 Mahler 测度理论。"
+    },
+    {
+     "label": "Corollary 15.2",
+     "why": "完备黎曼流形 Ricci 曲率下界与等距群几乎幂零性推论，依赖主定理 Theorem 1.8、黎曼流形 Ricci 曲率与 Milnor 体积比较不等式，Mathlib v4.36.0 缺乏黎曼几何与 Ricci 曲率理论（另注：原文定义 δ_v = inf{d(γv,v) | γ ∈ Γ} 亦漏写了 γ ≠ id 条件）。"
+    },
+    {
+     "label": "Theorem 15.3",
+     "why": "通过至多 B(d) 步有限指标子群与循环商群核运算化归为平凡群的定理，直接依赖 Proposition 5.2 的 Kleiner 增长降阶体系。"
+    },
+    {
+     "label": "Corollary 15.6",
+     "why": "无挠情形下给出幂零子群指标三重对数界 log log log q < C^d 的推论，直接依赖 Corollary 1.12 以及外部文献 Auslander-Schenkman / Gromov 定理，Mathlib 均缺失。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -147445,6 +147562,286 @@
    "reports": [],
    "result": null,
    "open": "经 Python/CaDiCaL 与 Glucose4 数值验证，G 确为 1581 顶点 7877 边、存在 5-着色且不存在 4-着色（反例已排除）；但直接证明核心子图 Y（791 顶点）强制 (-2,0) 与 (2,0) 同色在现代 CDCL 求解器中需约 59.6 万次冲突（S_a 子图亦需数万次冲突），由此产生的纯内核 RUP 证明远超 2 MiB 文件大小与禁止 native_decide 的验证限制，而本文主定理（claim_1）已通过无任何外部公理的完整内核证明经由 M 与 N（claim_8、claim_9）直接证毕。"
+  },
+  "A2948.claim_1": {
+   "id": "A2948.claim_1",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "If $(G',S')$ is a $(K,R)$-subgroup of $(G,S)$, and $(G'',S'')$ is a $(K',R')$-subgroup of $(G',S')$, then $(G'',S'')$ is a $(KK'(K+RK'+1), RR')$-subgroup of $(G,S)$.",
+   "plain": "照原文印刷版写：按定义 1.3，对任意正实数 K, R, K', R' > 0 及有限生成群 (G, S)，若 (G', S') 是 (G, S) 的 (K, R)-子群且 (G'', S'') 是 (G', S') 的 (K', R')-子群，则 (G'', S'') 是 (G, S) 的 (K K'(K + R K' + 1), R R')-子群。印刷版遗漏了 K, K' ≥ 1 的条件：当 K' < 1 时 K K'(K + R K' + 1) 可严格小于 1，取 G = ℤ/2ℤ、S = {1}、G' = G'' = {0}、S' = S'' = {0}、K = R = 1、K' = R' = 1/10，则 K'' = 0.21 < 1，B_S(1.21) = G ⊄ {0} = B_S(0.21) · B_{S''}(0.21)，从而反证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_2": {
+   "id": "A2948.claim_2",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 4.2",
+   "original": "Let $d \\geq 1$, $0 < \\kappa < 1$, and $R_0 \\geq 100^{1/\\kappa}$, and let $(G,S)$ be a $(R_0,d)$-growth group. Then there exists a $(R_0^\\kappa, R_0^\\kappa)$-subgroup $(G',S')$ of $G$ with $|S'| \\ll O(1)^{d/\\kappa}$. In particular (by Remark \\ref{growth}) $(G',S')$ is a $(R_0^{1-\\kappa}, d/(1-\\kappa))$-growth group. Furthermore we have $G = G' \\cdot B_S(R_0^\\kappa)$.",
+   "plain": "存在绝对常数 C > 0，使得对任意 d ≥ 1、0 < κ < 1、R_0 ≥ 100^{1/κ} 及任意 (R_0, d)-增长群 (G, S)，均存在 (G, S) 的 (R_0^κ, R_0^κ)-子群 (G', S') 满足 |S'| ≤ C^{d/κ}，(G', S') 是 (R_0^{1-κ}, d/(1-κ))-增长群，且 G = G' · B_S(R_0^κ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_3": {
+   "id": "A2948.claim_3",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 4.7",
+   "original": "Let $d \\geq 1$, $0 < \\kappa < 1$, and $R_0 \\geq C d^{C/\\kappa}$ for some sufficiently large absolute constant $C$, and let $(G,S)$ be a $(R_0,d)$-growth group. Then there exists a set of generators $S'$ of $[G,G]$, each of the form $g[e,e']g^{-1}$ for some $e,e' \\in S$ and $g \\in B_S(\\frac{1}{2} R_0^\\kappa - 4)$. In particular, $([G,G],S')$ is a $(\\infty,R_0^\\kappa)$-subgroup of $(G,S)$, and thus (by Remark \\ref{growth}) $([G,G],S')$ is a $(R_0^{1-\\kappa}, d/(1-\\kappa))$-growth group.",
+   "plain": "照原文印刷版写：存在绝对常数 C，使得对任意 d ≥ 1、0 < κ < 1、R_0 ≥ C d^{C/κ} 及任意 (R_0, d)-增长群 (G, S)，换位子群 [G, G] 均存在对称有限生成集 S'，其元素皆形如 g[e, e']g^{-1}（其中 e, e' ∈ S，g ∈ B_S(R_0^κ/2 - 4)），且 ([G, G], S') 是 (G, S) 的 (∞, R_0^κ)-子群和 (R_0^{1-κ}, d/(1-κ))-增长群。印刷版在假设 R_0 ≥ C d^{C/κ} 中漏掉括号（原意应为 (Cd)^{C/κ}）：当 d = 1 时 C · 1^{C/κ} = C 与 κ 无关，对任意 C 取 R_0 = max(C, 100)、κ = (ln 9)/(ln R_0) ∈ (0, 1) 得 R_0^κ/2 - 4 = 1/2 > 0 与 B_S(1/2) = {1}；取 64 阶群 G = (ℤ/2ℤ)^4 ⋊ ℤ/4ℤ（满足 |B_S(R_0)| ≤ 64 ≤ R_0^1），其换位子群 [G, G] 阶为 8，而 {[e, e'] : e, e' ∈ S} 仅生成 4 阶子群，从而反证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_4": {
+   "id": "A2948.claim_4",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 4.8",
+   "original": "Let $d \\geq 1$, $I \\geq 1$. Let $G = (G,S)$ be a finitely generated group, and let $G'$ be a finite index subgroup of $G$ with index $|G:G'| \\leq I$. Then there exists a set $S' \\subset B_S(2I+1)$ of generators of $G'$ such that $(G',S')$ is a $(2I+1,2I+1)$-subgroup of $G$.",
+   "plain": "对任意 d ≥ 1、I ≥ 1、有限生成群 (G, S) 以及 G 的有限指标子群 G'（满足 [G : G'] ≤ I），存在 G' 的对称有限生成集 S' ⊆ B_S(2I + 1) 使得 (G', S') 是 (G, S) 的 (2I + 1, 2I + 1)-子群。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_5": {
+   "id": "A2948.claim_5",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Suppose that $(G,S)$ is a $(R,d)$-growth group for some $0 < d < 1$ and $R > 1$. Then $G = B_S(R)$ and so $G$ is finite with $|G| \\leq R^d$.",
+   "plain": "若 (G, S) 是 0 < d < 1 且 R > 1 的 (R, d)-增长群，则 G = B_S(R)，从而 G 有限且 |G| ≤ R^d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_6": {
+   "id": "A2948.claim_6",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 7.2",
+   "original": "Let $f: G \\to \\mathbf{R}$, $x \\in G$, and $r \\geq 1$. Let $f_{B(x,r)} := \\frac{1}{|B(x,r)|} \\int_{B(x,r)} f$ be the average value of $f$ on $B(x,r)$. Then $\\| f - f_{B(x,r)} \\|_{\\ell^2(B(x,r))} \\leq 2r \\frac{|B_S(2r)|}{|B_S(r)|} \\| \\nabla f \\|_{\\ell^2(B(x,3r))}$.",
+   "plain": "对任意有限生成群 (G, S)、函数 f : G → ℝ、x ∈ G 及 r ≥ 1，记 f_{B(x,r)} 为 f 在左平移球 B(x, r) = x · B_S(r) 上的平均值，则 ‖f - f_{B(x,r)}‖_{ℓ^2(B(x,r))} ≤ 2r (|B_S(2r)| / |B_S(r)|) ‖∇f‖_{ℓ^2(B(x,3r))}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_7": {
+   "id": "A2948.claim_7",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 7.3",
+   "original": "Let $f: G \\to \\mathbf{R}$ be $\\varepsilon$-harmonic Lipschitz, and let $B(x,r)$ be a ball for some $r \\geq 1$. Then $\\| \\nabla f \\|_{\\ell^2(B(x,r))} \\ll |S|^{O(1)} (\\frac{1}{r} \\|f\\|_{\\ell^2(B(x,2r))} + \\varepsilon r |B_S(2r)|^{1/2})$.",
+   "plain": "存在绝对常数 C > 0、α > 0，使得对任意有限生成群 (G, S)、ε > 0、ε-调和 Lipschitz 函数 f : G → ℝ、x ∈ G 及 r ≥ 1，均有 ‖∇f‖_{ℓ^2(B(x,r))} ≤ C |S|^α (r^{-1} ‖f‖_{ℓ^2(B(x,2r))} + ε r |B_S(2r)|^{1/2})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_8": {
+   "id": "A2948.claim_8",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Proposition 12.1",
+   "original": "Let $R_0, d \\geq 1$ be such that $R_0 \\geq C^d$ for some sufficiently large absolute constant $C$. Suppose we have a short exact sequence $0 \\to H \\to G \\to A$ of groups, where $A$ is cyclic. Suppose also that $G = (G,S)$ is a $(R_0,d)$-growth group with $S = S_H \\cup \\{e,e^{-1}\\}$, where $S_H \\subset H$ generates $H$, and the projection $e$ of $S$ to $A$ generates $A$. Then there exists a symmetric set $\\tilde S \\subset B_S(R_0^{1/10}) \\cap H$ generating $H$ such that $\\| T^n h \\|_{\\tilde S} \\ll \\exp( |n| / R_0^{0.01} ) \\| h \\|_{\\tilde S}$ for all $n \\in \\mathbf{Z}$ and $h \\in H$, where $T: H \\to H$ is the conjugation map $Th := ehe^{-1}$.",
+   "plain": "存在绝对常数 C, C_1 > 0，使得对任意 R_0, d ≥ 1（满足 R_0 ≥ C^d）、正规子群 H ⊴ G、循环商群 G/H（由 eH 生成）、(R_0, d)-增长群 (G, S)（其中 S = S_H ∪ {e, e^{-1}} 且对称有限集 S_H 生成 H），存在对称有限生成集 S̃ ⊆ B_S(R_0^{1/10}) ∩ H 生成 H，满足对所有 n ∈ ℤ 与 h ∈ H 有 ‖e^n h e^{-n}‖_{S̃} ≤ C_1 exp(|n| / R_0^{0.01}) ‖h‖_{S̃}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_9": {
+   "id": "A2948.claim_9",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 15.4",
+   "original": "If a group $G$ has a subgroup $G'$ of index at most $I$ which contains a polycyclic normal subgroup of index at most $J$, then $G$ has a polycyclic normal subgroup of index at most $(I\\cdot J)!$.",
+   "plain": "若群 G 存在有限指标子群 G' 满足 [G : G'] ≤ I，且 G' 含有有限指标多循环正规子群 G'' 满足 [G' : G''] ≤ J，则 G 存在有限指标多循环正规子群 H 满足 [G : H] ≤ (I · J)!。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2948.claim_10": {
+   "id": "A2948.claim_10",
+   "form": "A2948",
+   "paper": "0910.4148",
+   "user": "lizaixi01",
+   "label": "Lemma 15.8",
+   "original": "Let $G = (G,S,+)$ be a finitely generated abelian group with $D$ generators $S = \\{ \\pm e_1, \\ldots, \\pm e_D \\}$, and let $F: \\mathbf{R}^+ \\to \\mathbf{R}^+$ be an arbitrary function. Then there exists an integer $1 \\leq M \\ll_{F,D} 1$ and a $(M,1)$-subgroup $(G',S')$ of $G$ with $S' = \\{ \\pm f_1, \\ldots, \\pm f_{D'} \\}$ for some $1 \\leq D' \\leq D$, such that $(G',S')$ is $F(M)$-torsion-free.",
+   "plain": "照原文印刷版写：存在仅依赖 F 与 D 的上界 C(F, D)，使得对任意正函数 F : ℝ⁺ → ℝ⁺、任意 D ≥ 1 及任意由 S = {±e_1, …, ±e_D} 生成的交换群 G，存在整数 1 ≤ M ≤ C(F, D)、1 ≤ D' ≤ D 及 (M, 1)-子群 (G', S')（S' = {±f_1, …, ±f_{D'}}）使其为 F(M)-无挠。印刷版遗漏了有限交换群须允许 D' = 0（平凡子群）的情形：取 G = ℤ/2ℤ、D = 1、e_1 = 1、F ≡ 2，则必有 D' = 1，但对任意 f_1 ∈ ℤ/2ℤ 均有 1 · f_1 = (-1) · f_1，故不存在 2-无挠的 1 生成元子群，从而反证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2948,
+    "at": "2026-12-13T06:33:17Z",
+    "module": "Audit.A2948",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
