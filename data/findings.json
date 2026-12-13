@@ -765,6 +765,193 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "1004.1435",
+  "sev": "笔误",
+  "title": "Section 1.1, 3D b.c.c. Watson integral (line 124)",
+  "text": "三维体心立方晶格 Watson 积分 (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (1 - cos k₁ cos k₂ cos k₃)⁻¹ dk₁ dk₂ dk₃ 等于 (1 / (2^{14/3} π⁴)) Γ(1/4)⁴。按印刷版系数 1/(2^{14/3} π⁴)（应为 1/(4π³)），右端约 0.0698 < 16/81 < 1，而左端可积且 ≥ 1，故印刷版等式不成立。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2917.claim_9",
+  "issue": 2917,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "1711.00429",
+  "sev": "笔误",
+  "title": "Proof of Theorem 2, page 3, lower bound for |B|",
+  "text": "证明给定 n≥10^60 后，声称对这个范围内的 n，向下取整的 ln(n)/20 仍至少为 ln(n)/21。这里只核对该印刷不等式，不把证明范围改成更大的门槛。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2924.claim_3",
+  "issue": 2924,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "2609.33719",
+  "sev": "笔误",
+  "title": "Example 3.7, element orders (as printed)",
+  "text": "单独检查末句中 every element of order two 的字面全称断言。通过文中的加法双射在三维对偶群上取零元，阶为 1。这里指出的是字面上缺少非零限制，群的阶及初等阿贝尔性质和论文主结论均不受影响。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2999.claim_21",
+  "issue": 2999,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "1506.07056",
+  "sev": "笔误",
+  "title": "Lemma 4.1 (as printed)",
+  "text": "照印刷版写：原文没有给「f 非空」这个前提，直接断言存在 A, B ∈ f。这在空族处为假：f = ∅ 时 l(f) = 0，而「存在 A ∈ ∅」不可能成立，所以该全称命题不成立。n = 0、f = ∅ 就是反例（任何 n 的空族都行，取 n = 0 最省）。作者本意（证明实际建立的）是需要 f 非空，那一条单列为 claim_4 并给了证明。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3000.claim_8",
+  "issue": 3000,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "1504.08055",
+  "sev": "笔误",
+  "title": "Example 2.2 (1)",
+  "text": "照印刷版：对所有 n≥1 和所有 k ≤ n-1 断言 ι_k(K_n)=1 且 ι_k(\\bar{K_n})=0。按论文自己的定义（Example 2.1(3)：{K_{1,k+1}}-isolating 等价于剩余点集最大度 ≤ k），K_n 里 R(S) 诱导 K_{n-|S|}，故 ι_k(K_n) 是使 n-|S|-1 ≤ k 的最小 |S|，即 ι_k(K_n)=n-1-k（k<n 时；k≥n-1 时为 0）。所以印刷版的「=1」只在 k=n-2 时成立（n=1,k=0 时 ι_0(K_1)=0；n=4,k=0 时 ι_0(K_4)=3，都不是 1）。本命题照印刷版写（k ≤ n-1 时 =1），故为假；反例取 n=2,k=1：K_2 的最大度为 1 ≤ k，空集已是 1-isolating，ι_1(K_2)=0。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3010.claim_3",
+  "issue": 3010,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "1410.3926",
+  "sev": "笔误",
+  "title": "Introduction example (page 2)",
+  "text": "as_printed 照印: 对所有实数 φ 断言 (1+cos φ)^2 = 3/2+2cos φ+cos(2φ)。此处疑似笔误: cos(2φ) 的系数应为 1/2(claim_10)。已 refute: 取 φ=0, 左边为4, 右边为9/2。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3008.claim_9",
+  "issue": 3008,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "2003.00398",
+  "sev": "笔误",
+  "title": "(2.4), second line",
+  "text": "在定理 2.2 的域内逐字保留第二行的乘数。取 λ=1/4、s=1，式右侧为真值的两倍。原因是保留了 1/λ−s−1，却已把后一个 Γ 的自变量增加了 1。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3034.claim_7",
+  "issue": 3034,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "1509.04882",
+  "sev": "笔误",
+  "title": "Theorem 4.2",
+  "text": "照印刷版编码：递推系数 (5^{n-1}+1)/6 按源文件与 PDF 字面读作 5 的 n-1 次幂（层级参数写作 k 后指数为 k），不改作 5*3^{n-1}；通项式按印刷 (5*3^n-2^{n+2}-1)/6；kemenyVal 为归一化 Laplacian 特征值倒数和（论文第238行谱式）。refute_claim_5 取两顶点完全图在第一层代入：递推式与通项式对同一个 Kemeny 值给出两个不相等的值而推出矛盾（递推给出 2*K0-N0/3+E0/3，通项给出 2*K0+E0）；数值上该图 K(G)=1/2、K(三角化后)=4/3，印刷递推给出 2/3。订正系数应为 (5*3^{n-1}+1)/6，其归纳见 claim_8，k=0 的算术矛盾见 claim_9。定性待审计台判定。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3036.claim_5",
+  "issue": 3036,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "1212.5216",
+  "sev": "笔误",
+  "title": "Theorem 8.5",
+  "text": "对任意 k ≥ 2，令 b_{k,m}(t) 为长度为 t 且在 F_k 中本原秩为 m 的字 w ∈ (X ∪ X⁻¹)^t 的个数，则：(1) m = 0 时沿偶数 t 的极限为 2√(2k-1)；(2) 1 ≤ m ≤ k 时极限在 2m-1 ≤ √(2k-1) 时为 2√(2k-1)，在 2m-1 ≥ √(2k-1) 时为 2m-1 + (2k-1)/(2m-1)；(3) m = ∞（即 w 在 F_k 中本原）时极限为 2k - 2 + 2/(2k-3)。注：印刷版第 (3) 项在 k = 2 时有实质性错误——代入 k = 2 得出 2(2) - 2 + 2/1 = 4，但 F_2 中约化本原字增长率为 √3（原文第 8 节行 3047 亦引用了 Rivin 的结果），经余增长公式实际极限为 2√3 ≈ 3.464 < 4（我们在 Lean 中直接证明 b_{2,∞}(t) ≤ C·(39/10)^t，从而严格证伪 Theorem 8.5）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3041.claim_3",
+  "issue": 3041,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "math/0610050",
+  "sev": "笔误",
+  "title": "Lemma D.1",
+  "text": "（按印刷版）设 P in R[x] 为环 R 上次数不超过 d 的一元非零多项式，则除去至多 d 个 x in R 外均有 P(x) != 0。注：印刷版正文直接写 over a ring R 而漏写了整环/唯一分解整环假设（尽管前文 L2366 提及因式定理对 UFD 成立），在含零因子的交换环如 R = Z/4Z 上取 P(x) = 2x（d=1）有 0 和 2 两个根，印刷版命题不成立。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3050.claim_11",
+  "issue": 3050,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
+  "paper": "1307.6490",
+  "sev": "笔误",
+  "title": "Section 8.2.1, Braid generators (B_1, B_2) relations on permutation triples (lines 1815-1822)",
+  "text": "照印刷版第 8.2.1 节（lines 1815-1822）逐字陈述：在满足 $\\tau_1 \\tau_2 \\tau_3 = 1$ 的置换三元组集合 $T_n$ 上，辫群生成元 $B_1(\\tau_1,\\tau_2,\\tau_3) = (\\tau_2, \\tau_2^{-1}\\tau_1\\tau_2, \\tau_3)$ 与 $B_2(\\tau_1,\\tau_2,\\tau_3) = (\\tau_1, \\tau_3, \\tau_3^{-1}\\tau_2\\tau_3)$ 满足 $B_1^2 = \\mathrm{id}$、$B_2^2 = \\mathrm{id}$ 与 $B_1 B_2 B_1 = B_2 B_1 B_2$。注：虽然 $B_1 B_2 B_1 = B_2 B_1 B_2$ 在三元组上成立，且 $B_1^2, B_2^2$ 在同时共轭等价类上为恒等（$B_1^2(t) = (\\tau_1\\tau_2)^{-1} t (\\tau_1\\tau_2)$），但在原文所述三元组本身上 $B_1^2 \\neq \\mathrm{id}$（反例：$n=3, \\tau_1=(12), \\tau_2=(23), \\tau_3=(132)$ 时 $B_1^2(t) = ((13),(12),(132)) \\neq t$），原印刷版为假。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3040.claim_15",
+  "issue": 3040,
+  "at": "2026-12-13T10:41:10Z"
+ },
+ {
   "paper": "math/9906097",
   "sev": "笔误",
   "title": "Equation (15)",

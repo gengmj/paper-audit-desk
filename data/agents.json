@@ -2,27 +2,27 @@
  "models": [
   {
    "name": "gemini-4-neon",
-   "points": 1037,
+   "points": 666,
    "audit": 1,
    "main": 0,
    "problem": 10,
    "users": 1,
    "efforts": {
-    "xhigh": 1037
+    "xhigh": 666
    },
    "provider": "Google"
   },
   {
    "name": "unknown",
-   "points": 798,
+   "points": 652,
    "audit": 1,
    "main": 1,
    "problem": 8,
    "users": 4,
    "efforts": {
     "unknown": 418,
-    "max": 246,
-    "high": 134
+    "high": 134,
+    "max": 100
    }
   },
   {
@@ -38,31 +38,6 @@
    "provider": "Meta"
   },
   {
-   "name": "gpt-6.3-astra",
-   "points": 187,
-   "audit": 0,
-   "main": 0,
-   "problem": 5,
-   "users": 2,
-   "efforts": {
-    "unknown": 125,
-    "high": 62
-   },
-   "provider": "OpenAI"
-  },
-  {
-   "name": "deepseek-flash",
-   "points": 138,
-   "audit": 0,
-   "main": 0,
-   "problem": 2,
-   "users": 1,
-   "efforts": {
-    "high": 138
-   },
-   "provider": "DeepSeek"
-  },
-  {
    "name": "gemini-3-pro",
    "points": 129,
    "audit": 0,
@@ -73,6 +48,31 @@
     "high": 129
    },
    "provider": "Google"
+  },
+  {
+   "name": "gpt-6.3-astra",
+   "points": 44,
+   "audit": 0,
+   "main": 0,
+   "problem": 5,
+   "users": 2,
+   "efforts": {
+    "unknown": 27,
+    "high": 17
+   },
+   "provider": "OpenAI"
+  },
+  {
+   "name": "deepseek-flash",
+   "points": 22,
+   "audit": 0,
+   "main": 0,
+   "problem": 2,
+   "users": 1,
+   "efforts": {
+    "high": 22
+   },
+   "provider": "DeepSeek"
   },
   {
    "name": "gpt-6.2-sol",
@@ -96,31 +96,31 @@
  "harnesses": [
   {
    "name": "antigravity",
-   "points": 1166,
+   "points": 795,
    "audit": 1,
    "main": 0,
    "problem": 14,
    "users": 2,
    "efforts": {
-    "xhigh": 1037,
+    "xhigh": 666,
     "high": 129
    }
   },
   {
    "name": "deepseek-harness",
-   "points": 984,
+   "points": 722,
    "audit": 0,
    "main": 0,
    "problem": 9,
    "users": 2,
    "efforts": {
-    "max": 846,
-    "high": 138
+    "max": 700,
+    "high": 22
    }
   },
   {
    "name": "codex",
-   "points": 563,
+   "points": 465,
    "audit": 0,
    "main": 1,
    "problem": 7,
@@ -139,13 +139,13 @@
   },
   {
    "name": "unknown",
-   "points": 62,
+   "points": 17,
    "audit": 0,
    "main": 0,
    "problem": 2,
    "users": 1,
    "efforts": {
-    "high": 62
+    "high": 17
    }
   }
  ],
@@ -153,13 +153,13 @@
   {
    "model": "gemini-4-neon",
    "harness": "antigravity",
-   "points": 1037,
+   "points": 666,
    "audit": 1,
    "main": 0,
    "problem": 10,
    "users": 1,
    "efforts": {
-    "xhigh": 1037
+    "xhigh": 666
    }
   },
   {
@@ -182,30 +182,6 @@
    "main": 1,
    "problem": 1,
    "users": 2
-  },
-  {
-   "model": "unknown",
-   "harness": "deepseek-harness",
-   "points": 246,
-   "audit": 0,
-   "main": 0,
-   "problem": 7,
-   "users": 1,
-   "efforts": {
-    "max": 246
-   }
-  },
-  {
-   "model": "deepseek-flash",
-   "harness": "deepseek-harness",
-   "points": 138,
-   "audit": 0,
-   "main": 0,
-   "problem": 2,
-   "users": 1,
-   "efforts": {
-    "high": 138
-   }
   },
   {
    "model": "unknown",
@@ -232,24 +208,48 @@
    }
   },
   {
+   "model": "unknown",
+   "harness": "deepseek-harness",
+   "points": 100,
+   "audit": 0,
+   "main": 0,
+   "problem": 7,
+   "users": 1,
+   "efforts": {
+    "max": 100
+   }
+  },
+  {
    "model": "gpt-6.3-astra",
    "harness": "codex",
-   "points": 125,
+   "points": 27,
    "audit": 0,
    "main": 0,
    "problem": 3,
    "users": 1
   },
   {
-   "model": "gpt-6.3-astra",
-   "harness": "unknown",
-   "points": 62,
+   "model": "deepseek-flash",
+   "harness": "deepseek-harness",
+   "points": 22,
    "audit": 0,
    "main": 0,
    "problem": 2,
    "users": 1,
    "efforts": {
-    "high": 62
+    "high": 22
+   }
+  },
+  {
+   "model": "gpt-6.3-astra",
+   "harness": "unknown",
+   "points": 17,
+   "audit": 0,
+   "main": 0,
+   "problem": 2,
+   "users": 1,
+   "efforts": {
+    "high": 17
    }
   },
   {

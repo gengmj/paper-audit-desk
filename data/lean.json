@@ -44967,7 +44967,61 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.3",
+     "Theorem 2.3",
+     "Theorem 3.2",
+     "Lemma 3.14",
+     "Theorem 3.16",
+     "Theorem 3.18",
+     "Theorem 4.5",
+     "Theorem 4.7",
+     "Proposition 5.9",
+     "Proposition 5.15",
+     "Proposition 6.2",
+     "Corollary 6.4",
+     "Proposition 6.5",
+     "Theorem 7.1",
+     "Proposition 7.3",
+     "Proposition 7.4",
+     "Proposition 7.7",
+     "Lemma 9.5",
+     "Proposition 10.1",
+     "Lemma 10.4",
+     "Corollary 10.5",
+     "Corollary 10.6",
+     "Corollary 10.7",
+     "Theorem 11.1",
+     "Corollary 11.2",
+     "Theorem 12.1",
+     "Lemma A.1",
+     "Proposition A.2",
+     "Lemma A.3",
+     "Lemma C.1",
+     "Corollary C.2",
+     "Corollary C.3",
+     "Lemma C.4",
+     "Lemma D.1",
+     "Corollary D.2",
+     "Lemma D.3",
+     "Lemma D.6",
+     "Lemma D.7",
+     "Lemma D.8",
+     "Lemma D.10",
+     "Lemma D.11",
+     "Lemma E.1",
+     "Lemma E.3"
+    ],
+    "missing": [],
+    "main": "Theorem 1.3",
+    "at": "2026-12-13T10:41:10Z"
+   }
   },
   "A3145": {
    "id": "A3145",
@@ -45010,7 +45064,27 @@
     "harness_signal": "DSH_SESSION_ID",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 1",
+     "Corollary 1",
+     "Lemma 2",
+     "Lemma 3",
+     "Lemma 4",
+     "Theorem 1",
+     "Theorem 2",
+     "Theorem 3"
+    ],
+    "missing": [
+     "Lemma 1"
+    ],
+    "main": "",
+    "at": "2026-12-13T10:41:10Z"
+   }
   }
  },
  "claims": {
@@ -178135,9 +178209,41 @@
     }
    },
    "frozen_at": "2026-12-13T07:41:18Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The flagged statement is the b.c.c. Watson integral in Section 1.1, printed as P(0;1)_bcc = [Γ(1/4)]^4/(2^{14/3}π^4) ≈ 1.3932039. The prefactor is inconsistent with the paper's own decimal: [Γ(1/4)]^4/(4π^3) = 1.3932039..., exactly the quoted value, and this is also what Section 1.2 gives via Maradudin et al.'s P_bcc(z)=[(2/π)K(k_2)]^2 with k_2^2=1/2 at z=1, i.e. [(2/π)K(1/√2)]^2 = Γ(1/4)^4/(4π^3). The Lean refutation only shows the printed constant makes the right side <1 while the integral is ≥1, so the error is a slip in the numerical constant/power of π (2^{14/3}π^4 instead of 4π^3), not in the intended mathematical result.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Section 1.1 merely quotes Watson's evaluations, giving the correct decimal $P(\\vec0;1)_{bcc}\\approx1.3932039$, with no derivation; the printed prefactor $1/(2^{14/3}\\pi^4)$ is a wrong constant, the true closed form being $\\Gamma(1/4)^4/(4\\pi^3)$ from the $[\\frac2\\pi{\\bf K}(k_2)]^2$ form quoted in Section 1.2 at $z=1$. Later uses, e.g. the Ramanujan formulae (bccr) and (bb), depend on the coefficients $a_{2n}^{(bcc)}={2n\\choose n}^3$, not on this Watson constant. Hence it is an isolated constant misprint with no substantive dependence.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "LHS >= first 3 series terms = 603/512 = 1.177734375\nRHS < Gamma(1/4)^4/(2^(14/3)*pi^4) <= 16/81 = 0.19753086419753085\nCheck: lower bound for LHS = 603/512 > upper bound for RHS = 16/81\nThe two printed sides cannot be equal: LHS > 603/512 > 16/81 > RHS.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom math import comb\n\n# Printed statement (Section 1.1, 3D b.c.c. Watson integral):\n#   P(0;1)_bcc = 1/(2*pi)^3 * integral_{[-pi,pi]^3} dk / (1-cos k1 cos k2 cos k3)\n#              = Gamma(1/4)^4 / (2^(14/3) * pi^4).\n#\n# Left side: expanding 1/(1-lambda) and integrating termwise gives,\n# with the paper's a_{2n}^{(bcc)} = C(2n,n)^3 and coordination number q=8,\n#   P(0;1) = sum_{n>=0} C(2n,n)^3 / 64^n,\n# a sum of positive terms.  Hence the first three terms are a rigorous\n# lower bound.\n\npartial = sum(Fraction(comb(2*n, n)**3, 64**n) for n in range(3))\nprint(\"LHS >= first 3 series terms =\", partial, \"=\", float(partial))\n\n# Right side upper bound:\n# Gamma(5/4) = int_0^infty e^{-x} x^(1/4) dx.\n# For t=x^(1/4)>=0, 3/4+x/4 - x^(1/4) >= 0 because, with t^4=x,\n#   t^4 - 4t + 3 = (t-1)^2 (t^2+2t+3) >= 0.\n# Since int_0^infty e^{-x} dx = int_0^infty x e^{-x} dx = 1,\n# Gamma(5/4) <= 3/4*1 + 1/4*1 = 1, and Gamma(5/4)=Gamma(1/4)/4, so\n# Gamma(1/4) <= 4.\n# Also pi > 3 (hence pi^4 > 81) and 2^(14/3) > 2^4 = 16.\n# Therefore RHS < 4^4 / (16*81) = 16/81.\n\nrhs_upper = Fraction(4**4, 16*81)\nprint(\"RHS < Gamma(1/4)^4/(2^(14/3)*pi^4) <=\", rhs_upper, \"=\", float(rhs_upper))\nprint(\"Check: lower bound for LHS =\", partial, \"> upper bound for RHS =\", rhs_upper)\n\nassert partial > rhs_upper\nprint(\"The two printed sides cannot be equal: LHS > 603/512 > 16/81 > RHS.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A2917.claim_10": {
@@ -178249,9 +178355,41 @@
     }
    },
    "frozen_at": "2026-12-13T07:41:18Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Line 122 of Section 1.1 prints P(0;1)_diamond = (3/\\pi^3)[\\Gamma(1/3)]^6 = (4/3)P(0;1)_fcc \\approx 1.79288; the integral itself really does equal 1.79288... (the Lean bounds give LHS \\le 64/3, and the true value is (4/3)\\cdot 1.344661), but the printed Gamma prefactor evaluates to \\approx 35.8, so only the constant is wrong. The correct prefactor is 3/(2^{8/3}\\pi^4) (equivalently 12/(2^{14/3}\\pi^4)), i.e. the \\pi^3 versus 2^{14/3}\\pi^4 denominators have been scrambled among the diamond/b.c.c./f.c.c. entries in the same display (the b.c.c. value is actually \\Gamma(1/4)^4/(4\\pi^3) \\approx 1.3932, exactly the number the paper quotes). Since the paper's own accompanying numerical value and the relation P_diamond = (4/3)P_fcc are correct and are used consistently later (e.g. eqns (\\ref{diam3}),",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Section 1.1 lists the diamond Watson integral as $P(\\vec0;1)_{diamond}=3\\pi^{-3}[\\Gamma(1/3)]^6=\\frac43P(\\vec0;1)_{fcc}\\approx1.79288$, with no proof given in this survey; the quoted numerical value and the $4/3$ ratio to the fcc integral are the correct true values, so only the printed Gamma prefactor is wrong. Later uses in the paper, e.g. \\eqref{diam3}, \\eqref{fcc} and the Ramanujan-type formulae in Section 1.3, depend on the diamond coefficients $a_{2n}^{(d)}$ and the fcc-diamond relation, not on that prefactor. Hence the argument and subsequent development do not depend on the false constant.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Gamma(1/3) lower bound from the exact Taylor-polynomial integral on [0,(7/6)^3]:\n  3032206751/1209323520 = 2.507358  (> 5/2: True)\nExact rational lower bound for the printed RHS 3/pi^3 * Gamma(1/3)^6:\n  3/(63/20)^3 * (5/2)^6 = 1953125/83349 = 23.433095\n  (floating-point value of the RHS itself: 35.764169, Gamma(1/3)=2.678939)\n  diamond LHS, midpoint n=24 per axis: 1.769708\n  diamond LHS, midpoint n=48 per axis: 1.781293\n  diamond LHS, midpoint n=72 per axis: 1.785156\n  successive-grid spread: 1.54e-02\n  fcc LHS (n=48): 1.335970;  (4/3)*fcc = 1.781293 (pointwise algebra predicts diamond = (4/3)*fcc)\nThe printed RHS is at least 23.433094578219293 whereas the integral on the left is about 1.7851558043738696 -- a large gap, stable under grid refinement.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nIndependent numerical/rational check of the 3D diamond Watson integral\nprinted in Section 1.1 of arXiv:1004.1435v1:\n\n    P(0;1)_diamond\n      = 1/(2*pi)^3 * integral_{[-pi,pi]^3}\n            dk1 dk2 dk3 /\n            (1 - (1/4)*(1 + cos k1 cos k2 + cos k2 cos k3\n                           + cos k1 cos k3))\n      = 3/pi^3 * Gamma(1/3)^6 .\n\nThe integrand is even in each variable, so the normalised integral\nover [-pi,pi]^3 equals the normalised integral over [0,pi]^3.\nIt is evaluated by midpoint quadrature on successively finer grids.\nThe right-hand side is bounded below by exact rational arithmetic:\n\n  * Gamma(1/3) > 5/2.  Indeed Gamma(1/3) = int_0^infty e^{-x} x^{-2/3} dx,\n    e^{-x} >= 1-x+x^2/2-x^3/6 for x>=0 (alternating Taylor bound),\n    and integrating that polynomial times x^{-2/3} from 0 to\n    b=(7/6)^3 gives, exactly,\n        3*(7/6) - (3/4)*(7/6)^4 + (3/14)*(7/6)^7 - (1/20)*(7/6)^10\n        > 5/2,\n    computed below with fractions.Fraction.\n  * pi < 63/20 = 3.15 (used only as a rational upper bound).\n\nHence RHS > 3/(63/20)^3 * (5/2)^6, an exact Fraction.\nAlso, pointwise,\n  1-(1/4)(1+S) = (3/4)(1-(1/3)S),  S = sum of pairwise cos products,\nso the diamond integral is exactly 4/3 times the analogous fcc\nintegral; this is used only as a sanity check on the quadrature.\n\"\"\"\nimport math\nfrom fractions import Fraction\n\n\ndef lhs_midpoint(n):\n    \"\"\"Midpoint rule on [0,pi]^3 for the normalised diamond integral.\"\"\"\n    h = math.pi / n\n    cs = [math.cos((i + 0.5) * h) for i in range(n)]\n    total = 0.0\n    for c1 in cs:\n        for c2 in cs:\n            c12 = c1 * c2\n            base = 1.0 + c12\n            for c3 in cs:\n                denom = 1.0 - 0.25 * (base + c3 * (c1 + c2))\n                total += 1.0 / denom\n    # (h^3 * total) / (2*pi)^3 with h=pi/n over [0,pi]^3,\n    # and the [-pi,pi]^3 normalised value equals this same ratio:\n    # integral_[0,pi]^3 / pi^3 = ((2*pi)^3 * LHS)/(2*pi)^3 * ... ;\n    # directly: mean over the cube = total / n^3.\n    return total / (n ** 3)\n\n\ndef lhs_fcc_midpoint(n):\n    h = math.pi / n\n    cs = [math.cos((i + 0.5) * h) for i in range(n)]\n    total = 0.0\n    for c1 in cs:\n        for c2 in cs:\n            for c3 in cs:\n                s = c1 * c2 + c2 * c3 + c1 * c3\n                total += 1.0 / (1.0 - s / 3.0)\n    return total / (n ** 3)\n\n\ndef main():\n    # ---- exact rational lower bound for Gamma(1/3) ----\n    t = Fraction(7, 6)\n    gamma_lb_exact = (3 * t - Fraction(3, 4) * t**4\n                      + Fraction(3, 14) * t**7 - Fraction(1, 20) * t**10)\n    print(\"Gamma(1/3) lower bound from the exact Taylor-polynomial \"\n          \"integral on [0,(7/6)^3]:\")\n    print(f\"  {gamma_lb_exact} = {float(gamma_lb_exact):.6f}  (> 5/2: \"\n          f\"{gamma_lb_exact > Fraction(5, 2)})\")\n    assert gamma_lb_exact > Fraction(5, 2)\n\n    gamma_lb = Fraction(5, 2)\n    pi_ub = Fraction(63, 20)          # pi < 3.15\n    assert math.pi < float(pi_ub)\n    rhs_lb = Fraction(3, 1) / pi_ub**3 * gamma_lb**6   # exact Fraction\n    print(\"Exact rational lower bound for the printed RHS \"\n          \"3/pi^3 * Gamma(1/3)^6:\")\n    print(f\"  3/(63/20)^3 * (5/2)^6 = {rhs_lb} = {float(rhs_lb):.6f}\")\n    print(f\"  (floating-point value of the RHS itself: \"\n          f\"{3.0 / math.pi**3 * math.gamma(1.0/3.0)**6:.6f}, \"\n          f\"Gamma(1/3)={math.gamma(1.0/3.0):.6f})\")\n\n    # ---- numerical value of the LHS integral ----\n    values = {}\n    for n in (24, 48, 72):\n        values[n] = lhs_midpoint(n)\n        print(f\"  diamond LHS, midpoint n={n:2d} per axis: {values[n]:.6f}\")\n    lhs = values[72]\n    spread = max(values.values()) - min(values.values())\n    print(f\"  successive-grid spread: {spread:.2e}\")\n\n    fcc = lhs_fcc_midpoint(48)\n    print(f\"  fcc LHS (n=48): {fcc:.6f};  (4/3)*fcc = {4.0*fcc/3.0:.6f} \"\n          f\"(pointwise algebra predicts diamond = (4/3)*fcc)\")\n\n    print(\"The printed RHS is at least\", float(rhs_lb),\n          \"whereas the integral on the left is about\", lhs,\n          \"-- a large gap, stable under grid refinement.\")\n    confirmed = (lhs < float(rhs_lb)) and spread < 0.05\n    print(\"CONFIRMED\" if confirmed else \"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A2908.claim_1": {
@@ -181748,9 +181886,41 @@
     }
    },
    "frozen_at": "2026-12-13T07:41:18Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The flagged line is the parenthetical \"a set $B$ with $|B|=\\lfloor\\frac{1}{20}\\ln n\\rfloor\\ge\\frac{1}{21}\\ln n$\" in the Proof of Theorem 2, where the proof starts \"Let $n\\ge 10^{60}$\" — a threshold copied from Lemma 3 (whose estimates only need $\\ln n\\ge 120$). The floor inequality actually requires $\\ln n\\ge 420$, so it fails at $n=10^{60}$ (floor $=6<\\ln n/21\\approx6.58$), exactly as the Lean refutation of claim_3 shows; but Theorem 2 is only asserted \"for all sufficiently large $n$\", and with the larger threshold the whole argument goes through — the Lean file proves claim_2 (the faithful Theorem 2) with $N=10^{240}$, where $\\ln n\\ge 420$. Hence the defect is a wrong constant in the size threshold, not a false intended theorem.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "On p.3 the proof sets |B|=⌊(ln n)/20⌋≥(ln n)/21 for n≥10^60, which is false at n=10^60, but ⌊y/20⌋≥y/20-1≥y/21 once y=ln n≥420. The theorem only claims counterexamples for all sufficiently large n, so raising the threshold (e.g. to 10^240) makes the stated |B| lower bound and its later use in counting symbols of B true with no change to the argument.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Counterexample parameter: n = 10^60 (>= 10^60)\nExact bounds from Taylor series give 27/10 < e < 14/5.\nExact bounds: 126 < ln(n) = 60*ln(10) < 140\n|B| = floor((1/20)*ln(n)) = 6 (since 6 < (1/20)*ln(n) < 7)\n(1/21)*ln(n) > 126/21 = 6 = |B|\nPrinted inequality |B| >= (1/21)ln(n) fails: 6 is not >= a number > 6.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom math import factorial\n\ndef exp_one_bounds(N=20):\n    \"\"\"Rigorous rational bounds for e from its Taylor series.\"\"\"\n    s = sum(Fraction(1, factorial(k)) for k in range(N + 1))\n    # Tail k>N: sum_{j>=0} 1/(N+1+j)! <= 1/(N+1)! * (N+1)/N = 1/(N*N!)\n    tail = Fraction(1, N * factorial(N))\n    return s, s + tail\n\ndef main():\n    n_exp = 60\n    n = 10 ** n_exp\n    print(f\"Counterexample parameter: n = 10^{n_exp} (>= 10^60)\")\n\n    e_low, e_high = exp_one_bounds(20)\n    # Exact Fraction checks: 27/10 < e < 14/5\n    assert e_low > Fraction(27, 10)\n    assert e_high < Fraction(14, 5)\n    print(\"Exact bounds from Taylor series give 27/10 < e < 14/5.\")\n\n    # (14/5)^21 < 10^10 implies 21 < 10*ln(10), so for L = ln(n) = 60*ln(10):\n    # L > 126.\n    assert Fraction(14, 5) ** 21 < 10 ** 10\n    L_lower = Fraction(126)\n\n    # (27/10)^7 > 10^3 implies 3*ln(10) < 7, so L < 140.\n    assert Fraction(27, 10) ** 7 > 10 ** 3\n    L_upper = Fraction(140)\n\n    print(f\"Exact bounds: {L_lower} < ln(n) = 60*ln(10) < {L_upper}\")\n\n    # |B| = floor((1/20) ln n). Since 126/20 < (1/20)ln(n) < 140/20,\n    # i.e. 6 < (1/20)ln(n) < 7, the floor is exactly 6.\n    assert L_lower / 20 > 6\n    assert L_upper / 20 == 7\n    B = 6\n    print(f\"|B| = floor((1/20)*ln(n)) = {B} (since 6 < (1/20)*ln(n) < 7)\")\n\n    # Printed claim: |B| >= (1/21) ln n.\n    # But (1/21)*ln(n) > 126/21 = 6 = |B|, strictly.\n    rhs_lower = Fraction(126, 21)\n    assert rhs_lower == 6\n    assert Fraction(B) == rhs_lower\n    print(f\"(1/21)*ln(n) > 126/21 = 6 = |B|\")\n    print(\"Printed inequality |B| >= (1/21)ln(n) fails: 6 is not >= a number > 6.\")\n    print(\"CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A2924.claim_4": {
@@ -181912,9 +182082,41 @@
     }
    },
    "frozen_at": "2026-12-13T07:41:18Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the opening line of the proof of Lemma 3 (Lemma_Sequence): 'for the decreasing function f(x) we have ∫_a^b f ≤ ∑_{i=a}^b f(i) ≤ ∫_{a-1}^b f'. The Lean counterexample (refute_claim_6) uses f(x) = -x, a decreasing but negative function; for nonnegative decreasing f the printed chain is true (∑_{i=a}^{b-1} f(i) ≥ ∫_a^b f, plus f(b) ≥ 0), and the only functions actually used in the paper are 1/√x in (SumEstimate) and 1/x in (Squares), both positive. Indeed the same Lean file proves the lemma's real content (stEstimate_of_pos/claim_4 and stSize_sq_sum_ge/claim_5) via Mathlib's AntitoneOn sum–integral lemmas, so only a harmless hypothesis (nonnegativity, or equivalently the upper limit b+1 in the lower bound) was dropped in the printed general remark.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the proof of Lemma 3 (Lemma~Sequence) the authors state for decreasing f that \\int_a^b f \\le \\sum_{i=a}^b f(i) \\le \\int_{a-1}^b f, which as stated is false without a sign hypothesis, e.g. for f(x)=-x. However every later use in that proof is to the positive decreasing functions 1/\\sqrt{x} and 1/x on [1,t] and [1,n], where intervalwise monotonicity gives \\sum_{i=2}^t 1/\\sqrt{i} \\le \\int_1^t dx/\\sqrt{x} and \\int_1^n dx/x \\le \\sum_{i=1}^n 1/i, exactly the estimates used in (SumEstimate) and (Squares). Thus the needed instances are true and only the positivity/endpoint hypothesis was omitted.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "f(x) = -x, a = 1, b = 2\nf is decreasing (antitone): x <= y implies -y <= -x\nintegral from a to b    = ∫_1^2 (-x) dx = -3/2\nsum_{i=a}^b f(i)          = f(1) + f(2) = -3\nintegral from a-1 to b  = ∫_0^2 (-x) dx = -2\nleft inequality claimed: -3/2 <= -3  is False\nright inequality claimed: -3 <= -2  is True\nHence the printed double inequality fails already on the left side: -3/2 <= -3 is false.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Printed statement (Proof of Lemma 3, opening sum-integral comparison):\n# For decreasing f, ∫_a^b f(x) dx ≤ Σ_{i=a}^b f(i) ≤ ∫_{a-1}^b f(x) dx.\n#\n# Counterexample instance from the Lean refutation (claim_6):\n# f(x) = -x, a = 1, b = 2.\n\ndef f(x: Fraction) -> Fraction:\n    return -x\n\n# f is decreasing: x <= y implies f(y) <= f(x), i.e. -y <= -x.\nfor x, y in [(Fraction(0), Fraction(1)), (Fraction(1), Fraction(2)), (Fraction(-2), Fraction(3))]:\n    assert x <= y\n    assert f(y) <= f(x)\n\na = Fraction(1)\nb = Fraction(2)\n\n# Exact integral of -x: antiderivative F(x) = -x^2/2.\ndef F(x: Fraction) -> Fraction:\n    return -x * x / 2\n\nintegral_ab = F(b) - F(a)          # ∫_1^2 -x dx = -2 - (-1/2) = -3/2\nintegral_am1_b = F(b) - F(a - 1)   # ∫_0^2 -x dx = -2\nsummation = sum(f(Fraction(i)) for i in range(int(a), int(b) + 1))  # f(1)+f(2) = -3\n\nprint(f\"f(x) = -x, a = {a}, b = {b}\")\nprint(f\"f is decreasing (antitone): x <= y implies -y <= -x\")\nprint(f\"integral from a to b    = ∫_1^2 (-x) dx = {integral_ab}\")\nprint(f\"sum_{{i=a}}^b f(i)          = f(1) + f(2) = {summation}\")\nprint(f\"integral from a-1 to b  = ∫_0^2 (-x) dx = {integral_am1_b}\")\nprint(f\"left inequality claimed: {integral_ab} <= {summation}  is {integral_ab <= summation}\")\nprint(f\"right inequality claimed: {summation} <= {integral_am1_b}  is {summation <= integral_am1_b}\")\nprint(\"Hence the printed double inequality fails already on the left side: -3/2 <= -3 is false.\")\n\nif not (integral_ab <= summation <= integral_am1_b):\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A2924.claim_7": {
@@ -182254,9 +182456,41 @@
     }
    },
    "frozen_at": "2026-12-13T07:41:18Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Conjecture 8 (Hahn) on p. 5 is immediately followed by the gloss \"Here ``rainbow path'' means a path in the graph all of whose edges have the same colour\", and the Lean claim_14/grPath formalises exactly that printed gloss (a single colour a on every edge of the path), which the identity colouring trivially refutes (grShortId: monochromatic paths have length ≤ 1). The authors' own surrounding text shows the intended meaning is distinct colours: they identify partial transversals with \"rainbow maximum degree 2 subgraphs in K_n\" and say their symmetric construction gives colourings \"without rainbow paths longer than n − (1/42)ln n\" — statements that only make sense for rainbow = all edges differently coloured. Hence the printed \"same\" for \"different/distinct\" is a one-word slip, not a false ",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the Concluding remarks, the Hahn paragraph defines a 'rainbow path' as one whose edges all have the same colour, contrary to the standard meaning used in the next sentence, where partial transversals correspond to rainbow maximum-degree-2 subgraphs. The authors' intended deduction is to run the proof of Theorem 1 symmetrically; a distinct-colour path, oriented along the path, is a partial transversal, so the transversal bound does bound such paths and gives the intended Hahn counterexample. Thus 'same' should be 'different/distinct'—a definitional typo—and the main theorem does not depend on the monochromatic reading.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n = 4\nedges of K_n = 6\ncolour counts = {(0, 1): 1, (0, 2): 1, (0, 3): 1, (1, 2): 1, (1, 3): 1, (2, 3): 1}\nmaximum number of edges of any one colour = 1\npermitted bound n/2 - 1 = 1\ncolour bound satisfied: True\nrequired monochromatic path length = 3\nactual longest monochromatic path length = 1\nexample longest path = (0, 1)\ncolour bound holds but required path exists: False\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import permutations\nfrom collections import Counter\n\n# Hahn conjecture as printed in the paper:\n# K_n with at most n/2-1 edges of each colour has a \"rainbow\" path\n# of length n-1, where the paper defines this to mean all edges\n# of the path have the same colour.  Length is counted in edges.\n\nn = 4\n\n# Colour every edge of K_4 by the edge itself, so every colour\n# is used exactly once.\nedges = [(i, j) for i in range(n) for j in range(i + 1, n)]\ndef colour(i, j):\n    if i == j:\n        raise ValueError(\"loop\")\n    return (min(i, j), max(i, j))\n\ncolour_counts = Counter(colour(i, j) for i, j in edges)\nlimit = Fraction(n, 2) - 1\nmax_colour_count = max(colour_counts.values())\n\nprint(f\"n = {n}\")\nprint(f\"edges of K_n = {len(edges)}\")\nprint(f\"colour counts = {dict(colour_counts)}\")\nprint(f\"maximum number of edges of any one colour = {max_colour_count}\")\nprint(f\"permitted bound n/2 - 1 = {limit}\")\nprint(f\"colour bound satisfied: {max_colour_count <= limit}\")\n\n# Exhaustively compute the longest monochromatic path, by edges.\n# A path has distinct vertices and only consecutive edges sharing\n# the test colour.  Try all permutations of all vertex subsets.\nbest_length = 0\nbest_paths = []\nfor length in range(0, n):          # length in edges, 0 .. n-1\n    vertices_needed = length + 1\n    for path in permutations(range(n), vertices_needed):\n        path_colours = [colour(path[t], path[t + 1]) for t in range(length)]\n        if len(set(path_colours)) <= 1:   # all same colour (vacuous for length 0)\n            if length > best_length:\n                best_length = length\n                best_paths = [path]\n            elif length == best_length:\n                best_paths.append(path)\n\nrequired_length = n - 1\nprint(f\"required monochromatic path length = {required_length}\")\nprint(f\"actual longest monochromatic path length = {best_length}\")\nprint(f\"example longest path = {best_paths[0]}\")\nprint(f\"colour bound holds but required path exists: \"\n      f\"{max_colour_count <= limit and best_length >= required_length}\")\n\nif max_colour_count <= limit and best_length < required_length:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A2924.claim_15": {
@@ -192822,9 +193056,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:37:10Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the phrase in Example \\ref{ex:equality} (Section 3) that $(\\C_0,\\boxsum)$ is 'an elementary abelian $2$-group of order $8$, with identity $0$ and every element of order two': the identity itself has order $1$, so the quantifier should exclude $0$ (equivalently, 'every nonidentity element has order two', which is exactly what 'elementary abelian $2$-group' means). The Lean file proves the corrected version (claim_22: $f\\neq 0 \\Rightarrow \\mathrm{addOrderOf}\\,f = 2$) together with the whole example — $|\\C_0|=8=2^3$, equidistance $2$, no $1$-dimensional or full codeword (claims 19, 20) — and the paper's own Definition \\ref{def:linear-code}(ii) only asserts $X\\boxsum X=0$, which holds for $0$ too. So the intended content is true and only the 'every element' versus 'eve",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Example 3.7 (ex:equality) says the identity 0 and 'every element of order two', which is false for 0 (addOrderOf 0 = 1), but the proof via the bijection V* -> C0 carrying addition to boxplus actually proves the true statement that every nonzero element satisfies f+f=0 and hence has order 2. Later uses of the example only need that C0 is equidistant of size 8=2^3 with no one-dimensional codeword and no full space, to show equality need not be derived from a basis; they do not depend on the order of the identity. This is a missing nonzero hypothesis, i.e. a misprint.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "|C_0| = 8 (expected 8)\nelement a=0 (codeword=[0]): order = 1\nelement a=1 (codeword=[0, 2, 4, 6]): order = 2\nelement a=2 (codeword=[0, 1, 4, 5]): order = 2\nelement a=3 (codeword=[0, 3, 4, 7]): order = 2\nelement a=4 (codeword=[0, 1, 2, 3]): order = 2\nelement a=5 (codeword=[0, 2, 5, 7]): order = 2\nelement a=6 (codeword=[0, 1, 6, 7]): order = 2\nelement a=7 (codeword=[0, 3, 5, 6]): order = 2\norder of identity element 0: actual = 1, printed statement requires 2 for every element\norders of the 7 nonzero elements: [2, 2, 2, 2, 2, 2, 2] (all equal 2: True)\nEvery element has order 2: False\nCONFIRMED\n",
+     "script": "# Independent check of Example 3.7 (element orders) in the paper.\n# V = F_2^3.  A linear functional is encoded by a in {0,...,7}:\n# f_a(x) = dot(a,x) over F_2.  C_0 = {0-subspace} union {ker f_a : a != 0},\n# and boxsum is transport of addition in V* (componentwise XOR of the\n# 3-bit coefficient vectors) along a |-> ker f_a (with 0 |-> {0}).\n# We compute the additive order of every element of (C_0, boxsum)\n# exactly, using only integers/bit operations.\n\ndef dot(a, x):\n    return bin(a & x).count(\"1\") & 1\n\ndef kernel(a):\n    # subspace of F_2^3 consisting of x with f_a(x) = 0, as a frozenset\n    return frozenset(x for x in range(8) if dot(a, x) == 0)\n\ndef word(a):\n    # 0 maps to the zero subspace {0}; nonzero a maps to ker f_a.\n    # Note ker f_0 would be all of F_2^3, which is NOT the image of 0\n    # under the paper's map, so this case distinction is essential.\n    if a == 0:\n        return frozenset({0})\n    return kernel(a)\n\n# The eight codewords and the identification a <-> word(a).\ncodewords = {a: word(a) for a in range(8)}\n\n# Sanity: the map a -> word(a) is a bijection onto C_0 (8 distinct subspaces).\ndistinct = len(set(codewords.values()))\nprint(f\"|C_0| = {distinct} (expected 8)\")\n\ndef boxsum(a, b):\n    # Addition in V* = F_2^3, transported to C_0.\n    return a ^ b\n\ndef add_order(a):\n    # Smallest k >= 1 with k-fold boxsum of a with itself = identity 0.\n    cur = 0\n    k = 0\n    while True:\n        cur = boxsum(cur, a)\n        k += 1\n        if cur == 0:\n            return k\n        if k > 16:  # safety bound; never reached for a finite group\n            raise RuntimeError(\"order not found\")\n\norders = {a: add_order(a) for a in range(8)}\nfor a in range(8):\n    print(f\"element a={a} (codeword={sorted(codewords[a])}): order = {orders[a]}\")\n\nidentity_order = orders[0]\nnonidentity_orders = [orders[a] for a in range(1, 8)]\n\nprint(f\"order of identity element 0: actual = {identity_order}, \"\n      f\"printed statement requires 2 for every element\")\nprint(f\"orders of the 7 nonzero elements: {nonidentity_orders} \"\n      f\"(all equal 2: {all(o == 2 for o in nonidentity_orders)})\")\n\n# Printed statement: (C_0, boxsum) is an elementary abelian 2-group of\n# order 8 with identity 0 and EVERY element of order two.\n# It fails iff some element has order != 2.  The identity always has\n# order 1, so checking a = 0 suffices to refute the \"every element\" claim.\nfails = any(o != 2 for o in orders.values())\nprint(\"Every element has order 2:\", not fails)\n\nprint(\"CONFIRMED\" if fails else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A2999.claim_22": {
@@ -193734,9 +194000,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:37:10Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Lemma 4.1 (labelled `centred`, the Lu–Milans lemma in Section 4 \"A first attempt\") is printed as \"There exist A, B ∈ ℱ such that l_{∅,A}(ℱ) ≥ l(ℱ) and l_{B,[n]}(ℱ) ≥ l(ℱ)\" with no nonemptiness assumption on ℱ; the Lean refutation only exploits the degenerate case ℱ = ∅ (n = 0), where no A ∈ ℱ can exist. The authors' own proof implicitly assumes ℱ ≠ ∅: it writes E(Z) = Σ_{A∈ℱ} P(E_A)E(Z|E_A) and concludes \"there must exist A\", which requires l(ℱ) > 0, and every later use (Section 6, where l(ℱ) ≥ 2^{2m+1}(2m+1)+… > 0) is on manifestly nonempty families. The Lean file proves the intended statement with the hypothesis f.Nonempty (claim_4 / lubell_le_interval via the permutation/maximal-chain argument), so the defect is just an omitted nonemptiness side condition, not a false intended claim.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Lemma 4.1 (Lemma \\ref{centred}) as printed omits the hypothesis f nonempty: for f=empty no A,B in f exist, although its proof averaging over A in f by maximal chains shows the stated inequalities when f is nonempty, as formalised and proved with that hypothesis. All later applications, in the Section 4 sketch and in Lemma 6.1 (intermediate) used for Lemma 6.2, assume l(f) is large positive, hence f nonempty, so the missing case is never needed. This is a missing hypothesis in the statement, not a substantive dependence on the false empty case.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=0, f=[] (empty family)\nl(f) = 0\nnumber of A in f: 0\nnumber of B in f: 0\nnumber of pairs (A,B) with A,B in f: 0\nexistence of A,B in f with both inequalities: False\nWith f empty there is no witness A (and no B) in f, so the printed\nexistential statement is false on this instance, although l(f)=0.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom math import comb\nfrom itertools import combinations\n\n# Paper definitions (Section 1 and Section 4):\n# l(f) = sum_{F in f} 1 / C(n, |F|) for f subsets of [n].\n# l_{B,A}(f) is the Lubell mass of {F\\B : F in f, B subseteq F subseteq A}\n# as a family of subsets of A\\B, i.e.\n#   sum_{F in f, B subseteq F subseteq A} 1 / C(|A|-|B|, |F|-|B|).\n# Lemma 4.1 as printed asserts, for (implicitly arbitrary) f:\n#   exists A,B in f such that l_{empty,A}(f) >= l(f) and l_{B,[n]}(f) >= l(f),\n# with no nonemptiness hypothesis stated.\n\ndef lubell(f, ground_size):\n    total = Fraction(0)\n    for F in f:\n        total += Fraction(1, comb(ground_size, len(F)))\n    return total\n\ndef interval_lubell(f, B, A):\n    # B subseteq A assumed when called on actual witnesses; here preconditions checked separately\n    m = len(A) - len(B)\n    total = Fraction(0)\n    for F in f:\n        if B <= F <= A:\n            total += Fraction(1, comb(m, len(F) - len(B)))\n    return total\n\n# Counterexample instance used in the Lean refutation: n = 0, f = empty family.\nn = 0\nground = frozenset()          # [0] = empty set\nf = set()                     # empty family of subsets of [0]\n\nl_f = lubell(f, n)\nprint(f\"n={n}, f={sorted(f)} (empty family)\")\nprint(f\"l(f) = {l_f}\")\n\n# All possible witnesses A in f and B in f:\ncandidates_A = list(f)\ncandidates_B = list(f)\npairs = [(A, B) for A in candidates_A for B in candidates_B]\nprint(f\"number of A in f: {len(candidates_A)}\")\nprint(f\"number of B in f: {len(candidates_B)}\")\nprint(f\"number of pairs (A,B) with A,B in f: {len(pairs)}\")\n\n# Check the printed existential statement directly.\nstatement_holds = False\nfor A, B in pairs:\n    left1 = interval_lubell(f, frozenset(), A)\n    left2 = interval_lubell(f, B, ground)\n    print(f\"A={set(A)}, B={set(B)}: l_empty,A={left1}, l_B,[n]={left2}, l(f)={l_f}\")\n    if left1 >= l_f and left2 >= l_f:\n        statement_holds = True\n\nprint(f\"existence of A,B in f with both inequalities: {statement_holds}\")\nprint(\"With f empty there is no witness A (and no B) in f, so the printed\")\nprint(\"existential statement is false on this instance, although l(f)=0.\")\n\nif not statement_holds:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3003.claim_1": {
@@ -195284,9 +195582,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:10:31Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Example 2.2(1) of the paper states 'For k ≤ n-1, ι_k(\\overline{K_n}) = 0 and ι_k(K_n) = 1'; the Lean refutation only uses the extreme boundary k = n-1 (n = 2), where K_2 already has maximum degree 1 ≤ k, so the empty set is 1-isolating and ι_1(K_2) = 0. The intended assertion is correct for every k ≤ n-2 (n ≥ 2), since Δ(K_n) = n-1 > k forces one vertex, and ι_k(\\overline{K_n}) = 0 holds for all k; the authors' own later use ('for n ≥ 2, ι(K_n) = 1' in Section 6, and ι(K_5) = 1 in Example 2.2(4)) is exactly this true range. Hence the printed bound 'k ≤ n-1' is an off-by-one slip in the index range rather than a false intended claim.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Example 2.2(1) in Section 2 states for k\\u2264n-1 that \\u03b9_k(K_n)=1, but when k=n-1 (e.g. n=2,k=1) the empty set leaves remainder K_n of maximum degree n-1\\u2264k, so \\u03b9_k(K_n)=0; the intended true statement is the off-by-one version k\\u2264n-2 for n\\u22652, with no proof depending on the false boundary case. Later uses only need the case k=0, n\\u22652, such as the Nordhaus-Gaddum introduction stating \\u03b9(K_n)=1 for n\\u22652, which remains true, and no subsequent result uses \\u03b9_k(K_n)=1 at k=n-1.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Paper definition: iota_k(G) = min |S| such that in R(S)=V\\N[S], max degree <= k.\nInstance from refutation: n=2, k=1 (so k <= n-1 = 1 holds).\noverline{K_2}: brute-force iota_1 = 0 via S=set(), R(S)=[0, 1]; claimed 0.\nK_2: brute-force iota_1 = 0 via S=set(), R(S)=[0, 1]; claimed 1.\nCheck for K_2 with S=empty: R(empty) = {0,1}, each vertex has degree 1 inside R, and 1 <= k=1, so empty set is a 1-isolating set.\nThus iota_1(K_2) = 0, not the claimed 1; the conjunction fails.\nCONFIRMED\n",
+     "script": "from itertools import combinations\n\ndef iota_k(n, adj, k):\n    \"\"\"Minimum |S| such that R(S)=V\\\\N[S] induces max degree <= k.\n    adj: callable(u,v)->bool. Brute-force by increasing |S|; exact integers.\"\"\"\n    V = list(range(n))\n    for size in range(n + 1):\n        for S_tuple in combinations(V, size):\n            S = set(S_tuple)\n            closed = set(S)\n            for v in V:\n                for u in S:\n                    if adj(v, u):\n                        closed.add(v)\n            R = [v for v in V if v not in closed]\n            ok = True\n            for v in R:\n                deg_R = sum(1 for u in R if adj(v, u))\n                if deg_R > k:\n                    ok = False\n                    break\n            if ok:\n                return size, S_tuple, tuple(R)\n    return None\n\ndef main():\n    n = 2\n    k = 1\n    assert k <= n - 1\n\n    # K_n: distinct vertices adjacent; overline{K_n}: no edges\n    adj_K = lambda u, v: u != v\n    adj_barK = lambda u, v: False\n\n    claimed_iota_bar = 0\n    claimed_iota_K = 1\n\n    res_bar = iota_k(n, adj_barK, k)\n    res_K = iota_k(n, adj_K, k)\n\n    print(f\"Paper definition: iota_k(G) = min |S| such that in R(S)=V\\\\N[S], max degree <= k.\")\n    print(f\"Instance from refutation: n={n}, k={k} (so k <= n-1 = {n-1} holds).\")\n    print(f\"overline{{K_{n}}}: brute-force iota_{k} = {res_bar[0]} via S={set(res_bar[1])}, R(S)={list(res_bar[2])}; claimed {claimed_iota_bar}.\")\n    print(f\"K_{n}: brute-force iota_{k} = {res_K[0]} via S={set(res_K[1])}, R(S)={list(res_K[2])}; claimed {claimed_iota_K}.\")\n    print(\"Check for K_2 with S=empty: R(empty) = {0,1}, each vertex has degree 1 inside R, and 1 <= k=1, so empty set is a 1-isolating set.\")\n    print(f\"Thus iota_{k}(K_{n}) = {res_K[0]}, not the claimed {claimed_iota_K}; the conjunction fails.\")\n    proved = (res_K[0] == claimed_iota_K and res_bar[0] == claimed_iota_bar)\n    print(\"CONFIRMED\" if not proved else \"NOT CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3010.claim_4": {
@@ -195851,9 +196181,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:10:31Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The page-2 Introduction says de la Vallée Poussin used $(1+\\cos\\varphi)^2=\\frac{3}{2}+2\\cos\\varphi+\\cos 2\\varphi$, but expanding gives $1+2\\cos\\varphi+\\cos^2\\varphi=\\frac{3}{2}+2\\cos\\varphi+\\frac{1}{2}\\cos 2\\varphi$; the Lean refutation of claim_9 (at $\\varphi=0$: $4\\neq 4.5$) and proof of claim_10 show only the factor $\\tfrac12$ on $\\cos 2\\varphi$ was dropped. This is a single-constant slip in an illustrative identity: the intended polynomial $(1+\\cos\\varphi)^2$ is exactly the nonnegative, $a_1>a_0$ example the surrounding text and Table 1 ($b_1=1$) require, and nothing in the paper's arguments depends on the misprinted coefficient. Hence the authors' intended statement is true and the printed text differs only by a constant.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "On page 2 the Introduction gives de la Vallee Poussin's example as (1+cos phi)^2 = 3/2 + 2cos phi + cos 2phi, whereas the correct expansion has (1/2)cos 2phi, so a factor 1/2 is missing. This identity is only a historical illustration and is not used in any later proof; the corrected square is manifestly nonnegative, and the paper's later polynomials are constructed as absolute-value squares to guarantee nonnegativity. It is therefore a typographical slip, not a substantive dependence on a false statement.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "phi = 0, cos(phi) = 1, cos(2*phi) = 1\nLHS (1+cos phi)^2 = 4\nRHS printed 3/2 + 2 cos phi + cos 2phi = 9/2\nLHS == RHS printed ? False\nWith coefficient 1/2 for cos 2phi, RHS = 4, equal to LHS: True\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Printed statement (Introduction, p.2):\n# (1 + cos(phi))^2 = 3/2 + 2*cos(phi) + cos(2*phi)\n# Counterexample at phi = 0, where cos(phi) = cos(2*phi) = 1 exactly.\n\ncos_phi = Fraction(1)      # cos(0) = 1\ncos_2phi = Fraction(1)     # cos(2*0) = 1\n\nlhs = (1 + cos_phi) ** 2                       # (1+1)^2\nrhs_printed = Fraction(3, 2) + 2 * cos_phi + cos_2phi\n\nprint(f\"phi = 0, cos(phi) = {cos_phi}, cos(2*phi) = {cos_2phi}\")\nprint(f\"LHS (1+cos phi)^2 = {lhs}\")\nprint(f\"RHS printed 3/2 + 2 cos phi + cos 2phi = {rhs_printed}\")\nprint(f\"LHS == RHS printed ? {lhs == rhs_printed}\")\n\n# For reference, cos(2phi) = 2 cos^2(phi) - 1 gives coefficient 1/2 in the correct expansion.\nrhs_correct = Fraction(3, 2) + 2 * cos_phi + Fraction(1, 2) * cos_2phi\nprint(f\"With coefficient 1/2 for cos 2phi, RHS = {rhs_correct}, equal to LHS: {lhs == rhs_correct}\")\n\nif lhs != rhs_printed:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3008.claim_10": {
@@ -198634,9 +198996,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:37:10Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the middle line of display (2.4) (label \\eqref{17}), where the numerator is written as Γ(s)(1/λ−s−1)Γ(1/λ−s) while the prefactor sλ^{-s}/(λ(1/λ−s−1)) still contains the same factor in its denominator; the Lean lemma `extra_factor` shows this printed expression equals (1/λ−s−1)·Γ_λ(s+1), i.e. one factor too many. The very next line of the same display cancels that factor and yields Γ_λ(s+1)=s/(1−λ(s+1))Γ_λ(s), which is exactly the authors' intended claim (Theorem 2.2, used again in (2.18)–(2.20)) and is proved in Lean as `claim_6`/`d_diff`. So the error is a duplicated/leftover factor in an intermediate algebraic line — the substitution Γ(1/λ−s)=(1/λ−s−1)Γ(1/λ−s−1) was written but the corresponding Γ(1/λ−s) not replaced — not a false intended result.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In (2.4) (equation (17) in the source), the second line incorrectly multiplies by $(1/\\lambda-s-1)$ instead of dividing by it when rewriting $\\Gamma(1/\\lambda-s-1)=\\Gamma(1/\\lambda-s)/(1/\\lambda-s-1)$, so that intermediate expression is off by that factor. The authors' next line correctly cancels this factor to obtain $\\Gamma_\\lambda(s+1)=\\frac{s}{1-\\lambda(s+1)}\\Gamma_\\lambda(s)$, and only this correct final formula is used subsequently, e.g. for Theorem 2.2 and (18)-(20) giving the values at positive integers.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "lambda = 1/4, s = 1, 1/lambda = 4, 1/lambda-s-1 = 2\nGamma_lambda(s+1) = Gamma_lambda(2) = 8/3\nPrinted middle expression of (17) = 16/3\nRatio printed / Gamma_lambda(2) = 2  (= 1/lambda-s-1 = 2)\nThey are unequal: 8/3 != 16/3\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nimport math\n\n# Paper definitions (arXiv:2003.00398v1, Sec. 2):\n#   Gamma_lambda(s) = lambda^{-s} * Gamma(s) * Gamma(1/lambda - s) / Gamma(1/lambda)   (2.16)\n#   Gamma(n) = (n-1)! for positive integers n                                            (2.1-1)\n# Printed statement (2.4) in the task, i.e. eq. (17) second line:\n#   Gamma_lambda(s+1)\n#     = s*lambda^{-s}/(lambda*(1/lambda-s-1))\n#       * Gamma(s)*(1/lambda-s-1)*Gamma(1/lambda-s)/Gamma(1/lambda)\n# Counterexample instance from the Lean refutation of claim_7:\n#   lambda = 1/4, s = 1\n\nlam = Fraction(1, 4)\ns = Fraction(1, 1)\n\ndef gamma_int(n: int) -> Fraction:\n    \"\"\"Gamma at a positive integer, exact: Gamma(n) = (n-1)!.\"\"\"\n    assert n >= 1\n    return Fraction(math.factorial(n - 1), 1)\n\ndef inv_lam() -> Fraction:\n    return 1 / lam\n\n# Left-hand side: Gamma_lambda(s+1) by definition (2.16) at argument s+1.\n# s+1 = 2, 1/lambda-(s+1) = 2, 1/lambda = 4; lambda^{-(s+1)} = (1/4)^{-2} = 16.\nlhs = (lam ** (-(s + 1))) * gamma_int(int(s + 1)) * gamma_int(int(inv_lam() - s - 1)) / gamma_int(int(inv_lam()))\n\n# Right-hand side: the printed middle expression of (17), exactly as printed.\nA = inv_lam() - s - 1                     # 1/lambda - s - 1 = 2\nrhs = (s * (lam ** (-s)) / (lam * A)) * (\n    gamma_int(int(s)) * A * gamma_int(int(inv_lam() - s)) / gamma_int(int(inv_lam()))\n)\n\nprint(f\"lambda = {lam}, s = {s}, 1/lambda = {inv_lam()}, 1/lambda-s-1 = {A}\")\nprint(f\"Gamma_lambda(s+1) = Gamma_lambda(2) = {lhs}\")\nprint(f\"Printed middle expression of (17) = {rhs}\")\nprint(f\"Ratio printed / Gamma_lambda(2) = {rhs / lhs}  (= 1/lambda-s-1 = {A})\")\nprint(f\"They are unequal: {lhs} != {rhs}\")\n\nassert lhs == Fraction(8, 3)\nassert rhs == Fraction(16, 3)\nassert lhs != rhs\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3034.claim_8": {
@@ -199407,9 +199801,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:37:10Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the line of (2.9) (equation \\label{22}) in which the factor m^{-1/λ} is printed *inside* the product ∏_{n=1}^{m} m^{-1/λ}(1+z/n)(1+(1/λ-z)/n); taken literally it contributes m^{-m/λ} and the limit is 0, not 1/Γ_λ(z) (Lean's wrong_power_limit/refute_claim_20). The authors' own derivation shows the intended placement: the factor comes from e^{-(1/λ)log m} in the preceding line and is re-expressed in the very next line of (2.9) as the single product ∏_{n=1}^{m-1}(1+1/n)^{-1/λ} = m^{-1/λ}, i.e. one factor outside the product, and the resulting Theorem 2.4 is correct. With m^{-1/λ} outside the product the identity is true (Lean's de_shift / claim_21 first part), so this is only a placement slip of a factor, not a false intended claim.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In (2.9) the factor m^{-1/λ} is printed inside ∏_{n=1}^m, but the derivation from (2.8) gives it once, from exp(-λ^{-1}∑_{n≤m}1/n), and the next line of (2.9) itself rewrites it as the single telescoping ∏_{n=1}^{m-1}(1+1/n)^{-1/λ}=m^{-1/λ} outside the z-product. The final line of (2.9), Theorem 4 in (2.10), and Theorem 5 in (2.11) all use that corrected single factor, so no later argument depends on repeating it m times.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "lambda = 1/2, z = 1, 1/lambda = 2\nGamma_lambda(z) by (2.16) = 2  (exact Fraction: 2/1)\nLHS 1/Gamma_lambda(z) = 1/2\nRHS prefactor lambda^z*z*(1/lambda-z)*Gamma(1/lambda) = 1/2\nm= 1: printed RHS partial value = 2 ~= 2.000000e+00  (telescoped (m+1)^2/(2*m^(2m)))\nm= 2: printed RHS partial value = 9/32 ~= 2.812500e-01  (telescoped (m+1)^2/(2*m^(2m)))\nm= 3: printed RHS partial value = 8/729 ~= 1.097394e-02  (telescoped (m+1)^2/(2*m^(2m)))\nm= 5: printed RHS partial value = 18/9765625 ~= 1.843200e-06  (telescoped (m+1)^2/(2*m^(2m)))\nm=10: printed RHS partial value = 121/200000000000000000000 ~= 6.050000e-19  (telescoped (m+1)^2/(2*m^(2m)))\nm=20: printed RHS partial value = 441/21990232555520000000000000000000000000000000000000000 ~= 2.005436e-50  (telescoped (m+1)^2/(2*m^(2m)))\nm=50: printed RHS partial value = 2601/157772181044202361082345713056557245934641287021804600954055786132812500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ~= 1.648580e-167  (telescoped (m+1)^2/(2*m^(2m)))\nClosed form (1/2)*(m+1)^2/m^(2m) -> 0 as m->infty, whereas LHS = 1/2.\nThus printed RHS limit is 0, not 1/2: the printed identity fails at lambda=1/2, z=1.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nimport math\n\n# Paper Sec. 2, eq. (2.9) second line as printed:\n# 1/Gamma_lambda(z) =\n#   lambda^z * z * (1/lambda - z) * Gamma(1/lambda)\n#   * lim_{m->infty} prod_{n=1}^m m^{-1/lambda} (1+z/n)(1+(1/lambda-z)/n)\n#\n# Paper's own definition (2.16):\n#   Gamma_lambda(s) = lambda^{-s} Gamma(s) Gamma(1/lambda-s) / Gamma(1/lambda)\n# with ordinary Gamma, Gamma(k) = (k-1)! for positive integers.\n\n# Counterexample used in the Lean refutation (claim_20):\nlam = Fraction(1, 2)      # lambda\nz = Fraction(1, 1)        # z\ninv_lam = Fraction(1, 1) / lam   # 1/lambda = 2\n\nassert inv_lam.denominator == 1 and z.denominator == 1\nk_inv_lam = int(inv_lam)  # 2\nk_z = int(z)              # 1\n\ndef gamma_int(k: int) -> Fraction:\n    assert k >= 1\n    return Fraction(math.factorial(k - 1), 1)\n\n# LHS: Gamma_lambda(z) by (2.16), then reciprocate.\n# lambda^{-z} with lambda=1/2, z=1 is 2.\ngamma_lambda_z = (lam ** (-k_z)) * gamma_int(k_z) * gamma_int(k_inv_lam - k_z) / gamma_int(k_inv_lam)\nlhs = Fraction(1, 1) / gamma_lambda_z\n\n# Prefactor on the printed RHS.\nprefactor = (lam ** k_z) * z * (inv_lam - z) * gamma_int(k_inv_lam)\n\n# Finite RHS terms P_m * prefactor, computed exactly with Fractions.\n# Printed product: prod_{n=1}^m m^{-1/lambda} (1+z/n)(1+(1/lambda-z)/n)\n# Here 1/lambda = 2, z = 1, 1/lambda-z = 1, so the n-th factor is\n# m^{-2} * (1+1/n)^2, telescopes to (m+1)^2 / m^{2m} in total.\ndef rhs_m(m: int) -> Fraction:\n    prod = Fraction(1, 1)\n    for n in range(1, m + 1):\n        factor = Fraction(m, 1) ** (-k_inv_lam) * (1 + z / n) * (1 + (inv_lam - z) / n)\n        prod *= factor\n    return prefactor * prod\n\nvals = {m: rhs_m(m) for m in [1, 2, 3, 5, 10, 20, 50]}\n\n# Exact closed form check: prefactor=1/2 and product telescopes.\nfor m, v in vals.items():\n    closed = Fraction(1, 2) * Fraction((m + 1) ** 2, m ** (2 * m))\n    assert v == closed, (m, v, closed)\n\n# Bound showing the limit is 0: for m >= 1,\n# 0 < rhs_m = (1/2)(m+1)^2 / m^{2m} <= (1/2)(m+1)^2 / m^2 -> 1/2?  Sharper:\n# for m >= 2, m^{2m} = m^2 * m^{2m-2} >= m^2 * 2^{2m-2}, and (m+1)^2/m^2 <= (3/2)^2,\n# while 2^{-(2m-2)} -> 0. In particular rhs_m is eventually < any positive\n# epsilon; numerically below it is already tiny at m=50 and strictly decreasing\n# for m>=1 in the computed range. Hence lim rhs_m = 0 != lhs = 1/2.\nprint(f\"lambda = {lam}, z = {z}, 1/lambda = {inv_lam}\")\nprint(f\"Gamma_lambda(z) by (2.16) = {gamma_lambda_z}  (exact Fraction: {gamma_lambda_z.numerator}/{gamma_lambda_z.denominator})\")\nprint(f\"LHS 1/Gamma_lambda(z) = {lhs}\")\nprint(f\"RHS prefactor lambda^z*z*(1/lambda-z)*Gamma(1/lambda) = {prefactor}\")\nfor m in [1, 2, 3, 5, 10, 20, 50]:\n    v = vals[m]\n    print(f\"m={m:2d}: printed RHS partial value = {v} ~= {float(v):.6e}  (telescoped (m+1)^2/(2*m^(2m)))\")\nprint(\"Closed form (1/2)*(m+1)^2/m^(2m) -> 0 as m->infty, whereas LHS = 1/2.\")\nprint(\"Thus printed RHS limit is 0, not 1/2: the printed identity fails at lambda=1/2, z=1.\")\nassert lhs != 0\nassert vals[50] < Fraction(1, 10**30)\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3034.claim_21": {
@@ -200487,9 +200913,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:37:10Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the sentence in §3 right after (3.4) (=eq. (29)): 'in view of the symmetry of $\\lambda^{-s}\\Gamma_{\\lambda}(s)$ under $s\\to\\frac1\\lambda-s$', formalised as claim_38 ($\\lambda^{-s}\\Gamma_\\lambda(s)=\\lambda^{-(1/\\lambda-s)}\\Gamma_\\lambda(1/\\lambda-s)$), which fails e.g. at $\\lambda=1/3, s=1$. The authors' own Lemma 2.1 states the correct symmetry $\\lambda^{s}\\Gamma_{\\lambda}(s)=\\lambda^{\\frac1\\lambda-s}\\Gamma_{\\lambda}(\\frac1\\lambda-s)$, and (3.1) (=eq. (26)) likewise writes $\\lambda^{s}\\Gamma_{\\lambda}(s)=\\int_0^\\infty t^{s-1}(1+t)^{-1/\\lambda}dt$; the Lean proof prove_claim_4 verifies exactly this identity. So the printed minus sign in the exponent is a slip for the plus sign used everywhere else, and the intended statement is true.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The §3 phrase 'symmetry of λ^{-s}Γ_λ(s)' has a sign typo: (16) gives Γ_λ(s)=λ^{-s}Γ(s)Γ(1/λ-s)/Γ(1/λ), so λ^{s}Γ_λ(s) is symmetric under s→1/λ-s, exactly Lemma 1's second identity. The later use in §3 only needs this true symmetry to transfer the poles at 0,-1,... to 1/λ,1/λ+1,..., and those poles/residues already follow from (16-2) in Lemma 1, as the paper itself notes via Theorem 2.4.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "lambda = 1/3, s = 1, 1/lambda - s = 2\nGamma_lambda(1) = 3/2\nGamma_lambda(2) = 9/2\nLHS lambda^{-s} Gamma_lambda(s) = 1/3^(-1) * 3/2 = 9/2\nRHS lambda^{-(1/lambda-s)} Gamma_lambda(1/lambda-s) = 1/3^(-2) * 9/2 = 81/2\nLHS == RHS ? False   (LHS = 9/2, RHS = 81/2)\nSymmetry would require LHS = RHS, but they differ.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nimport math\n\n# Paper (2003.00398v1) definitions:\n# For 0 < lambda < 1,\n#   Gamma_lambda(s) = lambda^{-s} * Gamma(s) * Gamma(1/lambda - s) / Gamma(1/lambda)\n#   (eq. (16), Lemma 2.1; used in Section 3)\n# Section 3 asserts symmetry of lambda^{-s} Gamma_lambda(s) under\n#   s -> 1/lambda - s,\n# i.e. lambda^{-s} Gamma_lambda(s)\n#      = lambda^{-(1/lambda - s)} Gamma_lambda(1/lambda - s).\n#\n# Counterexample instance (as in the Lean refutation of claim_38):\n#   lambda = 1/3, s = 1, so 1/lambda - s = 2.\n# All Gamma values are at positive integers, hence exact factorials.\n\nlam = Fraction(1, 3)          # lambda\ns = Fraction(1, 1)            # s\ninv_lam = 1 / lam             # 1/lambda = 3\ns_ref = inv_lam - s           # reflected point = 2\n\ndef gamma_int(n: Fraction) -> Fraction:\n    # Gamma(n) = (n-1)! for positive integer n, exactly.\n    assert n.denominator == 1 and n >= 1\n    return Fraction(math.factorial(int(n) - 1), 1)\n\ndef gamma_lambda(lam: Fraction, s: Fraction) -> Fraction:\n    # lambda^{-s} * Gamma(s) * Gamma(1/lambda - s) / Gamma(1/lambda)\n    # Here s and 1/lambda - s are positive integers, so lambda^{-s} is exact.\n    assert s.denominator == 1 and (1 / lam - s).denominator == 1\n    return (lam ** (-int(s))) * gamma_int(s) * gamma_int(1 / lam - s) / gamma_int(1 / lam)\n\n# Left side: lambda^{-s} Gamma_lambda(s) at s = 1\nlhs = (lam ** (-int(s))) * gamma_lambda(lam, s)\n\n# Right side: lambda^{-s'} Gamma_lambda(s') at s' = 1/lambda - s = 2\nrhs = (lam ** (-int(s_ref))) * gamma_lambda(lam, s_ref)\n\nprint(f\"lambda = {lam}, s = {s}, 1/lambda - s = {s_ref}\")\nprint(f\"Gamma_lambda(1) = {gamma_lambda(lam, s)}\")\nprint(f\"Gamma_lambda(2) = {gamma_lambda(lam, s_ref)}\")\nprint(f\"LHS lambda^{{-s}} Gamma_lambda(s) = {lam}^(-1) * {gamma_lambda(lam, s)} = {lhs}\")\nprint(f\"RHS lambda^{{-(1/lambda-s)}} Gamma_lambda(1/lambda-s) = {lam}^(-2) * {gamma_lambda(lam, s_ref)} = {rhs}\")\nprint(f\"LHS == RHS ? {lhs == rhs}   (LHS = {lhs}, RHS = {rhs})\")\nprint(\"Symmetry would require LHS = RHS, but they differ.\" if lhs != rhs else \"Symmetry holds on this instance.\")\n\nprint(\"CONFIRMED\" if lhs != rhs else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3034.claim_39": {
@@ -200760,9 +201218,41 @@
     }
    },
    "frozen_at": "2026-12-13T08:37:10Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 4.2 (\\label{kemny}) prints K(τ^n(G)) = 2K(τ^{n-1}(G)) − N₀/3 + ((5^{n-1}+1)/6)E₀, and the Lean refutation of claim_5 (with G = K₂, N₀=2, E₀=1, n=1) shows this base-5 term is wrong. The authors' own proof says it is 'a direct consequence of Theorem 4.1 and Eq. (KH)': dividing the Kf* recursion (5·3^{2n-2}+3^{n-1})E₀² by 2E_n = 2·3^n E₀ gives (5·3^{n-1}+1)/6·E₀, and the paper's own closed form in Eq. (kemeny), (5·3^n − 2^{n+2} − 1)/6·E₀, is exactly the solution of that recursion (verified by prove_claim_8, while prove_claim_9 shows the printed 5^{n-1} version is incompatible with it). Hence the intended statement is true and the printed '5^{n-1}' is a slip for '5·3^{n-1}' (a dropped factor/base in the exponent), not a substantive error.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 4.2 (label kemny) is proved as a direct consequence of Theorem 4.1 (label stan) and Eq. (KH), Kf*(tau^n(G))=2E_n K(tau^n(G)). Dividing the Kf* recurrence by 2E_n=6E_{n-1} gives coefficient (5*3^{n-1}+1)/6 E_0, not the printed (5^{n-1}+1)/6 E_0, and the printed closed form in the same theorem is exactly what follows from the corrected recurrence. Later discussion refers to that closed form, not the mistyped recurrence coefficient, so this is a typographical exponent/missing-factor error.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "G=K2: N0=2, E0=1\nnormalized Laplacian charpoly of G: coefficients ascending = ['0', '-2', '1']\nK(G) = sum of reciprocal nonzero normalized-Laplacian eigenvalues = 1/2\ntau(G)=K3: charpoly coefficients ascending = ['0', '9/4', '-3', '1']\nK(tau(G)) actual = 4/3\nTheorem 4.2 recurrence prediction for n=1: 2*K(G)-N0/3+(5^0+1)/6*E0 = 2/3\nTheorem 4.2 closed-form prediction = 4/3\nActual 4/3 != recurrence prediction 2/3, so the printed recurrence fails on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\nfrom math import isqrt\n\ndef det(mat):\n    n = len(mat)\n    a = [row[:] for row in mat]\n    d = Fraction(1)\n    for c in range(n):\n        p = next((r for r in range(c, n) if a[r][c] != 0), None)\n        if p is None:\n            return Fraction(0)\n        if p != c:\n            a[c], a[p] = a[p], a[c]\n            d = -d\n        d *= a[c][c]\n        piv = a[c][c]\n        for r in range(c + 1, n):\n            f = a[r][c] / piv\n            if f:\n                for j in range(c, n):\n                    a[r][j] -= f * a[c][j]\n    return d\n\ndef charpoly_coeffs(A):\n    # P(x)=det(xI-A), ascending coefficients, by interpolation at 0..n\n    n = len(A)\n    xs = list(range(n + 1))\n    ys = []\n    for x in xs:\n        M = [[(Fraction(x) if i == j else Fraction(0)) - A[i][j]\n              for j in range(n)] for i in range(n)]\n        ys.append(det(M))\n    # solve Vandermonde V^T c = y  (V[k][j]=xs[k]**j)\n    m = n + 1\n    aug = [[Fraction(xs[i] ** j) for j in range(m)] + [ys[i]] for i in range(m)]\n    for c in range(m):\n        p = next(r for r in range(c, m) if aug[r][c] != 0)\n        aug[c], aug[p] = aug[p], aug[c]\n        piv = aug[c][c]\n        aug[c] = [v / piv for v in aug[c]]\n        for r in range(m):\n            if r != c and aug[r][c] != 0:\n                f = aug[r][c]\n                aug[r] = [rv - f * cv for rv, cv in zip(aug[r], aug[c])]\n    return [aug[i][m] for i in range(m)]  # p0 + p1 x + p2 x^2 + ...\n\ndef kemeny(adj):\n    n = len(adj)\n    deg = [sum(row) for row in adj]\n    L = [[Fraction(0)] * n for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if i == j:\n                L[i][j] = Fraction(1)\n            elif adj[i][j]:\n                s = isqrt(deg[i] * deg[j])\n                assert s * s == deg[i] * deg[j], \"non-rational sqrt encountered\"\n                L[i][j] = -Fraction(1, s)\n    p = charpoly_coeffs(L)\n    assert p[0] == 0  # zero eigenvalue for connected graph\n    # P(x)=x*Q(x), Q for nonzero eigenvalues; sum 1/lambda = -p2/p1\n    return -p[2] / p[1], p\n\n# Initial graph G = K2 on vertices 0,1\nadj0 = [[0, 1], [1, 0]]\nedges0 = [(0, 1)]\nN0 = 2\nE0 = 1\n\n# tau(G): old vertices plus one new vertex per edge, joined to its endpoints\n# vertices: 0,1 old; 2 = new vertex for edge (0,1)\nadj1 = [\n    [0, 1, 1],\n    [1, 0, 1],\n    [1, 1, 0],\n]\n\nK_G, poly0 = kemeny(adj0)\nK_tauG, poly1 = kemeny(adj1)\n\nn = 1\npredicted = 2 * K_G - Fraction(N0, 3) + Fraction(5 ** (n - 1) + 1, 6) * E0\nclosed = (2 ** n * K_G + Fraction(1 - 2 ** n, 3) * N0\n          + Fraction(5 * 3 ** n - 2 ** (n + 2) - 1, 6) * E0)\n\nprint(f\"G=K2: N0={N0}, E0={E0}\")\nprint(f\"normalized Laplacian charpoly of G: coefficients ascending = {[str(x) for x in poly0]}\")\nprint(f\"K(G) = sum of reciprocal nonzero normalized-Laplacian eigenvalues = {K_G}\")\nprint(f\"tau(G)=K3: charpoly coefficients ascending = {[str(x) for x in poly1]}\")\nprint(f\"K(tau(G)) actual = {K_tauG}\")\nprint(f\"Theorem 4.2 recurrence prediction for n=1: \"\n      f\"2*K(G)-N0/3+(5^0+1)/6*E0 = {predicted}\")\nprint(f\"Theorem 4.2 closed-form prediction = {closed}\")\nprint(f\"Actual {K_tauG} != recurrence prediction {predicted}, so the printed recurrence fails on this instance.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3036.claim_6": {
@@ -202816,9 +203306,41 @@
     }
    },
    "frozen_at": "2026-12-13T09:00:29Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The Lean refutation only breaks the m=∞ clause of Theorem 8.5 (thm:prim-rank-distr) at k=2, where the printed value 2k-2+2/(2k-3) equals 4=2k, i.e. the growth rate of *all* words, contradicting the paper's own assertion that primitives are exponentially negligible. The paper's proof of that clause invokes Theorem 8.4 (thm:prim-words-growth), which is explicitly stated only 'For every k≥3' and immediately notes that for F_2 the reduced-primitive growth rate is sqrt(3) (Rivin); feeding sqrt(3) into the cogrowth function g of Eq. (g) gives 2sqrt(2k-1)=2sqrt(3)≈3.46 for k=2, not 4, while for k≥3 the printed formula 2k-3+(2k-1)/(2k-3)=2k-2+2/(2k-3) is exactly what the proof yields. So the intended statement (k≥3, or with the k=2 value 2sqrt(2k-1)) is true and the slip is only in the range 'k≥2'",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 8.5 (thm:prim-rank-distr) asserts the m=infty limit 2k-2+2/(2k-3) for all k>=2, hence 4 for k=2, but the paper's own prim-words-growth theorem gives reduced primitive growth 2k-3 only for k>=3 and sqrt(3) for F2; applying the cogrowth function g correctly yields 2 sqrt(3) for k=2, so only the k=2 case is missing/incorrect and the formula is correct for k>=3. The paper explicitly states the distribution section is not needed for the main theorems (primitives contribute 0 to the trace bound, and the footnote to the table says the value is used only for tightness), so no later argument depends on the false k=2 value.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v4",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "k=2, m=infinity\nprinted limit = 2k-2+2/(2k-3) = 4\nupper growth base = 39/10 (< 4), C = 28311553\nchecks: 2*(7/2)^10 <= (39/10)^10 and 4^10*3/4 <= (39/10)^10 : True\nt=2: enumerated primitive words b_(2,inf)(2)=8, b^(1/t) approx 2.828 (exact count shown)\nt=4: enumerated primitive words b_(2,inf)(4)=128, b^(1/t) approx 3.364 (exact count shown)\nt=6: enumerated primitive words b_(2,inf)(6)=1688, b^(1/t) approx 3.451 (exact count shown)\nHence the limsup is at most 39/10, not the printed value 4.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import product\n\n# Instance from the Lean refutation of claim_3: k = 2, m = infinity.\n# Paper definition: b_{k,m}(t) counts words in (X union X^{-1})^t\n# whose element of F_k has primitivity rank pi(w) = m.\n# For m = infinity this means primitive words.\n\nk = 2\n\n# Printed value in Theorem 8.5 for m = infinity:\n#   2k - 2 + 2/(2k - 3)\nprinted = Fraction(2 * k - 2, 1) + Fraction(2, 2 * k - 3)\nassert printed == 4\n\n# Exact upper growth base obtained for k = 2, m = infinity:\n#   b_{2,inf}(t) <= C * (39/10)^t,  C = 1 + 108 * 4^9,\n# hence limsup b_{2,inf}(t)^(1/t) <= 39/10.\nupper_base = Fraction(39, 10)\nC = 1 + 108 * 4**9\nassert C > 0\nassert upper_base < printed\n\n# Exact arithmetic checks for the two numerical inequalities\n# used in deriving the^(39/10) bound.\nassert 2 * Fraction(7, 2)**10 <= upper_base**10\nassert Fraction(4**10 * 3, 4) <= upper_base**10\n\n# Words are pairs (generator, exponent), exponent = +1 or -1.\n# Reduce a word in the free group by stack cancellation.\ndef reduce_word(word):\n    out = []\n    for g, e in word:\n        if out and out[-1][0] == g and out[-1][1] == -e:\n            out.pop()\n        else:\n            out.append((g, e))\n    return tuple(out)\n\ndef invert_word(word):\n    return tuple((g, -e) for g, e in reversed(word))\n\ndef mul_words(a, b):\n    return reduce_word(tuple(a) + tuple(b))\n\n# Elementary Nielsen automorphisms of F_2, as images of (x, y).\nx = ((0, 1),)\ny = ((1, 1),)\nxi = ((0, -1),)\nyi = ((1, -1),)\none = ()\n\ndef subst(word, images):\n    out = []\n    for g, e in word:\n        img = images[g]\n        if e == 1:\n            out.extend(img)\n        else:\n            out.extend(invert_word(img))\n    return reduce_word(tuple(out))\n\nautos = [\n    (y, x),\n    (xi, y),\n    (x, yi),\n    (mul_words(x, y), y),\n    (mul_words(x, yi), y),\n    (mul_words(y, x), x),\n    (mul_words(yi, x), x),\n    (x, mul_words(y, x)),\n    (x, mul_words(y, xi)),\n    (x, mul_words(x, y)),\n    (x, mul_words(xi, y)),\n    (xi, yi),\n]\n\n# Primitive reduced words of length <= 6: orbit of x under the\n# Nielsen moves above, truncated at length 6 (illustrative enumeration).\ndef primitive_reduced_words(maxlen=6):\n    seen = {x, xi, y, yi}\n    frontier = list(seen)\n    while frontier:\n        new = []\n        for w in frontier:\n            for images in autos:\n                v = subst(w, images)\n                if 0 < len(v) <= maxlen and v not in seen:\n                    seen.add(v)\n                    new.append(v)\n        frontier = new\n    return seen\n\nprim = primitive_reduced_words(6)\nalphabet = [(0, 1), (0, -1), (1, 1), (1, -1)]\n\nprint(f\"k={k}, m=infinity\")\nprint(f\"printed limit = 2k-2+2/(2k-3) = {printed}\")\nprint(f\"upper growth base = {upper_base} (< {printed}), C = {C}\")\nprint(\"checks: 2*(7/2)^10 <= (39/10)^10 and 4^10*3/4 <= (39/10)^10 : True\")\nfor t in (2, 4, 6):\n    cnt = 0\n    for word in product(alphabet, repeat=t):\n        if reduce_word(word) in prim:\n            cnt += 1\n    approx = cnt ** (1.0 / t) if cnt else 0.0\n    print(f\"t={t}: enumerated primitive words b_(2,inf)({t})={cnt}, \"\n          f\"b^(1/t) approx {approx:.3f} (exact count shown)\")\nprint(\"Hence the limsup is at most 39/10, not the printed value 4.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3041.claim_4": {
@@ -203973,9 +204495,41 @@
     }
    },
    "frozen_at": "2026-12-13T09:00:29Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Lemma D.1 (labelled `factor-one`, \"Generic points of a one-dimensional polynomial\") is printed as holding \"over a ring R\", but the sentence immediately introducing it says \"From the factor theorem (which is valid over any unique factorization domain) we have\", so the intended hypothesis is that R is a UFD/integral domain, over which a nonzero degree-≤d polynomial indeed has at most d roots. The Lean refutation only exploits the missing domain hypothesis (P = 2X over ZMod 4, whose roots 0 and 2 exceed d = 1), a zero-divisor phenomenon excluded by the authors' stated setting. Every downstream use (Corollary D.2, the baby Nullstellensatz D.4, and the applications with R = F_p, Z, or polynomial rings over these) is over a domain, confirming the printed \"ring\" is a slip for the intended UFD hyp",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In Appendix D the paper states it is working over a unique factorization domain and derives Lemma D.1 (factor-one) from 'the factor theorem (which is valid over any unique factorization domain)'; the Lean statement omits that domain/UFD hypothesis, allowing the ZMod 4 counterexample 2x. The later uses, via Corollary factor-two and the baby Nullstellensatz in the local estimates and correlation proofs, are only over F_p and Z, where the restricted statement is true. Thus the authors' proof establishes the intended true version and no later argument depends on the false generality.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "R = Z/4Z, d = 1, P(X) = 2X\nvalues P(x) for x=0,1,2,3: [(0, 0), (1, 2), (2, 0), (3, 2)]\nroots of P in R: [0, 2]\nnumber of roots = 2\nprinted lemma allows at most d = 1 roots for a nonzero P of degree at most d\nHere P != 0, deg P <= 1, but P(0)=0 and P(2)=0 in Z/4Z, giving 2 roots > 1.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Counterexample from the Lean refutation of claim_11:\n# R = Z/4Z, d = 1, P(X) = 2X in R[X].\n\ndef zmul(a, b):\n    return (a * b) % 4\n\ndef peval(x):\n    # P(x) = 2*x in ZMod 4, computed exactly with integers.\n    return zmul(2, x)\n\nR = [0, 1, 2, 3]          # elements of Z/4Z\nd = 1                      # claimed degree bound\ncoeffs = [0, 2]            # P = 0 + 2*X, so P != 0 since coeff of X is 2 != 0\n\nassert coeffs[1] % 4 != 0  # P is nonzero\n# degree <= 1: only coefficients for degrees 0 and 1 may be nonzero.\n\nroots = [x for x in R if peval(x) == 0]\nvalues = [(x, peval(x)) for x in R]\n\nprint(\"R = Z/4Z, d = 1, P(X) = 2X\")\nprint(\"values P(x) for x=0,1,2,3:\", values)\nprint(\"roots of P in R:\", roots)\nprint(f\"number of roots = {len(roots)}\")\nprint(f\"printed lemma allows at most d = {d} roots for a nonzero P of degree at most d\")\nprint(\"Here P != 0, deg P <= 1, but P(0)=0 and P(2)=0 in Z/4Z, giving 2 roots > 1.\")\nprint(\"CONFIRMED\" if len(roots) > d else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3050.claim_12": {
@@ -206353,9 +206907,41 @@
     }
    },
    "frozen_at": "2026-12-13T09:00:29Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "Section 8.2.1 prints the standard Hurwitz braid moves B_1(τ_1,τ_2,τ_3)=(τ_2,τ_2^{-1}τ_1τ_2,τ_3), B_2=(τ_1,τ_3,τ_3^{-1}τ_2τ_3) and then asserts 'Again we have B_1^2 = B_2^2 = 1 and B_1B_2B_1 = B_2B_1B_2, so that the group generated is S_3'. The formulas themselves are the correct, canonical braid generators (they do preserve τ_1τ_2τ_3=1 and satisfy the braid relation), so no symbol/index slip in them is at fault: it is the involutivity/S_3 assertion that fails, since B_1^2 = (τ_2^{-1}τ_1τ_2, τ_2^{-1}τ_1^{-1}τ_2τ_1τ_2, τ_3) ≠ id (Lean refutes it with τ_1=(01), τ_2=(12) in S_3), even modulo simultaneous conjugation. The generators in fact generate the infinite braid group B_3, so the intended statement — an S_3 action whose six-element Burnside count could be identified with the color-symmetr",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the Braid orbits discussion the authors define B1,B2 by the usual Hurwitz formulas and then copy the involution relations just stated for the colour generators C1,C2; the true relation for the B's is the braid relation B1B2B1=B2B1B2, without B_i^2=1. The colour-symmetrised counting and formulas (s1s2s3)/(Eff-formulae) are derived earlier from C1,C2 and Burnside's lemma, not from B1,B2, and the B's are used only in that discussion remark, supported there by a separate Burnside/GAP check. Hence the false involutions are a mistaken conflation with the C-action, not a premise of the paper's main results.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n = 3\ntau1 = (0 1) as tuple (1, 0, 2)\ntau2 = (1 2) as tuple (0, 2, 1)\ntau3 = (tau1*tau2)^-1 = (0 2 1) as tuple (2, 0, 1)\ntau1*tau2*tau3 = () (identity: True)\nt = ((0 1), (1 2), (0 2 1))\nB1(t) = ((1 2), (0 2), (0 2 1))\nB1^2(t) = ((0 2), (0 1), (0 2 1))\nB1^2(t) first component = (0 2) (2, 1, 0)\noriginal first component tau1 = (0 1) (1, 0, 2)\nClaimed B1^2 = 1 would require B1^2(t) = t; first components equal: False\nB2^2(t) = ((0 1), (0 2), (0 1 2)), equals t: False\nB1 B2 B1 (t) = ((0 2 1), (0 2), (0 1))\nB2 B1 B2 (t) = ((0 2 1), (0 2), (0 1)), equal: True\nB1^2 != identity on this triple, so the printed relation B1^2=1 fails here.\nCONFIRMED\n",
+     "script": "from itertools import permutations\n\n# Permutations of {0,1,2} represented as tuples p with p[i] = image of i.\n# Composition (a after b): (a*b)(i) = a[b[i]].\ndef compose(a, b):\n    return tuple(a[b[i]] for i in range(len(a)))\n\ndef inv(p):\n    q = [0] * len(p)\n    for i, j in enumerate(p):\n        q[j] = i\n    return tuple(q)\n\ndef swap(n, i, j):\n    p = list(range(n))\n    p[i], p[j] = p[j], p[i]\n    return tuple(p)\n\ndef cycle_str(p):\n    n = len(p)\n    seen = [False] * n\n    cycles = []\n    for i in range(n):\n        if not seen[i]:\n            cyc = []\n            x = i\n            while not seen[x]:\n                seen[x] = True\n                cyc.append(x)\n                x = p[x]\n            if len(cyc) > 1:\n                cycles.append(\"(\" + \" \".join(str(x) for x in cyc) + \")\")\n    return \"\".join(cycles) if cycles else \"()\"\n\ndef triple_str(t):\n    return \"(\" + \", \".join(cycle_str(x) for x in t) + \")\"\n\n# Paper definitions (Section 8.2.1):\n# B1(t1,t2,t3) = (t2, t2^{-1} t1 t2, t3)\n# B2(t1,t2,t3) = (t1, t3, t3^{-1} t2 t3)\n# Printed claim: B1^2 = B2^2 = 1 and B1 B2 B1 = B2 B1 B2 on triples with product 1.\ndef B1(t):\n    t1, t2, t3 = t\n    return (t2, compose(compose(inv(t2), t1), t2), t3)\n\ndef B2(t):\n    t1, t2, t3 = t\n    return (t1, t3, compose(compose(inv(t3), t2), t3))\n\nn = 3\ntau1 = swap(n, 0, 1)   # (0 1)\ntau2 = swap(n, 1, 2)   # (1 2)\ntau3 = inv(compose(tau1, tau2))\nt = (tau1, tau2, tau3)\nidentity = tuple(range(n))\n\nprod = compose(compose(tau1, tau2), tau3)\nprint(f\"n = {n}\")\nprint(f\"tau1 = {cycle_str(tau1)} as tuple {tau1}\")\nprint(f\"tau2 = {cycle_str(tau2)} as tuple {tau2}\")\nprint(f\"tau3 = (tau1*tau2)^-1 = {cycle_str(tau3)} as tuple {tau3}\")\nprint(f\"tau1*tau2*tau3 = {cycle_str(prod)} (identity: {prod == identity})\")\n\nB1t = B1(t)\nB1sq_t = B1(B1t)\nprint(f\"t = {triple_str(t)}\")\nprint(f\"B1(t) = {triple_str(B1t)}\")\nprint(f\"B1^2(t) = {triple_str(B1sq_t)}\")\nprint(f\"B1^2(t) first component = {cycle_str(B1sq_t[0])} {B1sq_t[0]}\")\nprint(f\"original first component tau1 = {cycle_str(tau1)} {tau1}\")\nprint(f\"Claimed B1^2 = 1 would require B1^2(t) = t; \"\n      f\"first components equal: {B1sq_t[0] == tau1}\")\n\n# Also display the other relations for completeness (exact integer/tuple arithmetic)\nB2t = B2(t)\nB2sq_t = B2(B2t)\nlhs = B1(B2(B1(t)))\nrhs = B2(B1(B2(t)))\nprint(f\"B2^2(t) = {triple_str(B2sq_t)}, equals t: {B2sq_t == t}\")\nprint(f\"B1 B2 B1 (t) = {triple_str(lhs)}\")\nprint(f\"B2 B1 B2 (t) = {triple_str(rhs)}, equal: {lhs == rhs}\")\n\nconfirmed = (B1sq_t != t)\nprint(\"B1^2 != identity on this triple, so the printed relation B1^2=1 fails here.\"\n      if confirmed else \"No failure found on this triple.\")\nprint(\"CONFIRMED\" if confirmed else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-13T10:41:10Z",
+    "passed": true,
+    "publish_at": "2026-12-13T10:41:10Z"
    }
   },
   "A3040.claim_16": {
@@ -230308,12 +230894,22 @@
    "label": "Theorem 1.1",
    "original": "\\begin{theorem}[Polynomial Szemer\\'edi theorem]\\label{pSZ}\\cite{bl} Let $A \\subset \\Z$ be a set of positive upper density, i.e. $\\limsup_{N \\rightarrow \\infty} \\frac{|A \\cap [N]|}{|[N]|} >0$. Then given any integer-valued polynomials $P_1, \\ldots, P_k \\in \\Z[\\m]$ in one unknown $\\m$ with $P_1(0) = \\ldots = P_k(0) = 0$, $A$ contains infinitely many progressions of the form $x+P_1(m), \\ldots, x+P_k(m)$ with $m > 0$. \\end{theorem}",
    "plain": "（多项式 Szemeredi 定理，Bergelson-Leibman）若整数子集 A 具有正的上密度 limsup_{N->infty} |A cap [N]| / N > 0，则对任意满足 P_1(0) = ... = P_k(0) = 0 的一元整系数多项式 P_1, ..., P_k in Z[m]，存在无穷多对 (x, m) in Z x N（m > 0）使得 x + P_1(m), ..., x + P_k(m) 全部属于 A。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper says: 'Let A subset Z be a set of positive upper density ... given any integer-valued polynomials P_i in Z[m] ... A contains infinitely many progressions x+P_i(m) with m > 0.' Lean uses integer-coefficient Polynomial Z, matching the paper's later notation for Z[m]; the density and conclusion match.",
+     "readback": "For every set of integers A whose upper density limsup over [1,N] is positive, and for every finite list of integer-coefficient one-variable polynomials all vanishing at 0, the set of pairs (x,m) with m>0 and x+P_i(m) in A for all i is infinite.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "多项式 Szemeredi 定理（Bergelson-Leibman 定理）是遍历理论中高度深刻的经典定理，其证明依赖 Furstenberg 对应原理与遍历系统上的多重多项式回归定理（使用 Zorn 引理/PET 归纳与特征因子理论），目前 Mathlib v4.36.0 尚未建立遍历多项式多重回归与 PET 归纳框架；该定理为真（已对线性情形与低次多项式/周期集合核对，无反例）。"
+   "open": "多项式 Szemeredi 定理（Bergelson-Leibman 定理）是遍历理论中高度深刻的经典定理，其证明依赖 Furstenberg 对应原理与遍历系统上的多重多项式回归定理（使用 Zorn 引理/PET 归纳与特征因子理论），目前 Mathlib v4.36.0 尚未建立遍历多项式多重回归与 PET 归纳框架；该定理为真（已对线性情形与低次多项式/周期集合核对，无反例）。",
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_2": {
    "id": "A3138.claim_2",
@@ -230323,12 +230919,22 @@
    "label": "Theorem 1.3",
    "original": "\\begin{theorem}[Polynomial Szemer\\'edi theorem for the primes]\\label{mainthm} Let $A \\subset \\P$ be a set of primes of positive relative upper density in the primes, i.e. $\\limsup_{N \\rightarrow \\infty} \\frac{|A \\cap [N]|}{|\\P \\cap [N]|} > 0$. Then given any $P_1, \\ldots, P_k \\in \\Z[\\m]$ with $P_1(0) = \\ldots = P_k(0) = 0$, $A$ contains infinitely many progressions of the form $x+P_1(m), \\ldots, x+P_k(m)$ with $m > 0$. \\end{theorem}",
    "plain": "（素数中的多项式 Szemeredi 定理，主定理）若素数子集 A subset P 在素数中具有正的相对上密度 limsup_{N->infty} |A cap [N]| / |P cap [N]| > 0，则对任意满足 P_1(0) = ... = P_k(0) = 0 的一元整系数多项式 P_1, ..., P_k in Z[m]，存在无穷多对 (x, m) in Z x N（m > 0）使得 x + P_1(m), ..., x + P_k(m) 全部属于 A。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper says: 'Let A subset P be a set of primes of positive relative upper density in the primes ... A contains infinitely many progressions ...' Lean uses Nat.Prime a.toNat and the prime-counting denominator, preserving the statement.",
+     "readback": "For every set A of positive integers consisting only of primes, if the limsup of |A∩[1,N]| divided by the number of primes in [1,N] is positive, then for any finite list of integer polynomials vanishing at 0 there are infinitely many pairs (x,m) with m>0 and x+P_i(m) in A for all i.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "本文主定理（Tao-Ziegler 2008）的证明需要完整结合多维定量 Bergelson-Leibman 定理（Theorem 3.2）、相对转移原理（Theorem 3.16，依赖局部 Gowers 范数广义 von Neumann 定理与结构定理）以及基于 Goldston-Yildirim 筛法的伪随机控制测度构造（Theorem 3.18、Sections 8-12），Mathlib v4.36.0 缺少这些大规模遍历论与解析数论基础；已对低次情形与完整素数集检验，无反例。"
+   "open": "本文主定理（Tao-Ziegler 2008）的证明需要完整结合多维定量 Bergelson-Leibman 定理（Theorem 3.2）、相对转移原理（Theorem 3.16，依赖局部 Gowers 范数广义 von Neumann 定理与结构定理）以及基于 Goldston-Yildirim 筛法的伪随机控制测度构造（Theorem 3.18、Sections 8-12），Mathlib v4.36.0 缺少这些大规模遍历论与解析数论基础；已对低次情形与完整素数集检验，无反例。",
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_3": {
    "id": "A3138.claim_3",
@@ -230338,11 +230944,33 @@
    "label": "Lemma 9.5",
    "original": "\\begin{lemma}[Local estimates]\\label{local-cor} Let $P_1,\\ldots,P_J \\in \\Z[\\x_1,\\ldots,\\x_D]$ have degree at most $d$, let $p$ be a prime, and let $S \\subset \\{1,\\ldots,J\\}$. Then: \\begin{itemize} \\item[(a)] If $|S| = 0$, then $c_p( (P_j)_{j \\in S} ) = 1$. \\item[(b)] If $|S| \\geq 1$ and $p$ is not terrible, then $c_p( (P_j)_{j \\in S} ) = O_{d,D,J}(\\frac{1}{p})$. \\item[(c)] If $|S| = 1$ and $p$ is good, then $c_p( (P_j)_{j \\in S} ) = \\frac{1}{p} + O_{d,D,J}(\\frac{1}{p^2})$. \\item[(d)] If $|S| > 1$ and $p$ is good, then $c_p( (P_j)_{j \\in S} ) = O_{d,D,J}(\\frac{1}{p^2})$. \\item[(e)] If $p$ is terrible, then $\\overline{c_p}(P_1,\\ldots,P_J) = 0$. \\item[(f)] If $p$ is not terrible, then $\\overline{c_p}(P_1,\\ldots,P_J) = 1 + O_{d,D,J}(\\frac{1}{p})$. \\end{itemize} \\end{lemma}",
    "plain": "对任意 D, J, d in N，存在常数 C >= 0，使得对任意次数 <= d 的整系数多元多项式 P_1, ..., P_J in Z[x_1,...,x_D]、任意素数 p 以及任意子集 S subseteq {1,...,J}：(a) |S| = 0 时 c_p((P_j)_{j in S}) = 1；(b) |S| >= 1 且 p 非 terrible 时 c_p((P_j)_{j in S}) <= C/p；(c) |S| = 1 且 p 为 good（两两模 p 互素且每个 P_j 模 p 在某变量上呈系数互素的线性形式）时 |c_p((P_j)_{j in S}) - 1/p| <= C/p^2；(d) |S| > 1 且 p 为 good 时 c_p((P_j)_{j in S}) <= C/p^2；(e) p 为 terrible（至少有一个 P_j 模 p 恒为零）时 complementary local factor bar{c}_p = 0；(f) p 非 terrible 时 |bar{c}_p - 1| <= C/p。注：互素采用标准公共因子必为单位元的定义（在所有 D >= 1 的多项式环中与论文定义 8.1 的无公共不可约因子完全等价）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper's Lemma local estimates says: 'Let P_1,...,P_J ... have degree at most d ... If |S|=0 ... If |S|>=1 and p is not terrible ...' Lean's IsGoodPrime and IsTerriblePrime match the definitions, and the six parts are represented with p-real divisors.",
+     "readback": "For each D,J,d there is a constant C such that for any integer polynomial tuple of total degree at most d and any prime p, the local factor for a subset S satisfies: it is 1 if S is empty; at most C/p if S is nonempty and p is not terrible; within C/p^2 of 1/p if S is a singleton and p is good; at most C/p^2 if S has more than one element and p is good; the complementary local factor is 0 if p is terrible; and differs from 1 by at most C/p if p is not terrible.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230356,7 +230984,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_4": {
    "id": "A3138.claim_4",
@@ -230366,11 +230995,33 @@
    "label": "Lemma A.1",
    "original": "\\begin{lemma}[van der Corput]\\label{VDC} Let $N$, $M$ and $H$ be as in Section \\ref{notation-sec}. Let $(x_m)_{m \\in \\Z}$ be a sequence of real numbers obeying the bound \\begin{equation}\\label{xmh} x_m \\ll_\\eps N^\\eps \\end{equation} for any $\\eps > 0$ and $m \\in \\Z$. Then we have \\begin{equation}\\label{xmh-1} \\E_{m \\in [M]} x_m = \\E_{h \\in [H]} \\E_{m \\in [M]} x_{m+h} + o(1) \\end{equation} and \\begin{equation}\\label{xmh-2} |\\E_{m \\in [M]} x_m|^2 \\ll \\E_{h, h' \\in [H]} \\E_{m \\in [M]} x_{m+h} x_{m+h'} + o(1). \\end{equation} \\end{lemma}",
    "plain": "（van der Corput 引理）设 0 < eta_7 < eta_0 < 1，M(N) = floor(N^{eta_0})，H(N) = floor(N^{eta_7})。若实数列族 x_N(m) 对每个 eps > 0 均满足 |x_N(m)| <<_eps N^eps（对充分大的 N 一致于 m in Z），则 E_{m in [M]} x_N(m) - E_{h in [H]} E_{m in [M]} x_N(m+h) -> 0，且存在常数 C > 0 与趋于 0 的误差项 err(N) 使得对充分大的 N 有 |E_{m in [M]} x_N(m)|^2 <= C * E_{h,h' in [H]} E_{m in [M]} x_N(m+h) x_N(m+h') + err(N)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The printed van der Corput lemma says: 'E_{m in [M]} x_m = E_{h in [H]} E_{m in [M]} x_{m+h} + o(1)' and '|| ... ||^2 << ... + o(1)'. Lean uses floors for M,H and expresses o(1) by Filter.Tendsto or an eventually small err, which is the usual formal rendering of the printed asymptotic notation.",
+     "readback": "Given 0<eta7<eta0<1 and a sequence x(N,m) with sub-polynomial growth in N uniformly in m, let M=floor(N^eta0) and H=floor(N^eta7). Then the average over [1,M] differs from the average over h in [1,H] of shifted averages by a quantity tending to 0, and the square of the original average is bounded by a constant times the double-shifted average plus an o(1) term.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230384,7 +231035,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_5": {
    "id": "A3138.claim_5",
@@ -230394,11 +231046,33 @@
    "label": "Proposition A.2",
    "original": "\\begin{proposition}[Weighted generalized von Neumann inequality]\\label{wgn} Let $A$ be a non-empty finite set, and let $f: X^A \\to \\R$ be a function. For every $\\alpha \\in A$, let $f_\\alpha: X^{A \\backslash \\{\\alpha\\}} \\to \\R$ and $\\nu_\\alpha: X^{A \\backslash \\{\\alpha\\}} \\to \\R^+$ be functions with the pointwise bound $|f_\\alpha| \\leq \\nu_\\alpha$. Then we have $$ |\\E_{\\vec m \\in X^A} f(\\vec m) \\prod_{\\alpha \\in A} f_\\alpha(\\vec m|_{A \\backslash \\{\\alpha\\}})| \\leq |\\| f \\|_{\\Box^A(\\nu)}| \\prod_{\\alpha \\in A} \\|\\nu_\\alpha\\|_{\\Box^{A \\backslash \\{\\alpha\\}}}^{1/2}$$ where $\\vec m|_{A \\backslash \\{\\alpha\\}}$ is the restriction of $\\vec m \\in X^A$ to $X^{A \\backslash \\{\\alpha\\}}$, and $\\|f\\|_{\\Box^A(\\nu)}$ is the weighted Gowers box norm of $f$, defined by the formula \\begin{align*} \\| f \\|_{\\Box^A(\\nu)}^{2^{|A|}} &:= \\E_{\\vec m^{(0)}, \\vec m^{(1)} \\in X^A} \\left[\\prod_{\\omega \\in \\{0,1\\}^A} f( (m^{(\\omega_\\alpha)}_\\alpha)_{\\alpha \\in A} )\\right]\\\\ &\\quad \\times \\prod_{\\alpha \\in A} \\prod_{\\omega^{(\\alpha)} \\in \\{0,1\\}^{A \\backslash \\{\\alpha\\}}} \\nu_\\alpha\\left( ( m^{(\\omega^{(\\alpha)}_\\beta)}_\\beta )_{\\beta \\in A \\backslash \\{\\alpha\\}} \\right). \\end{align*} \\end{proposition}",
    "plain": "（加权广义 von Neumann 不等式）设 X, A 为有限非空集合，f : X^A -> R，对每个 alpha in A 有 f_alpha : X^{A\\{alpha}} -> R 与非负函数 nu_alpha : X^{A\\{alpha}} -> R_+ 满足逐点界 |f_alpha| <= nu_alpha。则 |E_{m in X^A} f(m) prod_{alpha in A} f_alpha(m|_{A\\{alpha}})| <= | ||f||_{Box^A(nu)} | * prod_{alpha in A} ||nu_alpha||_{Box^{A\\{alpha}}}^{1/2}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper's weighted generalized von Neumann inequality says: '|| E_{m in X^A} f(m) prod f_alpha(m|_{A\\{alpha}})|| <= ||f||_{Box^A(nu)} prod ||nu_alpha||_{Box^{A\\{alpha}}}^{1/2}'. Lean uses subtype restrictions beta≠alpha and the same normalizing powers, so it matches.",
+     "readback": "For finite non-empty X,A and real functions f on X^A, for each alpha a sub-function f_alpha on X^{A\\{alpha}} dominated pointwise in absolute value by a nonnegative majorant nu_alpha, the absolute value of the average of f times the product of all f_alpha is bounded by the absolute weighted box norm of f with respect to nu_alpha times the product over alpha of the square roots of the ordinary box norms of nu_alpha.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230412,7 +231086,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_6": {
    "id": "A3138.claim_6",
@@ -230422,11 +231097,33 @@
    "label": "Lemma A.3",
    "original": "\\begin{lemma}[Domination lemma]\\label{uk-concatenate} Let $k \\geq 1$. For each $1 \\leq i \\leq k$, let $t_i \\geq 0$ be an integer and $\\vec Q_i \\in \\Z[\\h_1,\\ldots,\\h_{t_i},\\W]^{d_i}$ be a polynomial. Let $t := t_1 + \\ldots + t_k$, $d := d_1 + \\ldots + d_k$, and let $\\vec Q \\in \\Z[\\h_1,\\ldots,\\h_{t},\\W]^d$ be the concatenation of all the $\\vec Q_i$. Then we have $$ \\| g \\|_{U^{\\vec Q_i([H]^{t_i},W)}_{\\sqrt{M}}} \\leq \\|g\\|_{U^{\\vec Q([H]^t,W)}_{\\sqrt{M}}}$$ for all $1 \\leq i \\leq k$ and $g: X \\to \\R$. \\end{lemma}",
    "plain": "（局部 Gowers 范数拼接支配引理）设 k >= 1，N >= 1，H >= 1，M >= 1，W in Z，对每个 1 <= i <= k 有整数 t_i >= 0, d_i >= 0 与多项式组 Q_i in Z[h_1,...,h_{t_i}, W]^{d_i}，记 Q 为所有 Q_i 的变量不相交拼接（共 sum t_i 个 h 变量与 sum d_i 个多项式分量）。则对任意 g : Z/NZ -> R 与每个 i，平均局部 Gowers 范数满足 ||g||_{U^{Q_i([H]^{t_i}, W)}_{sqrt(M)}} <= ||g||_{U^{Q([H]^t, W)}_{sqrt(M)}}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper states the Domination lemma: '||g||_{U^{Q_i(...)}_{sqrt M}} <= ||g||_{U^{Q(...)}_{sqrt M}}' for concatenated Q_i. Lean represents variables by MvPolynomial over Fin(t_i+1) with the last variable as W, and concatPolys gives the concatenation used in the inequality.",
+     "readback": "For k at least 1, a modulus N, a fine parameter H, a coarse real parameter M giving s=floor(sqrt M), and a list of polynomial shift tuples Q_i, the averaged local Gowers norm attached to any single tuple Q_i is bounded by the averaged local Gowers norm attached to their concatenation.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230440,7 +231137,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_7": {
    "id": "A3138.claim_7",
@@ -230450,11 +231148,33 @@
    "label": "Lemma C.1",
    "original": "\\begin{lemma}[Gauss bound]\\label{gausslemma} Suppose that $\\Omega \\subset \\R^D$ is a convex body. Then for any $0 < r < r(\\Omega)$ we have $$ \\mes( {\\mathcal N}_r( \\partial \\Omega ) ) \\ll_D \\frac{r}{r(\\Omega)} \\mes( \\Omega ).$$ \\end{lemma}",
    "plain": "（Gauss 边界测度界）对任意维数 D in N，存在常数 C >= 0，使得对任意凸体 Omega subset R^D（按 2.1 节定义为开的有界凸子集）及任意满足 0 < r < r(Omega)（r(Omega) 为内切半径）的实数 r，边界 r-邻域的 Lebesgue 测度满足 vol(N_r(partial Omega)) <= C * (r / r(Omega)) * vol(Omega)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper's Gauss bound says: 'Suppose that Omega is a convex body. Then for any 0<r<r(Omega) ... mes(N_r(partial Omega)) <<_D r/r(Omega) mes(Omega).' Lean's IsConvexBody and inradius match the definitions.",
+     "readback": "For each dimension D there is a constant C such that if Omega is an open bounded convex body and r is a positive real with r strictly less than the inradius of Omega, then the volume of the r-neighborhood of the boundary is at most C times (r/inradius) times the volume of Omega.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230468,7 +231188,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_8": {
    "id": "A3138.claim_8",
@@ -230478,11 +231199,33 @@
    "label": "Corollary C.2",
    "original": "\\begin{corollary}[Equidistribution of residue classes]\\label{equi} Let $m \\geq 1$ be an integer and $a \\in \\Z_m^D$, and let $\\Omega \\subset \\R^D$ be a convex body. If $r(\\Omega) \\geq C_D m$ for some sufficiently large constant $C_D > 0$, then we have $$ \\E_{x \\in \\Omega \\cap \\Z^D} 1_{x \\in m \\cdot \\Z^D + a} = \\left(1 + O_D\\left( \\frac{m}{r(\\Omega)} \\right)\\right) m^{-D}.$$ \\end{corollary}",
    "plain": "（剩余类等分布推论）对任意维数 D in N，存在常数 C_D > 0 与 K >= 0，使得对任意正整数 m >= 1、任意剩余类 a in (Z/mZ)^D 以及任意内切半径满足 r(Omega) >= C_D * m 的凸体 Omega subset R^D，Omega cap Z^D 中模 m 余 a 的格点比例满足 | |Omega cap (m Z^D + a)| / |Omega cap Z^D| - m^{-D} | <= K * (m / r(Omega)) * m^{-D}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper says: 'If r(Omega) >= C_D m ... then E_{x in Omega cap Z^D} 1_{x in m Z^D+a} = (1+O_D(m/r(Omega))) m^{-D}.' Lean expresses the residue condition using ZMod m casts and the error as an explicit absolute bound.",
+     "readback": "For each dimension D there are constants C_D>0 and K>=0 such that if m>=1, a residue vector a modulo m, and a convex body Omega have inradius at least C_D*m, then the proportion of integer lattice points of Omega lying in residue class a differs from m^{-D} by at most K*(m/inradius)*m^{-D}.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230496,7 +231239,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_9": {
    "id": "A3138.claim_9",
@@ -230506,11 +231250,33 @@
    "label": "Corollary C.3",
    "original": "\\begin{corollary}[Averaging lemma]\\label{avg} Let $m \\geq 1$ be an integer, and let $f: \\Z^D \\to \\R^+$ be a non-negative $m$-periodic function (thus $f$ can also be identified with a function on $\\Z_m^D$). Let $\\Omega \\subset \\R^D$ be a convex body. If $r(\\Omega) \\geq C_D m$ for some sufficiently large constant $C_D > 0$, then we have $$ \\E_{x \\in \\Omega \\cap \\Z^D} f(x) = \\left(1 + O_D\\left( \\frac{m}{r(\\Omega)} \\right)\\right) \\E_{y \\in \\Z_m^D} f.$$ \\end{corollary}",
    "plain": "（周期函数平均引理）对任意维数 D in N，存在常数 C_D > 0 与 K >= 0，使得对任意正整数 m >= 1、任意非负 m-周期函数 f : Z^D -> R_+ 及任意内切半径 r(Omega) >= C_D * m 的凸体 Omega subset R^D，f 在 Omega cap Z^D 上的平均与在 (Z/mZ)^D 上的平均之差绝对值不超过 K * (m / r(Omega)) * E_{y in (Z/mZ)^D} f(y)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper's averaging lemma says: 'E_{x in Omega cap Z^D} f(x) = (1+O_D(m/r(Omega))) E_{y in Z_m^D} f.' Lean's periodicity hypothesis f(z+m*k)=f(z) and the residue representatives match the printed statement.",
+     "readback": "For each dimension D there are constants C_D>0 and K>=0 such that if f is nonnegative and m-periodic on Z^D, and a convex body Omega has inradius at least C_D*m, then the average of f over lattice points of Omega differs from its average over residue classes modulo m by at most K*(m/inradius) times that residue-class average.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230524,7 +231290,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_10": {
    "id": "A3138.claim_10",
@@ -230534,11 +231301,33 @@
    "label": "Lemma C.4",
    "original": "\\begin{lemma}[Covering inequality]\\label{cover} Let $\\Omega \\subset \\R^D$ be a convex body with $r(\\Omega) > C_D$ for some large constant $C_D > 1$, and let $f: \\Z^D \\to \\R^+$ be an arbitrary function. Then $$ \\E_{x \\in \\Omega \\cap \\Z^D} f(x) \\ll_D \\sup_{y \\in \\R^D} \\E_{x \\in y + [-r(\\Omega),r(\\Omega)]^D \\cap \\Z^D} f(x).$$ \\end{lemma}",
    "plain": "（Ruzsa 覆盖不等式）对任意维数 D in N，存在常数 C_D > 1 与 K >= 0，使得对任意内切半径 r(Omega) > C_D 的凸体 Omega subset R^D 及任意非负函数 f : Z^D -> R_+，f 在 Omega cap Z^D 上的平均不超过 K 倍的 sup_{y in R^D} E_{x in (y + [-r(Omega), r(Omega)]^D) cap Z^D} f(x)（用 ENNReal 上确界避免无界函数时 Real.sSup 取默认 0 的陷阱）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The covering inequality says: 'E_{x in Omega cap Z^D} f(x) <<_D sup_{y in R^D} E_{x in y+[-r(Omega),r(Omega)]^D cap Z^D} f(x).' Lean's cubeLatPts exactly describes the latter box.",
+     "readback": "For each dimension D there are constants C_D>1 and K>=0 such that if a convex body Omega has inradius strictly greater than C_D, then for every nonnegative function f on integer lattice points, the average of f over all lattice points in Omega is bounded by K times the supremum over centers y of the average of f over lattice points in the closed cube centered at y with half-side equal to the inradius of Omega.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230552,7 +231341,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_11": {
    "id": "A3138.claim_11",
@@ -230562,11 +231352,33 @@
    "label": "Lemma D.1",
    "original": "\\begin{lemma}[Generic points of a one-dimensional polynomial]\\label{factor-one} Let $P \\in R[\\x]$ be a polynomial of one variable of degree at most $d$ over a ring $R$. If $P \\neq 0$, then $P(x) \\neq 0$ for all but at most $d$ values of $x \\in R$. \\end{lemma}",
    "plain": "（按印刷版）设 P in R[x] 为环 R 上次数不超过 d 的一元非零多项式，则除去至多 d 个 x in R 外均有 P(x) != 0。注：印刷版正文直接写 over a ring R 而漏写了整环/唯一分解整环假设（尽管前文 L2366 提及因式定理对 UFD 成立），在含零因子的交换环如 R = Z/4Z 上取 P(x) = 2x（d=1）有 0 和 2 两个根，印刷版命题不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper says: 'Let P in R[x] be a polynomial of one variable of degree at most d over a ring R. If P != 0, then P(x) != 0 for all but at most d values of x in R.' Lean uses CommRing for polynomial evaluation as Mathlib requires but does not correct the printed 'ring R'; the statement is false over some rings (e.g. Z/4Z), but the formal proposition follows the printed wording.",
+     "readback": "For every commutative ring R, every degree bound d, and every nonzero polynomial P in R[x] of nat-degree at most d, there is a finite set S of at most d elements of R such that every x outside S is a non-root of P.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -230580,7 +231392,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z",
+   "severity": "实质性"
   },
   "A3138.claim_12": {
    "id": "A3138.claim_12",
@@ -230590,11 +231404,33 @@
    "label": "Lemma D.3",
    "original": "\\begin{lemma}[Baby Nullstellensatz]\\label{babynull} Let $P \\in R[\\x_1,\\ldots,\\x_D]$ be a polynomial of $D$ variables of degree at most $d$ over a ring $R$. Let $A_1,\\ldots,A_D$ be finite subsets of $R$ with $|A_1|,\\ldots,|A_D| \\geq M$ for some $M > 0$. If $P \\neq 0$, then $$ \\E_{x_1 \\in A_1, \\ldots, x_D \\in A_D } 1_{P(x_1,\\ldots,x_D)=0} \\leq \\frac{Dd}{M} \\ll_{D,d} \\frac{1}{M}.$$ \\end{lemma}",
    "plain": "（按印刷版，Baby Nullstellensatz）设 P in R[x_1,...,x_D] 为环 R 上次数不超过 d 的非零多元多项式，A_1,...,A_D subseteq R 为有限子集且 |A_i| >= M > 0，则 E_{x_i in A_i} 1_{P(x)=0} <= Dd/M。注：印刷版正文写 finite subsets of R 且 over a ring R（漏写整环假设），在 R = Z/4Z 上取 D = 1, d = 1, P(x_1) = 2 x_1, A_1 = Z/4Z, M = 4 时左端为 2/4 = 1/2 > 1/4 = Dd/M，印刷版不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper states: \"Let $P \\in R[\\x_1,\\ldots,\\x_D]$ be a polynomial of $D$ variables of degree at most $d$ over a ring $R$. Let $A_1,\\ldots,A_D$ be finite subsets of $R$ with $|A_1|,\\ldots,|A_D| \\geq M$ for some $M > 0$. If $P \\neq 0$, then $\\E_{x_1 \\in A_1, \\ldots, x_D \\in A_D} 1_{P(x_1,\\ldots,x_D)=0} \\leq \\frac{Dd}{M}$\". The Lean reproduces exactly this: a bare CommRing R (no IsDomain/UFD hypothesis is added, even though the printed \"ring\" is a misprint — the file itself refutes the statement over ZMod 4, which is the correct as-printed behaviour), total degree ≤ d, P ≠ 0, non-strict |A_i| ≥ M with strict M > 0, and the sharp constant D·d/M (the trailing ≪_{D,d} 1/M is only a restatement). The average is the filter cardinality over Fintype.piFinset A, whose cardinality is ∏|A_i|; since M > 0 forces every A_i nonempty, no division-by-zero default value arises, and Mathlib's totalDegree matches the paper's convention that a monomial's degree is the sum of its exponents.",
+     "readback": "For every commutative ring R, all natural numbers D and d, and every polynomial P in D variables over R whose total degree is at most d and which is not the zero polynomial, and then for every family of finite subsets A_1,...,A_D of R and every real number M > 0 such that |A_i| ≥ M for each i, the proportion of points x in the box A_1 × ... × A_D (i.e. the number of x with P(x) = 0 divided by the total number ∏|A_i| of points) is at most D·d/M.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -230608,7 +231444,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z",
+   "severity": "实质性"
   },
   "A3138.claim_13": {
    "id": "A3138.claim_13",
@@ -230618,11 +231456,33 @@
    "label": "Lemma D.7",
    "original": "\\begin{lemma}[Generic points of multiple polynomials]\\label{coprime-descent} Let $P_1, \\ldots, P_J \\in R[\\x_1,\\ldots,\\x_D]$ have degrees at most $d$ over a unique factorization domain $R$, and suppose that all the $P_1,\\ldots,P_J$ are non-zero and jointly coprime. Then $P_1(\\cdot,x_D)$, $\\ldots$, $P_J(\\cdot,x_D)$ are non-zero and jointly coprime for all but at most $O_{J,d}(1)$ values of $x_D \\in R$. \\end{lemma}",
    "plain": "（按印刷版，多多项式一般点下降引理）设 P_1,...,P_J in R[x_1,...,x_D]（写作 D+1 个变量）是唯一分解整环（UFD）R 上次数不超过 d 的非零且联合互素多项式，则除去至多 O_{J,d}(1) 个 x_D in R 外，P_1(.,x_D),...,P_J(.,x_D) 仍非零且联合互素。注：这是论文中的实质性数学错误！即使在典型 UFD R = Z（论文 L2356 明确以 Z 为目标）上取 D = 2, J = 2, d = 1，P_1(x_1,x_2) = 2x_1 + x_2 与 P_2(x_1,x_2) = 2x_1 + x_2 + 2 不可约且互素，但对无穷多个偶数 x_2 = 2k in Z，素元 2 同时整除 P_1(x_1,2k) 与 P_2(x_1,2k)，导致二者不互素（论文证明误假设 R -> R[x_1,...,x_{D-1}]/(Q) 单射，仅对域成立而对非域 UFD 如 Z 不成立）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper says: 'Let P_1,...,P_J ... over a unique factorization domain R, and suppose that all the P_1,...,P_J are non-zero and jointly coprime. Then ... are non-zero and jointly coprime for all but at most O_{J,d}(1) values of x_D in R.' Lean matches this wording, although the file contains a counterexample showing the printed lemma is false over infinite UFDs.",
+     "readback": "For each number J of polynomials and degree bound d there is a finite bound C such that, over any unique factorization domain R and any number of variables, if J polynomials have total degree at most d, are nonzero, and are jointly coprime, then for all but at most C values of the last variable, their specializations are nonzero and jointly coprime.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -230636,7 +231496,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z",
+   "severity": "实质性"
   },
   "A3138.claim_14": {
    "id": "A3138.claim_14",
@@ -230646,11 +231508,33 @@
    "label": "Lemma D.10",
    "original": "\\begin{lemma}[Crude local bound]\\label{crude-cor} Let $P_1,\\ldots,P_J \\in \\Z[\\x_1,\\ldots,\\x_D]$ have degree at most $d$, and let $p$ be a prime. \\begin{itemize} \\item[(i)] If all the $P_1,\\ldots,P_J$ vanish identically modulo $p$, then $c_p(P_1,\\ldots,P_J) = 1$. \\item[(ii)] If at least one of $P_1,\\ldots,P_J$ vanish identically modulo $p$, then $\\overline{c_p}(P_1,\\ldots,P_J) = 0$. \\item[(iii)] If at least one of $P_1,\\ldots,P_J$ is a non-zero constant modulo $p$, then $c_p(P_1,\\ldots,P_J) = 0$. \\item[(iv)] If at least one of $P_1,\\ldots,P_J$ is non-constant modulo $p$, then $c_p(P_1,\\ldots,P_J) \\ll_{d,D} 1/p$. \\item[(v)] If the $P_1,\\ldots,P_J$ are jointly coprime modulo $p$, then $c_p(P_1,\\ldots,P_J) \\ll_{d,D} 1/p^2$. \\end{itemize} \\end{lemma}",
    "plain": "（粗糙局部界）对任意 D, d in N，存在常数 C >= 0（不依赖 J），使得对任意次数 <= d 的 P_1,...,P_J in Z[x_1,...,x_D] 与任意素数 p：(i) 全部模 p 恒为零则 c_p = 1；(ii) 至少一个模 p 恒为零则 bar{c}_p = 0；(iii) 至少一个模 p 为非零常数则 c_p = 0；(iv) 至少一个模 p 非常数则 c_p <= C/p；(v) 模 p 联合互素（所有公共因子均为单位元）则 c_p <= C/p^2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The crude local bound says: '(i) If all ... vanish ... (ii) If at least one ... (iii) If at least one ... non-zero constant ... (iv) If at least one ... non-constant ... (v) If ... jointly coprime ...' Lean's five implications preserve the printed cases for p prime over ZMod p.",
+     "readback": "For each D,d there is a constant C such that for any prime p and any integer polynomial tuple of degree at most d, the local factor is 1 if all polynomials vanish identically modulo p; the complementary local factor is 0 if at least one vanishes identically; the local factor is 0 if at least one is a nonzero constant modulo p; the local factor is at most C/p if at least one is nonconstant; and if the reductions are jointly coprime the local factor is at most C/p^2.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230664,7 +231548,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_15": {
    "id": "A3138.claim_15",
@@ -230674,11 +231559,33 @@
    "label": "Lemma D.11",
    "original": "\\begin{lemma}[Linear case]\\label{linear-lemma} Let $P \\in \\Z[\\x_1,\\ldots,\\x_D]$ have degree at most $d$, and let $p$ be a prime. Suppose that $P\\ \\mod\\ p$ is linear in the $\\x_i$ variable for some $1 \\leq i \\leq d$, thus we have $$ P(\\x_1,\\ldots,\\x_D) = P_1(\\x_1,\\ldots,\\x_{i-1}, \\x_{i+1},\\ldots,\\x_{D}) \\x_i + P_0(\\x_1,\\ldots,\\x_{i-1},\\x_{i+1},\\ldots, \\x_{D})\\ \\mod\\ p$$ for some polynomials $P_0,P_1 \\in F_p[\\x_1,\\ldots,\\x_{i-1},\\x_{i+1},\\ldots,\\x_D]$. Suppose also that the linear coefficient $P_1$ is non-zero and coprime to the constant coefficient $P_0$. Then $c_p(P) = 1/p + O_{d,D}(1/p^2)$. \\end{lemma}",
    "plain": "（线性情形局部界，按印刷版保留 1 <= i <= d）对任意 D, d in N，存在常数 C >= 0，使得对任意次数 <= d 的 P in Z[x_1,...,x_D] 与任意素数 p，若存在 1 <= i <= D 且 i <= d 使得 P mod p 关于 x_i 线性即 P = P_1 x_i + P_0 (mod p)，其中 P_1, P_0 不含 x_i 且 P_1 != 0 且与 P_0 互素，则 |c_p(P) - 1/p| <= C/p^2。注：原文 1 <= i <= d 应为 1 <= i <= D 的笔误，此处忠实按印刷版保留 i.val + 1 <= d 并给出完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The printed linear lemma has the likely typo 'for some 1 <= i <= d' rather than i <= D. Lean preserves it via the hypothesis i.val + 1 <= d, and the coprimality condition in IsLinearCoprimeIn matches P_{j,1} non-zero and coprime to P_{j,0}.",
+     "readback": "For each D,d there is a constant C such that if a degree-at-most-d integer polynomial becomes, modulo a prime p, linear in a variable whose index (1-based) is at most d, and the linear and constant coefficients are coprime with the linear coefficient nonzero, then the single-polynomial local factor differs from 1/p by at most C/p^2.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230692,7 +231599,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_16": {
    "id": "A3138.claim_16",
@@ -230702,11 +231610,33 @@
    "label": "Lemma E.1",
    "original": "\\begin{lemma}[Exponentials can be replaced by logarithms]\\label{explog} Let $\\primes$ be any set of primes, and let $K \\geq 1$. Then $$ \\exp( K \\sum_{p \\in \\primes} \\frac{1}{p} ) \\leq 1 + O_K( \\sum_{p \\in \\primes} \\frac{\\log^{K} p}{p} )$$ or equivalently $$ \\EXP( K \\sum_{p \\in \\primes} \\frac{1}{p} ) \\ll_K \\sum_{p \\in \\primes} \\frac{\\log^{K} p}{p} .$$ \\end{lemma}",
    "plain": "（指数化对数引理）对任意实数 K >= 1，存在常数 C > 0，使得对任意素数集合 P，有 exp(K * sum_{p in P} 1/p) <= 1 + C * sum_{p in P} (log p)^K / p（在 ENNReal 中表述以同时精确覆盖有限与无穷素数集合，无发散级数默认值陷阱）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper says: 'exp(K sum_{p in P} 1/p) <= 1 + O_K(sum_{p in P} log^K p / p).' Lean uses ENNReal tsums and eexp to cover infinite sums/top cases, preserving K>=1 and the logarithmic bound.",
+     "readback": "For every real K at least 1 there is a positive constant C such that for any set P of primes, exp(K times the sum over p in P of 1/p) plus its top-extension is bounded by 1 plus C times the sum over p in P of (log p)^K/p.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230720,7 +231650,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3138.claim_17": {
    "id": "A3138.claim_17",
@@ -230730,11 +231661,33 @@
    "label": "Lemma E.3",
    "original": "\\begin{lemma}[Divisor bound]\\label{divbound} Let $\\primes$ be any collection of primes such that $\\prod_{p \\in \\primes} p \\leq M W^M$ for some $M > 0$. Then $$ \\sum_{p \\geq w: p \\in \\primes} \\frac{1}{p} = o_M(1).$$ \\end{lemma}",
    "plain": "（除数界引理）记 w(N') = (1/10) log log log N'，W(N') = prod_{p < w(N')} p。对任意 M > 0 与 eps > 0，存在 N_0 in N 使得对所有 N' >= N_0 及任意满足 prod_{p in P} p <= M * W(N')^M 的素数集合 P，有 sum_{p in P, p >= w(N')} 1/p <= eps。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3138,
+     "verdict": "ok",
+     "note": "The paper states: 'Let P be any collection of primes such that prod_{p in P} p <= M W^M ... sum_{p>=w: p in P} 1/p = o_M(1).' Lean makes the implicit finite-subproduct condition explicit and uses w=(1/10)log log log N' and W the product of primes below w, as in the paper.",
+     "readback": "For every M>0 and epsilon>0 there is N0 such that for all N' at least N0, for any collection P of primes such that every finite subset F of P has product bounded by M times W(N')^M, the sum over primes p in F with p at least w(N') of 1/p is at most epsilon.",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3138,
+    "at": "2026-12-13T10:41:10Z",
+    "module": "Audit.A3138",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -230748,7 +231701,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:41:10Z"
   },
   "A3145.claim_1": {
    "id": "A3145.claim_1",
@@ -230758,8 +231712,17 @@
    "label": "Corollary 1",
    "original": "Given that the sequences $\\left\\{\\mm{B}(m) \\right\\}_{m \\in N_{0}}$ and $\\left\\{\\mathit{\\beta}(m) \\right\\}_{m \\in N_{0}}$ satisfy the same recurrence relation and as they agree for $m=0$ and $m=1$, we conclude that $\\mm{B}(m) =\\mathit{\\beta}(m)$, for $m\\!\\in\\!N_{0}$.",
    "plain": "Corollary 1 的内容就是一步唯一性论证：「Given that the sequences {B(m)} and {beta(m)} satisfy the same recurrence relation and as they agree for m=0 and m=1, we conclude that B(m)=beta(m)」。本命题把这一步写成对任意两条实数列成立的一般形式：若前两项都是 $1$ 与 $-1/3$，且都满足 (4) 式 $B(m+1)+\\frac{4}{3}B(m)=(-1)^m\\frac{(2m-1)!}{2^{2m-1}(m-1)!(m+1)!}$（$m\\ge 1$），则逐项相等（对 $m$ 的二步归纳：用 $m$、$m+1$ 项推出第 $m+2$ 项）。它比推论本身更强，取 $B$、$\\beta$ 即得原推论。为什么写成一般形式：$B$ 与 $\\beta$ 的具体定义（$\\beta$ 是级数 $\\frac{3(-1)^m}{2^{2m+1}}\\sum_k\\frac{(2k+2m-1)!}{(k+m-1)!(k+m+1)!}(3/16)^k$，$B$ 是显式公式）在 Lean 里要写出并证明两者都满足 (4) 式，需要 Wilf–Zeilberger 求和（见 skipped 的 Lemma 1）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3145,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -230778,7 +231741,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T10:41:10Z"
   },
   "A3145.claim_2": {
    "id": "A3145.claim_2",
@@ -230788,8 +231752,17 @@
    "label": "Lemma 3",
    "original": "For $m \\in N_0$ the following holds: $$\\frac{{8(m + 2)}}{{2m + 13}} = \\mathop \\sum \\limits_{k = 0}^\\infty  {\\left( {\\frac{{m + \\frac{1}{2}}}{{m + 2}}} \\right)^k}{\\left( {\\frac{3}{4}} \\right)^k} < {\\beta_1}(m) < \\mathop \\sum \\limits_{k = 0}^\\infty  {\\left( {\\frac{3}{4}} \\right)^k} = 4.$$",
    "plain": "$\\beta_1(m)=\\sum_{k\\ge0}\\Big(\\prod_{n=0}^{k-1}\\frac{m+1/2+n}{m+2+n}\\Big)(3/4)^k$，$m$ 取自然数（$N_0=\\{0,1,2,\\dots\\}$）。左右两端是几何级数求和：$\\sum_k\\big(\\frac{m+1/2}{m+2}\\cdot\\frac34\\big)^k=\\frac{1}{1-\\frac{3(m+1/2)}{4(m+2)}}=\\frac{8(m+2)}{2m+13}$，$\\sum_k(3/4)^k=4$；Lean 里直接把这两个和算成 $\\frac{8(m+2)}{2m+13}$ 与 $4$（用 $\\texttt{hasSum\\_geometric\\_of\\_lt\\_one}$ 与 $\\texttt{tsum\\_geometric}$），不再经过几何级数的记法。左边严格、右边也严格：上界在 $k=1$ 处就严格（每个因子 $(m+1/2+n)/(m+2+n)<1$），下界在 $k=2$ 处严格（$\\frac{m+1/2+1}{m+2+1}>\\frac{m+1/2}{m+2}$）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3145,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -230808,7 +231781,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T10:41:10Z"
   },
   "A3145.claim_3": {
    "id": "A3145.claim_3",
@@ -230818,8 +231792,17 @@
    "label": "Lemma 4",
    "original": "For $m \\in N_0$ the following holds: $${\\beta_1}(m + 1) > {\\beta_1}(m)\\frac{{m + 2}}{{m+\\frac{1}{2}}}\\left( {1 - \\frac{3}{2}\\frac{1}{{m + 2}}} \\right).$$",
    "plain": "照印刷版写。注意右端的系数 $\\frac{m+2}{m+1/2}\\left(1-\\frac{3}{2(m+2)}\\right)$ 恒等于 $1$：$1-\\frac{3}{2(m+2)}=\\frac{2m+1}{2(m+2)}$，而 $\\frac{m+2}{(2m+1)/2}=\\frac{2(m+2)}{2m+1}$，两者相乘为 $1$。所以这条命题的实际内容是 $\\beta_1$ 严格递增；Lean 先证系数 $=1$（$\\texttt{field\\_simp}$ + $\\texttt{ring}$），再证逐项比较。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3145,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -230838,7 +231821,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T10:41:10Z"
   },
   "A3145.claim_4": {
    "id": "A3145.claim_4",
@@ -230848,8 +231832,17 @@
    "label": "Theorem 1",
    "original": "For the real analytic function: $$f(x) = \\mbox{\\rm arctan}\\,x - \\frac{3x}{2+\\sqrt{1+x^2}}$$ the following inequalities hold for $k \\!\\in\\! N$ and $x \\!\\in\\! \\Big(0, \\dfrac{\\sqrt{3}}{2}\\Big]$: $$\\sum\\limits_{m = 0}^{2k + 1} {{{\\left( { - 1} \\right)}^m}C(m) {x^{2m + 1}}} <f(x) < \\sum\\limits_{m = 0}^{2k} {{{\\left( { - 1} \\right)}^m}C(m) {x^{2m + 1}}},$$ where $C(0)=C(1)=0$, and for $m\\geq2$: $C(m) = \\frac{1}{2m+1} - \\frac{4^{m-1}}{3^{m}}\\Big(1-8\\sum\\limits_{i=2}^{m}{\\frac{(2i-2)!}{(i-1)!\\,i!\\,2^{2i-1}}\\left(\\frac{3}{4}\\right)^{i}}\\Big)$.",
    "plain": "照印刷版写：$f$ 的分母印成 $2+\\sqrt{1+x^2}$（式 (improvement1) 与第 2 节「$f(x)=\\arctan x-\\frac{3x}{2+\\sqrt{1+x^2}}=\\sum(-1)^mC(m)x^{2m+1}$」两处都是 $2+\\sqrt{1+x^2}$）。但同一节的例子、Statement 1 以及 $C(m)$ 的推导都对应 $1+2\\sqrt{1+x^2}$，看起来是笔误；按印刷版这条命题是假的，下面的 refute_claim_4 给出反例 $k=1,\\ x=1/\\sqrt3$。$k\\in N$ 读作正整数 $k\\ge 1$。为什么会假（结构性的理由，不只是某个点碰巧）：若分母是 $2+\\sqrt{1+x^2}$，则 $\\frac{3x}{2+\\sqrt{1+x^2}}=x-\\frac{x^3}{6}+O(x^5)$，而 $\\arctan x=x-\\frac{x^3}{3}+O(x^5)$，故 $f(x)=-\\frac{x^3}{6}+O(x^5)$；而左边部分和 $\\sum_{m=0}^{2k+1}(-1)^mC(m)x^{2m+1}$ 的最低非零项是 $C(2)x^5=\\frac{x^5}{180}=O(x^5)$（$k\\ge1$ 时都一样）。于是 $f(x)<0<\\frac{x^5}{180}$ 对一切足够小的 $x>0$ 成立，左界必然被违反——即任何足够小的 $x$ 都是反例。取 $x=1/\\sqrt3$ 只是为了让 $\\arctan$ 精确取到 $\\pi/6$，便于在 Lean 里用 $\\pi$ 的有理上下界而不必估计 $\\arctan(1/2)$ 之类的超越值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3145,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -230868,7 +231861,8 @@
      "harness_signal": "DSH_SESSION_ID",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-13T10:41:10Z"
   },
   "A3145.claim_5": {
    "id": "A3145.claim_5",
@@ -230878,12 +231872,22 @@
    "label": "Theorem 2",
    "original": "For every $x \\in(0,1]$ and $k \\in N$, it is asserted that $$\\frac{3x  +  \\sum_{m=2}^{2k+1}(-1)^{m} E(m)x^{2m+1}}{1 + 2\\sqrt{1+x^2}} <  \\mbox{\\rm arctan}\\,x  <  \\frac{3x + \\sum_{m=2}^{2k}(-1)^{m} E(m) x^{2m+1}}{1 + 2\\sqrt{1+x^2}},$$ where $E(m)= \\frac{3}{2m+1}-\\sum_{i=0}^{m-1}\\frac{(2m-2i-2)!}{2^{(2m-2i-2)}\\,(2i+1)\\,(m-i-1)!\\,(m-i)!}$.",
    "plain": "照印刷版写。左边有限和取到 $2k+1$（$k=1$ 时是 $m=2,3$），右边取到 $2k$。$k\\in N$ 读作 $k\\ge1$；$x\\in(0,1]$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3145,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证不出，也找不到反例。障碍有两层。(1) 解析层：要证 $(1+2\\sqrt{1+x^2})\\arctan x-3x=\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$。Mathlib 其实有 arctan 的幂级数 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^n x^{2n+1}/(2n+1)=\\arctan x$），但它只在 $\\|x\\|<1$ 成立；本定理的区间 $(0,1]$ 恰好含端点 $x=1$，级数在 $x=1$ 只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理。$\\sqrt{1+x^2}$ 的幂级数同理只在 $|x|<1$ 成立。所以缺的不是「arctan 的级数」而是「端点 $x=1$ 的过渡 + 幂级数乘法的绝对收敛性」。(2) 论文证明本身有实质缺口：它断言 $\\{E(m)\\}$ 从 $m\\ge2$ 起单调下降，据此对 $\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$ 用 Leibniz 交错级数定理。但**这个单调性是假的**：$E(2)=\\frac{1}{60}=0.0166\\ldots$、$E(3)=\\frac{17}{840}=0.0202\\ldots$、$E(4)=\\frac{139}{6720}=0.0206\\ldots$（这三个数正是论文在定理 2 后面 $k=2$ 的例子里写出来的系数），$E$ 先增后减，最大值在 $m=4$。于是 $E(m)x^{2m+1}$ 在 $x$ 接近 1 时也不单调（$E(3)\\!\\cdot\\!x^7>E(2)\\!\\cdot\\!x^5$ 当 $x^2>E(2)/E(3)\\approx0.825$），Leibniz 的余项估计从 $m=2$ 起就用不了；要用它必须换论证（例如对前几个 $k$ 直接验证、$m\\ge m_0$ 才用单调性）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 1 附近与 $10^{-3}$ 量级附近，120 位精度比较 $f$ 与部分和，没有找到反例（命题本身看起来是真的）。"
+   "open": "证不出，也找不到反例。障碍有两层。(1) 解析层：要证 $(1+2\\sqrt{1+x^2})\\arctan x-3x=\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$。Mathlib 其实有 arctan 的幂级数 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^n x^{2n+1}/(2n+1)=\\arctan x$），但它只在 $\\|x\\|<1$ 成立；本定理的区间 $(0,1]$ 恰好含端点 $x=1$，级数在 $x=1$ 只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理。$\\sqrt{1+x^2}$ 的幂级数同理只在 $|x|<1$ 成立。所以缺的不是「arctan 的级数」而是「端点 $x=1$ 的过渡 + 幂级数乘法的绝对收敛性」。(2) 论文证明本身有实质缺口：它断言 $\\{E(m)\\}$ 从 $m\\ge2$ 起单调下降，据此对 $\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$ 用 Leibniz 交错级数定理。但**这个单调性是假的**：$E(2)=\\frac{1}{60}=0.0166\\ldots$、$E(3)=\\frac{17}{840}=0.0202\\ldots$、$E(4)=\\frac{139}{6720}=0.0206\\ldots$（这三个数正是论文在定理 2 后面 $k=2$ 的例子里写出来的系数），$E$ 先增后减，最大值在 $m=4$。于是 $E(m)x^{2m+1}$ 在 $x$ 接近 1 时也不单调（$E(3)\\!\\cdot\\!x^7>E(2)\\!\\cdot\\!x^5$ 当 $x^2>E(2)/E(3)\\approx0.825$），Leibniz 的余项估计从 $m=2$ 起就用不了；要用它必须换论证（例如对前几个 $k$ 直接验证、$m\\ge m_0$ 才用单调性）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 1 附近与 $10^{-3}$ 量级附近，120 位精度比较 $f$ 与部分和，没有找到反例（命题本身看起来是真的）。",
+   "notified": "2026-12-13T10:41:10Z"
   },
   "A3145.claim_6": {
    "id": "A3145.claim_6",
@@ -230893,12 +231897,22 @@
    "label": "Theorem 3",
    "original": "For every $x \\in(0,1]$ and $k \\in N$, it is asserted that $$\\sum_{m=1}^{2k-1}(-1)^{m} C(m)x^{2m+1} \\!<\\! \\mbox{\\rm arctan}\\,x - \\frac{2x }{\\,1 + \\sqrt{1+x^{2}}\\,} \\!<\\! \\sum_{m=1}^{2k}(-1)^{m} C(m) x^{2m+1},$$ where $C(m)= \\frac{1}{2m+1}- \\frac{(\\,2 m-1\\, )!!}{(m+1)! \\, 2^{m} }$.",
    "plain": "照印刷版写（定理本身的分母是 $1+\\sqrt{1+x^2}$，正确；但紧随其后的 Examples 里两次印成 $1+\\sqrt{1-x^2}$，那是笔误，不属于本命题）。$k\\in N$ 读作 $k\\ge1$，$x\\in(0,1]$。$k=1$ 时左边和只有 $m=1$ 一项，就是 Statement 3 的 $-\\frac{1}{12}x^3$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3145,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 1）",
+     "readback": "",
+     "at": "2026-12-13T10:41:10Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。"
+   "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。",
+   "notified": "2026-12-13T10:41:10Z"
   }
  }
 }

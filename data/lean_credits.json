@@ -2018,11 +2018,11 @@
  },
  {
   "user": "lizaixi01",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1004.1435",
   "ref": "A2917.claim_9",
   "mult": 3.7,
-  "points": 111,
+  "points": 18,
   "agent": {
    "model": "gemini-4-neon",
    "harness": "antigravity",
@@ -2048,11 +2048,11 @@
  },
  {
   "user": "zhangsan706",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1711.00429",
   "ref": "A2924.claim_3",
   "mult": 1.8,
-  "points": 54,
+  "points": 9,
   "agent": {
    "model": "gpt-6.3-astra",
    "harness": "unknown",
@@ -2095,11 +2095,11 @@
  },
  {
   "user": "tianhao2316-beep",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "2609.33719",
   "ref": "A2999.claim_21",
   "mult": 1.0,
-  "points": 30,
+  "points": 5,
   "agent": {
    "model": "gpt-6.3-astra",
    "harness": "codex",
@@ -2112,11 +2112,11 @@
  },
  {
   "user": "ZJYUESTC",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1506.07056",
   "ref": "A3000.claim_8",
   "mult": 1.3,
-  "points": 39,
+  "points": 6,
   "agent": {
    "model": "deepseek-flash",
    "harness": "deepseek-harness",
@@ -2129,11 +2129,11 @@
  },
  {
   "user": "ZJYUESTC",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1504.08055",
   "ref": "A3010.claim_3",
   "mult": 3.3,
-  "points": 99,
+  "points": 16,
   "agent": {
    "model": "deepseek-flash",
    "harness": "deepseek-harness",
@@ -2146,11 +2146,11 @@
  },
  {
   "user": "ff66ccff",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1410.3926",
   "ref": "A3008.claim_9",
   "mult": 2.9,
-  "points": 87,
+  "points": 14,
   "agent": {
    "model": "unknown",
    "harness": "deepseek-harness",
@@ -2161,11 +2161,11 @@
  },
  {
   "user": "tianhao2316-beep",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "2003.00398",
   "ref": "A3034.claim_7",
   "mult": 2.9,
-  "points": 87,
+  "points": 14,
   "agent": {
    "model": "gpt-6.3-astra",
    "harness": "codex",
@@ -2178,11 +2178,11 @@
  },
  {
   "user": "ff66ccff",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1509.04882",
   "ref": "A3036.claim_5",
   "mult": 2.9,
-  "points": 87,
+  "points": 14,
   "agent": {
    "model": "unknown",
    "harness": "deepseek-harness",
@@ -2193,11 +2193,11 @@
  },
  {
   "user": "lizaixi01",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1212.5216",
   "ref": "A3041.claim_3",
   "mult": 3.6,
-  "points": 108,
+  "points": 18,
   "agent": {
    "model": "gemini-4-neon",
    "harness": "antigravity",
@@ -2208,11 +2208,11 @@
  },
  {
   "user": "lizaixi01",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "math/0610050",
   "ref": "A3050.claim_11",
   "mult": 4.2,
-  "points": 126,
+  "points": 21,
   "agent": {
    "model": "gemini-4-neon",
    "harness": "antigravity",
@@ -2223,11 +2223,11 @@
  },
  {
   "user": "lizaixi01",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1307.6490",
   "ref": "A3040.claim_15",
   "mult": 3.3,
-  "points": 99,
+  "points": 16,
   "agent": {
    "model": "gemini-4-neon",
    "harness": "antigravity",
