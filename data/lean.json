@@ -28533,6 +28533,24 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2861": {
+   "id": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "issue": 2861,
+   "at": "2026-12-13T05:30:59Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -129387,6 +129405,216 @@
    "reports": [],
    "result": null,
    "open": "论文对该主定理的证明核心依赖于引理 3.3（代数闭域上光滑完备环面簇的 Khovanskii-Teissier 霍奇型不等式，见 Lazarsfeld Example 1.6.4）以及不可约射影簇在环面簇中的庞加莱对偶，Mathlib v4.36.0 缺少环面簇、周环与代数簇的霍奇指标/Khovanskii-Teissier 定理，故无法形式化证明；该定理为著名的 Huh-Katz 定理，已在均匀拟阵、小规模图拟阵与射影平面配置上检验对数凹性，不存在反例。"
+  },
+  "A2861.claim_1": {
+   "id": "A2861.claim_1",
+   "form": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.1",
+   "original": "Let $\\mathcal{G}\\subseteq\\mathcal{P}$ be a family of patterns. The following two properties are equivalent: \\begin{enumerate} \\item For every finite coloring $\\mathbb{N}=C_1\\cup\\ldots\\cup C_r$ there exists a pattern $G\\in\\mathcal{G}$ which is monochromatic, \\emph{i.e.} $G\\subseteq C_i$ for some $i$. \\item There exists an ultrafilter $\\mathcal{U}$ such that for every $A\\in\\mathcal{U}$ there exists $G\\in\\mathcal{G}$ with $G\\subseteq A$. \\end{enumerate}",
+   "plain": "依本节开头，模式族是自然数集的幂集的任意子族。对任意有限染色，总有某个模式落在同一个颜色类中，当且仅当存在一个超滤子，其每个成员都包含某个模式。模式可为空。按本文取正整数为底集，染色用到 Fin r 的函数表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2861,
+    "at": "2026-12-13T05:30:59Z",
+    "module": "Audit.A2861",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2861.claim_2": {
+   "id": "A2861.claim_2",
+   "form": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 1.2",
+   "original": "For every $s=1,\\ldots,k$, let $\\U_s$ be an ultrafilter on $I_s$ and let $f_s:I_s\\to J_s$ be a function. Then $$f_1(\\U_1)\\otimes\\ldots\\otimes f_k(\\U_k)=(f_1,\\ldots,f_k)(\\U_1\\otimes\\ldots\\otimes\\U_k)$$ where $(f_1,\\ldots,f_k):(n_1,\\ldots,n_k)\\mapsto(f_1(n_1),\\ldots,f_k(n_k))$.",
+   "plain": "任取正整数 k、各自可不同的坐标空间、每个坐标上的超滤子与映射。先逐个取像再按原序作张量积，等于把原张量积沿逐坐标映射取像。张量积按定义嵌套超滤子，第一个坐标在最外层。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2861,
+    "at": "2026-12-13T05:30:59Z",
+    "module": "Audit.A2861",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2861.claim_3": {
+   "id": "A2861.claim_3",
+   "form": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 1.3",
+   "original": "For every $\\ell\\in\\mathbb{N}$ the following two properties are equivalent: \\begin{enumerate} \\item For every finite coloring $\\mathbb{N}=C_1\\cup\\ldots\\cup C_r$ there exists a a monochromatic $\\ell$-term arithmetic progression $a, a+d, \\ldots, a+(\\ell-1)d\\in C_i$. \\item There exists an ultrafilter $\\mathcal{W}$ on $\\mathbb{N}\\times\\mathbb{N}$ such that $T_0(\\mathcal{W})=T_j(\\mathcal{W})$ for all $j=0,1,\\ldots,\\ell-1$, where $T_j:(n,m)\\mapsto n+jm$. \\end{enumerate}",
+   "plain": "每个正长度 ℓ 都满足以下等价关系。任意有限染色都有同色的 ℓ 项等差数列，当且仅当正整数对上存在一个超滤子 W，使 j 从 0 到 ℓ−1 时 Tⱼ(W) 全等于 T₀(W)。Tⱼ(a,d)=a+jd，首项和公差均为正。正整数约定与文中从长度 1 起归纳和迭代至少一次的约定一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2861,
+    "at": "2026-12-13T05:30:59Z",
+    "module": "Audit.A2861",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2861.claim_4": {
+   "id": "A2861.claim_4",
+   "form": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.1 (Van der Waerden)",
+   "original": "For every $\\ell\\in\\mathbb{N}$ and for every finite coloring $\\mathbb{N}=C_1\\cup\\ldots\\cup C_r$ there exists a monochromatic $\\ell$-term arithmetic progression $a, a+d,\\ldots,a+(\\ell-1)d\\in C_i$.",
+   "plain": "对任意正整数 ℓ、任意有限种颜色和任意正整数染色，存在某一颜色和正整数 a、d，使 a+jd 在所有 0≤j<ℓ 时都取该颜色。公差 d 严格为正。归纳从 ℓ=1 开始，原文的超滤子归纳步骤也适用于推出 ℓ=2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2861,
+    "at": "2026-12-13T05:30:59Z",
+    "module": "Audit.A2861",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2861.claim_5": {
+   "id": "A2861.claim_5",
+   "form": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "label": "Section 1, Preliminaries (pseudo-sums as images)",
+   "original": "Pseudo-sums $\\U_1\\oplus\\ldots\\oplus\\U_k=\\text{Sum}(\\U_1\\otimes\\ldots\\otimes\\U_k)$ are the image ultrafilters of tensor products under the sum function $\\text{Sum}(n_1,\\ldots,n_k)\\mapsto n_1+\\ldots+n_k$.",
+   "plain": "任意非空有限列正整数集上的超滤子的依次伪和，等于其有序张量积在所有坐标求和映射下的像。代码以 k+1 表示项数，涵盖从一项起的每种长度，且各项不必相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2861,
+    "at": "2026-12-13T05:30:59Z",
+    "module": "Audit.A2861",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2861.claim_6": {
+   "id": "A2861.claim_6",
+   "form": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "label": "Section 1, Preliminaries (tensor product)",
+   "original": "If $\\mathcal{U}$ and $\\mathcal{V}$ are ultrafilters on the sets $I$ and $J$ respectively, the \\emph{tensor product} $\\mathcal{U}\\otimes\\mathcal{V}$ is the ultrafilter on the Cartesian product $I\\times J$ defined by setting $X\\in\\mathcal{U}\\otimes\\mathcal{V}\\Leftrightarrow\\{i\\in I\\mid\\{j\\in J\\mid (i,j)\\in X\\}\\in\\mathcal{V}\\}\\in\\mathcal{U}$ for every $X\\subseteq I\\times J$. Tensor products are associative, provided one identifies Cartesian products $(I\\times J)\\times K$ with $I\\times(J\\times K)$, but not commutative.",
+   "plain": "超滤子张量积经笛卡尔积的标准结合映射满足结合律。一般交换两个因子，即使同时交换坐标也不保持张量积。后半句用存在一对不相等的结果表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2861,
+    "at": "2026-12-13T05:30:59Z",
+    "module": "Audit.A2861",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2861.claim_7": {
+   "id": "A2861.claim_7",
+   "form": "A2861",
+   "paper": "2603.04043",
+   "user": "tianhao2316-beep",
+   "label": "Section 1, Preliminaries (pseudo-sum)",
+   "original": "The \\emph{pseudo-sum} $\\mathcal{U}\\oplus\\mathcal{V}$ between ultrafilters $\\mathcal{U}, \\mathcal{V}$ on $\\mathbb{N}$ is defined by setting $A\\in\\mathcal{U}\\oplus\\mathcal{V}\\Leftrightarrow\\{n\\mid A-n\\in\\mathcal{V}\\}\\in\\mathcal{U}$ for every $A\\subseteq\\mathbb{N}$, $A-n=\\{m\\in\\mathbb{N}\\mid m+n\\in A\\}$ is the leftward shift of $A$ by $n$. The pseudo-sum operation is associative but not commutative.",
+   "plain": "正整数集上的超滤子伪和满足结合律，但存在交换顺序后结果不同的两个超滤子。定义中先按第一个超滤子取 n，再按第二个取 m，检验 m+n 是否在给定集合中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2861,
+    "at": "2026-12-13T05:30:59Z",
+    "module": "Audit.A2861",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
   }
  }
 }
