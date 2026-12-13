@@ -4317,13 +4317,6 @@
   "issue": 2801,
   "version": "v2"
  },
- "1507.03306": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T04:19:23Z",
-  "issue": 2803,
-  "version": "v2"
- },
  "1711.11176": {
   "user": "ff66ccff",
   "status": "claimed",
@@ -4644,5 +4637,12 @@
   "at": "2026-12-13T06:04:58Z",
   "issue": 2931,
   "version": "v1"
+ },
+ "1107.4776": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T06:06:49Z",
+  "issue": 2934,
+  "version": "v2"
  }
 }
