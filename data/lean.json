@@ -29642,6 +29642,159 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A2896": {
+   "id": "A2896",
+   "paper": "1208.3179",
+   "user": "lizaixi01",
+   "issue": 2896,
+   "at": "2026-12-13T05:51:11Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Theorem A",
+     "why": "该主定理陈述 $p>2$ 时有限扩张 $K/\\mathbb{Q}_p$ 的二维潜在 Barsotti-Tate Galois 表示的 Breuil-Mézard 猜想，依赖潜在晶体形变环 $R_{\\bar{r}}^{\\square,0,\\tau}$、Hilbert-Samuel 重数 $e(R/\\pi)$、惯性局部 Langlands 对应 $\\sigma(\\tau)$ 与 Serre 权，Mathlib v4.36.0 均不包含这些 $p$-adic Hodge 理论与形变理论定义。"
+    },
+    {
+     "label": "Theorem B",
+     "why": "该主定理断言全实域 $F$ 上满足适当条件的模 $p$ 二维 Galois 表示 $\\bar{\\rho}$ 的 Buzzard-Diamond-Jarvis 权猜想（即 $\\bar{\\rho}$ 在某 Serre 权 $\\sigma$ 下模化当且仅当其在每个 $v \\mid p$ 处有 Hodge 型 $\\sigma_v$ 的晶体提升），Mathlib v4.36.0 缺少 Hilbert 模形式、四元数代数自守形式、Serre 权与晶体 Galois 表示提升的定义。"
+    },
+    {
+     "label": "Proposition 2.1.1",
+     "why": "该命题断言固定 Hodge-Tate 权 $\\lambda$ 与惯性型 $\\tau$ 的潜在晶体框架形变环 $R_{\\bar{r}}^{\\square,\\lambda,\\tau}$ 的存在唯一性及其维数性质（引自 Kisin [kisindefrings]），Mathlib v4.36.0 缺少 Galois 形变环、潜在晶体表示与 $p$-adic Hodge 理论的基础定义。"
+    },
+    {
+     "label": "Lemma 2.1.2",
+     "why": "该引理断言非分歧特征扭转诱导潜在晶体形变环同构 $R_{\\bar{r}\\otimes\\bar{\\psi}}^{\\square,\\lambda,\\tau} \\cong R_{\\bar{r}}^{\\square,\\lambda,\\tau}$，依赖 Mathlib v4.36.0 中尚未形式化的潜在晶体形变环 $R_{\\bar{r}}^{\\square,\\lambda,\\tau}$。"
+    },
+    {
+     "label": "Theorem 2.1.3",
+     "why": "该定理为 Henniart 的惯性局部 Langlands 对应（存在 $\\mathrm{GL}_2(\\mathcal{O}_K)$ 的不可约表示 $\\sigma(\\tau)$ 刻画 $\\mathrm{GL}_2(K)$ 光滑不可约表示的 Weil-Deligne 参数限制），Mathlib v4.36.0 缺少 $\\mathrm{GL}_2(K)$ 的光滑表示论、Weil-Deligne 表示及局部 Langlands 对应。"
+    },
+    {
+     "label": "Conjecture 2.1.5",
+     "why": "该条目是论文陈述的一般 Breuil-Mézard 猜想（Conjecture 而非已证结论），且涉及 Mathlib v4.36.0 缺失的潜在晶体形变环、Hilbert-Samuel 重数与惯性型分解数 $n_{\\lambda,\\tau}(\\sigma)$。"
+    },
+    {
+     "label": "Theorem 3.2.4",
+     "why": "该定理断言酉群代数自守形式 Hecke 代数 $\\mathbb{T}^T_{\\lambda,\\tau}(U,\\mathcal{O})_{\\mathfrak{m}}$ 上存在连续 Galois 表示 $\\rho_{\\mathfrak{m}}: G_{F^+,T} \\to \\mathcal{G}_2(\\mathbb{T})$ 且在 $p$ 处为潜在晶体表示，Mathlib v4.36.0 缺少酉群自守形式空间、Hecke 代数与群概形 $\\mathcal{G}_2$ 的定义。"
+    },
+    {
+     "label": "Proposition 4.3.2",
+     "why": "该命题引自 [blggU2] Proposition A.2.1 给出 $\\mathrm{GL}_2(\\overline{\\mathbb{F}}_p)$ 有限不可约子群成为 adequate 子群的分类；论文明确声明不给出 adequate 的定义（引自 [jack]），且 Mathlib v4.36.0 中没有 Thorne 的 adequate 子群定义与相关有限群表示分类。"
+    },
+    {
+     "label": "Lemma 4.3.9",
+     "why": "该拼补引理刻画 Taylor-Wiles-Kisin 拼补模 $M_\\infty$ 上定义的重数 $\\mu'_\\sigma(\\bar{r})$、支撑与 $R_\\infty$-模的 Hilbert-Samuel 重数关系，Mathlib v4.36.0 缺少拼补构造、形变环与 Hilbert-Samuel 重数理论。"
+    },
+    {
+     "label": "Lemma 4.3.10",
+     "why": "该引理断言 $\\mu'_\\sigma(\\bar{r}) \\neq 0$ 当且仅当 $\\sigma \\in W(\\bar{r})$ 并蕴含局部晶体提升的存在性，依赖 Mathlib v4.36.0 中缺失的全局 Serre 权集合 $W(\\bar{r})$、拼补重数 $\\mu'_\\sigma(\\bar{r})$ 与局部潜在晶体形变环。"
+    },
+    {
+     "label": "Lemma 4.4.1",
+     "why": "该引理断言潜在 Barsotti-Tate 表示必为潜在对角化（potentially diagonalizable）表示，依赖 $p$-adic Hodge 理论、潜在晶体表示连通分支及 Breuil-Kisin 模理论，均不在 Mathlib v4.36.0 中。"
+    },
+    {
+     "label": "Lemma 4.4.2",
+     "why": "该引理断言非分歧正则权 $\\sigma_a$ 的潜在晶体提升必为潜在对角化表示，依赖潜在晶体形变环与潜在对角化定义，Mathlib v4.36.0 中均缺失。"
+    },
+    {
+     "label": "Corollary 4.4.3",
+     "why": "该推论给出潜在对角化情形下的拼补重数等式 $\\prod_{v\\mid p} e(R_{\\bar{r}|_{G_{F_{\\tilde{v}}}}}^{\\square,\\lambda_v,\\tau_v}/\\pi) = \\sum_\\sigma (\\prod_v n_{\\lambda_v,\\tau_v}(\\sigma_v)) \\mu'_\\sigma(\\bar{r})$，依赖 Mathlib v4.36.0 缺失的潜在晶体形变环、拼补重数与 Hilbert-Samuel 重数。"
+    },
+    {
+     "label": "Lemma 4.5.2",
+     "why": "该引理断言潜在 Barsotti-Tate 的 Breuil-Mézard 方程组至多有一解（等价于分解矩阵 $n_{0,\\tau}(\\sigma)$ 诱导的线性映射单射，即使限制在驯分歧行列式类型 $\\tau$ 上），其陈述与证明依赖 Henniart 惯性型 $\\sigma(\\tau)$、$\\mathrm{GL}_2(k)$ 模 $p$ Grothendieck 群分解数及 Brauer-Nesbitt/Serre 满射定理，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary 4.5.3",
+     "why": "该推论给出 Breuil-Mézard 方程解的中心特征条件 $\\sigma|_{k^\\times} = (\\bar{\\varepsilon}\\det\\bar{r})^{-1}\\circ\\mathrm{Art}_K$，依赖局部类域论 Artin 互反律 $\\mathrm{Art}_K$、Serre 权中心特征及 Lemma 4.5.2 的分解方程，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Theorem 4.5.5",
+     "why": "该定理给出潜在对角化表示的局部 Breuil-Mézard 公式，依赖潜在晶体形变环、潜在对角化概念、Hilbert-Samuel 重数与局部 Serre 权，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary 4.5.6",
+     "why": "该推论证明潜在 Barsotti-Tate 表示的 Breuil-Mézard 公式并推出 Theorem A，依赖潜在晶体形变环、Hilbert-Samuel 重数与惯性型分解数，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary 4.5.9",
+     "why": "该推论断言 $W^{\\mathrm{explicit}}(\\bar{r}) = W^{\\mathrm{BT}}(\\bar{r}) = W^{\\mathrm{cris}}(\\bar{r})$，依赖非分歧扩域上的显式/Barsotti-Tate/晶体 Serre 权集合定义，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma 5.1.1",
+     "why": "该引理断言 $\\mathrm{GL}_2(K)$ 的无穷维容许光滑不可约 $\\overline{\\mathbb{F}}_p$-表示 $\\bar{\\pi}$ 若对一切带某中心特征的 Henniart 型 $\\sigma(\\tau)$ 满足 $\\mathrm{Hom}_{\\mathrm{GL}_2(\\mathcal{O}_K)}(\\bar{\\sigma}(\\tau), \\bar{\\pi})=0$ 则 $\\bar{\\pi}=0$，Mathlib v4.36.0 缺少 $p$-adic 群光滑容许表示论与 Henniart 型理论。"
+    },
+    {
+     "label": "Lemma 5.1.3",
+     "why": "该引理是 Lemma 5.1.1 在非分裂四元数代数 $D^\\times$ 上的对应版本，依赖 $D^\\times$ 的光滑容许 $\\overline{\\mathbb{F}}_p$-表示与 Jacquet-Langlands 对应下的四元数型 $\\sigma_D(\\tau)$，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma 5.2.5",
+     "why": "该引理断言给定局部形变商环 $R_v$ 时存在全实域 $F$ 上与 Hilbert 模形式对应的全局 Galois 提升 $\\rho: G_F \\to \\mathrm{GL}_2(\\mathcal{O})$，依赖固定行列式框架形变环与 Hilbert 模形式 Galois 表示，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma 5.3.6",
+     "why": "该引理断言四元数模形式空间与 Hecke 代数在指定局部形变类型下非零并产生所需 Galois 提升，依赖四元数代数自守形式、Shimura 曲线上同调与固定行列式形变环，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma 5.4.3",
+     "why": "该引理是四元数情形的 Taylor-Wiles-Kisin 拼补引理（断言拼补模 $M$ 的支撑交 $\\mathrm{Spec}\\,R^{\\tau,\\psi}_S$ 的每个不可约分支及其维数），Mathlib v4.36.0 缺少四元数拼补框架与形变环理论。"
+    },
+    {
+     "label": "Proposition 5.4.4",
+     "why": "该命题断言全局四元数拼补重数分解为局部重数之积 $\\mu'_\\sigma(\\bar{\\rho}) = \\prod_{v\\mid p} \\mu_{\\sigma_v}(\\bar{\\rho}|_{G_{F_v}})$，依赖 Mathlib v4.36.0 缺失的拼补模、四元数模形式与局部 Breuil-Mézard 重数。"
+    },
+    {
+     "label": "Corollary 5.4.5",
+     "why": "该推论刻画拼补情形下全局 Serre 权满足 $\\bar{\\rho}$ 为权 $\\sigma$ 模化当且仅当对每个 $v\\mid p$ 有 $\\mu_{\\sigma_v}(\\bar{\\rho}|_{G_{F_v}}) > 0$，依赖 Mathlib v4.36.0 缺失的模形式权与 Breuil-Mézard 重数定义。"
+    },
+    {
+     "label": "Corollary 5.5.4",
+     "why": "该推论给出与四元数代数 $D$ 相容的模 $p$ 表示 $\\bar{\\rho}$ 在 $D$ 上为权 $\\sigma$ 模化的充要条件（各 $v\\mid p$ 处有 $\\sigma_v \\in W^{\\mathrm{BT}}$），依赖四元数代数模形式与潜在 Barsotti-Tate 权集，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary 5.5.6",
+     "why": "该推论即 Theorem B（Buzzard-Diamond-Jarvis 猜想），由 Corollary 5.5.4 与 Corollary 4.5.9 推出，依赖四元数代数模形式、Serre 权与晶体提升，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Proposition A.1",
+     "why": "该附录命题断言局部 Galois 表示 $\\bar{r}_K: G_K \\to \\mathrm{GL}_2(\\overline{\\mathbb{F}}_p)$ 可全局实现为某全实域上的 Galois 表示（在 $p$ 处局部同构），依赖局部域绝对 Galois 群、Moret-Bailly 定理与局部-全局实现理论，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Theorem A.2",
+     "why": "该附录定理给出全实域上奇二维模 $p$ Galois 表示的潜在自守性/潜在模性结果（含给定惯性型与 Hodge-Tate 权），依赖潜在模性理论与自守 Galois 表示，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary A.3",
+     "why": "该附录推论将局部表示 $\\bar{r}_K$ 全局实现为全实域上具有指定局部性质的模 Galois 表示，依赖 Proposition A.1、Theorem A.2 与 Hilbert 模形式，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Theorem A.4",
+     "why": "该附录定理将局部表示 $\\bar{r}_K$ 实现为 CM 域上酉群自守模 Galois 表示并满足充分（adequate）像假设，依赖酉群自守形式、基变换与 adequate 子群理论，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Corollary A.5",
+     "why": "该附录推论给出最终的局部-到-全局实现结果（在 CM 域 $F$ 上使所有 $v\\mid p$ 处局部同构于 $\\bar{r}_K$ 且满足第 4 节全部全局假设），依赖 Theorem A.4 与酉群自守形式，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma B.5.1",
+     "why": "该附录 B 勘误引理修正 [kisinfmc] Lemma 2.2.11，断言对 $\\mathrm{Supp}(M_\\infty)$ 中的素理想 $\\mathfrak{p} \\in \\mathrm{Spec}\\,\\bar{R}_\\infty$ 剩余域维数 $\\dim_{\\kappa(\\mathfrak{p})}(M_\\infty \\otimes \\kappa(\\mathfrak{p})) = 1$，依赖 [kisinfmc] 的拼补模 $M_\\infty$、四元数模形式与局部形变环 $\\bar{R}_\\infty$，Mathlib v4.36.0 均缺失。"
+    },
+    {
+     "label": "Lemma B.5.2",
+     "why": "该附录 B 勘误引理修正 [kisinfmc] Proposition 2.2.15，给出滤层商 $M_\\infty^i / M_\\infty^{i-1} \\neq 0$ 与各 $v\\mid p$ 处 $\\mu_{\\sigma_{v,i}}(\\bar{\\rho}|_{G_{F_v}}) > 0$ 的等价性，依赖 [kisinfmc] 的拼补滤层与 Breuil-Mézard 重数，Mathlib v4.36.0 均缺失。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -137499,6 +137652,34 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A2896.claim_1": {
+   "id": "A2896.claim_1",
+   "form": "A2896",
+   "paper": "1208.3179",
+   "user": "lizaixi01",
+   "label": "Lemma 4.5.1",
+   "original": "\\begin{lem}\n\\label{lem: linear algebra lemma}Let $k$ be a field.\n\\begin{enumerate}\n\\item If for $i=1,\\dots,n$ we have injective linear maps $\\alpha_i:V_i\\into W_i$ between $k$-vector spaces, then $\\alpha_1\\otimes\\cdots\\otimes\\alpha_n:V_1\\otimes\\cdots\\otimes V_n\\to W_1\\otimes\\cdots\\otimes W_n$ is also injective.\n\\item If for $i=1,\\dots,n$ we have linear maps $\\alpha_i:V_i\\to W_i$ between $k$-vector spaces and nonzero elements $w_i\\in W_i$ such that $w_1\\otimes\\cdots\\otimes w_n\\in\\Im(\\alpha_1\\otimes\\cdots\\otimes\\alpha_n)$, then for each $i$, $w_i\\in\\Im(\\alpha_i)$.\n\\item Let $I$ be a (possibly infinite) set and $\\alpha:\\Z_{\\ge 0}^m\\to\\Z_{\\ge 0}^I$ a map that extends to an injective linear map $\\alpha:\\Q^m\\to\\Q^I$. Suppose that $v\\in\\Q^m$, with $\\alpha(v)\\in\\Z_{\\ge 0}^I$ and that for some $n\\ge 1$, $v$ satisfies $v^{\\otimes n}\\in(\\Z^m)^{\\otimes n}_{\\ge 0}$. Then $v\\in\\Z_{\\ge 0}^m$.\n\\end{enumerate}\n\\end{lem}",
+   "plain": "设 $k$ 为任意域：(1) 若 $\\alpha_1,\\dots,\\alpha_n : V_i \\hookrightarrow W_i$ 是 $k$-向量空间之间的单射线性映射，则其张量积映射 $\\bigotimes_{i=1}^n \\alpha_i : \\bigotimes_{i=1}^n V_i \\to \\bigotimes_{i=1}^n W_i$ 也是单射；(2) 若 $\\alpha_i : V_i \\to W_i$ 是 $k$-线性映射，$w_i \\in W_i$ 均非零且纯张量 $w_1 \\otimes \\cdots \\otimes w_n$ 落在 $\\bigotimes_{i=1}^n \\alpha_i$ 的像中，则对每个 $i$ 均有 $w_i \\in \\operatorname{Im}(\\alpha_i)$；(3) 设 $I$ 为（可能无限的）集合，$\\alpha : \\mathbb{Q}^m \\to \\mathbb{Q}^I$ 是单射 $\\mathbb{Q}$-线性映射且将 $\\mathbb{Z}_{\\ge 0}^m$ 映入 $\\mathbb{Z}_{\\ge 0}^I$；若 $v \\in \\mathbb{Q}^m$ 满足 $\\alpha(v) \\in \\mathbb{Z}_{\\ge 0}^I$ 且存在 $n \\ge 1$ 使张量幂 $v^{\\otimes n}$ 落在标准张量基的非负整数线性组合锥 $(\\mathbb{Z}^m)^{\\otimes n}_{\\ge 0}$ 中，则 $v \\in \\mathbb{Z}_{\\ge 0}^m$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2896,
+    "at": "2026-12-13T05:51:11Z",
+    "module": "Audit.A2896",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
