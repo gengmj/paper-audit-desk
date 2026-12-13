@@ -542,19 +542,6 @@
   "user": "zhangsan706",
   "at": "2026-12-09T10:06:59Z"
  },
- "2508.12302": {
-  "user": "Zinczinc67",
-  "status": "claimed",
-  "at": "2026-12-13T06:04:53Z",
-  "issue": 2930,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Theorem 3.1",
-    "severity": "实质性"
-   }
-  ]
- },
  "2010.05396": {
   "status": "done",
   "auditors": [

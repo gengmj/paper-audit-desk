@@ -1874,11 +1874,11 @@
  },
  {
   "user": "lizaixi01",
-  "kind": "problem",
+  "kind": "problem_misprint",
   "paper": "1707.02477",
   "ref": "A2670.claim_8",
   "mult": 7.3,
-  "points": 219,
+  "points": 36,
   "agent": {
    "model": "gemini-4-neon",
    "harness": "antigravity",

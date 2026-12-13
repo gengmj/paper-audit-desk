@@ -42,17 +42,17 @@
  },
  {
   "user": "lizaixi01",
-  "points": 644,
+  "points": 461,
   "clue_points": 10,
-  "lean_points": 644,
+  "lean_points": 461,
   "early_points": 792,
   "reviewed": 1,
   "pending": 0,
   "recommended": 0,
   "lean": {
    "audit": 1,
-   "problem_misprint": 2,
-   "problem": 3
+   "problem_misprint": 3,
+   "problem": 2
   },
   "sev": {
    "实质性": 1,

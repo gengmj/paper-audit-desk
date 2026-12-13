@@ -765,6 +765,23 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "1707.02477",
+  "sev": "笔误",
+  "title": "Section III.D, Eq. (16) (Approximate model S-subproblem closed-form update via printed soft-thresholding operator)",
+  "text": "在近似模型 (12) 中，使用第 3.C 节印刷版软阈值算子 R_Δ（第二分支印作 x < Δ 而非 x < -Δ），对任意正维数 I₁, I₂, I₃、λ > 0、μ > 0 及任意三阶张量 Y, X, Γ₁，式 (16) 给出的 S* = R_{λ/μ}(Y - X + Γ₁/μ) 是近似模型 S-子问题 λ ‖S‖₁ + ⟨Γ₁, Y - X - S⟩ + (μ/2) ‖Y - X - S‖_F² 的全局极小点。因印刷版 R_Δ 的条件笔误，该命题不成立（例如 Y = X = Γ₁ = 0, λ = μ = 1 时 S* 各分量为 1，目标值大于取 S = 0 时的 0）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2670.claim_8",
+  "issue": 2670,
+  "at": "2026-12-13T06:34:55Z"
+ },
+ {
   "paper": "2501.15444",
   "sev": "笔误",
   "title": "Proposition 4.3",
