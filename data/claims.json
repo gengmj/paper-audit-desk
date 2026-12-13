@@ -3083,22 +3083,6 @@
   "user": "gengmj",
   "at": "2026-12-10T08:52:11Z"
  },
- "1302.6445": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:02:28Z",
-  "issue": 2621,
-  "lead_for": [
-   {
-    "label": "Section 3.3, Example onevertex (Closed Form of f_2^{(3)}(z))",
-    "severity": "轻微"
-   },
-   {
-    "label": "Section 4.2, Example (Eq. 4.10, Aexample for P(A_{2m,2n}))",
-    "severity": "轻微"
-   }
-  ]
- },
  "1206.4002": {
   "status": "done",
   "auditors": [
@@ -4642,6 +4626,13 @@
   "status": "claimed",
   "at": "2026-12-13T04:25:23Z",
   "issue": 2808,
+  "version": "v1"
+ },
+ "1304.2692": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T04:28:49Z",
+  "issue": 2813,
   "version": "v1"
  }
 }

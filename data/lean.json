@@ -25198,6 +25198,291 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2804": {
+   "id": "A2804",
+   "paper": "1302.6445",
+   "user": "lizaixi01",
+   "issue": 2804,
+   "at": "2026-12-13T04:28:12Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1",
+     "why": "这是 Broadhurst-Kreimer 的锯齿图周期猜想（本文未证明，仅在外部文献 [ZZ] 中证明），且 Mathlib 缺乏 φ^4 锯齿图 Z_n 的高维 Feynman 位置空间积分与一般多圈收敛理论。"
+    },
+    {
+     "label": "Lemma 2.1",
+     "why": "涉及非交换形式幂级数环 ℂ⟨⟨X⟩⟩ 中的 Drinfeld 结合子 Z、Chen 迭代路径积分及切基点正则化极限与多值解析延拓，Mathlib v4.36.0 均无对应基础设施。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "涉及 ℂ \\ {0, 1} 上绕 0、1 回路的单值群（monodromy）算子 M_0, M_1 及非交换幂级数中的 Drinfeld 结合子 Z，Mathlib 缺乏多值解析函数的单值群与 KZ 方程基本解理论。"
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "以迭代路径积分定义的多重多对数函数 L_w(z) 与多重多对数级数 Li_{k_1,...,k_r}(z) 的展开关系；Mathlib 缺乏多重多对数 L_w 的递归迭代积分定义与分支选择理论。"
+    },
+    {
+     "label": "Example 2.4",
+     "why": "为 Lemma 2.3 在深度 r = 1 时的特例，同样依赖 Mathlib 中尚未形式化的多重多对数函数 L_w(z) 与经典多对数 Li_n(z)。"
+    },
+    {
+     "label": "Theorem 2.5",
+     "why": "F. Brown 的单值多重多对数（SVMP）基 {P_w(z)} 存在唯一性、洗牌代数结构及在 O Ō 上线性无关性定理，依赖多值解析延拓、单值群与非交换洗牌 Hopf 代数，Mathlib 均缺失。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "涉及以整系数多重 zeta 值环 H(ℤ) 为系数的完备自由 Lie 代数 Lie_{H(ℤ)}⟨⟨X⟩⟩ 中 Drinfeld 结合子共轭方程解 x_1' 的存在性，Mathlib 缺乏多重 zeta 值洗牌代数与完备自由 Lie 级数。"
+    },
+    {
+     "label": "Example 2.8",
+     "why": "权 2 单值多重多对数 P_{00}, P_{01}, P_{10}, P_{11} 与 Bloch-Wigner 双对数 D(z) 的显式公式，依赖 Theorem 2.5 构造的 SVMP 基与 Mathlib 缺失的复多对数 Li_2。"
+    },
+    {
+     "label": "Example 2.9",
+     "why": "权 4 单值多重多对数中来自 x_1' 的 ζ(3) 修正项系数 c_w，依赖 Lemma 2.6 的非交换 Lie 级数 x_1' 与多重多对数 L_w。"
+    },
+    {
+     "label": "Example 2.10",
+     "why": "深度 1 单值多重多对数 P_{0^{n_0} 1 0^{n_1}} 用经典多对数 Li_k 表示的公式，依赖 Mathlib 缺失的 SVMP 定义与复多对数函数 Li_k。"
+    },
+    {
+     "label": "Corollary 2.12",
+     "why": "SVMP 基元 P_w 关于总权（MZV 权与多对数权之和）的齐次性，依赖 Theorem 2.5 与 Lemma 2.6 中 SVMP 生成级数与权滤过框架。"
+    },
+    {
+     "label": "Example 2.15",
+     "why": "权 11 以下单值 MZV 代数 H^{sv} 与整环 H^{sv}(ℤ) 的生成元及 Galois 余作用公式，依赖 Motivic/MZV 霍普夫余作用 Δ 与高权 MZV 关系表，Mathlib 缺失。"
+    },
+    {
+     "label": "Lemma 2.17",
+     "why": "SVMP 生成级数 P_{x_0, x_1} 与 x_1' 在 S_3 Möbius 变换群下的变换恒等式，依赖非交换幂级数环中多值生成级数 L_{x_0,x_1} 与 Drinfeld 结合子 Z。"
+    },
+    {
+     "label": "Corollary 2.18",
+     "why": "关于三项 Drinfeld 结合子乘积 X = Z_{a,b} Z_{b,c} Z_{c,a} 的恒等式 X̃_{x_0, x_1'} X_{x_0, x_1} = 1，直接依赖非交换幂级数环上的 Drinfeld 结合子与 x_1'。"
+    },
+    {
+     "label": "Example 2.20",
+     "why": "SVMP 反全纯原函数积分 ∫_0 P_w(z)/(z̄-a) dz̄ 在字长 ≤ 2 与 3 时的显式展开，依赖 Theorem 2.5 与 Definition 2.19 中的 SVMP 积分算子。"
+    },
+    {
+     "label": "Proposition 2.21",
+     "why": "SVMP 反全纯积分在 z → 0 处的正则化极限公式 lim_{z→0} z ∂_z ∫_0 P(z)/(z̄-a) dz̄ = δ_{a,0} P(0)，依赖 SVMP 空间 P 与正则化极限基础设施。"
+    },
+    {
+     "label": "Proposition 2.22",
+     "why": "SVMP 反全纯积分在 z → 1 处的正则化极限公式，依赖 Proposition 2.21 与 SVMP 空间 P 及正则化极限。"
+    },
+    {
+     "label": "Lemma 2.23",
+     "why": "SVMP 上全纯积分算子 ∫_0 dz/(z-a) 与反全纯积分算子 ∫_0 dz̄/(z̄-b) 的对易子公式，依赖 SVMP 空间 P 与正则化求值算子。"
+    },
+    {
+     "label": "Lemma 2.27",
+     "why": "模低权 MZV 理想 I_{|w|} 下 SVMP 积分与 P_w^0 的同余关系，依赖多值多重多对数 P_w^0、SVMP 积分算子与 MZV 理想 I_n。"
+    },
+    {
+     "label": "Theorem 2.29",
+     "why": "SVMP 双微分代数 A 上平面积分的留数定理 (1/π) ∫_ℂ f d^2z = res_∞(F) - res_0(F) - res_1(F)，依赖 A 中函数在 0, 1, ∞ 的对数 Laurent 展开（式 2.38-2.40）与流形 Stokes 定理，Mathlib 缺失。"
+    },
+    {
+     "label": "Example 2.31",
+     "why": "Bloch-Wigner 双对数高次幂 ∫_ℂ D(z)^4, ∫_ℂ D(z)^6 的显式 MZV 计算（由计算机代数得出），依赖 Theorem 2.29、D(z) 与权 11 MZV g_{335}。"
+    },
+    {
+     "label": "Theorem 2.33",
+     "why": "整系数单值多重多对数模 P^{sv}_n 在 S_3 变换、微分、积分、留数与平面积分下的稳定性，全面依赖 SVMP 基、x_1'、正则化极限与 Theorem 2.29。"
+    },
+    {
+     "label": "Corollary 2.34",
+     "why": "有理双微分代数 A^{sv} 的封闭性与留数/平面积分落在 H^{sv} 中的推论，直接依赖 Theorem 2.33。"
+    },
+    {
+     "label": "Example 3.2",
+     "why": "顺序图函数 f_I^{(λ)} 与 f_2^{(λ)} 的定义说明性示例（其中 f_2^{(2)}, f_2^{(3)} 的闭式结果已在 Example 3.10 中正式形式化）。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "why": "一般 d 维任意图的图函数积分收敛当且仅当满足全部子图红外/紫外幂次计数条件（Weinberg 幂次计数定理），Mathlib 缺乏多圈 Feynman 积分的 Weinberg 收敛定理与扇区分解理论。"
+    },
+    {
+     "label": "Lemma 3.6",
+     "why": "四维顺序图函数 f_w^{(1)}(z) 收敛当且仅当字 w 以 2 开头，证明依赖一般多圈 Feynman 积分的 Weinberg 幂次计数定理（Lemma 3.4）。"
+    },
+    {
+     "label": "Corollary 3.7",
+     "why": "四维顺序图周期 P(G_w) 收敛当且仅当字 w 以 2 开头并以 2 结尾，同样依赖 Weinberg 幂次计数定理（Lemma 3.4）。"
+    },
+    {
+     "label": "Lemma 3.8",
+     "why": "一般图函数 f_G^{(λ)} 的三条一般性质（共轭对称、单值性与在 ℂ \\ {0,1} 上的实解析性），其中 (G3) 实解析性本文甚至未给出证明而引用筹备中论文 [PropGF] 的参数表示理论，Mathlib 亦缺乏多变量 Feynman 参数表示。"
+    },
+    {
+     "label": "Corollary 3.9",
+     "why": "四维顺序图函数 f_w^{(1)}(z) 在 ℂ \\ {0, 1} 上的实解析性，依赖 Gegenbauer 级数函数类 C_{p,q}^{(λ)} 的构造（Propositions 3.13-3.16），Mathlib 缺乏 Gegenbauer 多项式与高维球谐展开。"
+    },
+    {
+     "label": "Example 3.10 (other formulas: Gegenbauer series, inversion, integral representation, and f_2^{(1)})",
+     "why": "Example 3.10 中除已形式化的 f_2^{(2)} 与 f_2^{(3)} 闭式公式之外的其余公式涉及 Gegenbauer 多项式 C_n^{(λ)} 的级数展开与球面正交性、Bloch-Wigner 双对数 D(z) 及对所有实数 λ > 1 的积分表示，Mathlib 缺乏 Gegenbauer 多项式正交性与复双对数 Li_2。"
+    },
+    {
+     "label": "Example 3.12",
+     "why": "验证 ‖x ± e_1‖^{-2λ} 属于 Gegenbauer 展开函数类 C_{0,2λ}^{(λ)}，依赖 Mathlib 缺失的 Gegenbauer 多项式定义与生成函数展开。"
+    },
+    {
+     "label": "Proposition 3.13",
+     "why": "函数类 C_{p,q}^{(λ)} 中函数在 ℝ^d \\ ({0} ∪ {‖z‖=1}) 上的实解析性，依赖 Gegenbauer 多项式级数与多元实解析函数理论（Mathlib 缺乏 Gegenbauer 多项式及多变量实解析级数逐项解析延拓）。"
+    },
+    {
+     "label": "Proposition 3.14",
+     "why": "函数类 C_{p,q}^{(λ)} 对乘法 (C1) 与卷积核积分 (C2) 的封闭性，证明依赖附录 A 中的 Dougall 线性化公式与 Gegenbauer 多项式高维球面正交性，Mathlib 缺失。"
+    },
+    {
+     "label": "Proposition 3.15",
+     "why": "四维顺序图函数 f_w^{(1)} ∈ C_{0,2}^{(1)}，依赖 Gegenbauer 函数类 C_{p,q}^{(λ)} 与 Proposition 3.14。"
+    },
+    {
+     "label": "Proposition 3.16",
+     "why": "平移缩放顺序图函数 f_w^{(1)}((y+e_1)/2) ∈ C_{0,2}^{(1)}，依赖 Gegenbauer 函数类 C_{p,q}^{(λ)} 与 Proposition 3.14。"
+    },
+    {
+     "label": "Lemma 3.19",
+     "why": "完备化图 Γ 的图函数收敛当且仅当所有至多含一个外部顶点的子图满足紫外幂次计数条件，依赖多圈 Feynman 积分的 Weinberg 幂次计数定理（Lemma 3.4）。"
+    },
+    {
+     "label": "Theorem 3.20",
+     "why": "一般 d 维任意加权完备图的图函数在 S_4 外部顶点置换与 Möbius 变换下的不变性，涉及任意维多变量带奇异核的共形反演 x_i ↦ x_i/‖x_i‖^2 换元积分公式，Mathlib 缺乏多元反演 Jacobian 与一般加权图积分收敛性框架。"
+    },
+    {
+     "label": "Example 3.21",
+     "why": "完全图 K_4 与 K_5 的四维图函数计算，依赖 Bloch-Wigner 双对数 D(z)、Theorem 3.20 与 P(K_4) = 6ζ(3) 的四维三圈 Feynman 积分求值。"
+    },
+    {
+     "label": "Proposition 3.22",
+     "why": "在顶点 z 处追加一条边所满足的 d 维微分方程，证明依赖 d 维 Laplace 算子的分布 Green 函数 Δ^{(d)} ‖y-z‖^{-2λ} = -4π^{λ+1}/Γ(λ) δ^{(d)}(y-z) 及球坐标 Laplacian，Mathlib 缺乏分布理论与高维球坐标 Laplacian。"
+    },
+    {
+     "label": "Example 3.23",
+     "why": "对 f_2^{(λ)} 验证 Proposition 3.22 中的微分方程，依赖 Proposition 3.22 及复 Wirtinger 偏微分 ∂_z, ∂_{z̄} 算子。"
+    },
+    {
+     "label": "Example 3.24",
+     "why": "六顶点图 G_6 的图函数无法用 SVMP 表示且满足特定偏微分方程，依赖 SVMP 空间 B、Bloch-Wigner 双对数与广义超对数。"
+    },
+    {
+     "label": "Theorem 3.26",
+     "why": "四维情形在空间 B^0 中用 SVMP 积分算子唯一求逆追加边微分方程，依赖 Proposition 3.22、SVMP 空间 B^0、Gegenbauer 函数类 C_{1,1}^{(1)} 及复平面可去奇点定理。"
+    },
+    {
+     "label": "Example 3.27",
+     "why": "利用 Theorem 3.26 与多重多对数重新推导 f_2^{(1)}(z)，依赖 SVMP 积分与多重多对数 L_w。"
+    },
+    {
+     "label": "Corollary 3.28",
+     "why": "四维顺序图函数 f_w^{(1)} 作为微分方程塔在 B^0 中的唯一解，直接依赖 Theorem 3.26、Corollary 3.9 与 Theorem 3.20。"
+    },
+    {
+     "label": "Corollary 3.29",
+     "why": "四维顺序图函数 f_w^{(1)} 的 SVMP 递推积分公式及 f_w^{(1)} ∈ B^{0sv}_{2|w|}，直接依赖 Theorem 3.26、Corollary 3.28 与 Theorem 2.33。"
+    },
+    {
+     "label": "Corollary 3.30",
+     "why": "四维顺序图周期 P(G_w) ∈ H^{sv}(ℤ)_{2|w|-1}，直接依赖 Corollary 3.29 与整系数单值 MZV 环 H^{sv}(ℤ)。"
+    },
+    {
+     "label": "Example 3.31",
+     "why": "阶梯图函数 f_{20^{n-1}}^{(1)} 与轮图周期 P(WS_{n+1}) = C(2n,n) ζ(2n-1) 的闭式推导，依赖 Corollary 3.29、SVMP 与高阶复多对数 Li_k。"
+    },
+    {
+     "label": "Example 3.33",
+     "why": "图 14 中六顶点图利用卷积积由计算机代数求得权 6 SVMP 表达式，依赖 Remark 3.32 的超对数卷积与 SVMP。"
+    },
+    {
+     "label": "Example 3.35",
+     "why": "利用 Lemma 3.34 与 Theorem 2.29 计算四辐轮图周期 P(WS_4) = 20ζ(5)，依赖 Bloch-Wigner 双对数 D(z) 与 SVMP 留数定理。"
+    },
+    {
+     "label": "Proposition 4.2",
+     "why": "四维顺序图函数 f_{2w}(z) 模 MZV 理想 I_{2|w|} 的闭式同余公式，依赖 Corollary 3.29、Lemma 2.27 及多值多重多对数 P_w^0。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "顺序图周期 P(G_{2w2}) 模非平凡 MZV 乘积空间 H_{>0}^2 的同余公式，依赖 Proposition 4.2、正则化 MZV ζ_w 与 MZV 代数 H。"
+    },
+    {
+     "label": "Example 4.4",
+     "why": "w = ∅ 与 w = 1 时由 Theorem 4.3 与 Corollary 3.30 推导 P(G_{22}) = 6ζ(3) 和 P(G_{212}) = 20ζ(5)，依赖 Theorem 4.3 与正则化 MZV 洗牌关系。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "哪些顺序图 G_w（可加 01 边）为未完备原始 φ^4 图的平面图对偶的分类定理（Z_n, A_{m,n}, B_{m,n}），Mathlib 缺乏平面图嵌入、面度与平面图对偶图理论，且原文本身用图 8 与省略号描述三族图。"
+    },
+    {
+     "label": "Proposition 4.6",
+     "why": "锯齿图周期 P(Z_n)（n ≥ 4）模 MZV 乘积空间 H_{>0}^2 用 Hoffman 基 ζ(2,...,2,3,2,...,2) 表示的公式，依赖平面图对偶的 Feynman 周期不变性、Theorem 4.3 与 MZV 代数。"
+    },
+    {
+     "label": "Corollary 4.7",
+     "why": "锯齿图猜想在模非平凡 MZV 乘积意义下成立，依赖 Proposition 4.6 与 Zagier [Zagier] 关于 ζ(2^a, 3, 2^b) 的深层 MZV 求值定理，Mathlib 均无。"
+    },
+    {
+     "label": "Corollary 4.8",
+     "why": "锯齿图猜想对 n ≤ 13 圈成立，原文证明依赖 Maple 软件包 polylog_procedures 与 zeta_procedures 计算并验证权 ≤ 23 的 MZV 余作用。"
+    },
+    {
+     "label": "Corollary 4.9",
+     "why": "A 型与 B 型 φ^4 图周期属于 H^{sv}(ℤ)_{2m+2n+5} 且模 H_{>0}^2 由含三个 1/3 槽位的 2-串 MZV 给出，依赖 Corollary 3.30、Theorem 4.3 与 Lemma 4.5。"
+    },
+    {
+     "label": "Example 4.10",
+     "why": "偶数参数 A 型 φ^4 图周期 P(A_{2m,2n}) 模非平凡 MZV 乘积空间 H_{>0}^2 的展开式（式 4.10）：一方面，图族 A_{2m,2n} 在文中仅通过图 8 与平面图对偶定义，其周期为 4(2m+2n+3) 维 Feynman 积分，且 Mathlib 缺乏平面图对偶、多重 zeta 值代数及 H_{>0}^2；另一方面，将 Lemma 4.5 中 w = (01)^m 2 (01)^n（字长 2m+2n+1 为奇数）直接代入 Theorem 4.3 可见式 (4.10) 与 Theorem 4.3 相差一个整体因子 -2（漏掉系数 2 且整体符号相反，且需 m, n ≥ 1），但在实数域中证明某线性组合不落入 H_{>0}^2 依赖尚未被证明的 MZV 超越性/权分次猜想，故在 Lean 中不借助超越性公理既无法忠实证明也无法忠实反证。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "二维单内顶点有理乘积图函数积分化为从原点出发的射线/线段围道积分之和，证明依赖多极点复有理函数沿直线射线的复对数分支抵消与 Proposition 5.2，复围道积分在 Mathlib 中需大量手工分支追踪基础设施。"
+    },
+    {
+     "label": "Example 5.4",
+     "why": "图 17 中单内顶点二维图函数 f_{G_1}, f_{G_2} 的显式求值，依赖由图形定义的有向全纯/反全纯边图（图 17）及 Lemma 5.3。"
+    },
+    {
+     "label": "Example 5.5",
+     "why": "图 17 中双内顶点二维图函数 f_{G_3}, f_{G_4} 的显式求值，依赖 Bloch-Wigner 双对数 D(z) 及对 Lemma 5.3 的迭代应用。"
+    },
+    {
+     "label": "Theorem 5.7",
+     "why": "二维完备有向全纯/反全纯图函数在 S_4 外部顶点置换与 Möbius 变换下的不变性，依赖二维奇异复平面多变量 Feynman 积分的换元理论，Mathlib 缺乏对应框架。"
+    },
+    {
+     "label": "Conjecture 5.8",
+     "why": "任意二维图函数属于双微分代数 A^{sv} 的猜想（非待证定理），且依赖 SVMP 空间 A^{sv}。"
+    },
+    {
+     "label": "Conjecture 5.9",
+     "why": "任意二维完备原始图周期属于单值 MZV 代数 H^{sv} 的猜想（非待证定理），且依赖单值 MZV 代数 H^{sv}。"
+    },
+    {
+     "label": "Example 5.11",
+     "why": "图 19 中两张具体二维有向图的胞腔 zeta 值 P_-(Γ_1), P_=(Γ_1), P_-(Γ_2), P_=(Γ_2) 计算，依赖图形定义与多重积分到 ζ(2), ζ(3) 的求值。"
+    },
+    {
+     "label": "Conjecture 5.12",
+     "why": "二维完备原始图周期最高权部分模 H_{>0}^2 等于全纯与反全纯胞腔 zeta 值之和的猜想（非待证定理），且依赖 MZV 权分次与胞腔 zeta 值。"
+    },
+    {
+     "label": "Example 5.13",
+     "why": "在假定 Conjecture 5.12 的前提下得出图 19 中 P(Γ_1)=0 与 P(Γ_2)=4ζ(3)，依赖未证明猜想与图形定义。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -111266,6 +111551,146 @@
     "at": "2026-12-13T04:27:16Z",
     "module": "Audit.A2802",
     "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2804.claim_1": {
+   "id": "A2804.claim_1",
+   "form": "A2804",
+   "paper": "1302.6445",
+   "user": "lizaixi01",
+   "label": "Lemma 3.18",
+   "original": "Let $G$ be a graph with three labeled vertices $0,1,z$. Then $G$ has a unique completion. In dimensions three and four the completed graph has integer edge-weights if $G$ has integer edge-weights.",
+   "plain": "对任意有限顶点集 V、互不相同的三个标记顶点 0, 1, z 以及实对称无自环边权函数 w，在任意维数 d > 2 下，G 都存在唯一的完备化（加入无穷远顶点 ∞，只添加/修改与 ∞ 相连的边以及 0-1 边，使得所有内部顶点加权度为 2d/(d-2)，四个外部顶点 0, 1, z, ∞ 加权度均为 0）。此外，当 d = 3 或 d = 4 且 G 的所有边权均为整数时，该唯一完备化的所有边权也均为整数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2804,
+    "at": "2026-12-13T04:28:12Z",
+    "module": "Audit.A2804",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2804.claim_2": {
+   "id": "A2804.claim_2",
+   "form": "A2804",
+   "paper": "1302.6445",
+   "user": "lizaixi01",
+   "label": "Example 3.10 (Closed form of f_2^{(2)})",
+   "original": "For $\\lambda=2$ we obtain $f_2^{(2)}(z)=\\frac{1}{z\\overline{z}(z-1)(\\overline{z}-1)}$.",
+   "plain": "按定义 3.1 与例 3.2，λ = 2（即 d = 6 维）时的三价单顶点图函数 f_2^{(2)}(z) = π^{-3} ∫_{ℝ^6} (‖x‖^4 ‖x-e_1‖^4 ‖x-z‖^4)^{-1} d^6x 对所有 z ∈ ℂ \\ {0, 1} 满足 f_2^{(2)}(z) = 1 / (z z̄ (z-1)(z̄-1))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2804,
+    "at": "2026-12-13T04:28:12Z",
+    "module": "Audit.A2804",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2804.claim_3": {
+   "id": "A2804.claim_3",
+   "form": "A2804",
+   "paper": "1302.6445",
+   "user": "lizaixi01",
+   "label": "Example 3.10 (Closed form of f_2^{(3)})",
+   "original": "For $\\lambda=3$ we have $f_2^{(3)}(z)=\\frac{2z\\overline{z}-z-\\overline{z}+2}{2[z\\overline{z}(z-1)(\\overline{z}-1)]^2}$.",
+   "plain": "照原文印刷版写：按定义 3.1 与例 3.2，λ = 3（即 d = 8 维）时的图函数 f_2^{(3)}(z) = π^{-4} ∫_{ℝ^8} (‖x‖^6 ‖x-e_1‖^6 ‖x-z‖^6)^{-1} d^8x 对所有 z ∈ ℂ \\ {0, 1} 等于 (2 z z̄ - z - z̄ + 2) / (2 (z z̄ (z-1)(z̄-1))^2)。印刷版存在常数笔误：由 Schwinger 参数积分或式 (3.17) 可精确算出正确值为 (2 z z̄ - z - z̄ + 2) / (8 (z z̄ (z-1)(z̄-1))^2)，原文漏乘了式 (3.17) 前置系数 1 / (Γ(3)(3-1)) = 1/4，致使所有 z ≠ 0, 1 处均相差 4 倍，在 z = -1 处反证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2804,
+    "at": "2026-12-13T04:28:12Z",
+    "module": "Audit.A2804",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2804.claim_4": {
+   "id": "A2804.claim_4",
+   "form": "A2804",
+   "paper": "1302.6445",
+   "user": "lizaixi01",
+   "label": "Lemma 3.34",
+   "original": "Let $f:\\mathbb{R}^d\\rightarrow\\mathbb{R}$ be a function that depends after the introduction of angular coordinates (3.32) on $r$ and $\\phi^1$ only. Let $f_\\mathbb{C}(z)$ with $z=r\\exp(\\mathrm{i}\\phi^1)$ be its complex counterpart. Then $\\frac{1}{\\pi^{d/2}}\\int_{\\mathbb{R}^d}f(z)\\mathrm{d}^dz=\\frac{1}{(2\\mathrm{i})^{d-2}\\sqrt{\\pi}\\Gamma((d-1)/2)}\\int_{\\mathbb{C}}f_\\mathbb{C}(z)(z-\\overline{z})^{d-2}\\mathrm{d}^2z$.",
+   "plain": "照原文印刷版写：对任意整数维数 d ≥ 3（第 3 节总约定 d = 2λ+2 > 2）以及任意可积且在球坐标 (3.32) 下仅依赖 r 与 φ^1 的实函数 f : ℝ^d → ℝ，记其共轭对称复对应函数为 f_ℂ : ℂ → ℝ（满足 f_ℂ(z̄) = f_ℂ(z) 且 f(x) = f_ℂ(x_0 + i√(‖x‖^2 - x_0^2))），则式 (3.43) 成立。印刷版遗漏了“d 为偶数”的条件：当 d ≥ 3 为奇数时，(z - z̄)^{d-2} 关于 z ↦ z̄ 为奇函数而 f_ℂ 为偶函数，故右端平面积分恒为 0（原文证明最后一步将 2∫_0^π dφ^1 改写为 ∫_0^{2π} dφ^1 仅对偶数 d 成立）；取 d = 3 与径向高斯函数 f(x) = exp(-‖x‖^2) 得左端为 1、右端为 0，从而反证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2804,
+    "at": "2026-12-13T04:28:12Z",
+    "module": "Audit.A2804",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2804.claim_5": {
+   "id": "A2804.claim_5",
+   "form": "A2804",
+   "paper": "1302.6445",
+   "user": "lizaixi01",
+   "label": "Proposition 5.2",
+   "original": "Let $a,b\\in\\mathbb{C}$ and $R>\\max\\{|a|,|b|\\}$, then $\\frac{1}{\\pi}\\int_{|x|<R}\\frac{1}{x-a}\\mathrm{d}^2x=-\\overline{a}$ and $\\frac{1}{\\pi}\\int_{|x|<R}\\frac{1}{x-a}\\frac{1}{\\overline{x}-\\overline{b}}\\mathrm{d}^2x=\\ln\\frac{R^2}{|a-b|^2}+O(R^{-2})$.",
+   "plain": "对任意 a ∈ ℂ 与 R > |a|，二维圆盘积分 π^{-1} ∫_{|x|<R} (x - a)^{-1} d^2x = -ā；且对任意互不相同的 a, b ∈ ℂ（a ≠ b 为 ln(R^2/|a-b|^2) 有定义且积分收敛所需的自然定义域条件），当 R → ∞ 时，π^{-1} ∫_{|x|<R} ((x-a)(x̄-b̄))^{-1} d^2x - ln(R^2 / |a-b|^2) = O(R^{-2})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2804,
+    "at": "2026-12-13T04:28:12Z",
+    "module": "Audit.A2804",
+    "name": "prove_claim_5",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
