@@ -28037,6 +28037,22 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A2823": {
+   "id": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "issue": 2823,
+   "at": "2026-12-13T04:56:44Z",
+   "version": "v3",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -125649,6 +125665,790 @@
    "reports": [],
    "result": null,
    "open": "论文的证明本身不完整：证明里出现未定义的集合 $X$（原文『Let $Y = V \\setminus N_G[u]$ and $X' = N_G(u) \\setminus X$』，但 $X$ 从未定义；后文又写『by the minimality condition on $X$』），无法照抄。独立路线也卡住：需要证明 $\\delta(G)\\ge 4$ 时 $\\mathrm{diam}(G)\\le 2$ 且由 $\\iota(\\overline{G})\\ge 3$ 推出 $|N_G(x)\\cap N_G(y)|\\ge 2$（原文这一步是对的），再对 $\\delta$ 做精细的计数；我试过把它化成纯计数不等式但没找到完整的不变量。反例搜索：对小图（$n\\le 8$，$\\delta\\le 4$）枚举没有找到违背者，$\\delta=4$ 时 $K_{4,4}$、$K_{4,4,4}$、$C_5$ 的补、Petersen 均满足。"
+  },
+  "A2823.claim_1": {
+   "id": "A2823.claim_1",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Let $\\mC,\\mD \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ be codes. We have: $(\\mC^\\perp)^\\perp=\\mC$; $\\dim_{\\F_q}(\\mC^\\perp)= km-\\dim_{\\F_q}(\\mC)$; $(\\mC \\cap \\mD)^\\perp=\\mC^\\perp + \\mD^\\perp$, and $(\\mC + \\mD)^\\perp=\\mC^\\perp \\cap \\mD^\\perp$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意两个 k×m Delsarte 秩度量码（即 F_q-线性子空间）C, D，关于迹内积 ⟨M, N⟩ = Tr(M N^t) 的对偶满足：(C^⊥)^⊥ = C，dim(C^⊥) = km - dim(C)，(C ∩ D)^⊥ = C^⊥ + D^⊥，以及 (C + D)^⊥ = C^⊥ ∩ D^⊥。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_2": {
+   "id": "A2823.claim_2",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 6",
+   "original": "Let $M, N \\in \\mbox{Mat}(k\\times m, \\F_q)$. We have $\\langle M, N \\rangle= \\sum_{i=1}^m M_i \\cdot N_i$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意 k×m 矩阵 M, N，迹内积 ⟨M, N⟩ = Tr(M N^t) 等于两矩阵对应列向量标准点积之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_3": {
+   "id": "A2823.claim_3",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Theorem 8",
+   "original": "Let $\\mC \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ be a non-zero code, and let $d:=\\mbox{minrk}(\\mC)$. We have $\\dim_{\\F_q} (\\mC) \\le \\max \\{ k,m\\} (\\min \\{ k,m\\}-d+1).$ Moreover, for any $1 \\le d \\le \\min \\{k,m \\}$ there exists a non-zero code $\\mC \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ of minimum rank $d$ which attains the upper bound.",
+   "plain": "对任意有限域 F_q、正整数 k, m：(1) 对任意非零 Delsarte 码 C ⊆ Mat(k×m, F_q)，记 d = minrk(C)，有 dim(C) ≤ max(k, m)(min(k, m) - d + 1)；(2) 对任意满足 1 ≤ d ≤ min(k, m) 的整数 d，存在最小秩为 d 且维数达到该上界的非零码 C（即 MRD 码）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_4": {
+   "id": "A2823.claim_4",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Proposition 15",
+   "original": "Let $C \\subseteq \\F_{q^m}^k$ be a Gabidulin code. For any basis $\\mG$ of $\\F_{q^m}$ over $\\F_q$, $\\mC_{\\mG}(C) \\subseteq \\mbox{Mat}(k\\times m, \\F_q)$ is a Delsarte rank-metric code with $\\dim_{\\F_q} \\mC_{\\mG}(C)=m \\cdot \\dim_{\\F_{q^m}}(C).$ Moreover, $\\mC_{\\mG}(C)$ has the same rank distribution as $C$. In particular we have $\\mbox{maxrk}(C)=\\mbox{maxrk}(\\mC_{\\mG}(C))$, and if $C \\neq 0$ then $\\mbox{minrk}(C)= \\mbox{minrk}(\\mC_{\\mG}(C))$.",
+   "plain": "对任意有限域扩张 E/F（次数 [E:F] = m ≥ 1）、正整数 k、Gabidulin 码 C ⊆ E^k 及 E 在 F 上的任意基 G，关联矩阵像集 C_G(C) 构成 Mat(k×m, F) 的 F-线性子空间（Delsarte 码），其 F-维数等于 m·dim_E(C)，且与 C 具有相同的秩分布，特别地 maxrk 相等，且当 C 非零时 minrk 相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_5": {
+   "id": "A2823.claim_5",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Proposition 20",
+   "original": "For every basis $\\mG$ of $\\F_{q^m}$ over $\\F_q$ there exists a unique orthogonal basis $\\mG'$.",
+   "plain": "对任意有限域扩张 E/F（次数 [E:F] = m ≥ 1，|F| = q）及 E 在 F 上的任意有序基 G = (γ_1, ..., γ_m)，存在唯一的有序基 G' = (γ'_1, ..., γ'_m) 满足迹正交条件 Trace(γ'_i γ_j) = δ_{ij}，其中 Trace(α) = ∑_{r=0}^{m-1} α^{q^r}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_6": {
+   "id": "A2823.claim_6",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Theorem 21",
+   "original": "Let $C \\subseteq \\F_{q^m}^k$ be a Gabidulin code, and let $\\mG$, $\\mG'$ be orthogonal bases of $\\F_{q^m}$ over $\\F_q$. We have $\\mC_{\\mG'}(C^\\perp)= \\mC_{\\mG}(C)^\\perp.$ In particular, if we set $\\mC:=\\mC_{\\mG}(C)$, then $C$ has the same rank distribution as $\\mC$, and $C^\\perp$ has the same rank distribution as $\\mC^\\perp$.",
+   "plain": "设 E/F 为次数 m ≥ 1 的有限域扩张，k ≥ 1，C ⊆ E^k 为 Gabidulin 码，G 与 G' 为 E/F 的一对迹正交基，则 C_{G'}(C^⊥) = C_G(C)^⊥；特别地，令 C_D = C_G(C)，则 C 与 C_D 秩分布相同，C^⊥ 与 C_D^⊥ 秩分布相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_7": {
+   "id": "A2823.claim_7",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 26",
+   "original": "Let $U \\subseteq \\F_q^k$ be a subspace. We have $\\dim_{\\F_q} \\mbox{Mat}_U(k \\times m, \\F_q)=m \\cdot \\dim_{\\F_q}(U)$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意子空间 U ⊆ F_q^k，列空间包含于 U 的所有 k×m 矩阵构成的子空间 Mat_U(k×m, F_q) 满足 dim(Mat_U) = m·dim(U)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_8": {
+   "id": "A2823.claim_8",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 27",
+   "original": "Let $U \\subseteq \\F_q^k$ be a subspace. We have $\\mbox{Mat}_U(k \\times m, \\F_q)^\\perp=\\mbox{Mat}_{U^\\perp}(k \\times m, \\F_q)$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意子空间 U ⊆ F_q^k，有 Mat_U(k×m, F_q)^⊥ = Mat_{U^⊥}(k×m, F_q)，其中 U^⊥ 是 U 关于 F_q^k 标准内积的正交补。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_9": {
+   "id": "A2823.claim_9",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 28",
+   "original": "Let $\\mC \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ be a code, and let $U \\subseteq \\F_q^k$ be a subspace. Denote by $s$ the dimension of $U$ over $\\F_q$. We have $|\\mC \\cap \\mbox{Mat}_U(k \\times m, \\F_q)|= \\frac{|\\mC|}{ q^{m(k-s)}} |\\mC^\\perp \\cap \\mbox{Mat}_{U^\\perp}(k \\times m, \\F_q)|$.",
+   "plain": "对任意有限域 F_q（|F_q| = q）、正整数 k, m、码 C ⊆ Mat(k×m, F_q) 及维数为 s 的子空间 U ⊆ F_q^k，在有理数意义下成立 |C ∩ Mat_U| = (|C| / q^{m(k-s)}) · |C^⊥ ∩ Mat_{U^⊥}|。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_10": {
+   "id": "A2823.claim_10",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 29",
+   "original": "Let $0 \\le t,s \\le k$ be integers, and let $X \\subseteq \\F_q^k$ be a subspace of dimension $t$ over $\\F_q$. The number of subspaces $U \\subseteq \\F_q^k$ such that $X \\subseteq U$ and $\\dim_{\\F_q}(U)=s$ is $\\begin{bmatrix} k-t \\\\ s-t \\end{bmatrix}$.",
+   "plain": "对任意有限域 F_q（|F_q| = q）、正整数 k、满足 0 ≤ t, s ≤ k 的整数以及维数为 t 的子空间 X ⊆ F_q^k，包含 X 且维数为 s 的子空间 U ⊆ F_q^k 的个数等于 q-二项式系数 [k-t ; s-t]_q（按定义 23 在整数上定义，s < t 时为 0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_11": {
+   "id": "A2823.claim_11",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 30",
+   "original": "Let $\\mC \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ be a code. Denote by $(A_i)_{i \\in \\N}$ the rank distribution of $\\mC$. Let $0 \\le s \\le k$ be an integer. We have $\\sum_{\\substack{U \\subseteq \\F_q^k \\\\ \\dim_{\\F_q}(U)=s}} |\\mC \\cap \\mbox{Mat}_U(k \\times m, \\F_q)| = \\sum_{i=0}^k A_i \\begin{bmatrix} k-i \\\\ k-s \\end{bmatrix}$.",
+   "plain": "对任意有限域 F_q、正整数 k, m、码 C ⊆ Mat(k×m, F_q)（秩分布为 A_i）以及整数 0 ≤ s ≤ k，所有 s 维子空间 U ⊆ F_q^k 上 |C ∩ Mat_U| 之和等于 ∑_{i=0}^k A_i [k-i ; k-s]_q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_12": {
+   "id": "A2823.claim_12",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Theorem 31",
+   "original": "Let $\\mathcal{C} \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ be a code. Let ${(A_i)}_{i \\in \\N}$ and ${(B_j)}_{j \\in \\N}$ be the rank distributions of $\\mC$ and $\\mC^\\perp$, respectively. For any integer $0 \\le \\nu \\le k$ we have $\\sum_{i=0}^{k-\\nu} A_i \\begin{bmatrix} k-i \\\\ \\nu \\end{bmatrix} = \\frac{|\\mC|}{q^{m\\nu}} \\sum_{j=0}^{\\nu} B_j \\begin{bmatrix} k-j \\\\ \\nu-j \\end{bmatrix}$.",
+   "plain": "Delsarte 秩度量码的 MacWilliams 矩恒等式：对任意有限域 F_q、正整数 k, m、码 C ⊆ Mat(k×m, F_q)（C 与 C^⊥ 的秩分布分别记为 A_i 和 B_j）及任意整数 0 ≤ ν ≤ k，在有理数中成立 ∑_{i=0}^{k-ν} A_i [k-i ; ν]_q = (|C| / q^{mν}) ∑_{j=0}^ν B_j [k-j ; ν-j]_q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_13": {
+   "id": "A2823.claim_13",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Corollary 33",
+   "original": "Let $\\mathcal{C} \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ be a code. Let ${(A_i)}_{i \\in \\N}$ and ${(B_j)}_{j \\in \\N}$ be the rank distributions of $\\mC$ and $\\mC^\\perp$, respectively. For $\\nu=0,...,k$ define $a_{\\nu}^k:= \\frac{q^{m\\nu}}{|\\mC|} \\sum_{i=0}^{k-\\nu} A_i \\begin{bmatrix} k-i \\\\ \\nu \\end{bmatrix}.$ The $B_j$'s are given by the recursive formula $B_0=1$, $B_{\\nu}= a_\\nu^k - \\sum_{j=0}^{\\nu-1} B_j \\begin{bmatrix} k-j \\\\ \\nu-j \\end{bmatrix}$ for $\\nu=1,...,k$, $B_\\nu=0$ for $\\nu > k$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及码 C ⊆ Mat(k×m, F_q)，记 A_i, B_j 分别为 C 与 C^⊥ 的秩分布，并按原文定义 a_ν^k，则 B_0 = 1，对所有 1 ≤ ν ≤ k 有 B_ν = a_ν^k - ∑_{j=0}^{ν-1} B_j [k-j ; ν-j]_q，且对所有 ν > k 有 B_ν = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_14": {
+   "id": "A2823.claim_14",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Corollary 37",
+   "original": "The rank distribution of a code $\\mC$ determines the rank distribution of the dual code $\\mC^\\perp$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意两个码 C_1, C_2 ⊆ Mat(k×m, F_q)，若 C_1 与 C_2 的秩分布完全相同，则其对偶码 C_1^⊥ 与 C_2^⊥ 的秩分布也完全相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_15": {
+   "id": "A2823.claim_15",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Corollary 41",
+   "original": "If a code $\\mC$ is MRD, then $\\mC^\\perp$ is also MRD.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意码 C ⊆ Mat(k×m, F_q)，若 C 是 MRD 码（含零码），则其对偶码 C^⊥ 也是 MRD 码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_16": {
+   "id": "A2823.claim_16",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Proposition 43",
+   "original": "Let $\\mC \\subsetneq \\mbox{Mat}(k\\times m, \\F_q)$ be a non-zero code. We have $\\mbox{minrk}(\\mC^\\perp) \\le \\min \\{ k,m\\} - \\mbox{minrk}(\\mC)+2.$ Moreover, the bound is attained if and only if $\\mC$ is MRD.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意非零真子空间码 C ⊊ Mat(k×m, F_q)，有 minrk(C^⊥) ≤ min(k, m) - minrk(C) + 2，且等号成立当且仅当 C 是 MRD 码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_17": {
+   "id": "A2823.claim_17",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Corollary 44",
+   "original": "The rank distribution of a non-zero MRD code $\\mC \\subseteq \\mbox{Mat}(k\\times m, \\F_q)$ only depends on $k$, $m$ and $\\mbox{minrk}(\\mC)$.",
+   "plain": "固定有限域 F_q 及正整数 k, m，任意两个具有相同最小秩的非零 MRD 码 C_1, C_2 ⊆ Mat(k×m, F_q) 具有完全相同的秩分布。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_18": {
+   "id": "A2823.claim_18",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Proposition 47",
+   "original": "Let $\\mC \\subseteq \\mbox{Mat}(k\\times m, \\F_q)$ be a code. We have $\\dim_{\\F_q}(\\mC) \\le \\max \\{ k,m\\} \\cdot \\mbox{maxrk}(\\mC).$ Moreover, for any choice of $0 \\le D \\le \\min \\{ k,m\\}$ there exists a code $\\mC \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ with maximum rank equal to $D$ and attaining the upper bound.",
+   "plain": "对任意有限域 F_q、正整数 k, m：(1) 任意码 C ⊆ Mat(k×m, F_q) 满足 dim(C) ≤ max(k, m)·maxrk(C)；(2) 对任意 0 ≤ D ≤ min(k, m)，存在最大秩为 D 且维数达到该上界的码 C（即最优反码）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_19": {
+   "id": "A2823.claim_19",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Proposition 49",
+   "original": "Let $\\mC \\subseteq \\mbox{Mat}(k\\times m, \\F_q)$ be a non-zero code. We have $\\mbox{minrk}(\\mC) \\le \\mbox{maxrk}(\\mC^\\perp)+1$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意非零码 C ⊆ Mat(k×m, F_q)，有 minrk(C) ≤ maxrk(C^⊥) + 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_20": {
+   "id": "A2823.claim_20",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 52",
+   "original": "Let $\\mC \\subseteq \\mbox{Mat}(k\\times m, \\F_q)$ be a non-zero MRD code with minimum rank $d$, and let ${(A_i)}_{i \\in \\N}$ be the rank distribution of $\\mC$. Then $A_{d+\\ell}>0$ for all $0 \\le \\ell \\le \\min \\{k,m\\}-d$.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意最小秩为 d 的非零 MRD 码 C ⊆ Mat(k×m, F_q)，对所有 0 ≤ ℓ ≤ min(k, m) - d，均有 A_{d+ℓ}(C) > 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_21": {
+   "id": "A2823.claim_21",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Proposition 53",
+   "original": "Let $0 \\le D \\le \\min \\{ k,m\\}-1$ be an integer, and let $\\mC \\subseteq \\mbox{Mat}(k\\times m,\\F_q)$ be an $\\F_q$-subspace with $\\dim_{\\F_q}(\\mC) =\\max \\{k,m \\} \\cdot D$. The following facts are equivalent. (1) $\\mC$ is an optimal anticode. (2) $\\mC \\cap \\mD =\\{0\\}$ for all non-zero MRD codes $\\mD \\subseteq \\mbox{Mat}(k\\times m,\\F_q)$ with $\\mbox{minrk}(\\mD)=D+1$.",
+   "plain": "对任意有限域 F_q、正整数 k, m、整数 0 ≤ D ≤ min(k, m) - 1 及满足 dim(C) = max(k, m)·D 的码 C ⊆ Mat(k×m, F_q)，以下等价：(1) C 是最优反码；(2) 对所有最小秩为 D + 1 的非零 MRD 码 D ⊆ Mat(k×m, F_q)，均有 C ∩ D = {0}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_22": {
+   "id": "A2823.claim_22",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Theorem 54",
+   "original": "If $\\mC$ is an optimal anticode, then $\\mC^\\perp$ is also an optimal anticode.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意码 C ⊆ Mat(k×m, F_q)，若 C 是最优反码，则其对偶码 C^⊥ 也是最优反码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_23": {
+   "id": "A2823.claim_23",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Proposition 55",
+   "original": "Let $\\mC \\subseteq \\mbox{Mat}(k\\times m, \\F_q)$ be a code. We have $\\mbox{maxrk}(\\mC) \\ge \\min \\{ k,m\\}-\\mbox{maxrk}(\\mC^\\perp).$ Moreover, the bound is attained if and only if $\\mC$ is an optimal anticode.",
+   "plain": "对任意有限域 F_q、正整数 k, m 及任意码 C ⊆ Mat(k×m, F_q)，有 maxrk(C) ≥ min(k, m) - maxrk(C^⊥)，且等号成立当且仅当 C 是最优反码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_24": {
+   "id": "A2823.claim_24",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Lemma 59",
+   "original": "Let $1 \\le k \\le m$ and $0 \\le r \\le k$ be integers. We have $n_q(k\\times m, r,0)=\\begin{bmatrix} m \\\\ r \\end{bmatrix} \\cdot \\prod_{i=0}^{r-1} (q^k-q^i)$.",
+   "plain": "对任意有限域 F_q（|F_q| = q）及满足 1 ≤ k ≤ m、0 ≤ r ≤ k 的整数，Mat(k×m, F_q) 中秩为 r 的矩阵个数 n_q(k×m, r, 0) 等于 [m ; r]_q · ∏_{i=0}^{r-1} (q^k - q^i)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_25": {
+   "id": "A2823.claim_25",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Theorem 62",
+   "original": "Let $1 \\le k \\le m$ and $1 \\le h \\le k$ be integers. For all $0 \\le r \\le k$ the numbers $n_q(r,h):=n_q(k\\times m, r,h)$ are recursively computed by the following formulas: $n_q(0,h)=1$; $n_q(r,h) = q^{mr-1}(\\begin{bmatrix} k \\\\ r \\end{bmatrix} +(q-1) \\begin{bmatrix} k-h \\\\ r \\end{bmatrix}) - \\sum_{j=0}^{r-1} n_q(j,h) \\begin{bmatrix} k-j \\\\ r-j \\end{bmatrix}$ if $1 \\le r \\le k-h$; $n_q(r,h) = q^{mr-1} \\begin{bmatrix} k \\\\ r \\end{bmatrix} - \\sum_{j=0}^{r-1} n_q(j,h) \\begin{bmatrix} k-j \\\\ r-j \\end{bmatrix}$ if $k-h+1 \\le r \\le k$.",
+   "plain": "对任意有限域 F_q（|F_q| = q）及整数 1 ≤ k ≤ m、1 ≤ h ≤ k、0 ≤ r ≤ k，秩为 r 且 h-迹（前 h 个对角元之和）为 0 的 k×m 矩阵个数 n_q(k×m, r, h) 满足原文分段递推公式：r = 0 时为 1；1 ≤ r ≤ k - h 时为 q^{mr-1}([k;r]_q + (q-1)[k-h;r]_q) - ∑_{j=0}^{r-1} n_q(j,h)[k-j;r-j]_q；k - h + 1 ≤ r ≤ k 时为 q^{mr-1}[k;r]_q - ∑_{j=0}^{r-1} n_q(j,h)[k-j;r-j]_q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_26": {
+   "id": "A2823.claim_26",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Example 63 (Table 1)",
+   "original": "Let $q=4$, $k=3$, $m=4$. Theorem \\ref{formule} allows us to compute all the values of $n_4(3\\times 4,r,h)$ as in Table \\ref{tab}: h=1: 1, 2283, 381780, 3810240; h=2: 1, 1515, 336468, 3856320; h=3: 1, 132, 337428, 3855552.",
+   "plain": "对四元域 F_4 上的 3×4 矩阵，照印刷版表 1 给出所有 n_4(3×4, r, h)（h ∈ {1,2,3}, r ∈ {0,1,2,3}）的数值：h=1 对应 1, 2283, 381780, 3810240；h=2 对应 1, 1515, 336468, 3856320；h=3 对应 1, 132, 337428, 3855552。注：印刷版表 1 中 h=3, r=1 一项印作 132，实际应为 1323（漏印末位数字 3），故印刷版命题为假，可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "refute_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_27": {
+   "id": "A2823.claim_27",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Theorem 64",
+   "original": "Let $\\mathcal{C} \\subseteq \\mbox{Mat}(k \\times m, \\F_q)$ be a code. Let ${(A_i)}_{i \\in \\N}$ and ${(B_j)}_{j \\in \\N}$ be the rank distributions of $\\mC$ and $\\mC^\\perp$, respectively. We have $B_j=\\frac{1}{|\\mC|} \\sum_{i=0}^k A_i \\sum_{s=0}^k {(-1)}^{j-s} q^{ms+ \\binom{j-s}{2}} \\begin{bmatrix} k-s \\\\ k-j \\end{bmatrix} \\begin{bmatrix} k-i \\\\ s \\end{bmatrix}$ for $j =0,...,k$.",
+   "plain": "附录 A 中 Delsarte 显式 MacWilliams 恒等式：对任意有限域 F_q、正整数 k, m、码 C ⊆ Mat(k×m, F_q)（C 与 C^⊥ 的秩分布分别记为 A_i, B_j）及任意 0 ≤ j ≤ k，在有理数中成立 B_j = (1/|C|) ∑_{i=0}^k A_i ∑_{s=0}^k (-1)^{j-s} q^{ms + C(j-s, 2)} [k-s ; k-j]_q [k-i ; s]_q，其中 C(n, 2) = n(n-1)/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2823.claim_28": {
+   "id": "A2823.claim_28",
+   "form": "A2823",
+   "paper": "1410.1333",
+   "user": "lizaixi01",
+   "label": "Theorem 65",
+   "original": "Let $1 \\le k \\le m$, $1 \\le h \\le k$ and $0 \\le r \\le k$ be integers. The number of $k \\times m$ matrices over $\\F_q$ having rank $r$ and zero $h$-trace is $n_q(k\\times m, r,h)=\\frac{1}{q} \\sum_{s=0}^k {(-1)}^{r-s} q^{ms+ \\binom{r-s}{2}} \\begin{bmatrix} k-s \\\\ k-r \\end{bmatrix} ( \\begin{bmatrix} k \\\\ s \\end{bmatrix} + (q-1) \\begin{bmatrix} k-h \\\\ s \\end{bmatrix})$.",
+   "plain": "附录 A 中 n_q(k×m, r, h) 的显式公式：对任意有限域 F_q（|F_q| = q）及整数 1 ≤ k ≤ m、1 ≤ h ≤ k、0 ≤ r ≤ k，有 n_q(k×m, r, h) = (1/q) ∑_{s=0}^k (-1)^{r-s} q^{ms + C(r-s, 2)} [k-s ; k-r]_q ([k;s]_q + (q-1)[k-h;s]_q)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2823,
+    "at": "2026-12-13T04:56:44Z",
+    "module": "Audit.A2823",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }

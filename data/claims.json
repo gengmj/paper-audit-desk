@@ -1391,19 +1391,6 @@
   "user": "ff66ccff",
   "at": "2026-12-10T03:18:55Z"
  },
- "1410.1333": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T19:35:08Z",
-  "issue": 2677,
-  "version": "v3",
-  "lead_for": [
-   {
-    "label": "Sec.5 Example Table: values of n_4(3x4,r,h)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1603.08453": {
   "status": "done",
   "auditors": [
