@@ -1,6 +1,7 @@
 """审计包（2026-12-12 起）：每条命题附证明或反例，或写明 open（不超过 1/3）；覆盖全部结论才冻结。"""
 import sys, unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lean_check  # noqa: E402
@@ -53,6 +54,84 @@ class Rule(unittest.TestCase):
 
     def test_all_skipped_is_not_checked(self):
         self.assertEqual(lean_check.package_problems(dict(claims=[], skipped=[dict(label='T1', why='x')]), ''), [])
+
+    def test_reversed_attachment_polarity(self):
+        for negation in ('¬ claim_1', 'Not claim_1', 'Not (claim_1)'):
+            with self.subTest(negation=negation):
+                src = LEAN + f'\ntheorem prove_claim_1 :\n  /- 目标 -/ {negation} := by trivial\n'
+                src += 'theorem refute_claim_2 : claim_2 := by trivial\n'
+                self.assertEqual(lean_check.package_problems(meta(), src), [
+                    'prove_claim_1 写成了否定类型 ¬ claim_1，若为反例请改名为 refute_claim_1',
+                    'refute_claim_2 写成了正向类型 claim_2，若为证明请改名为 prove_claim_2，若为反例请写 ¬ claim_2',
+                ])
+
+    def test_attachment_polarity_ignores_comments_and_accepts_refutation_forms(self):
+        src = LEAN + '''
+/- /- 嵌套注释 -/
+theorem prove_claim_1 : ¬ claim_1 := by trivial
+theorem refute_claim_2 : claim_2 := by trivial
+-/
+-- theorem refute_claim_2 : claim_2 := by trivial
+'''
+        for target in ('¬ claim_2', 'Not claim_2', 'claim_2 /- 前提 -/ → False'):
+            with self.subTest(target=target):
+                refute = f'\ntheorem refute_claim_2 : {target} := by trivial\n'
+                self.assertEqual(lean_check.package_problems(meta(), src + PROVE_1 + refute), [])
+
+    def test_attachment_polarity_does_not_infer_complex_types(self):
+        src = LEAN + '\ntheorem prove_claim_1 : ¬ claim_1 → False := by trivial\n'
+        self.assertEqual(lean_check.package_problems(meta(), src + REFUTE_2), [])
+
+
+class Diagnostics(unittest.TestCase):
+    def test_guard_detailed_uses_original_line_and_column_with_crlf(self):
+        src = ('\r\nimport Mathlib\r\n  import Mathlib.Data.Nat.Basic\r\n'
+               '  import Bad.Module\r\n\r\n  -- α sorry "x"\r\n  #eval 1\r\n')
+        hits = lean_check.guard_detailed(src)
+        self.assertEqual([(p['line'], p['col'], p['snippet']) for p in hits], [
+            (4, 10, 'import Bad.Module'),
+            (6, 14, '-- α sorry "x"'),
+            (6, 16, '-- α sorry "x"'),
+            (6, 8, '-- α sorry "x"'),
+            (7, 3, '#eval 1'),
+        ])
+        self.assertEqual(hits[3], dict(rule='forbidden_word', message='禁止使用 sorry',
+                                      line=6, col=8, snippet='-- α sorry "x"'))
+        self.assertEqual(lean_check.split_imports(src),
+                         (['Mathlib', 'Mathlib.Data.Nat.Basic', 'Bad.Module'], '  -- α sorry "x"\n  #eval 1\n'))
+
+    def test_guard_preserves_messages_and_merges_first_three_hit_lines(self):
+        src = 'import Mathlib\n\n  -- sorry sorry\n  -- sorry\n  -- sorry\n  -- sorry\n  #print x\n'
+        self.assertEqual(lean_check.guard(src), [
+            '禁止使用 sorry（第 3、4、5 行，首处第 3 行第 6 列：-- sorry sorry）',
+            '禁止使用 #命令（#eval、#print 等）（第 7 行第 3 列：#print x）',
+        ])
+
+    def test_guard_detailed_truncates_snippets_and_preserves_unlocated_messages(self):
+        src = '\n  -- \u200b' + 'x' * 80
+        with mock.patch.object(lean_check, 'MAX_BYTES', 10):
+            hits = lean_check.guard_detailed(src)
+            self.assertEqual(lean_check.guard(src)[::2], ['文件超过 2 MiB', '开头至少要有一行 import Mathlib'])
+        self.assertEqual([(p['line'], p['col'], len(p['snippet'])) for p in hits],
+                         [(None, None, 0), (2, 6, 80), (None, None, 0)])
+
+    def test_guard_detailed_reports_each_bad_option_and_attribute(self):
+        src = ('import Mathlib\n\n  set_option pp.all true\n  @[instance] def x := 1\n'
+               'set_option\n  maxRecDepth 200\n  in\n@[local simp] theorem t : True := trivial\n'
+               '  set_option maxHeartbeats 42\n  @[inline] def y := 2\n')
+        self.assertEqual([(p['rule'], p['line'], p['col']) for p in lean_check.guard_detailed(src)],
+                         [('set_option', 3, 3), ('set_option', 9, 3), ('attribute', 4, 3), ('attribute', 10, 3)])
+
+    def test_solution_error_suggests_renaming_a_real_theorem(self):
+        src = ('import Mathlib\n\n/-\ntheorem solution : True := trivial\n-/\n'
+               'theorem helper : True := trivial\ntheorem counterexample : True := trivial\n')
+        with mock.patch.object(lean_check, 'compile_and_query') as compile_lean:
+            result = lean_check.check_solution(10, 'True', src, [])
+        compile_lean.assert_not_called()
+        self.assertFalse(result['ok'])
+        self.assertFalse(result['fault'])
+        self.assertEqual(result['errors'], ['正文里要有 theorem solution : <目标> := …'
+                                            '（检测到 theorem counterexample，请将其改名为 theorem solution 并核对目标类型）'])
 
 
 class Flow(base.FlowBase):

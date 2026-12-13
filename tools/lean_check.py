@@ -9,6 +9,7 @@
   python3 tools/lean_check.py solution <n> <goal> <file>      检查证明：theorem solution 的类型就是 goal
 """
 import atexit, json, os, queue, re, shlex, subprocess, sys, threading
+from bisect import bisect_right
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,48 +47,97 @@ IMPORT = re.compile(r'^import\s+(\S+)\s*$')
 CONTROL = re.compile(r'[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁠-⁤⁦-⁩﻿]')
 
 
+def _import_header(lines):
+    """返回 (行下标, 模块名的列下标, 模块名) 列表和正文起始行下标。"""
+    imports, i = [], 0
+    while i < len(lines):
+        stripped = lines[i].strip()
+        if stripped:
+            m = IMPORT.match(stripped)
+            if not m:
+                break
+            col = len(lines[i]) - len(lines[i].lstrip()) + m.start(1)
+            imports.append((i, col, m.group(1)))
+        i += 1
+    return imports, i
+
+
 def split_imports(src):
     """开头的 import 行和其余正文。import 只能写在最前面，一行一个。"""
     lines = src.replace('\r\n', '\n').split('\n')
-    imports, i = [], 0
-    while i < len(lines) and (not lines[i].strip() or IMPORT.match(lines[i].strip())):
-        m = IMPORT.match(lines[i].strip())
-        if m:
-            imports.append(m.group(1))
-        i += 1
-    return imports, '\n'.join(lines[i:])
+    imports, body_line = _import_header(lines)
+    return [m for _, _, m in imports], '\n'.join(lines[body_line:])
 
 
-def guard(src, allowed_audit=()):
-    """文本守卫：返回问题列表（空 = 通过）。allowed_audit：允许 import 的已冻结形式化模块。"""
-    problems = []
-    if len(src.encode('utf-8')) > MAX_BYTES:
-        problems.append('文件超过 2 MiB')
-    if CONTROL.search(src):
-        problems.append('含控制字符或不可见字符')
-    imports, body = split_imports(src)
+def guard_detailed(src, allowed_audit=()) -> list[dict]:
+    """每次命中一条记录；行列按原文件从 1 起算，列按字符计。文本守卫仍检查注释。"""
+    too_large = len(src.encode('utf-8')) > MAX_BYTES
+    src = src.replace('\r\n', '\n')
+    lines = src.split('\n')
+    imports, body_line = _import_header(lines)
+    starts = [0] + [m.end() for m in re.finditer('\n', src)]
+    body_start = starts[body_line] if body_line < len(starts) else len(src)
+    body = src[body_start:]
+    problems, snippets = [], {}
+
+    def add(rule, message, pos=None):
+        if pos is None:
+            line = col = None
+            snippet = ''
+        else:
+            i = bisect_right(starts, pos) - 1
+            line, col = i + 1, pos - starts[i] + 1
+            if i not in snippets:
+                snippets[i] = lines[i].strip()[:80]
+            snippet = snippets[i]
+        problems.append(dict(rule=rule, message=message, line=line, col=col, snippet=snippet))
+
+    def scan(rule, message, pattern):
+        for m in re.finditer(pattern, body):
+            add(rule, message, body_start + m.start())
+
+    if too_large:
+        add('max_bytes', '文件超过 2 MiB')
+    for m in CONTROL.finditer(src):
+        add('control', '含控制字符或不可见字符', m.start())
     if not imports:
-        problems.append('开头至少要有一行 import Mathlib')
-    for m in imports:
+        add('missing_import', '开头至少要有一行 import Mathlib')
+    for i, col, m in imports:
         if not (m == 'Mathlib' or m.startswith('Mathlib.') or m in allowed_audit):
-            problems.append(f'不允许 import {m}（只能 Mathlib 和本题给出的 Audit 模块）')
+            add('import', f'不允许 import {m}（只能 Mathlib 和本题给出的 Audit 模块）', starts[i] + col)
     for token, name in FORBIDDEN:
-        if token in body:
-            problems.append(f'禁止使用 {name}')
+        scan('forbidden', f'禁止使用 {name}', re.escape(token))
     for word in FORBIDDEN_WORDS:
-        if re.search(rf'(?<![\w.]){re.escape(word)}(?![\w])', body):
-            problems.append(f'禁止使用 {word}')
-    if re.search(r'#[A-Za-z_]{3,}', body):
-        problems.append('禁止使用 #命令（#eval、#print 等）')
+        scan('forbidden_word', f'禁止使用 {word}', rf'(?<![\w.]){re.escape(word)}(?![\w])')
+    scan('hash_command', '禁止使用 #命令（#eval、#print 等）', r'#[A-Za-z_]{3,}')
     for m in re.finditer(r'set_option\b', body):
         if not SET_OPTION.match(body, m.start()):
-            problems.append('set_option 只允许 maxHeartbeats / maxRecDepth / synthInstance.* 加 in')
-            break
+            add('set_option', 'set_option 只允许 maxHeartbeats / maxRecDepth / synthInstance.* 加 in',
+                body_start + m.start())
     for m in re.finditer(r'@\[', body):
         if not ATTRIBUTE.match(body, m.start()):
-            problems.append('属性只允许 @[simp] 和 @[local simp]')
-            break
-    return sorted(set(problems), key=problems.index)
+            add('attribute', '属性只允许 @[simp] 和 @[local simp]', body_start + m.start())
+    return problems
+
+
+def guard(src, allowed_audit=()) -> list[str]:
+    """文本守卫：保留原错误文案，合并同一错误的命中位置。"""
+    grouped = {}
+    for problem in guard_detailed(src, allowed_audit):
+        grouped.setdefault(problem['message'], []).append(problem)
+    problems = []
+    for message, hits in grouped.items():
+        if hits[0]['line'] is None:
+            problems.append(message)
+            continue
+        hits.sort(key=lambda hit: (hit['line'], hit['col']))
+        first = hits[0]
+        location = f"第 {first['line']} 行第 {first['col']} 列：{first['snippet']}"
+        if len(hits) > 1:
+            lines = '、'.join(list(dict.fromkeys(str(hit['line']) for hit in hits))[:3])
+            location = f'第 {lines} 行，首处{location}'
+        problems.append(f'{message}（{location}）')
+    return problems
 
 
 def wrap(module, imports, body):
@@ -639,7 +689,42 @@ def check_formalisations_batch(items):
                        for n, module, _, wrapped in parsed})
 
 
+_COMMENT_MARK = re.compile(r'/-|-/|--')
+
+
+def _without_comments(src):
+    """只给声明早检用：保留换行和词边界，支持嵌套块注释。守卫仍读取原文。"""
+    parts, pos, depth, start = [], 0, 0, 0
+    while m := _COMMENT_MARK.search(src, pos):
+        pos = m.end()
+        mark = m[0]
+        if mark == '/-':
+            if not depth:
+                parts.append(src[start:m.start()])
+                start = m.start()
+            depth += 1
+        elif depth:
+            if mark == '-/':
+                depth -= 1
+                if not depth:
+                    parts.append(' ' + '\n' * src.count('\n', start, pos))
+                    start = pos
+        elif mark == '--':
+            parts.append(src[start:m.start()])
+            pos = src.find('\n', pos)
+            start = len(src) if pos == -1 else pos
+            pos = start
+    if not depth:
+        parts.append(src[start:])
+    return ''.join(parts)
+
+
 ATTACHED = re.compile(r'(?m)^\s*theorem\s+(refute|prove)_(claim_\d+)\b')
+# 只判定直接写出的目标；更复杂的等价形式交给 Lean 内核。
+_DIRECT_ATTACHED = re.compile(
+    r'(?m)^\s*theorem\s+(?P<kind>refute|prove)_(?P<claim>claim_\d+)\s*:\s*'
+    r'(?P<negation>¬|Not\b)?\s*(?:(?P=claim)|\(\s*(?P=claim)\s*\))\s*:='
+)
 
 
 def attached(src):
@@ -667,6 +752,12 @@ def package_problems(meta, src):
     if OPEN_SHARE * len(left) > len(claims):
         p.append(f'没附证明或反例的命题有 {len(left)} 条，超过全部 {len(claims)} 条的 1/{OPEN_SHARE}：'
                  f'多证几条成立、或多找几条反例再交（最多 {len(claims) // OPEN_SHARE} 条可以 open）')
+    for m in _DIRECT_ATTACHED.finditer(_without_comments(src)):
+        kind, claim, negation = m.group('kind', 'claim', 'negation')
+        if kind == 'prove' and negation:
+            p.append(f'prove_{claim} 写成了否定类型 ¬ {claim}，若为反例请改名为 refute_{claim}')
+        elif kind == 'refute' and not negation:
+            p.append(f'refute_{claim} 写成了正向类型 {claim}，若为证明请改名为 prove_{claim}，若为反例请写 ¬ {claim}')
     return p
 
 
@@ -722,6 +813,18 @@ def check_formalisation(n, src, claims):
                 attached=[[k, c] for k, c in extra])
 
 
+def solution_problem(body):
+    """返回缺少 theorem solution 时的改法；名字从正文的真实声明中找。"""
+    names = re.findall(r"(?m)^\s*theorem\s+([\w'.!?]+)", _without_comments(body))
+    if 'solution' in names:
+        return None
+    problem = '正文里要有 theorem solution : <目标> := …'
+    if names:
+        name = 'counterexample' if 'counterexample' in names else names[0]
+        problem += f'（检测到 theorem {name}，请将其改名为 theorem solution 并核对目标类型）'
+    return problem
+
+
 def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None):
     """一份证明：正文里要有 theorem solution，它的类型（由内核核对）就是 goal。
     goal 里出现的冻结命题来自主分支上已提交的 Audit 模块；提交只能 import 这些模块和 Mathlib。
@@ -732,8 +835,8 @@ def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None
         return dict(ok=False, fault=False, module=module, errors=problems)
     imports, body = split_imports(src)
     imports = list(dict.fromkeys(imports + list(audit_modules)))
-    if not re.search(r'(?m)^\s*theorem\s+solution\b', body):
-        return dict(ok=False, fault=False, module=module, errors=['正文里要有 theorem solution : <目标> := …'])
+    if problem := solution_problem(body):
+        return dict(ok=False, fault=False, module=module, errors=[problem])
     queries = [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
     wrapped = wrap(module, imports, body)
     if _lsp_enabled() and all(m == 'Mathlib' or m in audit_modules for m in imports):
@@ -786,8 +889,8 @@ def check_solutions_batch(items):
             return dict(ok=False, fault=False, errors=[f'{module}: ' + '; '.join(problems)])
         imports, body = split_imports(src)
         imports = list(dict.fromkeys(imports + list(audit_modules)))
-        if not re.search(r'(?m)^\s*theorem\s+solution\b', body):
-            return dict(ok=False, fault=False, errors=[f'{module}: 正文里要有 theorem solution : <目标> := …'])
+        if problem := solution_problem(body):
+            return dict(ok=False, fault=False, errors=[f'{module}: {problem}'])
         for m in imports:
             if m not in all_imports:
                 all_imports.append(m)

@@ -5,7 +5,7 @@
 **你交的是一篇论文的审计包，一次交完**：
 1. 论文里**每条**带编号的结论都写成 Lean 命题，或者放进 `skipped` 写明为什么 Lean 写不了。漏掉一条，整份退回，一条都不冻结。
 2. **每条**命题都给出结论：附 `theorem prove_claim_k : claim_k := …`（照论文的证明写成 Lean），或 `theorem refute_claim_k : ¬ claim_k := …`（反例）。实在证不出、也找不到反例的，在 JSON 里给这条写 `"open"`：证明卡在哪一步、反例试过哪些。`open` 的不能超过全部命题的三分之一。
-3. 交之前先跑 `python3 desk.py lean-check formalise meta.json claims.lean --json`，上面两条它在本地就会查。
+3. 交之前先跑 `python3 desk.py lean-check formalise meta.json claims.lean --json`。附带证明和反例若把目标类型写反，按提示改定理名或目标类型；命中文本守卫时，按错误中的行号、列号和片段定位。
 
 ## 先读这一节：最常见的错
 

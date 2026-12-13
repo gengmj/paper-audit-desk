@@ -258,6 +258,8 @@ class LeanCheckWithoutLean(unittest.TestCase):
             code, r = self.run_check('prove', 'A1.claim_1', str(bad))
             self.assertEqual(code, 1)
             self.assertTrue(any('#命令' in e for e in r['errors']) and any('theorem solution' in e for e in r['errors']))
+            self.assertTrue(any('第 3 行第 1 列：#eval 1' in e for e in r['errors']))
+            self.assertTrue(any('检测到 theorem foo，请将其改名为 theorem solution' in e for e in r['errors']))
             meta = Path(t, 'm.json'); meta.write_text('{"claims": [{"name": "c1"}]}', encoding='utf-8')
             code, r = self.run_check('formalise', str(meta), str(good))
             self.assertIn('claim_1', ' '.join(r['errors']))
@@ -280,6 +282,11 @@ class LeanCheckWithoutLean(unittest.TestCase):
             meta.write_text(json.dumps(dict(claims=claims), ensure_ascii=False), encoding='utf-8')
             code, r = self.run_check('formalise', str(meta), str(src))
             self.assertEqual((code, r['ok']), (0, True))
+            src.write_text(src.read_text(encoding='utf-8').replace('prove_claim_1 : claim_1', 'prove_claim_1 : ¬ claim_1'),
+                           encoding='utf-8')
+            code, r = self.run_check('formalise', str(meta), str(src))
+            self.assertEqual((code, r['ok'], r['compiled']), (1, False, False))
+            self.assertIn('prove_claim_1 写成了否定类型 ¬ claim_1，若为反例请改名为 refute_claim_1', r['errors'])
 
 
 class Todo(unittest.TestCase):

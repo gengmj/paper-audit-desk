@@ -943,8 +943,13 @@ def lean_check(a):
         sys.exit('用法：python3 desk.py lean-check formalise|prove|refute|equiv …（见 python3 desk.py --help）')
     lc, can_compile, why = checker()
     problems = lc.guard(src, allowed_audit=set(mods))
-    if goal and not re.search(r'(?m)^\s*theorem\s+solution\b', lc.split_imports(src)[1]):
-        problems.append('正文里要有 theorem solution : <目标> := …')
+    if goal:
+        body = lc.split_imports(src)[1]
+        if hasattr(lc, 'solution_problem'):
+            if problem := lc.solution_problem(body):
+                problems.append(problem)
+        elif not re.search(r'(?m)^\s*theorem\s+solution\b', body):
+            problems.append('正文里要有 theorem solution : <目标> := …')
     if kind == 'formalise' and (not claims or any(not re.fullmatch(r'claim_\d+', str(c)) for c in claims)):
         problems.append('JSON 里的命题名必须是 claim_1、claim_2 …')
     if kind == 'formalise':
