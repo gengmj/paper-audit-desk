@@ -34303,6 +34303,49 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3009": {
+   "id": "A3009",
+   "paper": "1711.03786",
+   "user": "ZJYUESTC",
+   "issue": 3009,
+   "at": "2026-12-13T07:31:48Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Inequality (1) (Shafer 1966)",
+     "why": "论文第 1 页的式 (1) 是 Shafer (1966) 的已知不等式 $\\frac{3x}{1+2\\sqrt{1+x^2}}<\\arctan x$（$x>0$），本文只把它作为出发点引用（原文：which holds for $x>0$; see also [Shafer 1974]–[Shafer 1978]），全文没有证明它。它不是本文的结论，故列入 skipped；本文对应的、真正要审计的是 Theorem 1（claim_4，已给证伪）与 Statement 1–3。若以后要把它作为引文命题单列，需要 $\\arctan$ 的级数与端点过渡，与 claim_5/claim_6 的 open 理由同源。"
+    },
+    {
+     "label": "Statement 1 (Mortici–Srivastava, Theorem 1)",
+     "why": "论文第 1 页明说这三条是引述 Mortici–Srivastava [MS_2014] 的 Theorem 1, 2, 4：「Recently, in [MS_2014], Mortici and Srivastava proved the following results, cited here as Statements 1, 2 and 3」。它们是本文的出发点、不是本文的结论，所以不列为 claim；本文对应的一般结论是 Theorem 1（claim_4），那条已写并给了反例。若要把 Statement 1 本身写成命题，它是对所有 $x>0$ 的两侧估计，需要 $\\arctan x-\\frac{3x}{1+2\\sqrt{1+x^2}}=\\sum(-1)^mC(m)x^{2m+1}$ 的级数展开与 $C(m)$ 的单调性，属于另一篇论文的证明。"
+    },
+    {
+     "label": "Statement 2 (Mortici–Srivastava, Theorem 2)",
+     "why": "同上，是引述 [MS_2014] Theorem 2 的结论（原文：cited here as Statements 1, 2 and 3），不是本文的结论。它在本文里对应 Theorem 2（claim_5，已写、标 open）。单独形式化它仍需要 $(1+2\\sqrt{1+x^2})\\arctan x-3x$ 的幂级数与 $E(m)$ 的单调性，而 $E(m)$ 在 $m=2$ 起并不单调下降（$E(2)<E(3)<E(4)$）。"
+    },
+    {
+     "label": "Statement 3 (Mortici–Srivastava, Theorem 4)",
+     "why": "同上，是引述 [MS_2014] Theorem 4 的结论（原文把它编为 Statement 3，源文件标签是 MS_statement_4），不是本文的结论。它在本文里对应 Theorem 3（claim_6，已写、标 open）。"
+    },
+    {
+     "label": "Lemma 1",
+     "why": "卡在论文那套 Wilf–Zeilberger 超几何求和：要证 $\\beta(m)=\\frac{3(-1)^m}{2^{2m+1}}\\sum_k\\frac{(2k+2m-1)!}{(k+m-1)!(k+m+1)!}(3/16)^k$ 满足 $\\beta(m+1)+\\frac43\\beta(m)=\\frac{(-1)^m}{2^{2m-1}}\\frac{(2m-1)!}{(m-1)!(m+1)!}$，证明里把 $\\sum_k F(m,k)(3/16)^k$ 用 WZ 对 $G$ 的望远镜公式算成 $\\frac{(2m-1)!}{(m-1)!(m+1)!}$（原文 (relacija-4) 到 (suma) 那几步）。Mathlib 没有超几何求和/WZ 对的任何工具，也没有这种含双阶乘的有理函数乘 $q^k$ 的闭形式和；我在 $m\\le 8$ 上数值验证了递推成立，但 Lean 里没有可用的求和机器。"
+    },
+    {
+     "label": "Lemma 2",
+     "why": "照印刷版它在 $m=0$ 处无定义：$\\beta^+(0)$ 的 $k=0$ 项是 $\\frac{(2\\cdot0+2\\cdot0-1)!}{(0+0-1)!(0+1)!}=\\frac{(-1)!}{(-1)!\\,1!}$，两个 $(-1)!$ 都没有定义（右端的 $(2m-1)!!$ 在 $m=0$ 按 $(-1)!!=1$ 倒是有约定）。若像 Lean 那样用 $\\mathbb N$ 上的截断减法算，$(-1)!$ 会被悄悄当成 $0!=1$，落进 junk value，写出来的就不是原命题了；按极限读法 $\\beta^+(0)=\\frac32\\big(1+\\sum_{k\\ge1}\\dots\\big)\\ne 1$，命题在 $m=0$ 也不成立。$m\\ge1$ 时我逐项数值验证过它成立（是逐项恒等式，用到 $\\frac{(2m+2k-1)!}{\\cdots}=\\frac{(2m-1)!!}{(2m+2)!!}\\,\\frac{2^{-k}\\prod(m+1/2+n)}{\\prod(m+2+n)}$ 这类双阶乘恒等式），但要写清 $m=0$ 的读法并补上这批阶乘恒等式，工作量超出本次；宁可标出来，不用一个改了意思的命题去凑。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -159963,6 +160006,156 @@
      "effort": "max"
     }
    }
+  },
+  "A3009.claim_1": {
+   "id": "A3009.claim_1",
+   "form": "A3009",
+   "paper": "1711.03786",
+   "user": "ZJYUESTC",
+   "label": "Corollary 1（唯一性步骤）",
+   "original": "Given that the sequences $\\left\\{\\mm{B}(m) \\right\\}_{m \\in N_{0}}$ and $\\left\\{\\mathit{\\beta}(m) \\right\\}_{m \\in N_{0}}$ satisfy the same recurrence relation and as they agree for $m=0$ and $m=1$, we conclude that $\\mm{B}(m) =\\mathit{\\beta}(m)$, for $m\\!\\in\\!N_{0}$.",
+   "plain": "读法：这里的「同一递推关系」就是论文 (4) 式 $B(m+1)+\\frac{4}{3}B(m)=(-1)^m\\frac{(2m-1)!}{2^{2m-1}(m-1)!(m+1)!}$（对 $m\\ge 1$）。原文这句「since they satisfy the same recurrence and agree for $m=0,1$, we conclude $B(m)=\\beta(m)$」本身就是唯一性论证；本命题把它写成对任意两条实数列成立：若前两项都是 $1$ 与 $-1/3$，且都满足该递推，则逐项相等。这比推论更强（取 $B$、$\\beta$ 即得原推论），不是弱化。$B$、$\\beta$ 的具体级数定义没有形式化：要先把 $\\beta(m)=\\frac{3(-1)^m}{2^{2m+1}}\\sum_k\\frac{(2k+2m-1)!}{(k+m-1)!(k+m+1)!}(3/16)^k$ 算成 $B(m)$ 的显式公式，那是 Wilf–Zeilberger 求和（见 skipped 里的 Lemma 1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3009,
+    "at": "2026-12-13T07:31:48Z",
+    "module": "Audit.A3009",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3009.claim_2": {
+   "id": "A3009.claim_2",
+   "form": "A3009",
+   "paper": "1711.03786",
+   "user": "ZJYUESTC",
+   "label": "Lemma 3",
+   "original": "For $m \\in N_0$ the following holds: $$\\frac{{8(m + 2)}}{{2m + 13}} = \\mathop \\sum \\limits_{k = 0}^\\infty  {\\left( {\\frac{{m + \\frac{1}{2}}}{{m + 2}}} \\right)^k}{\\left( {\\frac{3}{4}} \\right)^k} < {\\beta_1}(m) < \\mathop \\sum \\limits_{k = 0}^\\infty  {\\left( {\\frac{3}{4}} \\right)^k} = 4.$$",
+   "plain": "$\\beta_1(m)=\\sum_{k\\ge0}\\Big(\\prod_{n=0}^{k-1}\\frac{m+1/2+n}{m+2+n}\\Big)(3/4)^k$，$m$ 取自然数（$N_0=\\{0,1,2,\\dots\\}$）。左右两端是几何级数求和：$\\sum_k\\big(\\frac{m+1/2}{m+2}\\cdot\\frac34\\big)^k=\\frac{1}{1-\\frac{3(m+1/2)}{4(m+2)}}=\\frac{8(m+2)}{2m+13}$，$\\sum_k(3/4)^k=4$；Lean 里直接把这两个和算成 $\\frac{8(m+2)}{2m+13}$ 与 $4$（用 $\\texttt{hasSum\\_geometric\\_of\\_lt\\_one}$ 与 $\\texttt{tsum\\_geometric}$），不再经过几何级数的记法。左边严格、右边也严格：上界在 $k=1$ 处就严格（每个因子 $(m+1/2+n)/(m+2+n)<1$），下界在 $k=2$ 处严格（$\\frac{m+1/2+1}{m+2+1}>\\frac{m+1/2}{m+2}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3009,
+    "at": "2026-12-13T07:31:48Z",
+    "module": "Audit.A3009",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3009.claim_3": {
+   "id": "A3009.claim_3",
+   "form": "A3009",
+   "paper": "1711.03786",
+   "user": "ZJYUESTC",
+   "label": "Lemma 4",
+   "original": "For $m \\in N_0$ the following holds: $${\\beta_1}(m + 1) > {\\beta_1}(m)\\frac{{m + 2}}{{m+\\frac{1}{2}}}\\left( {1 - \\frac{3}{2}\\frac{1}{{m + 2}}} \\right).$$",
+   "plain": "照印刷版写。注意右端的系数 $\\frac{m+2}{m+1/2}\\left(1-\\frac{3}{2(m+2)}\\right)$ 恒等于 $1$：$1-\\frac{3}{2(m+2)}=\\frac{2m+1}{2(m+2)}$，而 $\\frac{m+2}{(2m+1)/2}=\\frac{2(m+2)}{2m+1}$，两者相乘为 $1$。所以这条命题的实际内容是 $\\beta_1$ 严格递增；Lean 先证系数 $=1$（$\\texttt{field\\_simp}$ + $\\texttt{ring}$），再证逐项比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3009,
+    "at": "2026-12-13T07:31:48Z",
+    "module": "Audit.A3009",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3009.claim_4": {
+   "id": "A3009.claim_4",
+   "form": "A3009",
+   "paper": "1711.03786",
+   "user": "ZJYUESTC",
+   "label": "Theorem 1",
+   "original": "For the real analytic function: $$f(x) = \\mbox{\\rm arctan}\\,x - \\frac{3x}{2+\\sqrt{1+x^2}}$$ the following inequalities hold for $k \\!\\in\\! N$ and $x \\!\\in\\! \\Big(0, \\dfrac{\\sqrt{3}}{2}\\Big]$: $$\\sum\\limits_{m = 0}^{2k + 1} {{{\\left( { - 1} \\right)}^m}C(m) {x^{2m + 1}}} <f(x) < \\sum\\limits_{m = 0}^{2k} {{{\\left( { - 1} \\right)}^m}C(m) {x^{2m + 1}}},$$ where $C(0)=C(1)=0$, and for $m\\geq2$: $C(m) = \\frac{1}{2m+1} - \\frac{4^{m-1}}{3^{m}}\\Big(1-8\\sum\\limits_{i=2}^{m}{\\frac{(2i-2)!}{(i-1)!\\,i!\\,2^{2i-1}}\\left(\\frac{3}{4}\\right)^{i}}\\Big)$.",
+   "plain": "照印刷版写：$f$ 的分母印成 $2+\\sqrt{1+x^2}$（式 (improvement1) 与第 2 节「$f(x)=\\arctan x-\\frac{3x}{2+\\sqrt{1+x^2}}=\\sum(-1)^mC(m)x^{2m+1}$」两处都是 $2+\\sqrt{1+x^2}$）。但同一节的例子、Statement 1 以及 $C(m)$ 的推导都对应 $1+2\\sqrt{1+x^2}$，看起来是笔误；按印刷版这条命题是假的，下面的 refute_claim_4 给出反例 $k=1,\\ x=1/\\sqrt3$。$k\\in N$ 读作正整数 $k\\ge 1$。为什么会假（结构性的理由，不只是某个点碰巧）：若分母是 $2+\\sqrt{1+x^2}$，则 $\\frac{3x}{2+\\sqrt{1+x^2}}=x-\\frac{x^3}{6}+O(x^5)$，而 $\\arctan x=x-\\frac{x^3}{3}+O(x^5)$，故 $f(x)=-\\frac{x^3}{6}+O(x^5)$；而左边部分和 $\\sum_{m=0}^{2k+1}(-1)^mC(m)x^{2m+1}$ 的最低非零项是 $C(2)x^5=\\frac{x^5}{180}=O(x^5)$（$k\\ge1$ 时都一样）。于是 $f(x)<0<\\frac{x^5}{180}$ 对一切足够小的 $x>0$ 成立，左界必然被违反——即任何足够小的 $x$ 都是反例。取 $x=1/\\sqrt3$ 只是为了让 $\\arctan$ 精确取到 $\\pi/6$，便于在 Lean 里用 $\\pi$ 的有理上下界而不必估计 $\\arctan(1/2)$ 之类的超越值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ZJYUESTC",
+    "issue": 3009,
+    "at": "2026-12-13T07:31:48Z",
+    "module": "Audit.A3009",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3009.claim_5": {
+   "id": "A3009.claim_5",
+   "form": "A3009",
+   "paper": "1711.03786",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2",
+   "original": "For every $x \\in(0,1]$ and $k \\in N$, it is asserted that $$\\frac{3x  +  \\sum_{m=2}^{2k+1}(-1)^{m} E(m)x^{2m+1}}{1 + 2\\sqrt{1+x^2}} <  \\mbox{\\rm arctan}\\,x  <  \\frac{3x + \\sum_{m=2}^{2k}(-1)^{m} E(m) x^{2m+1}}{1 + 2\\sqrt{1+x^2}},$$ where $E(m)= \\frac{3}{2m+1}-\\sum_{i=0}^{m-1}\\frac{(2m-2i-2)!}{2^{(2m-2i-2)}\\,(2i+1)\\,(m-i-1)!\\,(m-i)!}$.",
+   "plain": "照印刷版写。左边有限和取到 $2k+1$（$k=1$ 时是 $m=2,3$），右边取到 $2k$。$k\\in N$ 读作 $k\\ge1$；$x\\in(0,1]$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证不出，也找不到反例。障碍有两层。(1) 解析层：要证 $(1+2\\sqrt{1+x^2})\\arctan x-3x=\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$。Mathlib 其实有 arctan 的幂级数 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^n x^{2n+1}/(2n+1)=\\arctan x$），但它只在 $\\|x\\|<1$ 成立；本定理的区间 $(0,1]$ 恰好含端点 $x=1$，级数在 $x=1$ 只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理。$\\sqrt{1+x^2}$ 的幂级数同理只在 $|x|<1$ 成立。所以缺的不是「arctan 的级数」而是「端点 $x=1$ 的过渡 + 幂级数乘法的绝对收敛性」。(2) 论文证明本身有实质缺口：它断言 $\\{E(m)\\}$ 从 $m\\ge2$ 起单调下降，据此对 $\\sum_{m\\ge2}(-1)^mE(m)x^{2m+1}$ 用 Leibniz 交错级数定理。但**这个单调性是假的**：$E(2)=\\frac{1}{60}=0.0166\\ldots$、$E(3)=\\frac{17}{840}=0.0202\\ldots$、$E(4)=\\frac{139}{6720}=0.0206\\ldots$（这三个数正是论文在定理 2 后面 $k=2$ 的例子里写出来的系数），$E$ 先增后减，最大值在 $m=4$。于是 $E(m)x^{2m+1}$ 在 $x$ 接近 1 时也不单调（$E(3)\\!\\cdot\\!x^7>E(2)\\!\\cdot\\!x^5$ 当 $x^2>E(2)/E(3)\\approx0.825$），Leibniz 的余项估计从 $m=2$ 起就用不了；要用它必须换论证（例如对前几个 $k$ 直接验证、$m\\ge m_0$ 才用单调性）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 1 附近与 $10^{-3}$ 量级附近，120 位精度比较 $f$ 与部分和，没有找到反例（命题本身看起来是真的）。"
+  },
+  "A3009.claim_6": {
+   "id": "A3009.claim_6",
+   "form": "A3009",
+   "paper": "1711.03786",
+   "user": "ZJYUESTC",
+   "label": "Theorem 3",
+   "original": "For every $x \\in(0,1]$ and $k \\in N$, it is asserted that $$\\sum_{m=1}^{2k-1}(-1)^{m} C(m)x^{2m+1} \\!<\\! \\mbox{\\rm arctan}\\,x - \\frac{2x }{\\,1 + \\sqrt{1+x^{2}}\\,} \\!<\\! \\sum_{m=1}^{2k}(-1)^{m} C(m) x^{2m+1},$$ where $C(m)= \\frac{1}{2m+1}- \\frac{(\\,2 m-1\\, )!!}{(m+1)! \\, 2^{m} }$.",
+   "plain": "照印刷版写（定理本身的分母是 $1+\\sqrt{1+x^2}$，正确；但紧随其后的 Examples 里两次印成 $1+\\sqrt{1-x^2}$，那是笔误，不属于本命题）。$k\\in N$ 读作 $k\\ge1$，$x\\in(0,1]$。$k=1$ 时左边和只有 $m=1$ 一项，就是 Statement 3 的 $-\\frac{1}{12}x^3$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。"
   }
  }
 }
