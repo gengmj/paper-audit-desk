@@ -30590,6 +30590,27 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A2916": {
+   "id": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "issue": 2916,
+   "at": "2026-12-13T06:03:14Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Conjecture 4.1",
+     "why": "原文标明为开放猜想（Conjecture 4.1，论文未证明其对一般图成立），并非声称已证明的结论；论文中已证明的超星与超圈特例已完整形式化于 Proposition 4.3（claim_13）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -140499,6 +140520,678 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A2916.claim_1": {
+   "id": "A2916.claim_1",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "Let $G=(V,E)$ be a $k$-uniform cored hypergraph and $\\mathbf x\\in\\mathbb R^n$ be an H-eigenvalue of its Laplacian tensor $\\mathcal L$ corresponding to an H-eigenvalue $\\lambda\\neq 1$. If there are two cored vertices $i,j$ in an edge $e\\in E$, then $|x_i|=|x_j|$. Moreover, $x_i=x_j$ when $k$ is an odd number.",
+   "plain": "设 G 是非平凡 k-一致有核超图（k≥3，n≥k），x 是其拉普拉斯张量 L 对应于 H-特征值 λ≠1 的 H-特征向量（原文笔误把 H-eigenvector 印成 H-eigenvalue，按语义为 H-特征向量）。若边 e∈E 中有两个度为 1 的核顶点 i, j，则 |x_i|=|x_j|；当 k 为奇数时进一步有 x_i=x_j。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_2": {
+   "id": "A2916.claim_2",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hypergraph with its maximum degree $d>0$ and $\\mathcal L$ be its Laplacian tensor. Then $\\lambda (\\mathcal L)\\geq d$.",
+   "plain": "设 G 是最大度 d>0 的非平凡 k-一致超图（k≥3，n≥k），L 是其拉普拉斯张量，则 L 的最大 H-特征值 λ(L)≥d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_3": {
+   "id": "A2916.claim_3",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Lemma 3.3",
+   "original": "Let $G=(V,E)$ be a $k$-uniform cored hypergraph and $\\mathbf x\\in\\mathbb R^n$ be an H-eigenvalue of its Laplacian tensor $\\mathcal L$ corresponding to $\\lambda \\geq 1$. Then, $\\prod_{s\\in e}x_s\\leq 0$ for all $e\\in E$ when $k$ is even; and $\\prod_{s\\in e\\setminus\\{i_e\\}}x_s\\leq 0$ for all $e\\in E$ when $k$ is odd. Here $i_e\\in e$ is a cored vertex.",
+   "plain": "设 G 是非平凡 k-一致有核超图，x 是其拉普拉斯张量 L 对应于 H-特征值 λ≥1 的 H-特征向量。若 k 为偶数，则对所有边 e∈E 有 ∏_{s∈e} x_s ≤ 0；若 k 为奇数，则对所有边 e∈E 及其核顶点 i_e∈e 有 ∏_{s∈e\\{i_e}} x_s ≤ 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_4": {
+   "id": "A2916.claim_4",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 3.1",
+   "original": "Let $G=(V,E)$ be a $k$-uniform cored hypergraph and $\\mathbf x\\in\\mathbb R^n$ be an H-eigenvalue of its Laplacian tensor $\\mathcal L$ corresponding to $\\lambda(\\mathcal L)$. Then, $\\prod_{s\\in e}x_s\\leq 0$ for all $e\\in E$ when $k$ is even; and $\\prod_{s\\in e\\setminus\\{i_e\\}}x_s\\leq 0$ for all $e\\in E$ when $k$ is odd. Here $i_e\\in e$ is a cored vertex.",
+   "plain": "设 G 是非平凡 k-一致有核超图，x 是其拉普拉斯张量 L 对应于最大 H-特征值 λ(L) 的 H-特征向量。若 k 为偶数，则对所有边 e∈E 有 ∏_{s∈e} x_s ≤ 0；若 k 为奇数，则对所有边 e∈E 及其核顶点 i_e∈e 有 ∏_{s∈e\\{i_e}} x_s ≤ 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_5": {
+   "id": "A2916.claim_5",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2",
+   "original": "Let $k$ be even and $G=(V,E)$ be a $k$-uniform cored hypergraph. Let $\\mathcal L$ and $\\mathcal Q$ be the Laplacian tensor and signless Laplacian tensor of $G$ respectively. Then $G$ is odd-bipartite, and hence $\\lambda(\\mathcal L)=\\lambda(\\mathcal Q)$.",
+   "plain": "设 k≥4 为偶数，G 是非平凡 k-一致有核超图，L 和 Q 分别是其拉普拉斯张量和无符号拉普拉斯张量，则 G 是奇二部超图，且 λ(L)=λ(Q)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_6": {
+   "id": "A2916.claim_6",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 3.3",
+   "original": "Let $k$ be even and $G=(V,E)$ be a $k$-uniform cored hypergraph. Let $\\mathcal L$ and $\\mathcal Q$ be the Laplacian tensor and signless Laplacian tensor of $G$ respectively. For every $e\\in E$, let $i_e\\in e$ be a cored vertex. (i) If $\\mathbf x\\in\\mathbb R_+^n$ is an H-eigenvector of $\\mathcal Q$ corresponding to $\\lambda(\\mathcal Q)$, then $\\mathbf y\\in\\mathbb R^n$ is an H-eigenvector of $\\mathcal L$ corresponding to $\\lambda(\\mathcal L)$ with $y_{i_e}=-x_{i_e}$ for all $e\\in E$ and $y_j=x_j$ for the others. (ii) If $\\mathbf x\\in\\mathbb R^n$ is an H-eigenvector of $\\mathcal L$ corresponding to $\\lambda(\\mathcal L)$, then $\\mathbf y\\in\\mathbb R_+^n$ is an H-eigenvector of $\\mathcal Q$ corresponding to $\\lambda(\\mathcal Q)$ with $y_i=|x_i|$ for all $j\\in [n]$.",
+   "plain": "设 k≥4 为偶数，G 是非平凡 k-一致有核超图，对每条边 e 任取核顶点 i_e∈e。(i) 若非负向量 x 是 Q 对应于 λ(Q) 的 H-特征向量，则把所有 i_e 分量取相反数、其余不变得到的向量 y 是 L 对应于 λ(L) 的 H-特征向量。(ii) 若 x 是 L 对应于 λ(L) 的 H-特征向量，则逐分量取绝对值得到的非负向量 y=(|x_i|) 是 Q 对应于 λ(Q) 的 H-特征向量（原文下标笔误写作 for all j∈[n]，按语义指所有顶点）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_7": {
+   "id": "A2916.claim_7",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 3.4",
+   "original": "Let $k$ be even and $G=(V,E)$ be the $k$-uniform sunflower. Let $\\mathcal L$ be the Laplacian tensor of $G$. Then $G$ is odd-bipartite and $\\lambda(\\mathcal L)$ is the unique root of $(\\mu-2)-\\left(\\frac{1}{\\mu-1}\\right)^{\\frac{1}{k-1}}-\\left(\\frac{1}{\\mu-1}\\right)^{k-1}=0$ in the interval $(2,4)$.",
+   "plain": "设 k≥4 为偶数，G 是 k-一致向日葵超图（Definition 3.1），L 是其拉普拉斯张量。则 G 是奇二部超图，且 λ(L) 是方程 (μ-2)-(1/(μ-1))^(1/(k-1))-(1/(μ-1))^(k-1)=0 在区间 (2,4) 内的唯一实根。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_8": {
+   "id": "A2916.claim_8",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 3.5",
+   "original": "Let $k$ be odd and $G=(V,E)$ be the $k$-uniform sunflower. Let $\\mathcal L$ be the Laplacian tensor of $G$. Then $\\lambda(\\mathcal L)=2$.",
+   "plain": "设 k≥3 为奇数，G 是 k-一致向日葵超图，L 是其拉普拉斯张量，则 λ(L)=2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_9": {
+   "id": "A2916.claim_9",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $k$ be odd, $G=(V,E)$ be a $k$-uniform power hypergraph and $\\mathbf x\\in\\mathbb R^n$ be an H-eigenvalue of its Laplacian tensor $\\mathcal L$ corresponding to $\\lambda\\neq 1$. Let $e\\in E$ be an arbitrary but fixed edge. (i) If $e$ has only one intersectional vertex $i$, and $x_s\\neq 0$ for some cored vertex $s\\in e$, then $(1-\\lambda)x_s=x_i$. (ii) If $e$ has two intersectional vertices $i$ and $j$, and $x_s\\neq 0$ for some cored vertex $s\\in e$, then $x_ix_j=(1-\\lambda)x_s^2$.",
+   "plain": "设 k≥3 为奇数，G 是 k-一致幂超图，x 是 L 对应于 λ≠1 的 H-特征向量，e∈E 为任意边。(i) 若 e 恰有一个交点（度>1）i，且 e 中某个核顶点 s 满足 x_s≠0，则 (1-λ)x_s=x_i。(ii) 若 e 恰有两个交点 i,j，且 e 中某个核顶点 s 满足 x_s≠0，则 x_i x_j=(1-λ)x_s^2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_10": {
+   "id": "A2916.claim_10",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Corollary 4.1",
+   "original": "Let $k$ be odd and $G=(V,E)$ be a $k$-uniform power hypergraph and $\\mathbf x\\in\\mathbb R^n$ be an H-eigenvalue of its Laplacian tensor $\\mathcal L$ corresponding to $\\lambda>1$. Let $e\\in E$ be an arbitrary but fixed edge. (i) If $e$ has only one intersectional vertex $i$, and $x_s\\neq 0$ for some cored vertex $s\\in e$, then $x_ix_s<0$. (ii) If $e$ has two intersectional vertices $i$ and $j$, and $x_s\\neq 0$ for some cored vertex $s\\in e$, then $x_ix_j<0$.",
+   "plain": "设 k≥3 为奇数，G 是 k-一致幂超图，x 是 L 对应于 λ>1 的 H-特征向量，e∈E 为任意边。(i) 若 e 恰有一个交点 i 且某核顶点 s∈e 有 x_s≠0，则 x_i x_s<0。(ii) 若 e 恰有两个交点 i,j 且某核顶点 s∈e 有 x_s≠0，则 x_i x_j<0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_11": {
+   "id": "A2916.claim_11",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 4.1",
+   "original": "Let $k$ be odd and $G=(V,E)$ be a $k$-uniform hypercycle with size being $r\\geq 2$. Let $\\mathcal L$ be its Laplacian tensor. Then $\\lambda(\\mathcal L)=2$.",
+   "plain": "设 k≥3 为奇数，G 是大小为 r≥2 的 k-一致超圈，L 是其拉普拉斯张量，则 λ(L)=2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_12": {
+   "id": "A2916.claim_12",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "Let $k$ be odd and $G=(V,E)$ be a $k$-uniform hyperpath with length being $r\\geq 3$. Let $\\mathcal L$ be its Laplacian tensor. Then $\\lambda(\\mathcal L)=2$.",
+   "plain": "设 k≥3 为奇数，G 是长度为 r≥3 的 k-一致超路，L 是其拉普拉斯张量，则 λ(L)=2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_13": {
+   "id": "A2916.claim_13",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 4.3",
+   "original": "Conjecture \\ref{thm-even-1} is true for hyperstars and hypercycles. [Conjecture 4.1: Let $G=(V,E)$ be an usual graph, $k=2r$ be even and $G^k=(V^k,E^k)$ be the $k$-power hypergraph of $G$. Let $\\mathcal L^k$ and $\\mathcal Q^k$ be the Laplacian and signless Laplacian tensors of $G^k$ respectively. Then $\\{\\lambda(\\mathcal L^k)=\\lambda(\\mathcal Q^k)\\}$ is a strictly decreasing sequence.]",
+   "plain": "按印刷版（Definition 2.5 及第 2.2 节明言超星大小 s>0），对任意固定大小的超星（d≥1）和超圈（d≥1，由 k-一致自动有 d≥2），当偶数阶 k=2r（k≥4）严格递增时，序列 {λ(L^k)=λ(Q^k)} 严格递减。注：印刷版未要求 d≥2，但单边超星 d=1 对所有偶数 k≥4 均有 λ(L^k)=λ(Q^k)=2 恒定，不严格递减，故按印刷版不成立（对 d≥2 的超星与所有超圈则成立）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_14": {
+   "id": "A2916.claim_14",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $G,k,d$ and $\\mathcal {L}$ be as above. Suppose that $(\\lambda, x)$ is an H-eigenpair of $\\mathcal {L}$ with $\\lambda \\ne 1$. Then we have: (i) If $i,j\\ge 2$ and $i,j$ are adjacent (there is an edge containing both $i$ and $j$), then $x_i=x_j$ when $k$ is odd, and $|x_i|=|x_j|$ when $k$ is even. (ii) If $i,j\\ge 2$ and $x_i$, $x_j$ are both nonzero, then $x_i=x_j$ when $k$ is odd, and $|x_i|=|x_j|$ when $k$ is even.",
+   "plain": "设 G 是大小 d≥2 的 k-一致超星（k≥3，中心为 heart），(λ,x) 是 L 的 H-特征对且 λ≠1。(i) 若两悬挂顶点 i,j 属于同一条边，则 k 为奇数时 x_i=x_j，k 为偶数时 |x_i|=|x_j|。(ii) 若两悬挂顶点 i,j 满足 x_i≠0 且 x_j≠0，则 k 为奇数时 x_i=x_j，k 为偶数时 |x_i|=|x_j|。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_15": {
+   "id": "A2916.claim_15",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 5.1",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hyperstar with odd $k\\ge 3$ and the size $d\\ge 2$, where $V=[n]$, $E=\\{e_1,\\cdots,e_d\\}$, and $d_1=d$ (i.e., the vertex 1 is the heart). Let $\\mathcal {L}= \\mathcal {D}-\\mathcal {A}$ be the Laplacian tensor of $G$. Let $f_r(\\lambda)=(\\lambda -d)(1-\\lambda)^{k-1}+r$ for $r=0,1,\\cdots,d$. Then we have: (1) $\\lambda \\ne 1$ is an H-eigenvalue of $\\mathcal {L}$ if and only if it is a real root of the polynomial $f_r(\\lambda)$ for some $r\\in \\{0,1,\\cdots,d\\}$. (2) If $\\lambda \\ne 1$ is a real root of the polynomial $f_r(\\lambda)$, then we can construct all the H-eigenvectors of $\\mathcal {L}$ corresponding to $\\lambda$ (up to a constant multiple) by: Step 1: Take $x_1=1-\\lambda$. Step 2: Choose any $r$ edges of $G$, take the $x$-values of all the pendant vertices of these $r$ edges to be 1. Step 3: Take the $x$-values of all the other vertices of $G$ to be zero.",
+   "plain": "设 k≥3 为奇数，G 是大小 d≥2 的 k-一致超星。令 f_r(λ)=(λ-d)(1-λ)^(k-1)+r（0≤r≤d）。(1) λ≠1 是 L 的 H-特征值当且仅当存在 r∈{0,...,d} 使 f_r(λ)=0。(2) 若 λ≠1 满足 f_r(λ)=0，则对应于 λ 的全部 H-特征向量（差一个非零常数倍）恰好为：心顶点取 1-λ，任选 r 条边将其所有悬挂顶点取 1，其余顶点取 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_16": {
+   "id": "A2916.claim_16",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 5.2",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hyperstar with even $k\\ge 4$ and the size $d\\ge 2$, where $V=[n]$, $E=\\{e_1,\\cdots,e_d\\}$, and $d_1=d$. Let $\\mathcal {L}= \\mathcal {D}-\\mathcal {A}$ be the Laplacian tensor of $G$. Then we have: (i) $\\lambda \\ne 1$ is an H-eigenvalue of $\\mathcal {L}$ if and only if it is a real root of the polynomial $f_r(\\lambda)$ for some $r\\in \\{0,1,\\cdots,d\\}$. (ii) If $\\lambda \\ne 1$ is a real root of the polynomial $f_r(\\lambda)$, then we can construct all the H-eigenvectors of $\\mathcal {L}$ corresponding to $\\lambda$ (up to a constant multiple) by: Step 1: Take $x_1=1-\\lambda$. Step 2: Choose any $r$ edges of $G$, take the $x$-values of all the pendant vertices of these $r$ edges to be $\\pm 1$, where the number of $-1$ value in each edge is even. Step 3: Take the $x$-values of all the other vertices of $G$ to be zero.",
+   "plain": "设 k≥4 为偶数，G 是大小 d≥2 的 k-一致超星。(i) λ≠1 是 L 的 H-特征值当且仅当存在 r∈{0,...,d} 使 f_r(λ)=0。(ii) 若 λ≠1 满足 f_r(λ)=0，则对应于 λ 的全部 H-特征向量（差一个非零常数倍）恰好为：心顶点取 1-λ，任选 r 条边将其所有悬挂顶点取 ±1 且每条边中 -1 的个数为偶数，其余顶点取 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_17": {
+   "id": "A2916.claim_17",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 5.3",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hyperstar with $k\\ge 3$ and the size $d\\ge 2$, where $V=[n]$, $E=\\{e_1,\\cdots,e_d\\}$, and $d_1=d$. Let $\\mathcal {L}= \\mathcal {D}-\\mathcal {A}$ be the Laplacian tensor of $G$. Then a nonzero vector $x$ is an eigenvector corresponding to the eigenvalue 1 if and only if $x_1=0$ and the $x$-values of all the pendant vertices of $G$ satisfy $\\sum_{i=1}^d(\\prod_{s\\in e_i\\setminus\\{1\\}} x_s)=0$.",
+   "plain": "设 G 是大小 d≥2 的 k-一致超星（k≥3）。非零向量 x 是拉普拉斯张量 L 对应于特征值 1 的 H-特征向量，当且仅当心顶点分量 x_1=0 且 ∑_{e∈E} ∏_{s∈e\\{heart}} x_s = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_18": {
+   "id": "A2916.claim_18",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Lemma 5.2",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hypergraph and $\\mathcal L$ be its Laplacian tensor. If $\\lambda\\in\\mathbb R$ is an H-eigenvalue of $\\mathcal L$, then $\\lambda\\geq 0$.",
+   "plain": "设 G 是非平凡 k-一致超图，L 是其拉普拉斯张量。若 λ∈ℝ 是 L 的 H-特征值，则 λ≥0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_19": {
+   "id": "A2916.claim_19",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 5.4",
+   "original": "Let $k$ be odd and $G=(V,E)$ be a $k$-uniform hyperpath with length being $3$. Let $\\mathcal L$ be its Laplacian tensor. Then $\\lambda\\neq 1$ is an H-eigenvalue of $\\mathcal L$ if and only if one of the following four cases happens: (i) $\\lambda=2$ or $\\lambda=0$, (ii) $\\lambda$ is the unique root of the equation $(\\lambda-2)(1-\\lambda)^{k-1}+1=0$, which is in $(0,1)$, (iii) $\\lambda$ is the unique root of the equation $(\\lambda-2)^2(1-\\lambda)^{k-2}-1=0$, which is in $(0,1)$, and (iv) $\\lambda$ is a real root of the equation $(\\lambda-2)^2(1-\\lambda)^{k-1}+2\\lambda-3=0$ in $(0,2)$.",
+   "plain": "设 k≥3 为奇数，G 是长度为 3 的 k-一致超路，L 是其拉普拉斯张量。命题声称 λ≠1 是 L 的 H-特征值当且仅当 (i)-(iv) 之一成立。注：此命题有实质性错误——证明中式 (ph-7) 代数变形有误（应为 [(λ-2)(1-λ)^(k-1)+1]^2=(1-λ)^k 而非乘以 (1-λ)^k 等于 1），导致遗漏了区间 (0,1) 内的真实 H-特征值（例如 k=3 时 λ=1-y^2≈0.41175，其中 y^6+y^4+y^3-1=0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_20": {
+   "id": "A2916.claim_20",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hypergraph and $\\mathcal L$ be its Laplacian tensor. Then $\\lambda=d_i$ is an H-eigenvalue of $\\mathcal L$ for all $i\\in [n]$.",
+   "plain": "设 G 是非平凡 k-一致超图，L 是其拉普拉斯张量，则对任意顶点 i，其度数 d_i 都是 L 的 H-特征值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_21": {
+   "id": "A2916.claim_21",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 5.5",
+   "original": "Let $G=(V,E)$ be a $k$-uniform cored hypergraph and $\\mathcal L$ be its Laplacian tensor. Then $\\lambda=1$ is an H-eigenvalue of $\\mathcal L$.",
+   "plain": "设 G 是非平凡 k-一致有核超图，L 是其拉普拉斯张量，则 λ=1 是 L 的 H-特征值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_22": {
+   "id": "A2916.claim_22",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Corollary 5.1",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hyperpath with length being $s\\geq 3$ and $\\mathcal L$ be its Laplacian tensor. Then $\\lambda=1$ is an H-eigenvalue of $\\mathcal L$.",
+   "plain": "设 G 是长度为 s≥3 的 k-一致超路，L 是其拉普拉斯张量，则 λ=1 是 L 的 H-特征值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_23": {
+   "id": "A2916.claim_23",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Proposition 5.6",
+   "original": "Let $k$ be odd and $G=(V,E)$ be a $k$-uniform hypercycle with size being $3$. Let $\\mathcal L$ be its Laplacian tensor. Then $\\lambda\\neq 1$ is an H-eigenvalue of $\\mathcal L$ if and only if one of the following four cases happens: (i) $\\lambda=2$, (ii) $\\lambda$ is the unique root of the equation $(\\lambda-2)^2(1-\\lambda)^{k-2}-1=0$, which is in $(0,1)$, (iii) $\\lambda$ is the unique root of the equation $(\\lambda-2)^2(1-\\lambda)^{k-2}-2\\sqrt[k]{4}=0$, which is in $(0,1)$, and (iv) $\\lambda$ is a real root of the equation $[(\\lambda-2)+(\\pm\\sqrt{1-\\lambda})^{k-2}](2-\\lambda)+2=0$ in $[0,1)$.",
+   "plain": "设 k≥3 为奇数，G 是大小为 3 的 k-一致超圈，L 是其拉普拉斯张量。命题声称 λ≠1 是 L 的 H-特征值当且仅当 (i)-(iv) 之一成立。注：此命题有实质性错误——情形 (iii) 常数应为 2 而非 2·4^(1/k)（且 k=3 时情形 II 本身不成立），情形 (iv) 公式亦有误；例如 k=5 时方程 (λ-2)^2(1-λ)^3=2 在 (0,1) 内的实根 λ≈0.160713 是真实 H-特征值，却不满足 (i)-(iv) 中任意一条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2916.claim_24": {
+   "id": "A2916.claim_24",
+   "form": "A2916",
+   "paper": "1304.6839",
+   "user": "lizaixi01",
+   "label": "Corollary 5.2",
+   "original": "Let $G=(V,E)$ be a $k$-uniform hypercycle with size being $s\\geq 2$ and $\\mathcal L$ be its Laplacian tensor. Then $\\lambda=1$ is an H-eigenvalue of $\\mathcal L$.",
+   "plain": "设 G 是大小为 s≥2 的 k-一致超圈，L 是其拉普拉斯张量，则 λ=1 是 L 的 H-特征值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2916,
+    "at": "2026-12-13T06:03:14Z",
+    "module": "Audit.A2916",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }

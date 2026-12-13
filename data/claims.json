@@ -2508,23 +2508,6 @@
   "user": "gengmj",
   "at": "2026-12-10T07:42:46Z"
  },
- "1304.6839": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:29:27Z",
-  "issue": 2652,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Proposition prop-sph-2 case (iii) (line 994): root in (0,1) claimed H-eigenvalue for odd k",
-    "severity": "轻微"
-   },
-   {
-    "label": "Proposition prop-sph-2 case (iv) (lines 995-996) vs proof formula (line 1087)",
-    "severity": "轻微"
-   }
-  ]
- },
  "1701.05212": {
   "status": "done",
   "auditors": [
