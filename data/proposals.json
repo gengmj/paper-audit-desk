@@ -251,5 +251,18 @@
   "issue": 3014,
   "at": "2026-12-13T07:13:12Z",
   "status": "pending"
+ },
+ {
+  "id": "2612.15972",
+  "title": "Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds",
+  "year": 2026,
+  "field": "math.CO",
+  "topic": "graph",
+  "abstract": "Signed rooted forests were used by Higashitani and Kurimoto to study the diffeomorphism classification of Fano Bott manifolds and subsequently by Cho, Lee, Masuda, and Park to classify these manifolds up to toric isomorphism. We prove that the ratios considered by the latter authors are bounded above by \\(4\\), as they asked, and are eventually increasing. We then extend the forest--tree inequality to locally \\(m\\)-colored rooted forests, where the colors of edges from each parent to its children may be permuted independently at each parent. We show that, for \\(m\\geq 2\\) and \\(n\\geq 3\\), the number of forest classes on \\(n\\) vertices is less than twice the number of tree classes. For each fixed \\(m\\geq 2\\), both counting sequences are eventually log-convex. We also establish a bijection between locally \\(m\\)-colored rooted forests and the toric isomorphism classes of forest-type Fano generalized Bott manifolds with common fiber dimension \\((m-1)\\).",
+  "note": "值得核对的结论：对局部 m-染色有根森林（m≥2, n≥3），n 个顶点的森林类数严格小于树类数的两倍，且比值上界为 4 并最终单调；有根森林/染色/计数都是有限对象，可用 Finset 与辅助定义忠实表达。",
+  "user": "Zinczinc67",
+  "issue": 3012,
+  "at": "2026-12-13T07:13:21Z",
+  "status": "pending"
  }
 ]
