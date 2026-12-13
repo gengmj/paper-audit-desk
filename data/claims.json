@@ -4519,14 +4519,12 @@
   "version": "v1"
  },
  "1606.00134": {
-  "status": "done",
-  "auditors": [
-   "ff66ccff",
-   "zhangsan706"
-  ],
-  "user": "zhangsan706",
-  "at": "2026-12-10T04:39:30Z",
-  "leads": [
+  "user": "wanghaoyu-hue",
+  "status": "claimed",
+  "at": "2026-12-13T01:34:08Z",
+  "issue": 2731,
+  "version": "v1",
+  "lead_for": [
    {
     "label": "Proposition prop:hullGRS (Hermitian hull recursion for GRS codes)",
     "severity": "实质性"
