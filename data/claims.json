@@ -3884,13 +3884,6 @@
   "issue": 2645,
   "version": "v1"
  },
- "math/0610050": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:26:33Z",
-  "issue": 2647,
-  "version": "v2"
- },
  "1107.1219": {
   "status": "done",
   "auditors": [

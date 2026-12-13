@@ -36326,6 +36326,123 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3050": {
+   "id": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "issue": 3050,
+   "at": "2026-12-13T08:33:10Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 2.3",
+     "why": "依赖第 2 节未显式构造的素数密度子列 N'、八层非正式渐近参数层级 0 < eta_7 << ... << eta_0 << 1（其中 eta_4 依赖 Theorem 3.2 的非构造性 Bergelson-Leibman 常数 c(eta_3/2)），以及未明确量化依赖关系的 o(1) 误差项，命题陈述本身无法在不引入未定义隐藏参数的情况下直接形式化。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "依赖第 2 节隐式渐近参数 M = N^{eta_0} 与 W = prod_{p<w} p 构成的未显式参数化序列及 o(1) 渐近记号，陈述中未给出 (N, M, W) 与 o(1) 的精确量词顺序，无法在不改变原文陈述语义的前提下忠实形式化。"
+    },
+    {
+     "label": "Lemma 3.14",
+     "why": "依赖定义 3.4/3.6/3.9/3.13 中的非正式伪随机测度族（含第 2 节八层渐近层级 eta_0,...,eta_7、未具体化的多项式形式条件与相关条件以及 o(1) 隐式渐近族），相关概念为依赖隐式渐近序列的非正式框架，无法在不重塑定义的情况下精确形式化。"
+    },
+    {
+     "label": "Theorem 3.16",
+     "why": "（相对多项式 Szemeredi 定理）直接以第 3 节基于隐式渐近层级 eta_0,...,eta_7 的非正式伪随机测度 nu（定义 3.13）及 Theorem 3.2 的非构造性常数 c(delta/2) 与 o(1) 为前提和结论，缺少独立于隐式参数族的精确数学陈述。"
+    },
+    {
+     "label": "Theorem 3.18",
+     "why": "断言存在满足定义 3.13 的伪随机测度 nu 逐点控制第 2 节经鸽巢原理选取的归一化素数计数函数 f（依赖未唯一确定的剩余类 b(N) 与八层参数 eta_0,...,eta_7 及隐式 o(1) 渐近条件），无法脱离隐式渐近约定写成独立良定的 Lean 命题。"
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "（多项式广义 von Neumann 定理）依赖第 2-4 节的隐式伪随机测度族 nu、非正式渐近参数层级 0 < eta_7 << ... << eta_0 << 1、未显式量化复杂度的多项式族 Q 及 o(1) 误差记号，无法无损形式化其一般陈述。"
+    },
+    {
+     "label": "Theorem 4.7",
+     "why": "（局部 Koopman-von Neumann 结构定理）依赖隐式伪随机测度 nu、第 2 节八层参数层级（特别是 eta_4, eta_5, eta_6 间的非显式依赖）、多项式因子结构与 o(1) 误差记号，命题陈述本身依赖未精确化的渐近约定。"
+    },
+    {
+     "label": "Proposition 5.9",
+     "why": "依赖第 5 节 PET 归纳中非正式定义的「多项式系统」「权重向量」「正常/退化系统」以及第 2-3 节的隐式伪随机测度 nu 与 o(1) 渐近层级，涉及未形式化且依赖隐式渐近参数的专门记号体系。"
+    },
+    {
+     "label": "Proposition 5.15",
+     "why": "（PET 归纳线性化步骤）依赖第 5 节非正式的多项式系统权重排序、局部 Gowers 范数系统构造以及第 2-3 节隐式伪随机测度 nu 与 o(1) 渐近参数层级，无法脱离该非正式渐近框架忠实表述。"
+    },
+    {
+     "label": "Proposition 6.2",
+     "why": "依赖第 6 节基于伪随机测度 nu 与多项式族定义的对偶函数（dual functions）、隐式参数层级 eta_0,...,eta_7 以及 o(1) 误差下的本质有界性记号，无法脱离第 2-3 节非正式渐近框架写出精确命题。"
+    },
+    {
+     "label": "Corollary 6.4",
+     "why": "直接承接 Proposition 6.2 与定义 6.3 的修正对偶函数（modified dual functions，含未精确指定的光滑截断与隐式渐近参数 o(1)），依赖第 2-3 节隐式渐近测度族 nu，无法独立形式化。"
+    },
+    {
+     "label": "Proposition 6.5",
+     "why": "断言 nu - 1 与修正对偶函数乘积在隐式渐近层级 eta_0,...,eta_7 与 o(1) 意义下正交，依赖定义 6.3 的非正式修正对偶函数及第 3 节多项式相关条件框架，无法无损形式化。"
+    },
+    {
+     "label": "Theorem 7.1",
+     "why": "（抽象结构定理）依赖第 7 节非正式定义的「有限复杂度 sigma-代数因子」（含未具体化的复杂度函数、Weierstrass 多项式逼近误差 eta_5 与参数层级 eta_4, eta_5, eta_6）以及隐式渐近测度 nu 的 o(1) 正交条件，缺少独立于隐式渐近约定的严格陈述。"
+    },
+    {
+     "label": "Proposition 7.3",
+     "why": "依赖第 7 节非正式的 sigma-代数因子复杂度定义、修正对偶函数族及第 2 节未显式量化的 eta_4, eta_5, eta_6 参数层级与 o(1) 误差项，无法无损形式化。"
+    },
+    {
+     "label": "Proposition 7.4",
+     "why": "依赖第 7 节非正式的对偶函数因子、复杂度界及第 2-3 节隐式伪随机测度 nu 与 o(1) 渐近条件，无法脱离该非正式渐近约定写成良定 Lean 命题。"
+    },
+    {
+     "label": "Proposition 7.7",
+     "why": "（能量递增归纳步）依赖第 7 节基于隐式渐近参数 eta_4, eta_5, eta_6 与未精确化复杂度的因子细化、条件期望能量递增和 o(1) 误差项，陈述本身依赖非正式渐近记号。"
+    },
+    {
+     "label": "Proposition 10.1",
+     "why": "涉及第 8 节由未具体指定的光滑截断函数 chi in C_c^infty([-1,1]) 构造的 Goldston-Yildirim 除数和主函数 nu_chi（依赖第 2 节隐式参数 w, R, W, N' 及 o(1) 误差与未显式写出的全纯延拓参数），无法在不自选未指定截断函数 chi 的前提下忠实形式化。"
+    },
+    {
+     "label": "Lemma 10.4",
+     "why": "（Euler 乘积估计）陈述中涉及对任意复变量 z_j 在隐式区域 |Re z_j| <= ... 上由第 8 节 nu_chi 诱导的复权局部因子乘积与隐式参数 R, W, w 及 o(1) 误差，且包含未指明常数依赖关系的渐近记号，难以无损形式化。"
+    },
+    {
+     "label": "Corollary 10.5",
+     "why": "直接针对第 8 节未具体指定截断函数 chi 的 Goldston-Yildirim 主函数 nu_chi 及第 2 节隐式渐近参数 R, W, N' 陈述相关条件，含未精确量化的 o(1) 渐近误差，无法独立形式化。"
+    },
+    {
+     "label": "Corollary 10.6",
+     "why": "是 Corollary 10.5 在等差数列上的直接推论，同样依赖第 8 节未具体指定截断函数 chi 的主函数 nu_chi 及第 2 节隐式渐近参数 R, W, N' 与 o(1) 误差记号。"
+    },
+    {
+     "label": "Corollary 10.7",
+     "why": "是 Corollary 10.5 带周期权函数的推论，同样依赖第 8 节未具体指定截断函数 chi 的主函数 nu_chi 及第 2 节隐式渐近参数 R, W, N' 与 o(1) 误差记号。"
+    },
+    {
+     "label": "Theorem 11.1",
+     "why": "（多项式形式条件）针对第 8 节依赖未指定光滑截断 chi 的主函数 nu_chi 与第 2 节隐式参数 W, R, N' 陈述，包含非正式的 o(1) 渐近记号与隐式参数依赖，无法在不改变原文陈述的前提下形式化。"
+    },
+    {
+     "label": "Corollary 11.2",
+     "why": "是 Theorem 11.1 将系数界放宽到 W^M 的直接推论，同样依赖第 8 节未指定光滑截断 chi 的主函数 nu_chi 及第 2 节隐式渐近参数 W, R, N' 与 o(1) 误差记号。"
+    },
+    {
+     "label": "Theorem 12.1",
+     "why": "（多项式相关条件）依赖第 8 节未指定光滑截断 chi 的主函数 nu_chi、第 2 节隐式参数 W, R, N' 与 o(1) 渐近记号；此外原文陈述遗漏了对 Q_{j,k} 系数的 W-多项式界（证明第 2004 行实际使用了该界），难以无歧义形式化。"
+    },
+    {
+     "label": "Lemma D.6",
+     "why": "印刷版存在多处互不兼容的类型与符号笔误导致无法良型化：前置定义 D.4（L2397-2399）把结式矩阵最后一行错印为 x^{d-1} P（应为 x^{d-1} Q）且把多变量结式指标错印为 d_D, d'_D, x_D（应为 d_i, d'_i, x_i）；引理 D.6 本体（L2415-2416）先设 R 为 UFD 却把多项式环错印为实数域 R（\\R[x_1,...,x_D]），结论中又出现未绑定的指标 d, d'（前文为 d_i, d'_i），照印刷版无法在 Lean 中无歧义地良型化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -170335,6 +170452,512 @@
     "at": "2026-12-13T08:32:33Z",
     "module": "Audit.A3038",
     "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_1": {
+   "id": "A3050.claim_1",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "\\begin{theorem}[Polynomial Szemer\\'edi theorem]\\label{pSZ}\\cite{bl} Let $A \\subset \\Z$ be a set of positive upper density, i.e. $\\limsup_{N \\rightarrow \\infty} \\frac{|A \\cap [N]|}{|[N]|} >0$. Then given any integer-valued polynomials $P_1, \\ldots, P_k \\in \\Z[\\m]$ in one unknown $\\m$ with $P_1(0) = \\ldots = P_k(0) = 0$, $A$ contains infinitely many progressions of the form $x+P_1(m), \\ldots, x+P_k(m)$ with $m > 0$. \\end{theorem}",
+   "plain": "（多项式 Szemeredi 定理，Bergelson-Leibman）若整数子集 A 具有正的上密度 limsup_{N->infty} |A cap [N]| / N > 0，则对任意满足 P_1(0) = ... = P_k(0) = 0 的一元整系数多项式 P_1, ..., P_k in Z[m]，存在无穷多对 (x, m) in Z x N（m > 0）使得 x + P_1(m), ..., x + P_k(m) 全部属于 A。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "多项式 Szemeredi 定理（Bergelson-Leibman 定理）是遍历理论中高度深刻的经典定理，其证明依赖 Furstenberg 对应原理与遍历系统上的多重多项式回归定理（使用 Zorn 引理/PET 归纳与特征因子理论），目前 Mathlib v4.36.0 尚未建立遍历多项式多重回归与 PET 归纳框架；该定理为真（已对线性情形与低次多项式/周期集合核对，无反例）。"
+  },
+  "A3050.claim_2": {
+   "id": "A3050.claim_2",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Theorem 1.3",
+   "original": "\\begin{theorem}[Polynomial Szemer\\'edi theorem for the primes]\\label{mainthm} Let $A \\subset \\P$ be a set of primes of positive relative upper density in the primes, i.e. $\\limsup_{N \\rightarrow \\infty} \\frac{|A \\cap [N]|}{|\\P \\cap [N]|} > 0$. Then given any $P_1, \\ldots, P_k \\in \\Z[\\m]$ with $P_1(0) = \\ldots = P_k(0) = 0$, $A$ contains infinitely many progressions of the form $x+P_1(m), \\ldots, x+P_k(m)$ with $m > 0$. \\end{theorem}",
+   "plain": "（素数中的多项式 Szemeredi 定理，主定理）若素数子集 A subset P 在素数中具有正的相对上密度 limsup_{N->infty} |A cap [N]| / |P cap [N]| > 0，则对任意满足 P_1(0) = ... = P_k(0) = 0 的一元整系数多项式 P_1, ..., P_k in Z[m]，存在无穷多对 (x, m) in Z x N（m > 0）使得 x + P_1(m), ..., x + P_k(m) 全部属于 A。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "本文主定理（Tao-Ziegler 2008）的证明需要完整结合多维定量 Bergelson-Leibman 定理（Theorem 3.2）、相对转移原理（Theorem 3.16，依赖局部 Gowers 范数广义 von Neumann 定理与结构定理）以及基于 Goldston-Yildirim 筛法的伪随机控制测度构造（Theorem 3.18、Sections 8-12），Mathlib v4.36.0 缺少这些大规模遍历论与解析数论基础；已对低次情形与完整素数集检验，无反例。"
+  },
+  "A3050.claim_3": {
+   "id": "A3050.claim_3",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma 9.5",
+   "original": "\\begin{lemma}[Local estimates]\\label{local-cor} Let $P_1,\\ldots,P_J \\in \\Z[\\x_1,\\ldots,\\x_D]$ have degree at most $d$, let $p$ be a prime, and let $S \\subset \\{1,\\ldots,J\\}$. Then: \\begin{itemize} \\item[(a)] If $|S| = 0$, then $c_p( (P_j)_{j \\in S} ) = 1$. \\item[(b)] If $|S| \\geq 1$ and $p$ is not terrible, then $c_p( (P_j)_{j \\in S} ) = O_{d,D,J}(\\frac{1}{p})$. \\item[(c)] If $|S| = 1$ and $p$ is good, then $c_p( (P_j)_{j \\in S} ) = \\frac{1}{p} + O_{d,D,J}(\\frac{1}{p^2})$. \\item[(d)] If $|S| > 1$ and $p$ is good, then $c_p( (P_j)_{j \\in S} ) = O_{d,D,J}(\\frac{1}{p^2})$. \\item[(e)] If $p$ is terrible, then $\\overline{c_p}(P_1,\\ldots,P_J) = 0$. \\item[(f)] If $p$ is not terrible, then $\\overline{c_p}(P_1,\\ldots,P_J) = 1 + O_{d,D,J}(\\frac{1}{p})$. \\end{itemize} \\end{lemma}",
+   "plain": "对任意 D, J, d in N，存在常数 C >= 0，使得对任意次数 <= d 的整系数多元多项式 P_1, ..., P_J in Z[x_1,...,x_D]、任意素数 p 以及任意子集 S subseteq {1,...,J}：(a) |S| = 0 时 c_p((P_j)_{j in S}) = 1；(b) |S| >= 1 且 p 非 terrible 时 c_p((P_j)_{j in S}) <= C/p；(c) |S| = 1 且 p 为 good（两两模 p 互素且每个 P_j 模 p 在某变量上呈系数互素的线性形式）时 |c_p((P_j)_{j in S}) - 1/p| <= C/p^2；(d) |S| > 1 且 p 为 good 时 c_p((P_j)_{j in S}) <= C/p^2；(e) p 为 terrible（至少有一个 P_j 模 p 恒为零）时 complementary local factor bar{c}_p = 0；(f) p 非 terrible 时 |bar{c}_p - 1| <= C/p。注：互素采用标准公共因子必为单位元的定义（在所有 D >= 1 的多项式环中与论文定义 8.1 的无公共不可约因子完全等价）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_4": {
+   "id": "A3050.claim_4",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma A.1",
+   "original": "\\begin{lemma}[van der Corput]\\label{VDC} Let $N$, $M$ and $H$ be as in Section \\ref{notation-sec}. Let $(x_m)_{m \\in \\Z}$ be a sequence of real numbers obeying the bound \\begin{equation}\\label{xmh} x_m \\ll_\\eps N^\\eps \\end{equation} for any $\\eps > 0$ and $m \\in \\Z$. Then we have \\begin{equation}\\label{xmh-1} \\E_{m \\in [M]} x_m = \\E_{h \\in [H]} \\E_{m \\in [M]} x_{m+h} + o(1) \\end{equation} and \\begin{equation}\\label{xmh-2} |\\E_{m \\in [M]} x_m|^2 \\ll \\E_{h, h' \\in [H]} \\E_{m \\in [M]} x_{m+h} x_{m+h'} + o(1). \\end{equation} \\end{lemma}",
+   "plain": "（van der Corput 引理）设 0 < eta_7 < eta_0 < 1，M(N) = floor(N^{eta_0})，H(N) = floor(N^{eta_7})。若实数列族 x_N(m) 对每个 eps > 0 均满足 |x_N(m)| <<_eps N^eps（对充分大的 N 一致于 m in Z），则 E_{m in [M]} x_N(m) - E_{h in [H]} E_{m in [M]} x_N(m+h) -> 0，且存在常数 C > 0 与趋于 0 的误差项 err(N) 使得对充分大的 N 有 |E_{m in [M]} x_N(m)|^2 <= C * E_{h,h' in [H]} E_{m in [M]} x_N(m+h) x_N(m+h') + err(N)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_5": {
+   "id": "A3050.claim_5",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Proposition A.2",
+   "original": "\\begin{proposition}[Weighted generalized von Neumann inequality]\\label{wgn} Let $A$ be a non-empty finite set, and let $f: X^A \\to \\R$ be a function. For every $\\alpha \\in A$, let $f_\\alpha: X^{A \\backslash \\{\\alpha\\}} \\to \\R$ and $\\nu_\\alpha: X^{A \\backslash \\{\\alpha\\}} \\to \\R^+$ be functions with the pointwise bound $|f_\\alpha| \\leq \\nu_\\alpha$. Then we have $$ |\\E_{\\vec m \\in X^A} f(\\vec m) \\prod_{\\alpha \\in A} f_\\alpha(\\vec m|_{A \\backslash \\{\\alpha\\}})| \\leq |\\| f \\|_{\\Box^A(\\nu)}| \\prod_{\\alpha \\in A} \\|\\nu_\\alpha\\|_{\\Box^{A \\backslash \\{\\alpha\\}}}^{1/2}$$ where $\\vec m|_{A \\backslash \\{\\alpha\\}}$ is the restriction of $\\vec m \\in X^A$ to $X^{A \\backslash \\{\\alpha\\}}$, and $\\|f\\|_{\\Box^A(\\nu)}$ is the weighted Gowers box norm of $f$, defined by the formula \\begin{align*} \\| f \\|_{\\Box^A(\\nu)}^{2^{|A|}} &:= \\E_{\\vec m^{(0)}, \\vec m^{(1)} \\in X^A} \\left[\\prod_{\\omega \\in \\{0,1\\}^A} f( (m^{(\\omega_\\alpha)}_\\alpha)_{\\alpha \\in A} )\\right]\\\\ &\\quad \\times \\prod_{\\alpha \\in A} \\prod_{\\omega^{(\\alpha)} \\in \\{0,1\\}^{A \\backslash \\{\\alpha\\}}} \\nu_\\alpha\\left( ( m^{(\\omega^{(\\alpha)}_\\beta)}_\\beta )_{\\beta \\in A \\backslash \\{\\alpha\\}} \\right). \\end{align*} \\end{proposition}",
+   "plain": "（加权广义 von Neumann 不等式）设 X, A 为有限非空集合，f : X^A -> R，对每个 alpha in A 有 f_alpha : X^{A\\{alpha}} -> R 与非负函数 nu_alpha : X^{A\\{alpha}} -> R_+ 满足逐点界 |f_alpha| <= nu_alpha。则 |E_{m in X^A} f(m) prod_{alpha in A} f_alpha(m|_{A\\{alpha}})| <= | ||f||_{Box^A(nu)} | * prod_{alpha in A} ||nu_alpha||_{Box^{A\\{alpha}}}^{1/2}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_6": {
+   "id": "A3050.claim_6",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma A.3",
+   "original": "\\begin{lemma}[Domination lemma]\\label{uk-concatenate} Let $k \\geq 1$. For each $1 \\leq i \\leq k$, let $t_i \\geq 0$ be an integer and $\\vec Q_i \\in \\Z[\\h_1,\\ldots,\\h_{t_i},\\W]^{d_i}$ be a polynomial. Let $t := t_1 + \\ldots + t_k$, $d := d_1 + \\ldots + d_k$, and let $\\vec Q \\in \\Z[\\h_1,\\ldots,\\h_{t},\\W]^d$ be the concatenation of all the $\\vec Q_i$. Then we have $$ \\| g \\|_{U^{\\vec Q_i([H]^{t_i},W)}_{\\sqrt{M}}} \\leq \\|g\\|_{U^{\\vec Q([H]^t,W)}_{\\sqrt{M}}}$$ for all $1 \\leq i \\leq k$ and $g: X \\to \\R$. \\end{lemma}",
+   "plain": "（局部 Gowers 范数拼接支配引理）设 k >= 1，N >= 1，H >= 1，M >= 1，W in Z，对每个 1 <= i <= k 有整数 t_i >= 0, d_i >= 0 与多项式组 Q_i in Z[h_1,...,h_{t_i}, W]^{d_i}，记 Q 为所有 Q_i 的变量不相交拼接（共 sum t_i 个 h 变量与 sum d_i 个多项式分量）。则对任意 g : Z/NZ -> R 与每个 i，平均局部 Gowers 范数满足 ||g||_{U^{Q_i([H]^{t_i}, W)}_{sqrt(M)}} <= ||g||_{U^{Q([H]^t, W)}_{sqrt(M)}}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_7": {
+   "id": "A3050.claim_7",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma C.1",
+   "original": "\\begin{lemma}[Gauss bound]\\label{gausslemma} Suppose that $\\Omega \\subset \\R^D$ is a convex body. Then for any $0 < r < r(\\Omega)$ we have $$ \\mes( {\\mathcal N}_r( \\partial \\Omega ) ) \\ll_D \\frac{r}{r(\\Omega)} \\mes( \\Omega ).$$ \\end{lemma}",
+   "plain": "（Gauss 边界测度界）对任意维数 D in N，存在常数 C >= 0，使得对任意凸体 Omega subset R^D（按 2.1 节定义为开的有界凸子集）及任意满足 0 < r < r(Omega)（r(Omega) 为内切半径）的实数 r，边界 r-邻域的 Lebesgue 测度满足 vol(N_r(partial Omega)) <= C * (r / r(Omega)) * vol(Omega)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_8": {
+   "id": "A3050.claim_8",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Corollary C.2",
+   "original": "\\begin{corollary}[Equidistribution of residue classes]\\label{equi} Let $m \\geq 1$ be an integer and $a \\in \\Z_m^D$, and let $\\Omega \\subset \\R^D$ be a convex body. If $r(\\Omega) \\geq C_D m$ for some sufficiently large constant $C_D > 0$, then we have $$ \\E_{x \\in \\Omega \\cap \\Z^D} 1_{x \\in m \\cdot \\Z^D + a} = \\left(1 + O_D\\left( \\frac{m}{r(\\Omega)} \\right)\\right) m^{-D}.$$ \\end{corollary}",
+   "plain": "（剩余类等分布推论）对任意维数 D in N，存在常数 C_D > 0 与 K >= 0，使得对任意正整数 m >= 1、任意剩余类 a in (Z/mZ)^D 以及任意内切半径满足 r(Omega) >= C_D * m 的凸体 Omega subset R^D，Omega cap Z^D 中模 m 余 a 的格点比例满足 | |Omega cap (m Z^D + a)| / |Omega cap Z^D| - m^{-D} | <= K * (m / r(Omega)) * m^{-D}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_9": {
+   "id": "A3050.claim_9",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Corollary C.3",
+   "original": "\\begin{corollary}[Averaging lemma]\\label{avg} Let $m \\geq 1$ be an integer, and let $f: \\Z^D \\to \\R^+$ be a non-negative $m$-periodic function (thus $f$ can also be identified with a function on $\\Z_m^D$). Let $\\Omega \\subset \\R^D$ be a convex body. If $r(\\Omega) \\geq C_D m$ for some sufficiently large constant $C_D > 0$, then we have $$ \\E_{x \\in \\Omega \\cap \\Z^D} f(x) = \\left(1 + O_D\\left( \\frac{m}{r(\\Omega)} \\right)\\right) \\E_{y \\in \\Z_m^D} f.$$ \\end{corollary}",
+   "plain": "（周期函数平均引理）对任意维数 D in N，存在常数 C_D > 0 与 K >= 0，使得对任意正整数 m >= 1、任意非负 m-周期函数 f : Z^D -> R_+ 及任意内切半径 r(Omega) >= C_D * m 的凸体 Omega subset R^D，f 在 Omega cap Z^D 上的平均与在 (Z/mZ)^D 上的平均之差绝对值不超过 K * (m / r(Omega)) * E_{y in (Z/mZ)^D} f(y)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_10": {
+   "id": "A3050.claim_10",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma C.4",
+   "original": "\\begin{lemma}[Covering inequality]\\label{cover} Let $\\Omega \\subset \\R^D$ be a convex body with $r(\\Omega) > C_D$ for some large constant $C_D > 1$, and let $f: \\Z^D \\to \\R^+$ be an arbitrary function. Then $$ \\E_{x \\in \\Omega \\cap \\Z^D} f(x) \\ll_D \\sup_{y \\in \\R^D} \\E_{x \\in y + [-r(\\Omega),r(\\Omega)]^D \\cap \\Z^D} f(x).$$ \\end{lemma}",
+   "plain": "（Ruzsa 覆盖不等式）对任意维数 D in N，存在常数 C_D > 1 与 K >= 0，使得对任意内切半径 r(Omega) > C_D 的凸体 Omega subset R^D 及任意非负函数 f : Z^D -> R_+，f 在 Omega cap Z^D 上的平均不超过 K 倍的 sup_{y in R^D} E_{x in (y + [-r(Omega), r(Omega)]^D) cap Z^D} f(x)（用 ENNReal 上确界避免无界函数时 Real.sSup 取默认 0 的陷阱）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_11": {
+   "id": "A3050.claim_11",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma D.1",
+   "original": "\\begin{lemma}[Generic points of a one-dimensional polynomial]\\label{factor-one} Let $P \\in R[\\x]$ be a polynomial of one variable of degree at most $d$ over a ring $R$. If $P \\neq 0$, then $P(x) \\neq 0$ for all but at most $d$ values of $x \\in R$. \\end{lemma}",
+   "plain": "（按印刷版）设 P in R[x] 为环 R 上次数不超过 d 的一元非零多项式，则除去至多 d 个 x in R 外均有 P(x) != 0。注：印刷版正文直接写 over a ring R 而漏写了整环/唯一分解整环假设（尽管前文 L2366 提及因式定理对 UFD 成立），在含零因子的交换环如 R = Z/4Z 上取 P(x) = 2x（d=1）有 0 和 2 两个根，印刷版命题不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_12": {
+   "id": "A3050.claim_12",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Corollary D.2",
+   "original": "\\begin{corollary}[Generic points of a multi-dimensional polynomial]\\label{factor-two} Let $P \\in R[\\x_1,\\ldots,\\x_D]$ be a polynomial of $D$ variables of degree at most $d$ over a ring $R$. If $P \\neq 0$, then $P(\\cdot,x_D) \\neq 0$ for all but at most $d$ values of $x_D \\in R$, where $P(\\cdot,x_D) \\in F[\\x_1,\\ldots,\\x_{D-1}]$ is the polynomial of $D-1$ variables formed from $P$ by replacing $\\x_D$ by $x_D$. \\end{corollary}",
+   "plain": "（按印刷版）设 P in R[x_1,...,x_D]（D >= 1，写作 D+1 个变量）为环 R 上次数不超过 d 的多元非零多项式，则除去至多 d 个 x_D in R 外均有 P(., x_D) != 0（原文笔误写为 F[x_1,...,x_{D-1}]，显然指 R[x_1,...,x_{D-1}]）。注：印刷版同样漏写整环假设，在 R = Z/4Z 上取 P(x_1, x_2) = 2 x_2（次数 1）在 x_2 = 0 与 x_2 = 2 处均恒为零，印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_13": {
+   "id": "A3050.claim_13",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma D.3",
+   "original": "\\begin{lemma}[Baby Nullstellensatz]\\label{babynull} Let $P \\in R[\\x_1,\\ldots,\\x_D]$ be a polynomial of $D$ variables of degree at most $d$ over a ring $R$. Let $A_1,\\ldots,A_D$ be finite subsets of $R$ with $|A_1|,\\ldots,|A_D| \\geq M$ for some $M > 0$. If $P \\neq 0$, then $$ \\E_{x_1 \\in A_1, \\ldots, x_D \\in A_D } 1_{P(x_1,\\ldots,x_D)=0} \\leq \\frac{Dd}{M} \\ll_{D,d} \\frac{1}{M}.$$ \\end{lemma}",
+   "plain": "（按印刷版，Baby Nullstellensatz）设 P in R[x_1,...,x_D] 为环 R 上次数不超过 d 的非零多元多项式，A_1,...,A_D subseteq R 为有限子集且 |A_i| >= M > 0，则 E_{x_i in A_i} 1_{P(x)=0} <= Dd/M。注：印刷版漏写整环假设，在 R = Z/4Z 上取 D = 1, d = 1, P(x_1) = 2 x_1, A_1 = Z/4Z, M = 4 时左端为 2/4 = 1/2 > 1/4 = Dd/M，印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_14": {
+   "id": "A3050.claim_14",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma D.7",
+   "original": "\\begin{lemma}[Generic points of multiple polynomials]\\label{coprime-descent} Let $P_1, \\ldots, P_J \\in R[\\x_1,\\ldots,\\x_D]$ have degrees at most $d$ over a unique factorization domain $R$, and suppose that all the $P_1,\\ldots,P_J$ are non-zero and jointly coprime. Then $P_1(\\cdot,x_D)$, $\\ldots$, $P_J(\\cdot,x_D)$ are non-zero and jointly coprime for all but at most $O_{J,d}(1)$ values of $x_D \\in R$. \\end{lemma}",
+   "plain": "（按印刷版，多多项式一般点下降引理）设 P_1,...,P_J in R[x_1,...,x_D]（写作 D+1 个变量）是唯一分解整环（UFD）R 上次数不超过 d 的非零且联合互素多项式，则除去至多 O_{J,d}(1) 个 x_D in R 外，P_1(.,x_D),...,P_J(.,x_D) 仍非零且联合互素。注：这是论文中的实质性数学错误！即使在典型 UFD R = Z（论文 L2356 明确以 Z 为目标）上取 D = 2, J = 2, d = 1，P_1(x_1,x_2) = 2x_1 + x_2 与 P_2(x_1,x_2) = 2x_1 + x_2 + 2 不可约且互素，但对无穷多个偶数 x_2 = 2k in Z，素元 2 同时整除 P_1(x_1,2k) 与 P_2(x_1,2k)，导致二者不互素（论文证明误假设 R -> R[x_1,...,x_{D-1}]/(Q) 单射，仅对域成立而对非域 UFD 如 Z 不成立）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_15": {
+   "id": "A3050.claim_15",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma D.8",
+   "original": "\\begin{lemma}[Second baby Nullstellensatz]\\label{babynull-2} Let $P_1,\\ldots,P_J \\in R[\\x_1,\\ldots,\\x_D]$ be polynomials of $D$ variables of degree at most $d$ over a unique factorization domain $R$. Let $A_1,\\ldots,A_D$ be finite subsets of $F$ with $|A_1|,\\ldots,|A_D| \\geq M$ for some $M > 0$. If all the $P_1,\\ldots,P_J$ are non-zero and jointly coprime, then $$ \\E_{ x_1 \\in A_1, \\ldots, x_D \\in A_D} \\prod_{j \\in [J]} 1_{P_j(x_1,\\ldots,x_D) \\hbox{non-zero, jointly coprime}} = 1 - O_{D,d,J}(\\frac{1}{M})$$ and $$ \\E_{ x_1 \\in A_1, \\ldots, x_D \\in A_D } \\prod_{j \\in [J]} 1_{P_j(x_1,\\ldots,x_D) = 0} \\ll_{D,d,J} \\frac{1}{M^2}.$$ \\end{lemma}",
+   "plain": "（按印刷版，Second baby Nullstellensatz）设 P_1,...,P_J in R[x_1,...,x_D] 为 UFD R 上次数 <= d 的非零联合互素多项式，A_1,...,A_D subseteq R（原文笔误作 F，按 L2358 指 R）为基数 >= M > 0 的有限子集，则 P_j(x) 均非零且联合互素的比例为 1 - O_{D,d,J}(1/M)，且公共零点比例 <<_{D,d,J} 1/M^2。注：同 Lemma D.7，这是 UFD 推广中的实质性数学错误：在 R = Z 上取 P_1 = 2x_1 + x_2, P_2 = 2x_1 + x_2 + 2，取 A_1 = {0,...,m-1}, A_2 = {0,2,...,2(m-1)}，所有点处 P_1(x), P_2(x) 均为偶数（公因子 2），联合互素比例为 0，违背 1 - O(1/M)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_16": {
+   "id": "A3050.claim_16",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma D.10",
+   "original": "\\begin{lemma}[Crude local bound]\\label{crude-cor} Let $P_1,\\ldots,P_J \\in \\Z[\\x_1,\\ldots,\\x_D]$ have degree at most $d$, and let $p$ be a prime. \\begin{itemize} \\item[(i)] If all the $P_1,\\ldots,P_J$ vanish identically modulo $p$, then $c_p(P_1,\\ldots,P_J) = 1$. \\item[(ii)] If at least one of $P_1,\\ldots,P_J$ vanish identically modulo $p$, then $\\overline{c_p}(P_1,\\ldots,P_J) = 0$. \\item[(iii)] If at least one of $P_1,\\ldots,P_J$ is a non-zero constant modulo $p$, then $c_p(P_1,\\ldots,P_J) = 0$. \\item[(iv)] If at least one of $P_1,\\ldots,P_J$ is non-constant modulo $p$, then $c_p(P_1,\\ldots,P_J) \\ll_{d,D} 1/p$. \\item[(v)] If the $P_1,\\ldots,P_J$ are jointly coprime modulo $p$, then $c_p(P_1,\\ldots,P_J) \\ll_{d,D} 1/p^2$. \\end{itemize} \\end{lemma}",
+   "plain": "（粗糙局部界）对任意 D, d in N，存在常数 C >= 0（不依赖 J），使得对任意次数 <= d 的 P_1,...,P_J in Z[x_1,...,x_D] 与任意素数 p：(i) 全部模 p 恒为零则 c_p = 1；(ii) 至少一个模 p 恒为零则 bar{c}_p = 0；(iii) 至少一个模 p 为非零常数则 c_p = 0；(iv) 至少一个模 p 非常数则 c_p <= C/p；(v) 模 p 联合互素（所有公共因子均为单位元）则 c_p <= C/p^2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_17": {
+   "id": "A3050.claim_17",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma D.11",
+   "original": "\\begin{lemma}[Linear case]\\label{linear-lemma} Let $P \\in \\Z[\\x_1,\\ldots,\\x_D]$ have degree at most $d$, and let $p$ be a prime. Suppose that $P\\ \\mod\\ p$ is linear in the $\\x_i$ variable for some $1 \\leq i \\leq d$, thus we have $$ P(\\x_1,\\ldots,\\x_D) = P_1(\\x_1,\\ldots,\\x_{i-1}, \\x_{i+1},\\ldots,\\x_{D}) \\x_i + P_0(\\x_1,\\ldots,\\x_{i-1},\\x_{i+1},\\ldots, \\x_{D})\\ \\mod\\ p$$ for some polynomials $P_0,P_1 \\in F_p[\\x_1,\\ldots,\\x_{i-1},\\x_{i+1},\\ldots,\\x_D]$. Suppose also that the linear coefficient $P_1$ is non-zero and coprime to the constant coefficient $P_0$. Then $c_p(P) = 1/p + O_{d,D}(1/p^2)$. \\end{lemma}",
+   "plain": "（线性情形局部界，按印刷版保留 1 <= i <= d）对任意 D, d in N，存在常数 C >= 0，使得对任意次数 <= d 的 P in Z[x_1,...,x_D] 与任意素数 p，若存在 1 <= i <= D 且 i <= d 使得 P mod p 关于 x_i 线性即 P = P_1 x_i + P_0 (mod p)，其中 P_1, P_0 不含 x_i 且 P_1 != 0 且与 P_0 互素，则 |c_p(P) - 1/p| <= C/p^2。注：原文 1 <= i <= d 应为 1 <= i <= D 的笔误，此处忠实按印刷版保留 i.val + 1 <= d 并给出完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_18": {
+   "id": "A3050.claim_18",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma E.1",
+   "original": "\\begin{lemma}[Exponentials can be replaced by logarithms]\\label{explog} Let $\\primes$ be any set of primes, and let $K \\geq 1$. Then $$ \\exp( K \\sum_{p \\in \\primes} \\frac{1}{p} ) \\leq 1 + O_K( \\sum_{p \\in \\primes} \\frac{\\log^{K} p}{p} )$$ or equivalently $$ \\EXP( K \\sum_{p \\in \\primes} \\frac{1}{p} ) \\ll_K \\sum_{p \\in \\primes} \\frac{\\log^{K} p}{p} .$$ \\end{lemma}",
+   "plain": "（指数化对数引理）对任意实数 K >= 1，存在常数 C > 0，使得对任意素数集合 P，有 exp(K * sum_{p in P} 1/p) <= 1 + C * sum_{p in P} (log p)^K / p（在 ENNReal 中表述以同时精确覆盖有限与无穷素数集合，无发散级数默认值陷阱）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3050.claim_19": {
+   "id": "A3050.claim_19",
+   "form": "A3050",
+   "paper": "math/0610050",
+   "user": "lizaixi01",
+   "label": "Lemma E.3",
+   "original": "\\begin{lemma}[Divisor bound]\\label{divbound} Let $\\primes$ be any collection of primes such that $\\prod_{p \\in \\primes} p \\leq M W^M$ for some $M > 0$. Then $$ \\sum_{p \\geq w: p \\in \\primes} \\frac{1}{p} = o_M(1).$$ \\end{lemma}",
+   "plain": "（除数界引理）记 w(N') = (1/10) log log log N'，W(N') = prod_{p < w(N')} p。对任意 M > 0 与 eps > 0，存在 N_0 in N 使得对所有 N' >= N_0 及任意满足 prod_{p in P} p <= M * W(N')^M 的素数集合 P，有 sum_{p in P, p >= w(N')} 1/p <= eps。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3050,
+    "at": "2026-12-13T08:33:10Z",
+    "module": "Audit.A3050",
+    "name": "prove_claim_19",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
