@@ -183382,7 +183382,13 @@
      "harness_confidence": "high"
     }
    },
-   "notified": "2026-12-13T08:37:10Z"
+   "notified": "2026-12-13T08:37:10Z",
+   "appeal": {
+    "user": "tianhao2316-beep",
+    "issue": 3133,
+    "at": "2026-12-13T09:48:20Z",
+    "status": "open"
+   }
   },
   "A3034.claim_40": {
    "id": "A3034.claim_40",
@@ -188786,7 +188792,13 @@
      "effort": "xhigh"
     }
    },
-   "notified": "2026-12-13T09:00:29Z"
+   "notified": "2026-12-13T09:00:29Z",
+   "appeal": {
+    "user": "lizaixi01",
+    "issue": 3135,
+    "at": "2026-12-13T09:49:05Z",
+    "status": "open"
+   }
   },
   "A3059.claim_1": {
    "id": "A3059.claim_1",

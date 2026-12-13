@@ -319,6 +319,56 @@ def check_solution(n, goal, src, audit_modules):
     return dict(ok=True, fault=False, module=module, errors=[], axioms=used, source=wrap(module, imports, body))
 
 
+def check_solutions_batch(items):
+    """批量校验多份独立的叶子证明（Sub.S<n>，用于同论文批量 equiv）：
+    items 为 [(n, goal, src, audit_modules), ...]。
+    合并进同一个临时文件（各自包在独立 namespace Sub.S<n> 内），跑一次 lake env lean 一次核对全部类型与公理
+    （只冷启一次 Mathlib）。任一条不通过返回 ok=False，由上层重试或回退逐条校验。"""
+    if not items:
+        return dict(ok=True, fault=False, errors=[], items={})
+    parsed, all_imports, blocks, queries = [], [], [], []
+    for n, goal, src, audit_modules in items:
+        module = f'Sub.S{n}'
+        problems = guard(src, allowed_audit=set(audit_modules))
+        if problems:
+            return dict(ok=False, fault=False, errors=[f'{module}: ' + '; '.join(problems)])
+        imports, body = split_imports(src)
+        imports = list(dict.fromkeys(imports + list(audit_modules)))
+        if not re.search(r'(?m)^\s*theorem\s+solution\b', body):
+            return dict(ok=False, fault=False, errors=[f'{module}: 正文里要有 theorem solution : <目标> := …'])
+        for m in imports:
+            if m not in all_imports:
+                all_imports.append(m)
+        wrapped = wrap(module, imports, body)
+        blocks.append(f'namespace {module}\n\n{body.strip()}\n\nend {module}\n')
+        queries += [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
+        parsed.append((n, module, wrapped))
+    head = '\n'.join(f'import {m}' for m in all_imports)
+    combined = f'{head}\n\nset_option autoImplicit false\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
+    check = LEAN / '.check' / f'batch_sol_{threading.get_ident()}_{items[0][0]}.lean'
+    check.parent.mkdir(parents=True, exist_ok=True)
+    check.write_text(combined, encoding='utf-8')
+    try:
+        code, out, slow = _run(['lake', 'env', 'lean', str(check.relative_to(LEAN))], BUILD_SECONDS)
+    finally:
+        check.unlink(missing_ok=True)
+    if slow:
+        return dict(ok=False, fault=True, errors=['批量等价编译超时'])
+    if code != 0 or re.search(r'(?m)^.*: error', out):
+        return dict(ok=False, fault=any(e in out for e in ENV_ERRORS), errors=_errors(out) or [out[-800:]])
+    axioms = _axioms(out)
+    out_items = {}
+    for n, module, wrapped in parsed:
+        used = axioms.get(f'{module}.solution')
+        if used is None:
+            return dict(ok=False, fault=True, errors=[f'{module}: 没读到 #print axioms 的结果'])
+        bad = sorted(set(used) - ALLOWED_AXIOMS)
+        if bad:
+            return dict(ok=False, fault=False, errors=[f'{module}: 用到了不允许的公理：{", ".join(bad)}'])
+        out_items[n] = dict(ok=True, fault=False, module=module, errors=[], axioms=used, source=wrapped)
+    return dict(ok=True, fault=False, errors=[], items=out_items)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == 'formalise':
