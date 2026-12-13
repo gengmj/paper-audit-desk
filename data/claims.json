@@ -3328,19 +3328,6 @@
    }
   ]
  },
- "1406.6738": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T06:01:38Z",
-  "issue": 2923,
-  "version": "v3",
-  "lead_for": [
-   {
-    "label": "Line349 attribution: trees, reflection trees, even cycles and universal-point bipartite graphs are all tree-arrangeable",
-    "severity": "轻微"
-   }
-  ]
- },
  "2207.04701": {
   "status": "done",
   "auditors": [
