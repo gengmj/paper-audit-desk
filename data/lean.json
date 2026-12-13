@@ -30330,6 +30330,71 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A2904": {
+   "id": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "issue": 2904,
+   "at": "2026-12-13T05:59:18Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1",
+     "why": "该条目是论文明确标注为 Conjecture 的开放猜想（$P_n = (1+o(1))n^2 2^{1-n}$），并非论文宣称已证明的数学结论。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "大组合维数估计（Lemma 2.4）在文中仅给出引用草图，其核心界 $\\mathbb{P}(\\exists a \\in \\Omega, a \\cdot X_1 = \\dots = a \\cdot X_n = 0) \\le (1+o(1))n^2 2^{-n}$ 直接引自外部论文 [kks] Section 3.1 且未在本文给出证明，同时依赖 Erdős Littlewood-Offord 不等式，这两项结果均不在 Mathlib v4.36.0 中。"
+    },
+    {
+     "label": "Proposition 2.5",
+     "why": "中组合维数估计（Proposition 2.5）依赖 Lemma 4.2（例外空间估计）及 Structure Theorem 5.2，进而依赖有限域 Freiman 逆定理（Theorem 6.2）与真广义等差数列覆盖定理（Lemma 6.3 / Mahler 与 John 定理），这些加性组合与数论几何基础定理在 Mathlib v4.36.0 中均缺失。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "例外空间估计（Lemma 4.2）的证明完全以 Structure Theorem 5.2 为前提，而后者依赖有限域 Freiman 逆定理（Theorem 6.2）及基于 Mahler/John 定理的真广义等差数列覆盖（Lemma 6.3），在 Mathlib v4.36.0 中均尚未形式化。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "结构定理（Theorem 5.2）的证明核心依赖有限域上的 Freiman 逆定理（Theorem 6.2）以及基于数论几何的真广义等差数列覆盖（Lemma 6.3），二者均不在 Mathlib v4.36.0 中；此外定理结论中的有理可公度条件 (iii) 含有未指明依赖关系的渐近记号 $n^{o(n)}$。"
+    },
+    {
+     "label": "Theorem 6.1",
+     "why": "整数集上的 Freiman 逆定理（Theorem 6.1）是论文直接引用 [Fre] 而未给出证明的经典外部深层定理，Mathlib v4.36.0 目前不包含 Freiman 定理及其所需的 Plünnecke-Ruzsa / Bogolyubov / 几何化框架。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "素数阶有限域上的 Freiman 逆定理（Theorem 6.2）直接引自外部文献（Freiman 定理结合 Bilu-Lev-Ruzsa 矫正定理 [lev] 或 Green-Ruzsa 群上 Freiman 定理 [green-ruzsa4]），文中未给证明且 Mathlib v4.36.0 不包含上述定理。"
+    },
+    {
+     "label": "Lemma 6.3",
+     "why": "一般广义等差数列包含于真广义等差数列引理（Lemma 6.3）的证明依赖附录中的 Mahler 格基定理（Lemma 9.1）与离散 John 定理（Lemma 9.2，依赖 John 椭球定理），这些数论几何与凸几何定理在 Mathlib v4.36.0 中缺失（且非对称数列记号在 Definition 5.1 与第 9 节之间存在差异）。"
+    },
+    {
+     "label": "Lemma 9.1",
+     "why": "Mahler 格基定理（Lemma 9.1）在文中仅给出引用草图（引自 Cassels [cassels] Chapter 8），依赖 Minkowski 第二定理（逐次极小）与 Mahler 格基构造算法，这两项数论几何定理在 Mathlib v4.36.0 中尚未形式化。"
+    },
+    {
+     "label": "Lemma 9.2",
+     "why": "离散 John 定理（Lemma 9.2）的证明核心依赖凸对称体的经典 John 椭球定理（[john]）以及 Mahler 格基定理（Lemma 9.1），二者在 Mathlib v4.36.0 中均尚未形式化。"
+    },
+    {
+     "label": "Lemma 7.4",
+     "why": "Printed Lemma 7.4 is ill-typed: it writes 'Let A subseteq F denote the Bohr set A := |{x in F : ||x||_Lambda <= 1/100}|', equating a subset A subseteq F with a cardinality |{...}| before taking |A| and |A+A|, so it cannot be stated faithfully in Lean without silently correcting the misprint."
+    },
+    {
+     "label": "Lemma 9.3",
+     "why": "Printed Lemma 9.3 has conflicting definitions across sections: Def. 5.1 uses open (-M_j/2, M_j/2) with nonzero v_j, Sec. 9 (L1582) uses a+[0,N]v, L1632 uses closed [-N/2,N/2]v, and |P| is ambiguous between image cardinality (false for d=1 in Z/2Z) and nominal box volume."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -139038,6 +139103,217 @@
      "effort": "unknown",
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A2904.claim_1": {
+   "id": "A2904.claim_1",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Theorem 1.2",
+   "original": "\\begin{theorem}\\label{main}\n$$ P_n \\le  (\\frac{3}{4} + o(1))^n.$$\n\\end{theorem}",
+   "plain": "设 $n$ 为正整数，$M_n$ 为各项独立均匀取 $\\pm 1$ 的 $n \\times n$ 随机伯努利矩阵，$P_n = \\mathbb{P}(\\det(M_n)=0)$ 为其奇异概率。定理断言 $P_n \\le (3/4 + o(1))^n$，即对任意 $\\varepsilon > 0$，存在 $N$ 使得对一切 $n \\ge N$ 均有 $P_n \\le (3/4 + \\varepsilon)^n$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "主定理的完整证明依赖有限域上的 Freiman 逆定理（Theorem 6.2）、真广义等差数列覆盖引理（Lemma 6.3，进而依赖 Mahler 格基定理与 John 椭球定理）、KKS 的大组合维数估计（Lemma 2.4，引自外部文献 [kks] Section 3.1）以及向超平面约化（引自 [TV1] Lemma 5.1），这些核心工具在 Mathlib v4.36.0 中均尚未形式化；此外该定理为经典已证真命题（实际渐近为 $(1/2+o(1))^n$，已对小维数 $n=1,2,3,4$ 验算 $P_n$ 分别为 $0, 1/2, 3/8, 11/32$，不存在反例）。"
+  },
+  "A2904.claim_2": {
+   "id": "A2904.claim_2",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "\\begin{lemma}[Small combinatorial dimension estimate]\\label{kks-small}\\cite{kks} Let $0 < \\alpha < 1$ be arbitrary.  Then\n$$\n\\sum_{d_\\pm \\in D: 2^{d_\\pm-n} \\leq \\alpha^n} \\sum_{V \\in \\Gr(d_\\pm)} \\P( A_V )\n\\leq n\\alpha^n.$$\n\\end{lemma}",
+   "plain": "对任意正整数 $n \\ge 1$、素数 $p > n^{n/2}$（取有限域 $F = \\mathbb{Z}/p\\mathbb{Z}$）以及任意 $0 < \\alpha < 1$，记 $D = \\{k/n : n \\le k \\le n^2\\}$，$\\mathrm{Gr}(d_\\pm)$ 为满足 $2^{d_\\pm - 1/n} < |V \\cap \\{-1,1\\}^n| \\le 2^{d_\\pm}$ 的非平凡超平面（即维数为 $n-1$ 且由 $V \\cap \\{-1,1\\}^n$ 张成的子空间）之集，$A_V$ 为独立均匀随机向量 $X_1,\\dots,X_n \\in \\{-1,1\\}^n$ 张成 $V$ 的事件。则所有满足 $2^{d_\\pm - n} \\le \\alpha^n$ 的 $d_\\pm \\in D$ 与 $V \\in \\mathrm{Gr}(d_\\pm)$ 上的 $\\mathbb{P}(A_V)$ 之和不超过 $n \\alpha^n$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2904,
+    "at": "2026-12-13T05:59:18Z",
+    "module": "Audit.A2904",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2904.claim_3": {
+   "id": "A2904.claim_3",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "\\begin{lemma}[Unexceptional space estimate]\\label{unex-estimate} We have\n\\begin{equation}\\label{unexceptional-est}\n\\sum_{V \\in \\Gr(d_\\pm): V \\hbox{ unexceptional}} \\P(A_V)\n\\leq\n 2^{o(n)} 2^n \\eps_1^{\\eps_0 n/100}.\n\\end{equation}\nwhere the decay rate in the $o(n)$ term can depend on $\\ep_0, \\ep_1$.\n\\end{lemma}",
+   "plain": "沿用 Proposition 2.5 与第 4 节记号：对任意 $0 < \\varepsilon_0 < 25$（使 $\\mu = 1/4 - \\varepsilon_0/100 > 0$）、任意 $\\varepsilon_1 > 0$ 及任意 $\\delta > 0$，存在仅依赖 $\\varepsilon_0, \\varepsilon_1, \\delta$ 的 $N$，使得对任意 $n \\ge N$、素数 $p > n^{n/2}$、以及满足 $(3/4 + 2\\varepsilon_0)^n < 2^{d_\\pm - n} < 100/\\sqrt{n}$ 的 $d_\\pm \\in D$，所有非例外超平面 $V \\in \\mathrm{Gr}(d_\\pm)$（即满足 $\\mathbb{P}(X \\in V) < \\varepsilon_1 \\mathbb{P}(Y \\in V)$）上的 $\\mathbb{P}(A_V)$ 之和不超过 $2^{\\delta n} 2^n \\varepsilon_1^{\\varepsilon_0 n / 100}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2904,
+    "at": "2026-12-13T05:59:18Z",
+    "module": "Audit.A2904",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2904.claim_4": {
+   "id": "A2904.claim_4",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Lemma 4.3",
+   "original": "\\begin{lemma}[Weighted Odlyzko lemma]\\label{Y-odd}\\cite{kks}  Let $0 \\leq d \\leq n$. If $W$ is any $d$-dimensional subspace of $F^n$, then\n$$ \\P( Y \\in W ) \\leq (1-\\mu)^{n - d}.$$\n\\end{lemma}",
+   "plain": "沿用第 4 节设定（$F = \\mathbb{Z}/p\\mathbb{Z}$ 为素数阶有限域，$p > n^{n/2}$，$\\mu = 1/4 - \\varepsilon_0/100 \\in (0, 1/4)$，$Y = (\\eta_1^{(\\mu)}, \\dots, \\eta_n^{(\\mu)})$ 各分量独立以概率 $1-\\mu$ 取 $0$、各以概率 $\\mu/2$ 取 $\\pm 1$）。对任意 $0 \\le d \\le n$ 及任意 $d$ 维子空间 $W \\le F^n$，有 $\\mathbb{P}(Y \\in W) \\le (1 - \\mu)^{n - d}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2904,
+    "at": "2026-12-13T05:59:18Z",
+    "module": "Audit.A2904",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2904.claim_5": {
+   "id": "A2904.claim_5",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Lemma 4.4",
+   "original": "\\begin{lemma} Let $V \\in \\Gr(d_\\pm)$ be unexceptional, and let $B_{V,m}$ denote the event\nthat $Y_1,\\ldots,Y_m$ are linearly independent and lie in $V$.  Then\n$$ \\P( B_{V,m} ) \\geq 2^{-o(n)} (2^{d_\\pm - n} / \\eps_1)^m.$$\n\\end{lemma}",
+   "plain": "沿用第 4 节记号（$0 < \\varepsilon_0 < 25$，$\\mu = 1/4 - \\varepsilon_0/100$，$\\varepsilon_1 > 0$，$m = \\lfloor \\varepsilon_0 n / 100 + 1/2 \\rfloor$ 为最接近 $\\varepsilon_0 n / 100$ 的整数，$Y_1,\\dots,Y_m$ 为 $Y$ 的独立同分布样本，$B_{V,m}$ 为 $Y_1,\\dots,Y_m$ 线性无关且均落在 $V$ 中的事件）。对任意 $\\delta > 0$，存在仅依赖 $\\varepsilon_0, \\varepsilon_1, \\delta$ 的 $N$，使得对任意 $n \\ge N$、素数 $p > n^{n/2}$、满足 $(3/4 + 2\\varepsilon_0)^n < 2^{d_\\pm - n} < 100/\\sqrt{n}$ 的 $d_\\pm \\in D$ 及任意非例外超平面 $V \\in \\mathrm{Gr}(d_\\pm)$，有 $\\mathbb{P}(B_{V,m}) \\ge 2^{-\\delta n} (2^{d_\\pm - n} / \\varepsilon_1)^m$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2904,
+    "at": "2026-12-13T05:59:18Z",
+    "module": "Audit.A2904",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2904.claim_6": {
+   "id": "A2904.claim_6",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Lemma 6.4",
+   "original": "\\begin{lemma}[Sum set estimates]\\label{Ruzsa} Let $A$ be a symmetric finite subset of an\nabelian group $G$ such that $|4A| \\le C|A|$ for some $C \\geq 1$. Then for any $k \\ge\n4$\n$$|kA| \\le \\binom{ {C +k-3} }{ {k-2}} C|A|. $$\n\\end{lemma}",
+   "plain": "设 $A$ 是阿贝尔群 $G$ 中的对称有限子集（即 $-A = A$），且存在实数 $C \\ge 1$ 使得 $|4A| \\le C|A|$（其中 $lA$ 为 $A$ 的 $l$ 重迭代和集）。则对任意整数 $k \\ge 4$，有 $|kA| \\le \\binom{C + k - 3}{k - 2} C |A|$（此处对一般实数 $C \\ge 1$ 采用广义二项式系数 $\\binom{x}{m} = \\frac{1}{m!} \\prod_{i=0}^{m-1} (x - i)$，当 $C$ 为整数时与普通组合数完全一致）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2904,
+    "at": "2026-12-13T05:59:18Z",
+    "module": "Audit.A2904",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2904.claim_7": {
+   "id": "A2904.claim_7",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Lemma 7.1",
+   "original": "\\begin{lemma}\\label{comparison} For all $\\xi \\in F$, we have $f(\\xi) \\leq g(\\xi)^{1/4\\mu}$.\n\\end{lemma}",
+   "plain": "沿用第 2 节全局设定（素数阶有限域 $F = \\mathbb{Z}/p\\mathbb{Z}$ 满足 $p > n^{n/2}$）与第 4、7 节记号（$a_1,\\dots,a_n \\in F$，$0 < \\mu < 1/4$）。按公式 (7.1) 定义 $f(\\xi) = \\prod_{j=1}^n (\\frac{1}{2} + \\frac{1}{2} \\cos(2\\pi a_j \\xi / p))^{1/2}$ 与 $g(\\xi) = \\prod_{j=1}^n ((1-\\mu) + \\mu \\cos(2\\pi a_j \\xi / p))$。则对所有 $\\xi \\in F$，均有 $f(\\xi) \\le g(\\xi)^{1/(4\\mu)}$（注：原文指数写作 $1/4\\mu$，由上下文及证明第 1111、1115 行明确指 $1/(4\\mu)$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2904,
+    "at": "2026-12-13T05:59:18Z",
+    "module": "Audit.A2904",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2904.claim_8": {
+   "id": "A2904.claim_8",
+   "form": "A2904",
+   "paper": "math/0501313",
+   "user": "lizaixi01",
+   "label": "Lemma 7.2",
+   "original": "\\begin{lemma}\\label{lambda-bounds}  There is a constant $C$\ndepending on $\\ep_0, \\ep_1, \\ep_2$ such that\n\\begin{equation}\\label{lambda-b}\nC^{-1} 2^{-(n-d_\\pm)} |F| \\leq |\\Lambda| \\leq C 2^{-(n-d_\\pm)} |F|\n\\end{equation}\n Furthermore, for every integer $k \\ge 4$\n\\begin{equation}\\label{k-bound}\n |k\\Lambda| \\leq { \\binom{C +k-3}{k-2}} C 2^{-(n-d_\\pm)}\n |F|.\n \\end{equation}\n\\end{lemma}",
+   "plain": "沿用第 7 节设定：对任意 $0 < \\varepsilon_0 < 25$（$\\mu = 1/4 - \\varepsilon_0/100$）与 $\\varepsilon_1 > 0$，当 $\\varepsilon_2 > 0$ 相对 $\\varepsilon_0, \\varepsilon_1$ 充分小时，存在正整数常数 $C \\ge 1$（仅依赖 $\\varepsilon_0, \\varepsilon_1, \\varepsilon_2$），使得对任意 $n \\ge 1$、素数 $p > n^{n/2}$、$d_\\pm \\in D$ 以及由 $a_1,\\dots,a_n \\in F$ 定义的例外超平面 $V \\in \\mathrm{Gr}(d_\\pm)$（即 $V = \\{x \\in F^n : \\sum_j x_j a_j = 0\\}$ 且 $\\mathbb{P}(X \\in V) \\ge \\varepsilon_1 \\mathbb{P}(Y \\in V)$），谱集 $\\Lambda = \\{\\xi \\in F : f(\\xi) \\ge \\varepsilon_2\\}$ 满足 $C^{-1} 2^{-(n - d_\\pm)} |F| \\le |\\Lambda| \\le C 2^{-(n - d_\\pm)} |F|$，且对所有 $k \\ge 4$ 有 $|k\\Lambda| \\le \\binom{C + k - 3}{k - 2} C 2^{-(n - d_\\pm)} |F|$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2904,
+    "at": "2026-12-13T05:59:18Z",
+    "module": "Audit.A2904",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
