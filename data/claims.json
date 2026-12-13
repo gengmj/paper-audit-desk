@@ -2563,19 +2563,6 @@
   "user": "gengmj",
   "at": "2026-12-10T07:44:56Z"
  },
- "1405.2531": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:05:07Z",
-  "issue": 2624,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Definition 2.8",
-    "severity": "笔误"
-   }
-  ]
- },
  "1104.1891": {
   "status": "done",
   "auditors": [
