@@ -4305,13 +4305,6 @@
   "issue": 2786,
   "version": "v1"
  },
- "1401.1745": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T03:53:27Z",
-  "issue": 2788,
-  "version": "v1"
- },
  "1211.5531": {
   "status": "done",
   "auditors": [

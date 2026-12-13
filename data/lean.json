@@ -30444,6 +30444,103 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A2911": {
+   "id": "A2911",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "issue": 2911,
+   "at": "2026-12-13T06:01:46Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 3.2",
+     "why": "Delsarte 经典等价定理（度量结合方案 ⇔ P-多项式结合方案 ⇔ 距离正则图的距离矩阵方案）涉及结合方案的特征矩阵 P 及正交多项式序列理论，Mathlib v4.36.0 缺少结合方案特征矩阵与 P-多项式理论。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "该引理断言结合方案中存在完美态转移的图特征值必为整数，其证明直接引用 Godsil (2011) Corollary 3.3 关于周期图的分圆域/代数整数比例条件，Mathlib v4.36.0 缺少周期图与分圆谱特征理论。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "结合方案中图存在完美态转移的充要条件定理（以 2-进赋值 ord_2 刻画）依赖玻色-梅斯纳代数的极小幂等元基 {E_0, ..., E_d}、Perron-Frobenius 定理（0 ∈ I^+）及 Lemma 4.2 的特征值整性定理，Mathlib v4.36.0 缺少结合方案极小幂等元谱分解与 Perron-Frobenius 理论。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "引用 Brouwer-Haemers Proposition 11.6.2，断言纤维大小为 2 的对跖距离正则图满足 A_d E_j = (-1)^j E_j，其证明依赖距离正则图的三项递推正交多项式与 Sturm 交错理论，Mathlib v4.36.0 缺少相关理论。"
+    },
+    {
+     "label": "Corollary 4.5",
+     "why": "距离正则图完美态转移的 2-进赋值充要条件推论，直接依赖 Theorem 4.3 与 Lemma 4.4 的极小幂等元分解和特征值排序性质，Mathlib v4.36.0 缺少相关结合方案谱理论。"
+    },
+    {
+     "label": "Corollary 5.1",
+     "why": "直径为 2 的距离正则图（强正则图）存在完美态转移当且仅当其为偶数个 K_2 并的补图，其必要性依赖 Corollary 4.5 与强正则图对跖性分类，Mathlib v4.36.0 缺少强正则图参数与谱分类理论。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "引用 Godsil-Hensel (1992) Theorem 3.6，断言固定 r 与 δ ∉ {-2, 0, 2} 时 K_n 的距离正则 r-重覆盖仅有有限组可行参数，其证明依赖 Krein 条件与特征值重数整性理论，Mathlib v4.36.0 缺少相关定义与定理。"
+    },
+    {
+     "label": "Theorem 5.3",
+     "why": "断言 δ = 0 的 K_n 距离正则覆盖不存在完美态转移，其证明依赖 Godsil-Hensel 关于覆盖图特征值集合 (5.1) 的显式公式与 Corollary 4.5，Mathlib v4.36.0 缺少距离正则覆盖图的谱公式库。"
+    },
+    {
+     "label": "Theorem 5.5",
+     "why": "断言 δ = -2 的 (n, 2, c) 距离正则覆盖与常对角对称 Hadamard 矩阵之间的一一对应，依赖 Godsil-Hensel (1992) Lemma 8.2（且正文第 361 行 Hadamard 矩阵定义将 HH^T = nI_n 误印为 HH^T = I_n），Mathlib v4.36.0 缺少 Hadamard 矩阵与二图（two-graph）/覆盖图等价理论。"
+    },
+    {
+     "label": "Theorem 5.6",
+     "why": "分类 δ = ±2 的 K_n 距离正则 2-重覆盖的完美态转移及其时间，依赖 Godsil-Hensel 特征值重数整性引理（n 必为偶平方数）、式 (5.1) 谱公式及 Corollary 4.5，Mathlib v4.36.0 缺少相关覆盖图谱理论。"
+    },
+    {
+     "label": "Theorem 5.7",
+     "why": "分类 δ ∉ {0, -2, 2} 的成对 (n, 2, c) 与 (n, 2, n-2-c) 距离正则覆盖的完美态转移，依赖 Godsil-Hensel 特征值重数差公式 m_ρ - m_σ = nδ/√Δ 与 Corollary 4.5，Mathlib v4.36.0 缺少覆盖图谱与重数理论。"
+    },
+    {
+     "label": "Corollary 5.8",
+     "why": "列举 8 类直径大于 3 且存在完美态转移的距离正则图（Hamming 立方体、半立方体、Hadamard 图、Meixner 图及四类二元 Golay 码陪集图），Mathlib v4.36.0 缺少二元 Golay 码、Meixner 图、Hadamard 图等具体图族定义及其谱公式。"
+    },
+    {
+     "label": "Corollary 5.9",
+     "why": "断言 Johnson 图 J(2n, n) (n > 1) 与 2n+1 点上的双奇图（Doubled Odd graphs）均不存在完美态转移，依赖这两类图的谱公式与 Corollary 4.5，Mathlib v4.36.0 缺少 Johnson 图与双奇图的定义及其特征值理论。"
+    },
+    {
+     "label": "Corollary 5.10",
+     "why": "断言 6 个直径大于 3 的偶发对跖距离正则图（Wells 图、双 Hoffman-Singleton 图、双 Gewirtz 图、双 77-图、双 Higman-Sims 图与十二面体图）均无完美态转移，Mathlib v4.36.0 缺少 Brouwer-Cohen-Neumaier 第 14 章这些偶发图的定义与谱数据。"
+    },
+    {
+     "label": "Theorem 6.1",
+     "why": "刻画距离正则图 X 的二部双图 X × K_2 存在完美态转移的 2-进赋值充要条件，依赖结合方案张量积的极小幂等元分解 (I_n ⊗ A(K_2)) E_{±θ_i} = ±E_{±θ_i} 与 Theorem 4.3，Mathlib v4.36.0 缺少结合方案张量积与极小幂等元理论。"
+    },
+    {
+     "label": "Corollary 6.2",
+     "why": "列举广义四边形 GQ(s, t) 点图及其补图、正交阵列图 OA(n, m) 及其补图的二部双图的完美态转移，Mathlib v4.36.0 缺少有限几何中广义四边形与正交阵列图的定义与谱理论。"
+    },
+    {
+     "label": "Corollary 6.3",
+     "why": "列举 11 类具有经典参数的距离正则图（Grassmann 图、Hamming 图、Doob 图、酉/抛物/辛/半对偶极图、Lie 型例外图、仿射 E_6 图、交错型图、Hermite 型图）的二部双图的完美态转移，Mathlib v4.36.0 缺少有限典型群极空间、Lie 型图与经典参数谱公式。"
+    },
+    {
+     "label": "Corollary 6.4",
+     "why": "列举 6 类偶发结合方案（Penttila-Williford 4-类方案、对称设计链接系统的扩展 Q-二部双方案、E_8 根系与 Leech 格紧球面 7-设计、一般紧球面 7-设计与 ℝ^{24} 紧球面 11-设计）中的完美态转移，Mathlib v4.36.0 缺少球面设计、Q-多项式结合方案、E_8 根系与 Leech 格组合方案的定义。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "why": "以结合方案的第一、第二特征矩阵 P, Q 与极小幂等元 E_ℓ 显式表达距离正则图混合矩阵 M(t) = U(t) ∘ Ū(t) 的特征值公式，Mathlib v4.36.0 缺少结合方案对偶特征矩阵 P, Q 与极小幂等元基的理论。"
+    },
+    {
+     "label": "Theorem 7.3",
+     "why": "以 P, Q 矩阵显式等式 (-1)^ℓ = ... 刻画距离正则图完美态转移的充要条件，直接依赖 Lemma 7.1 的 P, Q 特征矩阵框架与 Lemma 4.4（A_d E_ℓ = (-1)^ℓ E_ℓ），Mathlib v4.36.0 缺少结合方案 P, Q 矩阵与极小幂等元理论。"
+    }
+   ],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -139817,6 +139914,118 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A2911.claim_1": {
+   "id": "A2911.claim_1",
+   "form": "A2911",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Proposition 3.1",
+   "original": "If $\\{b_0,b_1,...,b_{d-1} ;\\ c_1,c_2,...,c_d\\}$ is the intersection array of a distance-regular graph, then $b_0 > b_1 \\geq b_2 \\geq ... \\geq b_{d-1} > 0$ and $1 = c_1 \\leq c_2 \\leq ... \\leq c_d \\leq b_0$.",
+   "plain": "对任意直径 d ≥ 1、具有相交数组 {b_0, ..., b_{d-1}; c_1, ..., c_d} 的有限距离正则图 G，均有 b_0 > b_1 ≥ b_2 ≥ ... ≥ b_{d-1} > 0 且 1 = c_1 ≤ c_2 ≤ ... ≤ c_d ≤ b_0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2911,
+    "at": "2026-12-13T06:01:46Z",
+    "module": "Audit.A2911",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2911.claim_2": {
+   "id": "A2911.claim_2",
+   "form": "A2911",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Theorem 4.1",
+   "original": "Let $X$ be a graph that belongs to an association scheme with $d$ classes and with adjacency matrix $A = A(X)$. If $X$ admits perfect state transfer at time $\\tau$, then there is a permutation matrix $T$ with no fixed points and of order two such that $U_A(\\tau) = \\lambda T$ for some $\\lambda \\in \\mathbb{C}$. Moreover, $T$ is a class of the scheme. If the graph is distance-regular of diameter $d$, then it must be antipodal with fibres of size $2$ and $T = A_d$.",
+   "plain": "设图 X 属于一个 d-类对称结合方案 {A_0, ..., A_d}（其邻接矩阵位于玻色-梅斯纳代数中）。若 X 在时刻 τ 存在完美态转移（存在不同顶点 u ≠ v 与复数 λ 使 exp(i τ A) e_u = λ e_v），则存在无不动点的二阶置换矩阵 T 及复数 λ，使得 U_A(τ) = λ T 且 T 是结合方案中的某一类 A_k；进一步，若 X 是直径为 d 的距离正则图，则 X 必为纤维大小为 2 的对跖图（每个顶点恰有唯一距离为 d 的顶点）且 T = A_d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2911,
+    "at": "2026-12-13T06:01:46Z",
+    "module": "Audit.A2911",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2911.claim_3": {
+   "id": "A2911.claim_3",
+   "form": "A2911",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Proposition 5.4",
+   "original": "Suppose $X$ is a distance-regular $2$-fold cover of $K_n$. Then the distance 2 graph $X_2$ is a distance-regular $2$-fold cover of $K_n$, with $\\delta(X_2) = -\\delta(X)$.",
+   "plain": "若 X 是完全图 K_n 的距离正则 2-重覆盖，则其距离 2 图 X_2 也是 K_n 的距离正则 2-重覆盖且 δ(X_2) = -δ(X)。该印刷版命题为假（遗漏了 X 非二部图的假设）：取 3-维超立方体 Q_3（8 顶点，度 3，为 K_4 的距离正则 2-重覆盖，c_2 = 2，δ = -2 ≠ 0），其距离 2 图 (Q_3)_2 同构于两个不交的 K_4（不连通），因此不是距离正则图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2911,
+    "at": "2026-12-13T06:01:46Z",
+    "module": "Audit.A2911",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2911.claim_4": {
+   "id": "A2911.claim_4",
+   "form": "A2911",
+   "paper": "1401.1745",
+   "user": "lizaixi01",
+   "label": "Lemma 7.2",
+   "original": "If $M$ is a $n\\times n$ matrix such that $M = M^T$; $M$ has row and column sums equal to 1; $M$ has non-negative entries; and, the eigenvalues of $M$ are $1$ and $-1$, then $M$ is a permutation matrix.",
+   "plain": "若 n×n 实矩阵 M 对称（M^T = M）、每行每列元素和均为 1、所有元素非负，且 M 的所有特征值均属于 {1, -1}，则 M 是置换矩阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2911,
+    "at": "2026-12-13T06:01:46Z",
+    "module": "Audit.A2911",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }
