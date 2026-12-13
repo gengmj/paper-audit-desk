@@ -43529,6 +43529,35 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3137": {
+   "id": "A3137",
+   "paper": "2002.08322",
+   "user": "lizaixi01",
+   "issue": 3137,
+   "at": "2026-12-13T10:15:45Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Proposition 5",
+     "why": "Section 4.1 中的 Proposition 5 断言当 $m\\binom{n-k-1}{r}\\ge \\binom{n}{r}-1$ 且 $\\mathrm{MaxMin}$ 秩为 $\\binom{n}{r}-1$ 时，Algorithm 1 在 $\\mathcal{O}(m\\binom{n-k-1}{r}\\binom{n}{r}^{\\omega-1})$ 次 $\\mathbb{F}_q$ 域运算复杂度内恢复错误（其中 $\\omega$ 为矩阵乘法常数）。该结论依赖未形式化的算术运算复杂度模型、矩阵乘法指数 $\\omega$ 以及多参数渐近记号 $\\mathcal{O}(\\cdot)$，Lean 4 + Mathlib v4.36.0 缺少对应的代数算法复杂度框架，且若仅形式化算法正确性而略去复杂度界则会弱化原命题。"
+    },
+    {
+     "label": "Heuristic 1",
+     "why": "Section 4.1 中的 Heuristic 1（Overdetermined case）是非形式化的概率启发式猜想，断言当 $m\\binom{n-k-1}{r}\\ge \\binom{n}{r}-1$ 时矩阵 $\\mathrm{MaxMin}$ 以“压倒性概率（with overwhelming probability）”具有秩 $\\binom{n}{r}-1$，原文未定义随机码/错误的概率分布，也未给出“压倒性概率”的形式化界。"
+    },
+    {
+     "label": "Heuristic 2",
+     "why": "Section 5.2 中的 Heuristic 2 是非形式化的经验/概率启发式公式，预测在“一般随机情形”下 $b$ 次线性化得到的线性无关方程数为 $\\mathrm{D_{exp}} = \\sum_{i=1}^b (-1)^{i+1}\\binom{n}{r+i}\\binom{m+i-1}{i}\\binom{K+b-i-1}{b-i}$，作者自己在紧随其后的第 1–3 条中明确列出了反例类别，且依赖未形式化的随机分布与一般性假设。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -222821,6 +222850,146 @@
     "at": "2026-12-13T10:13:19Z",
     "module": "Audit.A3132",
     "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3137.claim_1": {
+   "id": "A3137.claim_1",
+   "form": "A3137",
+   "paper": "2002.08322",
+   "user": "lizaixi01",
+   "label": "Proposition 1",
+   "original": "The maximal minors of the $r \\times (n-k-1)$ matrix $\\Cm \\trsp{\\Hm}$ are all equal to $0$.",
+   "plain": "在 Section 3.2 的设定下：设 $\\mathbb{F}_q$ 为有限域，$\\mathbb{F}_{q^m}$ 为其 $m$ 次扩域且 $(1,\\alpha,\\dots,\\alpha^{m-1})$ 为 $\\mathbb{F}_{q^m}/\\mathbb{F}_q$ 的基，$k+1\\le n$，$\\mathcal{C}\\subseteq\\mathbb{F}_{q^m}^n$ 为 $k$ 维 $\\mathbb{F}_{q^m}$-线性码，$\\mathbf{y}=\\mathbf{c}+\\mathbf{e}$（$\\mathbf{c}\\in\\mathcal{C}$），$\\mathbf{H}\\in\\mathbb{F}_{q^m}^{(n-k-1)\\times n}$ 为扩展码 $\\widetilde{\\mathcal{C}}=\\mathcal{C}+\\langle\\mathbf{y}\\rangle$ 的校验矩阵（核为 $\\widetilde{\\mathcal{C}}$）；设非零错误向量 $\\mathbf{e} = (1,\\alpha,\\dots,\\alpha^{m-1})\\mathbf{S}\\mathbf{C} \\in \\mathbb{F}_{q^m}^n$ 满足 $\\mathbf{S}\\in\\mathbb{F}_q^{m\\times r}$、$\\mathbf{C}\\in\\mathbb{F}_q^{r\\times n}$、$\\mathrm{rank}(\\mathrm{Mat}(\\mathbf{e})) = r$。则 $r\\times(n-k-1)$ 矩阵 $\\mathbf{C}\\mathbf{H}^\\top$ 的所有 $r\\times r$ 最大子式均为 $0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3137,
+    "at": "2026-12-13T10:15:45Z",
+    "module": "Audit.A3137",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3137.claim_2": {
+   "id": "A3137.claim_2",
+   "form": "A3137",
+   "paper": "2002.08322",
+   "user": "lizaixi01",
+   "label": "Proposition 2",
+   "original": "$\\MaxMinors(\\Cm\\trsp{\\Hm})$ contains $\\binom{n-k-1}r$ polynomials of degree $r$ over $\\ff{q^m}$, indexed by the subsets $J\\subset\\{1..n-k-1\\}$ of size $r$, that are the $P_J = \\sum_{\\substack{T_1\\subset\\{1..k+1\\}, T_2 \\subset J,\\\\ \\#T_1 + \\#T_2 = r\\\\ T = T_1\\cup (T_2+k+1)}} (-1)^{\\sigma_J(T_2)} |\\mat R|_{T_1, J\\setminus T_2} c_T$, where the sum is over all subsets $T_1\\subset\\{1..k+1\\}$ and $T_2$ subset of $J$, with $\\#T_1+\\#T_2 = r$, and $\\sigma_J(T_2)$ is an integer depending on $T_2$ and $J$. We denote by $T_2+k+1$ the set $\\{i+k+1 : i \\in T_2\\}$.",
+   "plain": "设 $\\mathbf{H}=(-\\mathbf{R}^\\top\\ \\mathbf{I}_{n-k-1})\\in\\mathbb{F}_{q^m}^{(n-k-1)\\times n}$ 为系统形式的校验矩阵，$\\mathbf{C}$ 为以未定元 $C_{i,j}$ 为元素的 $r\\times n$ 矩阵，则 $\\mathrm{MaxMinors}(\\mathbf{C}\\mathbf{H}^\\top)$ 包含由 $J\\subset\\{1..n-k-1\\},\\#J=r$ 指标化的 $\\binom{n-k-1}{r}$ 个 $\\mathbb{F}_{q^m}$ 上总次数为 $r$ 的多项式 $P_J$；且存在仅依赖于 $J$ 与 $T_2$ 的整数函数 $\\sigma_J(T_2)$，使得每个 $P_J$ 等于所述关于 $T_1\\subset\\{1..k+1\\},T_2\\subset J,\\#T_1+\\#T_2=r$ 的线性组合（其中 $c_T = |\\mathbf{C}|_{*,T}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3137,
+    "at": "2026-12-13T10:15:45Z",
+    "module": "Audit.A3137",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3137.claim_3": {
+   "id": "A3137.claim_3",
+   "form": "A3137",
+   "paper": "2002.08322",
+   "user": "lizaixi01",
+   "label": "Proposition 3",
+   "original": "If $\\ev$ can be uniquely decoded and has rank $r$, then $V_{\\ff q}(\\mathcal F_M) = \\{\\cm^*\\in\\Fq^{r(n-r)} : \\exists \\Sm^*\\in\\Fq^{m(r-1)} \\text{ s.t. } (\\Sm^*,\\cm^*)\\in V_{\\ff q}(\\mathcal F_C)\\}$, that is $V_{\\ff q}(\\mathcal F_M)$ is the projection of $V_{\\ff q}(\\mathcal F_C)$ on the last $r(n-r)$ coordinates.",
+   "plain": "在 Section 1（Problem 1）、Section 2 与 Section 3.2–3.3 的设定下：设 $\\mathcal{C}\\subseteq\\mathbb{F}_{q^m}^n$ 为 $k$ 维 $\\mathbb{F}_{q^m}$-线性码，$1\\le r\\le n$，$k+1\\le n$，$(1,\\alpha,\\dots,\\alpha^{m-1})$ 为 $\\mathbb{F}_{q^m}/\\mathbb{F}_q$ 的基，$\\mathbf{y}=\\mathbf{c}+\\mathbf{e}$ 满足 $\\mathbf{c}\\in\\mathcal{C}$、$\\mathbf{e}$ 秩重为 $r$ 且是 $(m,n,k,r)$-译码问题的唯一解（即不存在其他 $\\mathbf{c}'\\in\\mathcal{C},\\mathbf{e}'$ 使 $\\mathbf{y}=\\mathbf{c}'+\\mathbf{e}'$ 且 $|\\mathbf{e}'|_{\\mathrm{rank}} \\le r$，从而 $\\mathbf{y}$ 到 $\\mathcal{C}$ 的秩距离恰为 $r$），$\\mathbf{H}=(-\\mathbf{R}^\\top\\ \\mathbf{I}_{n-k-1})$ 为 $\\widetilde{\\mathcal{C}}=\\mathcal{C}+\\langle\\mathbf{y}\\rangle$ 的系统形式校验矩阵。命题断言 $V_{\\mathbb{F}_q}(\\mathcal{F}_M) = \\{\\mathbf{C}^* : \\mathrm{rank}_{\\mathbb{F}_{q^m}}((\\mathbf{I}_r\\ \\mathbf{C}^*)\\mathbf{H}^\\top)<r\\}$ 等于 $V_{\\mathbb{F}_q}(\\mathcal{F}_C)$ 在后 $r(n-r)$ 个坐标上的投影。注：此命题按印刷版不成立，因为唯一译码并不排除码 $\\mathcal{C}$ 自身存在秩重小于 $r$ 的非零码字，导致 $(0, S_2^*,\\dots,S_r^*)(\\mathbf{I}_r\\ \\mathbf{C}^*)\\in\\mathcal{C}\\subseteq\\widetilde{\\mathcal{C}}$（而非译码问题的低权错误），从而给出 $V_{\\mathbb{F}_q}(\\mathcal{F}_M)$ 中无法提升到 $V_{\\mathbb{F}_q}(\\mathcal{F}_C)$ 的解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3137,
+    "at": "2026-12-13T10:15:45Z",
+    "module": "Audit.A3137",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3137.claim_4": {
+   "id": "A3137.claim_4",
+   "form": "A3137",
+   "paper": "2002.08322",
+   "user": "lizaixi01",
+   "label": "Proposition 4",
+   "original": "If $\\MaxMin$ has rank $\\binom n r - 1$, then the right kernel of $\\MaxMin$ contains only one element $(\\cv\\ 1)\\in\\Fq^{\\binom n r}$ with value 1 on its component corresponding to $c_{\\{1..r\\}}$. The components of this vector contain the values of the $c_T$'s, $T\\ne\\{1..r\\}$. This gives the values of all the variables $C_{i,j} = (-1)^{r+i} c_{\\{1..r\\}\\setminus\\{i\\}\\cup\\{j\\}}$.",
+   "plain": "在 Section 3.3 与 4.1 的设定下：假设特化后的系统 $\\mathcal{F}_M$ 存在解 $\\mathbf{C}=(\\mathbf{I}_r\\ \\mathbf{C}')\\in\\mathbb{F}_q^{r\\times n}$（对应 $c_{\\{1..r\\}}=1$，见原文第 4.1 节证明“as there is a solution to the system”），且矩阵 $\\mathrm{MaxMin}$ 的秩等于 $\\binom{n}{r}-1$。则 $\\mathrm{MaxMin}$ 的右核中存在唯一一个在 $T=\\{1..r\\}$ 分量上取值为 $1$ 的向量，该向量的各个分量恰为 $\\mathbf{C}$ 的最大子式 $c_T$，且对所有 $i\\in\\{1..r\\},j\\in\\{r+1..n\\}$ 有 $C_{i,j} = (-1)^{r+i} c_{\\{1..r\\}\\setminus\\{i\\}\\cup\\{j\\}}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3137,
+    "at": "2026-12-13T10:15:45Z",
+    "module": "Audit.A3137",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3137.claim_5": {
+   "id": "A3137.claim_5",
+   "form": "A3137",
+   "paper": "2002.08322",
+   "user": "lizaixi01",
+   "label": "Proposition 6",
+   "original": "For any symmetric tensor $(S_{j_1,\\cdots, j_b})_{1 \\leq j_1 \\leq m, \\cdots, 1 \\leq j_b \\leq m}$ of dimension $m$ of rank $b\\geq 2$ over $\\Fq$ and any subset $J$ of $\\{1..n\\}$ of size $r+b$, we have: $\\sum_{j_1=1}^m\\cdots \\sum_{j_b=1}^m S_{j_1,\\cdots, j_b} \\left|\\begin{smallmatrix} \\vec{r_{j_1}} \\\\ \\cdots \\\\ \\vec{r_{j_b}} \\\\ \\Cm \\end{smallmatrix}\\right|_{*,J} = 0$.",
+   "plain": "对任意有限域 $\\mathbb{F}_q$、任意 $b\\ge 2$、任意 $m$ 维 $b$ 阶对称张量 $S_{j_1,\\dots,j_b}\\in\\mathbb{F}_q$（对 $S_b$ 中任意置换不变），以及任意大小为 $r+b$ 的列下标子集 $J\\subset\\{1..n\\}$，在多项式环 $\\mathbb{F}_q[x_1,\\dots,x_K,C_{u,v}]$ 中（其中 $\\vec{r_j}$ 是 $\\sum_{i=1}^K x_i \\mathbf{M}_i$ 的第 $j$ 行），按该对称张量对 $(r+b)\\times(r+b)$ 子式求和恒等于 $0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3137,
+    "at": "2026-12-13T10:15:45Z",
+    "module": "Audit.A3137",
+    "name": "prove_claim_5",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
