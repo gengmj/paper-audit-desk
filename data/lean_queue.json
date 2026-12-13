@@ -5140,7 +5140,10 @@
    "Table 1: Loidreau puncturing parameter p"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A2858.claim_7"
+   ]
   }
  },
  {

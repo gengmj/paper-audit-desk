@@ -2427,27 +2427,6 @@
   "user": "gengmj",
   "at": "2026-12-10T07:22:48Z"
  },
- "2002.08322": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:03:09Z",
-  "issue": 2622,
-  "version": "v4",
-  "lead_for": [
-   {
-    "label": "Section 5.6, Eq. (12): degree of monomials in the last step",
-    "severity": "笔误"
-   },
-   {
-    "label": "Table 1: Loidreau puncturing parameter p",
-    "severity": "笔误"
-   },
-   {
-    "label": "引言中 puncturing 参数 p 的定义",
-    "severity": "笔误"
-   }
-  ]
- },
  "1104.2519": {
   "user": "lizaixi01",
   "status": "claimed",
@@ -4705,6 +4684,13 @@
   "status": "claimed",
   "at": "2026-12-13T05:27:16Z",
   "issue": 2864,
+  "version": "v1"
+ },
+ "1606.08827": {
+  "user": "lizaixi01",
+  "status": "claimed",
+  "at": "2026-12-13T05:28:22Z",
+  "issue": 2865,
   "version": "v1"
  }
 }
