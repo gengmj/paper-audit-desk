@@ -2198,35 +2198,6 @@
   "user": "wanghaoyu-hue",
   "at": "2026-12-10T06:21:30Z"
  },
- "2410.04216": {
-  "user": "Zinczinc67",
-  "status": "claimed",
-  "at": "2026-12-13T06:04:55Z",
-  "issue": 2932,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Corollary 3.2",
-    "severity": "实质性"
-   },
-   {
-    "label": "Lemma 2.1 & Theorem 3.1.1(b)-(c)",
-    "severity": "实质性"
-   },
-   {
-    "label": "Theorem 5.1 & Corollary 5.2",
-    "severity": "实质性"
-   },
-   {
-    "label": "Proposition 4.1",
-    "severity": "笔误"
-   },
-   {
-    "label": "Theorem 4.2(a)(ii)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1803.02731": {
   "status": "done",
   "auditors": [

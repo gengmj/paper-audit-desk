@@ -19257,7 +19257,14 @@
   "field": "Discrete Mathematics and Combinatorics",
   "topic": "code",
   "citations_checked": true,
-  "citations": 4
+  "citations": 4,
+  "skip_reports": [
+   {
+    "user": "Zinczinc67",
+    "issue": 2960,
+    "form": "A2960"
+   }
+  ]
  },
  {
   "id": "2409.12213",
