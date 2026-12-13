@@ -28987,6 +28987,24 @@
     }
    ],
    "all_skipped": true
+  },
+  "A2883": {
+   "id": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "issue": 2883,
+   "at": "2026-12-13T05:40:50Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -130725,6 +130743,456 @@
    "reports": [],
    "result": null,
    "open": "已完成算术投影定理与维数结论的独立陈述。原文引用 Bourgain 的离散切片估计来从投影上界推出两种维数界；尚缺从球覆盖到有限切片、再到 Hausdorff 覆盖的正式论证。"
+  },
+  "A2883.claim_1": {
+   "id": "A2883.claim_1",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Fact 2 (Symmetry)",
+   "original": "For integer $n,k$ define \\[ \\binom{n}{k} = \\begin{cases} \\frac{n(n-1) \\cdots (n-k+1)}{k(k-1) \\cdots 1} & \\text{integer } k \\ge 0 \\\\ 0 & \\text{integer } k <0 \\enspace . \\end{cases} \\] For any $n \\ge 0$ and integer $k$ \\[ \\binom{n}{k}=\\binom{n}{n-k} \\enspace . \\]",
+   "plain": "按定义 1 扩充整数二项式系数。对非负整数 n 以及任意整数 k，选 k 与选 n−k 的结果相等，包含 k<0 和 k>n。下标为负时按原文取 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_2": {
+   "id": "A2883.claim_2",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Fact 3 (Addition Formula)",
+   "original": "For any integer $n,k$ \\[ \\binom{n}{k}=\\binom{n-1}{k} + \\binom{n-1}{k-1} \\enspace . \\]",
+   "plain": "对任意整数 n、k，二项式系数等于上一行同列与前一列之和。负的上标也在内，使用降阶乘除以阶乘的整数二项式定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_3": {
+   "id": "A2883.claim_3",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Claim 7",
+   "original": "Let $k \\in \\mathbb{Z}$ and $i,j \\in \\mathbb{N}$. The matrix $F_k$ is defined as \\[ F_k(i,j) = \\begin{cases} \\binom{k-1}{j-i-1} & k >0 \\\\ (-1)^{j-i}\\binom{-k-1+j-i}{-k-1} & k \\le 0 \\text{ and } i < j \\\\ (-1)^{i-j-k} \\binom{i-j-1}{-k} & k \\le 0 \\text{ and } i \\ge j \\end{cases} \\] For any $k \\in \\mathbb{Z}$ and $i,j \\in \\mathbb{N}$ \\[ F_k(i,j)=F_{k-1}(i,j) + F_{k-1}(i+1,j) \\enspace . \\]",
+   "plain": "对每个整数 k 和任意自然数行列号 i、j，Fₖ(i,j) 是 Fₖ₋₁ 同列第 i 与 i+1 行之和。定义 4 中的差和符号指数都用整数。行列同时从 0 起编号不改变差，覆盖全部原下标。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_4": {
+   "id": "A2883.claim_4",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Claim 6",
+   "original": "For $r \\ge 1$ let $A_r$ be a matrix of size $\\binom{r+1}{2}$ defined as \\[ A_r = \\begin{bmatrix} F_0^{r,r} & F_{-1}^{r,r-1} & F_{-2}^{r,r-2} & \\cdots & F_{-r+1}^{r,1} \\\\ F_1^{r-1,r} & F_0^{r-1,r-1} & F_{-1}^{r-1,r-2} & & F_{-r+2}^{r-1,1} \\\\ F_2^{r-2,r} & F_1^{r-2,r-1} & F_0^{r-2,r-2} & & F_{-r+3}^{r-2,1} \\\\ \\vdots & & & \\ddots & \\vdots \\\\ F_{r-1}^{1,r} & F_{r-2}^{1,r-1} &\\cdots & \\cdots & F_0^{1,1} \\\\ \\end{bmatrix} \\] $A_r$ is a Hadamard factorization of the identity.",
+   "plain": "对每个正整数 r，按定义 5 的分块顺序构成整数矩阵 Aᵣ。第 b 块有 r−b 个位置，b 从 0 起。Aᵣ 与其转置逐项相乘恰为单位矩阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_5": {
+   "id": "A2883.claim_5",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Stronger assertion following Claim 6",
+   "original": "In fact, $A_r$ has the stronger property that exactly one of $A_r(i,j), A_r(j,i)$ is zero for $i \\ne j$.",
+   "plain": "任取正整数 r 和两个不同的位置，互为转置位置的两个整数矩阵元中恰有一个为零。等价地，一个为零当且仅当另一个非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_6": {
+   "id": "A2883.claim_6",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Claim 8",
+   "original": "The rank of $A_r$ is $r$.",
+   "plain": "把论文定义的整矩阵逐项映到任意零特征域。对所有 r≥1，其秩等于 r。取首块的下三角子矩阵得到下界，按 Claim 7 将每一行放入首块行张成的子空间得到上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_7": {
+   "id": "A2883.claim_7",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Size of the matrix after Definition 5",
+   "original": "The size of $A_r$ is clearly $\\binom{r+1}{2}$.",
+   "plain": "对每个 r≥1，依次包含 r、r−1、…、1 个位置的分块行指标集有 (r+1) 选 2 个元素，列指标集相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_8": {
+   "id": "A2883.claim_8",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Introduction, rank lower bound",
+   "original": "Call $A$ a Hadamard factorization of the identity of size $n$ if $A \\circ A^T=I_n$. As $n=\\rk(I_n)=\\rk(A \\circ A^T) \\le \\rk(A)^2$, it is clear that the rank of any Hadamard factorization of the identity must be at least $\\sqrt{n}$.",
+   "plain": "任意域上的 n 阶矩阵若与转置的逐项积为单位矩阵，则 n 不超过秩的平方。秩非负，这等价于原文的平方根下界，不对根号取整。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_9": {
+   "id": "A2883.claim_9",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Structure following Definition 4",
+   "original": "Notice that in each case the $(i,j)$ entry only depends on the difference $i-j$, thus each $F_k$ matrix is Toeplitz. When $k>0$ we see that $F_k(i,j)=0$ whenever $i \\ge j$ meaning that these matrices are upper triangular. When $k=0$ the definition simplifies to $F_0(i,j)=\\binom{-1}{i-j}$, thus $F_0$ is lower triangular with ones on the main diagonal.",
+   "plain": "对所有 k，Fₖ 在每条对角线上恒定。k>0 时它在对角线及下方为零。k=0 时矩阵元为上标 −1、下标 i−j 的二项式系数，上方为零，主对角线为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_10": {
+   "id": "A2883.claim_10",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, recursive structure",
+   "original": "In general, the top left $r$-by-$r$ principal submatrix of $A_r$ will be lower triangular with ones of alternating sign, and the bottom right $\\binom{r}{2}$-sized principal submatrix will be $A_{r-1}$.",
+   "plain": "Aᵣ 的左上 r 阶主块在对角线及下方依次为交替符号的 1，上方为零。去掉 Aᵣ₊₁ 的首个块行与块列，剩下的右下主矩阵恰为 Aᵣ，其中 r≥1，使两边都在论文定义域中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_11": {
+   "id": "A2883.claim_11",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Main construction (Introduction and Conclusion)",
+   "original": "We answer this question up to constant factors. We give a construction of a Hadamard factorization of the identity of rank $r$ and size $\\binom{r+1}{2}$. The entries of our matrix are integers, and in fact binomial coefficients, up to sign.",
+   "plain": "对每个零特征域和任意 r≥1，都存在阶数为 (r+1) 选 2 的矩阵，其秩为 r，与转置的逐项积是单位矩阵。每一项都是某个整数的像，该整数的绝对值是一个二项式系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_12": {
+   "id": "A2883.claim_12",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, examples A₁, A₂ and A₃",
+   "original": "To get some feeling for these matrices, here are the first few examples \\[ A_1=\\begin{bmatrix} 1 \\end{bmatrix}, A_2 = \\begin{bmatrix} 1 & 0 & 1\\\\ -1 & 1 & 0 \\\\ 0 & 1 & 1\\\\ \\end{bmatrix}, A_3 = \\begin{bmatrix} 1 & 0 & 0 & 1 & -1 & 1\\\\ -1 & 1 & 0 & 0 & 1 & 0\\\\ 1 & -1 & 1 & -1 & 0 & 0\\\\ 0 & 1 & 0 & 1 & 0 & 1\\\\ 0 & 0 & 1 & -1 & 1 & 0\\\\ 0 & 1 & 1 & 0 & 1 & 1 \\end{bmatrix} \\enspace . \\]",
+   "plain": "按每个块内从上至下、块间按定义 5 的顺序，核对论文展示的 A₁、A₂、A₃ 三个完整矩阵的每一项。一般阶的结论另有全称证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_13": {
+   "id": "A2883.claim_13",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Introduction, submatrix of a fooling set",
+   "original": "A fooling set for a matrix $M$ of size $n$ is a set of pairs $(i_1, j_1), \\ldots, (i_n, j_n)$ such that $M(i_k,j_k) \\ne 0$ for all $k=1, \\ldots, n$ yet $M(i_k, j_\\ell) M(i_\\ell, j_k)=0$ for any $k \\ne \\ell$. Notice that if $M$ has a fooling set of size $n$ then $M$ contains a submatrix $A$ of size $n$ such that $A \\circ A^T$ is nonzero on the diagonal and zero in all off-diagonal entries.",
+   "plain": "若在矩阵中选出的 n 个位置都非零，且每对不同位置的交叉矩阵元之积为零，则所选行号和列号分别互异。按给定位置顺序取子矩阵，它与转置的逐项积对角非零、其余全零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_14": {
+   "id": "A2883.claim_14",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, Pascal triangle description",
+   "original": "The matrix $F_k$ for $k >0$ is the Toeplitz matrix whose first row is given by the row of Pascal's triangle indexed by $k-1$, and whose first column is all zero. For $k < 0$, up to signs, $F_k$ is a Toeplitz matrix whose first column is given by the column of Pascal's triangle indexed by $-k$ and whose first row is given by the $-k-1$ column of Pascal's triangle, starting from the row indexed by $-k-1$.",
+   "plain": "下标从 0 起。k>0 时首行是帕斯卡三角第 k−1 行，从列 −1 开始，首列全零。k<0 时忽略符号，首列为第 −k 列，从行 −1 开始，首行为第 −k−1 列，从行 −k−1 开始。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2883.claim_15": {
+   "id": "A2883.claim_15",
+   "form": "A2883",
+   "paper": "1310.7321",
+   "user": "tianhao2316-beep",
+   "label": "Introduction, nondeterministic rank and fooling sets",
+   "original": "For a boolean matrix $M$, let the nondeterministic rank of $M$ be the minimum rank of a matrix $A$ such that $A(i,j)=0$ whenever $M(i,j)=0$ and $A(i,j) \\ne 0$ whenever $M(i,j)=1$. Notice that the question of the relationship between the nondeterministic rank of $M$ and fooling set size is exactly the question of the rank of Hadamard factorizations of the identity.",
+   "plain": "对每个域及所有 n、d，存在一个布尔矩阵有大小为 n 的 fooling set 且非确定秩至多 d，当且仅当存在秩至多 d 的 n 阶单位矩阵 Hadamard 分解。最小秩至多 d 直接用存在同支撑且秩至多 d 的矩阵表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 2883,
+    "at": "2026-12-13T05:40:50Z",
+    "module": "Audit.A2883",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
   }
  }
 }
