@@ -1713,7 +1713,10 @@
    "Theorem 5 (thm-minimumwt2)"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A3060.claim_6"
+   ]
   }
  },
  {

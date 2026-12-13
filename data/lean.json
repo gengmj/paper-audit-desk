@@ -37376,6 +37376,460 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3059": {
+   "id": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "issue": 3059,
+   "at": "2026-12-13T08:40:01Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 2.2",
+     "why": "涉及完备路代数 $\\widehat{KQ}$、循环导数 $\\partial_a W$、Jacobian 代数 $\\mathcal{P}(Q_A,W_A)$ 以及完备 3-预投射代数 $\\Pi_3(A)=\\prod_{i\\ge 0}\\mathrm{Ext}^2_A(DA,A)^{\\otimes_A i}$，Mathlib v4.36.0 缺少完备路代数、双模 $\\mathrm{Ext}^2$ 与完备张量代数的形式化。"
+    },
+    {
+     "label": "Proposition 2.3",
+     "why": "涉及完备 Ginzburg DG 代数 $\\Gamma(Q,W)$、DG 模的完美/有界导出范畴 $\\mathrm{per}\\,\\Gamma/D^b\\Gamma$、2-Calabi-Yau 三角范畴及簇倾斜对象，Mathlib v4.36.0 无 DG 代数导出范畴与 2-CY 三角范畴理论。"
+    },
+    {
+     "label": "Proposition 2.4",
+     "why": "涉及完备导出 3-预投射 DG 代数 $\\mathbf{\\Pi}_3(A)$ 与完备 Ginzburg DG 代数 $\\Gamma(Q_A,W_A)$ 之间的拟同构，Mathlib v4.36.0 缺少 DG 代数及其拟同构框架。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "涉及有限维代数 $A$ 的整体维数 $\\mathrm{gl.dim}\\,A\\le 2$、完备路代数闭理想的极小生成关系集与截断 Jacobian 代数 $\\mathcal{P}(Q,W)_C$，Mathlib v4.36.0 缺少有限维代数整体维数、完备路代数与 QP 截断 Jacobian 代数定义。"
+    },
+    {
+     "label": "Proposition 3.5",
+     "why": "涉及 Jacobian 代数 $\\mathcal{P}(Q,W)$ 作为左右模的内射维数 $\\mathrm{inj.dim}\\le 1$（Iwanaga-Gorenstein 性质），Mathlib v4.36.0 缺少 Jacobian 代数及非交换环的内射维数定义。"
+    },
+    {
+     "label": "Theorem 3.7",
+     "why": "刻画自内射 QP 与二阶循环导数 $\\partial_{(a,b)}W$ 诱导的投射模复形 (3.1)/(3.2) 正合性的等价性，Mathlib v4.36.0 缺少完备路代数、Jacobian 代数与自内射代数的相关理论。"
+    },
+    {
+     "label": "Proposition 3.8",
+     "why": "陈述自内射 QP $(Q,W)$ 中每条箭均出现于势 $W$ 中，依赖自内射 QP 与完备 Jacobian 代数定义，Mathlib v4.36.0 尚未建立该体系。"
+    },
+    {
+     "label": "Proposition 3.9",
+     "why": "给出 2-表示有限代数、有限维自内射 3-预投射代数 $\\Pi_3(A)$ 与自内射 QP $(Q_A,W_A)$ 的等价刻画，Mathlib v4.36.0 缺少簇倾斜模、2-表示有限代数、$\\Pi_3(A)$ 及自内射 QP 定义。"
+    },
+    {
+     "label": "Proposition 3.10",
+     "why": "陈述自内射 QP 的每个截集都是代数截集（截断 Jacobian 代数整体维数 $\\le 2$ 且关系极小），依赖自内射 QP、分次 Jacobian 代数与整体维数，Mathlib v4.36.0 缺少这些定义。"
+    },
+    {
+     "label": "Theorem 3.11",
+     "why": "2-表示有限代数的结构定理（与自内射 QP 的截断 Jacobian 代数一一对应），依赖基本 2-表示有限代数、自内射 QP 及截断 Jacobian 代数，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "涉及自内射 QP 的 Nakayama 置换 $\\sigma$ 及沿 $\\sigma$-轨道的 Derksen-Weyman-Zelevinsky QP 变异 $\\mu_{(k)}(Q,W)$，Mathlib v4.36.0 缺少 DWZ 势变异与自内射代数 Nakayama 置换理论。"
+    },
+    {
+     "label": "Proposition 4.4",
+     "why": "在 2-CY 三角范畴中刻画自内射基本簇倾斜对象 $T\\simeq T[2]$ 及自同态代数的 Nakayama 置换，Mathlib v4.36.0 缺少 2-CY 三角范畴与簇倾斜对象理论。"
+    },
+    {
+     "label": "Proposition 4.5",
+     "why": "涉及 2-CY 三角范畴中交换三角与极小左/右 $(\\mathrm{add}\\,V)$-逼近诱导的簇倾斜变异 $\\mu^\\pm_U(T)$，Mathlib v4.36.0 缺少三角范畴中的逼近与簇倾斜变异定义。"
+    },
+    {
+     "label": "Proposition 4.6",
+     "why": "陈述 2-CY 三角范畴中若直和项 $U\\simeq U[2]$ 则 $\\mu^\\pm_U(T)$ 仍为自内射簇倾斜对象，依赖 2-CY 三角范畴与簇倾斜变异，Mathlib v4.36.0 尚未形式化。"
+    },
+    {
+     "label": "Proposition 4.7",
+     "why": "陈述 2-CY 三角范畴中 $\\mu^\\pm_U(T)$ 的 Nakayama 置换与 $T$ 相同，依赖 2-CY 三角范畴、自内射簇倾斜对象及 Nakayama 置换，Mathlib v4.36.0 缺少相关定义。"
+    },
+    {
+     "label": "Proposition 4.8",
+     "why": "将直和项上的簇倾斜变异分解为不可分解直和项上的连续变异，依赖 2-CY 三角范畴与自同态代数的 Gabriel 箭图，Mathlib v4.36.0 缺少该框架。"
+    },
+    {
+     "label": "Proposition 4.9",
+     "why": "陈述 2-CY 三角范畴中单点簇倾斜变异的自同态代数与 DWZ QP 变异的 Jacobian 代数同构，Mathlib v4.36.0 缺少 2-CY 三角范畴、Jacobian 代数与 DWZ 变异定义。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "陈述稳定 Dynkin 箭图对 $(Q^1,Q^2)$ 构造的 $(Q^1\\tilde{\\otimes} Q^2, W^{\\tilde{\\otimes}}_{Q^1,Q^2})$ 为自内射 QP 且 Nakayama 置换由 $\\omega_1\\times\\omega_2$ 诱导，依赖自内射 QP 与完备 Jacobian 代数，Mathlib v4.36.0 缺少相关定义。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "陈述具有相同 Coxeter 数的交替 Dynkin 箭图方积 QP $(Q^1\\square Q^2, W^\\square_{Q^1,Q^2})$ 为自内射 QP，依赖自内射 QP、Jacobian 代数与 Nakayama 置换，Mathlib v4.36.0 缺少该体系。"
+    },
+    {
+     "label": "Proposition 5.3",
+     "why": "陈述交替 $\\mathbb{A}_{2s}$ 箭图的方积 QP $(Q\\square Q, W^\\square_{Q,Q})$ 为自内射 QP，依赖完备 Jacobian 代数与自内射代数的 Nakayama 置换，Mathlib v4.36.0 缺少 Jacobian 代数定义。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "why": "涉及 QP $(Q,W)$ 中势 $W\\in J^2_{\\widehat{KQ}}/(J^2_{\\widehat{KQ}}\\cap\\mathrm{com}\\,Q)$ 的截集定义（$W$ 关于 $g_C$ 一阶齐次），Mathlib v4.36.0 缺少完备路代数、拓扑换位子闭包与势空间定义。"
+    },
+    {
+     "label": "Theorem 7.2",
+     "why": "将 Theorem 6.18 应用于充分循环 QP $(Q,W)$ 的截集族，依赖完备路代数上的 QP 与截集定义，Mathlib v4.36.0 缺少 QP 定义。"
+    },
+    {
+     "label": "Proposition 7.3",
+     "why": "给出 QP $(Q,W)$（特别是自内射 QP）的截集 $(Q,C)$ 充分循环的充分条件，依赖 QP、势的圈支撑及自内射 QP 定义，Mathlib v4.36.0 缺少相关框架。"
+    },
+    {
+     "label": "Corollary 7.5",
+     "why": "陈述自内射、全相容且有足够截集的 QP 的所有截集在截集变异下传递，依赖自内射 QP 及其截集定义，Mathlib v4.36.0 缺少 QP 框架。"
+    },
+    {
+     "label": "Proposition 7.6",
+     "why": "陈述同一 QP 的所有代数截集给出的截断 Jacobian 代数均簇等价（广义簇范畴三角等价），Mathlib v4.36.0 缺少广义簇范畴与三角范畴等价理论。"
+    },
+    {
+     "label": "Theorem 7.7",
+     "why": "刻画截断 Jacobian 代数 $\\mathcal{P}(Q,W)_C$ 的 2-APR 倾斜模的自同态代数同构于 $\\mathcal{P}(Q,W)_{\\mu^\\pm_x(C)}$，Mathlib v4.36.0 缺少 2-APR 倾斜模、$\\tau^-$、$\\Omega^-$ 与截断 Jacobian 代数定义。"
+    },
+    {
+     "label": "Theorem 7.8",
+     "why": "陈述自内射、全相容且有足够截集的 QP 的所有截断 Jacobian 代数彼此经迭代 2-APR 倾斜相连且导出等价，Mathlib v4.36.0 缺少自内射 QP、2-APR 倾斜与导出等价理论。"
+    },
+    {
+     "label": "Proposition 8.3",
+     "why": "断言箭图闭合游走群 $G_{x_0}(Q)$ 同构于 1-维 CW 复形 $X_Q$ 的基本群 $\\pi_1(X_Q,x_0)$，Mathlib v4.36.0 缺少由粘附圆盘弱拓扑定义的 CW 复形及其基本群的自由群计算定理。"
+    },
+    {
+     "label": "Proposition 8.4",
+     "why": "断言 $G_{x_0}(Q)/N$ 同构于 QP 画布 2-维 CW 复形 $X_{(Q,W)}$ 的基本群，Mathlib v4.36.0 缺少 2-胞腔粘附 CW 复形及 Hatcher Prop 1.26（van Kampen 基本群表现）的形式化。"
+    },
+    {
+     "label": "Proposition 8.6",
+     "why": "陈述单连通 QP（即画布 CW 复形 $X_{(Q,W)}$ 单连通）必为全相容 QP，依赖画布 CW 复形单连通性与 QP 截集，Mathlib v4.36.0 缺少画布 CW 复形与 QP 理论。"
+    },
+    {
+     "label": "Theorem 8.7",
+     "why": "陈述自内射、单连通且有足够截集的 QP 的所有截断 Jacobian 代数彼此经迭代 2-APR 倾斜相连且导出等价，依赖自内射 QP、画布单连通性、2-APR 倾斜与导出等价，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Theorem 9.2",
+     "why": "陈述自内射平面 QP（配备嵌入 $X_{(Q,W)}\\hookrightarrow\\mathbb{R}^2$）的所有截断 Jacobian 代数经迭代 2-APR 倾斜相连且导出等价，Mathlib v4.36.0 缺少平面 QP、自内射 QP、2-APR 倾斜与导出等价定义。"
+    },
+    {
+     "label": "Proposition 9.3",
+     "why": "陈述平面 QP $(Q,W)$ 与系数全为 $0,1$ 的平面 QP $(Q,W')$ 具有相同画布且作为 QP 同构，依赖平面 QP（CW 复形平面嵌入与边界概念）与完备路代数自同构，Mathlib v4.36.0 缺少相关定义。"
+    },
+    {
+     "label": "Proposition 9.6",
+     "why": "陈述平面 2-约化将平面 QP 右等价于 $(Q',\\epsilon')$ 与平凡 QP 的直和且保持 Jacobian 代数同构，Mathlib v4.36.0 缺少平面 QP、QP 右等价与完备 Jacobian 代数定义。"
+    },
+    {
+     "label": "Theorem 9.8",
+     "why": "陈述沿 Nakayama 轨道的平面变异 $\\mu_{(k)}(Q,\\epsilon)$ 保持自内射平面 QP 性质，Mathlib v4.36.0 缺少平面 QP、平面变异与自内射 QP 理论。"
+    },
+    {
+     "label": "Theorem 9.9",
+     "why": "陈述每个对称方形平面 QP 均为以 $\\sigma$ 为 Nakayama 置换的自内射 QP，依赖方形平面 QP、自内射 QP、平面变异以及平面 Jordan 曲线定理，Mathlib v4.36.0 缺少这些基础设施。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3058": {
+   "id": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "issue": 3058,
+   "at": "2026-12-13T08:40:39Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Conjecture 1.2",
+     "why": "著名的 Erdős–Turán 猜想（若 $\\sum_{n \\in A} 1/n = \\infty$ 则 $A$ 含任意长度等差数列），属于文中引言提及的未解决公开猜想，并非待证结论。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "非对称 Balog–Szemerédi–Gowers 引理（正文无证明，直接引用 Tao–Vu 专著 [TV06, Lemma 2.35]），陈述依赖非形式渐近记号 $\\lesssim, \\gtrsim, N^{O(\\mu)}$ 及随行变化的隐含常数，且 Mathlib v4.36.0 尚无非对称 BSG 定理。"
+    },
+    {
+     "label": "Theorem 2.5",
+     "why": "有限特征 Freiman 定理（正文无证明，引用 Ruzsa [R99] 与 Sanders [S08]），陈述依赖非形式渐近记号 $N^{O(\\mu)}$ 与 $\\mu$-加法闭定义（$|B-B| \\lesssim N^{O(\\mu)} |B|$），Mathlib v4.36.0 尚无有限域向量空间上的 Ruzsa–Freiman 结构定理。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "大 cap set 谱 $\\Delta$ 的 $L^3$ 下界与基数估计 $N^3 \\lesssim |\\Delta| \\lesssim N^{3+3\\epsilon}$：命题依赖第 353 行全局非形式大集假设 $|A| \\gg 3^N / N^{1+\\epsilon}$、无强增量前提（未写入命题语句），以及 Definition 3.1 中在第 447 行临时调节隐含常数的非形式谱定义 $\\Delta = \\{x \\neq 0 : |\\hat{A}(x)| \\gtrsim \\rho^2\\}$。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "无强增量集谱的子空间交集界 $|\\Delta \\cap W| \\lesssim d N^{1+2\\epsilon}$ 与局部 $L^2$ 界：其陈述依赖 Definition 3.1 中隐含常数未固定的 $\\Delta$ 以及第 353 行的非形式大密度约定 $\\rho \\gg N^{-1-\\epsilon}$（而其核心精确 Plancherel 恒等式已作为 Proposition 8.2 在 claim_10 形式化）。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "大 cap set 谱大对称子集 $\\Delta'$ 的加法能量下界 $E(\\Delta') \\gtrsim |\\Delta|^4 / N^{5+5\\epsilon}$：依赖非形式大 cap set 约定、Definition 3.1 的隐含常数谱及 Proposition 3.2 的上下界（其核心离散傅里叶正交引理 Proposition 4.2 已作为 claim_6 形式化）。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "大无强增量 cap set 的谱不满足加法平滑性：陈述依赖 Definition 5.2 中的非形式记号 $E_8(\\Delta) \\gg N^{15+\\sigma}$ 及隐含常数谱，且其正文证明直接调用印刷版不成立的 Lemma 5.6（claim_8，已证伪）。"
+    },
+    {
+     "label": "Lemma 5.5",
+     "why": "从谱 $\\Delta$ 无放回随机抽取 $d \\sim N^{1-\\epsilon}$ 个元素时零化度 $\\ge k$ 的概率界 $\\lesssim 2^{-k}$：依赖随证明第 754 行动态选取的渐近常数 $d \\ll N^{1-\\epsilon}$ 及 Proposition 3.3 的非形式谱稀疏界，且未在陈述中固定无放回抽样的 $d$ 与 $\\epsilon$ 常数。"
+    },
+    {
+     "label": "Proposition 6.1",
+     "why": "断言大无强增量 cap set 的谱 $\\Delta$ 含有一个强度为 $O(\\epsilon)$ 的稳健非加法平滑子集 $\\Delta'$：陈述依赖“稳健非加法平滑集”中全部四条非形式渐近记号（$\\lesssim, \\gtrsim, O(\\epsilon)$），且正文证明直接依赖基于有误 Lemma 5.6 的 Lemma 5.3。"
+    },
+    {
+     "label": "Proposition 6.3",
+     "why": "断言强度 $\\delta$ 的稳健非加法平滑集 $\\Delta$ 存在高度 $\\alpha \\ge 0$、模糊度 $O(\\delta)$ 的加法结构 $(\\Delta, G, D)$：Definition 6.2 中的 $\\sim N^{1+\\alpha}$、$|G| \\sim N^{6-\\alpha-\\eta}$ 全部采用未量化隐含常数及随行变化的 $O(\\delta)$ 渐近记号，无法无歧义还原为单一精确量化命题。"
+    },
+    {
+     "label": "Lemma 6.5",
+     "why": "加法结构迭代降高引理（要么具有礼让度 $\\mu$，要么存在高度 $\\beta-1 < \\alpha-\\mu$、模糊度 $O(\\eta)$ 的新结构）：完全建立在 Definition 6.2 与 Definition 6.4 的非形式 $\\sim, \\lesssim, O(\\eta)$ 渐近结构定义之上，且隐含常数随迭代次数变化。"
+    },
+    {
+     "label": "Corollary 6.6",
+     "why": "反复迭代 Lemma 6.5 获得模糊度与礼让度均为 $\\mu \\lesssim 1/\\log(1/\\eta)$ 的加法结构：直接依赖 Lemma 6.5 及随迭代增长的隐含常数记号（文中还存在印刷笔误：将输出结构重名记为 $(\\Delta, G, D)$）。"
+    },
+    {
+     "label": "Lemma 6.7",
+     "why": "从具有高度 $\\alpha$ 与礼让度 $\\mu$ 的加法结构抽取稠密块 $B \\subset \\Delta$ 与 $H \\subset B \\times B$：完全依赖 Definition 6.2/6.4 的非形式渐近记号 $N^{O(\\mu)}, \\gtrsim$ 及第 290 行“通用常数逐行变化”的约定。"
+    },
+    {
+     "label": "Lemma 6.8",
+     "why": "将稳健非加法平滑集分解为两两不交块 $B_1, \\dots, B_K$ 使 $G \\subset \\bigcup B_j \\times B_j$：证明迭代调用 Proposition 6.3、Corollary 6.6、Lemma 6.7 及二进抽屉原理，全部条件与结论以未量化的 $\\sim, \\lesssim, \\gtrsim, O(\\mu)$ 渐近记号表述。"
+    },
+    {
+     "label": "Lemma 6.9",
+     "why": "关于 $\\mu$-满风格化 $\\rho$-结构（$\\tau$-energetic 且具 $\\mu$-礼让度）抽取 $f(\\mu)$-加法闭集 $K$ 的引理：依赖正文第 1067–1083 行的非形式渐近定义及未证的外部非对称 Balog–Szemerédi–Gowers 引理（Lemma 2.4）。"
+    },
+    {
+     "label": "Theorem 6.10",
+     "why": "稳健非加法平滑集的主结构定理：全文长达一页且通篇使用逐行变化的 $f(\\mu), O(\\mu), \\sim, \\lesssim, \\gtrsim$ 渐近记号（同时存在局部索引笔误 $1 \\le j \\le m$ 混写 $M$），证明依赖 Lemma 6.8、Lemma 6.9 及外部非对称 BSG 引理（Lemma 2.4）。"
+    },
+    {
+     "label": "Theorem 7.1",
+     "why": "无强增量大 cap set 谱的结构定理（存在维数 $N^{f(\\epsilon)}$ 的子空间 $H$ 与子集 $\\Lambda$ 使 $\\lambda + H_\\lambda \\subseteq \\Delta$ 两两不交且任意 $d$ 维子空间至多含 $d N^{f(\\epsilon)}$ 个 $\\Lambda$ 元素）：依赖非形式渐近函数 $f(\\epsilon)$、外部 Freiman 定理（Theorem 2.5）、Proposition 3.3 与 Theorem 6.10。"
+    },
+    {
+     "label": "Conjecture 9.1",
+     "why": "第 9 节末尾提出的高效非对称 Balog–Szemerédi–Gowers 猜想，属于未解决公开猜想（且使用未量化 $N^{O(\\sigma)}$ 记号），并非待证结论。"
+    },
+    {
+     "label": "Conjecture 9.2",
+     "why": "第 9 节末尾提出的无迭代直接获得 $N^{O(\\sigma)}$ 礼让度加法结构的公开猜想，并非待证结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3060": {
+   "id": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "issue": 3060,
+   "at": "2026-12-13T08:41:26Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Table 5 (Examples of tilde C_(q,m,delta_2) of Theorem 4)",
+     "why": "该表最后一列 Optimality（Optimal / Best known）依赖 Markus Grassl 维护的外部动态在线数据库 codetables.de，无法在 Lean 4 + Mathlib 中不删改结论而忠实形式化；且表中包含多处印刷笔误（第 1 行误印 $q=1$ 而非 $q=2$，第 5 行 $m=8, q=2$ 误印码长 $n=256$ 而非 $2^8-1=255$）。一般参数结论已完整形式化并证明于 claim_5（Theorem 4）。"
+    },
+    {
+     "label": "Table 6 (Examples of C_(q,m,delta_2) of Theorem 7)",
+     "why": "该表最后一列 Optimality（Yes / Optimal / Best known）依赖外部在线数据库 codetables.de 与文献 [Dingbk15] 的最优码表，无法在 Lean 4 + Mathlib 中忠实形式化。一般参数结论已完整形式化并证明于 claim_8（Theorem 7）。"
+    },
+    {
+     "label": "Table 11 (Examples of tilde C_(q,m,delta_3) of Theorem 9)",
+     "why": "该表最后一列 Optimality（Yes / Best known / No）依赖外部在线数据库 codetables.de，无法在 Lean 4 + Mathlib 中忠实形式化；另其第 6 行 $(q,m)=(3,3)$ 超出 Theorem 9 所假设的 $m \\ge 4$ 范围。一般参数与重量分布已形式化于 claim_10（Theorem 9）。"
+    },
+    {
+     "label": "Table 12 (Examples of C_(q,m,delta_3) of Theorem 11)",
+     "why": "该表最后一列 Optimality 依赖外部在线数据库 codetables.de 与 [Dingbk15]，无法在 Lean 4 + Mathlib 中忠实形式化；且包含印刷笔误（第 7 行 $q=3, m=4$ 误印码长 $n=81$ 而非 $3^4-1=80$；第 6 行 $m=3$ 超出 Theorem 11 的 $m \\ge 4$ 范围）。一般参数结论已形式化于 claim_12（Theorem 11）。"
+    },
+    {
+     "label": "Example 1",
+     "why": "仅给出 Theorem 9（Table 8）在具体数值 $(q,m)=(2,4)$ 下的有限特例 $[15,10,4]$ 及其重量枚举式，依规则不对已被一般定理覆盖的单个具体数值特例重复形式化；一般定理已形式化于 claim_10。"
+    },
+    {
+     "label": "Example 2",
+     "why": "仅给出 Theorem 9（Table 7）在具体数值 $(q,m)=(2,5)$ 下的有限特例 $[31,15,8]$ 及其重量枚举式，依规则不对已被一般定理覆盖的单个具体数值特例重复形式化；一般定理已形式化于 claim_10（其重 8 与重 24 码字亦在 claim_15 的反例证明中显式构造并验证）。"
+    },
+    {
+     "label": "Example 3",
+     "why": "仅给出 Theorem 9（Table 9）在具体数值 $(q,m)=(3,4)$ 下的有限特例 $[80,10,45]$ 及其重量枚举式，依规则不对已被一般定理覆盖的单个具体数值特例重复形式化；一般定理已形式化于 claim_10。"
+    },
+    {
+     "label": "Example 4",
+     "why": "仅给出 Theorem 9（Table 10）在具体数值 $(q,m)=(3,5)$ 下的有限特例 $[242,15,135]$ 及其重量枚举式，依规则不对已被一般定理覆盖的单个具体数值特例重复形式化；一般定理已形式化于 claim_10。"
+    },
+    {
+     "label": "Charpin's Conjecture (Section 2) & Conjecture after Theorem 12 (Section 4)",
+     "why": "两处均为文中明示的未解决公开猜想（Conjecture），并非作者宣称成立或给出证明的论文结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3056": {
+   "id": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "issue": 3056,
+   "at": "2026-12-13T08:42:13Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 3.7",
+     "why": "结论第一句断言由极小左 $\\mathcal{T}$-逼近序列 $A \\xrightarrow{\\phi} T_0 \\to T_1 \\to 0$ 得到的 $\\operatorname{add}(T_0 \\oplus T_1)$ 恰为 $\\mathcal{T}$ 中全体 $\\operatorname{Ext}^1_A$-投射模构成的类；该部分在论文中未给证明，直接引用 Adachi–Iyama–Reiten [AIR, §1] 的 $\\tau$-倾斜理论及 $\\operatorname{Ext}^1_A$、Krull–Schmidt 不可分解直和项分解，Mathlib v4.36.0 尚无有限维代数的 $\\tau$-倾斜/逼近理论及模范畴 Krull–Schmidt 理论。"
+    },
+    {
+     "label": "Lemma 3.8",
+     "why": "断言对函子有限挠类 $\\mathcal{T} = \\operatorname{gen}(T)$ 有 $\\alpha(\\mathcal{T}) = \\mathcal{W}_{\\mathcal{T}} = \\mathcal{T} \\cap T_1^\\circ$ 且 $\\alpha(\\mathcal{T})$ 函子有限。其证明依赖 [AIR, Thm 2.7] 对极小左逼近序列与 silting 模的参数化、Lemma 3.7 中 $T_1$ 在 $\\mathcal{T}$ 中 $\\operatorname{Ext}$-投射的性质，以及 Smalø 主定理 [S]（挠对函子有限性的对偶传递，涉及 Auslander–Reiten 理论），Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Proposition 3.9",
+     "why": "断言对任意函子有限挠类 $\\mathcal{T} \\in f\\text{-}\\operatorname{tors}(A)$ 有 $\\mathcal{T} = \\mathcal{T}_{\\alpha(\\mathcal{T})}$ 且 $\\alpha : f\\text{-}\\operatorname{tors}(A) \\to f\\text{-}\\operatorname{wide}(A)$ 为单射。证明实质依赖 Lemma 3.7、Lemma 3.8（含 Smalø 定理确保 $\\alpha(\\mathcal{T})$ 函子有限）、极小左逼近的存在性以及有限维自同态代数 $\\operatorname{End}_A(T_0)$ 的 Jacobson 根与不可分解直和项分解。"
+    },
+    {
+     "label": "Theorem 3.10",
+     "why": "主双射定理结合 Proposition 3.3 与 Proposition 3.9，建立函子有限挠类与使得 $\\mathcal{T}_{\\mathcal{W}}$ 函子有限的函子有限宽子范畴之间的双射；因反向单射及函子有限性保真实质依赖 Proposition 3.9 与 Lemma 3.8（含 [AIR] 与 Smalø 定理 [S]），当前 Mathlib 缺乏相关 $\\tau$-倾斜与函子有限子范畴理论。"
+    },
+    {
+     "label": "Corollary 3.11",
+     "why": "断言当 $|f\\text{-}\\operatorname{tors}(A)| < \\infty$ 时 $\\alpha : \\operatorname{tors}(A) \\to \\operatorname{wide}(A)$ 为双射且所有挠类与宽子范畴均函子有限。证明除依赖 Theorem 3.10 与 Lemma 3.8 外，还直接引用 Demonet–Iyama–Jasso [DIJ, Thm 3.8]（$\\tau$-倾斜有限代数上所有挠类均函子有限），该外部定理未在本文给出证明且 Mathlib 中不存在。"
+    },
+    {
+     "label": "Lemma 3.12",
+     "why": "断言对 $\\mathcal{W} \\in f\\text{-}\\operatorname{wide}(A)$，$\\mathcal{T}_{\\mathcal{W}}$ 函子有限当且仅当存在 $n \\ge 1$ 使 $\\mathcal{T}_{\\mathcal{W}} = \\operatorname{gen}(\\mathcal{W})^{\\star n}$。其中 $(2) \\Rightarrow (1)$ 方向在文中未证，直接引用 Auslander–Smalø [AS, §4]（函子有限子范畴生成类的函子有限性）及 Gentle–Todorov [GT, Cor 1.3]（函子有限子范畴扩张闭包的函子有限性），Mathlib v4.36.0 无相应逼近理论。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "引用 Geigle–Lenzing [GL] 与 Iyama [I, Thm 1.6.1] 的无证明外部结果，建立满足 $\\dim_{\\mathbb{K}}(B) < \\infty$ 且 $\\operatorname{Tor}_1^A(B,B)=0$ 的环满态射等价类与 $\\operatorname{mod}(A)$ 的函子有限宽子范畴之间的双射；Mathlib 尚无非交换环满态射（ring epimorphism）、$\\operatorname{Tor}_1^A$ 消没准则 [Sch, Thm 4.8] 与双反射（bireflective）子范畴理论。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "直接引用 Schofield [Sch, Thm 4.1] 的经典定理（无证明），断言对有限生成投射 $A$-模间态射族 $\\Sigma$ 存在泛局部化 $A \\to A_{\\Sigma}$ 且为满足 $\\operatorname{Tor}_1^A(A_{\\Sigma}, A_{\\Sigma})=0$ 的环满态射；Mathlib v4.36.0 尚无非交换环的 Cohn–Schofield 泛局部化构造及非交换环 $\\operatorname{Tor}_1$ 理论。"
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "在有界导出范畴 $D(\\operatorname{mod}(A))$ 中使用两项投射复形、卓越三角（distinguished triangles）、极小投射表现与极大幂等元构造 $T_1$ 的投射表现 $\\sigma_1$ 满足 $\\mathcal{D}_{\\sigma_1} = \\mathcal{T}$；Mathlib v4.36.0 尚无有限维代数模范畴导出范畴的 silting 复形与三角范畴局部化工具。"
+    },
+    {
+     "label": "Proposition 4.4",
+     "why": "断言对满足 $\\dim_{\\mathbb{K}}(B) < \\infty$、$\\operatorname{Tor}_1^A(B,B)=0$ 且 $\\mathcal{T}_{\\mathcal{X}_B}$ 函子有限的环满态射 $A \\to B$，$B$ 为 $A$ 在满足 $\\operatorname{Hom}_{D(A)}(\\sigma_B, \\sigma_B[1])=0$ 的投射模映射 $\\sigma_B$ 处的泛局部化。证明依赖 Lemma 4.3、Lemma 3.8、[AIR] 与 [AMV2] 的同构 $A_{\\{\\sigma_1\\}} \\cong \\operatorname{End}_A^{\\mathrm{op}}(T_0 \\oplus T_1)/\\langle e_{T_1}\\rangle$，超出当前 Mathlib 范围。"
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "断言对表示有限的有限维 $\\mathbb{K}$-代数 $A$，五类对象（基本 silting 模同构类、挠类、宽子范畴、$\\operatorname{Tor}_1^A(B,B)=0$ 环满态射类、泛局部化类）彼此双射。证明汇总 [AIR, Thm 2.7]、Corollary 3.11、Proposition 4.1、Gabriel–de la Peña [GdP, Cor 2.3] 及 Proposition 4.4，依赖上述全部缺失的 $\\tau$-倾斜、表示有限代数与泛局部化理论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3055": {
+   "id": "A3055",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "issue": 3055,
+   "at": "2026-12-13T08:42:58Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1",
+     "why": "Theorem 1 asserts the algorithmic decidability of the primitive positive definability problem Expr_pp(Gamma) for finite relational signature reducts Gamma of finitely bounded ordered homogeneous Ramsey structures Delta. Formalizing this statement faithfully requires a standard computability/Primcodable encoding for arbitrary finite relational signatures and tuples of quantifier-free FirstOrder.Language.Formula inputs together with primitive-positive formula fragments, which Mathlib v4.36.0 lacks; moreover its proof depends on Theorem 4 (Bodirsky-Nesetril preservation theorem) and Theorem 12 (Kechris-Pestov-Todorcevic theorem), neither of which is in Mathlib."
+    },
+    {
+     "label": "Theorem 2",
+     "why": "Theorem 2 asserts the algorithmic decidability of the existential and existential positive definability problems Expr_ex(Gamma) and Expr_ep(Gamma) under the same hypotheses as Theorem 1. Mathlib v4.36.0 lacks a Primcodable/computability interface for decision problems over FirstOrder.Language.Formula fragments (existential and existential-positive formulas), and the proof relies on Theorem 4 (Los-Tarski and Homomorphism Preservation) and Theorem 12 (KPT), which are not in Mathlib."
+    },
+    {
+     "label": "Proposition 3",
+     "why": "Proposition 3 asserts the existence of an ordered homogeneous Ramsey directed graph Delta whose Expr_pp(Delta) and Expr_ep(Delta) problems are undecidable. Aside from lacking the computability formalization of Expr_pp/Expr_ep over FirstOrder.Language.Formula, Mathlib v4.36.0 lacks Fraisse limit existence (explicitly marked TODO in Mathlib.ModelTheory.Fraisse), Henson's 2^omega antichain of finite tournaments, and the Nesetril-Rodl Partite Lemma."
+    },
+    {
+     "label": "Theorem 4",
+     "why": "Theorem 4 is a cited external preservation theorem (combining Ryll-Nardzewski, Los-Tarski, the Homomorphism Preservation Theorem, and Bodirsky-Nesetril 2006) stated without proof in this paper. Mathlib v4.36.0 lacks formal APIs for primitive-positive and existential-positive first-order formula fragments as well as all four preservation theorems."
+    },
+    {
+     "label": "Lemma 8",
+     "why": "Lemma 8 (canonical behavior on a copy of any finite substructure F when Omega is omega-categorical) relies on Ryll-Nardzewski's theorem (aleph_0-categoricity implies finiteness of n-type spaces S_n^Omega) to obtain finitely many colors for the Ramsey step; Mathlib v4.36.0 has Cardinal.Categorical and CompleteType but lacks the Omitting Types Theorem and Ryll-Nardzewski's theorem."
+    },
+    {
+     "label": "Proposition 10",
+     "why": "Proposition 10 (adding finitely many constants to an ordered homogeneous Ramsey structure preserves the ordered homogeneous Ramsey property) relies directly on Theorem 12 (Kechris-Pestov-Todorcevic 2005) connecting the Ramsey property to extreme amenability of Aut(Delta) under the pointwise-convergence topology, plus expanding relational structures by constants while keeping Ramsey age semantics; Mathlib v4.36.0 lacks both the pointwise-convergence topological group structure on FirstOrder.Language.Equiv and the KPT theorem."
+    },
+    {
+     "label": "Theorem 12",
+     "why": "Theorem 12 is the cited external theorem of Kechris, Pestov, and Todorcevic (2005) characterizing the Ramsey property of an ordered homogeneous structure by extreme amenability of its automorphism group (stated without proof in this paper). Mathlib v4.36.0 lacks the pointwise-convergence topological group structure on FirstOrder.Language.Equiv and the KPT equivalence."
+    },
+    {
+     "label": "Lemma 14",
+     "why": "Lemma 14 (unary canonization with constants over an ordered homogeneous Ramsey structure Delta) depends on Proposition 10 (hence Theorem 12, KPT), Lemma 8 (hence Ryll-Nardzewski), and quantifier elimination of homogeneous structures in finite relational signatures, none of which are available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 16",
+     "why": "Lemma 16 (every minimal closed monoid above End(Theta) is generated by End(Theta) and a canonical function on (Delta, c_1, ..., c_{n(Theta)})) directly depends on Lemma 14, Proposition 10, and Theorem 12 (KPT), which are absent from Mathlib v4.36.0."
+    },
+    {
+     "label": "Proposition 17",
+     "why": "Proposition 17 (finitely many minimal closed monoids above End(Theta) and every closed monoid properly containing End(Theta) contains a minimal one) depends directly on Lemma 16, Lemma 14, Proposition 10 (KPT), and Ryll-Nardzewski/quantifier elimination for homogeneous finite-signature structures, which are absent from Mathlib v4.36.0."
+    },
+    {
+     "label": "Lemma 21",
+     "why": "Lemma 21 (higher-arity canonization with constants from (Delta, c_1) x ... x (Delta, c_m) to Delta) depends on Proposition 10 (Theorem 12, KPT) to guarantee that each constant expansion (Delta, c_i) is ordered Ramsey, as well as Ryll-Nardzewski / quantifier elimination, which are absent from Mathlib v4.36.0."
+    },
+    {
+     "label": "Proposition 24",
+     "why": "Proposition 24 (finitely many minimal closed clones above Pol(Theta) and every closed clone properly containing Pol(Theta) contains a minimal one) depends directly on Lemma 21 (hence Theorem 12, KPT) and Ryll-Nardzewski finiteness of orbit spaces, which are absent from Mathlib v4.36.0."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3061": {
+   "id": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "issue": 3061,
+   "at": "2026-12-13T08:43:31Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 2",
+     "why": "定理陈述对固定 s = d + 1 - k 与 n, k → ∞ 给出最小子分组数的渐近双边估计 e^{(1+o(1))k log k} ≤ l ≤ e^{(1+o(1))n log n}，其下界渐近依赖素数定理（Prime Number Theorem），上界渐近依赖算术级数中的素数定理（Prime Number Theorem in Arithmetic Progressions，用于估计 ∑_{p_i ≡ 1 mod s} log p_i），Mathlib v4.36.0 均尚未形式化这两个解析数论定理；其背后的非渐近精确上下界已分别在 claim_3 (Theorem 4)、claim_5 (Proposition 1) 与 claim_6 (Theorem 5) 中完整形式化并证明。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -176852,6 +177306,1466 @@
     "at": "2026-12-13T08:38:21Z",
     "module": "Audit.A3052",
     "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_1": {
+   "id": "A3059.claim_1",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Lemma 6.3",
+   "original": "For any $x\\in Q_0$ and $\\widetilde{x}\\in\\pi^{-1}(x)$, we have that $\\pi$ induces a bijection between arrows starting (respectively, ending) at $\\widetilde{x}$ in $\\mathbb{Z}(Q,C)$ and those of $x$ in $Q$.",
+   "plain": "对任意截断箭图 $(Q,C)$、顶点 $x\\in Q_0$ 及纤维中的顶点 $\\widetilde{x}\\in\\pi^{-1}(x)$，覆叠态射 $\\pi:\\mathbb{Z}(Q,C)\\to Q$ 在以 $\\widetilde{x}$ 为起点的箭与以 $x$ 为起点的箭之间诱导双射，在以 $\\widetilde{x}$ 为终点的箭与以 $x$ 为终点的箭之间亦诱导双射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_2": {
+   "id": "A3059.claim_2",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Lemma 6.4",
+   "original": "Let $p$ be a walk in $Q$ with $s(p)=x_0$ and $e(p)=y_0$. Let $\\widetilde{x}_0\\in\\pi^{-1}(x_0)$. (a) There exists a unique walk $\\widetilde{p}$ in $\\widetilde{Q}$ such that $s(\\widetilde{p})=\\widetilde{x}_0$ and $\\pi(\\widetilde{p})=p$. (b) If $p$ is a cyclic walk, then we have $e(\\widetilde{p})=\\tau^{-g_C(p)}(s(\\widetilde{p}))$.",
+   "plain": "设 $p$ 是 $Q$ 中从 $x_0$ 到 $y_0$ 的游走，$\\widetilde{x}_0\\in\\pi^{-1}(x_0)$。则 (a) 在 $\\mathbb{Z}(Q,C)$ 中存在唯一的游走 $\\widetilde{p}$ 使得起点为 $\\widetilde{x}_0$ 且 $\\pi(\\widetilde{p})=p$；(b) 若 $p$ 为闭合游走（$x_0=y_0$），则 $e(\\widetilde{p})=\\tau^{-g_C(p)}(\\widetilde{x}_0)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_3": {
+   "id": "A3059.claim_3",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Proposition 6.6",
+   "original": "For subsets $C$ and $C'$ of $Q_1$, the following conditions are equivalent. (a) $C$ and $C'$ are compatible. (b) There is an isomorphism $f:\\mathbb{Z}(Q,C) \\rightarrow \\mathbb{Z}(Q,C')$ of quivers such that $\\pi\\circ f=\\pi$ and $f\\circ\\tau=\\tau\\circ f$.",
+   "plain": "对任意箭图 $Q$ 及箭的子集 $C,C'\\subset Q_1$，$C$ 与 $C'$ 相容（即对任意闭合游走 $p$ 有 $g_C(p)=g_{C'}(p)$）当且仅当存在箭图同构 $f:\\mathbb{Z}(Q,C)\\to\\mathbb{Z}(Q,C')$ 与投影 $\\pi$ 和平移自同构 $\\tau$ 交换。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_4": {
+   "id": "A3059.claim_4",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Theorem 6.8",
+   "original": "Let $(Q,C)$ be a truncated quiver such that $Q$ is connected. Then we have a bijection $\\{S \\subset \\mathbb{Z}(Q,C) \\mid S \\text{ is a slice}\\}/\\tau^{\\mathbb{Z}} \\rightarrow \\{C' \\subset Q_1 \\mid C' \\sim C \\}$ induced by $S \\mapsto C_S:=Q_1 \\setminus \\pi(S_1)$. Moreover $\\pi$ induces an isomorphism $S\\to Q_{C_S}$ of quivers.",
+   "plain": "设 $(Q,C)$ 为连通箭图上的截断箭图，则映射 $S\\mapsto C_S:=Q_1\\setminus\\pi(S_1)$ 诱导 $\\mathbb{Z}(Q,C)$ 中切片的 $\\tau^{\\mathbb{Z}}$-轨道集到与 $C$ 相容的子集族 $\\{C'\\subset Q_1\\mid C'\\sim C\\}$ 的双射；且对每个切片 $S$，投影 $\\pi$ 诱导箭图同构 $S\\xrightarrow{\\sim} Q_{C_S}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_5": {
+   "id": "A3059.claim_5",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Lemma 6.11",
+   "original": "We have $\\mu^+_x(C)\\sim C$ (respectively, $\\mu^-_x(C)\\sim C$). Moreover $x$ is a strict sink (respectively, strict source) of $(Q,\\mu^+_x(C))$ (respectively, $(Q,\\mu^-_x(C))$) and we have $\\mu^-_x(\\mu^+_x(C))=C$ (respectively, $\\mu^+_x(\\mu^-_x(C))=C$).",
+   "plain": "若 $x$ 是 $(Q,C)$ 的严格源点，则 $\\mu^+_x(C)\\sim C$，$x$ 是 $(Q,\\mu^+_x(C))$ 的严格汇点且 $\\mu^-_x(\\mu^+_x(C))=C$；对偶地，若 $x$ 是严格汇点，则 $\\mu^-_x(C)\\sim C$，$x$ 是 $(Q,\\mu^-_x(C))$ 的严格源点且 $\\mu^+_x(\\mu^-_x(C))=C$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_6": {
+   "id": "A3059.claim_6",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Lemma 6.13",
+   "original": "We have that $\\mu^+_x(S)$ (respectively, $\\mu^-_x(S)$) is again a slice of $\\mathbb{Z}(Q,C)$. Moreover $\\tau^{-1}x$ is a strict sink (respectively, $\\tau x$ is a strict source) of $\\mu^+_x(S)$ (respectively, $\\mu^-_x(S)$) and we have $\\mu^-_{\\tau^{-1}x}(\\mu^+_x(S))=S$ (respectively, $\\mu^+_{\\tau x}(\\mu^-_x(S))=S$).",
+   "plain": "设 $S$ 是 $\\mathbb{Z}(Q,C)$ 的切片。若 $x$ 是 $S$ 的严格源点，则 $\\mu^+_x(S)$ 仍为切片，$\\tau^{-1}x$ 是 $\\mu^+_x(S)$ 的严格汇点且 $\\mu^-_{\\tau^{-1}x}(\\mu^+_x(S))=S$；对偶地，若 $x$ 是严格汇点，则 $\\mu^-_x(S)$ 仍为切片，$\\tau x$ 是其严格源点且 $\\mu^+_{\\tau x}(\\mu^-_x(S))=S$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_7": {
+   "id": "A3059.claim_7",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Proposition 6.14",
+   "original": "Let $S$ and $Q_{C_S}$ be in Theorem 6.8. Let $x\\in S_0$. (a) $x$ is a strict source (respectively, strict sink) of $S$ if and only if so is $\\pi(x)$ in $(Q,C_S)$. (b) In this case we have $\\mu^+_{\\pi(x)}(C_S)=C_{\\mu^+_x(S)}$ (respectively, $\\mu^-_{\\pi(x)}(C_S)=C_{\\mu^-_x(S)}$).",
+   "plain": "在 Theorem 6.8 的设定下，对任意切片 $S$ 与顶点 $x\\in S_0$：(a) $x$ 是 $S$ 的严格源点（或严格汇点）当且仅当 $\\pi(x)$ 是 $(Q,C_S)$ 的严格源点（或严格汇点）；(b) 在此情形下有 $\\mu^+_{\\pi(x)}(C_S)=C_{\\mu^+_x(S)}$（以及对偶地 $\\mu^-_{\\pi(x)}(C_S)=C_{\\mu^-_x(S)}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_8": {
+   "id": "A3059.claim_8",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Proposition 6.16",
+   "original": "For a truncated quiver $(Q,C)$, the following conditions are equivalent: (a) $C$ has enough compatibles; (a') For any cycle $p$ in $Q$, at least one arrow in $p$ is contained in some $C'\\sim C$; (b) $Q_{C'}$ is an acyclic quiver for any $C'\\sim C$; (b') $Q_C$ is an acyclic quiver; (c) There exists a $C'$-source sequence for any $C'\\sim C$; (c') There exists a $C$-source sequence; (d) There exists a $C'$-sink sequence for any $C'\\sim C$; (d') There exists a $C$-sink sequence. If $(Q,C)$ is sufficiently cyclic, then we can replace the above 'source' (respectively, 'sink') by 'strict source' (respectively, 'strict sink').",
+   "plain": "按印刷版陈述（对有限截断箭图 $(Q,C)$，因源/汇序列定义使用顶点编号 $x_1,\\dots,x_N$）：条件 (a)、(a')、(b)、(b')、(c)、(c')、(d)、(d') 彼此等价，且当 $(Q,C)$ 充分循环时可将源/汇替换为严格源/严格汇。注：按印刷版一般截断箭图不成立（(b') 不蕴含 (a)）；反例取 Kronecker 箭图 $0 \\rightrightarrows 1$（两条平行箭 $a,b:0\\to 1$）与 $C=\\{b\\}$：此时 $Q_C$ 无有向圈，但对任意 $C'\\sim C$ 由闭合游走 $ba^{-1}$ 得 $g_{C'}(b)-g_{C'}(a)=1$，故 $a\\notin C'$，从而 $C$ 不具有足够多相容子集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_9": {
+   "id": "A3059.claim_9",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Lemma 6.17",
+   "original": "Assume that $(Q,C)$ is sufficiently cyclic. Then each source (respectively, sink) in $Q_C$ is strict.",
+   "plain": "按印刷版陈述：若截断箭图 $(Q,C)$ 充分循环，则 $Q_C$ 中每个源点（或汇点）均为 $(Q,C)$ 中的严格源点（或严格汇点）。注：本文未假设一般箭图无自环（第 3698 行需无自环时显式注明 without loops），而证明第 1599–1600 行写 $g_C(p)\\ge g_C(a)+g_C(b)$ 时隐含假设 $a\\neq b$；取单顶点单自环箭图 $Q=(\\{x\\},\\{a:x\\to x\\})$ 与 $C=\\{a\\}$ 时，长度为 1 的圈 $p=a$ 满足 $g_C(p)=1\\le 1$ 故充分循环，$x$ 是 $Q_C$ 的源点却不是严格源点，故按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3059.claim_10": {
+   "id": "A3059.claim_10",
+   "form": "A3059",
+   "paper": "1006.1917",
+   "user": "lizaixi01",
+   "label": "Theorem 6.18",
+   "original": "Let $(Q,C)$ be a truncated quiver which has enough compatibles and is sufficiently cyclic. (a) The set $\\{C' \\subset Q_1 \\mid C' \\sim C \\}$ is transitive under successive cut-mutations. (b) The set of all slices in $\\mathbb{Z}(Q,C)$ is transitive under successive slice-mutations.",
+   "plain": "按印刷版陈述（对有限截断箭图 $(Q,C)$）：若 $(Q,C)$ 具有足够多相容子集且充分循环，则 (a) 所有与 $C$ 相容的子集在连续截集变异下传递；(b) $\\mathbb{Z}(Q,C)$ 中所有切片在连续切片变异下传递。注：由于未排除自环，取单顶点单自环箭图 $Q=(\\{x\\},\\{a:x\\to x\\})$ 与 $C=\\{a\\}$，$(Q,C)$ 有限连通且满足两项假设，但 $\\mathbb{Z}(Q,C)$ 中切片 $S_0=\\{(x,0)\\}$ 与 $S_1=\\{(x,1)\\}$ 均无任何严格源点或严格汇点，无法通过切片变异互相到达，故 (b) 按印刷版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3059,
+    "at": "2026-12-13T08:40:01Z",
+    "module": "Audit.A3059",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_1": {
+   "id": "A3058.claim_1",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "There exists an $\\epsilon > 0$, and $C < \\infty$ such that if $A \\subseteq F_3^N$ is a cap set, then $\\frac{|A|}{3^N} \\leq \\frac{C}{N^{1+\\epsilon}}$.",
+   "plain": "存在常数 $\\epsilon > 0$ 与实数 $C$，使得对任意正整数 $N \\ge 1$ 及 $\\mathbb{F}_3^N$ 中任意无三点共线子集（cap set，即不含两两互异且满足 $a+b+c=0$ 的三元组 $a,b,c \\in A$），均有 $|A|/3^N \\le C / N^{1+\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_2": {
+   "id": "A3058.claim_2",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 1.4",
+   "original": "There exists an $\\epsilon > 0$, and $C < \\infty$ such that if $A \\subseteq F_3^N$ is a cap set with no strong increments, then $\\frac{|A|}{3^N} \\leq \\frac{C}{N^{1+\\epsilon}}$.",
+   "plain": "存在常数 $\\epsilon > 0$ 与实数 $C$，使得对任意正整数 $N \\ge 1$ 及 $\\mathbb{F}_3^N$ 中任意无强增量（对每个余维数 $d \\le N/2$ 的仿射子空间 $V$ 均有 $|A \\cap V|/|V| \\le \\rho + 20 d \\rho / N$，其中 $\\rho = |A|/3^N$）的 cap set $A$，均有 $|A|/3^N \\le C / N^{1+\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_3": {
+   "id": "A3058.claim_3",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "Let $S$ and $T$ be finite sets and $\\rho$ a map $\\rho: S \\longrightarrow T$. Let $P$ be the set of pairs $P = \\{(s_1, s_2): \\rho(s_1) = \\rho(s_2)\\}$. Then $|P| \\geq \\frac{|S|^2}{|T|}$.",
+   "plain": "设 $S, T$ 为有限集，$\\rho : S \\to T$ 为映射，$P = \\{(s_1, s_2) \\in S \\times S : \\rho(s_1) = \\rho(s_2)\\}$，则 $|P| \\ge |S|^2 / |T|$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_4": {
+   "id": "A3058.claim_4",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "Let $(X,m)$ be a measure space with total measure $M$. Let $A_1, \\dots, A_k$ be measurable subsets of $X$ and $0 < \\rho < 1$ be a number (the density), so that $m(A_j) \\gtrsim \\rho M$ for each $j$. Suppose $k \\gg \\frac{1}{\\rho}$. Then $\\sum_{j=1}^k \\sum_{l \\neq j} m(A_j \\cap A_l) \\gtrsim k^2 \\rho^2 M$.",
+   "plain": "对任意下界系数 $c_1 > 0$，存在常数 $K > 0$ 与 $c_2 > 0$，使得对任意总测度有限的测度空间 $(X, m)$（总测度 $M = m(X)$）、任意 $0 < \\rho < 1$ 及任意满足 $k \\ge K/\\rho$ 的 $k$ 个可测子集 $A_1, \\dots, A_k \\subseteq X$，若每个 $A_j$ 满足 $m(A_j) \\ge c_1 \\rho M$，则 $\\sum_{j=1}^k \\sum_{l \\neq j} m(A_j \\cap A_l) \\ge c_2 k^2 \\rho^2 M$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_5": {
+   "id": "A3058.claim_5",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "Let $M_1, \\dots, M_K > 0$ be real numbers and let $R > 0$ be a real number. Suppose that $M_j \\leq R N^\\mu$ for each $j$ and suppose that $\\sum_{j=1}^K M_j \\geq R K N^{-\\mu}$. Then there exists a subset $J$ of $\\{1, \\dots, K\\}$ with $|J| \\gtrsim N^{-O(\\mu)} K$ so that for each $j \\in J$, we have $M_j \\gtrsim N^{-O(\\mu)} R$.",
+   "plain": "存在通用正常数 $c_1, c_2, C_1, C_2 > 0$，使得对任意正实数 $N > 0, R > 0$、实数 $\\mu$、自然数 $K$ 及正实数 $M_1, \\dots, M_K > 0$，若对每个 $j$ 有 $M_j \\le R N^\\mu$ 且 $\\sum_{j=1}^K M_j \\ge R K N^{-\\mu}$，则存在子集 $J \\subseteq \\{1, \\dots, K\\}$ 满足 $|J| \\ge c_1 N^{-C_1 \\mu} K$ 且对每个 $j \\in J$ 有 $M_j \\ge c_2 N^{-C_2 \\mu} R$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_6": {
+   "id": "A3058.claim_6",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "Let $x_1, x_2, x_3,$ and $x_4$ be non-zero elements of $F_3^N$. Then the expression $\\sum_{y \\in F_3^N} \\prod_{\\alpha=1}^4 (1_{H_{x_\\alpha}}(y) - \\frac{1}{3}) \\lesssim 3^N$. Moreover it vanishes unless an equality of the form $\\pm x_1 \\pm x_2 \\pm x_3 \\pm x_4 = 0$ holds.",
+   "plain": "存在通用正常数 $C > 0$，使得对任意 $N \\in \\mathbb{N}$、$\\mathbb{F}_3^N$ 中任意四个非零向量 $x_1, x_2, x_3, x_4$ 以及分别以 $x_\\alpha$ 为法向量的仿射超平面 $H_{x_\\alpha} = \\{y \\in \\mathbb{F}_3^N : y \\cdot x_\\alpha = c_\\alpha\\}$，和式 $\\sum_{y \\in \\mathbb{F}_3^N} \\prod_{\\alpha=1}^4 (1_{H_{x_\\alpha}}(y) - 1/3)$ 不超过 $C \\cdot 3^N$；并且若不存在符号选择 $s_1, s_2, s_3, s_4 \\in \\{1, -1\\}$ 使得 $\\sum_{\\alpha=1}^4 s_\\alpha x_\\alpha = 0$，则该和式严格等于 $0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_7": {
+   "id": "A3058.claim_7",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $m > 2$. Then $\\frac{E_4(\\Delta)^{m-1}}{|\\Delta|^{m-2}} \\leq E_{2m}(\\Delta)$. Suppose $m > 3$. Then $\\frac{E_8(\\Delta)^{\\frac{m-1}{3}}}{|\\Delta|^{\\frac{m-4}{3}}} \\leq E_{2m}(\\Delta)$.",
+   "plain": "对任意 $N \\in \\mathbb{N}$、子集 $\\Delta \\subseteq \\mathbb{F}_3^N$ 及自然数 $m$（其中 $E_{2m}(\\Delta)$ 为满足 $x_1+\\dots+x_m = x_{m+1}+\\dots+x_{2m}$ 的 $2m$-元组个数）：若 $m > 2$，则 $E_4(\\Delta)^{m-1} / |\\Delta|^{m-2} \\le E_{2m}(\\Delta)$；若 $m > 3$，则 $E_8(\\Delta)^{(m-1)/3} / |\\Delta|^{(m-4)/3} \\le E_{2m}(\\Delta)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_8": {
+   "id": "A3058.claim_8",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.6",
+   "original": "A set $S$ of size $d$ and nullity $k$ has $E_{2m}(S) \\lesssim C_m k^{2m}$.",
+   "plain": "按印刷版形式化 Section 5 末尾无标号引理（Lemma 5.6）：对每个 $m \\ge 1$，存在仅依赖于 $m$ 的常数 $C_m$，使得 $\\mathbb{F}_3^N$ 中任意基数为 $d$、零化度为 $k$（即 $\\dim(\\operatorname{span}(S)) = d - k$）的子集 $S$ 满足 $E_{2m}(S) \\le C_m k^{2m}$。该印刷版陈述不成立：文中将 $E_{2m}(S)$ 定义为所有满足 $x_1+\\dots+x_m = x_{m+1}+\\dots+x_{2m}$ 的 $2m$-元组数（包含全部平凡对角元组 $(x_1,\\dots,x_m,x_1,\\dots,x_m)$），故恒有 $E_{2m}(S) \\ge |S|^m = d^m$；取 $m=2, k=1$ 以及 $S = \\{e_0, \\dots, e_{N-1}, 2e_0\\} \\subseteq \\mathbb{F}_3^N$（基数 $d=N+1$，张成维数 $N$，零化度 $k=1$），随着 $N$ 增大有 $E_4(S) \\ge (N+1)^2 \\to \\infty$，不可能被与 $d$ 无关的常数 $C_2 \\cdot 1^4 = C_2$ 所控制（在 $k=0$ 时更有 $E_{2m}(S) \\ge d^m > 0 = C_m \\cdot 0^{2m}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_9": {
+   "id": "A3058.claim_9",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.1",
+   "original": "$\\sum_{x \\in F_3^N} |\\hat{A}(x)|^2 = 3^{-N} |A|$.",
+   "plain": "对任意 $N \\in \\mathbb{N}$ 及子集 $A \\subseteq \\mathbb{F}_3^N$，记 $\\hat{A}(x) = 3^{-N} \\sum_{a \\in A} e(a \\cdot x)$，则 Plancherel 恒等式 $\\sum_{x \\in \\mathbb{F}_3^N} |\\hat{A}(x)|^2 = 3^{-N} |A|$ 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_10": {
+   "id": "A3058.claim_10",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.2",
+   "original": "$\\sum_{h \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} |A_{H,v}|^2$. Moreover $\\sum_{h \\neq 0 \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} (|A_{H,v}| - \\frac{|A|}{|H|})^2$.",
+   "plain": "设 $H \\le \\mathbb{F}_3^N$ 为线性子空间，$H^\\perp$ 为其零化子，$V \\le \\mathbb{F}_3^N$ 为与 $H$ 同维且满足 $V + H^\\perp = \\mathbb{F}_3^N$ 的子空间，纤维定义为 $A_{H,v} = A \\cap (H^\\perp + v)$。则对任意 $A \\subseteq \\mathbb{F}_3^N$ 有 $\\sum_{h \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} |A_{H,v}|^2$，且 $\\sum_{h \\in H, h \\neq 0} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} (|A_{H,v}| - |A|/|H|)^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_11": {
+   "id": "A3058.claim_11",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.3",
+   "original": "With $H$, $K$, $V$, and $W$ as above, $\\sum_{k \\neq 0 \\in K} |\\hat{A}(k)|^2 = \\sum_{h \\neq 0 \\in H} |\\hat{A}(h)|^2 + \\frac{1}{|H|} \\sum_{v \\in V} \\sum_{k \\neq 0 \\in K / H} |\\hat{A}_{H,v}(k)|^2$.",
+   "plain": "设 $H \\le K \\le \\mathbb{F}_3^N$，$V$ 与 $H$ 同维且 $V + H^\\perp = \\mathbb{F}_3^N$，$W$ 与 $K$ 同维且 $W + K^\\perp = \\mathbb{F}_3^N$ 且 $V \\le W$。对 $v \\in V$ 及 $w \\in \\mathbb{F}_3^N / H$ 定义纤维傅里叶变换 $\\hat{A}_{H,v}(w) = (|H|/3^N) \\sum_{a \\in A_{H,v}} e((a - v) \\cdot w)$。则对任意 $A \\subseteq \\mathbb{F}_3^N$ 有 $\\sum_{k \\in K, k \\neq 0} |\\hat{A}(k)|^2 = \\sum_{h \\in H, h \\neq 0} |\\hat{A}(h)|^2 + |H|^{-1} \\sum_{v \\in V} \\sum_{k \\in K/H, k \\neq 0} |\\hat{A}_{H,v}(k)|^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_1": {
+   "id": "A3060.claim_1",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Section 1 (coset equality claim, p. 3)",
+   "original": "Clearly, $\\mathcal{C}_{(q, m, \\delta)}$ and $\\mathcal{C}_{(q, m, \\delta')}$ are identical for two different $\\delta$ and $\\delta'$, as long as $\\delta$ and $\\delta'$ are from the same $q$-cyclotomic coset modulo $n$.",
+   "plain": "按第 1 节全局约定（$m > 1$，$n = q^m - 1$，$2 \\le \\delta, \\delta' < n$，$\\alpha$ 为 $\\mathbb{F}_{q^m}^*$ 生成元），若 $\\delta \\ne \\delta'$ 属于同一个模 $n$ 的 $q$-分圆陪集，则窄义本原 BCH 码 $\\mathcal{C}_{(q,m,\\delta)}$ 与 $\\mathcal{C}_{(q,m,\\delta')}$ 相等。按印刷版忠实形式化并已证伪：取 $q=2, m=3, n=7, \\delta=2, \\delta'=4 \\in C_2 = \\{2, 4, 1\\}$，由于生成多项式 $g_{(q,m,\\delta)}(x) = \\operatorname{lcm}(m_1, \\dots, m_{\\delta-1})$ 取的是 $1$ 到 $\\delta-1$ 的最小公倍式，$\\mathcal{C}_{(2,3,2)}$ 仅要求 $\\alpha^1$ 为根（码字 $x^3+x+1$ 属于其中），而 $\\mathcal{C}_{(2,3,4)}$ 还要求 $\\alpha^3$ 为根（$x^3+x+1$ 在 $\\alpha^3$ 处非零），故两码不相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_2": {
+   "id": "A3060.claim_2",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "The largest $q$-cyclotomic coset leader modulo $n=q^m-1$ is $\\delta_1=(q-1)q^{m-1}-1.$ Furthermore, $|C_{\\delta_1}|=m.$",
+   "plain": "对任意素数幂 $q$ 与整数 $m > 1$，模 $n = q^m - 1$ 的最大 $q$-分圆陪集首为 $\\delta_1 = (q-1)q^{m-1} - 1$，且其陪集大小 $|C_{\\delta_1}| = m$。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_3": {
+   "id": "A3060.claim_3",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "The code $\\tilde{\\mathcal{C}}_{(q, m, \\delta_1)}$ has papameters $[n,\\, m,\\, \\delta_1+1]$, and meets the Griesmer bound. The code $\\mathcal{C}_{(q, m, \\delta_1)}$ has papameters $[n,\\, m+1,\\, \\delta_1]$, and meets the Griesmer bound.",
+   "plain": "对任意有限域 $\\mathbb{F}_q$、$m$ 次扩域 $\\mathbb{F}_{q^m}$（$m > 1$）及 $n = q^m - 1$ 阶本原单位根 $\\alpha$，本原 BCH 码 $\\tilde{\\mathcal{C}}_{(q,m,\\delta_1)}$ 具有参数 $[n, m, \\delta_1+1]$ 且达到 Griesmer 界；窄义本原 BCH 码 $\\mathcal{C}_{(q,m,\\delta_1)}$ 具有参数 $[n, m+1, \\delta_1]$ 且达到 Griesmer 界。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_4": {
+   "id": "A3060.claim_4",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "The second largest $q$-cyclotomic coset leader modulo $n$ is $\\delta_2=(q-1)q^{m-1}-1-q^{\\lfloor (m-1)/2\\rfloor}$. Furthermore, $|C_{\\delta_2}|= m$ if $m$ is odd, and $|C_{\\delta_2}| = m/2$ if $m$ is even.",
+   "plain": "对任意素数幂 $q$ 与整数 $m > 1$，模 $n = q^m - 1$ 的第二大 $q$-分圆陪集首为 $\\delta_2 = (q-1)q^{m-1} - 1 - q^{\\lfloor(m-1)/2\\rfloor}$，且当 $m$ 为奇数时 $|C_{\\delta_2}| = m$，当 $m$ 为偶数时 $|C_{\\delta_2}| = m/2$。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_5": {
+   "id": "A3060.claim_5",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 4",
+   "original": "The code $\\tilde{\\mathcal{C}}_{(q, m, \\delta_2)}$ has parameters $[n,\\, \\tilde{k},\\, \\tilde{d}]$, where $\\tilde{d} \\geq \\delta_2+1$ and $\\tilde{k}=2m$ for odd $m$, $\\tilde{k}=\\frac{3m}{2}$ for even $m$. When $q=2$ and $m$ is odd, $\\tilde{d} = \\delta_2+1$ and the weight distribution of the code is given in Table 1. When $q=2$ and $m$ is even, $\\tilde{d} = \\delta_2+1$ and the weight distribution of the code is given in Table 2. When $q$ is an odd prime, $\\tilde{d} = \\delta_2+1$ and $\\tilde{\\mathcal{C}}_{(q, m, \\delta_2)}$ is a three-weight code with the weight distribution of Table 3 for odd $m$ and Table 4 for even $m$.",
+   "plain": "在第 1 节全局定义条件（$m > 1$ 且设计距离满足 $2 \\le \\delta_2 < n$）下，本原 BCH 码 $\\tilde{\\mathcal{C}}_{(q,m,\\delta_2)}$ 的维数 $\\tilde{k}$ 在 $m$ 为奇数时为 $2m$、偶数时为 $3m/2$，最小距离 $\\tilde{d} \\ge \\delta_2 + 1$；且当 $q=2$ 或 $q$ 为奇素数时 $\\tilde{d} = \\delta_2 + 1$，其精确码重分布分别由 Table 1（$q=2$ 奇 $m$）、Table 2（$q=2$ 偶 $m$）、Table 3（奇素数 $q$ 奇 $m$）、Table 4（奇素数 $q$ 偶 $m$）给出。已完整证明（含全部四张重量分布表）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_6": {
+   "id": "A3060.claim_6",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 5",
+   "original": "Let $q$ be an odd prime, and let $m \\geq 4$. When $m$ is odd, all the codewords of $\\tilde{\\mathcal{C}}_{\\delta_2}$ with minimum weight $\\tilde{d}=\\delta_2+1$ are those $\\mathbf{c}_{(a,b)}$ such that $ab \\neq 0$ and $\\eta'(-a)\\eta(\\mathrm{Tr}(a x_0^{1+q^{(m+1)/2}}))=1$ if $q \\equiv 1 \\pmod{4}$, where $x_0$ is the unique solution of $a^{q^{(m+1)/2}}x^q+ax+b^{q^{(m+1)/2}}=0$; and $ab \\neq 0$ and $\\iota^{3m+1}\\eta'(-a)\\eta(\\mathrm{Tr}(a x_0^{1+q^{(m+1)/2}}))=1$ if $q \\equiv 3 \\pmod{4}$, where $x_0$ is the unique solution of $a^{q^{(m+1)/2}}x^q+ax+b^{q^{(m+1)/2}}=0$. When $m$ is even, all the codewords of $\\tilde{\\mathcal{C}}_{\\delta_2}$ with minimum weight $\\tilde{d}=\\delta_2+1$ are those $\\mathbf{c}_{(a,b)}$ such that $a^{q^{m/2}}+a \\neq 0$, $b \\neq 0$ and $\\mathrm{Tr}(ab^{1+q^{m/2}}/(a^{q^{m/2}}+a)^2) \\neq 0$.",
+   "plain": "对奇素数 $q$ 与 $m \\ge 4$，刻画迹表示码 $\\tilde{\\mathcal{C}}_{\\delta_2}$ 中所有达到最小重量 $\\delta_2 + 1$ 的码字 $\\mathbf{c}_{(a,b)}$（按第 3 节定义，$\\eta', \\eta$ 为二次特征，$\\iota = \\sqrt{-1}$）。按印刷版忠实形式化并已证伪：论文第 3 节证明中对复共轭高斯和 $\\overline{G(\\eta, \\chi_u)}$ 漏掉了 $\\overline{\\iota} = -\\iota = \\iota^3$ 的负号，致使 $q \\equiv 3 \\pmod 4$ 且 $m$ 为奇数时系数误写为 $\\iota^{3m+1}$（应为 $\\iota^{3m+3} = -\\iota^{3m+1}$）。取反例 $q=3, m=5, K=\\mathbb{F}_3[x]/(x^5+2x+1), a=1, b=1, x_0=1$，满足印刷条件（$3m+1=16$ 为 $4$ 的倍数，故无论 $\\iota$ 取 $\\pm i$ 均有 $\\iota^{16}=1$，且 $\\eta'(-1)\\eta(\\mathrm{Tr}(1)) = (-1)(-1) = 1$），但直接计算得 $\\mathrm{wt}(\\mathbf{c}_{(1,1)}) = 171 \\ne 153 = \\delta_2 + 1$（反而取到最大重量）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_7": {
+   "id": "A3060.claim_7",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 6",
+   "original": "The minimum distance $\\tilde{d}^\\perp$ of the dual of $\\tilde{\\mathcal{C}}_{(2, m, \\delta_2)}$ is equal to $5$ when $m \\geq 5$ is odd, and $3$ when $m \\geq 4$ is even.",
+   "plain": "二元本原 BCH 码 $\\tilde{\\mathcal{C}}_{(2, m, \\delta_2)}$ 的对偶码最小距离 $\\tilde{d}^\\perp$ 在 $m \\ge 5$ 为奇数时等于 $5$，在 $m \\ge 4$ 为偶数时等于 $3$。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_8": {
+   "id": "A3060.claim_8",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 7",
+   "original": "The code $\\mathcal{C}_{(q,\\, m,\\, \\delta_2)}$ has papameters $[n,\\, k,\\, d]$, where $d \\geq \\delta_2$ and $k = 2m+1$ for odd $m$, $k = \\frac{3m}{2}+1$ for even $m$. Furthermore, $d = \\delta_2$ if $q$ is a prime.",
+   "plain": "在第 1 节全局定义条件（$m > 1$ 且 $2 \\le \\delta_2 < n$）下，窄义本原 BCH 码 $\\mathcal{C}_{(q, m, \\delta_2)}$ 具有参数 $[n, k, d]$，其中 $d \\ge \\delta_2$，$k$ 在 $m$ 为奇数时为 $2m+1$、偶数时为 $3m/2+1$；并且当 $q$ 为素数时恰有 $d = \\delta_2$。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_9": {
+   "id": "A3060.claim_9",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Lemma 8",
+   "original": "Let $m \\geq 4$. Then the third largest $q$-cyclotomic coset leader modulo $n$ is $\\delta_3=(q-1)q^{m-1}-1-q^{\\lfloor (m+1)/2\\rfloor}$. In addition, $|\\delta_3|=m$.",
+   "plain": "对任意素数幂 $q$ 与整数 $m \\ge 4$，模 $n = q^m - 1$ 的第三大 $q$-分圆陪集首为 $\\delta_3 = (q-1)q^{m-1} - 1 - q^{\\lfloor(m+1)/2\\rfloor}$，且其陪集大小 $|C_{\\delta_3}| = m$（原文末尾 $|\\delta_3|=m$ 按证明第 949、1025 行明确指 $|C_{\\delta_3}|=m$）。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_10": {
+   "id": "A3060.claim_10",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 9",
+   "original": "Let $m \\geq 4$. The code $\\tilde{\\mathcal{C}}_{(q, m, \\delta_3)}$ has papameters $[n,\\, \\tilde{k},\\, \\tilde{d}]$, where $\\tilde{d} \\geq \\delta_3+1=(q-1)q^{m-1}-q^{\\lfloor (m+1)/2\\rfloor}$ and $\\tilde{k}=3m$ for odd $m$, $\\tilde{k}=\\frac{5m}{2}$ for even $m$. Furthermore, when $q=2$ and $m$ is odd, the binary code $\\tilde{\\mathcal{C}}_{(q, m, \\delta_3)}$ has minimum distance $\\tilde{d} = \\delta_3+1$ and its weight distribution is given in Table 7. When $q=2$ and $m$ is even, the binary code $\\tilde{\\mathcal{C}}_{(q, m, \\delta_3)}$ has minimum distance $\\tilde{d} = \\delta_3+1$ and its weight distribution is given in Table 8. When $q$ is an odd prime and $m \\geq 4$ is even, the code $\\tilde{\\mathcal{C}}_{(q, m, \\delta_3)}$ has minimum distance $\\tilde{d} = \\delta_3+1$ and its weight distribution is given in Table 9. When $q$ is an odd prime and $m \\geq 5$ is odd, the code $\\tilde{\\mathcal{C}}_{(q, m, \\delta_3)}$ has minimum distance $\\tilde{d} = \\delta_3+1$ and its weight distribution is given in Table 10.",
+   "plain": "对 $m \\ge 4$，本原 BCH 码 $\\tilde{\\mathcal{C}}_{(q,m,\\delta_3)}$ 的维数 $\\tilde{k}$ 在奇 $m$ 时为 $3m$、偶 $m$ 时为 $5m/2$，最小距离 $\\tilde{d} \\ge \\delta_3 + 1$；且当 $q=2$ 或 $q$ 为奇素数时 $\\tilde{d} = \\delta_3 + 1$，重量分布由 Table 7（$q=2$ 奇 $m$）、Table 8（$q=2$ 偶 $m$）、Table 9（奇素数 $q$ 偶 $m \\ge 4$）、Table 10（奇素数 $q$ 奇 $m \\ge 5$）给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "维数与 BCH 下界部分可由 Lemma 1、3、8 推出，但四张重量分布表（Tables 7–10）的完整证明在论文中全部外引自 Kasami (1969)、Zeng-Li-Hu (2008)、Zeng-Hu-Jiang-Yue-Cao (2010) 及 Zhou-Ding (2014) 关于三项二次型/非二元 Kasami 码的指数和与多阶 Pless 幂矩分类理论，论文未给自包含证明。已通过 Python 数值检验 Tables 7–10 在 $q \\in \\{2,3,5,7\\}$、$m \\in \\{4,5,6,7,8,9\\}$ 下的全部频数均为非负整数、总和精确等于 $q^{\\tilde{k}}$，且与原文 Examples 1–4 逐项吻合，未发现反例。"
+  },
+  "A3060.claim_11": {
+   "id": "A3060.claim_11",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 10",
+   "original": "The minimum distance $\\tilde{d}^\\perp$ of the dual of $\\tilde{\\mathcal{C}}_{(2, m, \\delta_3)}$ is equal to $7$ when $m \\geq 5$ is odd, and $5$ when $m \\geq 6$ is even.",
+   "plain": "二元本原 BCH 码 $\\tilde{\\mathcal{C}}_{(2, m, \\delta_3)}$ 的对偶码最小距离 $\\tilde{d}^\\perp$ 在 $m \\ge 5$ 为奇数时等于 $7$，在 $m \\ge 6$ 为偶数时等于 $5$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原文直接引用 Kasami (1969) 且未给证明。证明需建立 $\\tilde{\\mathcal{C}}_{(2,m,\\delta_3)}^\\perp$（定义集含 $1, 1+2^h, 1+2^{h+1}$）无重 $1,2,3,4$（偶 $m$）或 $1..6$（奇 $m$）码字，并在一般 $m$ 上构造重 $5$（偶 $m \\ge 6$）与重 $7$（奇 $m \\ge 5$）对偶码字（涉及 $\\mathbb{F}_{2^m}$ 上高次方程组解的存在性及 Kasami 码对偶的精细分析）。已对 $m=5,6$ 核验对偶距离确为 $7$ 与 $5$，未发现反例。"
+  },
+  "A3060.claim_12": {
+   "id": "A3060.claim_12",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 11",
+   "original": "Let $m \\geq 4$. The code $\\mathcal{C}_{(q,\\, m,\\, \\delta_3)}$ has papameters $[n,\\, k,\\, \\delta_3]$, where where $d = \\delta_3=(q-1)q^{m-1}-1-q^{\\lfloor (m+1)/2\\rfloor}$ and $k=3m+1$ for odd $m$, $k=\\frac{5m}{2}+1$ for even $m$.",
+   "plain": "对 $m \\ge 4$，窄义本原 BCH 码 $\\mathcal{C}_{(q, m, \\delta_3)}$ 具有参数 $[n, k, \\delta_3]$，其中 $k$ 在奇 $m$ 时为 $3m+1$、偶 $m$ 时为 $5m/2+1$，最小距离恰为 $d = \\delta_3$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "维数 $k$ 与下界 $d \\ge \\delta_3$ 可由 Lemma 1、3、8 及 BCH 界得出，但证明等号 $d = \\delta_3$（对一般素数幂 $q$ 与所有 $m \\ge 4$）在论文中被省略（原文称可推广 Kasami 1969 与 Zeng 等 2008/2010 的复杂二次型指数和证明，细节略去）。该上界需对一般素数幂 $q$ 构造达到精确重量 $\\delta_3$ 的三项迹加常数码字，当前尚未在 Lean 中完成一般构造。已核验 $(q,m) \\in \\{(2,4),(2,5),(3,4),(3,5)\\}$ 与 Table 12，均满足 $d = \\delta_3$，未发现反例。"
+  },
+  "A3060.claim_13": {
+   "id": "A3060.claim_13",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 12",
+   "original": "Let $q>2$. The codes $\\tilde{\\mathcal{C}}_{(q,\\, 3,\\, q^3-q^2-q-2)}$ and $\\mathcal{C}_{(q,\\, 3,\\, q^3-q^2-q-2)}$ have parameters $[q^3-1,\\, 7,\\, \\tilde{d} \\geq q^3-q^2-q-1]$ and $[q^3-1,\\, 8,\\, d \\geq q^3-q^2-q-2]$, respectively.",
+   "plain": "对任意素数幂 $q > 2$，$m = 3$ 时的本原 BCH 码 $\\tilde{\\mathcal{C}}_{(q, 3, q^3-q^2-q-2)}$ 与窄义本原 BCH 码 $\\mathcal{C}_{(q, 3, q^3-q^2-q-2)}$ 分别具有参数 $[q^3-1, 7, \\tilde{d} \\ge q^3-q^2-q-1]$ 与 $[q^3-1, 8, d \\ge q^3-q^2-q-2]$。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3060.claim_14": {
+   "id": "A3060.claim_14",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Theorem 13",
+   "original": "The minimum distance $d^\\perp$ of the dual of $\\mathcal{C}_{(2, m, \\delta_3)}$ is equal to $8$ when $m \\geq 5$ is odd, and $6$ when $m \\geq 6$ is even.",
+   "plain": "二元窄义本原 BCH 码 $\\mathcal{C}_{(2, m, \\delta_3)}$ 的对偶码最小距离 $d^\\perp$ 在 $m \\ge 5$ 为奇数时等于 $8$，在 $m \\ge 6$ 为偶数时等于 $6$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原文从 Theorem 10（`claim_11`）推出 $\\mathcal{C}_{(2,m,\\delta_3)}^\\perp$ 为 $\\tilde{\\mathcal{C}}_{(2,m,\\delta_3)}^\\perp$ 的偶重子码从而得下界 $d^\\perp \\ge 8$（奇 $m \\ge 5$）与 $d^\\perp \\ge 6$（偶 $m \\ge 6$），但既依赖尚未证明的 `claim_11`，还需对一般 $m$ 构造确切重量为 $8$ 与 $6$ 的偶重对偶码字（文中未显式给出构造）。已对 $m=5,6$ 核验对偶最小距离确为 $8$ 与 $6$，未发现反例。"
+  },
+  "A3060.claim_15": {
+   "id": "A3060.claim_15",
+   "form": "A3060",
+   "paper": "1603.07007",
+   "user": "lizaixi01",
+   "label": "Section 5 (secret sharing inequality Eq. 12, p. 17)",
+   "original": "In order to have such secret sharing scheme with interesting access structures, we need a linear code $\\mathcal{C}$ over $\\mathrm{GF}(q)$ such that $w_{min}/w_{max} > (q-1)/q$, where $w_{max}$ and $w_{min}$ denote the maximum and minimum nonzero weight in $\\mathcal{C}$, respectively. The codes $\\tilde{\\mathcal{C}}_{(q,\\, m,\\, \\delta_2)}$ and $\\tilde{\\mathcal{C}}_{(q,\\, m,\\, \\delta_3)}$ satisfy the inequality in (12) when $m \\geq 5$.",
+   "plain": "第 5 节（式 (12)）宣称当 $m \\ge 5$ 时，本原 BCH 码 $\\tilde{\\mathcal{C}}_{(q, m, \\delta_2)}$ 与 $\\tilde{\\mathcal{C}}_{(q, m, \\delta_3)}$ 均满足秘密共享不等式 $w_{\\min}/w_{\\max} > (q-1)/q$。按印刷版忠实形式化并已证伪：取 $q=2, m=5$，$\\delta_3 = 7$，在 $\\mathbb{F}_{32} = \\mathbb{F}_2[x]/(x^5+x^2+1)$ 上直接构造出 $\\tilde{\\mathcal{C}}_{(2,5,7)}$ 中的重 $8$ 码字与重 $24$ 码字（亦与论文自身 Example 2 所列重量分布 $w_{\\min}=8, w_{\\max}=24$ 一致），从而 $w_{\\min}/w_{\\max} \\le 8/24 = 1/3 < 1/2 = (2-1)/2$，严格违反式 (12)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3060,
+    "at": "2026-12-13T08:41:26Z",
+    "module": "Audit.A3060",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3056.claim_1": {
+   "id": "A3056.claim_1",
+   "form": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "$\\mathcal{T}_{\\mathcal{W}} := \\operatorname{filt}(\\operatorname{gen}(\\mathcal{W}))$ is a torsion class in $\\operatorname{mod}(A)$.",
+   "plain": "设 $A$ 是代数闭域 $\\mathbb{K}$ 上的有限维代数，$\\mathcal{W}$ 是有限生成左 $A$-模范畴 $\\operatorname{mod}(A)$ 中的宽子范畴（满的、同构封闭、含零对象、在核/余核与扩张下封闭）。则由 $\\mathcal{W}$ 生成的商模类 $\\operatorname{gen}(\\mathcal{W})$ 再取有限滤过闭包得到的 $\\mathcal{T}_{\\mathcal{W}} := \\operatorname{filt}(\\operatorname{gen}(\\mathcal{W}))$ 是 $\\operatorname{mod}(A)$ 中的挠类（同构封闭、含零对象、在商模与扩张下封闭）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3056,
+    "at": "2026-12-13T08:42:13Z",
+    "module": "Audit.A3056",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3056.claim_2": {
+   "id": "A3056.claim_2",
+   "form": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "The category $\\mathcal{W}$ is closed for subobjects in $\\mathcal{T}_{\\mathcal{W}}$. More precisely, if $W \\in \\mathcal{W}$ and $X \\subseteq W$ is a submodule that belongs to $\\mathcal{T}_{\\mathcal{W}}$, then $X \\in \\mathcal{W}$.",
+   "plain": "设 $A$ 是代数闭域 $\\mathbb{K}$ 上的有限维代数，$\\mathcal{W} \\subseteq \\operatorname{mod}(A)$ 为宽子范畴。若 $M \\in \\mathcal{W}$ 且 $i : X \\hookrightarrow M$ 为 $\\operatorname{mod}(A)$ 中的单射（即 $X$ 是 $M$ 的子对象）并满足 $X \\in \\mathcal{T}_{\\mathcal{W}} = \\operatorname{filt}(\\operatorname{gen}(\\mathcal{W}))$，则 $X \\in \\mathcal{W}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3056,
+    "at": "2026-12-13T08:42:13Z",
+    "module": "Audit.A3056",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3056.claim_3": {
+   "id": "A3056.claim_3",
+   "form": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "label": "Proposition 3.3",
+   "original": "Let $\\mathcal{W}$ be a wide subcategory of $\\operatorname{mod}(A)$. Then $\\mathcal{W} = \\alpha(\\mathcal{T}_{\\mathcal{W}})$. In particular, mapping $\\mathcal{W}$ to $\\mathcal{T}_{\\mathcal{W}}$ yields an injection from $\\operatorname{wide}(A)$ to $\\operatorname{tors}(A)$.",
+   "plain": "设 $A$ 是代数闭域 $\\mathbb{K}$ 上的有限维代数，$\\mathcal{W}$ 是 $\\operatorname{mod}(A)$ 的宽子范畴。记 $\\alpha(\\mathcal{T}) := \\{X \\in \\mathcal{T} \\mid \\forall (g : Y \\to X) \\text{ 且 } Y \\in \\mathcal{T}, \\ker(g) \\in \\mathcal{T}\\}$。则 $\\mathcal{T}_{\\mathcal{W}}$ 是挠类且 $\\mathcal{W} = \\alpha(\\mathcal{T}_{\\mathcal{W}})$；特别地，映射 $\\mathcal{W} \\mapsto \\mathcal{T}_{\\mathcal{W}}$ 给出从宽子范畴集合 $\\operatorname{wide}(A)$ 到挠类集合 $\\operatorname{tors}(A)$ 的单射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3056,
+    "at": "2026-12-13T08:42:13Z",
+    "module": "Audit.A3056",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3055.claim_1": {
+   "id": "A3055.claim_1",
+   "form": "A3055",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 13",
+   "original": "Let $G$ be an extremely amenable group, and let $H$ be an open subgroup of $G$. Then $H$ is extremely amenable.",
+   "plain": "设 $G$ 为拓扑群，$H$ 为 $G$ 的开子群（带子空间拓扑）。若 $G$ 是极顺从的（extremely amenable，即 $G$ 在任意非空紧 Hausdorff 空间上的连续作用都有不动点；按拓扑动力学的标准约定，紧流空间为非空），则 $H$ 也是极顺从的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3055,
+    "at": "2026-12-13T08:42:58Z",
+    "module": "Audit.A3055",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3055.claim_2": {
+   "id": "A3055.claim_2",
+   "form": "A3055",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 19",
+   "original": "Let $\\Xi_1,\\ldots,\\Xi_m$ be ordered and Ramsey, and set $\\Xi:=\\Xi_1\\times\\cdots\\times\\Xi_m$. Let moreover a number $k\\geq 1$, an $n$-tuple $(a^1,\\ldots,a^n) \\in\\Xi$, and finite $F_i\\subseteq\\Xi_i$ be given. Then there exist finite $S_i\\subseteq\\Xi_i$ with the property that whenever the $n$-tuples in $S:=S_1\\times\\cdots\\times S_m$ of type $\\operatorname{tp}(a^1,\\ldots,a^n)$ are colored with $k$ colors, then there is a copy of $F:=F_1\\times\\cdots\\times F_m$ in $S$ on which the coloring is constant.",
+   "plain": "有序 Ramsey 乘积引理（Ordered Ramsey Product Lemma）：设 $m\\ge 1$，$\\Xi_1,\\dots,\\Xi_m$ 是有序且具有 Ramsey 性质的关系结构（即每个结构中存在一个二元关系符号解释为全序，且其有限诱导子结构龄满足 Ramsey 划分性质）。对任意 $k\\ge 1$、任意 $n$-元组 $(a^1,\\dots,a^n)\\in \\prod_{i=1}^m \\Xi_i$ 以及有限子结构 $F_i\\subseteq \\Xi_i$，存在有限子结构 $S_i\\subseteq \\Xi_i$，使得对 $S=\\prod_i S_i$ 中所有与 $(a^1,\\dots,a^n)$ 同型（即每个分量具有相同一阶型）的 $n$-元组的任意 $k$-染色，都存在 $F=\\prod_i F_i$ 在 $S$ 中的一个同构副本 $F'=\\prod_i F'_i$，使该染色在 $F'$ 上为常值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3055,
+    "at": "2026-12-13T08:42:58Z",
+    "module": "Audit.A3055",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3055.claim_3": {
+   "id": "A3055.claim_3",
+   "form": "A3055",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 23",
+   "original": "Let $\\Theta$ be a structure, $m \\geq 1$, and let $R\\subseteq \\Theta^n$ be a relation which intersects precisely $m$ $n$-orbits of $\\Theta$. If a function $f \\colon \\Theta^p \\to \\Theta$ violates $R$, then $f$ generates over $\\Theta$ a function of arity $m$ which violates $R$, too.",
+   "plain": "设 $\\Theta$ 为任意一阶结构，$m\\ge 1$，$p\\ge 1$，$R\\subseteq \\Theta^n$ 为恰好与 $\\Theta$ 的 $m$ 个 $n$-轨道（在 $\\operatorname{Aut}(\\Theta)$ 作用下的轨道）相交的关系。若 $p$ 元运算 $f:\\Theta^p\\to\\Theta$ 破坏 $R$（即不保持 $R$），则 $f$ 在 $\\Theta$ 上生成（即属于包含 $\\{f\\}\\cup\\operatorname{Aut}(\\Theta)$ 的最小局部闭克隆）一个同样破坏 $R$ 的 $m$ 元运算 $g:\\Theta^m\\to\\Theta$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3055,
+    "at": "2026-12-13T08:42:58Z",
+    "module": "Audit.A3055",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3055.claim_4": {
+   "id": "A3055.claim_4",
+   "form": "A3055",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Proposition 26",
+   "original": "Let $\\Theta$ be any relational structure for which $o^\\Theta(2)$ is finite. Then every minimal closed clone above $\\operatorname{End}(\\Theta)$ is generated by a function of arity at most $2\\cdot o^\\Theta(2)-1$ together with $\\operatorname{End}(\\Theta)$.",
+   "plain": "设 $\\Theta$ 为任意关系结构，其 $2$-轨道数 $o^\\Theta(2)$（依第 4.4 节本命题前后的记号与证明，$o^\\Theta(2)$ 指 $\\operatorname{Aut}(\\Theta)$ 作用在 $\\Theta^2$ 上的轨道数）有限。则每一个在 $\\operatorname{End}(\\Theta)$（作为局部闭克隆，即由 $\\operatorname{End}(\\Theta)$ 生成的局部闭克隆）之上的极小局部闭克隆，都可以由 $\\operatorname{End}(\\Theta)$ 与单个元数不超过 $2\\cdot o^\\Theta(2)-1$ 的运算共同生成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3055,
+    "at": "2026-12-13T08:42:58Z",
+    "module": "Audit.A3055",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_1": {
+   "id": "A3061.claim_1",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "Let $\\mathcal{C}\\subseteq E^n$ be a scalar linear MDS code of length $n$. Let $F$ be a subfield of $E$ such that $[E:F]=l.$ For a given $i\\in \\{1,\\dots,n\\}$ the following statements are equivalent: (1) There is a linear repair scheme of the node $c_i$ over $F$ such that the repair bandwidth $N(\\mathcal{C},i,[n]\\setminus\\{i\\}) \\le b$. (2) There is a subset of codewords $\\mathcal{P}_i \\subseteq \\mathcal{C}^{\\perp}$ with size $|\\mathcal{P}_i|=l$ such that $\\dim_F ( \\{x_i: x\\in \\mathcal{P}_i\\}) = l$, and $b \\ge \\sum_{j\\in[n]\\setminus\\{i\\}} \\dim_F ( \\{x_j: x\\in \\mathcal{P}_i\\})$.",
+   "plain": "设 E/F 为有限域扩张且 [E:F] = l，C ⊆ E^n 为长度为 n、维数为 k 的标量线性 MDS 码，i ∈ Fin n，b ∈ ℕ。则以下两者等价：(1) 存在域 F 上从其余 n-1 个节点修复节点 c_i 且总下载带宽不超过 b 个 F-符号的线性修复方案；(2) 存在对偶码子集 P_i ⊆ C^⊥ 满足 |P_i| = l，在第 i 坐标张成的 F-空间维数为 l，且其余各坐标张成的 F-空间维数之和不超过 b。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_2": {
+   "id": "A3061.claim_2",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 3",
+   "original": "Let $n\\ge k$ be two positive integers, and let $r=n-k.$ There exists an $(n,k)$ RS code over a field $E$ such that $\\pi(r)$ of its coordinates admit nontrivial optimal repair schemes.",
+   "plain": "设 n ≥ k 为正整数，r = n - k。则存在有限域扩张 E/F、单射求值点集 ω : Fin n → E（定义 (n, k) Reed-Solomon 码 RS_E(n, k, ω)）以及大小为 π(r) 的坐标子集 S ⊆ Fin n，使得对每个 i ∈ S 存在满足 k < d ≤ n - 1 的整数 d，对任意大小为 d 的辅助节点集 R ⊆ Fin n \\ {i}，均存在域 F 上达到割集界 b(d + 1 - k) = d[E:F] 的线性修复方案。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_3": {
+   "id": "A3061.claim_3",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 4",
+   "original": "Let $k,n,d$ be any positive integers such that $k< d < n.$ Let $\\Omega=\\{\\alpha_1,\\dots,\\alpha_n\\}$, where $\\alpha_i,i=1,\\dots,n$ is an element of degree $p_i$ over $\\mathbb{F}_p$ and $p_i$ is the $i$th smallest prime that satisfies $p_i \\equiv 1 \\pmod{s}$ (where $s=d-k+1$). The code $\\mathcal{C}:=\\mathrm{RS}_{\\mathbb{K}}(n,k,\\Omega)$ achieves the cut-set bound for the repair of any single node from any $d$ helper nodes. In other words, $\\mathcal{C}$ is an $(n,k)$ MSR code with repair degree $d$.",
+   "plain": "设 p 为素数，k, d, n 为满足 0 < k < d < n 的正整数，s = d - k + 1，p_i 为第 i 小的满足 p_i ≡ 1 (mod s) 的素数。设 K/𝔽_p 为有限域扩张，α_1, ..., α_n ∈ K 满足 [𝔽_p(α_i):𝔽_p] = p_i 且 [K : 𝔽_p(α_1, ..., α_n)] = s。则 Reed-Solomon 码 RS_K(n, k, α) 是 (n, k) MDS 码，且对任意单故障节点 i 与任意大小为 d 的辅助节点集 R ⊆ Fin n \\ {i}，均存在 𝔽_p 上达到割集界 b(d + 1 - k) = d[K:𝔽_p] 的线性修复方案。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_4": {
+   "id": "A3061.claim_4",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Let $\\beta$ be a generating element of $\\mathbb{K}$ over $\\mathbb{F}=\\mathbb{F}_p(\\alpha_1,\\dots,\\alpha_n).$ Given $i\\in [n]$, define the following vector spaces over $F_i$: $S_i^{(1)} = \\mathrm{Span}_{F_i} (\\beta^u \\alpha_i^{u+qs}, u=0,1,\\dots,s-1; q=0,1,\\dots,\\frac{p_i-1}{s}-1)$, $S_i^{(2)} = \\mathrm{Span}_{F_i} (\\sum_{t=0}^{s-1}\\beta^t \\alpha_i^{p_i-1})$, $S_i = S_i^{(1)} + S_i^{(2)}$. Then $\\dim_{F_i} S_i = p_i$ and $S_i + S_i\\alpha_i + \\dots + S_i\\alpha_i^{s-1} = \\mathbb{K}$.",
+   "plain": "在第三节构造框架下（p 为素数，0 < k < d < n，s = d - k + 1，p_1, ..., p_n 为两两不同的满足 p_i ≡ 1 (mod s) 的素数，α_i 在 𝔽_p 上次数为 p_i，𝔽 = 𝔽_p(α_1,...,α_n)，F_i = 𝔽_p({α_j : j ≠ i})，K = 𝔽(β) 且 [K:𝔽] = s），定义 F_i-子空间 S_i^(1) = Span_{F_i}{β^u α_i^{u+qs} : 0 ≤ u < s, 0 ≤ q < (p_i-1)/s}、S_i^(2) = Span_{F_i}{∑_{t=0}^{s-1} β^t α_i^{p_i-1}} 与 S_i = S_i^(1) + S_i^(2)。则 dim_{F_i}(S_i) = p_i 且 ∑_{t=0}^{s-1} S_i α_i^t = K。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_5": {
+   "id": "A3061.claim_5",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Proposition 1",
+   "original": "The sub-packetization of our construction is $l=[\\mathbb{K}:\\mathbb{F}_p]=s\\prod_{i=1}^n p_i$, where $p_i$'s are the smallest $n$ distinct primes satisfying $p_i\\equiv 1 \\pmod{s}$.",
+   "plain": "在 Theorem 4 的构造中，子分组数 l = [K : 𝔽_p] 等于 s ∏_{i=1}^n p_i（其中 p_i 为第 i 小的满足 p_i ≡ 1 (mod s) 的素数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_6": {
+   "id": "A3061.claim_6",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 5",
+   "original": "Let $F=\\mathbb{F}_{q}$ and $E=\\mathbb{F}_{q^l}$ for a prime power $q$. Let $d$ be an integer between $k+1$ and $n-1$. Let $\\mathcal{C} \\subseteq E^n$ be an $(n,k)$ scalar linear MDS code with a linear repair scheme over $F.$ Suppose that the repair bandwidth of the scheme achieves the cut-set bound with equality for the repair of any single node from any $d$ helper nodes. Then the sub-packetization $l$ is at least $l \\geq \\prod_{i=1}^{k-1}p_i$, where $p_i$ is the $i$-th smallest prime.",
+   "plain": "设 E/F 为有限域扩张，l = [E:F]，k + 1 ≤ d ≤ n - 1，C ⊆ E^n 为 (n, k) 标量线性 MDS 码。若对任意单故障节点 i 及任意大小为 d 的辅助节点集 R ⊆ Fin n \\ {i}，均存在域 F 上精确达到割集界 b(d + 1 - k) = d l 的线性修复方案，则子分组数满足 l ≥ ∏_{i=1}^{k-1} p_i，其中 p_i 为第 i 小的素数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_7": {
+   "id": "A3061.claim_7",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "(Subfield criterion) Each subfield of the field $\\mathbb{F}_{p^n}$ is of order $p^m,$ where $m|n.$ For every positive divisor $m$ of $n$ there exists a unique subfield of $\\mathbb{F}_{p^n}$ that contains $p^m$ elements.",
+   "plain": "设 p 为素数，n 为正整数，E 为阶为 p^n 的有限域。则 E 的每个子域的阶均形如 p^m（其中 m ∣ n）；并且对 n 的每个正因子 m，E 中存在唯一的阶为 p^m 的子域。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_8": {
+   "id": "A3061.claim_8",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "Let $E$ be an extension field of $\\mathbb{F}_q$ and let $\\alpha_1,\\dots,\\alpha_n\\in E.$ Then $[\\mathbb{F}_q(\\alpha_1,\\dots,\\alpha_n):\\mathbb{F}_q]=\\mathrm{lcm}(d_1,\\dots,d_n),$ where $d_i=[\\mathbb{F}_q(\\alpha_i):\\mathbb{F}_q].$",
+   "plain": "设 F 为有限域，E/F 为域扩张，α_1, ..., α_n ∈ E 均为 F 上的代数元（从而各单扩张次数 d_i = [F(α_i):F] 有限，lcm 有定义）。则复合扩张次数 [F(α_1, ..., α_n) : F] = lcm(d_1, ..., d_n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_9": {
+   "id": "A3061.claim_9",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 4",
+   "original": "Let $a_1,a_2,\\dots,a_n\\in F^m$ and $b_1,b_2,\\dots,b_n\\in F^m$ be two sets of vectors over a field $F$, and let $A$ and $B$ denote their spans over $F$. Let $c_i=a_i+b_i, i=1,\\dots,n$ then $\\dim_F(c_1,\\dots,c_n) \\le \\dim A + \\dim B$.",
+   "plain": "设 F 为域，a_1, ..., a_n 与 b_1, ..., b_n 为 F^m 中的两组向量，A 与 B 分别为它们的 F-线性张成，令 c_i = a_i + b_i。则 dim_F(Span_F(c_1, ..., c_n)) ≤ dim_F(A) + dim_F(B)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_10": {
+   "id": "A3061.claim_10",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Let $E$ be an extension of a finite field $F$ of degree $l$. Let $A=(a_{i,j})$ be an $m\\times n$ matrix over $E$. Then $\\dim(\\mathcal{S}_F(A)) \\le \\sum_{j=1}^n \\dim_F(a_{1,j},a_{2,j},\\dots,a_{m,j})$. Moreover, if equality holds, then for every $\\mathcal{J} \\subseteq [n],$ $\\dim(\\mathcal{S}_F(A_{\\mathcal{J}})) = \\sum_{j\\in\\mathcal{J}} \\dim_F(a_{1,j},a_{2,j},\\dots,a_{m,j})$, where $A_{\\mathcal{J}}$ is the restriction of $A$ to the columns with indices in $\\mathcal{J}$.",
+   "plain": "设 E/F 为有限域扩张，A 为 E 上 m × n 矩阵。则 A 的行向量在 F 上张成的子空间维数 dim_F(S_F(A)) 不超过各列元素在 F 上张成子空间维数之和 ∑_{j=1}^n dim_F(a_{1,j}, ..., a_{m,j})；进一步若等号成立，则对任意列子集 J ⊆ Fin n，限制矩阵 A_J 也满足等式 dim_F(S_F(A_J)) = ∑_{j ∈ J} dim_F(a_{1,j}, ..., a_{m,j})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3061.claim_11": {
+   "id": "A3061.claim_11",
+   "form": "A3061",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Claim 1",
+   "original": "For $j=1,\\dots,k-1$ define $\\alpha_j := \\frac{h_{2,j}}{h_{2,k}}$. Then for every $j=1,\\dots,k-1$, $\\alpha_j\\notin \\mathbb{F}_q ( \\{ \\alpha_i:i\\in \\{1,2,\\dots,k-1\\}\\setminus\\{j\\} \\} )$.",
+   "plain": "在 Theorem 5 证明的约化设定下（E/F 为有限域扩张，k + 2 ≤ n，C ⊆ E^n 为 (n, k) MDS 码且对任一单节点从其余 n-1 个节点存在域 F 上精确达到割集界的线性修复方案，H = [M | I_{n-k}] 为 C 的系统校验矩阵且第一行前 k 项全为 1），令 α_j = h_{2,j} / h_{2,k}（j = 1, ..., k - 1）。则对每个 j，α_j ∉ F({α_i : i ≠ j})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3061,
+    "at": "2026-12-13T08:43:31Z",
+    "module": "Audit.A3061",
+    "name": "prove_claim_11",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",

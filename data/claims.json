@@ -2185,31 +2185,6 @@
    }
   ]
  },
- "1603.07007": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-12T18:27:02Z",
-  "issue": 2649,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Section 1 (delta, delta' in same coset)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Section 6 Secret sharing inequality (eqn-sss)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Theorem 5 (thm-minimumwt2)",
-    "severity": "轻微"
-   },
-   {
-    "label": "Table 5 & Table 12 (parameter typos and m=3 entries)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1604.03544": {
   "status": "done",
   "auditors": [
@@ -4143,13 +4118,6 @@
    }
   ]
  },
- "1503.04639": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T04:17:31Z",
-  "issue": 2801,
-  "version": "v2"
- },
  "1711.11176": {
   "user": "ff66ccff",
   "status": "claimed",
@@ -4236,13 +4204,6 @@
   "issue": 2831,
   "version": "v2"
  },
- "1101.5851": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T04:58:23Z",
-  "issue": 2834,
-  "version": "v2"
- },
  "1207.5889": {
   "user": "lizaixi01",
   "status": "claimed",
@@ -4324,13 +4285,6 @@
    }
   ]
  },
- "1012.2381": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:32:05Z",
-  "issue": 2869,
-  "version": "v4"
- },
  "1606.08143": {
   "user": "tianhao2316-beep",
   "status": "claimed",
@@ -4345,26 +4299,12 @@
   "issue": 2879,
   "version": "v2"
  },
- "1706.00112": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T05:53:15Z",
-  "issue": 2906,
-  "version": "v1"
- },
  "1907.12466": {
   "user": "lizaixi01",
   "status": "claimed",
   "at": "2026-12-13T06:00:55Z",
   "issue": 2922,
   "version": "v5"
- },
- "1006.1917": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T06:10:11Z",
-  "issue": 2938,
-  "version": "v2"
  },
  "1201.0419": {
   "user": "lizaixi01",
@@ -4668,5 +4608,12 @@
     "severity": "轻微"
    }
   ]
+ },
+ "1201.0209": {
+  "user": "ff66ccff",
+  "status": "claimed",
+  "at": "2026-12-13T08:41:22Z",
+  "issue": 3093,
+  "version": "v2"
  }
 }
