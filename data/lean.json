@@ -32291,6 +32291,39 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2953": {
+   "id": "A2953",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "issue": 2953,
+   "at": "2026-12-13T06:33:56Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Conjecture (Gan-Loh-Sudakov) — any n-vertex max-degree-d graph has at most q·C(d+1,3)+C(r,3) triangles, n=q(d+1)+r",
+     "why": "与 Theorem 1 是同一条命题（论文正文即「we fully resolve the Gan-Loh-Sudakov conjecture」），已作为 claim_3 写入（标 open 并说明证明卡点），不重复计。"
+    },
+    {
+     "label": "Lemma (intro / Lemma 1): every graph G has a vertex v whose closed neighborhood meets at most C(d(v)+1,3) triangles",
+     "why": "证明依赖 Lemma 2 的计数恒等式与鸽巢原理：由 6Σ|T_{N[v]}|+Σd(v)≤Σd(v)^3 得 Σ|T_{N[v]}|≤Σ(d(v)^3−d(v))/6=ΣC(d(v)+1,3)，再取均值。Lemma 2 的 9 类诱导子图双射是主要障碍，已在 claim_3 的 open 中说明；陈述本身可写，但证不出，故并入 claim_3 的证明链。"
+    },
+    {
+     "label": "Lemma 2: 6·Σ_v |T_{N[v]}| + |W(G)| = Σ_v d(v)^3",
+     "why": "陈述可用有限集写出（T_{N[v]} 为与闭邻域相交的三角形，W(G) 为特定 4-元组），但证明要按论文 Figure 1 的 9 类诱导子图对 4-元组 (x,u,v,w) 逐一计数，建立 |Σ|=|Ω|+|W| 的双射；工作量大，属 claim_3 open 的卡点，未单独写出内核可查证明。"
+    },
+    {
+     "label": "Theorem 2: for t ≥ 3, any n-vertex max-degree-d graph has at most q·C(d+1,t)+C(r,t) cliques of size t",
+     "why": "论文指出该结论由 Theorem 1 联合 Gan-Loh-Sudakov [9] 的结果推出，而 [9] 的证明不在本文中；Mathlib 无该外部定理，且要把它形式化还需对 t-团（G.cliqueFinset t）建立与 [9] 相同的归约，无法在包内给出内核可查证明。"
+    }
+   ],
+   "agent": {
+    "model": "minimax-m4",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -147842,6 +147875,77 @@
      "effort": "xhigh"
     }
    }
+  },
+  "A2953.claim_1": {
+   "id": "A2953.claim_1",
+   "form": "A2953",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "label": "Lemma 3 (first inequality)",
+   "original": "For any positive integers a ≥ b ≥ 1, it holds that C(a,3)+C(b,3) ≤ C(a+1,3)+C(b-1,3).",
+   "plain": "对自然数 a≥b≥1，choose a 3 + choose b 3 ≤ choose (a+1) 3 + choose (b-1) 3。证明用 Nat.choose_succ_succ' 展开两端：C(a+1,3)-C(a,3)=C(a,2)，C(b,3)-C(b-1,3)=C(b-1,2)，再由 a≥b-1 得 C(a,2)≥C(b-1,2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2953,
+    "at": "2026-12-13T06:33:56Z",
+    "module": "Audit.A2953",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2953.claim_2": {
+   "id": "A2953.claim_2",
+   "form": "A2953",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "label": "Lemma 3 (consequence)",
+   "original": "Consequently, for any positive integers a,b and any positive integer c with max(a,b) ≤ c ≤ a+b, it holds that C(a,3)+C(b,3) ≤ C(c,3)+C(a+b-c,3).",
+   "plain": "对正自然数 a,b,c 且 max(a,b)≤c≤a+b，choose a 3 + choose b 3 ≤ choose c 3 + choose (a+b-c) 3。证明把 b 单位的「质量」逐步从较小者移到较大者（每次移动不减和，由第一条保证），迭代 k=c−max(a,b) 步到达 (c, a+b−c)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2953,
+    "at": "2026-12-13T06:33:56Z",
+    "module": "Audit.A2953",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A2953.claim_3": {
+   "id": "A2953.claim_3",
+   "form": "A2953",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "label": "Theorem 1 / Gan-Loh-Sudakov Conjecture (max triangles by max degree)",
+   "original": "For any positive integers n,d ≥ 1, any graph on n vertices with maximum degree d has at most q·C(d+1,3)+C(r,3) triangles, where n = q(d+1)+r, 0 ≤ r ≤ d.",
+   "plain": "n 顶点、最大度 d 的图，三角形数（写成 G.cliqueFinset 3 的基数）≤ (n/(d+1))·C(d+1,3) + C(n%(d+1),3)。这是论文主定理，也是 Gan–Loh–Sudakov 猜想。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 Lemma 2 的组合恒等式 6·Σ_v|T_{N[v]}| + |W(G)| = Σ_v d(v)^3：论文把它拆成 9 类诱导子图逐一计数（Figure 1），要在 Lean 中对 4-元组按邻接模式分类并建立两组三重计数双射，需要在有限集上按 u,v,w 的邻接关系做大量分情况讨论。在此基础上还要做 Theorem 1 对 n 的归纳：取 v 使 |T_{N[v]}|≤C(d(v)+1,3)，删去闭邻域后用 Lemma 3 合并两个二项式项，并处理 n−(d(v)+1) 的带余除法与两条分支（d(v)+1≤r 与 d(v)+1>r）。 Lemma 1（Σ_v d(v)^3 与鸽巢）与 Lemma 2 同属这条证明链。本次在内核可查的精细度上未能完成，故标 open：命题为真（论文已证），未找到反例。"
   }
  }
 }
