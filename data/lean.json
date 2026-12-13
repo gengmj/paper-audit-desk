@@ -25110,6 +25110,33 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2799": {
+   "id": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "issue": 2799,
+   "at": "2026-12-13T04:26:36Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Closing comments (identification with Jackson’s and Watson’s summations)",
+     "why": "原文仅给参考书中的公式编号，没有引述两条基本超几何公式及特化参数。形式化这些外部历史归属需要先重建其各自约定，论文内的恒等式 (a) 与 (b) 已单独陈述。"
+    },
+    {
+     "label": "Closing comments (possible analogous proofs for two, six or eight squares)",
+     "why": "这是对所需恒等式和未来证明路线的讨论，没有给出新的明确数学命题或证明。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -110429,6 +110456,396 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A2799.claim_1": {
+   "id": "A2799.claim_1",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Lemma (a)",
+   "original": "$\\sum_{k=-n}^{n} \\frac{4(-q)^k}{(1+q^k)^2}H_n^2H_{n+k}H_{n-k}=1$",
+   "plain": "所有非负整数 n 的有限有理函数恒等式。令 q 为未定元。对 k>0，把 k 与 -k 的相同项合并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_2": {
+   "id": "A2799.claim_2",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Lemma (b)",
+   "original": "$\\sum_{k=0}^{n}\\frac{2(-q^{n+1})^k}{1+q^k}\\frac{H_k}{H_n}=\\sum_{k=-n}^n(-q)^{k^2}$",
+   "plain": "所有非负整数 n。右侧把正负下标配对，零项是 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_3": {
+   "id": "A2799.claim_3",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Equation (3)",
+   "original": "$(\\sum_{k=0}^{n} 2(-q^{n+1})^k H_k/(1+q^k))^4\\sum_{k=-n}^n [4(-q)^k/(1+q^k)^2](H_{n+k}/H_n)(H_{n-k}/H_n)=(\\sum_{k=-n}^n(-q)^{k^2})^4$",
+   "plain": "按原文有限乘积和两组求和写成有理函数恒等式。负、正下标按对称性合并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_4": {
+   "id": "A2799.claim_4",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Coefficient evaluation following equation (2)",
+   "original": "$\\sum_{r\\mid n}(-1)^{(r+1)(n/r+1)}r=\\sum_{d\\mid n,\\,4\\nmid d} d$",
+   "plain": "对任意正整数 n。先按 r 与 n/r 的奇偶性确定系数，再以 d=2r 双射归并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_5": {
+   "id": "A2799.claim_5",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Equation (1), first telescoping identity",
+   "original": "$F_1(n+1,k)-F_1(n,k)=G_1(n,k)-G_1(n,k-1)$",
+   "plain": "当印刷定义的两侧项均有定义时的有理函数恒等式，即 -n<k≤n。利用 F₁(n,-k)=F₁(n,k) 和 G₁(n,-k)=-G₁(n,k-1) 化简负下标。端项的可消奇点另用望远镜求和的边界项处理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_6": {
+   "id": "A2799.claim_6",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Equation (1), second telescoping identity",
+   "original": "$F_2(n+1,k)-F_2(n,k)=G_2(n,k)-G_2(n,k-1)$",
+   "plain": "当四项均在原求和定义域内，即 1≤k≤n。零项与新增最高项在有限和中单独核算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_7": {
+   "id": "A2799.claim_7",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Expansion used after equation (2)",
+   "original": "$z/(1+z)^2=\\sum_{r=1}^\\infty(-1)^{r+1}r z^r$",
+   "plain": "形式幂级数，以系数函数表述无穷和。乘回分母后对常数项、一次项和所有更高项逐项证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_8": {
+   "id": "A2799.claim_8",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Double sum rearrangement following equation (2)",
+   "original": "$\\sum_{k,r\\geq1}(-1)^{(k+1)(r+1)} r q^{kr}=\\sum_{n\\geq1}q^n\\sum_{r\\mid n}(-1)^{(r+1)(n/r+1)}r$",
+   "plain": "对任意正次数 n 比较形式系数。满足 kr=n 的正下标自动不超过 n，因此按 r 枚举约数恰好覆盖该系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_9": {
+   "id": "A2799.claim_9",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Equation (a′)",
+   "original": "$1+8\\sum_{k=1}^\\infty(-q)^k/(1+q^k)^2=H_\\infty^{-4}$",
+   "plain": "形式幂级数恒等式。在 Laurent 级数的 q 进拓扑中表述部分和与部分乘积的极限。乘积极限非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_10": {
+   "id": "A2799.claim_10",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Equation (b′)",
+   "original": "$\\sum_{k=-\\infty}^{\\infty}(-q)^{k^2}=H_\\infty^{-1}$",
+   "plain": "按 q 进拓扑对称截断的部分和收敛于部分乘积极限的倒数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_11": {
+   "id": "A2799.claim_11",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Equation (2)",
+   "original": "$(\\sum_{k=-\\infty}^{\\infty}q^{k^2})^4=1+8\\sum_{k=1}^{\\infty}q^k/(1+(-q)^k)^2$",
+   "plain": "以 q 进极限表达两个形式幂级数。用未定元的自同构 q↦−q 从两条带撇号公式推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_12": {
+   "id": "A2799.claim_12",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Jacobi's four-square formula",
+   "original": "$r_4(n)=8\\sum_{d\\mid n,\\,4\\nmid d}d$",
+   "plain": "任意正整数 n。r₄ 是满足平方和为 n 的有序整数四元组数，分量允许负数和零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A2799.claim_13": {
+   "id": "A2799.claim_13",
+   "form": "A2799",
+   "paper": "math/9206203",
+   "user": "ZJYUESTC",
+   "label": "Introduction (Lagrange's four-square theorem)",
+   "original": "Lagrange[L] proved, that every positive integer can be written as a sum of four perfect squares.",
+   "plain": "引言引用的存在性定理。平方底数可取自然数，因为整数的平方等于其绝对值的平方。沿用 Mathlib 中已核验的 Lagrange 定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2799,
+    "at": "2026-12-13T04:26:36Z",
+    "module": "Audit.A2799",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
     }
    }
   }
