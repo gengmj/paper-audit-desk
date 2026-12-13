@@ -25826,6 +25826,263 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2809": {
+   "id": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "issue": 2809,
+   "at": "2026-12-13T04:36:10Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "引用 Rödl-Ruciński (1995) 随机图 Ramsey 阈值定理（主文未给出证明），依赖 Mathlib 尚未形式化的 Erdős-Rényi 随机图 $G_{n,p}$ 渐近极限概率框架与图 2-密度 $m_2(H)$ 理论。"
+    },
+    {
+     "label": "Conjecture 1.2",
+     "why": "引言中的开放猜想（Kohayakawa-Łuczak-Rödl 随机 Turán 猜想），需在 Mathlib 中建立随机图 $G_{n,p}$ 渐近概率空间及 $m_2(H)$ 阈值理论，且本文仅对其严格 2-平衡情形（Theorem 1.10 / 10.9）提供证明。"
+    },
+    {
+     "label": "Conjecture 1.3",
+     "why": "引言中的随机 Erdős-Simonovits 稳定性猜想，依赖随机图 $G_{n,p}$ 渐近概率框架与图编辑距离稳定性的整套理论（由 Theorem 1.11 / 10.23 在严格 2-平衡情形下证明）。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "引用 Kohayakawa-Łuczak-Rödl (1996) 随机 Roth 定理（无 3-项等差数列），主文未给证明且依赖整数随机子集 $[n]_p$ 渐近 $1-o(1)$ 概率框架与稠密 Roth 定理。"
+    },
+    {
+     "label": "Theorem 1.5",
+     "why": "引用 Green-Tao (2005) 素数中等差数列定理的相对 Szemerédi 推论（主文未给证明），依赖素数集合的伪随机测度构造与 Mathlib 尚未形式化的完整 Szemerédi 定理。"
+    },
+    {
+     "label": "Conjecture 1.6",
+     "why": "引言中的随机 Szemerédi 猜想（在 $[n]_p$ 中以 $1-o(1)$ 概率成立），需依赖 Mathlib 尚未形式化的完整 $k$-项等差数列 Szemerédi 定理、Varnavides 计数版及 Section 6-9 完整随机转移框架。"
+    },
+    {
+     "label": "Conjecture 1.7",
+     "why": "引言中的随机图删除引理猜想（由本文 Corollary 10.19 在严格平衡情形给出证明），依赖超图正则性、稀疏超图删除引理（Theorem 10.18）及完整概率转移框架。"
+    },
+    {
+     "label": "Theorem 1.9",
+     "why": "本文主要结果之一（严格 2-平衡图 $H$ 的随机 Ramsey 定理），依赖 Theorem 9.5（无条件染色转移原理）、GraphMult（Theorem 10.10）以及 Section 6-8 全部超图概率估计（含 Janson-Ruciński 删去引理与 Azuma 集中度）。"
+    },
+    {
+     "label": "Theorem 1.10",
+     "why": "本文主要结果之一（严格 2-平衡图 $H$ 的随机 Turán 定理），为 Theorem 10.9 在图情形的特例，依赖 Erdős-Simonovits 超饱和定理（Theorem 10.8）、Theorem 9.4 无条件密度转移原理及 Section 6-8 全部概率估计。"
+    },
+    {
+     "label": "Theorem 1.11",
+     "why": "本文主要结果之一（严格 2-平衡图 $H$ 的随机稳定性定理），在 Section 10 作为 Theorem 10.23 证明，依赖稠密图删除引理（Theorem 10.21）、鲁棒稳定性（Theorem 10.22）及 Theorem 9.6 / Corollary 9.7。"
+    },
+    {
+     "label": "Theorem 1.12",
+     "why": "本文主要结果之一（随机 Szemerédi 定理，即 Conjecture 1.6 的证明），在 Section 10 作为 Theorem 10.2 证明，依赖 Mathlib 尚未形式化的 Varnavides 计数版 Szemerédi 定理（Theorem 10.1）与 Theorem 9.4。"
+    },
+    {
+     "label": "Theorem 2.1",
+     "why": "Szemerédi 定理在 $[n]_p$ 中的非正式重述（与 Theorem 1.12 / 10.2 相同），依赖 Varnavides 计数定理及 Section 6-9 完整概率转移体系。"
+    },
+    {
+     "label": "Theorem 2.2",
+     "why": "稠密 Szemerédi 定理的函数形式（引用 Varnavides 1959 与 Lemma 4.4 推导），依赖 Mathlib 尚未形式化的任意长度 $k$ 等差数列 Szemerédi 定理。"
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "条件密度转移主定理：其假设 P0 包含非正式渐近记号 $\\|\\mu_i\\|_1 = 1 + o(1)$（当 $|X|\\to\\infty$），且证明需先修复 Lemma 4.2/2.4 的细节并处理关于 $|X|$ 趋于无穷的 $o(1)$ 序列参数化，不能在不重定义原文 $o(1)$ 约定的前提下直译。"
+    },
+    {
+     "label": "Theorem 4.8",
+     "why": "条件染色转移主定理：假设 P0 依赖非正式渐近记号 $1+o(1)$，且证明显式调用存在量词缺陷的 Lemma 4.3（原文漏写 $d,M$ 依赖 $r$，已在 claim_10 证伪），需先修补多变量 Weierstrass 逼近并形式化 $o(1)$ 序列框架。"
+    },
+    {
+     "label": "Theorem 4.10",
+     "why": "条件结构转移主定理：与 Theorem 4.5 类似依赖非正式 $o(1)$ 条件 P0 及扩充基本反一致函数族 $\\Phi_{\\mu,1} \\cup \\mathcal{W}$ 的非具体规格定义（Definition 4.9 中“合理有界集”与“不破坏高概率条件”为示意性描述）。"
+    },
+    {
+     "label": "Lemma 6.8",
+     "why": "高概率“好”限制集合的存在性引理：依赖 Definition 6.7 中关于“sufficiently large $q$”及渐近 $o(1)$ 概率事件的隐式参数依赖（如事件“$|W_i|=(1+o(1))q|X|$”与 Section 7 尾估计条件），在 Mathlib 中需先建立多阶段乘积随机子集空间与非正式“with high probability”陈述的定量化。"
+    },
+    {
+     "label": "Lemma 6.10",
+     "why": "将基本反一致函数族用稀疏归一化限制函数逼近的核心引理：依赖 Definition 6.9 的可接受随机子集族与 Lemma 6.8，且正文第 1747-1860 行依赖一系列未显式定量的“high probability / $o(1)$”假设，无法无损形式化为精确命题。"
+    },
+    {
+     "label": "Lemma 6.11",
+     "why": "从连续函数集构造有限 $\\epsilon$-网的引理：依赖 Lemma 6.10、Lemma 6.8 的可接受子集族及随机翻译族的乘积概率空间（$|\\mathcal{W}|$ 与 $q$ 的渐近关系），Mathlib 中缺少该多阶段随机网构造基础设施。"
+    },
+    {
+     "label": "Corollary 6.13",
+     "why": "小尺寸 $\\epsilon$-网（Definition 6.12 意义下覆盖所有至多 $d$ 重基本反一致函数乘积）的存在性推论：直接依赖 Lemma 6.11、Corollary 6.3（需补足 $\\epsilon\\le R$）与 Lemma 6.10 的多阶段随机空间体系。"
+    },
+    {
+     "label": "Lemma 6.14",
+     "why": "由小网存在性与 Condition 1/2 推出性质 P3 高概率成立的汇总引理：其假设依赖非正式渐近条件“for $|X|$ sufficiently large”以及整个 Section 6 的多阶段随机子集偶合与 Corollary 6.13。"
+    },
+    {
+     "label": "Lemma 7.2",
+     "why": "具有两个自由度的 $k$-元组系统的 $L_\\infty$ 卷积尾估计：证明（L2036-2075）依赖组合矩法与针对给定 $p$ 序列的渐近指数计数，需在 Mathlib 中先建立有向超图子结构计数与高阶矩展开基础设施。"
+    },
+    {
+     "label": "Lemma 7.3",
+     "why": "引用 Janson-Ruciński (2004) 的超图上尾删去引理（主文未给出证明），Mathlib 尚未形式化 Janson-Ruciński 不等式及一般 $r$-一致超图最大边不相交子族删除理论。"
+    },
+    {
+     "label": "Lemma 7.4",
+     "why": "一般超图系统 $L_\\infty$ 卷积尾估计：直接依赖外部定理 Lemma 7.3（Janson-Ruciński 删去引理）以及非正式渐近参数 $p \\ge C n^{-1/m_H}$ 与高概率 $1-o(1)$ 记号。"
+    },
+    {
+     "label": "Corollary 8.2",
+     "why": "将 Lemma 8.1 应用于固定 $\\mu_2,\\dots,\\mu_{k-1}$ 下的随机卷积差 $\\mathbb{E}(*_1 - \\circ_1)(x)$：陈述显式引用正文第 2135 行定义的局部辅助记号 $W(x,y)$ 与 $K(x)$，并假定独立多层稀疏测度乘积空间上的条件期望结构，依赖上下文记号而不自包含。"
+    },
+    {
+     "label": "Lemma 8.3",
+     "why": "固定大小随机子集 $X^{(t)}$ 上的 Azuma-Hoeffding 集中不等式（Lipschitz 常数 $c$）：Mathlib 目前尚无固定基数均匀子集上的交换鞅（Doob/vertex-exposure martingale）与 Azuma-Hoeffding 不等式库。"
+    },
+    {
+     "label": "Lemma 8.4",
+     "why": "$L_1$ 截断卷积差的高概率集中引理：除依赖 Lemma 8.3、Corollary 8.2 及“for $|X|$ sufficiently large / $o(1)$”渐近记号外，审计发现原文证明（L2219）存在论证缺口——在条件化于 $|U_k|=t$ 后直接用无条件期望 $\\mathbb{E} Z$ 而非条件期望 $\\mathbb{E}[Z\\mid |U_k|=t]$ 代入 Lemma 8.3（当 $t\\approx 2p|X|$ 时条件期望可大于 $\\eta/2$），需改用 Talagrand 或 Boucheron-Lugosi-Massart 集中不等式方能补全。"
+    },
+    {
+     "label": "Lemma 8.5",
+     "why": "两自由度系统与超图系统的额外 $L_1$ 集中条件验证引理：直接依赖 Lemma 8.4、Lemma 7.2 与多阶段高概率 $1-o(1)$ 联合估计。"
+    },
+    {
+     "label": "Lemma 8.6",
+     "why": "引用 Janson-Ruciński (2004) 的双边删去引理（主文未给证明），Mathlib 尚未形式化该超图上尾删去理论。"
+    },
+    {
+     "label": "Lemma 8.7",
+     "why": "含公共边对超图系统的额外 $L_1$ 集中条件验证引理：直接依赖外部定理 Lemma 8.6（Janson-Ruciński 双边删去引理）及 Lemma 8.4。"
+    },
+    {
+     "label": "Theorem 9.1",
+     "why": "条件密度转移汇总定理（在 Condition 1/2 下成立）：整合 Section 4-8 全部结果（含 Theorem 4.5、Lemma 6.14、Lemma 8.4），并依赖渐近概率 $1-o(1)$ 与非正式 Condition 1/2 规格。"
+    },
+    {
+     "label": "Theorem 9.2",
+     "why": "条件染色转移汇总定理：整合 Theorem 4.8、Lemma 6.14 与 Section 7-8 全部概率估计，并依赖非正式 Condition 1/2 与渐近 $1-o(1)$ 概率。"
+    },
+    {
+     "label": "Theorem 9.3",
+     "why": "条件结构转移汇总定理：整合 Theorem 4.10、Definition 4.9 的扩充反一致族与 Section 6-8 全部随机网估计，依赖非正式“appropriately bounded family”与渐近 $1-o(1)$ 概率。"
+    },
+    {
+     "label": "Theorem 9.4",
+     "why": "无条件密度转移主定理（针对两自由度或超图系统）：由 Theorem 9.1 结合 Section 7-8 的全部尾估计与 $L_1$ 集中引理（含外部 Janson-Ruciński 定理与需修补证明的 Lemma 8.4）推出。"
+    },
+    {
+     "label": "Theorem 9.5",
+     "why": "无条件染色转移主定理：由 Theorem 9.2 结合 Section 7-8 全部概率估计及修复后的多变量乘积逼近引理推出。"
+    },
+    {
+     "label": "Theorem 9.6",
+     "why": "无条件结构转移主定理：由 Theorem 9.3 与 Section 7-8 全部概率估计推出，且结论依赖任意满足有界条件的测试函数族 $\\mathcal{W}$ 及 $1-o(1)$ 渐近概率。"
+    },
+    {
+     "label": "Corollary 9.7",
+     "why": "无条件集合结构转移推论（稀疏子集 $A\\subseteq U$ 由稠密加权函数 $g$ 近似且保持局部密度与子结构计数）：直接依赖 Theorem 9.6 及完整稀疏随机转移体系。"
+    },
+    {
+     "label": "Theorem 10.1",
+     "why": "引用 Varnavides (1959) 计数版 Szemerédi 定理（主文未给证明），Mathlib 尚未形式化任意长度 $k$ 等差数列的 Szemerédi 定理与 Varnavides 计数强化。"
+    },
+    {
+     "label": "Theorem 10.2",
+     "why": "随机 Szemerédi 定理（重述 Theorem 1.12）：直接由 Theorem 10.1 与 Theorem 9.4（无条件密度转移）导出。"
+    },
+    {
+     "label": "Theorem 10.3",
+     "why": "引用 Furstenberg-Katznelson (1978) 多维 Szemerédi 定理（主文未给证明），Mathlib 尚未形式化多维遍历/超图正则性证明。"
+    },
+    {
+     "label": "Theorem 10.4",
+     "why": "多维随机 Szemerédi 定理：直接依赖外部定理 Theorem 10.3 的 Varnavides 计数版与 Theorem 9.4。"
+    },
+    {
+     "label": "Theorem 10.5",
+     "why": "引用 Bergelson-Leibman (1996) 多项式 Szemerédi 定理（主文未给证明），Mathlib 尚未形式化多项式遍历论与 Bergelson-Leibman 定理。"
+    },
+    {
+     "label": "Corollary 10.6",
+     "why": "整数模 $n$ 群 $\\mathbb{Z}_n$ 上的计数版多项式 Szemerédi 推论：依赖外部定理 Theorem 10.5 及 Varnavides 平均化论证。"
+    },
+    {
+     "label": "Theorem 10.7",
+     "why": "多项式随机 Szemerédi 定理：直接依赖 Corollary 10.6、Theorem 9.4 及多变量多项式模式的两自由度性质验证。"
+    },
+    {
+     "label": "Theorem 10.8",
+     "why": "引用 Erdős-Simonovits (1983) 超饱和定理（含 $k$-一致超图一般形式，主文未给证明），Mathlib 尚未建立一般 $k$-一致超图 Turán 密度 $\\pi(H)$ 与超饱和计数理论。"
+    },
+    {
+     "label": "Theorem 10.9",
+     "why": "严格 $k$-平衡超图的随机 Turán 定理（含 Theorem 1.10）：直接依赖外部定理 Theorem 10.8 及 Theorem 9.4。"
+    },
+    {
+     "label": "Theorem 10.10",
+     "why": "引用 Burr-Rosta / 常规超饱和图 Ramsey 多重性定理（主文未给证明）：对任意固定 $k$-一致超图 $H$ 与颜色数 $r$，Mathlib 尚未形式化一般超图 Ramsey 定理与多重性下界。"
+    },
+    {
+     "label": "Theorem 10.11",
+     "why": "严格 $k$-平衡超图的随机 Ramsey 定理（推广 Theorem 1.9）：直接依赖 Theorem 10.10 与 Theorem 9.5。"
+    },
+    {
+     "label": "Theorem 10.12",
+     "why": "引用 Frankl-Graham-Rödl (1988) Schur 方程定量计数定理（主文未给证明），需要定量 Ramsey/Schur 多重性定理（Mathlib 尚无）。"
+    },
+    {
+     "label": "Theorem 10.13",
+     "why": "随机 Schur 定理（历史线索涉及此定理）：直接依赖 Theorem 10.12 与 Theorem 9.5（渐近 $1-o(1)$ 概率）。另核查原文证明（L2615-2621）确认历史线索所指轻微瑕疵：文中取 $X=\\mathbb{Z}_n\\setminus\\{0\\}$ 并宣称每个坐标截面 $S_i(a)$ 均有 $n-3$ 个解，但当 $n$ 为偶数时，若 $a=n/2$（即 $2a=0$）或存在 $2x=a$，禁用 $x=y$ 会使部分 $a$ 的截面大小相差 1，从而不严格齐次（需补齐奇数 $n$ 或按差 $O(1)$ 处理）。"
+    },
+    {
+     "label": "Theorem 10.14",
+     "why": "鲁棒三角形删除引理（带 Szemerédi 等分划分与每三元组边对产生 $\\ge a^3|V_h||V_i||V_j|/128$ 个三角形）：虽 Mathlib 有 `SimpleGraph.szemeredi_regularity` 与 `triangle_counting`，但原文精确常数 $1/128$ 与精确等分 $\\lfloor n/k\\rfloor, \\lceil n/k\\rceil$ 及删去对集合结构需大量正则划分重构代码（其直接推论 Corollary 10.15 已在 claim_23 形式化并证明）。"
+    },
+    {
+     "label": "Theorem 10.16",
+     "why": "引用 Nagle-Rödl-Schacht-Skokan / Gowers 稠密超图删除引理（主文未给证明），Mathlib 尚无一般 $k$-一致超图正则性与超图删除引理。"
+    },
+    {
+     "label": "Theorem 10.17",
+     "why": "稠密超图单纯形鲁棒删除定理（依赖超图正则性及高维多部划分结构，主文仅作陈述并略去由超图正则性推出的细节），Mathlib 尚无超图正则性基础设施。"
+    },
+    {
+     "label": "Theorem 10.18",
+     "why": "稀疏随机超图中的鲁棒单纯形删除定理：直接依赖外部定理 Theorem 10.17 与 Corollary 9.7（无条件集合结构转移）。"
+    },
+    {
+     "label": "Corollary 10.19",
+     "why": "稀疏随机超图删除引理（含 Conjecture 1.7 的严格平衡情形）：直接由 Theorem 10.18 导出，依赖稀疏超图鲁棒删除与结构转移框架。"
+    },
+    {
+     "label": "Theorem 10.20",
+     "why": "引用 Erdős-Simonovits (1966) 经典图稳定性定理（主文未给证明），Mathlib 尚未形式化一般图色数 $\\chi(H)$ 与 Turán 稳定性定理。"
+    },
+    {
+     "label": "Theorem 10.21",
+     "why": "引用一般固定图 $H$ 的稠密图删除引理（主文未给证明），Mathlib 仅有三角形情形（`SimpleGraph.triangle_removal`），尚无一般图 $H$ 的计数与删除引理。"
+    },
+    {
+     "label": "Theorem 10.22",
+     "why": "鲁棒图稳定性定理（允许含少量 $H$ 拷贝）：由 Theorem 10.20 与 Theorem 10.21 合并导出，二者在 Mathlib 中均未形式化。"
+    },
+    {
+     "label": "Theorem 10.23",
+     "why": "严格 2-平衡图的随机稳定性定理（证明 Theorem 1.11）：直接依赖 Theorem 10.22 与 Corollary 9.7（无条件结构转移）。"
+    },
+    {
+     "label": "Theorem 10.24",
+     "why": "Fano 平面在随机 3-一致超图中的相对稳定性定理（引用 Keevash-Sudakov 2005 稠密 Fano 稳定性定理，主文未给证明），依赖外部定理与 Corollary 9.7。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -113007,6 +113264,650 @@
     "at": "2026-12-13T04:35:38Z",
     "module": "Audit.A2810",
     "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_1": {
+   "id": "A2809.claim_1",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "Let $K$ be a closed convex set in $\\mathbb{R}^n$ and let $v$ be a vector that does not belong to $K$. Then there is a real number $t$ and a linear functional $\\phi$ such that $\\phi(v)>t$ and such that $\\phi(w)\\leq t$ for every $w\\in K$.",
+   "plain": "有限维 Hahn-Banach 分离定理：对 $\\mathbb{R}^n$ 中闭凸集 $K$ 与 $v \\notin K$，存在实数 $t$ 和线性泛函 $\\phi: \\mathbb{R}^n \\to \\mathbb{R}$，使得 $\\phi(v) > t$ 且对所有 $w \\in K$ 有 $\\phi(w) \\le t$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_2": {
+   "id": "A2809.claim_2",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 2.4",
+   "original": "Let $Y$ be a finite set and let $K$ and $L$ be two subsets of $\\mathbb{R}^Y$ that are closed and convex and that contain 0. Suppose that $f\\notin K+L$. Then there exists a function $\\phi\\in\\mathbb{R}^Y$ such that $\\langle f,\\phi\\rangle>1$ and such that $\\langle g,\\phi\\rangle\\leq 1$ for every $g\\in K$ and $\\langle h,\\phi\\rangle\\leq 1$ for every $h\\in L$.",
+   "plain": "双闭凸集和的分离引理（按原文印刷形式）：对有限集 $Y$ 及 $\\mathbb{R}^Y$ 中含 $0$ 的闭凸集 $K,L$，若 $f \\notin K+L$，则存在 $\\phi \\in \\mathbb{R}^Y$ 使 $\\langle f,\\phi\\rangle > 1$ 且对 $g \\in K, h \\in L$ 分别有 $\\langle g,\\phi\\rangle \\le 1$ 与 $\\langle h,\\phi\\rangle \\le 1$。按原文陈述为假（已证伪）：文中遗漏了 $K$ 或 $L$ 紧致（有界）的条件，两个无界闭凸集的 Minkowski 和 $K+L$ 未必闭；在 $Y = \\mathrm{Fin}\\,2$ 中取 $K=\\{y=0\\}$、$L=\\{x,y\\ge -1, (x+1)(y+1)\\ge 1\\}$、$f=(0,-1) \\in \\overline{K+L}\\setminus(K+L)$ 即得反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_3": {
+   "id": "A2809.claim_3",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 2.5",
+   "original": "Let $\\epsilon$ and $\\eta$ be positive real numbers, let $\\mu$ and $\\nu$ be non-negative functions defined on a finite set $X$ and let $\\|.\\|$ be a norm on $\\mathbb{R}^X$. Suppose that $\\langle\\mu-\\nu,\\phi_+\\rangle\\leq\\epsilon$ whenever $\\|\\phi\\|^*\\leq\\eta^{-1}$. Then for every function $f$ with $0\\leq f\\leq\\mu$ there exists a function $g$ with $0\\leq g\\leq\\nu$ such that $\\|(1+\\epsilon)^{-1}f-g\\|\\leq\\eta$.",
+   "plain": "密度型转移原理：设 $\\epsilon,\\eta>0$，$\\mu,\\nu \\ge 0$ 是有限集 $X$ 上的函数，$N$ 是 $\\mathbb{R}^X$ 上的范数（以正定半范数表示）。若对所有满足对偶范数 $\\|\\phi\\|^* \\le \\eta^{-1}$ 的 $\\phi$ 均有 $\\langle\\mu-\\nu,\\phi_+\\rangle \\le \\epsilon$，则对任意 $0 \\le f \\le \\mu$ 存在 $0 \\le g \\le \\nu$ 使 $N((1+\\epsilon)^{-1}f - g) \\le \\eta$。（证明中 $K=\\{0\\le g\\le\\nu\\}$ 紧致故 $K+L$ 闭，修复了原文引用的 Lemma 2.4。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_4": {
+   "id": "A2809.claim_4",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 2.6",
+   "original": "Let $\\epsilon$ and $\\eta$ be positive real numbers, let $r$ be a positive integer, let $\\mu$ and $\\nu$ be non-negative functions defined on a finite set $X$ and let $\\|.\\|$ be a norm on $\\mathbb{R}^X$. Suppose that $\\langle\\mu-\\nu,(\\max_{1\\leq i\\leq r}\\phi_i)_+\\rangle\\leq\\epsilon$ whenever $\\phi_1,\\dots,\\phi_r$ are functions with $\\|\\phi_i\\|^*\\leq\\eta^{-1}$ for each $i$. Then for every sequence of $r$ functions $f_1,\\dots,f_r$ with $f_i \\geq 0$ for each $i$ and $f_1+\\dots+f_r\\leq\\mu$ there exist functions $g_1,\\dots,g_r$ with $g_i \\geq 0$ for each $i$ and $g_1+\\dots+g_r\\leq\\nu$ such that $\\|(1+\\epsilon)^{-1}f_i-g_i\\|\\leq\\eta$ for each $i$.",
+   "plain": "染色型转移原理：设 $\\epsilon,\\eta>0$，正整数 $r>0$，$\\mu,\\nu \\ge 0$ 定义于有限集 $X$，$N$ 为 $\\mathbb{R}^X$ 上范数。若对所有 $\\|\\phi_i\\|^*\\le\\eta^{-1}$ 有 $\\langle\\mu-\\nu,(\\max_i\\phi_i)_+\\rangle\\le\\epsilon$，则对任意 $f_i\\ge 0$ 且 $\\sum_i f_i\\le\\mu$，存在 $g_i\\ge 0$ 且 $\\sum_i g_i\\le\\nu$ 满足 $N((1+\\epsilon)^{-1}f_i-g_i)\\le\\eta$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_5": {
+   "id": "A2809.claim_5",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 3.3",
+   "original": "Let $X$ be a finite set and let $S$ be a homogeneous collection of ordered subsets of $X$, each of size $k$. Let $f$ and $g$ be two functions defined on $X$. Then $|\\mathbb{E}_{s\\in S}f(s_1)\\dots f(s_k)-\\mathbb{E}_{s\\in S}g(s_1)\\dots g(s_k)|\\leq \\sum_{j=1}^k|\\langle f-g,*_j(g,\\dots,g,f,\\dots,f)\\rangle|$.",
+   "plain": "基础计数伸缩不等式：对有限集 $X$ 上齐次 $k$-元组族 $S$ 与函数 $f,g: X \\to \\mathbb{R}$，乘积均值的差 $|\\mathbb{E}_{s\\in S}\\prod_i f(s_i) - \\mathbb{E}_{s\\in S}\\prod_i g(s_i)|$ 不超过 $\\sum_{j=1}^k |\\langle f-g, *_j(g,\\dots,g,f,\\dots,f)\\rangle|$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_6": {
+   "id": "A2809.claim_6",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 3.5",
+   "original": "Let $\\eta>0$, let $m\\geq 2k^3/\\eta$ and let $\\mu_1,\\dots,\\mu_m$ be non-negative functions defined on $X$ with $\\|\\mu_i\\|_1 \\leq 2$ for all $i$. Suppose that $\\|*_1(\\mu_{i_2},\\dots,\\mu_{i_k})-\\circ_1(\\mu_{i_2},\\dots,\\mu_{i_k})\\|_1\\leq\\eta$ whenever $i_2,\\dots,i_k$ are distinct integers between 1 and $m$, and also that $*_j(1,1,\\dots,1,\\mu_{i_{j+1}},\\dots,\\mu_{i_k})$ is uniformly bounded above by 2 whenever $j\\geq 2$ and $i_{j+1},\\dots, i_k$ are distinct. For each $i$, let $f_i$ be a function with $0\\leq f_i\\leq\\mu_i$, let $f=\\mathbb{E}_i f_i$ and let $g$ be a function with $0\\leq g\\leq 1$. Then $\\mathbb{E}_{i_1,\\dots,i_k\\in\\{1,\\dots,m\\}}\\langle f_{i_1},\\circ_1(f_{i_2},\\dots,f_{i_k})\\rangle-\\langle g,*_1(g,g,\\dots,g)\\rangle$ differs from $\\sum_{j=1}^k \\langle f-g,\\mathbb{E}_{i_{j+1},\\dots,i_k}\\circ_j(g,g,\\dots,g,f_{i_{j+1}},\\dots,f_{i_k})\\rangle$ by at most $2\\eta$.",
+   "plain": "截断卷积伸缩估计（预计数引理）：在 $k>0$、$m \\ge 2k^3/\\eta$ 及关于 $\\mu_1,\\dots,\\mu_m$ 的 $L_1$ 截断误差（P1）与 $L_\\infty$ 上界（P2）假设下，对 $0\\le f_i\\le\\mu_i$、$f=\\mathbb{E}_i f_i$ 和 $0\\le g\\le 1$，截断卷积均值差与 $k$ 项基本反一致内积和的绝对误差至多为 $2\\eta$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_7": {
+   "id": "A2809.claim_7",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Corollary 3.7",
+   "original": "Suppose that the assumptions of Lemma \\ref{precounting} hold, and that $|\\langle f-g,\\phi\\rangle|\\leq\\eta/k$ for every basic anti-uniform function $\\phi \\in \\Phi_{\\mu,1}$. Then $\\mathbb{E}_x g(x)\\geq\\mathbb{E}_x f(x)-\\eta/k$, and $|\\mathbb{E}_{i_1,\\dots,i_k\\in\\{1,\\dots,m\\}}\\langle f_{i_1},\\circ_1(f_{i_2},\\dots,f_{i_k})\\rangle-\\langle g,*_1(g,g,\\dots,g)\\rangle|\\leq 4\\eta$.",
+   "plain": "计数引理：在 Lemma 3.5 的全部假设以及对每个基本反一致函数 $\\phi \\in \\Phi_{\\mu,1}$ 都有 $|\\langle f-g,\\phi\\rangle| \\le \\eta/k$ 的条件下，有 $\\mathbb{E}_x g(x) \\ge \\mathbb{E}_x f(x) - \\eta/k$ 且截断稀疏计数与稠密计数之差不超过 $4\\eta$。注：为保证文中定义 $\\mathbb{E}_x$ 与 $*_k(1,\\dots,1)=1$ 良定义（避免对空集求平均产生除以零），显式写出了 `[Nonempty X]` 与 `S.Nonempty`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_8": {
+   "id": "A2809.claim_8",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $\\Phi$ be a bounded set of real-valued functions defined on a finite set $X$ such that the linear span of $\\Phi$ is $\\mathbb{R}^X$. Let a norm on $\\mathbb{R}^X$ be defined by $\\|f\\|=\\max\\{|\\langle f,\\phi\\rangle|:\\phi\\in\\Phi\\}$. Let $\\|.\\|^*$ be the dual norm. Then $\\|\\psi\\|^*\\leq 1$ if and only if $\\psi$ belongs to the closed convex hull of $\\Phi\\cup(-\\Phi)$.",
+   "plain": "对偶范数单位球刻画：对非空有限集 $X$ 上线性张成为 $\\mathbb{R}^X$ 的有界函数集 $\\Phi$，令 $\\|f\\|=\\sup_{\\phi\\in\\Phi}|\\langle f,\\phi\\rangle|$，则其对偶范数满足 $\\|\\psi\\|^* \\le 1$ 当且仅当 $\\psi$ 属于 $\\Phi \\cup (-\\Phi)$ 的闭凸包。（`[Nonempty X]` 用于避免空集上内积除以零以及 $\\Phi=\\emptyset$ 张成零空间的退化情形。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_9": {
+   "id": "A2809.claim_9",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 4.2",
+   "original": "Let $\\Psi$ be a set of functions that take values in $[-2,2]$ and let $\\epsilon>0$. Then there exist constants $d$ and $M$, depending on $\\epsilon$ only, such that for every function $\\psi$ in the convex hull of $\\Psi$, there is a function $\\omega$ that belongs to $M$ times the convex hull of all products $\\pm\\phi_1\\dots\\phi_j$ with $j\\leq d$ and $\\phi_1,\\dots,\\phi_j\\in\\Psi$, such that $\\|\\psi_+-\\omega\\|_\\infty<\\epsilon$.",
+   "plain": "正部函数的多项式乘积逼近引理：对任意 $\\epsilon>0$，存在仅依赖 $\\epsilon$ 的常数 $d \\in \\mathbb{N}$ 与 $M \\in \\mathbb{R}$，使得对任意非空有限集 $X$ 上取值于 $[-2,2]$ 的函数集 $\\Psi$ 及任意 $\\psi \\in \\mathrm{conv}(\\Psi)$，存在 $\\omega \\in M \\cdot \\mathrm{conv}\\{\\pm\\phi_1\\cdots\\phi_j : j\\le d, \\phi_i\\in\\Psi\\}$ 满足 $\\|\\psi_+ - \\omega\\|_\\infty < \\epsilon$。（`[Nonempty X]` 为 $\\|\\cdot\\|_\\infty$ 最大值良定义所需；空乘积 $j=0$ 取常数 $\\pm 1$，因 $K(0)=0$ 与 $1\\le j\\le d$ 等价。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_10": {
+   "id": "A2809.claim_10",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 4.3",
+   "original": "Let $\\Psi$ be a set of functions that take values in $[-2,2]$ and let $\\epsilon>0$. Then there exist constants $d$ and $M$, depending on $\\epsilon$ only, such that for every set of functions $\\psi_1, \\dots, \\psi_r$ in the convex hull of $\\Psi$, there is a function $\\omega$ that belongs to $M$ times the convex hull of all products $\\pm\\phi_1\\dots\\phi_j$ with $j\\leq d$ and $\\phi_1,\\dots,\\phi_j\\in\\Psi$, such that $\\|(\\max_{1\\leq i\\leq r}\\psi_i)_+-\\omega\\|_\\infty<\\epsilon$.",
+   "plain": "多函数最大值正部的乘积逼近引理（按原文印刷形式）：原文误将 Lemma 4.2 的“仅依赖 $\\epsilon$”直接照抄，未声明 $d, M$ 依赖颜色数 $r$，导致存在量词 $\\exists d, M$ 落在全称量词 $\\forall r$ 之前。按原文陈述为假（已证伪）：对任意固定 $d, M$，取足够大的 $r$、$X = \\mathrm{Fin}(r+1)$ 及互不相交支撑的函数 $\\psi_i = 2\\mathbf{1}_{\\{i\\}}$，则任何属于 $M \\cdot \\mathrm{conv}(\\text{至多 }d\\text{ 个乘积})$ 的 $\\omega$ 在全空间上的振幅和受控于 $M\\cdot 2^d$，无法以小于 $\\epsilon$ 的 $L_\\infty$ 误差逼近 $(\\max_i \\psi_i)_+ = 2\\mathbf{1}_{\\{1,\\dots,r\\}}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_11": {
+   "id": "A2809.claim_11",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 4.4",
+   "original": "Let $k$ be an integer and $\\rho, \\beta, \\epsilon>0$ be real numbers. Let $X$ be a sufficiently large finite set and let $S$ be a collection of ordered subsets of $X$, each of size $k$ and with no repeated elements. Suppose that for every subset $B$ of $X$ of size at least $\\rho |X|$ there are at least $\\beta|S|$ elements $(s_1,\\dots,s_k)$ of $S$ such that $s_i\\in B$ for each $i$. Let $g$ be a function on $X$ such that $0 \\leq g \\leq 1$ and $\\|g\\|_1 \\geq \\rho + \\epsilon$. Then $\\mathbb{E}_{s \\in S} g(s_1) \\dots g(s_k) \\geq \\beta-\\epsilon$.",
+   "plain": "密度定理的集合形式推函数形式：对 $k\\in\\mathbb{N}$ 及 $\\rho,\\beta,\\epsilon>0$，存在 $N\\in\\mathbb{N}$ 使当 $|X|\\ge N$ 时，若非空无重复 $k$-元组族 $S$ 满足每个密度 $\\ge\\rho$ 的子集 $B$ 含至少 $\\beta|S|$ 个元组，则对每个 $0\\le g\\le 1$ 且 $\\|g\\|_1\\ge\\rho+\\epsilon$ 有 $\\mathbb{E}_{s\\in S}\\prod_i g(s_i) \\ge \\beta-\\epsilon$。（`S.Nonempty` 确保 $\\mathbb{E}_{s\\in S}$ 良定义。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_12": {
+   "id": "A2809.claim_12",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 4.6",
+   "original": "Let $k, r$ be positive integers and let $\\beta >0$ be a real number. Let $X$ be a finite set and let $S$ be a collection of ordered subsets of $X$, each of size $k$ and having no repeated elements. Suppose that for every $r$-colouring of $X$ there are at least $\\beta|S|$ elements $(s_1,\\dots,s_k)$ of $S$ such that each $s_i$ has the same colour. Let $g_1,\\dots,g_r$ be functions from $X$ to $[0,1]$ such that $g_1+\\dots+g_r=1$. Then $\\mathbb{E}_{s \\in S}\\sum_{i=1}^r g_i(s_1) \\dots g_i(s_k) \\geq \\beta$.",
+   "plain": "染色定理的离散形式推函数形式：对正整数 $k,r$、$\\beta>0$ 及有限集 $X$ 上非空无重复 $k$-元组族 $S$，若任意 $r$-染色均有至少 $\\beta|S|$ 个单色元组，则对任意满足 $g_i:X\\to[0,1]$ 且 $\\sum_i g_i = 1$ 的函数族有 $\\mathbb{E}_{s\\in S}\\sum_{i=1}^r \\prod_{j=1}^k g_i(s_j) \\ge \\beta$。（`S.Nonempty` 确保 $\\mathbb{E}_{s\\in S}$ 良定义。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_13": {
+   "id": "A2809.claim_13",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 4.7",
+   "original": "Let $k, r$ be positive integers and let $\\beta>0$ be a real number. Let $X$ be a finite set and let $S$ be a homogeneous collection of ordered subsets of $X$, each of size $k$ and having no repeated elements. Suppose that for every $r$-colouring of $X$ there are at least $\\beta|S|$ elements $(s_1,\\dots,s_k)$ of $S$ such that each $s_i$ has the same colour. Then there exists $\\delta>0$ with the following property. If $g_1,\\dots,g_r$ are any $r$ functions from $X$ to $[0,1]$ such that $g_1(x)+\\dots+g_r(x)\\geq 1/2$ for at least $(1-\\delta)|X|$ values of $x$, then $\\mathbb{E}_{s \\in S}\\sum_{i=1}^r g_i(s_1) \\dots g_i(s_k) \\geq 2^{-(k+1)}\\beta$.",
+   "plain": "齐次族上的鲁棒函数染色引理：在 Lemma 4.6 基础上增加 $S$ 齐次的假设，则存在 $\\delta>0$，使得对任意 $g_1,\\dots,g_r:X\\to[0,1]$，只要至少 $(1-\\delta)|X|$ 个点满足 $\\sum_i g_i(x)\\ge 1/2$，就有 $\\mathbb{E}_{s\\in S}\\sum_i\\prod_j g_i(s_j)\\ge 2^{-(k+1)}\\beta$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_14": {
+   "id": "A2809.claim_14",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $Y_1, Y_2, \\dots, Y_n$ be independent random variables. Suppose that each $Y_i$ lies in the interval $[0, M]$. Let $S = Y_1 + Y_2 + \\cdots + Y_n$. Then $\\mathbb{P}(|S - \\mathbb{E}(S)| \\geq t) \\leq 2 \\exp\\left\\{\\frac{-t^2}{2\\left(\\sum \\mathbb{V} (Y_j) + \\frac{Mt}{3}\\right)}\\right\\}$.",
+   "plain": "Bernstein 不等式：对概率空间 $(\\Omega,P)$ 上独立可测随机变量 $Y_1,\\dots,Y_n \\in [0,M]$（$M>0, t>0$ 避免右端分母为零或负），有 $P(|\\sum_i Y_i - \\mathbb{E}\\sum_i Y_i| \\ge t) \\le 2\\exp(-t^2/(2(\\sum_i\\mathrm{Var}(Y_i) + Mt/3)))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_15": {
+   "id": "A2809.claim_15",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 5.2",
+   "original": "Let $X$ be a finite set and let $U=X_p$. Let $\\mu$ be the associated measure of $U$. Then, for any constants $C$ and $\\lambda$ with $C\\geq \\lambda$ and any positive function $\\xi$ with $\\|\\xi\\|_{\\infty} \\leq C$, $\\mathbb{P}(|\\langle\\mu - 1, \\xi\\rangle| \\geq \\lambda) \\leq 2 e^{-\\lambda^2 p |X|/3C^2}$.",
+   "plain": "随机测度与固定函数的相关性尾估计：对非空有限集 $X$（使 $\\|\\xi\\|_\\infty$ 良定义）、$0<p\\le 1$（使关联测度 $p^{-1}\\mathbf{1}_U$ 良定义）、$0<\\lambda\\le C$ 及非负函数 $\\xi$（原文“positive”按文中常规且含 $\\xi\\ge 0$ 情形）满足 $\\|\\xi\\|_\\infty\\le C$，有 $\\mathbb{P}_{U\\sim X_p}(|\\langle\\mu-1,\\xi\\rangle|\\ge\\lambda)\\le 2\\exp(-\\lambda^2 p|X|/(3C^2))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_16": {
+   "id": "A2809.claim_16",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3",
+   "original": "Let $0 < p \\leq 1$ and $0 < \\delta \\leq \\frac{1}{2}$ be real numbers and $X$ a finite set. Then $\\mathbb{P}(||X_p| - p|X|| \\geq \\delta p|X|) \\leq 2 e^{-\\delta^2 p |X|/4}$.",
+   "plain": "Chernoff 不等式：对有限集 $X$、$0<p\\le 1$、$0<\\delta\\le 1/2$，二项随机子集 $U\\sim X_p$ 满足 $\\mathbb{P}(||U|-p|X||\\ge\\delta p|X|)\\le 2\\exp(-\\delta^2 p|X|/4)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_17": {
+   "id": "A2809.claim_17",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1",
+   "original": "Let $\\Gamma$ and $\\Delta$ be two closed sets of functions from $X$ to $\\mathbb{R}$ and suppose that both are centrally symmetric. Then the following two statements are equivalent: (i) For every function $\\nu$, $\\max\\{|\\langle\\nu,\\phi\\rangle|:\\phi\\in\\Gamma\\}\\leq\\max\\{|\\langle\\nu,\\psi\\rangle|:\\psi\\in\\Delta\\}$. (ii) $\\Gamma$ is contained in the convex hull of $\\Delta$.",
+   "plain": "中心对称闭集与凸包包含关系的对偶等价（按原文印刷形式）：在 $\\mathbb{R}^X$ 上以扩展实数上确界（`EReal` 的 `⨆`）忠实表达 $\\max\\{|\\langle\\nu,\\phi\\rangle|\\}$。按原文陈述为假（已证伪）：原文遗漏了 $\\Delta$ 有界（紧致）或将 (ii) 改为闭凸包的条件，无界闭集的凸包未必闭；在 $X=\\mathrm{Fin}\\,2$ 中取 $\\Gamma=\\{(0,\\pm 1)\\}$ 与 $\\Delta=\\{(x,\\pm x^2/(1+x^2))\\}$，满足 (i) 却因 $\\mathrm{conv}(\\Delta)\\subseteq\\{|u_1|<1\\}$ 而 $\\Gamma\\not\\subseteq\\mathrm{conv}(\\Delta)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_18": {
+   "id": "A2809.claim_18",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 6.2",
+   "original": "Let $H$ be a non-negative function defined on $X$ such that $\\|H\\|_1\\leq\\epsilon$ and $\\|H\\|_\\infty\\leq R$. Let $U=X_p$ and let $\\mu$ be the associated measure of $U$. Then, with probability at least $1 - 2 \\exp(-\\epsilon^2 p |X|/3 R^2)$, we have the estimate $|\\langle\\mu-1,\\phi\\rangle-\\langle\\mu-1,\\psi\\rangle|\\leq 3\\epsilon$ for every pair of functions $\\phi$ and $\\psi$ such that $|\\phi-\\psi|\\leq H$.",
+   "plain": "加权 $L_1$ 逼近误差的高概率转移引理（按原文印刷形式）：原文证明在第 1586 行对 $H$ 应用 Lemma 5.2（需 $\\epsilon\\le R$），但引理陈述遗漏了条件 $\\epsilon\\le R$。按原文陈述为假（已证伪）：取 $X=\\mathrm{Fin}\\,1, p=1/800, \\epsilon=200, R=1, H\\equiv 1$，当 $U=\\{0\\}$（概率 $1/800$）时取 $\\phi\\equiv 1, \\psi\\equiv 0$ 得内积差 $799 > 600 = 3\\epsilon$，故事件概率至多 $799/800 < 1 - 2e^{-50/3}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_19": {
+   "id": "A2809.claim_19",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Corollary 6.3",
+   "original": "Let $H$ be a non-negative function defined on $X$ such that $\\|H\\|_1\\leq\\epsilon$ and $\\|H\\|_\\infty\\leq R$. Let $U=X_p$ and let $\\mu$ be the associated measure of $U$. Let $\\Gamma$ and $\\Delta$ be two sets of functions and suppose that for every $\\phi \\in \\Gamma$ there exists $\\psi$ in the convex hull of $\\Delta$ such that $|\\phi-\\psi|\\leq H$. Then $\\max\\{|\\langle\\mu - 1,\\phi\\rangle| : \\phi\\in\\Gamma\\}\\leq\\max\\{|\\langle\\mu-1,\\psi'\\rangle|:\\psi'\\in\\Delta\\}+3\\epsilon$ with probability at least $1 - 2\\exp(-\\epsilon^2 p |X|/3 R^2)$.",
+   "plain": "由加权凸包逼近推内积上界的高概率推论（按原文印刷形式，以 `EReal` 上确界处理一般集合 $\\Gamma,\\Delta$）：继承自 Lemma 6.2 的缺失条件 $\\epsilon\\le R$。按原文陈述为假（已证伪）：取同 Lemma 6.2 的 $X=\\mathrm{Fin}\\,1, p=1/800, \\epsilon=200, R=1, H\\equiv 1$ 及 $\\Gamma=\\{H\\}, \\Delta=\\{0\\}$ 即得反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_20": {
+   "id": "A2809.claim_20",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 6.5",
+   "original": "Let $U=X_p$ be a set with associated measure $\\mu$ and let $V=U_{q/p}$ be a random subset of $U$ with associated measure $\\nu$. Then, for any function $0\\leq f\\leq\\mu$, $f=\\mathbb{E}_V f_\\nu$.",
+   "plain": "随机二次抽样归一化限制的无偏性：对 $0<q\\le p\\le 1$、$U\\subseteq X$ 及 $0\\le f\\le\\mu_U$，若 $V$ 以概率 $q/p$ 独立抽取 $U$ 的元素并令 $f_\\nu(x)=(p/q)f(x)\\mathbf{1}_{x\\in V}$，则逐点有 $f(x)=\\mathbb{E}_V f_\\nu(x)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_21": {
+   "id": "A2809.claim_21",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 6.6",
+   "original": "For $1\\leq i\\leq m$, let $f_i$ be a fixed function and let $g_i$ be a random function such that $f_i=\\mathbb{E} g_i$. Let $\\kappa(f_1,\\dots,f_m)$ be a multilinear form in the functions $f_1,\\dots,f_m$. Then $\\kappa(f_1,\\dots,f_m)=\\mathbb{E} \\kappa(g_1,\\dots,g_m)$.",
+   "plain": "多重线性形式与期望的交换引理（按原文印刷形式）：原文陈述遗漏了随机函数 $g_1,\\dots,g_m$ 相互独立的条件。按原文陈述为假（已证伪）：在等概率两点空间 $\\Omega=\\mathrm{Bool}$、$X=\\mathrm{Fin}\\,1$ 上取 $m=2$、$g_0=g_1$ 等概率取 $\\pm 1$（故 $f_0=f_1=0$）与双线性形式 $\\kappa(h_0,h_1)=h_0(0)h_1(0)$，则 $\\kappa(f)=0 \\ne 1 = \\mathbb{E}\\kappa(g)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_22": {
+   "id": "A2809.claim_22",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Lemma 8.1",
+   "original": "Let $0\\leq p\\leq 1$ and let $0<\\alpha\\leq 1$. Let $K$ be a set and for each $y\\in K$ let $V_y$ be a random variable that takes the value $C_y > 0$ with probability $p$ and 0 otherwise. Suppose that the $V_y$ are independent and that each $C_y$ is at most $\\alpha$. Let $S=\\sum_{y\\in K}V_y$ and suppose that $\\mathbb{E} S\\leq 3/2$. Let $T=\\max\\{S-2,0\\}$. Then $\\mathbb{E} T\\leq 14\\alpha e^{-1/14\\alpha}$.",
+   "plain": "独立有界两点随机变量之和截断超额的期望上界：对有限指标集 $K$、$0\\le p\\le 1$、$0<\\alpha\\le 1$ 及取值于 $\\{0, C_y\\}$（$0<C_y\\le\\alpha$，取 $C_y$ 的概率为 $p$）的独立可测随机变量族 $V_y$，若 $S=\\sum_{y\\in K}V_y$ 满足 $\\mathbb{E} S \\le 3/2$，则 $T=\\max(S-2,0)$ 满足 $\\mathbb{E} T \\le 14\\alpha e^{-1/(14\\alpha)}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2809.claim_23": {
+   "id": "A2809.claim_23",
+   "form": "A2809",
+   "paper": "1011.4310",
+   "user": "lizaixi01",
+   "label": "Corollary 10.15",
+   "original": "For every $a>0$ there exists a constant $c>0$ with the following property. For every graph $G$ with $n$ vertices and at most $cn^3$ triangles it is possible to remove at most $an^2$ edges from $G$ in such a way that the resulting graph contains no triangles.",
+   "plain": "稠密图三角形删除引理：对任意 $a>0$ 存在 $c>0$，使得对任意有限简单图 $G$（顶点数 $n=|V|$），若其无序三角形数 `(G.cliqueFinset 3).card` 至多为 $cn^3$，则存在子图 $G'\\le G$ 使删除边数 $|E(G)\\setminus E(G')|\\le an^2$ 且 $G'$ 不含三角形（`G'.CliqueFree 3`）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2809,
+    "at": "2026-12-13T04:36:10Z",
+    "module": "Audit.A2809",
+    "name": "prove_claim_23",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
