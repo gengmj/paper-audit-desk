@@ -38086,6 +38086,285 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3067": {
+   "id": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "issue": 3067,
+   "at": "2026-12-13T08:47:08Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 2.5",
+     "why": "Cited background theorem from Jing (1991) expressing the transformed Hall-Littlewood polynomials Q'_lambda[X;q] via Jing vertex operators; Mathlib v4.36.0 lacks Hall-Littlewood polynomials Q'_lambda[X;q] and Kostka-Foulkes polynomials K_{lambda,mu}(q) needed for an independent definition, and the paper's Section 2 text (lines 521-523) omits dominance-order triangularity so its stated orthogonality and normalization do not uniquely characterize Q'_lambda[X;q]."
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "Concerns the q=1 specialization nabla^{q=1} of the Macdonald eigenoperator nabla on B_alpha[X;1] and C_alpha[X;1]; formalizing and proving this statement requires the existence of the modified Macdonald polynomial basis Htilde_mu[X;q,t], the multiplicativity of nabla^{q=1}, and the Garsia-Haglund q,t-Catalan evaluation theorem <nabla(e_n), e_n> = C_n(q,t), none of which are available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.2",
+     "why": "Explicitly stated as an open conjecture (not a theorem proved in the paper) giving a Dyck-path formula for <nabla(B_alpha[X;q]), e_n[X]>; establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.3",
+     "why": "Explicitly stated as an open conjecture (not a theorem proved in the paper) giving a Dyck-path formula for <nabla(C_alpha[X;q]), e_n[X]>; establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.4",
+     "why": "Explicitly stated as an open conjecture (the compositional shuffle conjecture for nabla(B_alpha[X;q]), later proved by Carlsson-Mellit 2018); establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.5",
+     "why": "Explicitly stated as an open conjecture (the compositional shuffle conjecture for nabla(C_alpha[X;q]), later proved by Carlsson-Mellit 2018); establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3063": {
+   "id": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "issue": 3063,
+   "at": "2026-12-13T08:47:43Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Reduction 2",
+     "why": "整条不收录：resp. 分支的印刷语义不能唯一确定。第1752-1754行左分支为 x∈C_L 时 |反邻居_{P_R}(x)|>s 且前件 P⊇N(u)，resp. 分支却仍印 P_R、仍印 N(u)（resp. 中绑定的是 v 不是 u）。按第303-349行：L、R 不交（第305行），边记法 (u,v) 只给 u∈L、v∈R（第326行），反邻居定义第327行是 N̄_S(u)={v∈S|(u,v)∈L×R\\E}；取 x∈C_R⊆R、S=P_R⊆R 时每对 (x,v) 第一坐标在 R 而不在 L，故按字面该集合为空、其卡 >s 的前提恒假，第一分支的对称实质并不成立。将其改作 P_L、N(v) 是常识修复而非照印，不能自行改对后声称照印；前半句 |N(u)|=lb_R-s 的 resp. 本身可读，但整条 Reduction 的后半句 resp. 在字面空集与拟改 P_L 两读法间不可判定，故整条跳过，不拆前半句凑数，其余编号保留。"
+    },
+    {
+     "label": "Problem (TBS problem)",
+     "why": "原文第383-390行为待求任务而非命题：‘find the largest k subsets’未定义并列最大时的取舍以及少于 k 个极大 s-biplex 时的输出，且极大定义照第358行 ⊇ 包含等号情形而无实例。以谓词形式收录仍须伪造并列与不足时的约定，故不收，障碍已逐项点名。"
+    },
+    {
+     "label": "Theorem 1",
+     "why": "原文第403-405行只说 TBS problem is NP-hard，未在定理句内量化第384行的 k>0、s>0、θ_L,θ_R≥2s+1；Mathlib 无 NP-hard 与多项式归约框架。证明第448行 α′=α+(2s-1)n 与第478行 |P'|=α+2sn 不一致，且 BISPLEX 的精确尺寸决策问题与 TBS 的极大 top-k 优化问题不等价未建立，无法不加假设地忠实编码。"
+    },
+    {
+     "label": "Theorem 2",
+     "why": "主体第1177-1178行是 MVBP 运行时间 O(nΔγ_s^n) 的程序复杂度断言，依赖伪代码执行、分支树与时间模型，Mathlib 无此语义。其中 γ_s 的根句是依附于运行时间界的从属定义而非独立编号结论，按不分拆从句的口径不单独立项；且第1178行 γ_s=1.465 等等号为近似小数、非精确根值。"
+    },
+    {
+     "label": "Theorem 3",
+     "why": "主体第1986-1989行是 FastMVBP 运行时间 O(nΔ^{s+1}d_2^{s+1}γ_s^{d_2}) 的程序复杂度断言，依赖分解枚举、递归运行与时间模型，Mathlib 无此语义。γ_s 从属句不单独立项的理由同 Theorem 2，且第1990行小数等号仍为近似。"
+    },
+    {
+     "label": "PR1",
+     "why": "仅操作版：第656行在 X=C=∅ 时更新 S 并返回，依赖可变状态与递归调用。静态部分只是过程状态描述，不是独立数学结论，不分拆收录。"
+    },
+    {
+     "label": "PR2",
+     "why": "仅操作版：第658行以当前第 k 个解 S 为界返回，S 的更新规则未形式化。静态计数仅是包含关系，不作为独立 claim 分拆。"
+    },
+    {
+     "label": "PR3",
+     "why": "仅操作版：第661-662行满足条件即剪去全部分支，依赖递归覆盖语义；且正文第735行说反邻居 less than s 与算法第661行 ≤s 不一。静态加入性断言与 s-biplex 定义同源，不分拆为独立结论。"
+    },
+    {
+     "label": "PR4",
+     "why": "仅操作版：第665-668行在 P∪C 为 s-biplex 时更新并返回，并称由不触发 PR3 保证极大；依赖 PR3 流与第358行照印为空的极大定义，无独立静态语义。"
+    },
+    {
+     "label": "PR5",
+     "why": "仅操作版：第672行按运行中更新的 lb_L、lb_R 返回。静态部分是第717行包含关系的直接推论，与 Reduction 3 同源，不以分拆子句另立 claim。"
+    },
+    {
+     "label": "PR6",
+     "why": "仅操作版：第748行与第690行更新 P、参与 BR2 分支，依赖枢轴选择与过程状态；其‘必含反邻居集’静态读法还须使用严格极大性，而第358行极大定义照印为空，不能在不修定义的前提下独立成条。"
+    },
+    {
+     "label": "BR1",
+     "why": "仅操作版：第675-684行按任意排序 u_1..u_b（第767行）生成 s′+1 个递归分支。排序未定义为函数、分支为程序动作；不把依赖任意枚举的覆盖子句分拆成立项。"
+    },
+    {
+     "label": "BR2",
+     "why": "仅操作版：第685-691行选 C 中最大反邻居枢轴并分两支，含 PR6 更新；arg max 并列处理与递归语义未定义，不能以存在性句子替换程序行为。"
+    },
+    {
+     "label": "2-hop decomposition size and count assertions",
+     "why": "第1493-1494行断言子图大小 ≤d_2+s+1、数目 ≤(d_2Δ)^s。其前提第1494行 |N^3_{>η}(v_i)|+1≤d_2Δ 未证明，第1419行 d_2 定义印为集合而缺基数符号使指称不清，图距离与 2-跳退化序在轻量模块中无定义。修复定义即改变原文，故跳过。"
+    },
+    {
+     "label": "Progressive search covering assertion",
+     "why": "第1888行断言子区间并恰为 [θ_L,Δ_R^{(θ_R)}+s] 且覆盖全部极大 s-biplex。依赖第358行照印为空的极大定义、Δ^{(θ)} 的图论定义与第1876-1888行多次运行及早停语义，无静态独立命题可忠实替代。"
+    },
+    {
+     "label": "Diameter bound cited at line 379",
+     "why": "第379行的 Lemma 1 是引文 yu2023maximum 的直径 ≤3，不是本文自己的编号结论；仅注明排除，不计 claim。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
+  },
+  "A3069": {
+   "id": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "issue": 3069,
+   "at": "2026-12-13T08:48:24Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "论文主定理（双变分原理）同时依赖完整实现的 Gromov 拓扑平均维数（基于单纯复形 $\\varepsilon$-嵌入宽度维数 $\\mathrm{Widim}_\\varepsilon$）、率失真维数、测度弱星紧性下的 Misiurewicz 论证（Theorem 3.11 / 4.9）以及动态铺砌与无限维 Banach 空间单纯逼近构造（Theorem 3.12 / 5.12），当前 Mathlib 缺少上述组合拓扑与动力系统维数基础库。"
+    },
+    {
+     "label": "Theorem 2.2",
+     "why": "引用 [Lindenstrauss–Weiss, Theorem 4.2] 的已知结论（$\\mathrm{mdim} \\leq \\underline{\\mathrm{mdim}}_\\mathrm{M} \\leq \\overline{\\mathrm{mdim}}_\\mathrm{M}$），文中未给独立证明且需在 Lean 中构建单纯复形与 Gromov $\\varepsilon$-宽度维数 $\\mathrm{Widim}_\\varepsilon$ 理论。"
+    },
+    {
+     "label": "Theorem 2.3",
+     "why": "引用 [Lindenstrauss, Theorem 4.3] 的已知结论（marker 性质下存在度量使下度量平均维数等于平均维数），文中未给证明且依赖 $\\mathrm{Widim}_\\varepsilon$、平均维数与 Baire 纲单纯逼近框架。"
+    },
+    {
+     "label": "Lemma 2.9",
+     "why": "率失真理论对偶引理（[Kawabata–Dembo, Lemma A.1]）在 $\\lambda$ 允许取零值时需引入扩展实值 Lebesgue 积分 $\\int \\log \\lambda\\, d\\mu \\in [-\\infty, \\infty)$ 以及紧度量空间上一致连续函数的有限 Borel 划分逼近，需专门搭建 EReal 积分基础设施。"
+    },
+    {
+     "label": "Lemma 2.10",
+     "why": "连接几何测度论与率失真理论的定量下界引理依赖 Lemma 2.9、一般非负函数的层饼积分公式以及 Gamma 函数 $\\Gamma(s+1)$ 的全区间 Stirling 型上界估计，Mathlib 当前缺少现成的全实半轴 Stirling 不等式接口。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "将拓扑平均维数、平均 Hausdorff 维数、度量平均维数与率失真维数联系起来，其核心不等式 $\\mathrm{mdim} \\leq \\mathrm{mdim}_\\mathrm{H}$ 依赖立方体 $n$-骨架 $P_n$ 的单纯复形三角剖分（Claim 3.3(3) 与 Claim 3.4）以及 $\\mathrm{Widim}_\\varepsilon$ 的次可加极限理论。"
+    },
+    {
+     "label": "Claim 3.3",
+     "why": "证明涉及 $[0,1]^N$ 中 $m$-骨架 $P_m$ 去除有限中心集 $C_m$ 后的连续中心投影复合与 $\\mathbb{R}^N$ 上投影原像测度的 Fubini 计算，以及向骨架 $P_n$ 的 $1$-嵌入拓扑构造（且原文 (2) 中 $\\pi_A^{-1}(\\pi_A K)$ 隐含限制在 $[0,1]^N$ 内）。"
+    },
+    {
+     "label": "Claim 3.4",
+     "why": "将 $\\dim_{\\mathrm{H}}(K,d,\\delta) < s$ 转化为 $\\mathrm{Widim}_\\varepsilon(K,d) \\leq s + \\tau$，需要 Claim 3.3(3) 以及将立方体骨架 $P_{\\lfloor s+\\tau \\rfloor}$ 赋予有限单纯复形结构的显式三角剖分。"
+    },
+    {
+     "label": "Theorem 3.11",
+     "why": "“好测度存在性定理”由 Lemma 4.6 与 Theorem 4.9 推出，依赖 $L^1$-平均 Hausdorff 维数、率失真函数 $R(d,\\mu,\\varepsilon)$ 以及动力系统不变概率测度空间的弱星紧性框架。"
+    },
+    {
+     "label": "Theorem 3.12",
+     "why": "“好度量存在性定理”是全篇最长的 Section 5（Theorem 5.12）的直接推论，需完整形式化单纯复形细分化、连接（join）、动态 Voronoi 铺砌与多步归纳逼近构造。"
+    },
+    {
+     "label": "Corollary 3.13",
+     "why": "由 Proposition 3.2、Lemma 3.10 与 Theorem 3.11 联合推出，依赖尚未形式化的平均维数 $\\mathrm{mdim}$ 与率失真维数 $\\underline{\\mathrm{rdim}}$ 及其单调性接口。"
+    },
+    {
+     "label": "Corollary 3.14",
+     "why": "由 Proposition 3.2、Corollary 3.13 与 Theorem 3.12 联合推出，依赖所有五类动力系统维数的统一形式化及 marker 性质下的好度量构造。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "将 $L^1$-度量 $\\bar{d}_N$ 下的测度缩放律转化为下率失真维数下界 $\\underline{\\mathrm{rdim}} \\geq s$，依赖率失真函数 $R(d,\\mu,\\varepsilon)$ 的定义与 Lemma 2.10。"
+    },
+    {
+     "label": "Lemma 4.6",
+     "why": "在驯顺覆盖数增长条件下证明 $\\mathrm{mdim}_{\\mathrm{H}, L^1} = \\mathrm{mdim}_\\mathrm{H}$，需形式化平均 Hausdorff 维数与 $L^1$-平均 Hausdorff 维数及组合子集分解估计。"
+    },
+    {
+     "label": "Theorem 4.9",
+     "why": "$L^1$ 版本的好测度存在性定理依赖 Krylov–Bogolyubov 弱星紧子列选取、满足 $\\mu(\\partial P_l)=0$ 的小直径有限 Borel 划分存在性、随机变量耦合构造与 Claims 4.11–4.13 及 Lemma 2.10。"
+    },
+    {
+     "label": "Claim 4.11",
+     "why": "Theorem 4.9 证明内部的局部引理，依赖于证明中由 Corollary 4.4 构造的测度列 $\\nu_k$ 与小边界零测划分 $\\mathcal{P}$ 所诱导的推前测度 $\\mathcal{P}_*^{n_k}\\nu_k$ 及 $L^1$-度量 $\\bar{d}_{n_k}$。"
+    },
+    {
+     "label": "Claim 4.12",
+     "why": "Theorem 4.9 证明内部的局部引理，依赖于证明中通过分段条件通道 $\\sigma_k$ 构造的耦合随机变量 $(Z(k), W(k))$ 的平均失真估计。"
+    },
+    {
+     "label": "Claim 4.13",
+     "why": "Theorem 4.9 证明内部的局部引理，依赖于证明中条件通道 $\\sigma_k$ 与 $\\sigma_{k,j}$ 诱导的耦合随机变量 $(Z(k), W(k))$ 及 $(X(k), Y)$ 之间的互信息上界比较。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "Pontrjagin–Schnirelmann 定理（上 Minkowski 维数等于拓扑维数的相容度量存在性），依赖拓扑覆盖维数 $\\dim \\mathcal{X} = \\lim_{\\varepsilon\\to 0}\\mathrm{Widim}_\\varepsilon$ 及 Theorem 5.8 的归纳单纯细分构造。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "下 Minkowski 维数版本的 Pontrjagin–Schnirelmann 定理，依赖 $\\mathrm{Widim}_\\varepsilon$、拓扑覆盖维数及 $C(\\mathcal{X}, V)$ 中 Baire 纲论据与多面体逼近。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "有限单纯复形到 Banach 空间的线性映射性质（覆盖数界、无限维空间中单射线性映射稠密性、连续映射线性逼近），需建立有限单纯复形几何实现、开星 $O_P(v)$、仿射线性映射空间 $\\mathrm{Hom}(P,V)$ 的完整组合拓扑接口。"
+    },
+    {
+     "label": "Lemma 5.4",
+     "why": "将连续映射 $f: \\mathcal{X} \\to P$ 限制到本质子复形 $P' \\subset P$ 的存在性引理，依赖有限单纯复形、子复形及开星 $O_P(v)$ 的组合拓扑基础设施。"
+    },
+    {
+     "label": "Lemma 5.5",
+     "why": "近似交换单纯映射存在性引理（同时满足单形相交、子复形保持与局部一致性的 $h_1, \\dots, h_N: P \\to Q$），依赖本质映射、开覆盖加细及单纯映射的完整组合拓扑基础设施。"
+    },
+    {
+     "label": "Claim 5.6",
+     "why": "Lemma 5.5 证明内部的局部断言，依赖于 Lemma 5.5 证明过程中选定的顶点映射 $h_i(v)$ 与子复形开星 $O_{Q'}(h_i(v))$ 结构。"
+    },
+    {
+     "label": "Corollary 5.7",
+     "why": "Lemma 5.5 取 $N=1$ 时的推论，依赖有限单纯复形、开星与单纯映射的组合拓扑基础设施。"
+    },
+    {
+     "label": "Theorem 5.8",
+     "why": "无限维 Banach 空间中稠密嵌入实现 $\\overline{\\dim}_\\mathrm{M}(f(\\mathcal{X})) = \\dim \\mathcal{X}$，需形式化单纯复形的任意精细重心细分（subdivision）、Lebesgue 数、Data 5.9 与 Condition 5.10 的无限归纳构造。"
+    },
+    {
+     "label": "Lemma 5.11",
+     "why": "marker 性质诱导的动态 Voronoi 铺砌引理，需形式化平面点集 $\\{(a, 1/\\varphi(T^a x))\\}$ 的 Voronoi 剖分、截断区间 $I_\\varphi(x,a)$ 的 Hausdorff 拓扑连续依赖性以及边界密度极限估计。"
+    },
+    {
+     "label": "Theorem 5.12",
+     "why": "动态 Pontrjagin–Schnirelmann 定理（推出 Theorem 3.12），需完整形式化单纯复形连接 $P_n * Q_n$ 及其重心细分、动态铺砌 $I_{\\varphi_n}$、Data 5.13 与 Condition 5.14 以及多步归纳构造。"
+    },
+    {
+     "label": "Claim 5.15",
+     "why": "Theorem 5.12 证明内部的局部断言，依赖于 Data 5.13、Condition 5.14 及“好区间”分解给出的 $\\Phi_{f_n, R}(\\mathcal{X})$ 覆盖数估计。"
+    },
+    {
+     "label": "Claim 5.16",
+     "why": "Theorem 5.12 证明内部的局部断言，断言由 Data 5.13、Condition 5.14 及近似交换单纯映射 $h_\\lambda$ 拼接定义的 $\\tilde{g}_{n+1,\\lambda}: P_{n+1} \\to V$ 在单纯复形上良定义且线性。"
+    },
+    {
+     "label": "Claim 5.17",
+     "why": "Theorem 5.12 证明内部的局部断言，依赖 Data 5.13、Condition 5.14 与单纯形好区间集合 $\\mathcal{J}_\\Delta$ 给出的 $\\tilde{g}_{n+1}(P_{n+1})$ 覆盖数估计。"
+    },
+    {
+     "label": "Proposition 6.1",
+     "why": "环面移位代数作用 $(\\mathcal{X}, \\sigma) \\subset ((\\mathbb{T}^r)^\\mathbb{Z}, \\sigma)$ 在 Haar 测度下的率失真维数等于射影维数 $\\mathrm{prodim}(\\mathcal{X})$，依赖 Haar 测度、率失真维数、Lemma 4.5 与 Lemma 6.4。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "紧 Abel 群同态 $f: A \\to \\mathbb{T}^r$ 下的 $\\mathrm{Widim}_\\varepsilon$ 与覆盖数下界（[Li–Liang, Lemma 4.2]），依赖局部紧 Abel 群 Pontryagin 对偶（Claim 6.3）、拓扑维数与 Gromov 球体宽度维数定理（Example 2.1）。"
+    },
+    {
+     "label": "Claim 6.3",
+     "why": "Lemma 6.2 证明内部的局部断言，利用紧 Abel 群与离散 Abel 群之间的 Pontryagin 对偶函子以及张量积 $M \\otimes \\mathbb{R}$ 构造覆盖同态的连续截面 $g: V \\to A$，Mathlib 尚未完备实现 Pontryagin 对偶定理。"
+    },
+    {
+     "label": "Lemma 6.4",
+     "why": "代数作用在 $L^1$-度量 $\\bar{d}_N$ 下的分离数下界，依赖 [Lindenstrauss–Tsukamoto 2018, Lemma 25]（Remark 4.8）、紧 Abel 群覆盖数下界（Lemma 6.2）及 $(\\mathbb{T}^r)^\\mathbb{Z}$ 乘积度量的驯顺覆盖数增长性质。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -165532,7 +165811,13 @@
      "harness_confidence": "high"
     }
    },
-   "notified": "2026-12-13T08:37:10Z"
+   "notified": "2026-12-13T08:37:10Z",
+   "appeal": {
+    "user": "Zinczinc67",
+    "issue": 3091,
+    "at": "2026-12-13T08:46:22Z",
+    "status": "open"
+   }
   },
   "A2998.claim_5": {
    "id": "A2998.claim_5",
@@ -179471,6 +179756,889 @@
      "effort": "high",
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A3067.claim_1": {
+   "id": "A3067.claim_1",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2",
+   "original": "For $m, n \\in \\mathbb{Z}$, we have $q \\mathbb{C}_m \\mathbb{C}_n - \\mathbb{C}_{m+1} \\mathbb{C}_{n-1} = \\mathbb{C}_n \\mathbb{C}_m - q \\mathbb{C}_{n-1} \\mathbb{C}_{m+1}$. In particular for $m \\in \\mathbb{Z}$, $\\mathbb{C}_m \\mathbb{C}_{m+1} = \\frac{1}{q} \\mathbb{C}_{m+1} \\mathbb{C}_m$.",
+   "plain": "对任意整数 $m, n \\in \\mathbb{Z}$ 及对称函数 $P \\in \\Lambda$，算子 $\\mathbb{C}_m$ 满足交换关系 $q \\mathbb{C}_m(\\mathbb{C}_n(P)) - \\mathbb{C}_{m+1}(\\mathbb{C}_{n-1}(P)) = \\mathbb{C}_n(\\mathbb{C}_m(P)) - q \\mathbb{C}_{n-1}(\\mathbb{C}_{m+1}(P))$；特别地，对任意 $m \\in \\mathbb{Z}$，有 $\\mathbb{C}_m(\\mathbb{C}_{m+1}(P)) = q^{-1} \\mathbb{C}_{m+1}(\\mathbb{C}_m(P))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_2": {
+   "id": "A3067.claim_2",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Corollary 3.4",
+   "original": "For $m \\in \\mathbb{Z}$, $\\mathbb{B}_m \\mathbb{B}_n - q \\mathbb{B}_{m+1} \\mathbb{B}_{n-1} = q \\mathbb{B}_n \\mathbb{B}_m - \\mathbb{B}_{n-1} \\mathbb{B}_{m+1}$. In particular, letting $n = m+1$ gives $\\mathbb{B}_m \\mathbb{B}_{m+1} = q \\mathbb{B}_{m+1} \\mathbb{B}_m$.",
+   "plain": "对任意整数 $m, n \\in \\mathbb{Z}$（原文隐含 $n \\in \\mathbb{Z}$）及对称函数 $P \\in \\Lambda$，算子 $\\mathbb{B}_m$ 满足 $\\mathbb{B}_m(\\mathbb{B}_n(P)) - q \\mathbb{B}_{m+1}(\\mathbb{B}_{n-1}(P)) = q \\mathbb{B}_n(\\mathbb{B}_m(P)) - \\mathbb{B}_{n-1}(\\mathbb{B}_{m+1}(P))$；特别地，取 $n = m + 1$ 有 $\\mathbb{B}_m(\\mathbb{B}_{m+1}(P)) = q \\mathbb{B}_{m+1}(\\mathbb{B}_m(P))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_3": {
+   "id": "A3067.claim_3",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 3.5",
+   "original": "If $m + n > 0$, then $\\mathbb{B}_n \\mathbb{C}_m = q \\mathbb{C}_m \\mathbb{B}_n$.",
+   "plain": "对任意满足 $m + n > 0$ 的整数 $m, n \\in \\mathbb{Z}$ 及对称函数 $P \\in \\Lambda$，有 $\\mathbb{B}_n(\\mathbb{C}_m(P)) = q \\mathbb{C}_m(\\mathbb{B}_n(P))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_4": {
+   "id": "A3067.claim_4",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 3.6",
+   "original": "For $m \\in \\mathbb{Z}$, $\\mathbb{S}_m = (-q)^{m-1} \\sum_{i \\geq 0} \\mathbb{C}_{m+i} e_i^{\\perp}$.",
+   "plain": "对任意整数 $m \\in \\mathbb{Z}$ 及对称函数 $P \\in \\Lambda$，Bernstein 算子 $\\mathbb{S}_m$ 满足 $\\mathbb{S}_m(P) = (-q)^{m-1} \\sum_{i \\ge 0} \\mathbb{C}_{m+i}(e_i^{\\perp}(P))$（由于对固定 $P$ 当 $i > \\deg(P)$ 时 $e_i^{\\perp}(P) = 0$，该求和有限支集）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_5": {
+   "id": "A3067.claim_5",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 5.2",
+   "original": "$e_n[X] = \\sum_{\\alpha \\models n} C_\\alpha[X;q]$.",
+   "plain": "对任意自然数 $n \\ge 0$，初等对称函数 $e_n[X]$ 等于所有 $n$ 的合成 $\\alpha \\models n$ 对应的广义 Hall-Littlewood 对称函数 $C_\\alpha[X;q]$ 之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_6": {
+   "id": "A3067.claim_6",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 5.3",
+   "original": "For $0 \\leq k < n$, $s_{(n-k,1^k)}[X] = (-q)^{n-k-1}\\sum_{\\substack{\\alpha \\models n\\\\\\alpha_1 \\geq n-k}} C_\\alpha[X;q]$.",
+   "plain": "对任意满足 $0 \\le k < n$ 的自然数 $k, n$，钩形 Schur 函数 $s_{(n-k, 1^k)}[X]$ 等于 $(-q)^{n-k-1}$ 乘以所有首项 $\\alpha_1 \\ge n - k$ 的合成 $\\alpha \\models n$ 上 $C_\\alpha[X;q]$ 的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_7": {
+   "id": "A3067.claim_7",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 5.4",
+   "original": "For $0 \\leq k < n$, $E_{n,k}[X;q] = \\sum_{\\substack{\\mu \\vdash n\\\\\\ell(\\mu) = k}} q^{-n(\\mu)-k + M(\\mu)} \\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q C_\\mu[X;q]$, where $M(\\mu)=\\sum_{i=1}^n {m_i(\\mu)+1 \\choose 2}$ and $\\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q=(q;q)_k/\\prod_{i=1}^n (q;q)_{m_i(\\mu)}$.",
+   "plain": "对任意满足 $0 \\le k < n$ 的自然数 $k, n$，由 $e_n[X(1-z)/(1-q)] = \\sum_{j=0}^n ((z;q)_j/(q;q)_j) E_{n,j}[X;q]$ 唯一确定的对称函数 $E_{n,k}[X;q]$（当 $k=0<n$ 时 $E_{n,0}=0$）等于所有长度为 $k$ 的分拆 $\\mu \\vdash n$ 上 $q^{-n(\\mu)-k+M(\\mu)} \\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q C_\\mu[X;q]$ 的和，其中 $M(\\mu) = \\sum_{i=1}^n \\binom{m_i(\\mu)+1}{2}$，$\\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q = (q;q)_k / \\prod_{i=1}^n (q;q)_{m_i(\\mu)}$。（注：该等式在 $k = n$ 时同样成立。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "经 Python 精确有理函数符号计算验证，对所有 $1 \\le n \\le 7$、$0 \\le k < n$ 该恒等式均严格成立（无反例）。证明瓶颈在于原文证明依赖修正 Macdonald 多项式 $\\tilde{H}_\\mu[X;q,t]$ 在 $t=0$ 处的特化恒等式（包括 $e_n[X(1-z)/(1-q)]$ 的 Macdonald 展开、对偶对称性 $\\tilde{H}_\\mu[X;q,t]=\\tilde{H}_{\\mu'}[X;t,q]$、特化 $\\tilde{H}_\\mu[1-z;q,0]=(z;q)_{\\mu_1}$ 以及 $\\tilde{H}_\\mu[X;0,q]=(-1)^{n-\\ell(\\mu)}q^{n(\\mu)+n-\\ell(\\mu)}C_\\mu[X;q]$），Mathlib v4.36.0 尚无 Macdonald 多项式库；若改由已证的推论 5.5（claim_8）与命题 3.2（claim_1）做纯代数整直，还需完整建立多元多项式商空间上 Hall-Littlewood 轨道的 $q$-多项式系数恒等式与交替算子线性无关性。"
+  },
+  "A3067.claim_8": {
+   "id": "A3067.claim_8",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Corollary 5.5",
+   "original": "For $0 \\leq k < n$, $E_{n,k}[X;q] = \\sum_{\\substack{\\alpha \\models n\\\\ \\ell(\\alpha)=k}} C_\\alpha[X;q]$.",
+   "plain": "对任意满足 $0 \\le k < n$ 的自然数 $k, n$，$E_{n,k}[X;q]$ 等于所有长度为 $k$ 的合成 $\\alpha \\models n$ 上 $C_\\alpha[X;q]$ 的和。（注：该等式在 $k = n$ 时同样成立。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_9": {
+   "id": "A3067.claim_9",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Theorem 5.6",
+   "original": "For $n \\geq 0$ and any composition $\\alpha \\models n$, $B_{\\alpha}[X;q] = \\sum_{\\beta \\leq \\alpha} q^{\\mathrm{doff}_\\alpha(DP(\\beta))} C_\\beta[X;q]$.",
+   "plain": "对任意 $n \\ge 0$ 及 $n$ 的合成 $\\alpha \\models n$，$B_\\alpha[X;q]$ 等于所有比 $\\alpha$ 更细的合成 $\\beta \\le \\alpha$ 上 $q^{\\mathrm{doff}_\\alpha(DP(\\beta))} C_\\beta[X;q]$ 的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_10": {
+   "id": "A3067.claim_10",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Lemma 5.7",
+   "original": "Let $\\gamma, \\alpha$ be compositions with $\\gamma \\le \\alpha$. Then $\\sum_{\\gamma \\leq \\beta \\leq \\alpha} (-1)^{\\ell(\\alpha) - \\ell(\\beta)} q^{\\ell(\\alpha) - \\ell(\\beta)+\\mathrm{doff}_{\\beta}(DP(\\gamma)) - \\mathrm{doff}_{\\overleftarrow{\\alpha}}(DP(\\overleftarrow{\\beta}))} = \\begin{cases} 0 & \\text{if } \\gamma < \\alpha \\\\ 1 & \\text{if } \\gamma = \\alpha \\end{cases}$.",
+   "plain": "设 $\\gamma, \\alpha \\models n$ 为满足 $\\gamma \\le \\alpha$ 的合成。则对所有满足 $\\gamma \\le \\beta \\le \\alpha$ 的合成 $\\beta$ 求和 $\\sum (-1)^{\\ell(\\alpha)-\\ell(\\beta)} q^{\\ell(\\alpha)-\\ell(\\beta) + \\mathrm{doff}_\\beta(DP(\\gamma)) - \\mathrm{doff}_{\\overleftarrow{\\alpha}}(DP(\\overleftarrow{\\beta}))}$，当 $\\gamma = \\alpha$ 时等于 $1$，当 $\\gamma < \\alpha$ 时等于 $0$。（注：原文证明第 1456 行写 $r > 1$，当 $i_1 < \\alpha_1$ 时应为 $r \\ge 1$，引理本身成立。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_11": {
+   "id": "A3067.claim_11",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Theorem 5.8",
+   "original": "For $n \\geq 0$ and for any composition $\\alpha \\models n$, $C_{\\alpha}[X;q] = \\sum_{\\beta \\leq \\alpha} (-q)^{\\ell(\\alpha)-\\ell(\\beta)} q^{-\\mathrm{doff}_{\\overleftarrow\\alpha}(DP(\\overleftarrow\\beta))} B_\\beta[X;q]$.",
+   "plain": "对任意 $n \\ge 0$ 及合成 $\\alpha \\models n$，$C_\\alpha[X;q]$ 等于所有满足 $\\beta \\le \\alpha$ 的合成 $\\beta$ 上 $(-q)^{\\ell(\\alpha)-\\ell(\\beta)} q^{-\\mathrm{doff}_{\\overleftarrow{\\alpha}}(DP(\\overleftarrow{\\beta}))} B_\\beta[X;q]$ 的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_12": {
+   "id": "A3067.claim_12",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Theorem 5.9",
+   "original": "Conjecture 4.5 is true if and only if Conjecture 4.4 is true.",
+   "plain": "对由 Haiman-Macdonald 条件唯一刻画的修正 Macdonald 多项式基 $\\tilde{H}_\\mu[X;q,t]$ 及其特征算子 $\\nabla$（$\\nabla \\tilde{H}_\\mu = t^{n(\\mu)} q^{n(\\mu')} \\tilde{H}_\\mu$），猜想 4.5（所有 $n$ 与 $\\alpha \\models n$ 上 $\\nabla(C_\\alpha[X;q])$ 的停车函数展开）成立当且仅当猜想 4.4（所有 $n$ 与 $\\alpha \\models n$ 上 $\\nabla(B_\\alpha[X;q])$ 的停车函数展开）成立。（注：原文猜想 4.4 式 (4.5) 印作 $t^{\\mathrm{area}(w)}$，按上下文及定理 5.9 证明第 1527 行即 $t^{\\mathrm{area}(D)}$；左右两边作为 $n$ 次齐次对称函数通过前 $n$ 个变量 $x_1,\\dots,x_n$ 的求值同构比较。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_13": {
+   "id": "A3067.claim_13",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Corollary 5.10",
+   "original": "Conjecture 4.2 is true if and only if Conjecture 4.3 is true.",
+   "plain": "对修正 Macdonald 多项式基 $\\tilde{H}_\\mu[X;q,t]$ 及其特征算子 $\\nabla$，猜想 4.2（所有 $n$ 与 $\\alpha \\models n$ 上 $\\langle \\nabla(B_\\alpha[X;q]), e_n[X] \\rangle$ 的 Dyck 路展开）成立当且仅当猜想 4.3（所有 $n$ 与 $\\alpha \\models n$ 上 $\\langle \\nabla(C_\\alpha[X;q]), e_n[X] \\rangle$ 的 Dyck 路展开）成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3063.claim_1": {
+   "id": "A3063.claim_1",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Hereditary property",
+   "original": "An s-biplex is hereditary -- any induced subgraph of the s-biplex remains an s-biplex. (line 354)",
+   "plain": "第262行有同一表述。第351行规定 s 为 positive integer，故限定 0<s。诱导子图即左右部各取子集 X'⊆X、Y'⊆Y。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3063.claim_2": {
+   "id": "A3063.claim_2",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 1",
+   "original": "Given a partial solution P=P_L∪P_R, each s-biplex induced by B⊇P satisfies |B_L|≤min_{u∈P_R}|N_G(u)|+s and |B_R|≤min_{u∈P_L}|N_G(u)|+s. (lines 1571-1574)",
+   "plain": "第351行给出 0<s。N_G(u) 为全图邻居集。min 上界在集合非空时等价于逐点全称上界；一边为空时原文 min 无定义，Lean 用 ∀ 的真空形式表达该读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3063.claim_3": {
+   "id": "A3063.claim_3",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 2",
+   "original": "Given a partial solution P=P_L∪P_R and P_R (resp. P_L) is fixed, each s-biplex induced by B⊇P satisfies |B_L|≤|P_L|+|∩_{v∈P_R}N_{C_L}(v)|+Σ_{u_i∈P_R}min{s-|N̄_{P_L}(u_i)|,|N̄_{C_L}(u_i)|} (resp. |B_R|≤|P_R|+|∩_{v∈P_L}N_{C_R}(v)|+Σ_{u_i∈L}min{s-|N̄_{P_R}(u_i)|,|N̄_{C_R}(u_i)|}). (lines 1596-1602)",
+   "plain": "照印刷版审计：第二求和域的 L 按第305行是全图左部顶点集，Lean 以 Finset.univ 的 α 表示全图左部，不是 P_L，也不是当前子图内部的局部集；本条仅审计此字面结论，不能推广为 proof 第1611-1613行或 algorithm 中拟修的 P_L/Pμ∪Cμ 读法。第351行给出 0<s；第700行 P、C 不交写入左右两式；第1557行 ub 为 B 两侧有效上界写入 |B_L|≤ub_L、|B_R|≤ub_R；第1543-1546行与第717行给出 P⊆B⊆P∪C；第1589行给出 fixed 定义。整数减法不截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3063.claim_4": {
+   "id": "A3063.claim_4",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 3",
+   "original": "Given a partial solution P and a positive integer lb, each s-biplex induced by B⊇P such that |B|>lb satisfies |B_L|≥lb+1-ub_R, and |B_R|≥lb+1-ub_L. (lines 1632-1642)",
+   "plain": "第351行给出 0<s，第1634行给出 0<lb。|B|=|B_L|+|B_R|。ub_L、ub_R 按第1557行的定义即为单侧上界，其有效性 |B_L|≤ub_L、|B_R|≤ub_R 与证明第1647行一致，现写为前提。lb+1-ub 按整数表达。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3063.claim_5": {
+   "id": "A3063.claim_5",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 1",
+   "original": "If there exists a vertex u ∈ C_L (resp. u ∈ C_R) such that |N(u)|+s<lb_R (resp. |N(u)|+s<lb_L), then u is not included in any s-biplexes B with |B_R|≥lb_R (resp. |B_L|≥lb_L). (lines 1745-1749)",
+   "plain": "第351行给出 0<s。左右两版以合取表达。‘不被包含’等价于：B 为 s-biplex 且 u∈B 时对侧基数必小于相应 lb。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3063.claim_6": {
+   "id": "A3063.claim_6",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 3",
+   "original": "If |P_R|+|C_R|=lb_R (resp. |P_L|+|C_L|=lb_L), then P_R∪C_R (resp. P_L∪C_L) must be included by any s-biplex that contains P. (lines 1783-1785)",
+   "plain": "第351行给出 0<s。左端为两卡之和而非并集卡。按第700行 P、C 不交、 第717行分支语境和第1736行单侧界语境，B 满足 P⊆B⊆P∪C 且相关侧达到下界；每侧只要求相关下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3063.claim_7": {
+   "id": "A3063.claim_7",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 4",
+   "original": "If either lb_L>ub_L or lb_R>ub_R, then there does not exist an s-biplex that contains P and meets the constraints. (lines 1799-1801)",
+   "plain": "第351行给出 0<s。满足约束按第1556-1558行译为两边基数分别在下界与上界之间，且 P⊆B、B 为 s-biplex。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3063.claim_8": {
+   "id": "A3063.claim_8",
+   "form": "A3063",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 5",
+   "original": "Each pair of vertices u,v∈L (resp. u,v∈R) with |N(u)∩N(v)|<lb_R-2s (resp. |N(u)∩N(v)|<lb_L-2s) can not be simultaneously included in any s-biplex that meets the constraints. (lines 1804-1809)",
+   "plain": "第351行给出 0<s。左右两版合取。u、v 为任意一对同侧顶点，涵盖 u=v 的情形；公共邻居为全图交集过滤集；lb-2s 按整数表达。相关侧下界与 s-biplex 性是同节语境，不加无关上界或阈值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3063,
+    "at": "2026-12-13T08:47:43Z",
+    "module": "Audit.A3063",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3069.claim_1": {
+   "id": "A3069.claim_1",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 2.5",
+   "original": "Let $X$ and $Y$ be random variables taking values in measurable spaces $\\mathcal{X}$ and $\\mathcal{Y}$. If $f:\\mathcal{Y}\\to \\mathcal{Z}$ is a measurable map, then $I(X; f(Y)) \\leq I(X;Y)$.",
+   "plain": "数据处理不等式（Lemma 2.5）：设 $X, Y$ 分别为固定概率空间 $(\\Omega, \\mathbb{P})$ 上取值于可测空间 $\\mathcal{X}, \\mathcal{Y}$ 的随机变量，若 $f: \\mathcal{Y} \\to \\mathcal{Z}$ 为可测映射，则互信息满足 $I(X; f(Y)) \\leq I(X; Y)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_2": {
+   "id": "A3069.claim_2",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 2.6",
+   "original": "Let $\\mathcal{X}$ and $\\mathcal{Y}$ be finite sets and $(X_n,Y_n)$ a sequence of random variables taking values in $\\mathcal{X}\\times \\mathcal{Y}$. If $(X_n,Y_n)$ converges to some $(X,Y)$ in law, then $I(X_n;Y_n)$ converges to $I(X;Y)$.",
+   "plain": "依分布收敛推出互信息收敛（Lemma 2.6）：设 $\\mathcal{X}, \\mathcal{Y}$ 为有限集（赋全子集 $\\sigma$-代数），$(X_n, Y_n)$ 为取值于 $\\mathcal{X} \\times \\mathcal{Y}$ 的随机变量序列；若 $(X_n, Y_n)$ 依分布收敛于 $(X, Y)$，则 $I(X_n; Y_n) \\to I(X; Y)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_3": {
+   "id": "A3069.claim_3",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 2.7",
+   "original": "Let $X,Y,Z$ be random variables taking values in finite sets $\\mathcal{X},\\mathcal{Y},\\mathcal{Z}$ respectively. Suppose $X$ and $Y$ are conditionally independent given $Z$, namely for every $x\\in \\mathcal{X}$, $y\\in \\mathcal{Y}$ and $z\\in \\mathcal{Z}$ with $\\mathbb{P}(Z=z)\\neq 0$ we have $\\mathbb{P}(X=x, Y=y|Z=z) = \\mathbb{P}(X=x|Z=z) \\mathbb{P}(Y=y|Z=z)$. Then $I(X, Y; Z) \\leq I(X;Z) + I(Y;Z)$.",
+   "plain": "条件独立下的互信息次可加性（Lemma 2.7）：设 $X, Y, Z$ 分别取值于有限集 $\\mathcal{X}, \\mathcal{Y}, \\mathcal{Z}$；若 $X$ 与 $Y$ 在给定 $Z$ 条件下条件独立（即对所有满足 $\\mathbb{P}(Z=z)\\neq 0$ 的 $x,y,z$ 有 $\\mathbb{P}(X=x,Y=y|Z=z)=\\mathbb{P}(X=x|Z=z)\\mathbb{P}(Y=y|Z=z)$），则 $I(X,Y;Z) \\leq I(X;Z) + I(Y;Z)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_4": {
+   "id": "A3069.claim_4",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 2.8",
+   "original": "In the above setting $I(\\mu,\\nu)$ is a concave function of $\\mu(x)$ for fixed $\\nu(y|x)$ and a convex function of $\\nu(y|x)$ for fixed $\\mu(x)$. Namely for $0\\leq t\\leq 1$: $I((1-t)\\mu_1+t\\mu_2, \\nu) \\geq (1-t) I(\\mu_1,\\nu) + t I(\\mu_2,\\nu)$, $I(\\mu, (1-t)\\nu_1+t\\nu_2) \\leq (1-t) I(\\mu,\\nu_1) + t I(\\mu,\\nu_2)$.",
+   "plain": "互信息的凹凸性（Lemma 2.8）：对有限集 $\\mathcal{X}, \\mathcal{Y}$ 上的边缘分布 $\\mu$ 与条件分布 $\\nu(y|x)$，当固定 $\\nu$ 时 $I(\\mu,\\nu)$ 关于 $\\mu$ 是凹函数，当固定 $\\mu$ 时 $I(\\mu,\\nu)$ 关于 $\\nu$ 是凸函数，即对 $0\\leq t\\leq 1$ 有 $I((1-t)\\mu_1+t\\mu_2,\\nu) \\geq (1-t)I(\\mu_1,\\nu)+tI(\\mu_2,\\nu)$ 且 $I(\\mu,(1-t)\\nu_1+t\\nu_2) \\leq (1-t)I(\\mu,\\nu_1)+tI(\\mu,\\nu_2)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_5": {
+   "id": "A3069.claim_5",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Claim 3.5",
+   "original": "There exist a positive number $L$, a positive integer $M$ and an $L$-Lipschitz map $\\varphi:(\\mathcal{X},d) \\to ([0,1]^M, \\|\\cdot\\|_\\infty)$ such that if $x,y\\in \\mathcal{X}$ satisfy $\\|\\varphi(x)-\\varphi(y)\\|_\\infty < 1$ then $d(x,y) < \\varepsilon$.",
+   "plain": "向单位立方体的 Lipschitz 映射构造（Claim 3.5）：对任意紧度量空间 $(\\mathcal{X}, d)$ 与 $\\varepsilon > 0$，存在 $L > 0$、正整数 $M \\geq 1$ 及 $L$-Lipschitz 映射 $\\varphi: (\\mathcal{X}, d) \\to ([0,1]^M, \\|\\cdot\\|_\\infty)$，使得对所有 $x, y \\in \\mathcal{X}$，若 $\\|\\varphi(x) - \\varphi(y)\\|_\\infty < 1$ 则 $d(x, y) < \\varepsilon$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_6": {
+   "id": "A3069.claim_6",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 3.10",
+   "original": "Let $(\\mathcal{X}, d)$ be a compact metric space. There exists a metric $d'$ on $\\mathcal{X}$ such that $d'(x,y) \\leq d(x,y)$ and $(\\mathcal{X},d')$ has the tame growth of covering numbers. In particular every compact metrizable space admits a metric having the tame growth of covering numbers.",
+   "plain": "驯顺覆盖数增长度量的存在性（Lemma 3.10）：设 $(\\mathcal{X}, d)$ 为紧度量空间，则存在与 $(\\mathcal{X}, d)$ 拓扑相容的度量 $d'$，使得对任意 $x, y \\in \\mathcal{X}$ 有 $d'(x, y) \\leq d(x, y)$ 且 $(\\mathcal{X}, d')$ 具有驯顺的覆盖数增长（即对任意 $\\delta > 0$ 有 $\\lim_{\\varepsilon \\to 0^+} \\varepsilon^\\delta \\log_2 \\#(\\mathcal{X}, d', \\varepsilon) = 0$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_7": {
+   "id": "A3069.claim_7",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Claim 4.2",
+   "original": "Let $a_1,\\dots, a_N$ and $m$ be positive integers. Let $B^\\circ_n=B^\\circ_{r_n}(x_n)$ $(1\\leq n\\leq N)$ be open balls in $\\mathcal{X}$ of radius $r_n<\\delta$. If $\\mathcal{X} = \\{\\sum_{n=1}^N a_n 1_{B^\\circ_n} \\geq m\\}$ then $\\mathcal{H}_{6\\delta}^s(\\mathcal{X},d) \\leq m^{-1} 6^s \\sum_{n=1}^N a_n r_n^s$.",
+   "plain": "加权有限开球 Vitali 覆盖不等式（Claim 4.2）：设 $(\\mathcal{X}, d)$ 为紧度量空间，$\\delta > 0$，$s \\geq 0$，$a_1, \\dots, a_N, m$ 为正整数，$B_n^\\circ = B_{r_n}^\\circ(x_n)$（$0 \\leq r_n < \\delta$）为开球；若对所有 $y \\in \\mathcal{X}$ 有 $\\sum_{n=1}^N a_n 1_{B_n^\\circ}(y) \\geq m$，则 $\\mathcal{H}_{6\\delta}^s(\\mathcal{X}, d) \\leq m^{-1} 6^s \\sum_{n=1}^N a_n r_n^s$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_8": {
+   "id": "A3069.claim_8",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "$\\mathcal{H}_{6\\delta}^s(\\mathcal{X},d) \\leq 6^s \\lambda^s_\\delta(\\mathcal{X},d)$.",
+   "plain": "加权 Hausdorff 容度比较不等式（Lemma 4.1）：对任意紧度量空间 $(\\mathcal{X}, d)$、$\\delta > 0$ 与 $s \\geq 0$，有 $\\mathcal{H}_{6\\delta}^s(\\mathcal{X}, d) \\leq 6^s \\lambda_\\delta^s(\\mathcal{X}, d)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_9": {
+   "id": "A3069.claim_9",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 4.3",
+   "original": "There exists a Borel measure $\\mu$ on $\\mathcal{X}$ satisfying $\\mu(X)= \\lambda^s_\\delta(\\mathcal{X},d)$ and $\\mu(E) \\leq (\\mathrm{diam}\\, E)^s$ for all $E\\subset \\mathcal{X}$ with $\\mathrm{diam}\\, E < \\delta$.",
+   "plain": "Howroyd–Frostman 引理（Lemma 4.3）：对任意紧度量空间 $(\\mathcal{X}, d)$、$\\delta > 0$ 与 $s \\geq 0$，存在 $\\mathcal{X}$ 上的 Borel 测度 $\\mu$，满足 $\\mu(\\mathcal{X}) = \\lambda_\\delta^s(\\mathcal{X}, d)$ 且对所有满足 $\\mathrm{diam}\\, E < \\delta$ 的子集 $E \\subset \\mathcal{X}$ 有 $\\mu(E) \\leq (\\mathrm{diam}\\, E)^s$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_10": {
+   "id": "A3069.claim_10",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Corollary 4.4",
+   "original": "Let $0<c<1$. We can choose $\\delta_0 = \\delta_0(c)\\in (0,1)$ independent of $(\\mathcal{X}, d)$ so that for any $0<\\delta \\leq \\delta_0$ there exists a Borel probability measure $\\mu$ on $\\mathcal{X}$ satisfying $\\mu(E) \\leq (\\mathrm{diam}\\, E)^{c \\dim_{\\mathrm{H}}(\\mathcal{X},d,\\delta)}$ for all $E\\subset \\mathcal{X}$ with $\\mathrm{diam}\\, E < \\delta/6$.",
+   "plain": "定量 Frostman 引理（Corollary 4.4）：对任意 $0 < c < 1$，存在不依赖于 $(\\mathcal{X}, d)$ 的 $\\delta_0 = \\delta_0(c) \\in (0, 1)$，使得对任意非空紧度量空间 $(\\mathcal{X}, d)$ 与 $0 < \\delta \\leq \\delta_0$，存在 $\\mathcal{X}$ 上的 Borel 概率测度 $\\mu$，对所有满足 $\\mathrm{diam}\\, E < \\delta / 6$ 的子集 $E \\subset \\mathcal{X}$ 满足 $\\mu(E) \\leq (\\mathrm{diam}\\, E)^{c \\dim_{\\mathrm{H}}(\\mathcal{X}, d, \\delta)}$（按论文常规约定紧度量空间非空且 $0^0=1$、$\\mathrm{diam}(\\emptyset)^s = 0$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3069.claim_11": {
+   "id": "A3069.claim_11",
+   "form": "A3069",
+   "paper": "1901.05623",
+   "user": "lizaixi01",
+   "label": "Lemma 4.10",
+   "original": "Let $A$ be a finite set and $\\{\\mu_n\\}$ a sequence of probability measures on $A$. Suppose $\\mu_n$ converges to some $\\mu$ in the weak$^*$ topology. Then there exists a sequence of probability measures $\\pi_n$ on $A\\times A$ such that $\\pi_n$ is a coupling between $\\mu_n$ and $\\mu$ (its first and second marginals are equal to $\\mu_n$ and $\\mu$ respectively) and $\\pi_n$ converges to $(\\mathrm{id}\\times \\mathrm{id})_*\\mu$ in the weak$^*$ topology, namely $\\pi_n(a,b) \\to \\mu(a)$ if $a=b$ and $0$ if $a\\neq b$.",
+   "plain": "有限集上的弱星收敛耦合（Lemma 4.10）：设 $A$ 为有限集，$\\{\\mu_n\\}$ 为 $A$ 上弱星收敛于 $\\mu$ 的概率测度列（即逐点 $\\mu_n(x) \\to \\mu(x)$），则存在 $A \\times A$ 上的概率测度列 $\\{\\pi_n\\}$，其两个边缘分布分别为 $\\mu_n$ 与 $\\mu$，且对任意 $a, b \\in A$ 有 $\\pi_n(a, b) \\to \\mu(a)$（若 $a = b$）或 $0$（若 $a \\neq b$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3069,
+    "at": "2026-12-13T08:48:24Z",
+    "module": "Audit.A3069",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }

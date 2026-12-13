@@ -353,16 +353,44 @@ def mine(user):
         else:
             done.append(row)
     points = sum(r.get('points', 0) for r in get('lean_credits.json') if str(r.get('user', '')).lower() == u)
+    auth_errs = latest_ai_auth_errors()
     data = dict(status='ok', user=user, points=points, todo=todo_items, waiting=waiting, done=done,
                 next=todo_items[0]['next'] if todo_items else '没有要你处理的；python3 desk.py tasks 领新论文')
+    if auth_errs:
+        data['ai_auth_errors'] = auth_errs
     if JSON:
         return out(data)
     print(f'@{user}：{points} 分')
+    if auth_errs:
+        print('\n⚠ 审计台 AI 密钥异常（401/403，请维护者检查对应 GitHub Secret）：')
+        for e in auth_errs:
+            print(f"  {e['provider']}: {e['error']}（{e['lane']} {e['at']}）")
     for title, rows in (('要你处理', todo_items), ('等结果', waiting), ('已结束', done)):
         print(f'\n{title} {len(rows)} 项：')
         for r in rows:
             print(f"  {r.get('claim') or r.get('paper'):16} {r['status']:10} {r.get('next', '')}" + (f"\n      why：{r['why'][:200]}" if r.get('why') else ''))
     print('\n下一步：' + data['next'])
+
+
+def latest_ai_auth_errors():
+    """读取 data/ai_usage.json 各车道最近一轮的 401/403 密钥报错；恢复后新一轮无报错即自动消失。"""
+    try:
+        rows = get('ai_usage.json') or []
+    except Exception:  # noqa: BLE001
+        return []
+    latest_by_lane = {}
+    for r in rows:
+        if isinstance(r, dict) and r.get('at'):
+            lane = r.get('lane') or 'all'
+            if lane not in latest_by_lane or str(r['at']) >= str(latest_by_lane[lane]['at']):
+                latest_by_lane[lane] = r
+    out_errs, seen = [], set()
+    for lane, r in sorted(latest_by_lane.items()):
+        for provider, err in sorted((r.get('auth_errors') or {}).items()):
+            if provider not in seen:
+                seen.add(provider)
+                out_errs.append(dict(provider=provider, error=str(err), lane=lane, at=r.get('at', '')))
+    return out_errs
 
 
 def check(path):

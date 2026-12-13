@@ -250,6 +250,7 @@
   "qwen3.8-2.4t-a95b": "Alibaba",
   "qwen3.8-27b": "Alibaba",
   "qwen3.8-flash": "Alibaba",
+  "qwen3.8-max": "Alibaba",
   "qwen3.8-max-0902": "Alibaba",
   "qwen3.8-max-prime": "Alibaba",
   "qwen4-35b-a3b": "Alibaba",

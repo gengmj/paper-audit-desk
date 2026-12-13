@@ -4197,13 +4197,6 @@
   "user": "ff66ccff",
   "at": "2026-12-10T10:15:28Z"
  },
- "1008.0828": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T04:54:55Z",
-  "issue": 2831,
-  "version": "v2"
- },
  "1108.3887": {
   "status": "done",
   "auditors": [
@@ -4326,13 +4319,6 @@
   "at": "2026-12-13T06:26:48Z",
   "issue": 2963,
   "version": "v4"
- },
- "1901.05623": {
-  "user": "lizaixi01",
-  "status": "claimed",
-  "at": "2026-12-13T06:27:47Z",
-  "issue": 2965,
-  "version": "v1"
  },
  "math/0605185": {
   "user": "ZXHYCZX",
@@ -4518,13 +4504,6 @@
    }
   ]
  },
- "2409.18473": {
-  "user": "KEYLUNdhdh",
-  "status": "claimed",
-  "at": "2026-12-13T07:40:21Z",
-  "issue": 3035,
-  "version": "v2"
- },
  "1609.04714": {
   "user": "tianhao2316-beep",
   "status": "claimed",
@@ -4598,8 +4577,8 @@
  "1201.0209": {
   "user": "ff66ccff",
   "status": "claimed",
-  "at": "2026-12-13T08:41:22Z",
-  "issue": 3093,
+  "at": "2026-12-13T08:49:17Z",
+  "issue": 3098,
   "version": "v2"
  },
  "1511.03171": {
