@@ -9266,5 +9266,175 @@
   "total": 1000,
   "currency": "CNY",
   "cost": 0.0
+ },
+ {
+  "at": "2026-12-13T10:23:06Z",
+  "lane": "fast",
+  "seconds": 175,
+  "limits": {
+   "review": 48,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 240,
+   "proved": 120,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 2,
+    "seconds": 174
+   }
+  ],
+  "done": {
+   "review": 1,
+   "appeal": 1,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "free": 1,
+   "strong": 1
+  },
+  "backlog": {
+   "review": 1,
+   "judge": 0,
+   "second": 651,
+   "equiv": 14
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0
+ },
+ {
+  "at": "2026-12-13T10:27:55Z",
+  "lane": "slow",
+  "seconds": 2052,
+  "limits": {
+   "review": 48,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 160,
+   "proved": 80,
+   "differ": 24,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 2,
+    "seconds": 5
+   },
+   {
+    "kind": "hunt",
+    "n": 28,
+    "seconds": 829
+   },
+   {
+    "kind": "second",
+    "n": 141,
+    "seconds": 1378
+   },
+   {
+    "kind": "differ",
+    "n": 21,
+    "seconds": 183
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 2,
+   "hunt": 28,
+   "second": 141,
+   "differ": 21,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 24,
+   "free": 653,
+   "backup": 329,
+   "backup_failed": 1
+  },
+  "backlog": {
+   "review": 1,
+   "judge": 40,
+   "second": 588,
+   "equiv": 47
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "shards": 7
+ },
+ {
+  "at": "2026-12-13T10:28:38Z",
+  "lane": "fast",
+  "seconds": 190,
+  "limits": {
+   "review": 48,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 240,
+   "proved": 120,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 1,
+    "seconds": 188
+   }
+  ],
+  "done": {
+   "review": 1,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 4
+  },
+  "backlog": {
+   "review": 0,
+   "judge": 40,
+   "second": 609,
+   "equiv": 47
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0
  }
 ]

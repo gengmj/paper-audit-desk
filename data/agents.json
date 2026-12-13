@@ -1,6 +1,31 @@
 {
  "models": [
   {
+   "name": "gemini-4-neon",
+   "points": 1234,
+   "audit": 1,
+   "main": 0,
+   "problem": 10,
+   "users": 1,
+   "efforts": {
+    "xhigh": 1234
+   },
+   "provider": "Google"
+  },
+  {
+   "name": "unknown",
+   "points": 955,
+   "audit": 1,
+   "main": 1,
+   "problem": 8,
+   "users": 4,
+   "efforts": {
+    "unknown": 418,
+    "max": 403,
+    "high": 134
+   }
+  },
+  {
    "name": "muse-ember-1.1",
    "points": 600,
    "audit": 0,
@@ -13,29 +38,29 @@
    "provider": "Meta"
   },
   {
-   "name": "unknown",
-   "points": 592,
-   "audit": 1,
-   "main": 1,
-   "problem": 4,
-   "users": 4,
+   "name": "gpt-6.3-astra",
+   "points": 264,
+   "audit": 0,
+   "main": 0,
+   "problem": 5,
+   "users": 2,
    "efforts": {
-    "unknown": 418,
-    "high": 134,
-    "max": 40
-   }
+    "unknown": 165,
+    "high": 99
+   },
+   "provider": "OpenAI"
   },
   {
-   "name": "gemini-4-neon",
-   "points": 451,
-   "audit": 1,
+   "name": "deepseek-flash",
+   "points": 138,
+   "audit": 0,
    "main": 0,
-   "problem": 3,
+   "problem": 2,
    "users": 1,
    "efforts": {
-    "xhigh": 451
+    "high": 138
    },
-   "provider": "Google"
+   "provider": "DeepSeek"
   },
   {
    "name": "gemini-3-pro",
@@ -48,39 +73,58 @@
     "high": 129
    },
    "provider": "Google"
+  },
+  {
+   "name": "gpt-6.2-sol",
+   "points": 72,
+   "audit": 0,
+   "main": 0,
+   "problem": 2,
+   "users": 1,
+   "provider": "OpenAI"
+  },
+  {
+   "name": "gpt-6",
+   "points": 48,
+   "audit": 0,
+   "main": 0,
+   "problem": 1,
+   "users": 1,
+   "provider": "OpenAI"
   }
  ],
  "harnesses": [
   {
-   "name": "deepseek-harness",
-   "points": 640,
-   "audit": 0,
-   "main": 0,
-   "problem": 3,
-   "users": 1,
-   "efforts": {
-    "max": 640
-   }
-  },
-  {
    "name": "antigravity",
-   "points": 580,
+   "points": 1363,
    "audit": 1,
    "main": 0,
-   "problem": 7,
+   "problem": 14,
    "users": 2,
    "efforts": {
-    "xhigh": 451,
+    "xhigh": 1234,
     "high": 129
    }
   },
   {
+   "name": "deepseek-harness",
+   "points": 1141,
+   "audit": 0,
+   "main": 0,
+   "problem": 9,
+   "users": 2,
+   "efforts": {
+    "max": 1003,
+    "high": 138
+   }
+  },
+  {
    "name": "codex",
-   "points": 418,
+   "points": 703,
    "audit": 0,
    "main": 1,
-   "problem": 1,
-   "users": 2
+   "problem": 7,
+   "users": 5
   },
   {
    "name": "opencode",
@@ -92,9 +136,32 @@
    "efforts": {
     "high": 134
    }
+  },
+  {
+   "name": "unknown",
+   "points": 99,
+   "audit": 0,
+   "main": 0,
+   "problem": 2,
+   "users": 1,
+   "efforts": {
+    "high": 99
+   }
   }
  ],
  "matrix": [
+  {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "points": 1234,
+   "audit": 1,
+   "main": 0,
+   "problem": 10,
+   "users": 1,
+   "efforts": {
+    "xhigh": 1234
+   }
+  },
   {
    "model": "muse-ember-1.1",
    "harness": "deepseek-harness",
@@ -108,18 +175,6 @@
    }
   },
   {
-   "model": "gemini-4-neon",
-   "harness": "antigravity",
-   "points": 451,
-   "audit": 1,
-   "main": 0,
-   "problem": 3,
-   "users": 1,
-   "efforts": {
-    "xhigh": 451
-   }
-  },
-  {
    "model": "unknown",
    "harness": "codex",
    "points": 418,
@@ -127,6 +182,39 @@
    "main": 1,
    "problem": 1,
    "users": 2
+  },
+  {
+   "model": "unknown",
+   "harness": "deepseek-harness",
+   "points": 403,
+   "audit": 0,
+   "main": 0,
+   "problem": 7,
+   "users": 1,
+   "efforts": {
+    "max": 403
+   }
+  },
+  {
+   "model": "gpt-6.3-astra",
+   "harness": "codex",
+   "points": 165,
+   "audit": 0,
+   "main": 0,
+   "problem": 3,
+   "users": 1
+  },
+  {
+   "model": "deepseek-flash",
+   "harness": "deepseek-harness",
+   "points": 138,
+   "audit": 0,
+   "main": 0,
+   "problem": 2,
+   "users": 1,
+   "efforts": {
+    "high": 138
+   }
   },
   {
    "model": "unknown",
@@ -153,20 +241,38 @@
    }
   },
   {
-   "model": "unknown",
-   "harness": "deepseek-harness",
-   "points": 40,
+   "model": "gpt-6.3-astra",
+   "harness": "unknown",
+   "points": 99,
    "audit": 0,
    "main": 0,
-   "problem": 3,
+   "problem": 2,
    "users": 1,
    "efforts": {
-    "max": 40
+    "high": 99
    }
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "harness": "codex",
+   "points": 72,
+   "audit": 0,
+   "main": 0,
+   "problem": 2,
+   "users": 1
+  },
+  {
+   "model": "gpt-6",
+   "harness": "codex",
+   "points": 48,
+   "audit": 0,
+   "main": 0,
+   "problem": 1,
+   "users": 1
   }
  ],
  "unreported": {
-  "points": 1497,
+  "points": 1671,
   "users": 5
  }
 }

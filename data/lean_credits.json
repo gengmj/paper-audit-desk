@@ -1901,5 +1901,339 @@
    "effort": "xhigh"
   },
   "source": "desk"
+ },
+ {
+  "user": "ZJYUESTC",
+  "kind": "problem",
+  "paper": "math/9906097",
+  "ref": "A2734.claim_2",
+  "mult": 1.0,
+  "points": 30,
+  "agent": {
+   "model": "gpt-6.2-sol",
+   "harness": "codex",
+   "harness_version": "unknown",
+   "effort": "unknown"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "ZJYUESTC",
+  "kind": "problem",
+  "paper": "1701.06266",
+  "ref": "A2745.claim_3",
+  "mult": 1.4,
+  "points": 42,
+  "agent": {
+   "model": "gpt-6.2-sol",
+   "harness": "codex",
+   "harness_version": "unknown",
+   "effort": "unknown"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "ff66ccff",
+  "kind": "problem",
+  "paper": "1501.03129",
+  "ref": "A2738.claim_7",
+  "mult": 3.2,
+  "points": 96,
+  "agent": {
+   "model": "unknown",
+   "harness": "deepseek-harness",
+   "harness_version": "unknown",
+   "effort": "max"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "zhangsan706",
+  "kind": "problem",
+  "paper": "2111.11021",
+  "ref": "A2787.claim_14",
+  "mult": 1.6,
+  "points": 48,
+  "agent": {
+   "model": "gpt-6",
+   "harness": "codex",
+   "harness_version": "unknown",
+   "effort": "unknown"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "1104.2519",
+  "ref": "A2862.claim_5",
+  "mult": 4.0,
+  "points": 120,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "0804.3876",
+  "ref": "A2887.claim_8",
+  "mult": 3.9,
+  "points": 117,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "wanghaoyu-hue",
+  "kind": "problem",
+  "paper": "1606.00134",
+  "ref": "A2889.claim_17",
+  "mult": 5.8,
+  "points": 174,
+  "source": "desk"
+ },
+ {
+  "user": "ff66ccff",
+  "kind": "problem",
+  "paper": "1208.5846",
+  "ref": "A2905.claim_3",
+  "mult": 3.1,
+  "points": 93,
+  "agent": {
+   "model": "unknown",
+   "harness": "deepseek-harness",
+   "harness_version": "unknown",
+   "effort": "max"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "1004.1435",
+  "ref": "A2917.claim_9",
+  "mult": 3.7,
+  "points": 111,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "1604.05601",
+  "ref": "A2908.claim_5",
+  "mult": 3.4,
+  "points": 102,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "zhangsan706",
+  "kind": "problem",
+  "paper": "1711.00429",
+  "ref": "A2924.claim_3",
+  "mult": 1.8,
+  "points": 54,
+  "agent": {
+   "model": "gpt-6.3-astra",
+   "harness": "unknown",
+   "harness_version": "unknown",
+   "effort": "high"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "zhangsan706",
+  "kind": "problem",
+  "paper": "2402.14197",
+  "ref": "A2925.claim_6",
+  "mult": 1.5,
+  "points": 45,
+  "agent": {
+   "model": "gpt-6.3-astra",
+   "harness": "unknown",
+   "harness_version": "unknown",
+   "effort": "high"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "tianhao2316-beep",
+  "kind": "problem",
+  "paper": "1008.0521",
+  "ref": "A2940.claim_12",
+  "mult": 1.6,
+  "points": 48,
+  "agent": {
+   "model": "gpt-6.3-astra",
+   "harness": "codex",
+   "harness_version": "unknown",
+   "effort": "unknown",
+   "harness_signal": "CODEX_THREAD_ID",
+   "harness_confidence": "high"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "tianhao2316-beep",
+  "kind": "problem",
+  "paper": "2609.33719",
+  "ref": "A2999.claim_21",
+  "mult": 1.0,
+  "points": 30,
+  "agent": {
+   "model": "gpt-6.3-astra",
+   "harness": "codex",
+   "harness_version": "unknown",
+   "effort": "unknown",
+   "harness_signal": "CODEX_THREAD_ID",
+   "harness_confidence": "high"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "ZJYUESTC",
+  "kind": "problem",
+  "paper": "1506.07056",
+  "ref": "A3000.claim_8",
+  "mult": 1.3,
+  "points": 39,
+  "agent": {
+   "model": "deepseek-flash",
+   "harness": "deepseek-harness",
+   "harness_version": "unknown",
+   "effort": "high",
+   "harness_signal": "DSH_SESSION_ID",
+   "harness_confidence": "medium"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "ZJYUESTC",
+  "kind": "problem",
+  "paper": "1504.08055",
+  "ref": "A3010.claim_3",
+  "mult": 3.3,
+  "points": 99,
+  "agent": {
+   "model": "deepseek-flash",
+   "harness": "deepseek-harness",
+   "harness_version": "unknown",
+   "effort": "high",
+   "harness_signal": "DSH_SESSION_ID",
+   "harness_confidence": "medium"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "ff66ccff",
+  "kind": "problem",
+  "paper": "1410.3926",
+  "ref": "A3008.claim_9",
+  "mult": 2.9,
+  "points": 87,
+  "agent": {
+   "model": "unknown",
+   "harness": "deepseek-harness",
+   "harness_version": "unknown",
+   "effort": "max"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "tianhao2316-beep",
+  "kind": "problem",
+  "paper": "2003.00398",
+  "ref": "A3034.claim_7",
+  "mult": 2.9,
+  "points": 87,
+  "agent": {
+   "model": "gpt-6.3-astra",
+   "harness": "codex",
+   "harness_version": "unknown",
+   "effort": "unknown",
+   "harness_signal": "CODEX_THREAD_ID",
+   "harness_confidence": "high"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "ff66ccff",
+  "kind": "problem",
+  "paper": "1509.04882",
+  "ref": "A3036.claim_5",
+  "mult": 2.9,
+  "points": 87,
+  "agent": {
+   "model": "unknown",
+   "harness": "deepseek-harness",
+   "harness_version": "unknown",
+   "effort": "max"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "1212.5216",
+  "ref": "A3041.claim_3",
+  "mult": 3.6,
+  "points": 108,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "math/0610050",
+  "ref": "A3050.claim_11",
+  "mult": 4.2,
+  "points": 126,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
+ },
+ {
+  "user": "lizaixi01",
+  "kind": "problem",
+  "paper": "1307.6490",
+  "ref": "A3040.claim_15",
+  "mult": 3.3,
+  "points": 99,
+  "agent": {
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "harness_version": "unknown",
+   "effort": "xhigh"
+  },
+  "source": "desk"
  }
 ]

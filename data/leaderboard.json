@@ -1,16 +1,16 @@
 [
  {
   "user": "wanghaoyu-hue",
-  "points": 1177,
+  "points": 1351,
   "clue_points": 189,
-  "lean_points": 1177,
+  "lean_points": 1351,
   "early_points": 0,
   "reviewed": 122,
   "pending": 0,
   "recommended": 0,
   "lean": {
    "problem_misprint": 43,
-   "problem": 5
+   "problem": 6
   },
   "sev": {
    "实质性": 2,
@@ -20,16 +20,37 @@
   }
  },
  {
+  "user": "lizaixi01",
+  "points": 1244,
+  "clue_points": 10,
+  "lean_points": 1244,
+  "early_points": 792,
+  "reviewed": 1,
+  "pending": 0,
+  "recommended": 0,
+  "lean": {
+   "audit": 1,
+   "problem_misprint": 3,
+   "problem": 9
+  },
+  "sev": {
+   "实质性": 1,
+   "轻微": 0,
+   "笔误": 0,
+   "无确认": 0
+  }
+ },
+ {
   "user": "ff66ccff",
-  "points": 691,
+  "points": 1054,
   "clue_points": 412,
-  "lean_points": 691,
+  "lean_points": 1054,
   "early_points": 0,
   "reviewed": 94,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "problem": 2,
+   "problem": 6,
    "correct": 3,
    "problem_misprint": 2
   },
@@ -41,24 +62,25 @@
   }
  },
  {
-  "user": "lizaixi01",
-  "points": 461,
-  "clue_points": 10,
-  "lean_points": 461,
-  "early_points": 792,
-  "reviewed": 1,
+  "user": "zhangsan706",
+  "points": 446,
+  "clue_points": 554,
+  "lean_points": 446,
+  "early_points": 0,
+  "reviewed": 106,
   "pending": 0,
   "recommended": 0,
   "lean": {
    "audit": 1,
-   "problem_misprint": 3,
-   "problem": 2
+   "problem_misprint": 4,
+   "main": 2,
+   "problem": 3
   },
   "sev": {
-   "实质性": 1,
-   "轻微": 0,
-   "笔误": 0,
-   "无确认": 0
+   "实质性": 21,
+   "轻微": 23,
+   "笔误": 29,
+   "无确认": 33
   }
  },
  {
@@ -81,24 +103,41 @@
   }
  },
  {
-  "user": "zhangsan706",
-  "points": 299,
-  "clue_points": 554,
-  "lean_points": 299,
+  "user": "ZJYUESTC",
+  "points": 210,
+  "clue_points": 0,
+  "lean_points": 210,
   "early_points": 0,
-  "reviewed": 106,
+  "reviewed": 0,
   "pending": 0,
   "recommended": 0,
   "lean": {
-   "audit": 1,
-   "problem_misprint": 4,
-   "main": 2
+   "problem": 4
   },
   "sev": {
-   "实质性": 21,
-   "轻微": 23,
-   "笔误": 29,
-   "无确认": 33
+   "实质性": 0,
+   "轻微": 0,
+   "笔误": 0,
+   "无确认": 0
+  }
+ },
+ {
+  "user": "tianhao2316-beep",
+  "points": 165,
+  "clue_points": 0,
+  "lean_points": 165,
+  "early_points": 0,
+  "reviewed": 0,
+  "pending": 0,
+  "recommended": 0,
+  "lean": {
+   "problem": 3
+  },
+  "sev": {
+   "实质性": 0,
+   "轻微": 0,
+   "笔误": 0,
+   "无确认": 0
   }
  },
  {
