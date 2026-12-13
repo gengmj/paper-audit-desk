@@ -43162,6 +43162,41 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3119": {
+   "id": "A3119",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "issue": 3119,
+   "at": "2026-12-13T10:02:59Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Construction 2.2",
+     "why": "这是图族 F 的定义（对每个 i ∈ [d,D−1]，V_i 中恰有一个顶点在 V_{i+1} 里恰有一个邻居），不是命题。它已经被写成谓词 InFamily（见 claims.lean），供 Theorem 2.7（claim_4）的等号情形使用，所以不需要单独作 claim。"
+    },
+    {
+     "label": "Example 2.3",
+     "why": "Example 2.3 断言 Construction 2.2 的族非空（存在这样的 F_{d,D}）。它的构造依赖 V_i 取 K_1、补图 P_3 + (d−1)/2 K_2、K_{i+1} − e 这些具体图，并且最后一步『在 V_i 与 V_{i+1} 之间加边，使每个顶点的度正好是 j』没有指定唯一的配对方式；在 Lean 里既没有这些具体图的现成定义（Mathlib 无 P_3 + (d−1)/2 K_2 的补图），也无法把『加边使度正好为 j』唯一确定成一个构造，所以写不成忠实的命题。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "Lemma 2.5 断言 R(F_{d,D}) = n/2 − Σ_{i=d}^{D−1}½(1/√i − 1/√(i+1))²，其中 F_{d,D} 是 Example 2.3 构造的图；该构造没有唯一确定（见上一条），所以这个命题在 Lean 里没有确定的对象可写。它的内容其实就是『Theorem 2.4 加上恰有 D−d 条边两端度不同』，属于 Example 2.3 那个具体图的计算。"
+    },
+    {
+     "label": "Introduction, cited results (Aouchiche-Hansen-Zheng, Shearer, Alon, Bollobas-Erdos, Caporossi-Gutman-Hansen-Pavlovic, Randic, Li-Shi survey)",
+     "why": "第 1 节引用的都是他人结果：Aouchiche-Hansen-Zheng 的 R(G) ≥ d/(d+D)·n（本文改进的对象）、Shearer 的 R(G) ≥ √|V|/2、Alon 的 √|V| − 8、Bollobas-Erdos 的 R(G) ≥ √(n−1)（星图取等）、Caporossi-Gutman-Hansen-Pavlovic 用线性规划给出的 Randic 指数刻画，以及 Randic 原始定义与 Li-Shi 综述。这些是引用而非本文结论。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -217941,6 +217976,111 @@
      "effort": "unknown"
     }
    }
+  },
+  "A3119.claim_1": {
+   "id": "A3119.claim_1",
+   "form": "A3119",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.4",
+   "original": "If $G$ is an $n$-vertex graph without isolated vertices, then $$R(G) = \\frac n2 - \\sum_{uv \\in E(G)} \\frac 12\\left(\\frac 1{\\sqrt{d(u)}} -\\frac 1{\\sqrt{d(v)}} \\right)^2.$$",
+   "plain": "照原文写。两点读法：(1) Lean 里 R 用有序对定义 R = (1/2) Σ_u Σ_{v∈N(u)} 1/√(d(u)d(v))，每条边被两个方向各算一次再乘 1/2，因此右边的 Σ_{uv∈E} ½(1/√d(u) − 1/√d(v))² 写成 (1/4) Σ_u Σ_{v∈N(u)} (1/√d(u) − 1/√d(v))²（同样每边算两次，系数 1/4 = ½·½）。(2) 无孤立点写成 ∀ v, d(v) ≠ 0。hgt v 记 1/√d(v)，d(v) = nb G v 的基数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3119,
+    "at": "2026-12-13T10:02:59Z",
+    "module": "Audit.A3119",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3119.claim_2": {
+   "id": "A3119.claim_2",
+   "form": "A3119",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Observation 2.6",
+   "original": "For $1 \\le x < y < z$, we have $$\\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{z}} \\right)^2 > \\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{y}} \\right)^2 + \\left(\\frac 1{\\sqrt{y}} - \\frac 1{\\sqrt{z}} \\right)^2.$$",
+   "plain": "原文只说 1 ≤ x < y < z，没写 x,y,z 是整数；论文里它们取度数（正整数），但两边只用到 1/√x 的单调性和代数恒等式，对实数同样成立，所以写成实数的 ∀（比只写整数更一般，不是弱化）。三个条件 1 ≤ x、x < y、y < z 与原文一致；不等号是严格的，与原文一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3119,
+    "at": "2026-12-13T10:02:59Z",
+    "module": "Audit.A3119",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3119.claim_3": {
+   "id": "A3119.claim_3",
+   "form": "A3119",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.1",
+   "original": "If $G$ is an $n$-vertex graph with minimum degree $d$ and maximum degree $D$, then $R(G) \\ge \\frac{\\sqrt{dD}}{d+D}n$. Equality holds only when $G$ is an $n$-vertex $(d,D)$-biregular.",
+   "plain": "「最小度 d、最大度 D」照原文拆成四条：∀v, d ≤ d(v)；∀v, d(v) ≤ D；存在度为 d 的顶点；存在度为 D 的顶点（论文的 d、D 是正整数且 d < D，见摘要，这里也带上了 0 < d 与 d < D）。(d,D)-biregular 照原文定义写成 IsBiregular：存在两个部分 A、B，互不相交、并集是全部顶点，A 上所有顶点度为 d、B 上所有顶点度为 D，且每条边都跨 A、B。等号情形是「等号成立 ⟹ biregular」这个单向蕴含，与原文的 Equality holds only when 一致。证明没走原文的 m_{ij} 记账，而是用逐边不等式：对 d ≤ i,j ≤ D 有 √(dD)(i+j) ≤ (d+D)√(ij)（等价于 (Di−dj)(di−Dj) ≤ 0），于是每条边 1/√(d(u)d(v)) ≥ √(dD)/(d+D)·(1/d(u)+1/d(v))，再用握手恒等式 Σ_u Σ_{v∈N(u)} 1/d(u) = n = Σ_u Σ_{v∈N(u)} 1/d(v) 求和，得到 R ≥ √(dD)/(d+D)·n；误差项逐项非负，等号成立迫使每条边两端度数为 d 与 D，从而 biregular。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3119,
+    "at": "2026-12-13T10:02:59Z",
+    "module": "Audit.A3119",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3119.claim_4": {
+   "id": "A3119.claim_4",
+   "form": "A3119",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.7",
+   "original": "If $G$ is an $n$-vertex connected graph with minimum degree $d$ and maximum degree $D$, then $$R(G) \\le \\frac n2- \\sum_{i=d}^{D-1}\\frac 12 \\left( \\frac 1{\\sqrt{i}} - \\frac 1{\\sqrt{i+1}}\\right)^2.$$ Equality holds only for $G \\in {\\cal F}$.",
+   "plain": "连通性用 G.Connected；最小/最大度同 claim_3 拆成四条存在性与界。等号情形里的族 F 照 Construction 2.2 的定义写成 InFamily：对每个 i ∈ [d,D−1]，恰有一个度为 i 的顶点在 V_{i+1} 中恰有一个邻居。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在把连通性变成路径、再沿路径做望远镜求和这一步。思路照原文：由 Theorem 2.4 把 R 写成 n/2 减去所有边的误差和，取一条从度 d 顶点到度 D 顶点的路径 P，在 P 上用 Observation 2.6（1/√x 的增量单调）把每段的 (1/√d(x_i) − 1/√d(x_{i+1}))² 与区间 [d(x_i), d(x_{i+1})] 上 ½(1/√j − 1/√(j+1))² 之和比较，再用「这些区间覆盖 [d,D]」得到 Σ_{i=d}^{D−1} 的下界。Mathlib 里 SimpleGraph.Connected / Reachable / Walk 都有，但要自己搭三块：(a) 从 Reachable 取一条边互不相同的路径（否则边会被重复计数）；(b) 区间覆盖后『每个 j 至少被覆盖一次，非负项之和 ≥ 望远镜和』的计数引理；(c) 等号情形要判定只有路径上相邻度差为 0 或 1，并用 Construction 2.2 的族 F（已写成 InFamily）。本段时间用在了 Theorem 2.4 与 2.1 的证明上，没有继续攻这一条；也没做系统的数值反例搜索，从文献与定理结构看这个上界应当成立，卡点纯在形式化。"
   }
  }
 }
