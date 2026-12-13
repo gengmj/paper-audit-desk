@@ -4706,5 +4706,12 @@
     "severity": "笔误"
    }
   ]
+ },
+ "2003.00398": {
+  "user": "tianhao2316-beep",
+  "status": "claimed",
+  "at": "2026-12-13T07:00:06Z",
+  "issue": 3002,
+  "version": "v1"
  }
 }
