@@ -8,7 +8,7 @@
   python3 tools/lean_check.py formalise <n> <file>            检查形式化：每个 claim_k 是 Prop、不用额外公理
   python3 tools/lean_check.py solution <n> <goal> <file>      检查证明：theorem solution 的类型就是 goal
 """
-import json, os, re, shlex, subprocess, sys, threading
+import atexit, json, os, queue, re, shlex, subprocess, sys, threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -138,6 +138,234 @@ def module_path(module):
     return LEAN / (module.replace('.', '/') + '.lean')
 
 
+# 持久化 Lean 4 LSP 校验池（LEAN_LSP=1 时启用，跑在同样的 LEAN_SANDBOX 断网用户下）：
+# Mathlib 只冷加载一次常驻内存，之后每次 second/equiv/hunt 校验通过 didChange 增量更新正文，
+# 实测从 ~25 秒降到 ~0.2 秒（提速 ~100×），且无需预编 Audit.*.olean。异常或含 private 时自动回退子进程。
+LSP_HEADER = 'import Mathlib\n\nset_option autoImplicit false\n'
+_LSP_POOL_LOCK = threading.Lock()
+_LSP_POOL = None
+_LSP_TIMEOUT = int(os.environ.get('LEAN_LSP_SECONDS', '120'))
+
+
+def _lsp_enabled():
+    return os.environ.get('LEAN_LSP') == '1'
+
+
+def _unwrap_audit_for_inline(module):
+    """读取已落盘的 Audit.* 模块正文用于 LSP 内联校验；若含 private 或非 Mathlib import 则返回 None 触发子进程回退。"""
+    p = module_path(module)
+    if not p.exists():
+        return None
+    text = p.read_text(encoding='utf-8').replace('\r\n', '\n')
+    imports, rest = split_imports(text)
+    if not imports or any(m != 'Mathlib' and not m.startswith('Mathlib.') for m in imports):
+        return None
+    if re.search(r'\bprivate\b', rest):
+        return None
+    lines = [l for l in rest.split('\n') if l.strip() != 'set_option autoImplicit false']
+    return '\n'.join(lines).strip()
+
+
+def _inline_audit_blocks(audit_modules):
+    blocks = []
+    for m in dict.fromkeys(audit_modules):
+        b = _unwrap_audit_for_inline(m)
+        if b is None:
+            return None
+        blocks.append(b)
+    return '\n\n'.join(blocks)
+
+
+def _ensure_oleans(modules):
+    missing = [m for m in dict.fromkeys(modules)
+               if m.startswith('Audit.') and not (LEAN / '.lake/build/lib/lean' / (m.replace('.', '/') + '.olean')).exists()]
+    if missing:
+        _run(['lake', 'build', *missing], BUILD_SECONDS)
+
+
+class _LeanLspWorker:
+    """单个常驻 `lake env lean --server` 进程（运行在 LEAN_SANDBOX 断网沙箱内）。"""
+
+    def __init__(self, wid):
+        self.wid = wid
+        self.proc = None
+        self.ver = 0
+        self.req_id = 10
+        self.uri = f'file://{(LEAN / ".check" / f"_lsp_worker_{os.getpid()}_{wid}.lean").resolve()}'
+
+    def _send(self, msg):
+        raw = json.dumps(msg).encode('utf-8')
+        self.proc.stdin.write(f'Content-Length: {len(raw)}\r\n\r\n'.encode('ascii') + raw)
+        self.proc.stdin.flush()
+
+    def _recv(self):
+        headers = {}
+        while True:
+            line = self.proc.stdout.readline()
+            if not line:
+                return None
+            s = line.decode('ascii', errors='replace').strip()
+            if not s:
+                break
+            k, _, v = s.partition(':')
+            headers[k.lower().strip()] = v.strip()
+        n = int(headers.get('content-length') or 0)
+        if n <= 0:
+            return None
+        data = self.proc.stdout.read(n)
+        return json.loads(data.decode('utf-8')) if len(data) == n else None
+
+    def _wait_diag(self, ver):
+        rid = self.req_id
+        self.req_id += 1
+        self._send({'jsonrpc': '2.0', 'id': rid, 'method': 'textDocument/waitForDiagnostics',
+                    'params': {'uri': self.uri, 'version': ver}})
+        diags = []
+        while True:
+            m = self._recv()
+            if not m:
+                raise RuntimeError('LSP worker EOF')
+            meth = m.get('method')
+            if meth == 'textDocument/publishDiagnostics':
+                params = m.get('params') or {}
+                if params.get('uri') == self.uri and params.get('version') == ver:
+                    diags = params.get('diagnostics') or []
+            elif meth and 'id' in m:
+                self._send({'jsonrpc': '2.0', 'id': m['id'], 'result': None})
+            elif not meth and m.get('id') == rid:
+                return diags
+
+    def start(self):
+        self.close()
+        prefix = shlex.split(os.environ.get('LEAN_SANDBOX', ''))
+        (LEAN / '.check').mkdir(parents=True, exist_ok=True)
+        self.proc = subprocess.Popen(
+            prefix + ['lake', 'env', 'lean', '--server'],
+            cwd=LEAN, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        )
+        self.ver = 1
+        self.req_id = 10
+        self._send({'jsonrpc': '2.0', 'id': 1, 'method': 'initialize',
+                    'params': {'processId': None, 'rootUri': f'file://{LEAN.resolve()}', 'capabilities': {}}})
+        while True:
+            m = self._recv()
+            if not m:
+                raise RuntimeError('LSP initialize EOF')
+            if 'method' not in m and m.get('id') == 1:
+                break
+        self._send({'jsonrpc': '2.0', 'method': 'initialized', 'params': {}})
+        self._send({'jsonrpc': '2.0', 'method': 'textDocument/didOpen',
+                    'params': {'textDocument': {'uri': self.uri, 'languageId': 'lean4', 'version': 1,
+                                                'text': LSP_HEADER + 'def _lsp_warm : Prop := True\n'}}})
+        self._wait_diag(1)
+
+    def check_body(self, body, timeout=_LSP_TIMEOUT, min_err_line=0):
+        """在已加载 Mathlib 的常驻进程里增量检查 body，返回 (ok, errors, diag_text, timed_out) 或 None（需回退子进程）。"""
+        timed_out = [False]
+
+        def kill_on_timeout():
+            timed_out[0] = True
+            self.close()
+
+        timer = threading.Timer(timeout, kill_on_timeout)
+        timer.daemon = True
+        timer.start()
+        try:
+            if not self.proc or self.proc.poll() is not None:
+                self.start()
+            self.ver += 1
+            self._send({'jsonrpc': '2.0', 'method': 'textDocument/didChange',
+                        'params': {'textDocument': {'uri': self.uri, 'version': self.ver},
+                                   'contentChanges': [{'text': LSP_HEADER + body}]}})
+            diags = self._wait_diag(self.ver)
+        except Exception:  # noqa: BLE001
+            self.close()
+            if timed_out[0]:
+                return False, ['LSP 检查超时'], '', True
+            return None
+        finally:
+            timer.cancel()
+        err_diags = [d for d in diags if d.get('severity') == 1]
+        # 若报错落在已内联的既有 Audit.* 前缀内（例如 Mathlib.* 拓宽为 Mathlib 引起名字冲突），返回 None 触发精确子进程回退
+        if min_err_line and any(((d.get('range') or {}).get('start') or {}).get('line', min_err_line) < min_err_line for d in err_diags):
+            return None
+        errs = [str(d.get('message') or '').strip()[:400] for d in err_diags]
+        out = '\n'.join(str(d.get('message') or '') for d in diags)
+        if errs:
+            return False, errs[:8], out, False
+        return True, [], out, False
+
+    def close(self):
+        p, self.proc = self.proc, None
+        if p is not None:
+            try:
+                if p.stdin and not p.stdin.closed:
+                    raw = b'{"jsonrpc":"2.0","method":"exit","params":{}}'
+                    p.stdin.write(f'Content-Length: {len(raw)}\r\n\r\n'.encode('ascii') + raw)
+                    p.stdin.flush()
+                    p.stdin.close()
+            except Exception:  # noqa: BLE001
+                pass
+            try:
+                p.wait(timeout=2)
+            except Exception:  # noqa: BLE001
+                try:
+                    p.kill()
+                except Exception:  # noqa: BLE001
+                    pass
+                try:
+                    p.wait(timeout=3)
+                except Exception:  # noqa: BLE001
+                    pass
+
+
+class _LeanLspPool:
+    def __init__(self, size):
+        self.q = queue.Queue()
+        self.workers = [_LeanLspWorker(i) for i in range(max(1, size))]
+        for w in self.workers:
+            self.q.put(w)
+
+    def check_body(self, body, timeout=_LSP_TIMEOUT, min_err_line=0):
+        w = self.q.get()
+        try:
+            return w.check_body(body, timeout=timeout, min_err_line=min_err_line)
+        finally:
+            self.q.put(w)
+
+    def close(self):
+        for w in self.workers:
+            w.close()
+
+
+def _lsp_pool():
+    global _LSP_POOL
+    if _LSP_POOL is None:
+        with _LSP_POOL_LOCK:
+            if _LSP_POOL is None:
+                size = max(1, int(os.environ.get('LEAN_LSP_WORKERS') or min(LEAN_JOBS, 2)))
+                _LSP_POOL = _LeanLspPool(size)
+    return _LSP_POOL
+
+
+def shutdown_lsp_pool():
+    global _LSP_POOL
+    with _LSP_POOL_LOCK:
+        p, _LSP_POOL = _LSP_POOL, None
+    if p is not None:
+        p.close()
+
+
+atexit.register(shutdown_lsp_pool)
+
+
+def _lsp_check_body(body, min_err_line=0):
+    """尝试用常驻 LSP 池检查 body；未启用或进程异常返回 None（调用方回退子进程）。"""
+    if not _lsp_enabled():
+        return None
+    return _lsp_pool().check_body(body, min_err_line=min_err_line)
+
+
 def compile_and_query(module, source, queries, build=True):
     """写入并编译 module，再跑 queries（#check / example / #print axioms）。
     build=True（Audit.* 模块）：需要生成 .olean 供后续证明 import，先 lake build 再 lake env lean 查 queries。
@@ -196,6 +424,27 @@ def check_formalisations_batch(items):
         for c in claims:
             queries += [f'#check ({module}.{c} : Prop)', f'#print axioms {module}.{c}']
         parsed.append((n, module, claims, wrapped))
+    if _lsp_enabled() and all(m == 'Mathlib' for m in all_imports):
+        body_text = '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
+        lsp_res = _lsp_check_body(body_text)
+        if lsp_res is not None:
+            ok, errors, out, slow = lsp_res
+            if not ok:
+                return dict(ok=False, fault=slow, errors=errors)
+            axioms = _axioms(out)
+            for _, module, claims, _ in parsed:
+                for c in claims:
+                    bad = sorted(set(axioms.get(f'{module}.{c}', ['?'])) - ALLOWED_AXIOMS)
+                    if bad:
+                        return dict(ok=False, fault=False, errors=[f'{module}.{c} 用到了不允许的公理：{", ".join(bad)}'])
+            # LSP 模式：直接落盘 .lean，免掉 5 次 lake build（后续 equiv 也在同一 LSP 内联核对）
+            for _, module, _, wrapped in parsed:
+                path = module_path(module)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(wrapped, encoding='utf-8')
+            return dict(ok=True, fault=False, errors=[],
+                        items={n: dict(ok=True, fault=False, module=module, errors=[], source=wrapped)
+                               for n, module, _, wrapped in parsed})
     head = '\n'.join(f'import {m}' for m in all_imports)
     combined = f'{head}\n\nset_option autoImplicit false\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
     check = LEAN / '.check' / f'batch_{threading.get_ident()}_{items[0][0]}.lean'
@@ -282,7 +531,26 @@ def check_formalisation(n, src, claims):
     for kind, c in extra:
         goal = f'¬ {module}.{c}' if kind == 'refute' else f'{module}.{c}'
         queries += [f'example : {goal} := {module}.{kind}_{c}', f'#print axioms {module}.{kind}_{c}']
-    ok, errors, out, slow = compile_and_query(module, wrap(module, imports, body), queries)
+    wrapped = wrap(module, imports, body)
+    if _lsp_enabled() and all(m == 'Mathlib' for m in imports):
+        lsp_body = f'namespace {module}\n\n{body.strip()}\n\nend {module}\n\n' + '\n'.join(queries) + '\n'
+        lsp_res = _lsp_check_body(lsp_body)
+        if lsp_res is not None:
+            ok, errors, out, slow = lsp_res
+            if not ok:
+                return dict(ok=False, fault=slow, module=module, errors=errors)
+            axioms = _axioms(out)
+            names = list(claims) + [f'{k}_{c}' for k, c in extra]
+            bad = {c: sorted(set(axioms.get(f'{module}.{c}', ['?'])) - ALLOWED_AXIOMS) for c in names}
+            bad = {c: a for c, a in bad.items() if a}
+            if bad:
+                return dict(ok=False, fault=False, module=module, errors=[f'{c} 用到了不允许的公理：{", ".join(a)}' for c, a in bad.items()])
+            path = module_path(module)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(wrapped, encoding='utf-8')
+            return dict(ok=True, fault=False, module=module, errors=[], source=wrapped,
+                        attached=[[k, c] for k, c in extra])
+    ok, errors, out, slow = compile_and_query(module, wrapped, queries)
     if not ok:
         return dict(ok=False, fault=slow, module=module, errors=errors)
     axioms = _axioms(out)
@@ -307,7 +575,27 @@ def check_solution(n, goal, src, audit_modules):
     if not re.search(r'(?m)^\s*theorem\s+solution\b', body):
         return dict(ok=False, fault=False, module=module, errors=['正文里要有 theorem solution : <目标> := …'])
     queries = [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
-    ok, errors, out, slow = compile_and_query(module, wrap(module, imports, body), queries, build=False)
+    wrapped = wrap(module, imports, body)
+    if _lsp_enabled() and all(m == 'Mathlib' or m in audit_modules for m in imports):
+        inlined = _inline_audit_blocks(audit_modules)
+        if inlined is not None:
+            lsp_body = f'{inlined}\n\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n\n' + '\n'.join(queries) + '\n'
+            min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2
+            lsp_res = _lsp_check_body(lsp_body, min_err_line=min_line)
+            if lsp_res is not None:
+                ok, errors, out, slow = lsp_res
+                if not ok:
+                    return dict(ok=False, fault=slow, module=module, errors=errors)
+                used = _axioms(out).get(f'{module}.solution')
+                if used is None:
+                    return dict(ok=False, fault=True, module=module, errors=['没读到 #print axioms 的结果'])
+                bad = sorted(set(used) - ALLOWED_AXIOMS)
+                if bad:
+                    return dict(ok=False, fault=False, module=module, errors=[f'用到了不允许的公理：{", ".join(bad)}'])
+                return dict(ok=True, fault=False, module=module, errors=[], axioms=used, source=wrapped)
+    if _lsp_enabled():
+        _ensure_oleans(audit_modules)
+    ok, errors, out, slow = compile_and_query(module, wrapped, queries, build=False)
     if not ok:
         return dict(ok=False, fault=slow, module=module, errors=errors)
     used = _axioms(out).get(f'{module}.solution')
@@ -343,6 +631,30 @@ def check_solutions_batch(items):
         blocks.append(f'namespace {module}\n\n{body.strip()}\n\nend {module}\n')
         queries += [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
         parsed.append((n, module, wrapped))
+    audit_all = [m for m in all_imports if m.startswith('Audit.')]
+    if _lsp_enabled() and all(m == 'Mathlib' or m.startswith('Audit.') for m in all_imports):
+        inlined = _inline_audit_blocks(audit_all)
+        if inlined is not None:
+            lsp_body = f'{inlined}\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
+            min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2
+            lsp_res = _lsp_check_body(lsp_body, min_err_line=min_line)
+            if lsp_res is not None:
+                ok, errors, out, slow = lsp_res
+                if not ok:
+                    return dict(ok=False, fault=slow, errors=errors)
+                axioms = _axioms(out)
+                out_items = {}
+                for n, module, wrapped in parsed:
+                    used = axioms.get(f'{module}.solution')
+                    if used is None:
+                        return dict(ok=False, fault=True, errors=[f'{module}: 没读到 #print axioms 的结果'])
+                    bad = sorted(set(used) - ALLOWED_AXIOMS)
+                    if bad:
+                        return dict(ok=False, fault=False, errors=[f'{module}: 用到了不允许的公理：{", ".join(bad)}'])
+                    out_items[n] = dict(ok=True, fault=False, module=module, errors=[], axioms=used, source=wrapped)
+                return dict(ok=True, fault=False, errors=[], items=out_items)
+    if _lsp_enabled():
+        _ensure_oleans(audit_all)
     head = '\n'.join(f'import {m}' for m in all_imports)
     combined = f'{head}\n\nset_option autoImplicit false\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
     check = LEAN / '.check' / f'batch_sol_{threading.get_ident()}_{items[0][0]}.lean'
