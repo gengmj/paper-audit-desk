@@ -4609,5 +4609,123 @@
   "at": "2026-12-13T06:34:42Z",
   "issue": 2976,
   "version": "v1"
+ },
+ "2508.12302": {
+  "status": "done",
+  "auditors": [
+   "qyssz",
+   "zhangsan706"
+  ],
+  "user": "qyssz",
+  "at": "2026-12-10T01:46:41Z",
+  "leads": [
+   {
+    "label": "Theorem 3.1",
+    "severity": "实质性"
+   }
+  ]
+ },
+ "1008.1946": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T08:25:03Z"
+ },
+ "2002.08322": {
+  "status": "done",
+  "auditors": [
+   "ZXHYCZX",
+   "gengmj",
+   "qyssz"
+  ],
+  "user": "ZXHYCZX",
+  "at": "2026-12-10T09:05:53Z",
+  "leads": [
+   {
+    "label": "Section 5.6, Eq. (12): degree of monomials in the last step",
+    "severity": "笔误"
+   },
+   {
+    "label": "引言中 puncturing 参数 p 的定义",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1104.2519": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "gengmj"
+  ],
+  "user": "gengmj",
+  "at": "2026-12-10T07:40:26Z",
+  "leads": [
+   {
+    "label": "Unnamed lemma in proof of Proposition p:computation, converse display (lines 436-439): printed middle coefficient (v_{l_{k-1}}-v_k)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1405.2531": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T08:31:52Z",
+  "leads": [
+   {
+    "label": "Definition 2.8",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1304.6839": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T08:21:43Z",
+  "leads": [
+   {
+    "label": "Proposition prop-sph-2 case (iii) (line 994): root in (0,1) claimed H-eigenvalue for odd k",
+    "severity": "轻微"
+   },
+   {
+    "label": "Proposition prop-sph-2 case (iv) (lines 995-996) vs proof formula (line 1087)",
+    "severity": "轻微"
+   }
+  ]
+ },
+ "1306.5809": {
+  "status": "done",
+  "auditors": [
+   "ZXHYCZX",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T11:03:43Z",
+  "leads": [
+   {
+    "label": "Theorem 5.2 (Table 4)",
+    "severity": "实质性"
+   }
+  ]
+ },
+ "1102.4226": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "jty1379",
+   "qyssz"
+  ],
+  "user": "gengmj",
+  "at": "2026-12-10T12:43:42Z"
  }
 }
