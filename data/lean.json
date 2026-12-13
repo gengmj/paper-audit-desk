@@ -21970,6 +21970,22 @@
     "tries": 1,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2708": {
+   "id": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "issue": 2708,
+   "at": "2026-12-13T00:26:43Z",
+   "version": "v3",
+   "skipped": [],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -91195,6 +91211,602 @@
     "at": "2026-12-13T00:24:22Z",
     "module": "Audit.A2706",
     "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_1": {
+   "id": "A2708.claim_1",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Theorem 1 (th1)",
+   "original": "Let $\\mathcal R$ be an $\\ell$-vertex rule for some $\\ell\\ge2$. For each $n$, let $(G(m))_{m\\ge0}=(G_n^{\\mathcal R}(m))_{m\\ge0}$ be the random sequence of graphs on $\\{1,2,\\ldots,n\\}$ associated to $\\mathcal R$. Given any functions $h_L(n)$ and $h_m(n)$ that are $o(n)$, and any constant $\\delta>0$, the probability that there exist $m_1$ and $m_2$ with $L_1(G(m_1))\\le h_L(n)$, $L_1(G(m_2))\\ge\\delta n$ and $m_2\\le m_1+h_m(n)$ tends to $0$ as $n\\to\\infty$.",
+   "plain": "ℓ-vertex rule 按第355至398行的定义读：每步在过滤 F_t 上、呈现元组 v_t 与 F_{t-1} 独立且均匀（IsEllRule 中的适应性、独立性与均匀性合取），图从空图开始只加呈现顶点间的边，且呈现顶点互属不同分量时必须加至少一条边；v_m 按过渡时刻 t 到 t+1 重排编号。h_L、h_m 读作 ℕ 到 ℝ 的 o(n) 函数（Asymptotics.IsLittleO，参考函数为 n）；概率是 μ_n 下事件集测度的 toReal，随 n 到 ∞ 趋于 0；L_1 是最大分量顶点数（L1of），m₁、m₂ 为自然数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在条件概率链：Lemma 4 的 good-step 条件概率至少 α̃^ℓ/2 后需随机占优于二项分布并用 Chernoff 界、Lemma 5 需 McDiarmid 有界差不等式（在 F_m 条件与元组独立性下），本包只形式化了其中的确定性计数（claim_19、claim_25）与代数步，未完成条件集中不等式的形式化；Mathlib 有 Chernoff 界与 Azuma-Hoeffding（martingale 差的 sub-Gaussian 条件矩生成函数形式），但把 safe 元件计数转成 Doob martingale 的逐步跳跃界未拼通。反例方向试过 ER、产品规则与 Bohman-Frieze 规则的 n=300 小规模模拟（种子 12345），L_1 在 Θ(n) 步内由小到大，未见与渐近陈述冲突的证据（有限 n 模拟不能判定渐近命题）。"
+  },
+  "A2708.claim_2": {
+   "id": "A2708.claim_2",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Theorem 2 (thgu)",
+   "original": "Let $\\mathcal R$ be a merging $\\ell$-vertex rule for some $\\ell\\ge2$. For each $n$, let $(G(m))_{m\\ge0}=(G_n^{\\mathcal R}(m))_{m\\ge0}$ be the random sequence of graphs on $\\{1,2,\\ldots,n\\}$ associated to $\\mathcal R$. For each $\\eps>0$ there is a $K=K(\\eps,\\ell)$ such that $\\Pr(\\forall m\\dvtx N_{\\ge K}(m) < L_1(m)+\\eps n) \\to1$ as $n\\to\\infty$.",
+   "plain": "K 只依赖 ε 与 ℓ：量词顺序为 ∀ℓ≥2 ∀ε>0 ∃K ∀规则数据；merging 按第739至744行读作条件概率性质，用对所有 F_t 可测子集 s 的不等式展开（IsMerging）：在 s 上 C、C′ 为当前精确分量且大小至少 εn 时，下一步连通起来的条件概率至少 ε^ℓ；∀m 是对所有时刻自然数；概率趋于 1 以 μ_n 事件测度的 toReal 写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 Lemma 6 的条件合并步与随后对所有 m、k≤K 的联合界：本包未把 Lemma 6（claim_6）的条件概率估计形式化完成，也未形式化 Theorem 2 证明中由 Lemma 5、Lemma 6 与 bin 计数（claim_25）得到的好事件与确定性矛盾；merging 的条件概率在本文只以非形式化措辞给出（第741至744行），展开为子集不等式的等价性需逐字核对。反例方向试过产品规则模拟观察第二大分量，未见两个 Θ(n) 分量长期共存的证据，但小规模模拟不能判定渐近全称命题。"
+  },
+  "A2708.claim_3": {
+   "id": "A2708.claim_3",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Theorem 3 (thlg)",
+   "original": "Let $\\mathcal R$ be a merging $\\ell$-vertex rule for some $\\ell\\ge2$. If $\\mathcal R$ is locally convergent, then $\\mathcal R$ is globally convergent, and the limiting function $\\rho^{\\mathcal R}$ is continuous and satisfies $\\rho^{\\mathcal R}(t)=1-\\sum_{k\\ge1}\\rho^{\\mathcal R}_k(t)$.",
+   "plain": "locally convergent 按第276至285行读：对每个固定 k≥1、t≥0，N_k(⌊tn⌋)/n 依概率收敛到 ρ_k(t)，其中 ρ_k:[0,∞) 到 [0,1]；收敛于概率用 ConvProb 按随 n 变化的测度展开（∀ε>0 时大偏差事件概率到 0）。结论的 ρ 读作 ℝ 上满足 t≥0 时取值与单调性、且在连续点依概率收敛的函数，连续性为 [0,∞) 上的连续；级数写成 ∑' k, ρk (k+1) t（tsum）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在下界的 sprinkling 结合 Lemma 6 一步（第1010至1021行）：需由 ρ_{≤K} 的收敛与 Lemma 6 把早期大分量顶点并成一个分量，本包未完成 Lemma 6 的条件概率链（见 claim_6 的 open），上界的计数部分与下界中位数计数也未逐项拼成 Tendsto 链。反例方向：核对了 ρ(t) 定义式在 ρ_k(t)≥0 且总和至多 1 时不出现负值或发散的情形，未找到使恒等式或连续性不成立的 ρ_k 数值例子；这只是代数层面的检查。"
+  },
+  "A2708.claim_4": {
+   "id": "A2708.claim_4",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Lemma 4 (lemcreateGC)",
+   "original": "Given $0 < \\alpha\\le1$, let $\\mathcal{C}(\\alpha)$ denote the event that for all $0 \\le m \\le n^2$ and $1 \\le k \\le\\frac{\\alpha}{16} \\frac{n}{\\log n}$ the following holds: $N_{\\ge k}(m) \\ge\\alpha n$ implies $L_1(m+\\Delta) > \\frac{\\alpha}{\\ell^2} n$ for $\\Delta= \\lceil\\frac{4}{\\alpha^{\\ell-1}}\\frac{n}{k}\\rceil$. Then $\\Pr(\\mathcal{C}(\\alpha))\\ge1-n^{-1}$.",
+   "plain": "n 在原文的渐近语境中默认为使 log n 有意义的正整数，本条量化取 2≤n；Δ 读作自然数上取整 ⌈4/α^(ℓ-1) * (n/k)⌉₊；α^(ℓ-1) 为自然数幂（ℓ≥2）；N_{≥k}、L_1 按分量大小计数（Ngeof、L1of）；概率下界以 μ_n 事件测度的 toReal ≥ 1-1/n 写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在条件 Chernoff 步：条件于 F_m 后 good 步概率至少 α̃^ℓ/2（其代数部分已在 claim_20、claim_21 证明），需要把逐步计数随机占优于二项分布并用 Chernoff 界再对 m≤n^2、k 的范围作联合界（第517至535行），本包未完成条件占优的建立；Mathlib 的 Chernoff 界是对单个随机变量矩生成函数的形式，条件二项占优的接口需另行搭建。反例方向核对了参数范围 k≤αn/(16 log n) 与指数界 e^{-αn/(4k)}≤n^{-4} 的代数等价性，未发现参数反例。"
+  },
+  "A2708.claim_5": {
+   "id": "A2708.claim_5",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Lemma 5 (lemBinSize)",
+   "original": "Fix $0 < \\alpha\\le1$, $D>0$ and an integer $B\\ge2$. Define $M_k^B(m) = N_{\\ge k}(m)-N_{\\ge Bk}(m)$. Let $\\mathcal{L}(\\alpha,B,D)$ denote the event that for all $0 \\le m \\le n^2$ and $1 \\le k \\le\\min\\{\\frac{\\alpha^2e^{-4 \\ell B D}}{8 \\ell^2 B^2 D} \\frac{n}{\\log n},\\frac{n}{2B}\\}$ the following holds: $M_k^B(m) \\ge\\alpha n$ implies $M_k^B(m+\\Delta) > \\frac{\\alpha}{2 B} e^{-2 \\ell B D} n $ for every $0 \\le\\Delta\\le D \\frac{n}{k}$. Then $\\Pr(\\mathcal{L}(\\alpha,B,D))\\ge1-n^{-1}$.",
+   "plain": "M_k^B 按第549行的自然数减法读（Nbinof），Δ 为满足实数不等式 Δ≤D*n/k 的自然数；n≥2 以保证 log n>0；概率下界以 μ_n 事件测度的 toReal ≥1-1/n 写；指数 e^{-4ℓBD}、e^{-2ℓBD} 中 ℓ、B 为实数提升，D 为正实数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 McDiarmid 有界差不等式这一步（第586至602行）：safe 分量计数对单个元组坐标改变的差至多 ℓ，需要把 X 写成独立元组的函数并套有界差界，Mathlib 中未找到 McDiarmid 不等式的现成形式（有 Azuma-Hoeffding 的 sub-Gaussian martingale 形式，但转成 Doob martingale 并逐项核对条件跳跃界未完成）；本包已证明其中的指数代数步（claim_22、claim_23、claim_24）。另注证明第587行把函数变量写成 v_{m+Δ}，与记号 Δ̃ 不一致，按证明上下文读作 Δ̃。反例方向核对了指数中常数 8 与 2 的代数配平，未发现数值反例。"
+  },
+  "A2708.claim_6": {
+   "id": "A2708.claim_6",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Lemma 6 (cGC2)",
+   "original": "Let $\\mathcal{R}$ be a merging $\\ell$-vertex rule, let $\\eps>0$, let $k\\ge1$ and $m$ be integers, and set $\\Delta=2\\lceil{\\frac{2^\\ell}{\\eps^{\\ell-1}}\\frac{n}{k}}\\rceil$. Conditioned on $\\mathcal{F}_m$, with probability at least $1-\\ell\\exp(-c n/k)$ there is a component of $G(m+\\Delta)$ containing at least $N_{\\ge k}(m)-\\eps n$ vertices from $V_{\\ge k}(m)$, where $c=c(\\eps,\\ell)>0$.",
+   "plain": "存在 c>0 只依赖 ε、ℓ（量词在规则数据之前）；Conditioned on F_m 读作条件概率下界的展开：对所有 F_m 可测子集 s，μ(s∩E)≥ofReal(1-ℓ*exp(-c*n/k))*μ(s)，其中 E 为存在分量 C（isCompSet 精确分量）使 C 与时刻 m 分量大小至少 k 的顶点之交集计数至少 N_{≥k}(m)-εn（实数下界，为负时不排除平凡分量）；Δ 为 2 与自然数上取整之积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在原文第772至787行的两阶段概率估计：第一阶段每步在互异 W 分量中呈现元组的概率下界与第二阶段 merging 合并 ℓ-1 个分量的概率，原段只写 exponentially small 未展开常数与 Chernoff/McDiarmid 的具体引用，本包未补全这条条件概率链，也未逐字核对 Δ 中 2^ℓ/ε^(ℓ-1) 与概率下界 α(ε/2)^(ℓ-1) 的配平。反例方向试过产品规则模拟，未见与结论冲突的长期不合并大分量证据，但该启发式证明缺口使本条无法判为已证，也未找到可计算反例。"
+  },
+  "A2708.claim_7": {
+   "id": "A2708.claim_7",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Theorem 7 (thcont)",
+   "original": "Let $\\mathcal{R}$ be a merging $\\ell$-vertex rule. For each $n$, let $(G(m))_{m\\ge0}=(G_n^{\\mathcal R}(m))_{m\\ge0}$ be the random sequence of graphs on $\\{1,2,\\ldots,n\\}$ associated to $\\mathcal R$. Given any function $h_m(n)$ that is $o(n)$, and any constants $0\\le a<b$, the probability that there exist $m_1$ and $m_2$ with $L_1(G(m_1))\\le an$, $L_1(G(m_2))\\ge bn$ and $m_2\\le m_1+h_m(n)$ tends to $0$ as $n\\to\\infty$.",
+   "plain": "merging 与 ℓ-vertex rule 读法同 claim_2、claim_1；a、b 为满足 0≤a<b 的实常数；h_m(n) 读作 ℕ 到 ℝ 的 o(n) 函数；概率以 μ_n 事件测度的 toReal 趋于 0 写；m₁、m₂ 为自然数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明（第888至911行）用 Theorem 2（本包 claim_2，open）把 N_{≥K} 控制在 L_1+εn 内，再用式 (eqthcont) 的边数计数得到 N_{≥K}(m*)>(a+ε)n 与上界矛盾；本包未完成 Theorem 2 也未形式化 eqthcont 中由至多 C(ℓ,2)(m⁺-m*) 条新增边到分量顶点数的确定性计数步。反例方向同 claim_1 的小规模模拟（ER、产品规则与 Bohman-Frieze），未见渐近冲突证据。"
+  },
+  "A2708.claim_8": {
+   "id": "A2708.claim_8",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Corollary 8 (corcont)",
+   "original": "Let $\\mathcal{R}$ be a merging $\\ell$-vertex rule. If $\\mathcal{R}$ is globally convergent, then $\\rho^{\\mathcal{R}}$ is continuous on $[0,\\infty)$.",
+   "plain": "globally convergent 按第287至296行读，展开为 GloballyConvWith：ρ 在 t≥0 取值于 [0,1] 且单调、在 ρ 连续点 L_1(⌊tn⌋)/n 依概率收敛到 ρ(t)（ConvProb 按随 n 变化的测度展开）；结论读作 ρ 在 [0,∞) 上连续（Ici 0 内每点连续）；merging 读法同 claim_2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原证明（第929至950行）由不连续点取 a<b 夹在左右极限之间，再由全局收敛在 t±ε 的固定 ε 处得到式 (b1)，并需选 ε(n) 到 0 的对角序列与 Theorem 7（本包 claim_7，open）矛盾；本包未形式化该对角构造，也未完成 Theorem 7，因此未证。反例方向核对了单调函数在不连续点左右极限严格分离的阶性质，未发现纯阶层面的反例。"
+  },
+  "A2708.claim_9": {
+   "id": "A2708.claim_9",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: component size monotone under edge addition",
+   "original": "From monotonicity of the underlying process (proofs of Lemma 4 and Theorem 3).",
+   "plain": "G≤H 为 SimpleGraph 的边集序；compSize G v 是从 v 可达的顶点数；添加边后可达集只增，故分量大小单调。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_10": {
+   "id": "A2708.claim_10",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: L1 monotone under edge addition",
+   "original": "since $L_1(m+j-1) \\le\\beta n$ for every $1 \\le j \\le\\Delta$ by monotonicity (proof of Lemma 4); $L_1$ is increasing in m in the process.",
+   "plain": "L1of 是所有顶点分量大小的上确界（Finset.sup），逐点单调推出整体单调。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_11": {
+   "id": "A2708.claim_11",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: N_{ge k} monotone under edge addition",
+   "original": "$N_{\\ge k}(m)$ in Lemma 4 and Theorem 1 proofs, where components only grow as edges are added.",
+   "plain": "Ngeof G k 是分量大小至少 k 的顶点数；分量大小逐点单调故该计数单调。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_12": {
+   "id": "A2708.claim_12",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: N_{le k} antitone under edge addition",
+   "original": "for each $k$, the function $\\rho_{\\le k}(t)=\\sum_{j\\le k}\\rho_j(t)$ is decreasing (proof of Theorem 3).",
+   "plain": "Nleof G k 是分量大小至多 k 的顶点数；加边后分量变大，故该计数不增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_13": {
+   "id": "A2708.claim_13",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: N_{ge k} antitone in k",
+   "original": "$M_k^B(m) = N_{\\ge k}(m)-N_{\\ge Bk}(m)$ requires $N_{\\ge Bk}\\le N_{\\ge k}$ (Lemma 5 definition).",
+   "plain": "阈值提高时满足条件的顶点集缩小，计数不增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_14": {
+   "id": "A2708.claim_14",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: component size at least 1",
+   "original": "$N_1(0)=n$ and component sizes are positive counts of vertices (proof of Theorem 1).",
+   "plain": "每个顶点到自身可达，故其可达顶点计数至少为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_15": {
+   "id": "A2708.claim_15",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: exact size counts sum to n",
+   "original": "Let $N_k(G)$ denote the number of vertices of a graph $G$ in components with $k$ vertices (Introduction).",
+   "plain": "每个顶点恰属一个分量大小类；对 k=0 到 n 求和（k=0 时计数为 0）等于顶点总数 n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_16": {
+   "id": "A2708.claim_16",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof step: small and large counts partition vertices",
+   "original": "$N_{\\le k}(m)$ and $N_{\\ge k}(m)$ counts used in Theorem 3 proof (lines 1004-1008).",
+   "plain": "分量大小至多 k 与至少 k+1 是互补划分，两计数之和为 n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_17": {
+   "id": "A2708.claim_17",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 1, opening step: empty graph data",
+   "original": "Since $N_1(0)=n$ and $\\mathcal{C}(1)$ holds, we have $L_1(4n)\\ge n/\\ell^2$ (proof of Theorem 1).",
+   "plain": "空图中每个分量是单点：L1of 为 1（n≥1 时）、大小恰为 1 的计数为 n、每点分量大小为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_18": {
+   "id": "A2708.claim_18",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 5: bin count definition",
+   "original": "Define $M_k^B(m) = N_{\\ge k}(m)-N_{\\ge Bk}(m)$ (Lemma 5).",
+   "plain": "Nbinof 按原文自然数减法定义；当 B≥1 时它等于分量大小落在 [k,Bk) 的顶点计数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_19": {
+   "id": "A2708.claim_19",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 1: bin lower bound",
+   "original": "It follows that $M_k^B(m_k)=N_{\\ge k}(m_k)-N_{\\ge Bk}(m_k)\\ge\\delta n/4$ (proof of Theorem 1).",
+   "plain": "实数版本：δn/2 与 δn/4 的两个界相减（自然数减法先用阈值单调性转实数减法）得到 δn/4 下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_20": {
+   "id": "A2708.claim_20",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 4: pair collision bound",
+   "original": "the probability that (a) holds and (b) fails is at most ${\\ell\\choose2}\\tilde{\\alpha}^{\\ell-1} \\beta< \\tilde{\\alpha}^\\ell/2$ where $\\beta=\\tilde{\\alpha}/\\ell^2$ (proof of Lemma 4).",
+   "plain": "纯代数步：a 为 α̃；ℓ.choose 2 的实数提升小于 ℓ²/2 给出所需严格不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_21": {
+   "id": "A2708.claim_21",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 4: expected good steps bound",
+   "original": "$Y$ stochastically dominates a binomial random variable with mean $\\Delta \\tilde{\\alpha}^\\ell/2 \\ge2 \\tilde{\\alpha} n /k$ (proof of Lemma 4).",
+   "plain": "纯代数步：Δ 为 ⌈4/α^(ℓ-1) * (n/k)⌉₊（x 对应 n、y 对应 k），α̃≥α 蕴含 α̃^ℓ/α^(ℓ-1)≥α̃。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_22": {
+   "id": "A2708.claim_22",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 5: safe probability exponential bound",
+   "original": "$(1-|C_{i}|/n)^{\\ell\\tilde{\\Delta}} > e^{-2\\ell\\tilde{\\Delta}|C_{i}|/n}$ (proof of Lemma 5).",
+   "plain": "纯实数步：0<u≤1/2 时 exp(-2u)<1-u（u 为 |C_i|/n）；用 log(1/(1-u))<u/(1-u)≤2u 得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_23": {
+   "id": "A2708.claim_23",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 5: safe component probability",
+   "original": "$\\Pr(C_i\\text{ safe})=(1-|C_i|/n)^{\\ell\\tilde\\Delta} > e^{-2\\ell\\tilde\\Delta|C_i|/n} \\ge e^{-2\\ell BD}$ (proof of Lemma 5).",
+   "plain": "在 Δt≥1、Δt*u≤B*D 时由 claim_22 的指数界与 exp 单调性得到严格下界；ℓ 在结论中为自然数提升。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_24": {
+   "id": "A2708.claim_24",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Lemma 5: safe vertices count bound",
+   "original": "$M_k^B(m+\\Delta) \\ge kX > \\alpha e^{-2 \\ell B D} n/(2B)$ using $r \\ge\\alpha n/(Bk)$ and $X > r e^{-2 \\ell B D}/2$ (proof of Lemma 5).",
+   "plain": "纯代数步：e 表示 exp(-2ℓBD) 的非负值，r 表示分量个数下界，X 表示 safe 分量个数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2708.claim_25": {
+   "id": "A2708.claim_25",
+   "form": "A2708",
+   "paper": "1102.5306",
+   "user": "ff66ccff",
+   "label": "Proof of Theorem 1: disjoint bins counting contradiction",
+   "original": "Applying this for $k=1,B,B^2,\\ldots,B^{\\lceil{1/\\beta}}\\rceil$ shows that $G(m^+)$ has more than $n$ vertices, a contradiction (proof of Theorem 1).",
+   "plain": "抽象分量大小函数版本：bins [B^j,B^{j+1}) 两两不交，j=0 到 ⌈1/β⌉ 共 ⌈1/β⌉+1 个 bin 各自至少 βn 个顶点，总和超过 n，与顶点总数矛盾；对任意图取 size 为分量大小即得原文计数步。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2708,
+    "at": "2026-12-13T00:26:43Z",
+    "module": "Audit.A2708",
+    "name": "prove_claim_25",
     "agent": {
      "model": "unknown",
      "harness": "deepseek-harness",
