@@ -26634,6 +26634,375 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2817": {
+   "id": "A2817",
+   "paper": "1012.5480",
+   "user": "lizaixi01",
+   "issue": 2817,
+   "at": "2026-12-13T04:44:11Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem A",
+     "why": "引言中对 Theorem 9.3 的复述，陈述流代数 Cg_d 的 Weyl 模 W(λ) 具有以仿射 Demazure 模 D(1, μ_i)[m_i] 为子商的滤过；Mathlib v4.36.0 缺少流代数 Weyl 模、非扭仿射 Kac-Moody 代数及仿射 Demazure 模定义。"
+    },
+    {
+     "label": "Corollary A",
+     "why": "引言中对 Corollary 9.5 (i) 的复述，陈述 Weyl 模维数乘积公式 dim W(λ) = ∏_i dim W(ϖ_i)^{λ_i}；Mathlib v4.36.0 缺少流代数 Weyl 模及其特征标/结晶基理论。"
+    },
+    {
+     "label": "Corollary B",
+     "why": "引言中对 Corollary 9.5 (ii) 的复述，陈述 Weyl 模与 Feigin-Loktev 融合积 W(λ_1)_{c_1} * ... * W(λ_ℓ)_{c_ℓ} 的同构；Mathlib v4.36.0 缺少流代数融合积与 Weyl 模定义。"
+    },
+    {
+     "label": "Theorem B",
+     "why": "引言中对 Theorem 9.4 的复述，陈述量子仿射代数 U'_q(\\hat{g}) 晶体 B(Λ_0) ⊗ B(λ)_{cl} 的直和分解与 Demazure 晶体分解；Mathlib v4.36.0 缺少量子仿射代数、Kashiwara 晶体基与 Demazure 晶体理论。"
+    },
+    {
+     "label": "Proposition (Section 1)",
+     "why": "引言第 4 页未编号命题（概括 Corollary 6.8 与 Proposition 7.6），陈述 U_q(\\hat{g})-晶体 B(Λ) ⊗ B_0(λ) 的最高权晶体分解及 b_Λ ⊗ B_0(λ) 的 Demazure 晶体分解；Mathlib v4.36.0 缺少量子仿射代数晶体与 Littelmann 路径模型。"
+    },
+    {
+     "label": "Theorem C",
+     "why": "引言中对 Theorem 9.2 的复述，陈述 Weyl 模的 h_d-特征标等于有限路径晶体 B(λ)_{cl} 的 \\hat{P}-权和；Mathlib v4.36.0 缺少 Weyl 模、路径模型晶体 B(λ)_{cl} 与度函数定义。"
+    },
+    {
+     "label": "Corollary C",
+     "why": "引言中对 Corollary 9.6 的复述，陈述 X = M 猜想特例 M(W_i, μ, q) = q^{-D_i^{ext}} X(B_i, μ, q) = [W(λ) : V_g(μ)]_{q^{-1}}；Mathlib v4.36.0 缺少 Kirillov-Reshetikhin 模、费米形式 M 与一维和 X 的定义。"
+    },
+    {
+     "label": "Lemma 2.1",
+     "why": "陈述复单李代数 g 的不可约最高权模 V_g(λ) 的生成元与关系表示；Mathlib v4.36.0 缺少 Verma 模、Serre 关系最高权表示与有限维不可约 g-模的最高权分类定理。"
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "陈述流代数 Cg 的循环最高权模 M 的特征标在 λ - Q_+^{sh} 上的截断等于 U(Cg^{sh}).v 的特征标；证明核心依赖流代数泛包络代数 U(Cg) 的 PBW 三角分解，Mathlib v4.36.0 缺少泛包络代数的 PBW 定理。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "引用 [4, Theorem 1.2.2] 陈述流代数 Weyl 模 W(λ) 的有限维性及泛性质；Mathlib v4.36.0 缺少流代数 Cg_d、Weyl 模定义及 Garland 有限维性定理。"
+    },
+    {
+     "label": "Proposition 3.6",
+     "why": "给出 g-稳定的仿射 Demazure 模 D(ℓ, λ) 与 D(ℓ, λ)[m] 的生成元与关系刻画；Mathlib v4.36.0 缺少非扭仿射 Kac-Moody 李代数 \\hat{g}、可积最高权模 V(Λ) 及仿射 Demazure 子模 V_w(Λ)。"
+    },
+    {
+     "label": "Theorem 3.7",
+     "why": "重述 [10, Theorem 7]：对单边李代数 g，Weyl 模 W(λ) 同构于 Demazure 模 D(1, λ)[0]；Mathlib v4.36.0 缺少 Weyl 模与仿射 Demazure 模的定义及 Fourier-Littelmann 同构理论。"
+    },
+    {
+     "label": "Lemma 3.8",
+     "why": "陈述 A_n 型下仿射 Demazure 模 D(ℓ, ϖ_i) 作为 g-模同构于基本表示 V_g(ϖ_i)；依赖仿射 Demazure 模定义、Proposition 3.6 与最高权不可约 g-模分类（Mathlib v4.36.0 均缺失）。"
+    },
+    {
+     "label": "Lemma 3.11",
+     "why": "陈述 Feigin-Loktev 融合积的 h-特征标乘积公式，以及 W(λ) 到 D(1, λ_1)_{c_1} * ... * D(1, λ_k)_{c_k} 的满同态（单边情形为同构）；Mathlib v4.36.0 缺少融合积、Weyl 模与仿射 Demazure 模。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "给出 1 级仿射 Demazure 模 D(1, λ) 的约化定义关系 (D1)-(D4)；Mathlib v4.36.0 缺少仿射 Demazure 模、流代数泛包络代数商模及 Proposition 3.6。"
+    },
+    {
+     "label": "Corollary 4.2",
+     "why": "由 Proposition 4.1 推出 Cg_d-模 D(1, λ)[m] 的约化定义关系（加 d.v = mv）；Mathlib v4.36.0 缺少仿射 Demazure 模与流代数 Cg_d 模理论。"
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "验证循环 Cg-模 M^λ 的生成元 v 在 s = 0 时满足式 (4.1) 关系；依赖由 (D1)-(D4) 定义的泛包络代数商模 M^λ 及最高权不可约 g-模 V_g(λ)（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "验证循环 Cg-模 M^λ 对任意长根 γ 与 s ≥ 0 满足式 (4.1)；依赖 M^λ 商模定义、Csl_{2,γ} 的 Weyl 模与 Theorem 3.7（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "陈述秩 2 复单李代数 U(n_-)-模中由 f_α^{a+1}.v = 0, f_β^{b+1}.v = 0 推出 f_γ^{n_1 a + n_2 b + 1}.v = 0；证明依赖不可约最高权模的商模实现 V_g(μ) ≅ U(n_-)/U(n_-)(Cf_α^{a+1} + Cf_β^{b+1})（Mathlib v4.36.0 缺少 Verma 模与最高权表示理论）。"
+    },
+    {
+     "label": "Proposition 4.7",
+     "why": "对 B_n, C_n, F_4 型证明所有短根 γ ∈ Δ_+ 与 s ≥ 0 满足式 (4.1)；依赖循环商模 M^λ、Lemma 4.4、Lemma 4.5 与流代数子代数同构到 so_5 Borel 幂零根（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 4.8",
+     "why": "对 G_2 型证明 γ = α + β 满足式 (4.1)；依赖 G_2 流代数循环商模 M^λ、Lemma 4.4 与 Lemma 4.5（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 4.9",
+     "why": "对 G_2 型证明 (f_{2α+β} t^{2s_1+s_2})^{2 max(0, a-3s_1) + 3 max(0, b-s_2) + 1} ∈ U(Cg) I_{a,b}；依赖 G_2 流代数泛包络代数左理想 U(Cg) I_{a,b}、Lemma 4.4 与 Lemma 4.5（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 4.10",
+     "why": "陈述 Csl_2 泛包络代数中的理想包含关系 e^p (f t^s)^{max(0, a-ℓs)+1} ∈ U(a)I + U(Csl_2)e；证明依赖 PBW 分解 U(Csl_2) = U(a') ⊕ U(Csl_2)f 及 [10, Theorem 1] 对仿射 sl_2 Demazure 模零化理想的刻画（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 4.11",
+     "why": "对 G_2 型证明 U(Cg) I_{a,b} ⊆ U(a) I'_{a,b} ⊕ U(Cg) a_0；证明依赖泛包络代数 PBW 分解 U(Cg) = U(a)U(a_0) 及 Lemma 4.10（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 4.12",
+     "why": "对 G_2 型证明式 (4.7) 对所有 a, b, s ≥ 0 成立；依赖 U(Cg) 的 PBW 分解、Lemma 4.9、Lemma 4.11、Theorem 3.3 与 Garland [11, Lemma 7.1]（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Theorem 4.14",
+     "why": "引用 Joseph [18, Theorem 5.22]：对单边 g，量子化仿射代数 Z[q, q^{-1}]-形式上的 u_Λ ⊗_A V_{q,w}^Z(Λ') 具有量子 Demazure 模滤过；Mathlib v4.36.0 缺少量子仿射代数 U_q(\\hat{g})、Lusztig 整形式与量子 Demazure 模。"
+    },
+    {
+     "label": "Corollary 4.16",
+     "why": "由 Theorem 4.14 取经典极限推出单边情形下 D(ℓ, λ)[m] 具有以 D(ℓ', μ_i)[m_i] 为子商的 Cg_d-模滤过；Mathlib v4.36.0 缺少仿射 Demazure 模与量子群经典极限框架。"
+    },
+    {
+     "label": "Lemma 4.17",
+     "why": "对非单边 g 证明 W(λ) 中的子模 U(Cg_d^{sh}).v 同构于 D^{sh}(1, \\bar{λ})[0]；依赖 Weyl 模、短根子代数 Demazure 模、融合积及 [9, Theorem 1]（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 4.18",
+     "why": "对非单边 g 构造 Weyl 模 W(λ) 的 Cg_d-模滤过使各子商为 D(1, μ_i)[m_i] 的商模；依赖 Weyl 模、仿射 Demazure 模、Corollary 4.2、Corollary 4.16 与 Lemma 4.17（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Corollary 4.20",
+     "why": "由 Proposition 4.18 推出 Weyl 模特征标上界 ch_{h_d} W(λ) ≤ ∑ (D^{sh}(1, \\bar{λ})[0] : D^{sh}(r, ν)[m]) ch_{h_d} D(1, i_{sh}(ν)+λ')[m]；依赖 Weyl 模与仿射 Demazure 模特征标（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 4.21",
+     "why": "证明仿射 Demazure 模特征标在 λ - Q_+^{sh} + Zδ 上的截断等于 e(λ') i_{sh} ch_{h_d^{sh}} D^{sh}(r, \\bar{λ})[m]；依赖仿射 Demazure 模、Proposition 3.6、Corollary 4.2 与 Proposition 4.18（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "引用 Littelmann [26, §2]：闭于根算子 \\tilde{e}_i, \\tilde{f}_i 的路径子集 B ⊆ P_{int} 构成 U_q(\\hat{g})-晶体且满足 ε_i(π) = -m_i^π, φ_i(π) = H_i^π(1) - m_i^π；Mathlib v4.36.0 缺少仿射 Kac-Moody 权格、抽象晶体与 Littelmann 路径模型。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "陈述 Littelmann 路径集 P_{int} 上根算子 \\tilde{e}_i, \\tilde{f}_i 在区间 [0, u] 保持路径不变的充分条件；不仅依赖 Mathlib v4.36.0 缺失的仿射权格 \\hat{P} 与 Littelmann 路径算子定义，且原文第 25 页对 P_{int} 的印刷定义仅要求 i ∈ I（漏写帽子 \\hat{I}），致使 i = 0 时 m_0^π 可能落入 (-1, 0) 而使第 26 页的 \\tilde{e}_0 定义不完备。"
+    },
+    {
+     "label": "Theorem 5.4",
+     "why": "引用 Littelmann [26, Theorem 8.1]：路径晶体 B 上的映射 s_i ↦ S_i 唯一延拓为仿射 Weyl 群 \\hat{W} 的群作用；Mathlib v4.36.0 缺少仿射 Weyl 群与 Littelmann 路径晶体。"
+    },
+    {
+     "label": "Lemma 5.5",
+     "why": "陈述当 H_i^π 单调时 S_i(π)(t) = s_i(π(t))；依赖仿射路径晶体 B、S_i 定义及 Theorem 5.2 的公式 (5.1)（Mathlib v4.36.0 均缺失）。"
+    },
+    {
+     "label": "Lemma 5.6",
+     "why": "引用 Littelmann [26, Lemma 2.7] 给出路径拼接 π_1 * π_2 上根算子 \\tilde{e}_i, \\tilde{f}_i 的张量积规则 (5.2)-(5.3)；Mathlib v4.36.0 缺少仿射路径模型及根算子。"
+    },
+    {
+     "label": "Proposition 5.7",
+     "why": "由 Lemma 5.6 推出路径拼接集合 B_1 * B_2 满足 Theorem 5.2 且作为 U_q(\\hat{g})-晶体同构于张量积 B_1 ⊗ B_2；Mathlib v4.36.0 缺少 U_q(\\hat{g})-晶体及其张量积定义。"
+    },
+    {
+     "label": "Lemma 5.8",
+     "why": "陈述路径拼接中存在 p ≥ 0 使得 \\tilde{e}_i^{p+1}(π_1 * π_2) = (\\tilde{e}_i π_1) * (\\tilde{e}_i^p π_2) 且 \\tilde{e}_i^p π_2 ≠ 0；依赖仿射路径晶体与 Lemma 5.6（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Theorem 5.9",
+     "why": "引用 [26, §7] 与 [21, 17]：连通路径晶体 C(π) ≅ B_0(Λ) ≅ B(Λ) 作为 U_q(\\hat{g})-晶体唯一同构；Mathlib v4.36.0 缺少量子仿射代数最高权模晶体基 B(Λ) 与 Littelmann 路径模型。"
+    },
+    {
+     "label": "Corollary 5.10",
+     "why": "由 Theorem 5.9 推出 m_i^π = 0 且 π(1) = Λ ∈ \\hat{P}_+ 时 C(π) ≅ B(Λ)；依赖量子仿射代数晶体基 B(Λ) 与 Littelmann 路径模型（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Theorem 5.13",
+     "why": "引用 Naito-Sagaki [30, 31]：有限 U'_q(\\hat{g})-晶体 B(λ)_{cl} 同构于张量积 ⊗_i B(ϖ_i)_{cl}^{⊗ λ_i} 且 B(ϖ_i)_{cl} ≅ B(W_q(ϖ_i))；Mathlib v4.36.0 缺少零级基本表示 W_q(ϖ_i) 及其晶体基与经典路径晶体。"
+    },
+    {
+     "label": "Lemma 5.14",
+     "why": "证明 B_0(λ) 与 B(λ)_{cl} 中路径的权分别属于 λ - Q_+ + Zδ 与 cl(λ - Q_+)；依赖仿射权格 \\hat{P}、经典权格 \\hat{P}_{cl}、仿射 Weyl 群及路径连通分支 B_0(λ)（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 5.15",
+     "why": "刻画 B_0(λ) ∩ cl^{-1}(η) = {π + π_{k d_λ δ}} 及初始方向唯一提升；依赖 [30, Lemma 4.5]、仿射 Weyl 群轨道与经典投影 cl（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 5.18",
+     "why": "证明标准提升 π_η 与根算子 \\tilde{e}_i, \\tilde{f}_i (i ∈ I) 及 \\tilde{f}_0（当 \\tilde{e}_0 η ≠ 0 时）交换；依赖路径模型、度函数提升 π_η 与 [25, Lemma 5.3]（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 6.1",
+     "why": "证明在条件 H_i^π(t) ≥ -⟨Λ, α_i^∨⟩ 上 \\tilde{e}_{i_1}...\\tilde{e}_{i_k} 保持 π 在 [0, u] 上不变；依赖仿射路径晶体 B_0(λ)、路径拼接与 Lemma 5.3（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 6.2",
+     "why": "证明存在足够细的分割 σ 使 B_0(λ) 中所有路径具有唯一表达式 (μ_1, ..., μ_N; σ)；依赖有限路径晶体 B(λ)_{cl} 的有限性与 Lemma 5.15（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 6.4",
+     "why": "证明对足够细的分割 σ，使 H_i^π(t) ≥ -M 在 [0, u] 成立的最大 u 必属于分割点 {σ_0, ..., σ_N}；依赖 B_0(λ)、足够细分割与 Theorem 5.2（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 6.5",
+     "why": "对真子集 J ⊊ \\hat{I} 与 π ∈ B_0(λ) 证明 {\\tilde{e}_{i_1}...\\tilde{e}_{i_s} π | i_k ∈ J} \\ {0} 有限；依赖仿射 Weyl 群抛物子群 \\hat{W}_J 的有限性与路径晶体 B_0(λ)（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 6.6",
+     "why": "对 Λ ∈ \\hat{P}_+ \\ Zδ、π ∈ B_0(λ) 与 u ∈ [0, 1] 证明 {i ∈ \\hat{I} | H_i^π(u) = -⟨Λ, α_i^∨⟩} 为 \\hat{I} 的真子集；依赖仿射权格 \\hat{P}、中心元 K 及 B_0(λ) 的零级性质（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 6.7",
+     "why": "证明路径拼接集合 B_0(Λ) * B_0(λ) 分解为 ⊕_{π_0 ∈ B_0(λ)^Λ} C(π_Λ * π_0)；依赖 Littelmann 路径模型、Corollary 5.10 及 Lemma 6.1–6.6（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Corollary 6.8",
+     "why": "由 Proposition 6.7 推出 U_q(\\hat{g})-晶体同构 B(Λ) ⊗ B_0(λ) ≅ ⊕_{π_0 ∈ B_0(λ)^Λ} B(Λ + π_0(1))；依赖量子仿射代数最高权晶体基 B(Λ) 与路径晶体（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 6.9",
+     "why": "提取 Proposition 6.7 证明中通过 J-上升算子严格增大分割点指标 p_0 的关键引理；依赖 B_0(λ)、足够细分割与路径拼接（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 7.1",
+     "why": "引用 Kashiwara [20]：Demazure 晶体 B_w(Λ) = F_{i_1, ..., i_m} b_Λ 与 w ∈ \\hat{W} 的既约表示选取无关；Mathlib v4.36.0 缺少最高权晶体基 B(Λ)、仿射 Weyl 群及 Kashiwara 弦性质。"
+    },
+    {
+     "label": "Proposition 7.3",
+     "why": "引用 Kashiwara [20]：Demazure 晶体 B_w(Λ) 在 \\tilde{e}_i 下稳定且其权和等于仿射 Demazure 模 V_w(Λ) 的特征标；Mathlib v4.36.0 缺少 Demazure 晶体与仿射 Demazure 模。"
+    },
+    {
+     "label": "Lemma 7.4",
+     "why": "证明 F_i B_w(Λ) = B_{s_i w}(Λ) 或 B_w(Λ) 及对任意序列 i 存在 w ∈ \\hat{W} 使 F_i b_Λ = B_w(Λ)；依赖 Demazure 晶体 B_w(Λ)、Proposition 7.1 与仿射 Weyl 群交换条件（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 7.5",
+     "why": "对以有限抛物子群 \\hat{W}_J 最长元既约字开头的序列 i，证明 F_i b_Λ = B_w(Λ) 满足 ⟨wΛ, α_i^∨⟩ ≤ 0 且 B_w(Λ) 在 \\tilde{f}_i (i ∈ J) 下稳定；依赖 Demazure 晶体 B_w(Λ)、Lemma 7.4 与仿射 Weyl 群（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 7.6",
+     "why": "证明在 Corollary 6.8 的同构下 b_Λ ⊗ B_0(λ) 的像为 Demazure 晶体不交并 ⊔ B_{w_{π_0}}(Λ + π_0(1))；依赖量子仿射晶体、Demazure 晶体、Corollary 6.8 与 Lemma 7.8（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 7.7",
+     "why": "证明满足条件 (7.3) 时 J 中下降算子作用在 π_Λ * π 的第二因子上且保持 [0, u] 不变；依赖仿射路径晶体 B_0(λ)、路径拼接、Lemma 5.3 与 Lemma 5.6（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 7.8",
+     "why": "对 π_0 ∈ B_0(λ)^Λ 证明 C(π_Λ * π_0) ∩ (π_Λ * B_0(λ)) = F_{i_{π_0}}(π_Λ * π_0)；依赖仿射路径晶体、有限抛物子群最长元、Lemma 6.9、Proposition 7.5 与 Lemma 7.7（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 7.10",
+     "why": "证明 id ⊗ cl 诱导 U'_q(\\hat{g})-晶体同构 C(b_Λ ⊗ π_0) ≅ C(b_Λ ⊗ η_0)；依赖量子仿射晶体 B(Λ)、B_0(λ)、B(λ)_{cl} 与 Lemma 5.15（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 7.11",
+     "why": "建立 U'_q(\\hat{g})-晶体同构 B(Λ) ⊗ B(λ)_{cl} ≅ ⊕ B(Λ + π_{η_0}(1)) 及 b_Λ ⊗ B(λ)_{cl} 的 Demazure 晶体分解；依赖 Proposition 6.7、Proposition 7.6 与 Lemma 7.10（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 8.1",
+     "why": "对同构 κ : B(Λ_0) ⊗ B(λ)_{cl} → ⊕ B(Λ_0 + π_{η_0}(1)) 证明 wt(κ(b_{Λ_0} ⊗ η)) = wt_{\\hat{P}}(η) + Λ_0；依赖量子仿射晶体、度函数权与 Lemma 5.18（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 8.2",
+     "why": "证明 κ(b_{Λ_0} ⊗ B(λ)_{cl}) 分解为 1 级 Demazure 晶体不交并 ⊔ B(1, μ_j)[n_j] 且保持 \\hat{P}-权；依赖 Proposition 7.11 与 Lemma 8.1（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Corollary 8.3",
+     "why": "由 Proposition 8.2 与 Proposition 7.3 推出 B(λ)_{cl} 的 \\hat{P}-权和等于 ∑ ch_{h_d} D(1, μ_j)[n_j]；依赖路径晶体、Demazure 晶体与仿射 Demazure 模特征标（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 8.4",
+     "why": "对单边 g 证明 B(λ)_{cl} 的 \\hat{P}-权和等于 ch_{h_d} D(1, λ)[0]；依赖 [10, Proposition 3]、路径晶体 B(λ)_{cl} 与仿射 Demazure 模特征标（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 8.5",
+     "why": "对一般 g 与基本权 ϖ_i 证明 B(ϖ_i)_{cl} 的 \\hat{P}-权和等于 ch_{h_d} D(1, ϖ_i)[0]；依赖 Theorem 5.13 (ii) 与 Kashiwara [23, Corollary 4.8]（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Corollary 8.6",
+     "why": "对 λ = ∑ λ_i ϖ_i 证明 B(λ)_{cl} 的 P-权和等于 ∏ ch_h D(1, ϖ_i)^{λ_i}；依赖 Theorem 5.13 (i) 与 Proposition 8.5（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 8.7",
+     "why": "将 Theorem 5.2 应用于短根仿射李代数 \\hat{g}^{sh} 的路径模型 P_{int}^{sh}，说明闭子集构成 U_q(\\hat{g}^{sh})-晶体；Mathlib v4.36.0 缺少量子仿射代数晶体与路径模型。"
+    },
+    {
+     "label": "Lemma 8.8",
+     "why": "对短根子代数支配权 ν ∈ \\bar{P}_+ 证明 B_0^{sh}(ν) 中初始方向属于 \\bar{P} 的路径权和等于 ch_{h_d^{sh}} D^{sh}(1, ν)[0]；依赖短根路径晶体与 Proposition 8.4（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 8.9",
+     "why": "证明 B(λ)_{cl} 权和在 λ - Q_+^{sh} + Zδ 上的截断等于 e(λ') i_{sh} ch_{h_d^{sh}} D^{sh}(1, \\bar{λ})[0]；依赖路径晶体、短根 Demazure 模与 Lemma 8.8–8.14（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 8.11",
+     "why": "对非单边 g 构造仿射 Weyl 群元素 τ ∈ \\hat{W} 与 j ∈ I^{sh} 满足 τ(α_j) = α_0^{sh} 且表达式的反转根均不落入 Δ^{sh} + Zδ；Mathlib v4.36.0 缺少仿射 Weyl 群 \\hat{W}、仿射根系 \\hat{Δ} 及单李代数按 B_ℓ, C_ℓ, F_4, G_2 型的分类定理。"
+    },
+    {
+     "label": "Lemma 8.12",
+     "why": "证明映射 φ(π) = i_{sh}(π) + π_{λ'} 将短根路径晶体 B_0^{sh}(\\bar{λ}) 映入 B_0(λ)；依赖仿射路径晶体 B_0^{sh}(\\bar{λ}), B_0(λ) 与 Lemma 8.13（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 8.13",
+     "why": "证明若 φ(π) ∈ B_0(λ) 则对所有 i ∈ \\hat{I}^{sh} 有 φ(\\tilde{e}_i^{sh} π) ∈ B_0(λ) 且 φ(\\tilde{f}_i^{sh} π) ∈ B_0(λ)；依赖仿射路径晶体、\\hat{W} 群作用 S_w、Theorem 5.4、Lemma 5.5 与 Lemma 8.11（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Claim 1 (in proof of Lemma 8.13)",
+     "why": "Lemma 8.13 证明中的断言 1：对 w ∈ \\hat{W}^{sh} 与 ν ∈ \\hat{P}^{sh} 有 i_{sh}(wν) = w i_{sh}(ν)；依赖非单边仿射权格 \\hat{P}^{sh}、\\hat{W}^{sh} 与嵌入 i_{sh}（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Claim 2 (in proof of Lemma 8.13)",
+     "why": "Lemma 8.13 证明中的断言 2：对 i ∈ I^{sh} 有 i_{sh}(\\tilde{e}_i^{sh} π) = \\tilde{e}_i i_{sh}(π)；依赖仿射路径模型及其根算子（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Claim 3 (in proof of Lemma 8.13)",
+     "why": "Lemma 8.13 证明中的断言 3：对 i ∈ I^{sh} 有 φ(\\tilde{e}_i^{sh} π) = \\tilde{e}_i φ(π) ∈ B_0(λ)；依赖仿射路径晶体 B_0(λ) 与 Claim 2（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Claim 4 (in proof of Lemma 8.13)",
+     "why": "Lemma 8.13 证明中的断言 4：给出 φ(π) 的分段线性表达式 (w_1 λ + p_1 δ, ..., w_N λ + p_N δ; σ)；依赖仿射路径表达式、B_0^{sh}(\\bar{λ}) 与 Claim 1（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Claim 5 (in proof of Lemma 8.13)",
+     "why": "Lemma 8.13 证明中的断言 5：S_{τ^{-1}} φ(π) = τ^{-1} φ(π)；依赖 Theorem 5.4 的仿射 Weyl 群作用 S_w、Lemma 5.5 与 Lemma 8.11（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Claim 6 (in proof of Lemma 8.13)",
+     "why": "Lemma 8.13 证明中的断言 6：φ(\\tilde{e}_0^{sh} π) = S_τ \\tilde{e}_j S_{τ^{-1}} φ(π) ∈ B_0(λ)；依赖仿射路径晶体 B_0(λ)、S_τ、Lemma 8.11 与 Claim 5（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 8.14",
+     "why": "证明 φ 诱导 {π ∈ B_0^{sh}(\\bar{λ}) | ι(π) ∈ \\bar{P}} 到 {π' ∈ B_0(λ) | ι(π') ∈ P, wt(π') ∈ λ - Q_+^{sh} + Zδ} 的双射；依赖路径晶体、Corollary 8.6、Lemma 4.21、Lemma 8.8 与 [9, Theorem 1]（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Proposition 8.15",
+     "why": "证明 B(λ)_{cl} 分解中的指标集含子集 S 使 {μ_j + n_j δ | j ∈ S} 与 {i_{sh}(ν_i) + λ' + m_i δ} 作为多重集相等；依赖 Corollary 4.16、Corollary 8.3、Lemma 4.21 与 Proposition 8.9（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Corollary 8.16",
+     "why": "由 Proposition 8.15 推出 B(λ)_{cl} 的 \\hat{P}-权和大于等于 ∑ (D^{sh}(1, \\bar{λ})[0] : D^{sh}(r, ν)[m]) ch_{h_d} D(1, i_{sh}(ν)+λ')[m]；依赖路径晶体与仿射 Demazure 模特征标（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Lemma 9.1",
+     "why": "证明 dim W(λ) ≥ #B(λ)_{cl}；依赖流代数 Weyl 模 W(λ)、路径晶体 B(λ)_{cl}、Lemma 3.11 (ii)、Proposition 8.5 与 Theorem 5.13 (i)（Mathlib v4.36.0 均缺失）。"
+    },
+    {
+     "label": "Theorem 9.2",
+     "why": "论文主定理之一（引言 Theorem C）：证明 ch_{h_d} W(λ) 等于 B(λ)_{cl} 的 \\hat{P}-权和及 Demazure 模特征标之和；依赖 Weyl 模、仿射 Demazure 模与路径晶体（Mathlib v4.36.0 均缺失）。"
+    },
+    {
+     "label": "Theorem 9.3",
+     "why": "论文主定理之一（引言 Theorem A）：证明 Weyl 模 W(λ) 具有子商同构于 D(1, μ_i)[m_i] 的 Cg_d-模滤过；依赖 Weyl 模、仿射 Demazure 模、Proposition 4.18 与 Theorem 9.2（Mathlib v4.36.0 均缺失）。"
+    },
+    {
+     "label": "Theorem 9.4",
+     "why": "论文主定理之一（引言 Theorem B）：证明 U'_q(\\hat{g})-晶体同构 κ : B(Λ_0) ⊗ B(λ)_{cl} ≅ ⊕ B(Λ_0 + π_{η_0}(1)) 将 b_{Λ_0} ⊗ B(λ)_{cl} 保权映至 ⊔ B(1, μ_i)[m_i]；依赖量子仿射晶体、Demazure 晶体与 Theorem 9.2（Mathlib v4.36.0 均缺失）。"
+    },
+    {
+     "label": "Corollary 9.5",
+     "why": "对应引言 Corollary A 与 Corollary B，证明 Weyl 模维数乘积公式 dim W(λ) = ∏ dim W(ϖ_i)^{λ_i} 及融合积同构 W(λ) ≅ W(λ_1)_{c_1} * ... * W(λ_ℓ)_{c_ℓ}；依赖 Weyl 模、融合积、Theorem 9.2 与 Theorem 5.13 (i)（Mathlib v4.36.0 均缺失）。"
+    },
+    {
+     "label": "Corollary 9.6",
+     "why": "对应引言 Corollary C，证明 M(W_i, μ, q) = q^{-D_i^{ext}} X(B_i, μ, q) = [W(λ) : V_g(μ)]_{q^{-1}}（X = M 猜想特例）；依赖 Kirillov-Reshetikhin 模、费米形式 M、经典受限一维和 X 及 Theorem 9.2（Mathlib v4.36.0 均缺失）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -115969,6 +116338,62 @@
     "at": "2026-12-13T04:43:33Z",
     "module": "Audit.A2816",
     "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2817.claim_1": {
+   "id": "A2817.claim_1",
+   "form": "A2817",
+   "paper": "1012.5480",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "If $\\alpha \\in \\Delta_+ \\setminus \\Delta_+^{\\mathrm{sh}}$ and $w \\in W^{\\mathrm{sh}}$, then $w\\alpha \\in \\Delta_+ \\setminus \\Delta_+^{\\mathrm{sh}}$ holds.",
+   "plain": "对任意有限维复单李代数 g 及其 Cartan 子代数 h 与单根基 b，设 Δ_+ 为正根集，Δ_+^{sh} 为由短单根生成的正根子系，W^{sh} 为由短单根反射生成的 Weyl 群子群；若 α ∈ Δ_+ \\ Δ_+^{sh} 且 w ∈ W^{sh}，则 wα ∈ Δ_+ \\ Δ_+^{sh}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2817,
+    "at": "2026-12-13T04:44:11Z",
+    "module": "Audit.A2817",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2817.claim_2": {
+   "id": "A2817.claim_2",
+   "form": "A2817",
+   "paper": "1012.5480",
+   "user": "lizaixi01",
+   "label": "Lemma 4.6",
+   "original": "Assume that $\\mathfrak{g}$ is of type $B_n, C_n$ or $F_4$. If $\\gamma \\in \\Delta_+ \\setminus \\Delta_+^{\\mathrm{sh}}$ is a short root, there exists a short root $\\alpha \\in \\Delta_+$ and a long root $\\beta \\in \\Delta_+$ such that $\\gamma = \\alpha + \\beta$.",
+   "plain": "设有限维复单李代数 g 为 B_n、C_n 或 F_4 型（由式 (2.1) 与复单李代数分类，等价于根系存在两根的平方长度之比为 2，即 r = 2）；若短正根 γ ∈ Δ_+ \\ Δ_+^{sh}，则存在短正根 α ∈ Δ_+ 与长正根 β ∈ Δ_+，使得 γ = α + β。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2817,
+    "at": "2026-12-13T04:44:11Z",
+    "module": "Audit.A2817",
+    "name": "prove_claim_2",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
