@@ -25483,6 +25483,287 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2807": {
+   "id": "A2807",
+   "paper": "1104.0268",
+   "user": "lizaixi01",
+   "issue": 2807,
+   "at": "2026-12-13T04:32:39Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1 (Introduction)",
+     "why": "Theorem 1（引言）是对 Theorem 3.1 的定性概述（未列出具体关系式），且依赖 Yetter-Drinfeld 范畴中的 Nichols 代数、辫 Hopf 代数、Lusztig 同构及 Heckenberger 有限根系分类，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Theorem 2 (Introduction)",
+     "why": "Theorem 2（引言）即 Theorem 4.15，陈述有限维阿贝尔群上点 Hopf 代数的生成性；Mathlib v4.36.0 缺少点 Hopf 代数、coradical 滤过、Yetter-Drinfeld 范畴及 Nichols 代数定义与 Theorem 3.1 的完整分类支撑。"
+    },
+    {
+     "label": "Proposition 1.2",
+     "why": "Proposition 1.2（引自 Lusztig Prop. 1.2.3 与 AS Pointed HA Prop. 2.10）刻画辫张量代数 T(V) 上与辫余积兼容的唯一对称双线性型及其根与 Nichols 理想 I(V) 的重合；Mathlib v4.36.0 缺少 Yetter-Drinfeld 范畴中的辫 Hopf 代数与 Nichols 代数定义。"
+    },
+    {
+     "label": "Remark 1.4",
+     "why": "Remark 1.4 列出 Lyndon 词的三条基础性质（其中第二条在空词 u=1 处略去非空条件）；它是背景注记而非独立编号引理，核心刻画已在 Lemma 1.5（claim_1）中形式化并证明。"
+    },
+    {
+     "label": "Remark 1.8",
+     "why": "Remark 1.8 涉及 Shirshov 分解递归定义的超字母 [u]_c 在 Z[q_{ij}]-线性组合与字典序首项上的结构性质，依赖辫括号递归超字母体系；其应用仅服务于后续 Rosso/Kharchenko PBW 基理论。"
+    },
+    {
+     "label": "Theorem 1.9",
+     "why": "Theorem 1.9（直接引用 Rosso Thm. 10，本文未给证明）给出两个 Lyndon 超字母的辫括号展开为单调超词组合；Mathlib v4.36.0 缺少 Lyndon 超词与 Rosso 展开定理。"
+    },
+    {
+     "label": "Lemma 1.10",
+     "why": "Lemma 1.10（直接引用 Rosso Thm. 13，本文未给证明）给出辫张量代数 T(V) 中单调超词的辫余乘公式；Mathlib v4.36.0 缺少辫张量代数的余代数结构与该外部定理。"
+    },
+    {
+     "label": "Lemma 1.11",
+     "why": "Lemma 1.11（引自 Rosso，本文未给证明）断言超词生成的子空间 W_l 是辫 Hopf 代数 T(V) 的左余理想子代数；Mathlib v4.36.0 缺少辫 Hopf 代数与左余理想子代数 API。"
+    },
+    {
+     "label": "Proposition 1.12",
+     "why": "Proposition 1.12（引自 Kharchenko / Rosso，本文未给证明）刻画按 deg-lex 序定义的好词集 G_I 在商代数 T(V)/I 中的像为线性基（Groebner/Shirshov 基理论）；Mathlib v4.36.0 缺少非交换 Groebner 基与 Shirshov 词基库。"
+    },
+    {
+     "label": "Theorem 1.13",
+     "why": "Theorem 1.13（Kharchenko PBW 基定理，本文仅引用未证）对辫 Hopf 理想 I 给出商代数 T(V)/I 的超字母 PBW 基；Mathlib v4.36.0 缺少辫 Hopf 代数与 Kharchenko PBW 定理。"
+    },
+    {
+     "label": "Corollary 1.14",
+     "why": "Corollary 1.14 是 Kharchenko PBW 定理（Theorem 1.13）的直接推论，依赖未在 Mathlib v4.36.0 中形式化的辫 Hopf 理想与好超词 PBW 基。"
+    },
+    {
+     "label": "Corollary 1.15",
+     "why": "Corollary 1.15 是 Kharchenko PBW 定理（Theorem 1.13）关于有限高超字母对应 q_{v,v} 为单位根的推论，依赖辫 Hopf 代数与 Theorem 1.13。"
+    },
+    {
+     "label": "Theorem 1.19",
+     "why": "Theorem 1.19（直接引用 Cuntz-Heckenberger Thm. 2.10，本文未给证明）断言 Weyl 群胚根系中非单正根可分解为两正根之和；Mathlib v4.36.0 缺少一般 Weyl 群胚根系结构理论。"
+    },
+    {
+     "label": "Lemma 1.20",
+     "why": "Lemma 1.20（直接引用 Heckenberger-Yamane Cor. 3，本文未给证明）将 Weyl 群胚元素长度增减与正负根联系起来；Mathlib v4.36.0 缺少 Weyl 群胚长度函数理论。"
+    },
+    {
+     "label": "Proposition 1.21",
+     "why": "Proposition 1.21（直接引用 Cuntz-Heckenberger Prop. 2.12，本文未给证明）通过最长元刻画有限 Weyl 群胚的全部正根；Mathlib v4.36.0 缺少有限 Weyl 群胚最长元理论。"
+    },
+    {
+     "label": "Proposition 1.22",
+     "why": "Proposition 1.22（直接引用 Angiono Prop. 3.1，本文未给证明）断言对称辫矩阵下 Nichols 代数 Lyndon 超词 PBW 基关于 Proposition 1.2 双线性型正交；Mathlib v4.36.0 缺少 Nichols 代数与该双线性型理论。"
+    },
+    {
+     "label": "Corollary 1.23",
+     "why": "Corollary 1.23（直接引用 Angiono Cor. 3.2，本文未给证明）给出正交 PBW 基元素模长公式，依赖 Proposition 1.22 与 Nichols 代数双线性型。"
+    },
+    {
+     "label": "Remark 1.24",
+     "why": "Remark 1.24 是关于 Nichols 代数双线性型与余乘系数 d_{i,j} 关系的简短注记，依赖 Proposition 1.2 与 Proposition 1.22 的 Nichols 代数框架。"
+    },
+    {
+     "label": "Theorem 1.25",
+     "why": "Theorem 1.25（直接引用 Angiono Thm. 3.9，本文未给证明）给出有限根系对角型 Nichols 代数的一般生成元与关系表示；Mathlib v4.36.0 缺少 Nichols 代数、cocycle 扭转等价及 Kharchenko PBW 基。"
+    },
+    {
+     "label": "Proposition 2.2",
+     "why": "Proposition 2.2（引自 Heckenberger [H-isom] Section 4.1，本文未给证明）列出 Drinfeld 偶 U(chi) 的六组代数与 Hopf 代数同构及反极公式；Mathlib v4.36.0 缺少 bosonization 及其 Drinfeld 偶 Hopf 代数构造与该外部定理。"
+    },
+    {
+     "label": "Proposition 2.3",
+     "why": "Proposition 2.3（引自 Heckenberger [H-isom]，本文未给证明）给出 U^+(chi) 上由辫余乘诱导的斜导子 partial_i^K, partial_i^L 及其与 F_i 换位关系；Mathlib v4.36.0 缺少 Drinfeld 偶 U(chi) 及辫余乘斜导子理论。"
+    },
+    {
+     "label": "Proposition 2.4",
+     "why": "Proposition 2.4（引自 Heckenberger [H-isom] Prop. 4.14 等，本文未给证明）刻画 U(chi) 商代数具有三角分解的等价条件；Mathlib v4.36.0 缺少 Drinfeld 偶三角分解基础设施。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "Lemma 2.5（直接引用 Heckenberger [H-isom] Cor. 4.20，本文未给证明）断言辫双理想 I^+ 诱导 U(chi) 的 Hopf 理想；Mathlib v4.36.0 缺少 Yetter-Drinfeld 模与 Drinfeld 偶 Hopf 理想理论。"
+    },
+    {
+     "label": "Remark 2.7",
+     "why": "Remark 2.7 是关于辫分次 Hopf 代数中生成元幂零阶与单位根阶关系的说明注记，依赖辫分次 Hopf 代数结构。"
+    },
+    {
+     "label": "Lemma 2.8",
+     "why": "Lemma 2.8（引自 Angiono [A-standard] / Heckenberger，本文未给证明）给出斜导子核空间的分次线性空间分解 B = B_p^+- tensor k[E_p]；Mathlib v4.36.0 缺少辫分次 Hopf 代数斜导子核定理。"
+    },
+    {
+     "label": "Theorem 2.9",
+     "why": "Theorem 2.9（直接引用 Heckenberger [H-isom] Lemma 6.5 & Thm. 6.12，本文未给证明）构造 U_p(chi) 与 Nichols 代数 Drinfeld 偶 u(chi) 之间的 Lusztig 同构 T_p, T_p^-；Mathlib v4.36.0 缺少 Lusztig 同构理论。"
+    },
+    {
+     "label": "Remark 2.10",
+     "why": "Remark 2.10 指出当 X, Y 与 T_p(X), T_p(Y) 均落在 U_p^+ 中时 Lusztig 同构 T_p 保持辫括号（其中文中把 Y 误印为 y），依赖 Theorem 2.9 中的 Lusztig 同构。"
+    },
+    {
+     "label": "Theorem 3.1",
+     "why": "Theorem 3.1 是本文核心表示定理（给出有限根系对角型 Nichols 代数的显式极小关系表）；其证明依赖 Yetter-Drinfeld 范畴中的 Nichols 代数、Heckenberger 有限根系分类表 [H-classif RS]、Lusztig 同构 Theorem 2.9、Lemmas 3.8-3.25 及计算机辅助程序 SARNA [GHV] 的逐案枚举，Mathlib v4.36.0 缺少全部前置理论。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "Lemma 3.2 断言辫分次 Hopf 代数满同态 pi: T(V)/I -> B(V) 核中极小次数非零齐次元必为本原元；Mathlib v4.36.0 缺少辫分次双代数/Hopf 代数及本原元定义与直和分次余乘基础设施。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "Proposition 3.3 断言由 Theorem 3.1 关系生成的理想 J^+(chi) 是辫双理想并诱导 Hopf 投影与三角分解；其证明依赖 Theorem 1.25、Lemma 2.5、Proposition 2.4 及大量逐类关系的本原性验证，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "why": "Lemma 3.4 依赖 Kharchenko PBW 基与好词刻画（Corollary 1.14）及 Nichols 理想 I^+(chi)，Mathlib v4.36.0 缺少 Kharchenko PBW 基理论。"
+    },
+    {
+     "label": "Remark 3.6",
+     "why": "Remark 3.6 是结合 Lemma 3.5 与 Theorem 1.25 对不同字母序下量子 Serre 关系等具体关系的说明性注记，依赖 Theorem 1.25 的 Nichols 代数关系理论。"
+    },
+    {
+     "label": "Lemma 3.8",
+     "why": "Lemma 3.8 在中间代数 U(s_p^* chi) 中验证特定根向量换位关系，其证明依赖 Heckenberger 分类的秩 2 情形划分与 Lemma 3.4（Kharchenko PBW 好词判据），Mathlib v4.36.0 缺少这些前置工具。"
+    },
+    {
+     "label": "Remark 3.9",
+     "why": "Remark 3.9 是关于 Lemma 3.8 关系在 Nichols 理想 I^+(s_p^* chi) 中冗余性的说明注记，依赖 Weyl 群胚与 Nichols 代数框架。"
+    },
+    {
+     "label": "Lemma 3.10",
+     "why": "Lemma 3.10 验证非 Cartan 顶点幂关系与 -1 顶点二阶关系在 Lusztig 同构 T_p 下的像落入 J(s_p^* chi)；依赖 Theorem 2.9（Lusztig 同构）与 Heckenberger 分类表，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 3.11",
+     "why": "Lemma 3.11 验证量子 Serre 关系在 Lusztig 同构 T_p 下的像落入 J(s_p^* chi)；依赖 Theorem 2.9（Lusztig 同构）、Lemma 3.4 与 Heckenberger 分类分案分析，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.12",
+     "why": "Lemma 3.12 验证 -1 顶点关系 [E_{ijk}, E_j]_c 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9（Lusztig 同构）与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.13",
+     "why": "Lemma 3.13 验证标准 B_2 型关系 [E_{iij}, E_{ij}]_c 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.14",
+     "why": "Lemma 3.14 验证标准 B_3 型关系 [E_{iijk}, E_{ij}]_c 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.15",
+     "why": "Lemma 3.15 验证三角形关系 (36) 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9（Lusztig 同构）与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.16",
+     "why": "Lemma 3.16 验证超 C_3 型关系 (37) 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.17",
+     "why": "Lemma 3.17 验证超 C_4 与超 G_3 型关系在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.18",
+     "why": "Lemma 3.18 验证超 F_4 与修正超 C_4 情形关系在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.19",
+     "why": "Lemma 3.19 验证秩 4 若干情形关系 (46) 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.20",
+     "why": "Lemma 3.20 验证 Heckenberger 分类秩 3 第 18 行相关关系在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.21",
+     "why": "Lemma 3.21 验证小阶单位根（G_3, G_4）下超 C_3 / G_3 关系在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.22",
+     "why": "Lemma 3.22 验证类超 C_3 关系 (41)-(42) 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.23",
+     "why": "Lemma 3.23 验证秩 3 特殊关系 (47)-(48) 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.24",
+     "why": "Lemma 3.24 验证根平方型秩 2 关系 (49)-(50) 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Lemma 3.25",
+     "why": "Lemma 3.25 验证剩余高次秩 2 关系 (51)-(55) 在 Lusztig 同构 T_p 下的不变性；依赖 Theorem 2.9 与 Heckenberger 分类表，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Proposition 3.26",
+     "why": "Proposition 3.26 汇总 Lemmas 3.10-3.25 证明 Lusztig 同构诱导代数同构 T_p, T_p^-: U(chi) -> U(s_p^* chi)；依赖 Theorem 2.9 与上述全部引理，Mathlib v4.36.0 缺少 Lusztig 同构与 Drinfeld 偶基础设施。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "Proposition 4.1 断言有限阿贝尔群 Yetter-Drinfeld 范畴中由度 1 生成的分次辫 Hopf 代数 S 若违背量子 Serre 关系则必为无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数、Nichols 子代数嵌入与 Heckenberger 分类表 [H-classif RS]（Tables 1-2, Lemma 9），Mathlib v4.36.0 缺少全部基础设施。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "Lemma 4.2 断言若 -1 顶点关系作为非零本原元存在于辫 Hopf 代数 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS] Table 3，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "Lemma 4.3 断言若标准 B_2/B_3 型关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS]，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.4",
+     "why": "Lemma 4.4 断言若三角形关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS] Table 3 & Lemma 9，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "Lemma 4.5 断言若超 C_3/G_3 关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS]，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.6",
+     "why": "Lemma 4.6 断言若超 C_4 关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS]，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.7",
+     "why": "Lemma 4.7 断言若 G_3/G_4 小阶单位根情形关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS] Table 1，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.8",
+     "why": "Lemma 4.8 断言若超 F_4 与修正超 C_4 关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 有限根系广义 Dynkin 图扩张分类，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.9",
+     "why": "Lemma 4.9 断言若秩 4 若干关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.10",
+     "why": "Lemma 4.10 断言若秩 3 第 18 行关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.11",
+     "why": "Lemma 4.11 断言若其余秩 3 关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS] Table 3 & Lemma 9，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Lemma 4.12",
+     "why": "Lemma 4.12 断言若其余秩 2 高次关系作为非零本原元存在于 S 中则 S 无限维；证明依赖 Yetter-Drinfeld 辫 Hopf 代数与 Heckenberger 分类表 [H-classif RS] Table 2，Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Theorem 4.13",
+     "why": "Theorem 4.13 断言有限阿贝尔群 Yetter-Drinfeld 范畴中由 0、1 次生成的有限维分次辫 Hopf 代数必同构于 Nichols 代数 B(V)；证明综合 Theorem 3.1、Lemma 3.2 及 Proposition 4.1-Lemma 4.12，Mathlib v4.36.0 缺少 Yetter-Drinfeld 辫 Hopf 代数与 Nichols 代数全套基础设施。"
+    },
+    {
+     "label": "Remark 4.14",
+     "why": "Remark 4.14 是关于将 Theorem 4.13 推广至一般有限维 Hopf 代数 H 上 Yetter-Drinfeld 范畴中对角辫型辫 Hopf 代数的说明性注记，依赖 Yetter-Drinfeld 范畴与 Theorem 4.13。"
+    },
+    {
+     "label": "Theorem 4.15",
+     "why": "Theorem 4.15 解决阿贝尔群情形的 Andruskiewitsch-Schneider 猜想（有限维点 Hopf 代数由群像元与斜本原元生成）；证明依赖点 Hopf 代数的 Radford 双积/coradical 滤过理论及 Theorem 4.13，Mathlib v4.36.0 缺少点 Hopf 代数与 coradical 滤过基础设施。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -111691,6 +111972,118 @@
     "at": "2026-12-13T04:28:12Z",
     "module": "Audit.A2804",
     "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2807.claim_1": {
+   "id": "A2807.claim_1",
+   "form": "A2807",
+   "paper": "1104.0268",
+   "user": "lizaixi01",
+   "label": "Lemma 1.5",
+   "original": "Let $u \\in \\mathbb{X} - X$. Then $u \\in L$ if and only if there exist $u_1, u_2 \\in L$ such that $u_1 < u_2$ and $u = u_1 u_2$.",
+   "plain": "对任意字母表大小 theta 与任意长度不等于 1 的词 u（即 u 属于 X* 减去单字母集 X），u 是按字典序定义的 Lyndon 词当且仅当存在 Lyndon 词 u_1, u_2 满足 u_1 < u_2 且 u = u_1 u_2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2807,
+    "at": "2026-12-13T04:32:39Z",
+    "module": "Audit.A2807",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2807.claim_2": {
+   "id": "A2807.claim_2",
+   "form": "A2807",
+   "paper": "1104.0268",
+   "user": "lizaixi01",
+   "label": "Remark 1.18",
+   "original": "From (2) and (3) we deduce that $\\Delta^{X \\text{ re}} \\subset \\Delta^X$, for any $X \\in \\mathfrak{X}$.",
+   "plain": "给定一个 Cartan 概型 (I, Xf, r, A) 及其根系 (Delta^X)_{X in Xf}（满足 Definition 1.16 与 Definition 1.17 的全部公理），对任意对象 X in Xf，由 Weyl 群胚的态射作用在单根 alpha_i 上得到的实根集 Delta^{X re} 包含于 Delta^X。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2807,
+    "at": "2026-12-13T04:32:39Z",
+    "module": "Audit.A2807",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2807.claim_3": {
+   "id": "A2807.claim_3",
+   "form": "A2807",
+   "paper": "1104.0268",
+   "user": "lizaixi01",
+   "label": "Lemma 3.5",
+   "original": "Let $I$ be an $\\mathbb{N}_0^\\theta$-homogeneous ideal of $T(V)$, $\\theta = \\dim V$. Let $S, T$ be two minimal sets of homogeneous generators of $I$. Assume that for each $\\alpha \\in \\mathbb{N}^\\theta$ there exists at most one generator in $S$ (respectively in $T$) of degree $\\alpha$, and denote by $I(S, \\alpha)$ (respectively, $I(T, \\alpha)$) the ideal generated by the elements of $S$ (respectively, $T$) of degree $\\beta < \\alpha$. For each $s \\in S$ of degree $\\alpha \\in \\mathbb{N}_0^\\theta$, there exists $t \\in T$ of the same degree, and $c \\in \\mathbf{k}^\\times$ such that $s \\equiv c t \\pmod{I(S, \\alpha)}$, and then $I(S, \\alpha) = I(T, \\alpha)$.",
+   "plain": "按印刷版原样形式化：在代数闭零特征域 k 上，T(V) 为 theta 元自由代数，采用论文第 1228 行明确定义的偏序 beta < alpha 当且仅当对所有 i 有 beta_i < alpha_i（逐坐标严格小于）。此时按印刷版命题不成立（原文第 1228 行误将乘积严格偏序 beta <= alpha 且 beta != alpha 写成了所有坐标严格小于）：取 k = C, theta = 2, S = {x_1^2 x_2, x_1 x_2 x_1 x_2}, T = {x_1^2 x_2, x_1 x_2 x_1 x_2 + x_1^2 x_2^2}（次数分别为 (2,1) 与 (2,2)，所有分量均为正），按第 1228 行定义 (2,1) 不严格小于 (2,2)，故 I(S, (2,2)) = 0，但 x_1 x_2 x_1 x_2 与 x_1 x_2 x_1 x_2 + x_1^2 x_2^2 线性无关，不存在非零常数 c 使其模 I(S, (2,2)) 相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2807,
+    "at": "2026-12-13T04:32:39Z",
+    "module": "Audit.A2807",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2807.claim_4": {
+   "id": "A2807.claim_4",
+   "form": "A2807",
+   "paper": "1104.0268",
+   "user": "lizaixi01",
+   "label": "Lemma 3.7",
+   "original": "Let $I$ be a $\\mathbb{Z}^\\theta$-graded ideal of $\\mathcal{U}_p^+(\\chi)$. Let $Y, Z \\in \\mathcal{U}_p^+(\\chi)/I$ be homogeneous elements of degree $\\beta, \\gamma \\in \\mathbb{N}_0^\\theta$, respectively, such that $(\\operatorname{ad}_c E_p)Y = 0$. Then $[(\\operatorname{ad}_c E_p)Z, Y]_c = (\\operatorname{ad}_c E_p)[Z, Y]_c$. If also $\\chi(\\alpha_p, \\beta)\\chi(\\beta, \\alpha_p) = 1$, then $\\chi(\\alpha_p, \\beta)[Y, (\\operatorname{ad}_c E_p)Z]_c = (\\operatorname{ad}_c E_p)[Y, Z]_c$.",
+   "plain": "在代数闭零特征域 k 上，对任意非零辫矩阵 q（满足第 2 节各 m_{ij} 存在条件）、顶点 p 及 U_p^+(chi) 的任意 Z^theta-分次双边理想 I，若商代数 U_p^+(chi)/I 中次数分别为 beta, gamma 的齐次元素 Y, Z 满足 (ad_c E_p)Y = 0，则 [(ad_c E_p)Z, Y]_c = (ad_c E_p)[Z, Y]_c；若进一步满足 chi(alpha_p, beta)*chi(beta, alpha_p) = 1，则 chi(alpha_p, beta)[Y, (ad_c E_p)Z]_c = (ad_c E_p)[Y, Z]_c。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2807,
+    "at": "2026-12-13T04:32:39Z",
+    "module": "Audit.A2807",
+    "name": "prove_claim_4",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
