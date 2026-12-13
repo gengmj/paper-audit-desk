@@ -33971,6 +33971,173 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3010": {
+   "id": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "issue": 3010,
+   "at": "2026-12-13T07:26:37Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Example 2.1 (1)-(5)",
+     "why": "这是用五个具体族解释 $\\mathcal{F}$-isolating 定义的等价（(1) $\\{K_1\\}$ 即支配集、(2) $\\{K_2\\}$ 即剩余集独立、(3) $\\{K_{1,k+1}\\}$ 即最大度 $\\le k$、(4) 全部圈即诱导森林、(5) 所有 $k$ 阶树即分支阶 $\\le k-1$）。前三条要把具体族编码成 $\\mathrm{GraphTy}$ 的元素并证明 Occurs 与『最大度 / 独立』等价；后两条的族是无限族（所有圈、所有 $k$ 阶树），需要对任意顶点数的圈/树量化，Mathlib 没有『任意图的圈族/树族』与森林、分支阶的接口。"
+    },
+    {
+     "label": "Example 2.2 (2)",
+     "why": "$\\iota(C_n)=\\lceil n/4\\rceil$、$\\iota_1(C_n)=\\lceil n/5\\rceil$、$\\iota(P_n)=\\lceil (n-1)/4\\rceil$、$\\iota_1(P_n)=\\lceil (n-2)/5\\rceil$ 需要按模 4/模 5 的周期归纳。Mathlib 没有 $\\mathrm{Fin}\\,n$ 上的 cycleGraph/pathGraph（$\\mathrm{cycleGraph}$ 只定义在 $\\mathbb{Z}/n$ 上），也没有把 $\\iota$ 与『沿圈平移』结合的图同构接口，无法把四个等式写成对 $n$ 的统一定理。"
+    },
+    {
+     "label": "Example 2.2 (4)",
+     "why": "断言 $\\iota(K_5)=1<\\iota(C_5)=2>\\iota(P_5)=1$ 需在 5 点图上证明 $\\iota(C_5)\\ge2$（对全部 5 个单点集验证 $R(\\{v\\})$ 含边），同样依赖 $\\mathrm{Fin}\\,5$ 上的圈图定义（理由同 Example 2.2(2)(3)）。"
+    },
+    {
+     "label": "Lemma 2.3 (ii), (iii)",
+     "why": "(ii)(iii) 都要判断族成员之间的『子图包含』$F_1\\subseteq F_2$。族成员编码是 $\\Sigma m,\\ \\mathrm{SimpleGraph}(\\mathrm{Fin}(m+1))$，成员带不同顶点类型，判定包含需构造 $\\mathrm{Fin}(m_1+1)\\to\\mathrm{Fin}(m_2+1)$ 的邻接保持单射；Mathlib 的 $\\mathrm{SimpleGraph.Subgraph}$ 只能在同一顶点类型上比较，没有 Sigma 编码下的子图关系及其传递性接口。"
+    },
+    {
+     "label": "Lemma 2.4 (ii), (iii)",
+     "why": "(ii) 要在 $V$ 的全部 $\\mathrm{Finset}$ 划分对集上取下确界 $\\min\\{\\iota(G[A])+\\gamma(G[B])\\}$；(iii) 要对所有诱导 $\\mathcal{F}$-free 子图取下确界。Mathlib 的 $\\mathrm{SimpleGraph.induce}$ 返回子类型 $\\uparrow A$ 上的图，与我在固定顶点类型上定义的 $\\iota$ 之间需要一整套『isolating 集在子类型与原图之间转换』的引理，缺的正是这套对象。"
+    },
+    {
+     "label": "Lemma 2.5 (i), (ii)",
+     "why": "(i) 对 $n$ 归纳，中间要在 $G$ 中取定 $H$ 的一个副本 $H^*$、把 $G\\setminus H^*$ 上的 $H$-isolating 集与 $H^*$ 的最小支配集拼起来并证明并集仍 $H$-isolating；依赖『按子图副本删除顶点』的算子，Mathlib 无此接口。(ii) 还含 $q(\\mathcal{F})=\\sup_{F\\in\\mathcal{F}}\\gamma(F)/n(F)$，是对族成员取实上确界（含空族约定），需 $\\mathrm{ENNReal}$ 式的 $\\sup$ 与除法约定。"
+    },
+    {
+     "label": "Theorem 2.7 (i), (ii)",
+     "why": "(i) 用笛卡尔积 $G\\times K_r$、(ii) 用正文前定义的二部图 $B(G)$（两份 $V$，$v^1_i$ 与 $v^2_j$ 相邻当 $i=j$ 或 $v_iv_j\\in E$），并要求 $\\alpha(G,\\mathcal{F})$（最大 $\\mathcal{F}$-free 点集）。Mathlib 没有 $\\mathrm{SimpleGraph}$ 的笛卡尔积（只有 tensor/box 乘积的部分定义）、也没有 $\\alpha(G,\\mathcal{F})$，需自定义两个构造并证明 $H[V_i]\\cong G$。"
+    },
+    {
+     "label": "Corollary 3.2",
+     "why": "两条结论都要求『$G$ 的每个连通分支不少于 3 个顶点』以及『$G_i\\neq C_5$』，即连通分支分解与 $C_5$ 同构判定。Mathlib 没有 $\\mathrm{Fin}\\,5$ 上的圈图（$\\mathrm{cycleGraph}$ 只在 $\\mathbb{Z}/n$ 上）也没有 $\\mathrm{SimpleGraph}$ 的连通分支分解 API，无法表述『$G$ 是 $C_5$ 的不交并』。"
+    },
+    {
+     "label": "Theorem 3.3 (i), (ii), (iii)",
+     "why": "三条界分别用 $\\iota(G)\\le\\iota(G-N[S])+|S|$ 加 $\\iota(H)\\le|H|/2$（Ore 型最大匹配端点构造）、Corollary 3.2(i) 的 $2n/5$ 与 Theorem 3.1 的 $n/3$。后两个前提在本提交里分别是 skipped 和 open（$n/3$ 见 claim_5），因此无法给出完整证明；(i) 还缺 $\\iota(H)\\le|H|/2$ 在诱导子图上的限制版本（需要匹配存在性）。"
+    },
+    {
+     "label": "Corollary 3.4 (i), (ii), (iii)",
+     "why": "(i) $\\iota(G)\\le\\frac{n-\\Delta+1}{2}$ 需 $\\iota(G)\\le1+\\iota(G-N[x])$ 与 $|N[x]|=\\deg x+1$ 的基数计算，且『sharp for various values of $\\Delta\\ge n/2$』只对证明里构造出的一族 $\\Delta$ 成立，不是精确的 $\\forall$ 断言，无法照印刷版写成命题；(ii) 调用 Theorem 3.3(iii)、(iii) 需把 $G-N[v]$ 的分支分成 $\\le2$ 点、$C_5$、其余三类再用 Theorem 3.1——前提均未证。"
+    },
+    {
+     "label": "Theorem 3.5 (i), (ii), (iii)",
+     "why": "(i)(iii) 的证明用 Alon 的随机支配集方法：随机取点集、算期望 $\\mathbb{E}|A\\cup D|\\le(p+\\frac12e^{-p(\\delta+1)})n$ 再对 $p$ 取极值；Mathlib 没有限图上的概率空间/期望以及 $1-x\\le e^{-x}$ 这套组合，且 $f(\\delta)$ 是对所有图取的实下确界还要 $o(1)$、$\\limsup$。(ii) 的 $f(2)=2/5$ 依赖 McCuaig–Shepherd 的七族例外图定理，$f(3)=1/3$ 依赖 Theorem 3.1。"
+    },
+    {
+     "label": "Theorem 3.6",
+     "why": "二部图随机选取估计 $\\mathbb{E}|A\\cup B|\\le n_1p+n_2(1-p)^\\delta$、对 $p$ 求导取极值，并用 Alon–Wormald 图的存在性说明 nearly sharp。Mathlib 无 Alon–Wormald 定理、无有限概率空间的期望运算，nearly sharp 部分还依赖 $o(1)$ 记号。"
+    },
+    {
+     "label": "Theorem 3.7",
+     "why": "断言 $f(\\delta,k)\\ge f(\\delta+1,k)$：要取一列 $\\delta(H_i)=\\delta+1$ 且 $\\iota_k(H_i)/n_i\\to f(\\delta+1,k)$ 的图，与 $K_{\\delta+1}$ 做不交并后取极限。$f$ 是对所有图取实下确界再取 $n\\to\\infty$ 的极限，需要实数列极限与不交并的隔离数可加性，Mathlib 无现成接口。"
+    },
+    {
+     "label": "Corollary 3.9",
+     "why": "含 $f_c(\\delta,k)=\\lim_n f_c(\\delta,k,n)$，其中 $f_c(\\delta,k,n)$ 是对所有阶 $\\ge n$、最小度 $=\\delta$ 的连通图取的实下确界，再取单调序列极限；Mathlib 没有『对图类取 inf 再取 lim』的这套构造。"
+    },
+    {
+     "label": "Theorem 3.11",
+     "why": "断言 $f_c(\\delta,k)\\ge f_c(\\delta+1,k)$，用 Theorem 3.8 与实数列极限；与 Theorem 3.7、3.8 同样依赖 $f_c$ 的极限定义与拼接构造。"
+    },
+    {
+     "label": "Theorem 4.1 (i), (ii)",
+     "why": "(i) 需要幂图 $G^2$（距离 $\\le2$ 的点对连边）与 $\\gamma(G^2)$；(ii) 需要 $k$-独立数 $\\alpha_k(G)$（最大 $k$-independent 集）。Mathlib 没有 $\\mathrm{SimpleGraph}$ 的 power graph 与 $k$-independence number 定义，需自定义并证明其极值性质；sharpness 还要构造 $\\Delta$ 个 $K_{k+1}$ 加中心点的 mexican windmill 图。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "不等式 $\\iota(G)\\ge\\frac{dn}{2\\Delta^2}$ 可化为 $m(G)\\le\\Delta^2\\iota(G)$ 的双重计数（$m(S,N[S])\\le\\Delta|S|$、$m(N(S),V\\setminus S)\\le(\\Delta-1)|N(S)|$），需要 $m(A,B)$ 边数算子与 $|N(S)|\\le\\Delta|S|$ 估计；更主要的是『等号成立当且仅当 $G$ 具有如下显式二部结构』这个 $\\Leftrightarrow$，要按标号 $a_{i,j},s_i$ 给出同构，Mathlib 无该接口。"
+    },
+    {
+     "label": "Theorem 5.3",
+     "why": "这是论文引用的 Campos–Wakabayashi 结果（$\\gamma(G)\\le\\frac{n+t}{4}$，$G$ 极大外平面图、$t$ 个 2 度点）。本文未证明它，只是引用；Lean 侧也没有『极大外平面图』的定义，无法表述。"
+    },
+    {
+     "label": "Theorem 5.4",
+     "why": "极大外平面图需要平面嵌入 + 所有面为三角形 + 外边界为 Hamilton 圈。Mathlib 没有平面图/平面嵌入/outerplanar 的任何定义，连『极大外平面』这个假设都写不出，更无法写 $\\iota(G)\\le n/4$ 的 sharpness 构造。"
+    },
+    {
+     "label": "Theorem 5.5 (i), (ii)",
+     "why": "(i) 引用 FGJLL 的 $\\alpha(G)\\ge\\frac{r-1}{r-1+\\delta}n$（无诱导 $K_{1,r}$ 的图）再与 Theorem 4.1(ii) 相除；(ii) 需 Turán 图边数 $\\binom{\\lceil t/2\\rceil}{2}+\\binom{\\lfloor t/2\\rfloor}{2}$ 与 $\\Delta^2$ 的二次估计。两个外部结果（FGJLL、Turán 边数）Mathlib 都没有；claw-free（不含诱导 $K_{1,3}$）本身可定义，但结论依赖上述外部定理。"
+    },
+    {
+     "label": "Theorem 5.6",
+     "why": "需要 $C_s\\times C_t$、$P_s\\times C_t$、$P_s\\times P_t$ 三种网格（笛卡尔积），并算平均度 $d=\\frac{2t(2s-1)}{st}$ 等。Mathlib 没有 $\\mathrm{cycleGraph}$（只在 $\\mathbb{Z}/n$ 上）也没有 $\\mathrm{SimpleGraph}$ 的笛卡尔积，网格图无法构造；三条双边不等式还含 $\\frac{st}{8}$ 这类有理估计与 sharpness 的模 4 构造。"
+    },
+    {
+     "label": "Corollary 6.4 (i)-(v)",
+     "why": "(i)(ii) 依赖 Theorem 3.5(ii) 的 $f(1)=\\frac12$（Ore 的 $\\gamma\\le n/2$）与 $\\delta=0,1$ 时 $\\iota(\\overline G)=1$；(iii)(iv)(v) 依赖 Theorem 6.2。$\\gamma\\le n/2$（Ore）与 Theorem 6.2 在 Mathlib 中都没有，sharpness 还要构造 $\\frac n2K_2$、$\\frac{n-3}{2}K_2\\cup K_{1,2}$ 这类不交并图。"
+    },
+    {
+     "label": "Problems 1-5 (Section 7)",
+     "why": "这五条是论文提出的公开问题（$f(4)=2/7$？$f_c(3)=2/7$？确定 $\\limsup$ 与 $\\sup$、为更多图族求界、估计 $g(n,\\delta)$），不是论文建立的结论，没有真值可断言，故不写成 Prop。"
+    },
+    {
+     "label": "Example 2.2 (3)",
+     "why": "Petersen 图是 10 个顶点的具体图：Lean 里要断言 ι(P)=3、ι₁(P)=2、ι₂(P)=1，需要显式的 10 顶点图对象（Mathlib 没有 Petersen 图）以及可计算的 ι；ι 由 Nat.find + Classical.propDecidable 定义，decide 不可化简，只能人工穷举全部 ≤2 元子集。缺的是「显式小图 + 可判定求值的 ι」这套对象。"
+    },
+    {
+     "label": "Lemma 2.4 (ii)",
+     "why": "要取 min{ι(G[A])+γ(G[B]) | A∪B 是 V 的划分}。Mathlib 的 SimpleGraph.induce 给出子类型 ↑A 上的图，没有把 ι、γ 在子类型与原图之间来回搬运的引理；缺的是诱导子图上的隔离数/支配数转移 API。"
+    },
+    {
+     "label": "Lemma 2.4 (iii)",
+     "why": "要对 G 的所有诱导 𝓕-free 子图取下确界；同上，缺 SimpleGraph.induce 上的 ι 转移引理，也缺「F-free 的诱导子图」这一子类型上的判据。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "要在 G 中取定 H 的一个副本、删除其顶点后做归纳；Mathlib 没有「按子图副本删除顶点」的算子，也没有在 SimpleGraph.Subgraph 上选取副本并重新索引顶点集的接口。"
+    },
+    {
+     "label": "Corollary 2.6 (ii)",
+     "why": "按印刷版（𝓕 的每个成员非空）此式为假：取 𝓕={K₁} 时 𝓕-isolating 等价于支配集，于是 ι(G,{K₁})=γ(G)，取 G=P₄ 得 γ(P₄)=2>1=ι(P₄)。要把它写成 Lean 反例还缺 P₄ 的显式图对象（Mathlib 没有 pathGraph/P₄）与 γ(P₄)=2、ι(P₄)=1 的逐点验证（ι、γ 是 Nat.find 定义的，decide 不可化简）。"
+    },
+    {
+     "label": "Corollary 2.6 (iii)",
+     "why": "ι_k(G) ≤ n/(k+2) 的贪心上界需要 ι 在剩余集上的限制版本，也就是 Lemma 2.4(ii) 缺的诱导子图搬运引理；sharpness 还要 t 个 K_{k+2} 的不交并图与「任一 k-isolating 集必与每个块相交」的块划分计数，缺的是不交并图构造与块计数 API。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "三条界分别依赖：(i) ι(G−N[S]) 的限制版本（同 Lemma 2.4(ii) 缺的搬运引理）；(ii) Corollary 3.2(i) 的 2n/5，需要 C_5 分支的分解（Mathlib 无 cycleGraph / C_5 / 连通分支分解）；(iii) Theorem 3.1 的 n/3（见 claim_5 的 open 理由）。"
+    },
+    {
+     "label": "Corollary 3.4",
+     "why": "(i) 需要闭邻域基数 |N[x]|=deg x+1 与 ι 的限制版本（缺搬运引理），且原文的 sharpness 只对「若干 Δ ≥ n/2」成立、不是可写的 ∀ 断言；(ii)(iii) 需要 C_5 分支分解与 n/3、2n/5 两个前提（前者缺 cycleGraph）。"
+    },
+    {
+     "label": "Theorem 3.8",
+     "why": "要把 H 的 t 个副本与连通图 G* 拼起来，并证 H_i − N_{H_i}[S_i] ⊆ G − N_G[S]；Mathlib 没有不交并/拼接图的构造（在固定顶点类型上重新索引），也没有把子图上的 isolating 集提升到拼接图的引理。"
+    },
+    {
+     "label": "Corollary 3.10",
+     "why": "三条都要把无限族 {C_k | k ≥ 3} 或各阶 K_k 取作 H、并构造任意大的连通图；缺 cycleGraph（C_k 只在 ZMod 上有）与不交并拼接构造。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "树上的归纳需要直径路 x₀…x_d 与沿边 x₃x₄ 的分割，还要对 diam(T₂) ≤ 2 分类；Mathlib 的 SimpleGraph.IsTree 没有直径、最短路、悬挂点枚举的 API，缺的是树的距离结构这一整套对象。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "需要内点集/叶集的计数恒等式与 Ore 的 γ ≤ n/2；Mathlib 没有支配数理论（既没有 γ 的一般定义与 Ore 定理，也没有 (T−L) 上的支配集构造），sharpness 还要构造带 r−2 个叶子的路径粘接树。"
+    },
+    {
+     "label": "Theorem 5.5",
+     "why": "需要 FGJLL 的 α(G) ≥ (r−1)/(r−1+δ)·n（无诱导 K_{1,r} 的图）与 Turán 图的显式边数；Mathlib 没有 claw-free 的诱导子图判定、没有 Turán 边数公式，也没有「无诱导 K_{1,r}」这一族的独立性下界。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "陈述要对任意函数类 f（满足 ι(G) ≤ f(δ)n）做二阶量化，并用不交并的隔离数可加性；缺函数类量化与不交并图构造（同 Theorem 3.8 缺的拼接接口）。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -158608,6 +158775,216 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3010.claim_1": {
+   "id": "A3010.claim_1",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.3 (i)",
+   "original": "Let $G$ be a graph on $n$ vertices and $\\mathcal{F}$ and $\\mathcal{F}'$ be two families of graphs. The following assertions hold. (i) If $\\mathcal{F}' \\subseteq \\mathcal{F}$, then $\\iota(G,\\mathcal{F}') \\le \\iota(G, \\mathcal{F})$.",
+   "plain": "图族用 Sigma 型编码：族成员是 $\\Sigma m:\\mathbb{N},\\ \\mathrm{SimpleGraph}(\\mathrm{Fin}(m+1))$，即顶点数 $m+1\\ge 1$ 的有限简单图（论文的族成员都非空）。Occurs 表示该成员作为（不必诱导的）子图出现在点集 T 诱导的子图里，与论文『$H$ 不必是诱导子图』的约定一致。$\\iota(G,\\mathcal{F})$ 是最小的使 $R(S)=V\\setminus N[S]$ 不含 $\\mathcal{F}$ 任何成员的 $|S|$。断言：族越大，隔离数不减；证明是把 $\\mathcal{F}$-free 取最小集直接转成 $\\mathcal{F}'$-free。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T07:26:37Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3010.claim_2": {
+   "id": "A3010.claim_2",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.4 (i)",
+   "original": "Let $G$ be a graph on $n$ vertices and $\\mathcal{F}$ a family of graphs. The following assertions hold. (i) $\\iota(G,\\mathcal{F}) \\le \\gamma(G)$.",
+   "plain": "若是支配集 $S$（每个 $v\\notin S$ 在 $S$ 中有邻点），则 $R(S)=V\\setminus N[S]=\\emptyset$，空点集当然不含任何族成员，所以 $S$ 是 $\\mathcal{F}$-isolating 集。因此 $\\iota(G,\\mathcal{F})$ 不超过最小支配集大小 $\\gamma(G)$。（族成员非空是必要条件，Sigma 编码已保证成员至少有一个顶点。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T07:26:37Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3010.claim_3": {
+   "id": "A3010.claim_3",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Example 2.2 (1)",
+   "original": "For $k \\le n-1$, $\\iota_k(\\overline{K_n}) = 0$ and $\\iota_k(K_n) = 1$.",
+   "plain": "照印刷版：对所有 n≥1 和所有 k ≤ n-1 断言 ι_k(K_n)=1 且 ι_k(\\bar{K_n})=0。按论文自己的定义（Example 2.1(3)：{K_{1,k+1}}-isolating 等价于剩余点集最大度 ≤ k），K_n 里 R(S) 诱导 K_{n-|S|}，故 ι_k(K_n) 是使 n-|S|-1 ≤ k 的最小 |S|，即 ι_k(K_n)=n-1-k（k<n 时；k≥n-1 时为 0）。所以印刷版的「=1」只在 k=n-2 时成立（n=1,k=0 时 ι_0(K_1)=0；n=4,k=0 时 ι_0(K_4)=3，都不是 1）。本命题照印刷版写（k ≤ n-1 时 =1），故为假；反例取 n=2,k=1：K_2 的最大度为 1 ≤ k，空集已是 1-isolating，ι_1(K_2)=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T07:26:37Z",
+    "module": "Audit.A3010",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3010.claim_4": {
+   "id": "A3010.claim_4",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Section 6, opening observation",
+   "original": "Observe that $\\iota(G) = 0$ if and only if $G = \\overline{K_n}$.",
+   "plain": "$\\iota(G)=0$ 等价于 $G$ 没有边（即 $G=\\overline{K_n}$）。理由：$\\iota(G)=0$ 表示存在 $0$ 元的 isolating 集，即 $\\emptyset$ 是 isolating 集，也就是 $R(\\emptyset)=V$ 是独立集，等价于 $G$ 没有边。反过来无边图的整个点集是独立集，$\\emptyset$ 即可。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T07:26:37Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3010.claim_5": {
+   "id": "A3010.claim_5",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Theorem 3.1",
+   "original": "Let $G$ be a connected graph on $n \\ge 3$ vertices and different from $C_5$. Then $\\iota(G) \\le \\frac{n}{3}$ and this bound is sharp.",
+   "plain": "连通用 ∀u v, G.Reachable u v 表示；「不是 C_5」在连通图里等价于「并非 n=5 且所有顶点度为 2」（连通且 5 点全 2 正则当且仅当是 5-圈），这样避免 Mathlib 缺 cycleGraph/图同构接口。原文是「ι(G) ≤ n/3 **and this bound is sharp**」，故本命题写成合取：(1) 3·ι(G) ≤ n；(2) 存在连通的、满足同一排除条件的图使 3·ι(G)=n（sharpness）。第 (2) 项显式取存在某个 n 与连通图 G 使 3ι(G)=n——原文的构造是「每个顶点接一个 K_2」那一族。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文用 BFS 树的复杂归纳：对倒数第二层做十几种情形的分类（Case 1 / Subcase 1.1–1.3；Case 2 / Subcase 2.1(i)-(iii)、2.2(i)-(iii)），每步构造孤点集并验证剩余集独立。卡在 Subcase 2.2(iii)：需要把 G* = G−{x,y,z} 上的归纳假设与 G 的连通性/l≥2 条件对齐，同时要处理 2.2(i) 里「G 是 C+vx」的显式结构；Mathlib 没有 BFS 树、树的层分解（generation）与直径路 API，取不出「V_{l-2} 中带孙子的顶点」并证明删去三顶点后仍连通。反例搜索：试了 C_5 附近、K_{1,2} 粘接、小网格 P_s×P_t（s,t≤4）与完全二部图，均不违反 3ι≤n。"
+  },
+  "A3010.claim_6": {
+   "id": "A3010.claim_6",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Theorem 6.1",
+   "original": "Let $G$ be a graph with minimum degree $\\delta$. Then, if $\\iota(\\overline{G}) \\ge 3$, $\\iota(G)+ \\iota(\\overline{G}) \\le \\delta+1$.",
+   "plain": "『最小度为 $\\delta$』拆成两条：所有顶点度 $\\ge D$，且存在顶点度恰为 $D$（即 $D=\\delta(G)$，避免为空图定义 min）。$\\overline{G}$ 用 Mathlib 的 $G^{\\complement}$。断言：若补图隔离数至少 3，则两图隔离数之和不超过 $\\delta+1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文证明本身不完整：证明里出现从未定义的集合 $X$（原文『Let $Y = V \\setminus N_G[u]$ and $X' = N_G(u) \\setminus X$』，$X$ 无定义；后文又写『by the minimality condition on $X$』），无法照抄。独立路线：需先证 $\\delta(G)\\ge4$ 时 $\\mathrm{diam}(G)\\le2$、由 $\\iota(\\overline G)\\ge3$ 得 $|N_G(x)\\cap N_G(y)|\\ge2$，再做以最小度顶点为中心的精细计数；我化成计数不等式后未能闭合。反例搜索：$n\\le 8$、$\\delta\\le4$ 的小图枚举无违背者；$K_{4,4}$、$K_{4,4,4}$、$C_5$ 的补、Petersen 图均满足。"
+  },
+  "A3010.claim_7": {
+   "id": "A3010.claim_7",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Corollary 2.6 (i)",
+   "original": "Let $G$ be a graph on $n$ vertices. Let $k \\ge 0$ be an integer such that $\\Delta(F) \\ge k+1$ for all $F \\in \\mathcal{F}$. Then $\\iota(G, \\mathcal{F}) \\le \\iota_k(G)$.",
+   "plain": "「Δ(F) ≥ k+1」写成「存在 H 的一个顶点 i，使它在 H 中的度 ≥ k+1」（度用 deg H.2 i，即 H 上 i 的邻点个数）。证明不用显式构造 K_{1,k+1}：既然 S 是 k-isolating（R(S) 诱导的最大度 ≤ k），若某个 F∈𝓕 出现在 R(S) 里、见证映射为 f，则 f 把 i 的 ≥k+1 个邻点单射进 nbIn G (R(S)) (f i)，与最大度 ≤ k 矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T07:26:37Z",
+    "module": "Audit.A3010",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3010.claim_8": {
+   "id": "A3010.claim_8",
+   "form": "A3010",
+   "paper": "1504.08055",
+   "user": "ZJYUESTC",
+   "label": "Remark 6.3",
+   "original": "Observe that, if $\\delta(G) \\le 1$, then $\\iota(\\overline{G}) = 1$.",
+   "plain": "「δ(G) ≤ 1」写成「存在度 ≤ 1 的顶点」的对偶形式：所有顶点度 ≥ D 且某点度恰为 D（D 即最小度）。断言补图的隔离数为 1。照印刷版（原文没有 n 的下界）此式为假：取 G=K_2（δ=1）则补图是两点无边图，ι=0≠1；n=1 时 ι(补)=0。反例用 α=Fin 2、G=⊤、D=1：补图的每条边要同时满足「两端不同」和「不是 ⊤ 的边」，不可能存在，所以 ι(补)=0，而命题要求 =1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ZJYUESTC",
+    "issue": 3010,
+    "at": "2026-12-13T07:26:37Z",
+    "module": "Audit.A3010",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
     }
    }
   }
