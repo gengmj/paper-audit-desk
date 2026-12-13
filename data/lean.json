@@ -23763,6 +23763,311 @@
     "tries": 1,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
+  },
+  "A2781": {
+   "id": "A2781",
+   "paper": "1704.04271",
+   "user": "lizaixi01",
+   "issue": 2781,
+   "at": "2026-12-13T03:46:57Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem A",
+     "why": "涉及分层双曲群（HHG）、秩 ν、标准正交象限（standard orthants）与拟平坦（quasiflats），Mathlib v4.36.0 缺少分层双曲空间与分层双曲群的定义。"
+    },
+    {
+     "label": "Corollary B",
+     "why": "涉及曲面映射类群（mapping class group）及其中的标准平坦与拟平坦，Mathlib v4.36.0 缺少映射类群与曲面拓扑的相关定义。"
+    },
+    {
+     "label": "Corollary C",
+     "why": "涉及 Teichmüller 空间上的 Weil-Petersson 度量及其中的拟平坦与标准平坦，Mathlib v4.36.0 缺少 Teichmüller 空间与 Weil-Petersson 度量的定义。"
+    },
+    {
+     "label": "Corollary D",
+     "why": "涉及非几何 3-流形（non-geometric 3-manifolds）及其中的拟平坦与标准平坦，Mathlib v4.36.0 缺少 3-流形几何分解与拟平坦理论。"
+    },
+    {
+     "label": "Corollary E",
+     "why": "涉及带因子系统（factor system）的 CAT(0) 立方复形及其中的组合象限与拟平坦，Mathlib v4.36.0 缺少 CAT(0) 立方复形与因子系统的定义。"
+    },
+    {
+     "label": "Theorem F",
+     "why": "涉及渐近无界（asymphoric）分层双曲空间（HHS）中有限集的凸包 H_θ(A) 以及由 CAT(0) 立方复形给出的拟中位数（quasimedian）拟等距逼近，Mathlib v4.36.0 缺少 HHS 与 CAT(0) 立方复形定义。"
+    },
+    {
+     "label": "Theorem G",
+     "why": "涉及非零星曲面的映射类群、曲线复形 C(S) 投影与拟平坦，Mathlib v4.36.0 缺少映射类群与曲线复形的定义。"
+    },
+    {
+     "label": "Theorem H",
+     "why": "涉及非零星曲面映射类群的拟等距刚性（BKMM 定理），Mathlib v4.36.0 缺少映射类群及其自同构群与拟等距刚性相关定义。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "分层双曲空间中 κ-一致元组（consistent tuples）的实现定理（Realization theorem），Mathlib v4.36.0 缺少 HHS 公理体系与一致元组的定义。"
+    },
+    {
+     "label": "Theorem 1.3",
+     "why": "分层双曲空间的距离公式（Distance Formula），依赖 HHS 的双曲空间族 {C(U)} 与阈值截断和，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "分层双曲空间中分层路径（hierarchy paths）的存在性定理，Mathlib v4.36.0 缺少 HHS 与分层路径的定义。"
+    },
+    {
+     "label": "Lemma 1.5",
+     "why": "分层双曲空间的有界测地像引理（Bounded geodesic image），依赖 HHS 嵌套关系与投影映射 π_V、ρ^V_U，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Lemma 1.6",
+     "why": "分层双曲空间中沿嵌套格向上传递大投影的引理（Passing large projections up the ⊑-lattice），Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Theorem 1.15",
+     "why": "渐近无界（asymphoric）HHS 的秩 ν 的拟等距不变性定理，依赖 HHS、正交域族与渐近无界条件，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Proposition 1.18",
+     "why": "HHS 中集合的分层凸包 H_θ(A) 满足分层拟凸性与门映射（gate map）的存在性，Mathlib v4.36.0 缺少 HHS、分层凸包与门映射定义。"
+    },
+    {
+     "label": "Lemma 1.20",
+     "why": "HHS 中两个分层拟凸集之间的桥引理（Bridge lemma），涉及门映射 g_A(B)、乘积区域与一致元组，Mathlib v4.36.0 缺少 HHS 与门映射定义。"
+    },
+    {
+     "label": "Claim 1.21",
+     "why": "Lemma 1.20 证明中的内部断言，涉及 HHS 中门映射像在域 V ∈ V 上的投影直径界，Mathlib v4.36.0 缺少 HHS 与门映射定义。"
+    },
+    {
+     "label": "Claim 1.22",
+     "why": "Lemma 1.20 证明中的四点投影不等式断言，涉及 HHS 的域 H, V ∈ S 及投影距离 d_H、d_V，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Claim 1.23",
+     "why": "Lemma 1.20 证明中构造的元组 (b_W)_{W∈S} 的 20K_0-一致性断言，Mathlib v4.36.0 缺少 HHS 与一致元组定义。"
+    },
+    {
+     "label": "Claim 1.24",
+     "why": "Lemma 1.20 证明中映射 f(g_A(B) × H_θ({a,b})) 粗包含于分层凸包 H_θ(g_A(B) ∪ g_B(A)) 的断言，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Claim 1.25",
+     "why": "Lemma 1.20 证明中分层凸包 H_θ(g_A(B) ∪ g_B(A)) 粗包含于 f 像中的断言，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Claim 1.26",
+     "why": "Lemma 1.20 证明中门像 g_B(A) 与 f(g_A(B) × {b}) 粗重合的断言，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Lemma 1.27",
+     "why": "HHS 中两个分层拟凸集 A, B 之间点对距离由门点分解的估计，Mathlib v4.36.0 缺少 HHS、分层拟凸集与门映射定义。"
+    },
+    {
+     "label": "Corollary 1.28",
+     "why": "HHS 中标准乘积区域 P_U 上门映射 g_{P_U}(x) 与乘积坐标的粗重合性质，Mathlib v4.36.0 缺少 HHS 与标准乘积区域定义。"
+    },
+    {
+     "label": "Proposition 1.35",
+     "why": "HHS 的渐近锥（asymptotic cone）是中位数度量空间（median metric space），Mathlib v4.36.0 缺少 HHS、渐近锥与中位数度量空间定义。"
+    },
+    {
+     "label": "Lemma 1.37",
+     "why": "HHS 中从网格路径到 X 的拟中位数（quasimedian）拟等距嵌入为分层路径的刻画，Mathlib v4.36.0 缺少 HHS、拟中位数映射与分层路径定义。"
+    },
+    {
+     "label": "Theorem 2.1",
+     "why": "HHS 中有限集 A 的分层凸包 H_θ(A) 存在 CAT(0) 立方复形 Y 及拟中位数拟等距映射的立方化定理，Mathlib v4.36.0 缺少 HHS 与 CAT(0) 立方复形定义。"
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "Theorem 2.1 构造中横截域 U ⋔ V 的相对投影 ρ^U_V 接近树 T_V 的引理，Mathlib v4.36.0 缺少 HHS 与树逼近墙空间构造。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "Theorem 2.1 构造中真嵌套域 U ⊊ V 的相对投影 ρ^U_V 接近树 T_V 的引理，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "Theorem 2.1 构造中 V ⊊ U 时相对投影 ρ^U_V(x) 接近树 T_V 的引理，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "Theorem 2.1 对偶立方复形 Y 上顶点 p 所诱导树交集 b_V(p) 的一致直径界，Mathlib v4.36.0 缺少 HHS 与墙空间对偶立方复形定义。"
+    },
+    {
+     "label": "Lemma 2.7",
+     "why": "Theorem 2.1 对偶立方复形顶点 p 所定义元组 (b_V(p)) 的 η-一致性引理，Mathlib v4.36.0 缺少 HHS 与墙空间定义。"
+    },
+    {
+     "label": "Lemma 2.8",
+     "why": "Theorem 2.1 墙构造中域 U 上分隔点个数与双曲距离 d_U(x,y) 的比较引理，Mathlib v4.36.0 缺少 HHS 与墙空间分隔点定义。"
+    },
+    {
+     "label": "Lemma 2.9",
+     "why": "Theorem 2.1 构造中对每个 x ∈ H_θ(A) 在树 T_U 中有邻近分隔点的域 U ∈ U 个数的一致上界，Mathlib v4.36.0 缺少 HHS 定义。"
+    },
+    {
+     "label": "Lemma 2.10",
+     "why": "Theorem 2.1 构造中对偶立方复形顶点 p 的分隔点一致重数界，Mathlib v4.36.0 缺少 HHS 与对偶立方复形定义。"
+    },
+    {
+     "label": "Lemma 2.11",
+     "why": "Theorem 2.1 构造中正交域 U ⊥ V 对应凸包投影点的可实现性与墙交叉引理，Mathlib v4.36.0 缺少 HHS 与墙空间定义。"
+    },
+    {
+     "label": "Lemma 2.12",
+     "why": "Theorem 2.1 构造中两面墙 L^U_i 与 L^V_j 相交当且仅当对应域正交 U ⊥ V，Mathlib v4.36.0 缺少 HHS 与墙空间定义。"
+    },
+    {
+     "label": "Lemma 2.13",
+     "why": "Theorem 2.1 中从对偶立方复形 Y 到凸包 H_θ(A) 的映射 p_A 满足拟中位数性质，Mathlib v4.36.0 缺少 HHS、立方复形与拟中位数定义。"
+    },
+    {
+     "label": "Corollary 2.14",
+     "why": "渐近无界 HHS 中 Theorem 2.1 所得 CAT(0) 立方复形 Y 的维数不超过秩 ν，Mathlib v4.36.0 缺少 HHS 与 CAT(0) 立方复形定义。"
+    },
+    {
+     "label": "Corollary 2.15",
+     "why": "秩为 ν 的渐近无界 HHS 是秩为 ν 的粗中位数空间（coarse median space），Mathlib v4.36.0 缺少 HHS 与粗中位数空间定义。"
+    },
+    {
+     "label": "Corollary 2.16",
+     "why": "HHS 成为粗中位数秩 1、所有域除极大域外一致有界与 Gromov 双曲的等价刻画，Mathlib v4.36.0 缺少 HHS 与粗中位数空间定义。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "HHS 中一致分层拟凸子空间序列的超极限（ultralimit）在渐近锥中为中位数凸，且门映射的超极限为中位数门，Mathlib v4.36.0 缺少 HHS、渐近锥与中位数空间定义。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "HHS 渐近锥中两点中位数凸包等于分层凸包 H_θ({x_n, y_n}) 的超极限，Mathlib v4.36.0 缺少 HHS 与渐近锥中位数凸包定义。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "HHS 渐近锥中双 Lipschitz ν-平坦若在有限距离内接近中位数凸集则必包含于其中，Mathlib v4.36.0 缺少 HHS 渐近锥与中位数凸集理论。"
+    },
+    {
+     "label": "Proposition 3.4",
+     "why": "HHS 中拟平坦 F: ℝ^ν → X 的任意大球被至多 N 个点的分层凸包的次线性邻域覆盖，Mathlib v4.36.0 缺少 HHS、拟平坦与分层凸包定义。"
+    },
+    {
+     "label": "Proposition 3.5",
+     "why": "HHS 中拟等距嵌入球若在 εR 邻域内落于至多 N 点的分层凸包中，则半半径子球落于一致 L-邻域内，Mathlib v4.36.0 缺少 HHS 与分层凸包定义。"
+    },
+    {
+     "label": "Claim 3.6",
+     "why": "Proposition 3.5 反证法中关于 HHS 分层凸包距离上确界超幂函数 ℓ 的非标准衰减断言，依赖 HHS 凸包与渐近锥 Lemma 3.3，Mathlib v4.36.0 缺少相关定义。"
+    },
+    {
+     "label": "Claim 3.8",
+     "why": "Proposition 3.5 证明中对 HHS 分层凸包距离上确界序列 ℓ_m(R_m^j) 的归纳二分界断言，依附于 Proposition 3.5 的 HHS 凸包与超滤子构造，Mathlib v4.36.0 缺少相关定义。"
+    },
+    {
+     "label": "Corollary 3.9",
+     "why": "HHS 中任意拟等距嵌入 f: ℝ^n → X 存在任意大半径球其半半径子球落于至多 N 点分层凸包的 L-邻域内，Mathlib v4.36.0 缺少 HHS 与分层凸包定义。"
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "HHS 中满足支撑域正交条件的标准 k-象限是分层拟凸的，Mathlib v4.36.0 缺少 HHS、标准象限与分层拟凸定义。"
+    },
+    {
+     "label": "Lemma 4.5",
+     "why": "HHS 中落于标准正交域集合的直分层路径（straight hierarchy paths）与单域大投影刻画，Mathlib v4.36.0 缺少 HHS 与分层路径定义。"
+    },
+    {
+     "label": "Lemma 4.6",
+     "why": "从 ν-维立方象限到 HHS 的拟中位数拟等距嵌入像与有限个标准 ν-象限并集的有限 Hausdorff 距离刻画，Mathlib v4.36.0 缺少 HHS、拟中位数映射与标准象限定义。"
+    },
+    {
+     "label": "Claim 4.7",
+     "why": "Lemma 4.6 证明中关于立方象限 i-相关点对在 HHS 域上投影距离界定的内部断言，Mathlib v4.36.0 缺少 HHS 与立方象限定义。"
+    },
+    {
+     "label": "Claim 4.8",
+     "why": "Lemma 4.6 证明中不同坐标方向关联域集 U_i, U_j 之间正交性 U ⊥ V 的内部断言，Mathlib v4.36.0 缺少 HHS 域正交定义。"
+    },
+    {
+     "label": "Lemma 4.10",
+     "why": "HHS 中两个分层拟凸集的粗交（coarse intersection）与门映射像粗重合，Mathlib v4.36.0 缺少 HHS、粗交与门映射定义。"
+    },
+    {
+     "label": "Lemma 4.11",
+     "why": "HHS 中两个标准象限的粗交与共享支撑子集所生成标准 k-象限粗重合，Mathlib v4.36.0 缺少 HHS 与标准象限定义。"
+    },
+    {
+     "label": "Lemma 4.12",
+     "why": "HHS 中两个标准平坦的粗交特征刻画，Mathlib v4.36.0 缺少 HHS 与标准平坦定义。"
+    },
+    {
+     "label": "Theorem 4.13",
+     "why": "渐近无界 HHS 中顶维拟平坦与有限个标准象限并集保持有限 Hausdorff 距离的非一致版本，Mathlib v4.36.0 缺少 HHS 与标准象限定义。"
+    },
+    {
+     "label": "Theorem 4.14",
+     "why": "渐近无界 HHS 中拟平坦所需标准象限数目仅依赖拟等距常数 K 的一致界定理，Mathlib v4.36.0 缺少 HHS 与标准象限定义。"
+    },
+    {
+     "label": "Proposition 4.16",
+     "why": "渐近无界 HHS 中拟平坦由有限个两两无限 Hausdorff 距离标准象限逼近时象限个数的体积增长上界，Mathlib v4.36.0 缺少 HHS 与标准象限定义。"
+    },
+    {
+     "label": "Lemma 4.17",
+     "why": "HHS 中由 N 个标准象限逼近的拟平坦落于其分层凸包的一致 L-邻域内，Mathlib v4.36.0 缺少 HHS、标准象限与分层凸包定义。"
+    },
+    {
+     "label": "Corollary 4.18",
+     "why": "HHS 中拟平坦落于至多 N 个标准象限之并的分层凸包的一致 L-邻域内，Mathlib v4.36.0 缺少 HHS、标准象限与分层凸包定义。"
+    },
+    {
+     "label": "Theorem 5.7",
+     "why": "两个满足线性/扩张公理的渐近无界 HHS 之间的拟等距映射诱导铰链复形（hinge graph）上的自同构及伴随标准象限映射，Mathlib v4.36.0 缺少 HHS 与铰链复形定义。"
+    },
+    {
+     "label": "Lemma 5.9",
+     "why": "满足假设的渐近无界 HHS 之间拟等距映射将标准平坦一致近距地映到标准平坦，Mathlib v4.36.0 缺少 HHS 与标准平坦定义。"
+    },
+    {
+     "label": "Theorem 5.10",
+     "why": "非零星曲面映射类群中拟等距映射在有限距离内等于左乘与曲面对合作用的复合（BKMM 拟等距刚性），Mathlib v4.36.0 缺少映射类群与曲面拓扑定义。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "渐近无界 HHS 的因子空间（factored space）中任意顶维拟平坦的直径有一致上界 Δ，Mathlib v4.36.0 缺少 HHS 与因子空间定义。"
+    },
+    {
+     "label": "Corollary 6.3",
+     "why": "渐近无界 HHS 之间的拟等距映射诱导对应因子空间之间的拟等距映射，Mathlib v4.36.0 缺少 HHS 与因子空间定义。"
+    },
+    {
+     "label": "Lemma 6.4",
+     "why": "HHS 中两个标准象限共享支撑域个数刻画其粗交象限维数，Mathlib v4.36.0 缺少 HHS 与标准象限定义。"
+    },
+    {
+     "label": "Lemma 6.5",
+     "why": "HHS 中粗交为余维 1 象限的两个标准象限在剩余域集合上的投影直径一致有界，Mathlib v4.36.0 缺少 HHS 与标准象限定义。"
+    },
+    {
+     "label": "Proposition 6.6",
+     "why": "HHS 中由有限个标准象限逼近的拟平坦其任意两象限之间存在沿余维 1 粗交相连的象限链，Mathlib v4.36.0 缺少 HHS 与标准象限定义。"
+    },
+    {
+     "label": "Lemma 6.7",
+     "why": "Proposition 6.6 证明中 HHS 渐近锥里象限超极限交集的双 Lipschitz 象限结构及余维 1 等价刻画，Mathlib v4.36.0 缺少 HHS 与渐近锥象限定义。"
+    },
+    {
+     "label": "Lemma 6.8",
+     "why": "Proposition 6.6 证明中 HHS 拟平坦渐近锥 F 去除余维 ≥ 2 象限交集并 Y 后的道路连通性（依赖渐近锥象限结构与奇异同调 Mayer-Vietoris 序列），Mathlib v4.36.0 缺少 HHS 渐近锥与奇异同调定义。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -101731,6 +102036,34 @@
     "at": "2026-12-13T03:38:18Z",
     "module": "Audit.A2775",
     "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2781.claim_1": {
+   "id": "A2781.claim_1",
+   "form": "A2781",
+   "paper": "1704.04271",
+   "user": "lizaixi01",
+   "label": "Lemma 4.15",
+   "original": "For every $K,n\\geq1$ there exists $C$ so that the following holds. Let $f\\colon\\mathbb{R}^n\\to\\mathbb{R}^n$ be a $(K,K)$--coarsely Lipschitz proper map. Then $\\mathrm{dist}_{\\mathrm{haus}}(f(\\mathbb{R}^n),\\mathbb{R}^n)\\leq C$.",
+   "plain": "对任意实数 K ≥ 1 和正整数 n ≥ 1，存在实数 C ≥ 0，使得对任意从欧氏空间 ℝ^n 到自身的 (K, K)-粗 Lipschitz 且度量恰当（有界集的原像有界）映射 f，其像 f(ℝ^n) 与 ℝ^n 的扩展 Hausdorff 距离不超过 C。该印刷版结论为假：取 n=1, K=1 及 f(x)=|x|，它是连续、1-Lipschitz 且同时满足拓扑恰当与度量恰当（保范数）的映射，但像为 [0, ∞)，与 ℝ 的 Hausdorff 距离为无穷大。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2781,
+    "at": "2026-12-13T03:46:57Z",
+    "module": "Audit.A2781",
+    "name": "refute_claim_1",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
