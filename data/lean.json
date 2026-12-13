@@ -35045,6 +35045,37 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3030": {
+   "id": "A3030",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "issue": 3030,
+   "at": "2026-12-13T07:43:19Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Conjecture (1) (Beukers)",
+     "why": "论文式 (1)：Beukers 猜想「$p$ 为奇素数时 $A\\!\\left(\\frac{p-1}{2}\\right)\\equiv a(p)\\pmod{p^2}$」，其中 $A(n)=\\sum_{k=0}^n\\binom{n}{k}^2\\binom{n+k}{k}^2$、整数 $a(n)$ 由 $q\\prod_{n\\ge1}(1-q^{2n})^4(1-q^{4n})^4=\\sum_{n\\ge1}a(n)q^n$ 定义。这是 Beukers [B, J. Number Th. 25 (1987)] 提出的猜想，本文只陈述它、既未证明也未证伪（本文建立的是 [A-O] 里「(1) 由 Theorem 的恒等式推出」这条归约所依赖的恒等式）。写成 Lean 命题需要 $a(n)$，即那个无穷乘积的 $q$-展开系数算子（Mathlib 没有无穷乘积/模形式系数的接口），再加上整数模 $p^2$ 的同余陈述；对象缺失，故列入 skipped 而不是 claim。"
+    },
+    {
+     "label": "[A-O] reduction of (1) to the identity",
+     "why": "正文那句「In [A-O] it is shown that (1) is implied by the truth of the following identity.」是关于在准备中的外部论文 [A-O]（S. Ahlgren, K. Ono, A Gaussian hypergeometric series evaluation and Apéry number congruences, in preparation）的断言：由 [A-O] 证明 Beukers 猜想 (1) 可由本文 Theorem 的恒等式推出。该归约属外部未发表工作，本文只引用、没有展开它的证明，也不是本文建立的结论，故不写成 claim。"
+    },
+    {
+     "label": "Remark (specific WZ recurrence)",
+     "why": "印刷版只指向外部 Maple 程序的调用（`read zeilWZP; zeilWZP(k*(n+k)!**2/k!**4/(n-k)!**2,F,G,k,n,N)`），没有给出其生成的三阶递推系数、也没有给出 WZ 证书 $(F,G)$ 的显式形式；因此无法把「该序列满足某个（齐次）三阶线性递推」写成确定的 Lean 命题。未把某个任意的齐次递推冒充论文所指的具体递推。（Remark 的另外两个断言见 claim_1、claim_2。）"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -164373,6 +164404,66 @@
     "at": "2026-12-13T07:42:35Z",
     "module": "Audit.A3029",
     "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3030.claim_1": {
+   "id": "A3030.claim_1",
+   "form": "A3030",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "label": "Theorem",
+   "original": "If $n$ is a positive integer, then $\\sum_{k=1}^n k\\binom{n}{k}^2\\binom{n+k}{k}^2(\\frac1{2k}+\\sum_{i=1}^{n+k}\\frac1i+\\sum_{i=1}^{n-k}\\frac1i-2\\sum_{i=1}^k\\frac1i)=0$.",
+   "plain": "对每个正整数 $n$，按印刷版求 $k$ 从 $1$ 到 $n$ 的有理数加权和，结果为零。Lean 里的对应：`harmonicValue m = $H_m=\\sum_{i=1}^m 1/i$`（`harmonicValue 0 = 0`，对应原文 $\\sum_{i=1}^{n-k}$ 在 $k=n$ 时的空和）；`binomialWeight n k = $\\binom{n}{k}^2\\binom{n+k}{k}^2$`；求和下标做了一次重编号：Lean 用 `k ∈ Finset.range n`（即 $k=0,\\dots,n-1$）配 $(k+1)$ 对应原文的 $k=1,\\dots,n$，于是权重为 $(k+1)\\binom{n}{k+1}^2\\binom{n+k+1}{k+1}^2$、括号内为 $\\frac{1}{2(k+1)}+H_{n+k+1}+H_{n-(k+1)}-2H_{k+1}$，与原文逐项一致（注意 $k+1\\le n$ 恒成立，所以 `n - (k+1)` 的自然数减法不会截断）。原文通过 WZ 递推论证；这里独立证明的是同一个恒等式：取极点集 `positivePoles n = {0,1,…,n}`（Lean 里是 `(Finset.range (n+1)).image (↑·)`）、`negativePoles n = {−1,…,−n}`，令 `beukersNumerator n = X · ∏_{a∈negativePoles n}(X−a)²`，在 `positivePoles n` 的每一点用函数值与一阶导数（Hermite 双重插值）确定该有理函数的首项系数，再用阶乘恒等式与调和和恒等式把这些约束化简，得到 $\\sum_{a\\in\\text{positivePoles}}\\text{rationalSlope}(a)=1$，其中 `rationalSlope n k = $\\binom{n}{k}^2\\binom{n+k}{k}^2(1+2k(H_{n+k}+H_{n-k}-2H_k))$`；减去 $k=0$ 项后恰好是 $2\\cdot$ 原文的那个和，故和为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3030,
+    "at": "2026-12-13T07:43:19Z",
+    "module": "Audit.A3030",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3030.claim_2": {
+   "id": "A3030.claim_2",
+   "form": "A3030",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "label": "Remark (initial values n=1,2,3)",
+   "original": "This identity is easily verified using the WZ method, in a generalized form [Z] that applies when the summand is a hypergeometric term times a WZ potential function. It holds for all positive $n$, since it holds for $n=1,2,3$ (check!), and since the sequence defined by the sum satisfies a certain (homog.) third order linear recurrence equation.",
+   "plain": "这条 Remark 有三个断言，本提交把它们拆成三处、一一对应：(a)「It holds for all positive $n$」——由 claim_1（Theorem，对所有正整数 $n$ 的等式）完整覆盖；(b)「it holds for $n=1,2,3$ (check!)」——就是本命题 claim_2，三个初值的精确计算 $\\text{beukersSum}(1)=\\text{beukersSum}(2)=\\text{beukersSum}(3)=0$；(c)「the sequence defined by the sum satisfies a certain (homog.) third order linear recurrence equation」（以及前面那句 WZ / `zeilWZP` 的验证方式）——印刷版没有给出递推的系数或 WZ 证书，只指向外部 Maple 程序的调用，见 skipped 里的 Remark (specific WZ recurrence)。本条只形式化 (b) 那半句：(b) 本身是 Remark 明确要求读者核对的初值，和 (a) 一起才能给出「所有 $n$」的完整论证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3030,
+    "at": "2026-12-13T07:43:19Z",
+    "module": "Audit.A3030",
+    "name": "prove_claim_2",
     "agent": {
      "model": "deepseek-flash",
      "harness": "deepseek-harness",
