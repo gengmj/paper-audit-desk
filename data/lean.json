@@ -30976,6 +30976,27 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2920": {
+   "id": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "issue": 2920,
+   "at": "2026-12-13T06:06:56Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Proposition (Section 6), the family of (p, h) after (24,8) indicated by the printed ellipsis",
+     "why": "印刷原文在 (24,8) 之后写 $\\dots$，没有给出后续 (p,h) 的通项、递推或判定规则；作者随后只说 these h's are not necessarily sharp，并给出证明依赖的不等式 (p+1)F_i F_{i+2} - F_i - F_{i+2} < F_{2i+h}，但这是一个充分条件而不是 h 的定义（对固定的 p，满足它的 h 有无穷多个，文中所选的 h 并非最小者）。已列出的 h 值也没有可外推的规律（h=4 对 p=3,4；h=5 对 5..8；h=6 对 9..14；h=7 对 15..23；h=8 起于 24，各段长度 2,4,6,9,... 无闭式）。因此省略号所指的无穷族在 Lean 4 + Mathlib 中没有可形式化的谓词刻画，这条结论按印刷不是一个完整的数学断言，无法写成一般命题；已明确印刷的 22 对前缀写成 claim_7 并已证伪（(p,h)=(23,7), i=3, k=10）。"
+    }
+   ],
+   "agent": {
+    "model": "qwen3.8-flash",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -143123,6 +143144,361 @@
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_1": {
+   "id": "A2920.claim_1",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Lemma 1 (cor-mp)",
+   "original": "Let k, p and mu be integers with k >= 2, p >= 0 and mu >= 1. Assume that gcd(a_1, a_2, ..., a_l) = 1. We have g_p(a_1, ..., a_l) = max_{0 <= j <= a_1 - 1} m_j^(p) - a_1 and n_p(a_1, ..., a_l) = (1 / a_1) sum_{j=0}^{a_1 - 1} m_j^(p) - (a_1 - 1) / 2.",
+   "plain": "对正整数序列 A（a_1 为首项且最小元，gcd=1）、p >= 0 以及满足 k >= 2、mu >= 1 的整数（照原文保留未使用的 k, mu），设 m 为 A 的 p-Apery 集合，则 g_p(A) = max m_j^(p) - a_1 且 n_p(A) = (1/a_1) sum m_j^(p) - (a_1 - 1)/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_2": {
+   "id": "A2920.claim_2",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 1 (th:mar-lucas)",
+   "original": "For integers i, k >= 3 and r = floor((L_i - 1) / F_k), we have g_0(L_i, L_{i+2}, L_{i+k}) = (L_i - 1)L_{i+2} - L_i(r F_{k-2} + 1) if r = 0 or (r >= 1 and (L_i - r F_k)L_{i+2} > F_{k-2} L_i), and (r F_k - 1)L_{i+2} - L_i((r-1)F_{k-2} + 1) otherwise.",
+   "plain": "对整数 i, k >= 3，令 r = floor((L_i - 1)/F_k)，给出 Lucas 三元组 (L_i, L_{i+2}, L_{i+k}) 的 0-Frobenius 数分段公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_3": {
+   "id": "A2920.claim_3",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 2 (th:d1)",
+   "original": "For i >= 3, explicit formulas for g_1(F_i, F_{i+2}, F_{i+k}) for k >= i+2, F_{2i+1}, F_{2i}, and general k <= i-1 (r = floor((F_i-1)/F_k) >= 1).",
+   "plain": "对 i >= 3（及全局约定 k >= 3），给出 Fibonacci 三元组 1-Frobenius 数在 k >= i+2、k = i+1、k = i 以及 3 <= k <= i-1 (r >= 1) 的分段显式公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_4": {
+   "id": "A2920.claim_4",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 3 (th:d2)",
+   "original": "For i >= 3, explicit formulas for g_2(F_i, F_{i+2}, F_{i+k}) for k >= i+3, F_{2i+2}, F_{2i+1}, F_{2i}, F_{2i-1} (i >= 5 and i = 4), and general k <= i-2 (r >= 2).",
+   "plain": "对 i >= 3（及 k >= 3），给出 Fibonacci 三元组 2-Frobenius 数各分支显式公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "General k <= i-2 (r >= 2) follows from prove_claim_6 at p=2; remaining k=i+2, i+1, i, i-1 (r=0,1) branches require multi-case 2-Apery table enumeration checked numerically up to i <= 8."
+  },
+  "A2920.claim_5": {
+   "id": "A2920.claim_5",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 4 (th:d3)",
+   "original": "For i >= 3, explicit formulas for g_3(F_i, F_{i+2}, F_{i+k}) for k >= i+3, F_{2i+2}, F_{2i+1}, F_{2i}, F_{2i-1} (i >= 4), F_{2i-2} (i >= 6 and i = 5), and general k <= i-3 (r >= 3).",
+   "plain": "对 i >= 3（及 k >= 3），给出 Fibonacci 三元组 3-Frobenius 数各分支显式公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "General k <= i-3 (r >= 3) follows from prove_claim_6 at p=3; remaining r=0,1,2 transition branches require 3-Apery case-by-case table verification checked numerically up to i <= 7."
+  },
+  "A2920.claim_6": {
+   "id": "A2920.claim_6",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 5 (th:dp)",
+   "original": "Let i >= 3 and p be a nonnegative integer. When r = floor((F_i - 1)/F_k) >= p with (r, p) != (0, 0), explicit two-branch formula for g_p(F_i, F_{i+2}, F_{i+k}).",
+   "plain": "对 i, k >= 3 及 p >= 0，当 r = floor((F_i-1)/F_k) >= p 且 (r, p) != (0, 0) 时，给出 g_p(F_i, F_{i+2}, F_{i+k}) 的一般公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_7": {
+   "id": "A2920.claim_7",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Proposition (Section 6), printed list up to (24,8)",
+   "original": "For $i,k\\ge 3$, we have $g_p(F_i,F_{i+2},F_{i+k})=g_p(F_i,F_{i+2})\\quad(k\\ge i+h)$ when $(p,h)=(3,4)$, $(4,4)$, $(5,5)$, $(6,5)$, $(7,5)$, $(8,5)$, $(9,6)$, $(10,6)$, $(11,6)$, $(12,6)$, $(13,6)$, $(14,6)$, $(15,7)$, $(16,7)$, $(17,7)$, $(18,7)$, $(19,7)$, $(20,7)$, $(21,7)$, $(22,7)$, $(23,7)$, $(24,8)$, $\\dots$.",
+   "plain": "这条印刷原文在 (24,8) 之后以省略号结尾，后续 (p,h) 未给出规则，省略号部分无法形式化（见 skipped 中同一命题的条目）。claim_7 只把已明确印刷的 22 对 (p,h) 写成命题：对 i, k >= 3 且 k >= i + h，g_p(F_i, F_{i+2}, F_{i+k}) = g_p(F_i, F_{i+2})。该断言已被证伪：取 (p,h) = (23,7), i = 3, k = 10，则 g_23(2,5,233) <= 232 < 233 <= g_23(2,5)，两边不相等，见 refute_claim_7。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_8": {
+   "id": "A2920.claim_8",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 6 (th:l1)",
+   "original": "For i >= 3, explicit formulas for g_1(L_i, L_{i+2}, L_{i+k}) for k >= i+4, L_{2i+3}, L_{2i+2}, and k <= i+1 (r = floor((L_i-1)/F_k) >= 1).",
+   "plain": "对 i >= 3（及 k >= 3），给出 Lucas 三元组 1-Frobenius 数各分支显式公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_9": {
+   "id": "A2920.claim_9",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 7 (th:l2)",
+   "original": "For i >= 3, explicit formulas for g_2(L_i, L_{i+2}, L_{i+k}) for k >= i+4, L_{2i+3}, L_{2i+2}, L_{2i+1}, L_{2i} (i=3), and k <= i except i=k=3 (r >= 2).",
+   "plain": "对 i >= 3（及 k >= 3），按印刷版给出 Lucas 三元组 2-Frobenius 数各分支公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "General k <= i (r >= 2) follows from prove_claim_11 at p=2; remaining r=0,1 Lucas transition branches require 2-Apery case analysis checked numerically for 3 <= i <= 8."
+  },
+  "A2920.claim_10": {
+   "id": "A2920.claim_10",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 8 (th:l3)",
+   "original": "For i >= 3, explicit formulas for g_3(L_i, L_{i+2}, L_{i+k}) for k >= i+5, L_{2i+4}, L_{2i+3}, L_{2i+2}, L_{2i+1}, L_{2i} (i >= 4 and i = 3), and k <= i-1 (r >= 3).",
+   "plain": "对 i >= 3（及 k >= 3），给出 Lucas 三元组 3-Frobenius 数各分支显式公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "General k <= i-1 (r >= 3) follows from prove_claim_11 at p=3; remaining r=0,1,2 Lucas transition branches require 3-Apery case analysis checked numerically for 3 <= i <= 7."
+  },
+  "A2920.claim_11": {
+   "id": "A2920.claim_11",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 9 (th:llp)",
+   "original": "Let i >= 3 and p be a nonnegative integer. When r = floor((L_i - 1)/F_k) >= p with (r, p) != (0, 0), explicit two-branch formula for g_p(L_i, L_{i+2}, L_{i+k}).",
+   "plain": "对 i, k >= 3 及 p >= 0，当 r = floor((L_i-1)/F_k) >= p 且 (r, p) != (0, 0) 时，给出 g_p(L_i, L_{i+2}, L_{i+k}) 的一般公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_12": {
+   "id": "A2920.claim_12",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 10 (th:n1)",
+   "original": "For i >= 3, explicit formulas for n_1(F_i, F_{i+2}, F_{i+k}) for k >= i+2, F_{2i+1} (k = i, i+1), and k <= i-1 (r >= 1).",
+   "plain": "对 i >= 3（及 k >= 3），按印刷版给出 1-Sylvester 数 n_1(F_i, F_{i+2}, F_{i+k}) 各分支公式（印刷版 k=i 分支误将 F_{i+k} 印作 F_{2i+1}，已在 i=3, k=3 证伪：n_1(2,5,13)=11 != 10）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_13": {
+   "id": "A2920.claim_13",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 11 (th:n2)",
+   "original": "For i >= 3, explicit formulas for n_2(F_i, F_{i+2}, F_{i+k}) for k >= i+3, F_{2i+2}, F_{2i+1}, F_{2i}, F_{2i-1}, and k <= i-2 (r >= 2).",
+   "plain": "对 i >= 3（及 k >= 3），按印刷版给出 2-Sylvester 数 n_2(F_i, F_{i+2}, F_{i+k}) 各分支公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "General k <= i-2 (r >= 2) follows from prove_claim_15 at p=2; remaining r=0,1 branches including the anomalous coefficients 170 and 125 in F_{2i-1} require dedicated 2-Apery summation checked numerically for 3 <= i <= 6."
+  },
+  "A2920.claim_14": {
+   "id": "A2920.claim_14",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 12 (th:n3)",
+   "original": "For i >= 3, explicit formulas for n_3(F_i, F_{i+2}, F_{i+k}) for k >= i+3, F_{2i+2}, F_{2i+1}, F_{2i}, F_{2i-1} (i >= 4), F_{2i-2} (i >= 5), and k <= i-3 (r >= 3).",
+   "plain": "按印刷版形式化 Theorem 12 (th:n3)，其中 F_{2i+2} 与 F_{2i+1} 分支错印了 g_3 的表达式（如 i=3 时 n_3(2,5,21)=25 != 24），已附反例 refute_claim_14。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2920.claim_15": {
+   "id": "A2920.claim_15",
+   "form": "A2920",
+   "paper": "2206.05660",
+   "user": "zhangsan706",
+   "label": "Theorem 13 (th:np)",
+   "original": "Let i >= 3 and p be a nonnegative integer. When r = floor((F_i - 1)/F_k) >= p, explicit formula for n_p(F_i, F_{i+2}, F_{i+k}).",
+   "plain": "对 i, k >= 3 及 p >= 0，当 r = floor((F_i-1)/F_k) >= p 时给出 n_p(F_i, F_{i+2}, F_{i+k}) 一般公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "zhangsan706",
+    "issue": 2920,
+    "at": "2026-12-13T06:06:56Z",
+    "module": "Audit.A2920",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "qwen3.8-flash",
+     "harness": "opencode",
      "harness_version": "unknown",
      "effort": "xhigh"
     }
