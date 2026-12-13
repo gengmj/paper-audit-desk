@@ -22112,6 +22112,137 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A2714": {
+   "id": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "issue": 2714,
+   "at": "2026-12-13T01:14:34Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Remark 2.3",
+     "why": "备注讨论无枢轴结构时全局维数的定义及其选择无关性。当前带状迹只覆盖已给扭转的情形，缺少一般融合范畴中简单对象的平方范数及双对偶同构选择无关性的模型。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "Mathlib 有刚性与对偶，但此处还需规范双对偶强幺半函子、从恒等函子到它的幺半自然同构及球面结构的等价关系，才能同时表述双射和二扭子群的像。带扭转范畴本身不提供所有这些结构的分类。"
+    },
+    {
+     "label": "Remark 2.5",
+     "why": "缺少依赖给定辫和球面结构的张量自同构群到可逆简单对象群的规范同构，以及在同一融合范畴上计数全部枢轴和球面结构的模型。"
+    },
+    {
+     "label": "Theorem 2.7",
+     "why": "缺少将带状迹所得 S 和扭转 T 组成 SL₂(ℤ) 射影表示的构造及表示核的最小同余级别定义。仅写 S 的分圆整性会漏掉最小性结论。"
+    },
+    {
+     "label": "Theorem 2.9",
+     "why": "未建立任意模表示提升给出的归一化矩阵对、由列特征标定义的同一个 Galois 标签置换，以及它与分圆域上的矩阵条目的联系。只验证 N 与 n 的整除链会遗漏 (a) 的域条件和 (b)。"
+    },
+    {
+     "label": "Lemma 2.10",
+     "why": "缺少对全部归一化模对的构造，以及使条目生成域 F_S 包含于 F_t 的范畴论到数域的桥接。若直接假设域扩张及其置换作用性质，会把关键内容写成前提。"
+    },
+    {
+     "label": "Theorem 2.11",
+     "why": "尚无一般枢轴范畴的严格化模型，需同时严格化结合子、双对偶和反序张量对偶同构，并定义保持枢轴结构的等价。单用幺半等价会遗漏条件。"
+    },
+    {
+     "label": "Theorem 2.12",
+     "why": "缺少在任意球面融合范畴上定义的 Frobenius–Schur 循环算子及其沿严格化等价的迁移，无法忠实表达对所有对象同时成立的最小指数和对应分圆整性。"
+    },
+    {
+     "label": "Theorem 2.13",
+     "why": "缺少先于模数据独立定义的高阶 Frobenius–Schur 指标及指数。直接把右端求和式当作指标，或把 T 的阶定义为指数，都会使结论成为定义重述。"
+    },
+    {
+     "label": "Theorem 2.15",
+     "why": "定义 2.14 的可容许性需要整套 Verlinde 系数、指标、分圆域及 Galois 条件。还缺少代数数自同构作用于模数据后由某个实际模范畴实现的统一接口，不能将可实现性替换成矩阵恒等式。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "缺少在 Hom(𝟙,V 的 q 次张量幂) 上的规范循环算子和其迹作为指标的构造。引理 3.2 的线性算子结论本身无法表述此处的指标整性。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "why": "未构造 K₀(𝒞) 与分圆整数环的基变换 K_N(𝒞)，特别缺少张量乘法、单位坐标 δ 和由真实指标线性延拓而来的 ν_q，无法把 σ_q 的作用同该代数内的 q 次幂相联系。"
+    },
+    {
+     "label": "Proposition 3.5",
+     "why": "缺少 K_N(𝒞) 中由球面维数系数定义的虚对象 R 和延拓指标的求值。不能把任意特征向量当成该虚对象，也不能把 FP 维数替代量子维数。"
+    },
+    {
+     "label": "Proposition 3.6",
+     "why": "需要从实现的 S 矩阵列特征标诱导 Galois 置换 σ̂，并把 d_{σ̂(0)} 定位到指定分圆整数环。任取保持某一范数恒等式的元素会把原证明的关键步骤假设掉。"
+    },
+    {
+     "label": "Remark 3.7",
+     "why": "缺少将一般模范畴的全局维数置入代数整数环以及其主理想在绝对 Galois 群下不变的 d-number 构造，不能仅用有理整数的理想代换。"
+    },
+    {
+     "label": "Proposition 3.8",
+     "why": "缺少虚对象 R 的指标以及由分圆自同构在简单对象标签上诱导的逆置换。仅对抽象高斯和做等式变形无法给出 ν_q(R) 的原始含义。"
+    },
+    {
+     "label": "Theorem 3.9",
+     "why": "该柯西定理针对一般球面融合范畴。缺少与严格化无关的 FS 指数、一般球面迹及其全局维数进入 ℤ[ζ_N] 的构造。不能用模范畴的 T 矩阵阶代替一般指数，也不能仅证有限群情形。引言是同一定理的重述。"
+    },
+    {
+     "label": "Remark 3.10 (representation category identities)",
+     "why": "备注开头的 FSexp(Rep(G))=exp(G) 和 dim Rep(G)=|G| 需要有限群表示范畴的规范球面结构、其指标和全局维数模型。这里仅单独形式化备注末句明确给出的有限群素因子等价。"
+    },
+    {
+     "label": "Theorem 3.11",
+     "why": "需同时表示普通、带辫和模融合范畴的三种刚性断言，特别是按简单对象重新编号比较融合规则，并分别按对应的幺半等价取类。目前的 RankedModular 只有模情形的带状等价，未建立三种固定融合规则的分类空间。"
+    },
+    {
+     "label": "Corollary 3.13",
+     "why": "需对所有秩统一形成普通、带辫和模三类范畴的等价类，并用各自的规范 FP 总维数作 M 截断。现有按固定 n 和对象定义的正维数特征没有提供跨秩的三种等价类空间。"
+    },
+    {
+     "label": "Proposition 3.15",
+     "why": "尚未建立从任意实际模范畴的扭转到简单对象标量 T 矩阵、其有限阶和条目域的规范构造。不能把论文用到的分圆次数上界写成新假设来推出数值不等式。"
+    },
+    {
+     "label": "Corollary 3.20",
+     "why": "缺少优势带状函子和可模化预模范畴的实现与等价关系，尤其要允许退化的辫。把对象限制为非奇异 S 矩阵的 RankedModular 会缩小原命题范围。"
+    },
+    {
+     "label": "Algorithm 4.1",
+     "why": "算法 4.1 需要构造基本 S-单位系和指数丢番图系统的求解过程，再恢复融合规则。第 (4) 步和第 (5) 步的下标分别为 r 和 s，未能在不改动印刷下标的情况下给出统一的输出类型。"
+    },
+    {
+     "label": "Remark 4.2",
+     "why": "缺少融合规则可实现性的有效判定谓词及由结合子、辫等约束构成的有限多项式系统编码。仅给出经典逻辑中的排中律无法表达可判定性。"
+    },
+    {
+     "label": "Proposition 4.3",
+     "why": "缺少实际秩 r 模范畴可取的量子维数元组与特定分圆域 S-单位解之间的对应及计数约定。证明中有排序和归一化，不能对任意实数解计数，也不能擅自把所有解按排列取商。"
+    },
+    {
+     "label": "Remark 4.5",
+     "why": "需跨秩计数模范畴等价类，并构造由有限向量群三阶上同调扭曲的分次向量空间范畴、Morita 等价及其 Drinfeld 中心。仅数交替三次形式不能表达文中的超多项式下界。"
+    },
+    {
+     "label": "Remark 4.7",
+     "why": "这里涉及实际量子维数构成的射影点的高度上界。未建立这些维数在分圆域中的取值以及由 T 阶控制各有限素位的模型，不能用已列的定理 3.19 的定性有限性替代该高度估计。"
+    },
+    {
+     "label": "Remark 4.9",
+     "why": "缺少将量子维数间隙问题有效归约到 S-单位对数格最短向量问题的输入、输出及归约映射。备注未指定具体嵌入，无法仅用格中非零向量的存在表述归约。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -93123,6 +93254,186 @@
      "effort": "max"
     }
    }
+  },
+  "A2714.claim_1": {
+   "id": "A2714.claim_1",
+   "form": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "label": "Remark 2.2 (invertibility criterion)",
+   "original": "$\\mathrm{FPdim}(V)=1$ if and only if $V\\otimes V^{*}\\cong\\mathbf{1}$.",
+   "plain": "在复数域上任意有限秩的融合范畴中，对任意对象 X，Frobenius–Perron 维数为 1 当且仅当 X 与其对偶的张量积同构于单位对象。按第 2.2 节用简单对象上正的加法、乘法维数函数刻画 FPdim。Mathlib 的 rightDual 具有文中 V* 的余求值方向。用对偶伴随、简单分解和正性证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2714,
+    "at": "2026-12-13T01:14:34Z",
+    "module": "Audit.A2714",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2714.claim_2": {
+   "id": "A2714.claim_2",
+   "form": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "label": "Theorem 3.1",
+   "original": "There are only finitely many modular categories of fixed rank $r$, up to equivalence.",
+   "plain": "对任意秩 r，存在有限个秩 r 的复模范畴作为代表，每个同秩模范畴都与其中某个等价。按第 2.1 节采用带扭转的辫融合范畴及其可逆 S 矩阵，等价取复线性、保辫和扭转的强幺半等价。简单对象的列表仅用于表示秩，等价无须保持编号。采用小范畴代表，有限半单分解允许取小骨架。引言重述同一结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已写出带状迹、非奇异 S 矩阵和等价关系。按第 3.2 节尝试先界定 T 的阶、再用 S-单位方程控制维数，仍缺命题 3.15 的数域次数估计、定理 3.19 的高度界和定理 3.11 的 Ocneanu 刚性。检查秩 1 至 12 的循环群上 q(x)=exp(πikx²/r)，枚举 0≤k<2r、kr 偶、gcd(k,r)=1 并按群自同构去重，未发现反例。有限枚举不能排除无限族。"
+  },
+  "A2714.claim_3": {
+   "id": "A2714.claim_3",
+   "form": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "label": "Lemma 3.2",
+   "original": "$W/\\mathbb C,\\ \\dim W<\\infty,\\ q\\ \\mathrm{prime},\\ E^q=\\mathrm{id}_W:\\quad \\mathrm{Tr}(E)^q\\equiv\\dim_\\mathbb C W\\bmod q.\\quad \\mathrm{Tr}(E)\\in\\mathbb Z\\Rightarrow\\mathrm{Tr}(E)\\equiv\\dim_\\mathbb C W\\bmod q.$",
+   "plain": "任取有限维复向量空间、其线性自同态和素数 q，若 E 的 q 次幂为恒等，迹是代数整数且迹的 q 次幂与维数模 q 同余。若迹是普通整数，迹本身也与维数模 q 同余。按第 3.1 节的定义，差除以 q 必须是代数整数。证明按重数对特征多项式的根求和，再用素数次二项式同余和费马小定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2714,
+    "at": "2026-12-13T01:14:34Z",
+    "module": "Audit.A2714",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2714.claim_4": {
+   "id": "A2714.claim_4",
+   "form": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "label": "Remark 3.10 (prime divisors)",
+   "original": "$G\\ \\mathrm{finite},\\ p\\ \\mathrm{prime}:\\quad p\\mid |G|\\ \\Longleftrightarrow\\ p\\mid\\exp(G)$.",
+   "plain": "备注末句的有限群结论。对每个有限群 G 和每个素数 p，p 整除群的阶当且仅当 p 整除群的指数。原文指出这与经典柯西定理等价，证明用该定理取阶为 p 的元素，再用群指数整除群阶。备注开头两项表示范畴恒等式另列于 skipped。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2714,
+    "at": "2026-12-13T01:14:34Z",
+    "module": "Audit.A2714",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2714.claim_5": {
+   "id": "A2714.claim_5",
+   "form": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "label": "Lemma 3.14",
+   "original": "$\\mathcal C\\ \\mathrm{rank}\\ n,\\ a\\in\\Pi_\\mathcal C:\\quad \\|N_a\\|_{\\max}\\leq \\mathrm{FPdim}(V_a)\\leq n\\|N_a\\|_{\\max},\\quad \\|A\\|_{\\max}=\\max_{i,j}|A_{ij}|$.",
+   "plain": "对任意秩 n 的复融合范畴和任意简单对象标签 a，矩阵第 i 行第 j 列是 Hom(Vᵢ,Vₐ⊗Vⱼ) 的复维数，故非负，最大条目就是最大绝对值。以第 2.2 节的正维数特征刻画 FPdim，辅助定理 fpLargest 证明它正是矩阵的最大实特征值。由半单性、Schur 引理和张量伴随推出原证明使用的正特征向量与转置关系，再逐项比较得到两个非严格界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2714,
+    "at": "2026-12-13T01:14:34Z",
+    "module": "Audit.A2714",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2714.claim_6": {
+   "id": "A2714.claim_6",
+   "form": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "label": "Remark 3.17",
+   "original": "$\\mathcal O_{\\mathbb K,\\mathcal S}^{\\times}$ — finitely generated multiplicative abelian group.",
+   "plain": "任意数域 K 和整数环的任意有限非零素理想集合 S，S-单位在乘法下构成有限生成交换群。Set.unit 是 K 的乘法群中所有在 S 外每个有限素位赋值为 1 的元素所成的子群。交换性由类型给出。用 S 上的离散赋值映到有限个整数的直积，核由普通单位控制，再用狄利克雷单位定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2714,
+    "at": "2026-12-13T01:14:34Z",
+    "module": "Audit.A2714",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A2714.claim_7": {
+   "id": "A2714.claim_7",
+   "form": "A2714",
+   "paper": "1310.7050",
+   "user": "Zinczinc67",
+   "label": "Theorem 3.19",
+   "original": "$\\mathbb K,\\ \\mathcal S\\subseteq\\operatorname{Spec}(\\mathcal O_\\mathbb K),\\ |\\mathcal S|<\\infty,\\ n>0$: finitely many projective points $X=[x_0:\\cdots:x_n]\\in\\mathbb P^n\\mathbb K$; proper $\\mathcal S$-unit equation $x_0+\\cdots+x_n=0$.",
+   "plain": "对每个数域、其整数环的每个有限非零素理想集 S 和任意正整数 n，存在一组 S-单位齐次坐标、总和为 0 且任一非空真子集坐标之和非零的射影点只有有限多个。直接用射影空间的商，计数时不区分比例代表。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证明 S-单位群有限生成，仍缺 Evertse 的射影高度界及从真子和非零推出该高度界的步骤。对 K=ℚ、S={2,3}、n=1,2,3，固定 x₀=1，枚举其余各坐标为 ±2ᵃ3ᵇ，|a|,|b|≤6，并逐项排除消失的真子和，分别得到 1、21、1228 个有序归一化解。未找到无限族，有限搜索不能证明一般有限性。"
   }
  }
 }
