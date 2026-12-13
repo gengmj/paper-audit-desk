@@ -24148,6 +24148,43 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A2648": {
+   "id": "A2648",
+   "paper": "2308.05378",
+   "user": "ff66ccff",
+   "issue": 2648,
+   "at": "2026-12-13T03:54:11Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "整数 Z 上的引用结果（Hough [14] Theorem 1：distinct covering system 的 least modulus ≤10^16），非本文自有结论；形式化需另起 Z 上 distinct covering system 的定义（与本文 F_q[x] 设定无关），Mathlib 无相应覆盖系统下界定理，故点名跳过（非笼统范围排除）。"
+    },
+    {
+     "label": "Conjecture 1.2",
+     "why": "Azlin [1, Conjecture 6.3] 的猜想陈述（F_2[x] 情形），原文无证明且本文 Theorem 1.4 已推翻其一般形；其否定等价于 Theorem 1.4 在 s=1（distinct moduli）的特例，本包中 Theorem 1.4 为 claim_1 open，未单独立 claim 以免重复计算，待 claim_1 证出后可直接结算。"
+    },
+    {
+     "label": "Conjecture 1.3",
+     "why": "本文的猜想陈述（F_q[x] 一般形），原文未给出证明（仅在 Theorem 1.4 后断言将证伪 Conjecture 1.3）；其证伪等价于 Theorem 1.4 取 s=1 的情形，本包 claim_1 为 open，故不单独立 claim，待 claim_1 证出后一并结算。"
+    },
+    {
+     "label": "Lemma 3.3(2)",
+     "why": "证明末段（tex:378）用函数域 Mertens 估计（原文引 [16, Theorem (3.3.2)]，由函数域素数定理得到），本文未给证明链，Mathlib 无函数域 Mertens/素数定理可引用；且大 O 的隐藏常数未钉死（最终界 s^2(deg p_j)^6/q^{2deg p_j} 的常数依赖于 Mertens 误差项），无法无猜测闭合，故点名跳过。"
+    },
+    {
+     "label": "Lemma 3.4",
+     "why": "依赖 §3.2 开头引用的 psi(n,m) 计数界（[24, Inequality (2)] 或 [23, Lemma 3.1]，u=n/m），原文未证该计数界（仅给出由它推出尾界的求和步骤）；Mathlib 无 friable（光滑）多项式计数定理，大 O 常数亦未钉死，故点名跳过。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -102997,6 +103034,148 @@
     "at": "2026-12-13T03:53:31Z",
     "module": "Audit.A2784",
     "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2648.claim_1": {
+   "id": "A2648.claim_1",
+   "form": "A2648",
+   "paper": "2308.05378",
+   "user": "ff66ccff",
+   "label": "Theorem 1.4",
+   "original": "Let $s$ be a positive integer. Let $\\mathcal A=\\{a_1+\\langle d_1\\rangle,\\dots,a_n+\\langle d_n\\rangle\\}$ be a covering system of $\\mathbb{F}_q[x]$ of multiplicity $m(\\mathcal A)=s$. Then there exists an absolute constant $c>0$ such that $\\min_{1\\le i\\le n}\\deg d_i\\le 3(c+3\\log_q s)\\log(cs+3s\\log_q s)$.",
+   "plain": "采用的读法：absolute constant 的次序保留（存在 c 在所有有限域与 multiplicity 之前）；q 取 Nat.card K 并显式带 2<=card K 守卫以避开 logb 的 junk（有限域本有 card>=2）；covering system 写成指标族 a,d:Fin n 到 K[X] 且每个 f 都存在 i 使 d i 整除 f-a i（不用集合以免重数塌陷）；multiplicity 等式 m(A)=s 改写为：每个 e 的出现次数 <=s 且有 e 达到 s（与原文 m(A)=max_d #{i:d_i=d} 一致，避开在无穷集上 max 的 junk）；min 次数改写为存在达到下界的 i；主定理前 1<|d1|<=... 的排序约定简化为每项 monic 且次数>=1（结论在指标重排下不变）。s>=1 时 log_q s>=0。复用旧 A1650.claim_1 命题（已 reviewed ok）并标 open。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在主定理证明链（§4，tex:410-451）：须先有 Theorem 2.1（本包 claim_3 已证）与 Lemma 3.3(1)（claim_6 已证），再证 Lemma 3.3(2) 的二阶矩 Mertens 界与 Lemma 3.4 的 friable 尾界（本包 skipped，依赖函数域 Mertens/PNT 与 psi(n,m) 计数，Mathlib 均无），并把 §4 的大 O 链（eta1 经 Lemma 3.4 把整数 m 换成实数 y=C+3log_q s、eta2 经素数计数）逐项钉死常数后取 C 使 eta<1；原文大 O 隐藏常数未给显式值。已试：复用已证 claim_3/6 链条逐项核对 §4 的 eta 分解，未得 Lemma 3.3(2)/3.4 的无引用证明；未找到反例（小参数覆盖系统枚举与定理结论一致）。"
+  },
+  "A2648.claim_2": {
+   "id": "A2648.claim_2",
+   "form": "A2648",
+   "paper": "2308.05378",
+   "user": "ff66ccff",
+   "label": "Theorem 1.5",
+   "original": "The degree of the modulus with the $n$-th smallest degree in a minimal covering system of $\\mathbb{F}_q[x]$ with distinct moduli is bounded.",
+   "plain": "读法：原文未写 bounded 的量词范围。按 §5 证明的实际结构读：对每个有限域 K 与每个 m>=1，存在界 B（可依赖 K 与 m；§5 中 s=q^B 使 B 依赖 q）使得一切极小（单点删除即不覆盖）、模数互异的覆盖系统里第 m 小次数的模数次数 <=B。第 m 小用名次计数定义（严格小于者 <m 且 小于等于者 >=m）避开排序约定。标 open（依赖 claim_1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在 Theorem 1.4（claim_1，本包 open）：§5 对 m 的归纳以 Theorem 1.4 为基与步（tex:457-469，s=q^B 的 multiplicity 转移构造后套用 Theorem 1.4 的显式界），主定理未证则归纳无法启动；另原文 bounded 未写明对 q 的依赖，此处按每个 K、每个 m 存在 B 的读法（已在 plain 注明）。已试按 §5 逐步核对转移构造的覆盖性与 multiplicity 界，未找到反例。"
+  },
+  "A2648.claim_3": {
+   "id": "A2648.claim_3",
+   "form": "A2648",
+   "paper": "2308.05378",
+   "user": "ff66ccff",
+   "label": "Theorem 2.1",
+   "original": "If $\\sum_{j=1}^{J}\\min\\{M_j^{(1)},\\frac{M_j^{(2)}}{4\\delta_j(1-\\delta_j)}\\}<1$, then $\\mathcal A$ does not cover $\\mathbb{F}_q[x]$. （§2 定义：Q=lcm[d_1,…,d_n]=∏_{i=1}^J p_i^{ν_i}，Q_j=∏_{i≤j}p_i^{ν_i}，ℬ_j 为 d_i∣Q_j 且 d_i∤Q_{j-1} 的同余类在 F_q[x]/⟨Q⟩ 中的并，α_j(f)=#(F_{j-1}(f)∩ℬ_j)/#F_{j-1}(f)，ℙ_j 按 §2 递推定义，M_j^{(k)}=E_{j-1}[α_j^k]）",
+   "plain": "照印刷版写（0-based 索引：步骤 t 对应原文 j=t+1，Qpref t 对应原文 Q_t，步骤 t 的 B_t/F_t/α_t 对应原文 B_{t+1}/F_t/α_{t+1}）：Σε termMin<1 蕴含存在多项式不被 𝒜 覆盖。δ_j=0 时原文分母 4δ_j(1−δ_j) 为 0，按 §4 的实际用法取约定 min 的第二项=M_j^{(1)}（§4 对 δ_i=0 的项正是用 M_j^{(1)} 界 η₁），Lean 用 if δ=0 取 moment1 实现；α=0 且 δ=0 时原文因子 0/0 无定义，Lean 在 f∉ℬ 支取连续延拓值 1/(1−δ)（与 α>0 时印刷公式一致）、在 f∈ℬ 支该情形不出现（f∈ℬ∩F_j(f) 时 α_j(f)>0）。已 prove（distortion 纤维质量守恒 + Eq.(1) + 可加性）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2648,
+    "at": "2026-12-13T03:54:11Z",
+    "module": "Audit.A2648",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2648.claim_4": {
+   "id": "A2648.claim_4",
+   "form": "A2648",
+   "paper": "2308.05378",
+   "user": "ff66ccff",
+   "label": "Lemma 3.1",
+   "original": "For any $f(x)\\in\\mathbb{F}_q[x]/\\langle Q(x)\\rangle$ and $1\\le j\\le J$, we have $\\alpha_j(f(x))\\le\\sum_{r=1}^{\\nu_j}\\sum_{g(x)\\mid Q_{j-1}(x)}\\sum_{1\\le i\\le n,\\ d_i(x)=g(x)p_j^r(x)}\\frac{1_{f(x)\\subseteq a_i(x)+\\langle g(x)\\rangle}}{|p_j(x)|^r}$.",
+   "plain": "照印刷版（0-based：t 对应原文 j，Qpref t 对应 Q_{j-1}；|p_j|^r 写成 (card K)^{deg p_j} 的 r 次幂；1_{f⊆a_i+⟨g⟩} 写成 f mod g = a_i mod g；对 g 的求和限于 monic 因子）：α_t(f) ≤ Σ_{r=1}^{ν_t}Σ_{g∣Qpref t}Σ_{i:d_i=g·p_t^r} 1/|p_t|^r。模数分解与 CRT 单类计数按原文证明 (2)-(3) 式。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2648,
+    "at": "2026-12-13T03:54:11Z",
+    "module": "Audit.A2648",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2648.claim_5": {
+   "id": "A2648.claim_5",
+   "form": "A2648",
+   "paper": "2308.05378",
+   "user": "ff66ccff",
+   "label": "Lemma 3.2",
+   "original": "For each $0\\le j\\le J$, $f(x)\\in\\mathbb{F}_q[x]$, and any monic polynomial $d(x)\\in\\mathbb{F}_q[x]$ such that $d(x)\\mid Q(x)$, we have $\\mathbb{P}_j(f(x)+\\langle d(x)\\rangle)\\le q^{-\\deg d(x)}\\prod_{p_i(x)\\mid d(x),\\ i\\le j}\\frac{1}{1-\\delta_i}$.",
+   "plain": "照印刷版（0-based：步数 t 对应原文 j，乘积限于 s<t 且 p_s∣d0；ℙ_j(f+⟨d⟩) 写成代表元 ({deg<deg Q}) 上满足 g≡f (mod d) 的 PM_j 质量和）：PMsum t f d0 ≤ q^{-deg d0}·∏_{s<t,p_s∣d0}(1−δ_s)⁻¹。对 j 归纳：p_t∣d 时逐点因子 ≤(1−δ_t)⁻¹；p_t∤d 时用 m=gcd(d,Q_{t+1})、ℓ=d/m 与 CRT 陪集分裂（m∣Q_t 故质量不变）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2648,
+    "at": "2026-12-13T03:54:11Z",
+    "module": "Audit.A2648",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A2648.claim_6": {
+   "id": "A2648.claim_6",
+   "form": "A2648",
+   "paper": "2308.05378",
+   "user": "ff66ccff",
+   "label": "Lemma 3.3(1)",
+   "original": "Let $s=m(\\mathcal A)$, let $\\delta_1,\\dots,\\delta_J\\in[0,\\frac12]$, and let $j\\in\\{1,2,\\dots,J\\}$. (1) If $\\delta_i=0$ for $i\\in\\{1,\\dots,j-1\\}$, then $M_j^{(1)}\\le s\\sum_{\\deg d(x)\\ge\\deg d_1(x),\\ \\partial^+d(x)=\\deg p_j(x)}q^{-\\deg d(x)}$. Here $\\partial^+d(x):=\\max\\{\\deg p(x):p(x)\\mid d(x),\\ p(x)\\text{ is irreducible}\\}$ is the largest degree of the prime divisors of $d(x)$.",
+   "plain": "照印刷版第 (1) 部分（0-based：t 对应原文 j，δ_s=0 (s<t)；∂⁺d 写成 monic 不可约因子次数的 sup（d=1 时为 0）；deg d_1 读作最小模数次数 (d i0)（原文 §1 排序约定 |d_1|≤…）；右侧无穷和在 monic 子类型上以 ((card K)^{deg d})⁻¹ 为项，即 q^{-deg d}）：M^{(1)}_t ≤ s·Σ'_{d monic, deg d≥deg(d i0), ∂⁺d=deg p_t} q^{-deg d}。由 Lemma 3.1（claim_4）+ Lemma 3.2（claim_5，δ_s=0 使乘积为 1）+ 每 (r,g) 至多 s 个下标。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 2648,
+    "at": "2026-12-13T03:54:11Z",
+    "module": "Audit.A2648",
+    "name": "prove_claim_6",
     "agent": {
      "model": "unknown",
      "harness": "deepseek-harness",
