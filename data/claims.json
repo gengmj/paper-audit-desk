@@ -2882,27 +2882,6 @@
    }
   ]
  },
- "2002.03293": {
-  "user": "wanghaoyu-hue",
-  "status": "claimed",
-  "at": "2026-12-13T00:06:22Z",
-  "issue": 2707,
-  "version": "v2",
-  "lead_for": [
-   {
-    "label": "Conjugate formulas F*(u), G*(v) (lines 107-108)",
-    "severity": "笔误"
-   },
-   {
-    "label": "Definition def:approx eps-approximation right-hand side (lines 92-98)",
-    "severity": "笔误"
-   },
-   {
-    "label": "Synthetic-data caption eta endpoints (lines 669,674; eta=eps/U lines 150,206)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1002.2208": {
   "status": "done",
   "auditors": [

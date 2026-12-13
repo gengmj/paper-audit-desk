@@ -22000,6 +22000,39 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A2599.claim_11"
+  },
+  "A2710": {
+   "id": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "issue": 2710,
+   "at": "2026-12-13T00:46:21Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Figure 1 and synthetic comparison",
+     "why": "图1给出 n=100 的一次合成实验、最优值17.28、两条迭代曲线及比值约从18到8。已核原图与作者的向量绘图文件。只给出采样区间和归一化质量，没有这一次的矩阵、向量、种子、误差容许量或求解器停机精度。换一组合法样本可改变最优值及整条曲线，不能把近似端点当成精确等式或对分布的全称结论。可从质量独立确定的两个 η 已分出，见第27项。"
+    },
+    {
+     "label": "Figure 2 and MNIST comparison",
+     "why": "图2平均十对 MNIST 图像。已核第9页两坐标图与图注，样本最小值117.524、最大值459.297。正文规定了零像素处理、距离、未归一化和误差范围，却未列十对图像的编号与数值取整容差。用任意十对或所有十对会改变两极值及均值，不能还原该次比较。"
+    },
+    {
+     "label": "Figure 3 empirical ratios",
+     "why": "图3缺少第8页随机样本的具体值与参考最优对偶解的数值精度。多数迭代非常接近1.1没有误差带，且所写的偶数区间从0开始，第二比值会取到未定义的 u⁻¹。不能凭曲线线宽指定容差或外推负下标。可定义的比值下界另见第24项。"
+    },
+    {
+     "label": "Section 3.1 entropy order",
+     "why": "第3页讨论 ηH(X) 的阶时未指定 X 是任意非负计划、最优计划还是总质量受控的计划。A1 固定的是输入质量，UOT 并不强制输出边际。Lean 的 globalEntropyReading 对固定输入质量、正 η 序列写出了存在常数及阈值的全域上界，全一矩阵使其失败。UboundedEntropy 在质量不超过 M 时给出系数 2M+1/log 2 的上界。两种解释结论不同，均只作辅助证据。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -91875,6 +91908,611 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A2710.claim_1": {
+   "id": "A2710.claim_1",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1",
+   "original": "\\begin{theorem}\n\\label{theorem:bound_optimal_solution}\nFor any $k \\geq 0$, the update $(u^{k+1}, v^{k+1})$ from Algorithm~\\ref{Algorithm:Sinkhorn} satisfies the following bound\n\\begin{equation}\n\\begin{split}\n\\Delta_{k + 1} \\leq \\Lambda_k,\n\\end{split}\n\\label{eq:bound_optimal_solution}\n\\end{equation}\nwhere $\\Delta_k$ and  $\\Lambda_k$ are defined in \\eqref{quan:Delta_k} and \\eqref{quan:Lambda_k}, respectively.\n\\end{theorem}",
+   "plain": "在 n≥2、两输入逐坐标为正、成本非负且 τ、η 为正时，对每个全局极小化 h 的实向量对和每个 k≥0，零初值交替递推在第 k+1 步的两项无穷范数误差最大值不超过 τ(τ/(τ+η))^k R。第4页 Remark 1 的几何收敛随之成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_2": {
+   "id": "A2710.claim_2",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2",
+   "original": "\\begin{theorem}\\label{theorem:Sinkhorn_to_optimal}\nUnder the regularity conditions (A1-A2), with $R$ and $U$ defined in \\eqref{quan:R} and \\eqref{quan:U} respectively, for $\\eta = \\frac{\\varepsilon}{U}$ and\n\\begin{align*}\nk \\ge 1 +  \\left(\\frac{\\tau U}{\\varepsilon} + 1 \\right) \\biggr[ \\log(8\\eta R \\big) + \\log(\\tau(\\tau+1)) & \\\\\n& \\hspace{- 3 em} + 3\\log (\\frac{U}{\\varepsilon}) \\biggr],\n\\end{align*}\nthe update $X^k$ from Algorithm~\\ref{Algorithm:Sinkhorn} is an $\\varepsilon$-approximation of the optimal solution $\\widehat{X}$ of \\eqref{eq:unbalanced_OT}.\n\\end{theorem}",
+   "plain": "对所有 A1、A2 输入和 ε>0，取 η=ε/U。凡自然数 k≥1 加上式中完整对数阈值，对每个非负最优计划，按定义1比较迭代目标与右侧成本、乘 τ 的第一项 KL、未乘 τ 的第二项 KL 和 ε 之和。n=2，零成本，τ=2，ε=1。两输入每个坐标分别为 2exp(2) 和 2exp(−2)。全一矩阵是 f 的最优解。右侧少乘一次 τ 使其比最优值还小，故任取超过阈值的整数步均失败。只涉及定义1的字面版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_3": {
+   "id": "A2710.claim_3",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 1",
+   "original": "\\begin{corollary}\\label{corollary:complexity}\nUnder conditions (A1-A2) and assume that $R = \\bigO \\left(\\frac{1}{\\eta}\\|C\\|_{\\infty} \\right), S = \\bigO(1)$ and $T = \\bigO(\\log(n))$. Then the complexity of Algorithm \\ref{Algorithm:Sinkhorn}  is\n\\begin{align*}\n\\bigO \\biggr(\\dfrac{\\tau (\\alpha + \\beta) n^2}{\\varepsilon} \\log(n) \\biggr[ \\log(\\mnorm{C}) + \\log(\\log(n)) & \\\\\n& \\hspace{- 4 em} + \\log \\left( \\frac{1}{\\varepsilon} \\right) \\biggr] \\biggr).\n\\end{align*}\n\\end{corollary}",
+   "plain": "固定正质量及 τ 的数据族，保留 R、S、T 的三个 O 假设和正成本范数的对数定义域。工作量以每次稠密更新和输出各一个 n² 量级计，循环取首个严格大于阈值的非负整数。结论是存在统一正系数、维数阈值及正精度阈值，所有更大维数、更小正 ε 的工作量均满足印出的三项对数界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已按整数退出次数和稠密实数运算写出对 n、ε 一致的存在常数界。尚未从三项阶数假设推出带成本对数的联合上界。"
+  },
+  "A2710.claim_4": {
+   "id": "A2710.claim_4",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 1",
+   "original": "\\begin{lemma}\n\\label{lemma:optimal_solution}\nThe optimal solution $(u^*, v^*)$ of dual entropic regularized UOT~\\eqref{eq:dual_unbalanced_OT} satisfies the following equations:\n\\begin{equation*}\n\\frac{u^*}{\\tau} = \\log(\\aA) - \\log(a^*), \\ \\text{and} \\ \\frac{v^*}{\\tau} = \\log(\\bB) - \\log(b^*).\n\\end{equation*}\n\\end{lemma}",
+   "plain": "每一对全局最优对偶势的每个坐标除以 τ，等于给定正边际的对数减去 B 在该最优点对应行和或列和的对数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_5": {
+   "id": "A2710.claim_5",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2",
+   "original": "\\begin{lemma}\n\\label{lemma:kth_inequality}\nAssume that the regularity conditions (A1-A2) hold. Then, the following are true:\n\\begin{align*}\n\\begin{split}\n &(a)\\quad  \\Big| \\log\\left( \\frac{a_i^*}{a_i^k} \\right) -  \\frac{u_i^* - u_i^k}{\\eta}\\Big| \\leq  \\max_{1 \\leq j \\leq n} \\frac{|v^*_j - v^{k}_j|}{\\eta},\\\\\n & (b)\\quad  \\Big| \\log\\left( \\frac{b_j^*}{b_j^k} \\right) -  \\frac{v_j^* - v_j^k}{\\eta}\\Big| \\leq  \\max_{1 \\leq i \\leq n} \\frac{|u^*_i - u^{k}_i|}{\\eta}.\n\\end{split}\n\\end{align*}\n\\end{lemma}",
+   "plain": "任意最优对偶势与从零开始的第 k 步，最优与当步行和之比的对数减同侧势差除以 η，绝对值受另一侧无穷范数误差除以 η 控制。列方向也取全部坐标和全部自然数 k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_6": {
+   "id": "A2710.claim_6",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3",
+   "original": "\\begin{lemma}\n\\label{lemma:sup_norm}\nThe sup norms of the optimal solution $\\mnorm{u^*}$ and $\\mnorm{v^*}$ are bounded by:\n\\begin{equation*}\n\\max \\{ \\mnorm{u^*},\\mnorm{v^*} \\} \\le \\tau R,\n\\end{equation*}\nwhere $R$ is defined in equation~\\eqref{quan:R}.\n\\end{lemma}",
+   "plain": "在所有合规输入及正 η 下，所有对偶最优解的两侧无穷范数最大值不超过 τR，R 完整保留第3页式(5)的两个最大值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_7": {
+   "id": "A2710.claim_7",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4",
+   "original": "\\begin{lemma}\n\\label{lemma:key_equation}\nAssume that the function $g$ attains its minimum at $X^*$, then\n\\begin{equation}\ng(X^*) + (2\\tau + \\eta) x^* = \\tau (\\alpha + \\beta).\n\\label{eq:g_solution}\n\\end{equation}\nSimilarly, assume that $f$ attains its minimum at $\\widehat{X}$, then\n\\begin{equation}\nf(\\widehat{X}) + 2\\tau\\widehat{x} = \\tau (\\alpha + \\beta),\n\\label{eq:f_solution}\n\\end{equation}\nwhere $\\sum_{i,j=1}^n X^* = x^*$ and $\\sum_{i,j=1}^n \\widehat{X} = \\widehat{x}$.\n\\end{lemma}",
+   "plain": "正 η 下，g 的每个非负最优解的目标加 (2τ+η) 倍总质量等于 τ 乘两输入总质量之和。f 的每个非负最优解满足同一等式，系数换成 2τ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_8": {
+   "id": "A2710.claim_8",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 2",
+   "original": "\\begin{corollary}\n\\label{corollary:solution_sum_bound}\nAssume that conditions (A1-A2) hold and $\\eta \\log(n)$ is sufficiently small. We have the following bounds on $x^*$ and $\\widehat{x}$:\n\\begin{align*}\n&(a)\\quad x^* \\leq \\left(\\frac{1}{2}+ \\frac{\\eta \\log(n)}{2\\tau - 2 \\eta \\log(n)}\\right)(\\alpha+\\beta) + \\frac{1}{6\\log(n)},\\\\\n&(b)\\quad  \\widehat{x} \\leq \\frac{\\alpha + \\beta}{2}.\n\\end{align*}\n\\end{corollary}",
+   "plain": "按补充材料第12页把充分小取为 4η log n≤τ。对全部 g 极小点，质量上限是两输入总质量乘以 1/2+η log n/(2τ−2η log n) 再加 1/(6 log n)。所有 f 极小点的质量至多为输入质量和的一半。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_9": {
+   "id": "A2710.claim_9",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5",
+   "original": "\\begin{lemma}\n\\label{lemma:bound_xk}\nAssume that the regularity conditions (A1-A2) hold and $k$ satisfies the inequality in Theorem \\ref{theorem:Sinkhorn_to_optimal}. The following are true\n\\begin{align*}\n&(a) \\quad \\Lambda_{k - 1} \\leq \\frac{\\eta^2}{8(\\tau+1)}, \\\\\n&(b) \\quad  |x^k - x^*| \\le \\frac{3}{\\eta} \\Delta_k \\min\\big\\{x^*,x^k \\big\\}, \\\\\n&(c) \\quad x^k \\leq S,\n\\end{align*}\nwhere $S$ is defined in equation~\\eqref{quan:S}.\n\\end{lemma}",
+   "plain": "正 ε、η=ε/U、定理2的整数步条件下，Λ 的 k−1 项至多 η²/(8(τ+1))，质量差绝对值至多 3Δ_k/η 乘当步和最优质量的较小者，且当步总质量至多 S。最优点来自式(4)的全局最优对偶势。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_10": {
+   "id": "A2710.claim_10",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6",
+   "original": "\\begin{lemma}\n\\label{lemma:basic_inequalities}\nThe following inequalities are true for all positive $x_i,y_i$, $x$, $y$ and  $0\\leq z < \\frac{1}{2}$:\n\\begin{align*}\n&(a)\\quad  \\min_{1\\leq i \\leq n} \\frac{x_i}{y_i}\\leq \\frac{\\sum_{i=1}^n x_i}{\\sum_{i=1}^n y_i} \\leq \\max_{1\\leq i \\leq n} \\frac{x_i}{y_i}, \\\\\n& (b) \\quad \\exp(z) \\leq 1 + |z| + |z|^2, \\\\\n& (c)\\quad  \\text{ If $\\max \\Big\\{\\frac{x}{y}, \\frac{y}{x}\\Big\\} \\leq 1 + \\delta $, then $|x-y| \\leq \\delta \\min\\{x,y \\}$},\\\\\n& (d)\\quad \\left( 1+\\frac{1}{x} \\right)^{x + 1} \\geq e.\n\\end{align*}\n\\end{lemma}",
+   "plain": "所有正向量、正实数 x、y 和 0≤z<1/2。总和之比介于逐项比的极值间，指数有二阶上界。若双向比至多 1+δ 则绝对差至多 δ 倍较小者，且 (1+1/x) 的 x+1 次实幂至少为 e。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_11": {
+   "id": "A2710.claim_11",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 2 equal mass OT limit",
+   "original": "When $\\aA^{\\top} \\one_{n} = \\bB^{\\top} \\one_{n}$ and $\\tau \\to \\infty$, the UOT problem becomes the standard OT problem. Similar to the original OT problem, the exact computation of UOT is expensive and not scalable in terms of the number of supports $n$. Inspired by the recent success of the entropic regularized OT problem as an efficient approximation of the OT problem, we also consider the entropic version of the UOT problem~\\cite{frogner2015learning} , which we refer to as entropic regularized UOT, of finding $\\min_{X\\in \\Br_{+}^{n \\times n}} g(X)$, where",
+   "plain": "给定等质量输入和每个平衡问题的最优计划，对任意逐正参数选取的 UOT 极小点族，参数趋于正无穷时其最优值趋于平衡最优值，每一聚点均满足两边际约束且成本最优。没有假定最优计划唯一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已陈述等总质量下最优值和最优计划聚点的极限。尚缺次水平集紧性与两边际趋于给定向量的完整证明。"
+  },
+  "A2710.claim_12": {
+   "id": "A2710.claim_12",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 2 strong convexity",
+   "original": "For each $\\eta > 0$, we can check that the entropic regularized UOT problem is strongly convex in $X$. Therefore, it is convenient to solve for the optimal solution of the entropic regularized UOT and uses it to approximate the original value of UOT.",
+   "plain": "对任意合规输入和 η>0，存在可依赖输入、与两计划无关的正模量。所有非负计划和区间 [0,1] 上的混合均满足带 Frobenius 距离平方项的强凸不等式。在全非负锥上沿全一矩阵射线，取零与 2t 倍矩阵的中点。缩放恒等式给出的凸性差只随 t 线性增长，任意强凸常数要求的差按 t² 增长。此结论不涉及有界域或严格凸性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_13": {
+   "id": "A2710.claim_13",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 2 conjugate formulas for F and G",
+   "original": "We aim to develop an algorithm to obtain $\\varepsilon$-approximation transportation plan for the UOT problem~\\eqref{eq:unbalanced_OT}. In order to do that, we consider the Fenchel-Legendre dual form of the entropic regularized UOT, which is given by\n\\begin{align*}\n    \\resizebox{\\hsize}{!}{$\\displaystyle \\max_{u, v \\in \\Br^{n}} - F^{*}(- u) - G^{*}(- v) - \\eta \\sum_{i, j} \\exp \\left( \\frac{u_{i} + v_{j} - C_{ij}}{\\eta} \\right)$,}\n\\end{align*}\nwhere the functions $F^{*}(.)$ and $G^{*}(.)$ take the following forms:\n{\\footnotesize\n\\begin{align*}\n    F^{*}(u) &= \\displaystyle \\max_{z \\in \\Br^{n}} z^{\\top} u - \\tau \\KL(z||\\aA) = \\tau \\left\\langle e^{u/ \\tau}, \\aA \\right\\rangle - \\aA^{\\top}\\one_{n}, \\\\\n    G^{*}(v) &= \\displaystyle \\max_{x \\in \\Br^{n}} x^{\\top} v - \\tau \\KL(x||\\bB) = \\tau \\left\\langle e^{v/ \\tau}, \\bB \\right\\rangle - \\bB^{\\top}\\one_{n}.\n\\end{align*}\n\\par}",
+   "plain": "所有实势向量下，两个 KL 共轭最大值均按印版取 τ 乘指数加权和再减输入质量。最大值要求有取等的向量并控制所有试探值，KL 取有限值的域为非负锥。τ=1/2，两维单位质量向量的各坐标取1，势取0。取试探向量等于输入，目标为0，大于印出的负值。UconjMax 另证常数为负 τ 倍总质量的表达式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_14": {
+   "id": "A2710.claim_14",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 2 equivalence of dual optimizers (4)",
+   "original": "Since $\\aA$ and $\\bB$ are given non-negative vectors, finding the optimal solution for the above objective is equivalent to finding the optimal solution for the following objective\n{\\footnotesize\n\\begin{align}\n\\min_{u, v \\in \\Br^{n}} h(u, v) &:= \\eta \\sum_{i, j = 1}^n \\exp \\left( \\frac{u_{i} + v_{j} - C_{ij}}{\\eta} \\right) \\nonumber \\\\\n& \\quad + \\tau \\left\\langle e^{- u/ \\tau}, \\aA \\right\\rangle + \\tau \\left\\langle e^{- v/ \\tau}, \\bB \\right\\rangle.\n\\label{eq:dual_unbalanced_OT}\n\\end{align}\n\\par}\nProblem~\\eqref{eq:dual_unbalanced_OT} is referred to as the \\textit{dual entropic regularized UOT}.",
+   "plain": "所有实向量对上，第3页印出的两条闭式代入负势后的最大化与 h 的最小化有相同最优解。另以实际 KL 共轭重复检验，两个方向均成立，势无关常数不影响极值点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_15": {
+   "id": "A2710.claim_15",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 3.1 orders of S and T",
+   "original": "As we shall see, the quantities $\\Delta_k$ and $\\Lambda_k$ are used to establish the convergence rate of $(u_k, v_k)$. We now consider the order of $R, S$ and $T$. Since the order of the penalty function $\\eta H(X)$ is $\\bigO(\\eta\\log(n))$ and should be small for a good approximation, $\\eta$ is often chosen such that  $\\eta \\log(n)$ is sufficiently small (see our choice of $\\eta = \\frac{\\varepsilon}{U}$ in Theorem \\ref{theorem:Sinkhorn_to_optimal}). Therefore, we can assume  the dominant factor in the second term of $R$ is  $\\frac{1}{\\eta} \\|C\\|_{\\infty}$. If $\\alpha = \\sum_{i=1}^n \\aA_i$ is a positive constant, then we can expect that $\\aA_i$  is as small as $\\bigO(n^{-\\kappa})$ for a constant $\\kappa \\geq 1$. In this  case,  $\\|\\log(\\aA)\\|_{\\infty} = \\bigO(\\log(n))$. Overall, we can assume that $R = \\bigO\\big(\\frac{1}{\\eta} \\|C\\|_{\\infty}\\big)$ and if $\\alpha, \\beta$ and $\\tau$ are positive constants, then $S= \\bigO\\big(1 \\big)$ and $T = \\bigO\\big(\\log(n)\\big)$.",
+   "plain": "任意固定正 α、β、τ，存在不随 n、ε 变化的两个正常数，对所有 n≥2、质量和参数匹配的输入，S 的绝对值有常数上界，T 的绝对值有常数乘 log n 上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_16": {
+   "id": "A2710.claim_16",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 3.2 block minimization and update identities",
+   "original": "The Sinkhorn algorithm \\cite{Chizat_Scaling_2016} alternatively minimizes the dual function in \\eqref{eq:dual_unbalanced_OT} with respect to $u$ and $v$. Suppose we are at iteration $k+1$ for $k\\ge 0$ and $k$ even, by setting the gradient to $0$ we can see that given fixed $v^k$, the update $u^{k+1}$ that minimizes the function in \\eqref{eq:dual_unbalanced_OT} satisfies\n\\begin{align*}\n\\exp \\left( \\frac{u^{k+1}_{i}}{\\eta} \\right) \\sum_{j = 1}^{n} \\exp \\left( \\frac{v^{k}_{j} - C_{ij}}{\\eta} \\right) = \\exp \\left(-\\frac{u^{k+1}_{i}}{\\tau} \\right) \\aA_{i}.\n\\end{align*}\n Multiplying both sides by $\\exp\\left(\\frac{u_i^k}{\\eta}\\right)$, we get:\n\\begin{align*}\n\\exp \\biggr( \\frac{u^{k+1}_{i}}{\\eta} \\biggr) a_i^k = \\exp\\left(\\frac{u_i^k}{\\eta}\\right) \\exp \\left( -\\frac{u^{k+1}_{i}}{\\tau} \\right) \\aA_{i}.\n\\end{align*}\nSimilarly with $u^k$ fixed and $k$ is odd:\n\\begin{equation*}\n\\exp \\biggr( \\frac{v^{k+1}_{j}}{\\eta} \\biggr) b_j^k = \\exp\\left(\\frac{v_j^k}{\\eta}\\right) \\exp \\left( -\\frac{v^{k+1}_{j}}{\\tau} \\right) \\bB_{j}.\n\\end{equation*}\nThese equations translate to the pseudocode of Algorithm ~\\ref{Algorithm:Sinkhorn}, in which we have included our stopping condition stated in Theorem~\\ref{theorem:Sinkhorn_to_optimal}.",
+   "plain": "任意非负整数步，按偶数更新 u、奇数更新 v。每步均全局最小化固定另一侧后的 h。逐坐标验证印出的指数与边际更新式，偶数步还保留未乘旧势因子的等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_17": {
+   "id": "A2710.claim_17",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Inequality (15) for every nonnegative plan",
+   "original": "We first show the following inequalities\n\\begin{equation}\nx - x\\log(x) \\le  H(X) \\le  2x\\log(n) + x - x\\log (x)\n\\label{ineq:bound_Hx}\n\\end{equation}\nfor any $X$ that $X_{ij} \\ge 0$ and $x = \\sum_{ij} X_{ij}$.",
+   "plain": "任意非负方阵的元素和为 x 时，熵 H 介于 x−x log x 和 2x log n+x−x log x 之间，包括全零矩阵的连续延拓值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_18": {
+   "id": "A2710.claim_18",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2 proof, terminal objective gap",
+   "original": "Combining \\eqref{bound:fx}, \\eqref{bound:hx}, \\eqref{bound:gx} and the fact that $\\eta = \\frac{\\varepsilon}{U} \\le \\frac{\\varepsilon}{S + T}$, we get\n\\begin{align*}\n    f(X^k) - f(\\widehat{X})\\leq \\eta S + \\eta T \\leq  \\varepsilon.\n\\end{align*}\nAs a consequence, we obtain the conclusion of Theorem~\\ref{theorem:Sinkhorn_to_optimal}.",
+   "plain": "按定理2给定的 ε、η 和 k，对任意 f 最优解，保留第8页的两段不等式。目标差不超过 ηS+ηT，且此和不超过 ε。此处 f 的两项 KL 都乘 τ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_19": {
+   "id": "A2710.claim_19",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Supplement (19)",
+   "original": "By the choice of $\\eta = \\frac{\\varepsilon}{U}$ and the definition of $U$, we also have the following conditions on $\\eta$:\n\\begin{equation}\n\\eta \\le \\frac{1}{2}; \\quad \\frac{\\eta}{\\tau} \\le \\frac{1}{4\\log(n)\\max\\left\\{ 1, \\alpha + \\beta \\right\\}}.\n\\label{ineq:bound_eta}\n\\end{equation}",
+   "plain": "对每个输入和正精度，以第3页四个量的最大值 U 令 η=ε/U。则 η≤1/2 且 η/τ≤1/(4 log n max(1,α+β))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_20": {
+   "id": "A2710.claim_20",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 2 and abstract soft complexity",
+   "original": "\\begin{remark}\nSince $\\alpha$, $\\beta$ and $\\tau$ are positive constants, we obtain the complexity $\\bigOtil\\left(n^2/\\epsilon\\right)$ as stated in the abstract. In comparison to the best known OT's complexity of the similar order of $n$, i.e.,~\\cite{Dvurechensky-2018-Computational, Lin-2019-Efficient}, our complexity for the UOT is better by a factor of $\\varepsilon$. Meanwhile, among the practical algorithms for  OT which have complexity of the order of $n^{7/3}$, i.e., Gankhorn and Randkhorn algorithms~\\cite{Lin-2019-Acceleration}, our bound is better by a factor of $n^{1/3}$.\n\\end{remark}",
+   "plain": "在推论1的固定正质量、参数及三个阶数条件下，存在统一常数、对数幂和阈值，使稠密运算量满足软 O(n²/ε)，且按循环实际停机得到的计划达到摘要所称的精度。按定义1保留两侧不同的 KL 系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留软复杂度与输出精度的联合要求。未完成关于成本随维数增长的对数依赖、停止点及误差的一致性证明。"
+  },
+  "A2710.claim_24": {
+   "id": "A2710.claim_24",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 4.3 ratio lower bounds",
+   "original": "In order to investigate  how challenging it is to improve  the theoretical bound for the number of required iterations, we carry out a deeper analysis on the synthetic example. In particular, we set $\\eta = 0.5$, $\\tau = 5$ and compute the ratios $\\frac{\\mnorm{v^k - v^*}}{\\mnorm{u^{k+1} - u^*}}$ and $\\frac{\\mnorm{u^{k-1} - u^*}}{\\mnorm{v^k - v^*}}$ for even $k$ in range $[0, 100]$ and plot them in Figure \\ref{fig:geometric_rate}. As has been proved in Theorem~\\ref{theorem:bound_optimal_solution}, these ratios are no less than $\\frac{\\tau + \\eta}{\\tau}$. The main reason for this choice is that these differences are used to construct  bounds for many key quantities in lemmas and theorems. These ratios, which are extremely close to $1.1$ for most of the iterations, are consistent with the ratio $\\frac{\\tau + \\eta}{\\tau}= 1.1$. Consequently, it is difficult to improve our inequalities in Theorem~\\ref{theorem:bound_optimal_solution}.",
+   "plain": "第9页所指的收缩比值下界，逐个定义良好的实商对全部偶数步证明，包括所绘范围。v 的误差除以下一步 u 的误差，以及上一步 u 的误差除以本步 v 的误差，均至少为 (τ+η)/τ。第二个商要有上一步。图3首点的下标问题已在第23项另记。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_25": {
+   "id": "A2710.claim_25",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Section 3.1 size of log marginals",
+   "original": "As we shall see, the quantities $\\Delta_k$ and $\\Lambda_k$ are used to establish the convergence rate of $(u_k, v_k)$. We now consider the order of $R, S$ and $T$. Since the order of the penalty function $\\eta H(X)$ is $\\bigO(\\eta\\log(n))$ and should be small for a good approximation, $\\eta$ is often chosen such that  $\\eta \\log(n)$ is sufficiently small (see our choice of $\\eta = \\frac{\\varepsilon}{U}$ in Theorem \\ref{theorem:Sinkhorn_to_optimal}). Therefore, we can assume  the dominant factor in the second term of $R$ is  $\\frac{1}{\\eta} \\|C\\|_{\\infty}$. If $\\alpha = \\sum_{i=1}^n \\aA_i$ is a positive constant, then we can expect that $\\aA_i$  is as small as $\\bigO(n^{-\\kappa})$ for a constant $\\kappa \\geq 1$. In this  case,  $\\|\\log(\\aA)\\|_{\\infty} = \\bigO(\\log(n))$. Overall, we can assume that $R = \\bigO\\big(\\frac{1}{\\eta} \\|C\\|_{\\infty}\\big)$ and if $\\alpha, \\beta$ and $\\tau$ are positive constants, then $S= \\bigO\\big(1 \\big)$ and $T = \\bigO\\big(\\log(n)\\big)$.",
+   "plain": "固定正总质量。若存在 κ≥1 和统一正常数，使所有充分大维数的每个正分量至多为该常数乘 n^(−κ)，则是否存在另一常数及阈值，使每个分量的对数绝对值至多为常数乘 log n。按原文的 O 上界约定检验。按第2页 O 的上界含义。质量1，首分量 exp(−n)，余下均分剩余质量。每一项至多 2/n，首坐标的对数绝对值是 n。若另有多项式下界则这一反例不适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2710.claim_27": {
+   "id": "A2710.claim_27",
+   "form": "A2710",
+   "paper": "2002.03293",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 1 synthetic eta endpoints",
+   "original": "For the simulated example, we choose $n = 100$ and $\\tau = 5$. The elements of the cost matrix $C$ are drawn uniformly from the closed interval $[1, 50]$ while those of the marginal vectors $\\aA$ and $\\bB$ are drawn uniformly from $[0.1, 1]$ and then normalized to have masses $2$ and $4$, respectively. By varying $\\varepsilon$ from $1.0$ to $10^{-4}$ (here we uniformly vary $\\log(\\frac{1}{\\varepsilon})$ in the corresponding range for visualization purpose), we follow the scheme presented in the beginning of the section, and report values of $k_f$ and $k_c$ in Figure \\ref{fig:k_bound}.\n    \\caption{Comparison between $k_c$ and $k_f$ on the synthetic data when varying $\\varepsilon$ from $1$ to $10^{-4}$ (and $\\eta$ from $3.7(10)^{-2}$ to $3.7(10)^{-6}$ as computed from Theorem~\\ref{theorem:Sinkhorn_to_optimal}). The optimal value here is $f(\\widehat{X}) = 17.28$, yielding a relative error from $5.8(10)^{-2}$ to $5.8(10)^{-6}$. Both x-axes represent $\\log(\\frac{1}{\\varepsilon}$); the y-axis of the left plot is the natural logarithm of the numbers of iteration (i.e. $k_f, k_c$) and the y-axis of the right plot is the ratio between them.}",
+   "plain": "第8页图1的两端点。固定 n=100、τ=5、α=2、β=4。按式(8)至(10)和 η=ε/U，在 ε 为 1 及 10⁻⁴ 时，图注分别给出 3.7×10⁻² 和 3.7×10⁻⁶。两端均有 U>30，因而实际 η 分别严格低于 0.0365 和 0.00000365，即使按两位有效数字四舍五入也不匹配。UsynthEq 证明代入与任意满足这些质量的输入相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 2710,
+    "at": "2026-12-13T00:46:21Z",
+    "module": "Audit.A2710",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
