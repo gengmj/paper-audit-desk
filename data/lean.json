@@ -34175,6 +34175,113 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3019": {
+   "id": "A3019",
+   "paper": "2404.04486",
+   "user": "ZJYUESTC",
+   "issue": 3019,
+   "at": "2026-12-13T07:30:16Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.5 (lower bound half)",
+     "why": "定理 1.5 的第二个不等号：对每个包含 $\\{0,\\dots,k-1\\}^d$ 的有限集 $A$，$|kA|/|A|\\ge k^{d(k-1)/k}$。证明黑箱是 Plünnecke 不等式对不同被加项的版本（原文引 [GMR, Theorem 1.1]：存在非空 $B\\subseteq A$ 使 $\\alpha^{k/(k-1)}|B|\\ge|B+kA|$，$\\alpha=|kA|/|A|$），Mathlib 没有这条 Plünnecke 不等式、本文也未证明；随后一步又用 Lemma 2.13（$|A_1+\\cdots+A_k+U|\\ge|U|\\prod|A_i|^{1/k}$），而它的黑箱是连续 Prékopa–Leindler 不等式。缺这两个对象，这条写得出陈述也没法证。"
+    },
+    {
+     "label": "Theorem 1.1",
+     "why": "（原文 \\label{mth02}）陈述可写，但证明黑箱是两件 Mathlib 没有的东西：(a) 一维 $\\{0,1,2\\}$ 的六点不等式（Proposition 2.8）及其依赖的 Lemma 2.9–2.11，核心是对形如 $x^p$ 的伪多项式用 Descartes 符号法则（原文引 [Polya, 例 #77]）；(b) $\\mathbb{Z}^d$ 上 sup 卷积与实数次幂 $\\ell^q$ 范数（$q=2\\log3/\\log5$ 无理）的定义与性质。陈述级障碍在 (b)：$\\|f\\|_q=\\left(\\sum_x|f(x)|^q\\right)^{1/q}$ 要在大 $d$ 上对 $\\mathbb{Z}^d$ 求和，Mathlib 只有有限支撑下的和，没有 sup 卷积与这种范数配套的运算律。"
+    },
+    {
+     "label": "Theorem 1.2",
+     "why": "（原文 \\label{mrsz1}）这是 Matolcsi–Ruzsa–Shakan–Zhelezov [MRSZ] 的定理，原文只转引、没有给出证明（本文只说明 Theorem 1.3 可推出它），不属于本文自己证明的结论。"
+    },
+    {
+     "label": "Theorem 1.3",
+     "why": "（原文 \\label{trisets}）证明黑箱是 [MRSZ] 的 Theorem 11.1 与 Lemma 11.4（外部定理，本文未证明），加上 Lemma 2.12（对伪多项式 $H(x)=x-x^c+2x^{1+c}-\\cdots$ 用 Descartes 符号法则，原文引 [Polya]）。Mathlib 既没有 MRSZ 的两条结果，也没有伪多项式的 Descartes 符号法则。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "（原文 \\label{mth01}）本文给了新证明，但整条依赖 Lemma 2.3–2.7：其中 Lemma 2.6（$n>m\\ge1$、$x>0$ 时 $F_n(x)\\ge F_m(x)$）的证明对伪多项式 $H_{n,m}$ 用 Descartes 符号法则（原文引 Pólya–Szegő 例 #77），Lemma 2.4 要证 $g_n=f_{n-1}/f_n$ 的单调性、Lemma 2.5 由 Lemma 2.6 取 $m=1$ 推出。Mathlib 没有伪多项式的 Descartes 符号法则，本文也未证明它。"
+    },
+    {
+     "label": "Corollary 1",
+     "why": "由外部定理 $E_k(A)\\le|A|^{\\log_2\\binom{2k}{k}}$（Kane–Tao [KT]、DGIM [K]）与定理 1.4 的 (hyperc) 合成；两个输入一个是外部未证明的黑箱（Mathlib 没有 $k$-进加法能量 $E_k$ 与 Kane–Tao 界），一个依赖 Descartes 符号法则。"
+    },
+    {
+     "label": "Corollary 2",
+     "why": "（原文 \\label{Corollary HP}）原文由 $|A+2\\cdot A|/|A|\\le|A|$ 与定理 1.4 的 (hyperc) 合成；依赖定理 1.4，而后者依赖伪多项式的 Descartes 符号法则。"
+    },
+    {
+     "label": "Corollary 3",
+     "why": "（原文 \\label{Geom application thm}）陈述级障碍：一边把 $N$ 全称量化（\"For every $N\\ge k>0$ ... where $N$ is the power of two, we have ... $=O(N^{\\log_2(m+1)})$\"），一边用 Big-O 记号，而 $N$ 被固定量化时 Big-O 没有定义；且 $\\psi_m(N,k,\\ell)$ 定义为「the minimum number of $m$-sums such a point set can span」，对哪个族取 min（$\\mathbb{R}^2$ 中哪些点集、$m$-sum 指哪 $m$ 个点）原文没写清。按印刷版写不成自洽的 Lean 命题。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "（原文 \\label{perestanovka}）陈述级障碍：假设里只有 $y_i^{(j)}$，结论却说「if for each $j$ we sort all $x_i^{(j)}$ from the largest to the smallest, the value of the left hand side of (2.3) will not increase」，$x_i^{(j)}$ 从未定义（(2.3) 里出现的是 $y$）；「值不会增加」也没说是左端本身还是其 $p$ 次幂。另外证明调用 Cauchy–Davenport 定理（Mathlib 没有）。"
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "（原文 \\label{Thm 1 key lemma 1}）陈述可写，但证明依赖 Lemma 2.4 的 $g_n=f_{n-1}/f_n$ 单调性，并在 $(w_1,\\dots,w_n)\\mapsto(1/w_n,\\dots,1/w_1)$ 下做归纳与「$w_1w_n\\ge1$」的归约；Mathlib 里没有 $w\\mapsto(\\sum_{i\\le k}w^i)^{1/k}$（$k$ 是参数、实次幂）的导数/单调性结构，也没有这种「对 n 个变量逐个归纳 + 倒数变换不变性」的现成框架，缺的是这些对象。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "（原文 \\label{lem:increasing-ratio}）$g_n(w)=f_{n-1}(w)/f_n(w)$（$f_k(w)=(1+\\cdots+w^k)^{1/k}$）满足 $g_n(1/w)=g_n(w)$、$[0,1]$ 增、$[1,\\infty)$ 减。陈述可写，卡在证明：要把 $\\log g_n$ 的导数符号化归为有限和不等式 $\\sum_{k=1}^{n-1}\\frac{k(k+1)}{2}w^{2n-2-k}\\ge\\sum_{k=1}^{n-1}\\frac{k(k+1)}{2}w^{k-1}$，再「导数非正 ⇒ 单调」——Mathlib 没有含参数幂和 $\\left(\\sum_{i\\le k}w^i\\right)^{1/k}$ 的导数与单调性支持，也没有把导数符号判定搬到这类函数的工具。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "（原文 \\label{Thm 1 key lemma 2}）设 $r=\\log_2(n+1)$，则 $\\sum_{i=0}^{n}w^i\\ge(1+w^{n/r})^{r}$ 对所有 $w\\ge0$。陈述可写（实次幂 $w^{n/r}$，$w=0$ 按 $0^{r}=0$、$r>0$），但论文自己说它由 Lemma 2.6 取 $m=1$ 推出，而 Lemma 2.6 的证明用伪多项式的 Descartes 符号法则（Pólya–Szegő 例 #77）；Mathlib 没有该定理、本文未证明。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "（原文 \\label{lem:main}）$n>m\\ge1$、$x>0$ 时 $F_n(x)\\ge F_m(x)$。证明对伪多项式 $H_{n,m}$ 用 Descartes 符号法则（Pólya–Szegő 例 #77），配合 $F_n(1/x)=F_n(x)/x$ 的对称性与 Rolle 定理；Mathlib 既没有伪多项式的 Descartes 符号法则（其根数上界正是证明的核心），本文也没证明它。"
+    },
+    {
+     "label": "Proposition 2.8",
+     "why": "（原文 \\label{prop: prek lein m2}）六点不等式 $\\sum_{k=0}^4\\max_{i+j=k}x_i^py_j^p\\ge(x_0+x_1+x_2)^p(y_0+y_1+y_2)^p$（$p=\\log5/(2\\log3)$）。证明由 Lemma 2.9/2.10/2.11 与「极小点一阶条件 + 六对方程分类」组成，其中 Lemma 2.9/2.10 又用 Descartes 符号法则与对无理常数 $p$ 的精细估计（要比较 $3$ 与 $2^{2p}=2^{\\log5/\\log3}$ 这类超越量）；Mathlib 没有处理这类超越数值比较的工具。"
+    },
+    {
+     "label": "Lemma 2.9",
+     "why": "（原文 \\label{lem: 1var}）四条一元不等式，$p=\\log5/(2\\log3)\\approx0.732$。第一条 $1+x^p\\ge(1+x)^p$ 是 $p<1$ 的次可加性；但 (2.4)(2.5)(2.6) 三条原文说「由 Lemma 2.5 推出」，而 Lemma 2.5 依赖 Lemma 2.6 的 Descartes 论证；而且常数 $p$ 无理，中间要比较 $2^{2p}$ 与 $3$ 这类超越量，Mathlib 没有这类数值比较工具。"
+    },
+    {
+     "label": "Lemma 2.10",
+     "why": "（原文 \\label{lem: 2var}）三条 $0\\le x\\le y$ 的不等式。证明用对数导数、$x^p-x^{p-1}-2x^{2p-1}$ 的单调性（需加权 AM–GM 与 $1/2<p<3/4$ 的数值界）以及「伪多项式系数只有一个符号变化 ⇒ 至多一个零点」的 Descartes 论证；这两类工具 Mathlib 都没有，且含无理常数的数值比较同样缺。"
+    },
+    {
+     "label": "Lemma 2.11",
+     "why": "（原文 \\label{lem: loc conc}）关于 $J(x,y)=\\sum_{k=0}^4\\max_{i+j=k}x_i^py_j^p$ 在 $\\mathbf{P}^2$（$\\mathbf P=\\{x\\in[0,1]^2:\\sum x_i=1\\}$）上的极小点的局部条件。陈述依赖 $\\mathbf P$、$J$ 与「存在 $k,i'$ 使 $x_iy_{k-i}=x_{i'}y_{k-i'}$」；卡在证明的扰动论证：要给每个 $k$ 找 $\\varepsilon$ 使 $t\\mapsto J(x(t),y)$ 在 $(-\\varepsilon,\\varepsilon)$ 上是凹函数、从而与极小性矛盾。Mathlib 没有有限个 $\\max$ 分支拼成的分段函数的凹性判定，也没有把「极小点处单侧导数」用到这类 $\\max$ 函数上的现成引理。"
+    },
+    {
+     "label": "Lemma 2.12",
+     "why": "（原文 2.3 节末的 \"subtle inequality\"）对 $p,q>1$、$1/p+1/q=1$：$\\frac{(1-x^p)^{1/p}(1-x^q)^{1/q}}{(1-x)(1+x^c)^{1/c}}\\ge1$（$x\\in[0,1]$，$2^{1/c}=p^{1/p}q^{1/q}$）。证明对伪多项式 $H(x)=x-x^c+2x^{1+c}-x^p-x^q-\\cdots$ 用 Descartes 符号法则（按系数符号数给出「至多 6 个正根」）；Mathlib 没有该定理，本文也未证明。"
+    },
+    {
+     "label": "Lemma 2.13",
+     "why": "（原文 \\label{key ingridient in main thm 2}）$|A_1+\\cdots+A_k+U|\\ge|U|\\prod_i|A_i|^{1/k}$，$U=\\{0,\\dots,k-1\\}^d$。证明对 $d$ 归纳，每一步用 Proposition 2.14（离散化的 Prékopa–Leindler），而 Proposition 2.14 的黑箱是连续 Prékopa–Leindler 不等式 (2.7)（原文引 [brascamp-lieb]、[Ga]，本文未证明）。"
+    },
+    {
+     "label": "Proposition 2.14",
+     "why": "（原文 \\label{prop01}）$\\sum_n\\max_j(p_j\\,a_1{\\bar*}a_2{\\bar*}\\cdots{\\bar*}a_k(n-j))\\ge\\prod_i\\|a_i\\|_k$，$p_j=e^{j\\lambda}(e^{\\lambda}-1)/(e^{k\\lambda}-1)$。原文把连续 Prékopa–Leindler (2.7) 作用在 $f_i(x)=e^{\\lambda\\{x\\}}a_i(\\lfloor x\\rfloor)$ 上再对 $t\\in[0,1]$ 积分；连续 Prékopa–Leindler（$\\int f_1{\\bar*}\\cdots{\\bar*}f_k\\ge k\\prod\\|f_i\\|_k$）在 Mathlib 里没有，本文也没证明。"
+    },
+    {
+     "label": "Corollary 4",
+     "why": "（原文 Proposition 2.14 之后的 corollary）「令 $\\lambda\\to0^+$ 取极限，得到 $p_0=\\cdots=p_{k-1}=1/k$ 时 (2.8) 成立」。依赖 Proposition 2.14 及其连续 Prékopa–Leindler 黑箱；另外严格化「对每个 $\\lambda>0$ 的不等式取 $\\lambda\\to0^+$ 极限」还需要 $\\lambda\\mapsto$ 该不等式的连续性与 $\\|a_i\\|_k$ 的有限性，Mathlib 里没有 $\\lambda$ 参数化的这条不等式族。"
+    },
+    {
+     "label": "Remark 1, Remark 2, Remark 3",
+     "why": "原文用 \\newtheorem{rem}{Remark} 单独编号的三条 Remark（Theorem 1.5 之后的两条与 2.1 节的 \\label{genrem1}）都是对证明思路的说明（「$\\lim(k-1+1/k)^d/k^{d(k-1)/k}=1$，故界渐近最优」「Theorem 1.5 是 Green–Tao 命题 4.1 在 $k=2$ 的推广」「为证三个定理只需验证三种一维特例」），不是带证明的数学结论，没有可审计的命题内容。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -159334,6 +159441,81 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3019.claim_1": {
+   "id": "A3019.claim_1",
+   "form": "A3019",
+   "paper": "2404.04486",
+   "user": "ZJYUESTC",
+   "label": "Proposition 2.7",
+   "original": "Proposition 2.6 (prop:properties). For every $n\\geq 1$, the function $F_n$ satisfies $F_n(0)=1, F_n(1)=e, F_n(1/x)=F_n(x)/x, F_n'(1)=e/2$.",
+   "plain": "原文编号：第 2 节的第 7 个带编号结论（lemma/proposition 共用 theorem 计数器，按出现顺序：Theorem 2.1、Lemma 2.2、Lemma 2.3、Lemma 2.4、Lemma 2.5、Lemma 2.6、Proposition 2.7）。按第 2 节记号 $P_n(x)=1+x+\\cdots+x^n$、$F_n(x)=P_n(x^{\\log(n+1)/n})^{1/\\log(n+1)}$；Lean 里 polySum 是 $P_n$，Ffunc 是 $F_n$，n ≥ 1 保证 $\\log(n+1)\\neq0$、$n\\neq0$。四条依次写成：Ffunc n 0 = 1；Ffunc n 1 = exp 1；对任意 x > 0 有 Ffunc n (1/x) = Ffunc n x / x（x = 0 时 Lean 的 1/0 = 0 是默认值陷阱，原文该等式也只对 x > 0 有意义，故加 x > 0）；HasDerivAt (Ffunc n) (exp 1 / 2) 1，即 $F_n$ 在 1 处可导、导数为 e/2。证明照原文：前三条是实次幂的代数计算（$F_n(1/x)=F_n(x)/x$ 来自 $P_n(z^{-1})z^n=P_n(z)$），第四条由链式法则得 $b\\cdot(n+1)^{b-1}\\cdot an(n+1)/2$，其中 $a=\\log(n+1)/n$、$b=1/\\log(n+1)$，化简为 $e/2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3019,
+    "at": "2026-12-13T07:30:16Z",
+    "module": "Audit.A3019",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3019.claim_2": {
+   "id": "A3019.claim_2",
+   "form": "A3019",
+   "paper": "2404.04486",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.1",
+   "original": "Theorem 2.1 (Compressing dimension). Fix positive numbers $p_{1}, \\ldots, p_{n}>0$ and nonempty finite sets $S_{1}, \\ldots, S_{n} \\subset \\mathbb{Z}$. The inequality $$\\sum_{z \\in \\mathbb{Z}^{d}}\\max_{x^{(1)}+\\ldots+x^{(n)}=z} \\prod_{j=1}^{n}f^{p_{j}}_{j}(x^{(j)})  \\geq \\prod_{j=1}^{n}\\left(\\sum_{x \\in \\mathbb{Z}^{d}}f_{j}(x)\\right)^{p_{j}}$$ holds for all non-negative functions $f_{j}$ supported on $S_{j}^{d}$, $j=1, \\ldots, n$, and all $d\\geq 1$,  if and only if it holds for $d=1$.",
+   "plain": "照原文：固定 n、正的指数 $p_j$ 与非空有限集 $S_j\\subset\\mathbb{Z}$；对每个 $d\\geq1$，(fbur) 要对一切非负、支撑在 $S_j^d$ 上的 $f_j$ 成立。Lean 里左端 fburLhs：$z$ 遍历所有可能的和（$S_j^d$ 的 n 元组之和的像，有限），每个 $z$ 上取 $\\prod_j f_j(x^{(j)})^{p_j}$ 在 $x^{(1)}+\\cdots+x^{(n)}=z$ 上的最大值（maxOver；空集约定为 0，此时该 z 本来不出现）；右端 fburRhs 是 $\\prod_j\\left(\\sum_{x\\in S_j^d}f_j(x)\\right)^{p_j}$（$f_j$ 在 $S_j^d$ 外为 0，故这个有限和就是 $\\sum_{x\\in\\mathbb{Z}^d}f_j(x)$）。FburHolds n p S d 即该维数下不等式成立；结论照抄成 $\\left(\\forall d,\\ 1\\le d\\to\\mathrm{FburHolds}\\ d\\right)\\leftrightarrow\\mathrm{FburHolds}\\ 1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证不出，也找不到反例。卡在维数归纳步：原文「先对 $\\bar x$ 取纤维上的最大、再对最后一维用 d=1 的不等式、然后对 d 归纳」，Lean 里要证 (i) 把 $\\max$ 与 $\\sum$ 在纤维上交换（同 $\\bar z$ 下先 max 后 sum ≥ 先 sum 后 max），(ii) 对每个固定 $\\bar x$ 把 $x\\mapsto f_j(\\bar x,x)$ 的 d=1 情形与 FburHolds 1 对齐（这里 $S_j^1$ 与 $S_j$ 的定义域要对齐），(iii) 对 $x\\mapsto\\sum_{x}f_j(\\bar x,x)$（边缘化后仍支撑在 $S_j^{d-1}$）用归纳假设。Mathlib 没有有限支撑函数空间上的 sup 卷积、也没有这种 max–sum 交换引理，$\\mathbb{Z}^d$ 上按维归纳所需的 $(\\mathrm{Fin}\\,(d{+}1)\\to\\mathbb{Z})\\simeq(\\mathrm{Fin}\\,d\\to\\mathbb{Z})\\times\\mathbb{Z}$ 上的函数变换也要自己搭，缺的是这些对象而不是代数运算。反例试过：n=1 且 $p_1>1$（此时 d=1 与 d≥1 都不成立，iff 平凡成立）、n=1 且 $p_1=1$（两侧恒等）、$S_j$ 取单点集（两侧相等）、d=1 的所有退化取值，都没找到「d=1 成立而某个 d 不成立」的例子。"
+  },
+  "A3019.claim_3": {
+   "id": "A3019.claim_3",
+   "form": "A3019",
+   "paper": "2404.04486",
+   "user": "ZJYUESTC",
+   "label": "Theorem 1.5 (upper bound half only)",
+   "original": "Let $d\\geq 1$. The following inequalities hold $$\\left(k-1+\\frac{1}{k}\\right)^d\\geq  \\inf_{\\{0,1,\\dots,k-1\\}^d\\subseteq A\\subset\\mathbb{Z}^d}\\frac{|kA|}{|A|}\\geq k^{\\frac{d(k-1)}{k}}.$$",
+   "plain": "**原文是双边链式不等式，本 claim 只取上界那一半（第一个不等号）**；下界那一半（$\\ge k^{d(k-1)/k}$，依赖 Plünnecke 不等式）在本 JSON 的 skipped 里点名列出，不在本 claim 中——这里没有偷偷弱化，只是把同一条定理拆成两半分别处理，下界没有声称被证明。上界的含义：对每个 $d\\ge1$、$k\\ge1$，存在包含 $\\{0,\\dots,k-1\\}^d$ 的有限集 $A\\subseteq\\mathbb{Z}^d$ 使 $|kA|/|A|\\le(k-1+1/k)^d$，即 $(k-1+1/k)^d\\ge$ 该 inf。原文自己用 $A=\\{0,\\dots,k-1\\}^d$ 取到（与原文写的 $\\{0,\\dots,k-1\\}^d\\subseteq A$ 一致，包含号取 $\\subseteq$）：此时 $|A|=k^d$、$kA=\\{0,\\dots,k(k-1)\\}^d$，比值 $=(k^2-k+1)^d/k^d=((k^2-k+1)/k)^d=(k-1+1/k)^d$，正好相等。Lean 里 cube d k 是 $\\{0,\\dots,k-1\\}^d$，ksmul d k A 是 $A$ 的 k 元组之和的集合；只需证 $|kA|\\le(k(k-1)+1)^d$（每个坐标是 k 个 $[0,k-1]$ 中整数之和，故落在 $[0,k(k-1)]$），再除以 $|A|=k^d$，全程在 $\\mathbb{Q}$ 里算，不用无理次幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3019,
+    "at": "2026-12-13T07:30:16Z",
+    "module": "Audit.A3019",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
     }
    }
   }
