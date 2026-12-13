@@ -35762,6 +35762,288 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3049": {
+   "id": "A3049",
+   "paper": "1507.06276",
+   "user": "lizaixi01",
+   "issue": 3049,
+   "at": "2026-12-13T08:29:14Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 2.4",
+     "why": "依赖 Kac-Moody 量子群 U_q(g)、正负 Borel 部分 U^± 与 Lusztig 双线性配对 <·,·> 及形式无穷积完备化，Mathlib 尚无量子群及其双线性配对基础库。"
+    },
+    {
+     "label": "Lemma 3.8",
+     "why": "涉及有限型量子群 U_q(g) 的完备化 U^(2)_0、Lusztig 辫群作用 T_{w_0}、拟 R-矩阵 R 与权重算子 κ，Mathlib 缺少量子群完备化与 Lusztig 辫群作用。"
+    },
+    {
+     "label": "Theorem 5.3",
+     "why": "引用 Kac-Wang / Kolb 关于 Kac-Moody 李代数第二类对合自同构共轭类与可容许对 (X,τ) 轨道间双射的分类定理，Mathlib 缺少 Kac-Moody 李代数与第二类对合理论。"
+    },
+    {
+     "label": "Theorem 5.6",
+     "why": "刻画量子对称对余理想子代数 B_{c,s} 上内蕴 bar 对合的存在条件（涉及 M_X、T_{w_X} 与参数条件 c_i Z_i），Mathlib 缺少量子群 U_q(g) 与量子对称对 B_{c,s} 的构造。"
+    },
+    {
+     "label": "Proposition 6.1",
+     "why": "刻画完备化 \\widehat{U^+} 中拟 K-矩阵 \\mathfrak{X} 的 bar 交织条件与 Lusztig 导子 r_i, _ir 递推的等价性，Mathlib 缺少 U^+、r_i/_ir 导子及 B_{c,s} bar 对合。"
+    },
+    {
+     "label": "Corollary 6.2",
+     "why": "由 Proposition 6.1 推出满足 r_i, _ir 递推的 \\mathfrak{X}_\\mu 非零必有 \\Theta(\\mu)=-\\mu，依赖 U^+ 权重分解与导子 r_i, _ir。"
+    },
+    {
+     "label": "Proposition 6.3",
+     "why": "给出 U^+_\\mu 中由 r_i(X)=A_i 与 _ir(X)=_iA 求解 X 的充要条件（涉及 U^- 与 U^+ 的双线性配对及 Serre 关系），Mathlib 缺少 U^± 与导子 r_i, _ir。"
+    },
+    {
+     "label": "Lemma 6.4",
+     "why": "关于可容许对 (X,τ) 对应抛物子代数 Weyl 群最长元 w_X、半正余根和 \\rho_X^\\vee 与 \\Theta=-w_X\\circ\\tau 的根系引理，Mathlib 缺少 Kac-Moody 抛物子系最长元 w_X 与 \\rho_X^\\vee 基础设施。"
+    },
+    {
+     "label": "Lemma 6.5",
+     "why": "关于满足 U^+ 中 r_i 递推方程 (6.1) 的元素族 \\mathfrak{X}_{\\mu'} 的权重支集结论，依赖量子群 U^+ 与导子 r_i。"
+    },
+    {
+     "label": "Lemma 6.6",
+     "why": "关于 U^- 上反对合 \\sigma 的反对称元与 \\mathfrak{X}_\\mu 在 Lusztig 配对下的正交性，依赖 U^±、反自同构 \\sigma 与双线性配对。"
+    },
+    {
+     "label": "Lemma 6.7",
+     "why": "验证递推右端 A_i, _iA 满足相容条件 r_i(_j A) = _j r(A_i)，依赖 U^+、X_i = -s(τ(i)) T_{w_X}(E_{τ(i)}) 及导子 r_i, _ir。"
+    },
+    {
+     "label": "Lemma 6.8",
+     "why": "验证递推右端满足 Proposition 6.3(2)(b) 的配对零化条件，依赖量子 Serre 关系、U^± 配对与 Lusztig 算子 T_{w_X}。"
+    },
+    {
+     "label": "Theorem 6.10",
+     "why": "主构造定理之一：存在唯一的拟 K-矩阵 \\mathfrak{X}\\in\\widehat{U^+} 交织 B_{c,s} 的 bar 对合与 U_q(g) 的 bar 对合，依赖整套 U_q(g)、B_{c,s} 与完备化 \\widehat{U^+}。"
+    },
+    {
+     "label": "Lemma 7.1",
+     "why": "关于在 U_q(g) 上定义的自同构 tw 满足 T_i tw = tw T_i 等换位关系，依赖 Lusztig 辫群算子 T_i 与 U_q(g) 自同构。"
+    },
+    {
+     "label": "Lemma 7.4",
+     "why": "关于满足 QSP 递推 (7.5) 的函数 \\xi:P\\to\\mathbb{K}(q^{1/d})^\\times 在 Q_X 上的显式公式，依赖第 5 节可容许对 (X,τ)、\\Theta=-w_X\\circ\\tau 与 QSP 参数函数 \\gamma(i)。"
+    },
+    {
+     "label": "Theorem 7.5",
+     "why": "证明 \\mathcal{K}'=\\mathfrak{X}\\xi T_{w_X}^{-1}\\in\\mathscr{U} 给出任意可积模 M\\in\\mathcal{O}_{int} 上扭转 B_{c,s}-模同构，依赖 \\mathcal{O}_{int}、\\mathscr{U}、\\mathfrak{X} 与 T_{w_X}。"
+    },
+    {
+     "label": "Corollary 7.7",
+     "why": "在有限型下推出 \\mathcal{K}=\\mathfrak{X}\\xi T_{w_X}^{-1}T_{w_0}^{-1}\\in\\mathscr{U} 给出有限维 U_q(g)-模上 B_{c,s}-模同构 M\\to M^{\\tau\\tau_0}，依赖 Theorem 7.5 与 T_{w_0}。"
+    },
+    {
+     "label": "Lemma 8.2",
+     "why": "验证第 8.1 节通过基本余权 \\varpi_k^\\vee 与扩域上同态 \\gamma:P\\to\\mathbb{K}(q^{1/d})^\\times 构造的 \\xi 满足乘法公式与递推 (7.5)（注：Remark 8.1 亦指出一般情形需扩域以使 q-幂有意义，且依赖第 5 节 \\Theta 与 \\gamma）。"
+    },
+    {
+     "label": "Lemma 8.4",
+     "why": "给出 \\xi\\in\\mathscr{U} 在完备化 \\mathscr{U}^{(2)} 中的余积公式 \\Delta(\\xi)=(\\xi\\otimes\\xi)\\kappa^{-1}\\kappa^{-\\Theta}，依赖 \\mathcal{O}_{int}、\\mathscr{U}^{(2)} 与 \\kappa^f。"
+    },
+    {
+     "label": "Lemma 8.5",
+     "why": "证明 \\mathrm{Ad}(\\xi):\\mathscr{U}\\to\\mathscr{U} 限制为 U_q(g) 的自同构并给出在 E_\\nu, F_\\nu, K_i 上的作用，依赖 U_q(g) 与完备化 \\mathscr{U}。"
+    },
+    {
+     "label": "Lemma 8.6",
+     "why": "在有限型下证明 \\mathrm{Ad}(\\xi) 限制在 M_X U^0_\\Theta 上等于 T_{w_0}T_{w_X}\\tau\\tau_0，依赖 U_q(g)、M_X、T_{w_0} 与 T_{w_X}。"
+    },
+    {
+     "label": "Lemma 9.1",
+     "why": "确定完备化中元素 \\mathcal{R}_{\\Theta,X} 所属的分次无穷积空间 \\prod U^+_{-\\Theta(\\mu)}K_\\mu\\otimes U^+_\\mu，依赖有限型 U_q(g)、拟 R-矩阵与完备化 \\mathscr{U}^{(2)}_0。"
+    },
+    {
+     "label": "Lemma 9.2",
+     "why": "计算 (1\\otimes r_i)(\\mathcal{R}_{\\Theta,X}) 在 \\mathscr{U}^{(2)}_0 中的显式公式，依赖拟 R-矩阵 R_X、T_{w_X}、r_i 与 \\mathscr{U}^{(2)}_0。"
+    },
+    {
+     "label": "Lemma 9.3",
+     "why": "计算 (1\\otimes r_i)(\\mathfrak{X}_{K2}) 在 \\mathscr{U}^{(2)} 中的显式公式，依赖拟 K-矩阵 \\mathfrak{X}、T_{w_X} 与 \\mathscr{U}^{(2)}。"
+    },
+    {
+     "label": "Theorem 9.4",
+     "why": "确定拟 K-矩阵 \\mathfrak{X} 在 \\mathscr{U}^{(2)}_0 中的余积公式 \\Delta(\\mathfrak{X})=(\\mathfrak{X}\\otimes 1)\\mathcal{R}_{\\Theta,X}\\mathfrak{X}_{K2}，依赖 U_q(g) 完备化、拟 R-矩阵与 \\mathfrak{X}。"
+    },
+    {
+     "label": "Theorem 9.5",
+     "why": "主定理：确定有限型量子对称对泛 K-矩阵 \\mathcal{K} 在 \\mathscr{U}^{(2)} 中的余积公式 \\Delta(\\mathcal{K})=(\\mathcal{K}\\otimes 1)\\mathcal{R}^{\\tau\\tau_0}(\\mathcal{K}\\otimes 1)\\mathcal{R}，依赖 Theorem 9.4、Lemma 8.4 与完备化 \\mathscr{U}^{(2)}。"
+    },
+    {
+     "label": "Corollary 9.6",
+     "why": "主推论：\\mathcal{K}=\\mathfrak{X}\\xi T_{w_X}^{-1}T_{w_0}^{-1}\\in\\mathscr{U} 为 B_{c,s} 的 \\tau\\tau_0-泛 K-矩阵并在 \\mathscr{U}^{(2)} 中满足反射方程，依赖 Corollary 7.7 与 Theorem 9.5。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
+  },
+  "A3041": {
+   "id": "A3041",
+   "paper": "1212.5216",
+   "user": "lizaixi01",
+   "issue": 3041,
+   "at": "2026-12-13T08:30:21Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "关于均匀随机 d-正则简单图（d ≥ 3）的邻接矩阵第二特征值 λ(Γ) < 2√(d-1) + 1 渐近几乎必然成立；Mathlib v4.36.0 缺少随机正则图分布模型、邻接谱理论的渐近几乎必然框架以及图覆盖连续性（contiguity）理论。"
+    },
+    {
+     "label": "Proposition 1.2",
+     "why": "引用文献 [Gre95, Thm 2.11] 与 [Bur87, GZ99] 关于 n-覆盖图非平凡特征值下界 λ_A(Γ) ≥ ρ_A(Ω) - o_n(1) 与 λ_M(Γ) ≥ ρ_M(Ω) - o_n(1) 的背景命题，依赖无限万有覆盖树的谱半径 ρ_A(Ω), ρ_M(Ω) 及 l² 算子谱理论，Mathlib 尚无相应图万有覆盖与 l² 邻接算子库。"
+    },
+    {
+     "label": "Conjecture 1.3",
+     "why": "Friedman (2003) 猜想（关于随机 n-覆盖图非平凡特征值渐近上界 ρ + ε），本身是未证明的猜想而非论文宣称成立的定理。"
+    },
+    {
+     "label": "Theorem 1.4",
+     "why": "关于任意有限连通多重图 Ω 的随机 n-覆盖图 Γ 满足 λ_A(Γ) < √3 ρ_A(Ω) + ε 与 λ_M(Γ) < √3 ρ_M(Ω) + ε 渐近几乎必然成立；Mathlib v4.36.0 缺少带自环重边的拓扑图随机覆盖空间、万有覆盖树上的 l² 邻接/Markov 算子谱半径定义与相关谱理论。"
+    },
+    {
+     "label": "Theorem 1.5",
+     "why": "关于有限连通 d-正则多重图 Ω（d ≥ 3）的随机 n-覆盖图满足 λ_A(Γ) < ρ_A(Ω) + 0.84 = 2√(d-1) + 0.84 渐近几乎必然成立；同样依赖多重图随机覆盖空间与万有覆盖树谱半径 ρ_A(Ω)，Mathlib 缺乏对应基础库。"
+    },
+    {
+     "label": "Corollary 1.6",
+     "why": "关于随机 d-正则二分图（d ≥ 3）的 λ_A(Γ) < 2√(d-1) + 0.84 渐近几乎必然成立，作为 Theorem 1.5 对两顶点 d 条平行边基图的推论及连续性（Appendix A）的结果；Mathlib 缺少随机正则二分图分布与邻接谱渐近几乎必然框架。"
+    },
+    {
+     "label": "Claim 2.1",
+     "why": "迹方法不等式 E[λ_A(Γ)^t] ≤ ∑_{w ∈ CW_t(Ω)} (E[F_{w,n}] - 1)（t 偶数），涉及允许自环和重边的有限基图 Ω、其随机 n-覆盖图 Γ 及邻接矩阵特征值多重集之差 Spec(A_Γ) \\ Spec(A_Ω)；Mathlib 缺少多重图随机 n-覆盖构造及覆盖邻接谱多重集包含关系。"
+    },
+    {
+     "label": "Theorem 2.3",
+     "why": "引用外部论文 [PP15, Thm 1.8] 的渐近展开 E[F_{w,n}] = 1 + |Crit(w)| / n^{π(w)-1} + O(1/n^{π(w)})，本论文未给出其证明，且涉及自由群子群 Möbius 反演与 Stallings 商图理论（Mathlib 无相关库）。"
+    },
+    {
+     "label": "Section 2 unnumbered Proposition* (Step III)",
+     "why": "第 2 节概览中的无编号命题，原文括号显式注明直接由 Proposition 5.1 与 Claim 5.2 推出，其依赖 Proposition 5.1（Mathlib 无核图商与 Möbius 反演理论），不重复形式化。"
+    },
+    {
+     "label": "Section 2 unnumbered Theorem* (Step IV, first)",
+     "why": "第 2 节概览中的无编号定理，原文显式注明即为 Theorem 4.11 的提前重述，依赖任意有限图万有覆盖树谱半径 ρ 与核图计数理论。"
+    },
+    {
+     "label": "Section 2 unnumbered Theorem* (Step IV, second)",
+     "why": "第 2 节概览中的无编号定理，原文显式注明由 Corollary 4.5、Corollary 4.10 与 Theorem 8.5 推出，依赖多重图闭游走集合 CW_t^m(Ω) 与关键子群计数。"
+    },
+    {
+     "label": "Claim 3.1",
+     "why": "引用外部文献 [Pud14a, Cor. 4.4] 称每个 w-临界子群皆为 ⟨w⟩ 的代数扩张（algebraic extension），涉及自由群的自由因子偏序与代数扩张理论，Mathlib 尚无自由因子（free factor）与代数扩张 API。"
+    },
+    {
+     "label": "Claim 3.2",
+     "why": "Stallings 核图 Γ_X(H) 的基本性质（有限秩等价于核图有限、Euler 公式 rk(H) = |E| - |V| + 1、与有限生成子群的 Galois 对应），Mathlib v4.36.0 没有有向带标点边标注多重图、Schreier 陪集图修剪悬挂树与 Stallings 核图定义。"
+    },
+    {
+     "label": "Claim 3.3",
+     "why": "Stallings 核图之间的态射（morphism）存在唯一性、复合律、单射推出自由因子以及局部单射浸入性质，Mathlib 缺少 Stallings 核图范畴与自由因子库。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "若 N 是 ⟨w⟩ 的真代数扩张，则 w 在核图 Γ_X(N) 中对应的闭游走至少经过每条边两次；依赖 Stallings 核图、代数扩张以及生成树诱导的自由群基，Mathlib 缺少这些定义与定理。"
+    },
+    {
+     "label": "Claim 4.2",
+     "why": "秩为 m 的子群 J ≤ F_k 的核图 Γ_X(J) 的顶点度上界 2m 与拓扑边数上界 3m - 1（注：第 (2) 条在 m = 0 即平凡子群时 0 ≤ -1 存在边界漏洞）；因需先在 Mathlib 中从零构建带标点有向多重图的 Stallings 核图及忽略二度顶点的拓扑边定义，故跳过。"
+    },
+    {
+     "label": "Proposition 4.3",
+     "why": "对约化字长 t、本原秩 m 的临界子群总数增长率上界 max(√(2k-1), 2m-1)；证明高度依赖 Stallings 核图拓扑型分类与 Claim 4.2/Lemma 4.1，且需额外证明 |Crit(w)| 有限性（Mathlib 无相关库）。"
+    },
+    {
+     "label": "Theorem 4.4",
+     "why": "引用外部论文 [Pud15+] 的广义余增长公式（Extended Cogrowth Formula），涉及 d-正则无限树 T_d 上的函数加权增长率 β_f(t), ν_f(t) 与分段函数 g(α)，本论文未证明该定理且 Mathlib 无无限正则树余增长谱理论。"
+    },
+    {
+     "label": "Corollary 4.5",
+     "why": "花束图 B_{d/2} 上非约化字与临界子群加权和的增长率上界，作为 Proposition 4.3 与外部定理 Theorem 4.4 的推论，需先形式化临界子群有限性及非约化闭游走核图计数理论。"
+    },
+    {
+     "label": "Lemma 4.8",
+     "why": "对有限连通多重图 Ω，任意闭游走 w ∈ CW_t(Ω) 满足 π(w) ∈ {0, 1, …, rk(Ω), ∞}；依赖任意有限多重图的基本群嵌入 F_k 与基图秩 rk(Ω) 定义，Mathlib 缺少多重图基本群及边标注覆盖映射。"
+    },
+    {
+     "label": "Claim 4.9",
+     "why": "若闭游走 w ∈ CW_t(Ω) 绕顶点 v 且 ⟨w⟩ <_alg N，则 N ≤ J_v（v 处闭游走子群）；依赖有限多重图 Ω 的顶点基本群 J_v 与自由群代数扩张定义，Mathlib 尚无对应库。"
+    },
+    {
+     "label": "Corollary 4.10",
+     "why": "有限连通 d-正则多重图 Ω 上非约化闭游走与临界子群和的增长率分段上界，依赖多重图万有覆盖树、临界子群有限性及 Theorem 4.4。"
+    },
+    {
+     "label": "Theorem 4.11",
+     "why": "任意有限连通多重图 Ω 上 ∑_{w ∈ CW_t^m(Ω)} |Crit(w)| 增长率上界 (2m-1)ρ，依赖任意多重图万有覆盖树的谱半径 ρ 与核图拓扑型计数。"
+    },
+    {
+     "label": "Claim 4.12",
+     "why": "任意有限连通多重图 Ω 上可约化为 1 的闭游走数增长率 limsup |CW_t^0(Ω)|^{1/t} = ρ，依赖无限万有覆盖树 T_Ω 上 l² 邻接算子的谱半径 ρ，Mathlib 尚无无限图万有覆盖与 l² 邻接算子谱理论。"
+    },
+    {
+     "label": "Claim 4.13",
+     "why": "对循环约化（CR）子群 N ≤ F_k，共轭类上 β_t(N') 之和不超过 t β_t(N)；依赖基于多重图 Ω 与核图覆盖的计数函数 β_t(N) 及循环约化子群定义，Mathlib 无相应核图 API。"
+    },
+    {
+     "label": "Proposition 4.14",
+     "why": "所有核图拓扑同构于给定标点拓扑图 Λ 的子群 N 的 β_t(N) 之和上界 |V(Ω)| (4t^4)^{|E(Λ)|} (δ-1)^t ρ^t；依赖标点拓扑多重图同胚分类、核图拓扑型与万有覆盖谱半径 ρ，Mathlib 缺少这些概念。"
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "对 π(w) ≠ 0 与 n > t² 时 E[F_{w,n}] 的一致误差界 1 + n^{-(π(w)-1)}(|Crit(w)| + t^{2+2π(w)}/(n-t²))；依赖 X-覆盖偏序、核图商、代数距离 ρ_X(H, J) 与四类 Möbius 反演函数 Φ, L, R, C，Mathlib 无相关库。"
+    },
+    {
+     "label": "Claim 5.4",
+     "why": "有限生成子群 H ≤ F_k 仅 X-覆盖（covers）有限多个子群且偏序 ≼_X 局部有限；依赖 Stallings 核图 Γ_X(H) 与满态射商图偏序的定义，Mathlib 尚无 Stallings 核图与商图库。"
+    },
+    {
+     "label": "Theorem 5.6",
+     "why": "引用外部论文 [Pud14a, Thm 1.1 & Lem 3.3] 关于代数距离 ρ_X(H, J) 的界 rk(J) - rk(H) ≤ ρ_X(H, J) ≤ rk(J) 及等号成立当且仅当 H 为 J 的自由因子；依赖核图商分解长度定义 ρ_X 与自由因子理论，Mathlib 尚无此 API。"
+    },
+    {
+     "label": "Proposition 5.7",
+     "why": "引用外部论文 [PP15, Prop. 5.1] 称右侧 Möbius 反演函数 R 支集落在代数扩张上；依赖核图覆盖偏序上的 Möbius 反演函数 Φ, R 及代数扩张定义，Mathlib 缺少相关定义。"
+    },
+    {
+     "label": "Claim 5.8",
+     "why": "对 H ≼_X J 与 n ≥ |E(Γ_X(H))|，函数 Φ_{H,J}(n), L_{H,J}(n), R_{H,J}(n), C_{H,J}(n) 皆可表为 n 的有理式；依赖核图边数与随机置换核图覆盖计数函数 Φ 及 Möbius 反演定义，Mathlib 无相应库。"
+    },
+    {
+     "label": "Proposition 5.9",
+     "why": "引用外部论文 [PP15, Sec. 7.1] 关于双边 Möbius 反演函数 C_{M,N}(n) 用点集与边集置换商图 Γ_X(M)/⟨σ_0,…,σ_r⟩ = Γ_X(N) 的显式展开式；依赖核图在点边置换群作用下的商图定义，Mathlib 无此库。"
+    },
+    {
+     "label": "Claim 6.1",
+     "why": "奇数 d ≥ 3 时，由 (d+1)-正则置换模型的渐近几乎必然特征值上界 λ(Γ) < C 推出 d-正则图模型 G*_{n,d} 的同样上界；涉及置换模型与随机正则图模型 G*_{n,d} 的随机图邻接谱分布，Mathlib 尚无随机正则图模型库。"
+    },
+    {
+     "label": "Theorem 8.1",
+     "why": "引用外部论文 [PW14] 关于 k ≥ 3 时自由群 F_k 中长度为 t 的约化本原字个数 p_k(t) 满足 lim_{t→∞} p_k(t)^{1/t} = 2k - 3；本论文未给出证明，且证明依赖 Whitehead 图自动机与转移矩阵谱理论（Mathlib 无相关库）。"
+    },
+    {
+     "label": "Corollary 8.3",
+     "why": "原文陈述为“A generic word in F_k has primitivity rank k”，该句本身未在陈述内部明确约定“generic”对应的测度或极限口径（结合上下文指约化字长 t→∞ 时占比趋于 1，为 Theorem 8.2 的直接推论），难以脱离语境无歧义独立形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -169300,6 +169582,189 @@
      "effort": "xhigh"
     }
    }
+  },
+  "A3049.claim_1": {
+   "id": "A3049.claim_1",
+   "form": "A3049",
+   "paper": "1507.06276",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "The pairing $(\\cdot,\\cdot)$ takes values in $\\frac{1}{\\det(A_{ext})}\\Z$ on $P\\times P$ and on $P\\times P^\\vee$.",
+   "plain": "按第 2.1 节设定：设 $A=(a_{ij})_{i,j\\in I}$ 为可对称化广义 Cartan 矩阵，$D=\\mathrm{diag}(\\epsilon_i)$（$\\epsilon_i\\in\\mathbb{N}_+$ 互素且 $DA$ 对称），$(\\mathfrak{h},\\Pi,\\Pi^\\vee)$ 为 $A$ 的极小实现（Kac [1.1]），扩充 $\\Pi^\\vee$ 为基 $\\Pi^\\vee_{ext}=\\Pi^\\vee\\cup\\{d_s\\}_{s=1}^{r_A}$（$r_A=|I|-\\mathrm{rank}(A)$）且 $\\alpha_i(d_s)\\in\\mathbb{Z}$，非退化对称双线性型 $(\\cdot,\\cdot)$ 满足 $(h_i,h)=\\alpha_i(h)/\\epsilon_i$ 与 $(d_m,d_n)=0$，$P=\\{\\lambda\\in\\mathfrak{h}^*\\mid\\lambda(Q^\\vee_{ext})\\subseteq\\mathbb{Z}\\}$，$P^\\vee=\\{h\\in\\mathfrak{h}\\mid Q_{ext}(h)\\subseteq\\mathbb{Z}\\}$，$B=(\\alpha_j(d_i))$，$A_{ext}=\\begin{pmatrix}A & D^{-1}B^t\\\\ B & 0\\end{pmatrix}$。原文断言 $(\\cdot,\\cdot)$ 在 $P\\times P$ 和 $P\\times P^\\vee$ 上均取值于 $\\frac{1}{\\det(A_{ext})}\\mathbb{Z}$。印刷版不成立：非单链仿射型中 $D^{-1}B^t$ 含非整数项，导致 $A_{ext}^{-1}$ 的分母不一定整除 $\\det(A_{ext})$；例如扭仿射型 $D_4^{(3)}$（$A=\\begin{pmatrix}2&-1&0\\\\-1&2&-3\\\\0&-1&2\\end{pmatrix}$，$D=\\mathrm{diag}(1,1,3)$，$B=(0,0,1)$）满足 $\\det(A_{ext})=-1$，但 $e_0^*\\in P$ 给出 $(e_0^*,e_0^*)=2/3\\notin\\mathbb{Z}$ 且 $e_0^*(\\varpi_0^\\vee)=2/3\\notin\\mathbb{Z}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3049,
+    "at": "2026-12-13T08:29:14Z",
+    "module": "Audit.A3049",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3049.claim_2": {
+   "id": "A3049.claim_2",
+   "form": "A3049",
+   "paper": "1507.06276",
+   "user": "lizaixi01",
+   "label": "Proposition 4.5",
+   "original": "Let $(\\cB,\\cA)$ be a tensor pair with a cylinder twist $(t_M)_{M\\in Ob(\\cA)}$. Then the relation $(t_M\\ast 1_N) c_{N,M} (t_N\\ast 1_M) c_{M,N} = c_{N,M}(t_N\\ast 1_M) c_{M,N} (t_M\\ast 1_N)$ holds for all $M,N\\in Ob(\\cA)$.",
+   "plain": "设 $(\\mathcal{B},\\mathcal{A})$ 为第 4.1 节定义的张量对（$\\mathcal{A}$ 为辫子张量范畴，$\\mathcal{B}$ 为右 $\\mathcal{A}$-模范畴，两者对象相同且 $\\mathcal{A}$ 为 $\\mathcal{B}$ 的子范畴，$\\ast,\\alpha,\\rho$ 限制到 $\\mathcal{A}\\times\\mathcal{A}$ 上为 $\\otimes,a,r$），$(t_M)_{M\\in Ob(\\mathcal{A})}$ 为其柱面扭转（定义 4.4）。则对一切对象 $M,N$ 反射方程 $(t_M\\ast 1_N)c_{N,M}(t_N\\ast 1_M)c_{M,N}=c_{N,M}(t_N\\ast 1_M)c_{M,N}(t_M\\ast 1_N)$ 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3049,
+    "at": "2026-12-13T08:29:14Z",
+    "module": "Audit.A3049",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3049.claim_3": {
+   "id": "A3049.claim_3",
+   "form": "A3049",
+   "paper": "1507.06276",
+   "user": "lizaixi01",
+   "label": "Proposition 4.14",
+   "original": "Let $(H,R^H,\\theta_H)$ be a factorizable ribbon Hopf algebra over a field $\\fieldtwo$ and let $f:H\\rightarrow \\fieldtwo$ be a character. Then the right coideal subalgebra $B_f$ defined by \\eqref{eq:Bf-def} is cylinder braided with universal K-matrix $\\cK^{\\dkm,\\theta,f}=(f\\ot \\theta_H^{-1})(R^H_{12} R^H_{21}) \\in H$.",
+   "plain": "设 $(H,R^H,\\theta_H)$ 为域 $k$ 上的可分解带状 Hopf 代数（按定义 4.8 与第 4.4 节约定：$R^H\\in(H\\otimes H)^\\times$ 满足 $\\Delta^{\\mathrm{op}}(x)=(R^H)^{-1}\\Delta(x)R^H$、$(\\Delta\\otimes\\mathrm{id})(R^H)=R^H_{23}R^H_{13}$、$(\\mathrm{id}\\otimes\\Delta)(R^H)=R^H_{12}R^H_{13}$，映射 $H^*\\to H,\\varphi\\mapsto(\\varphi\\otimes\\mathrm{id})(R^H_{12}R^H_{21})$ 双射，中心元 $\\theta_H$ 满足 $\\Delta(\\theta_H)=(R^H_{12}R^H_{21})^{-1}(\\theta_H\\otimes\\theta_H)$、$\\varepsilon(\\theta_H)=1$、$S(\\theta_H)=\\theta_H$），$f:H\\to k$ 为特征标（代数同态）。则 $B_f=\\{(f\\otimes\\mathrm{id})\\Delta(h)\\mid h\\in H\\}$ 为右余理想子代数，且 $\\mathcal{K}^{\\mathrm{dkm},\\theta,f}=\\theta_H^{-1}(f\\otimes\\mathrm{id})(R^H_{12}R^H_{21})$ 可逆、与 $B_f$ 交换并满足余积公式 $\\Delta(\\mathcal{K})=(\\mathcal{K}\\otimes 1)R^H(1\\otimes\\mathcal{K})R^H_{21}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3049,
+    "at": "2026-12-13T08:29:14Z",
+    "module": "Audit.A3049",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3041.claim_1": {
+   "id": "A3041.claim_1",
+   "form": "A3041",
+   "paper": "1212.5216",
+   "user": "lizaixi01",
+   "label": "Claim 4.7",
+   "original": "\\[ \\limsup_{t\\to\\infty}\\left|\\cpt^{0}\\left(B_{\\frac{d}{2}}\\right)\\right|^{1/t}=\\limsup_{t\\to\\infty}\\left|\\left\\{ w\\in\\left(X\\cup X^{-1}\\right)^{t}\\,\\middle|\\, w\\,\\mathrm{reduces\\, to}\\,1\\right\\} \\right|^{1/t}=2\\sqrt{2k-1}. \\]",
+   "plain": "对任意 k ≥ 1（第 4.1 节研究 k = d/2 瓣花束图 B_{d/2}，对所有 k ≥ 1 均成立，且 k ≥ 1 保证 2k - 1 > 0），长度为 t 且在自由群 F_k 中约化为单位元 1 的字 w ∈ (X ∪ X⁻¹)^t 的个数记作 r_k(t)，则 limsup_{t→∞} r_k(t)^{1/t} = 2√(2k - 1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3041,
+    "at": "2026-12-13T08:30:21Z",
+    "module": "Audit.A3041",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3041.claim_2": {
+   "id": "A3041.claim_2",
+   "form": "A3041",
+   "paper": "1212.5216",
+   "user": "lizaixi01",
+   "label": "Claim 5.2",
+   "original": "Let $w\\in\\left(X\\cup X^{-1}\\right)^{t}$ satisfy $\\pi\\left(w\\right)=0$ (so $w$ reduces to $1$). If $n>t^{2}$ then \\[ \\mathbb{E}\\left[{\\cal F}_{w,n}\\right]\\leq1+\\frac{1}{n^{\\pi\\left(w\\right)-1}}\\left(\\left|\\crit\\left(w\\right)\\right|+\\frac{t^{2+2\\pi\\left(w\\right)}}{n-t^{2}}\\right). \\]",
+   "plain": "对任意生成元个数 k、字长 t、置换阶数 n 以及字 w ∈ (X ∪ X⁻¹)^t，若 w 在 F_k 中的本原秩 π(w) = 0（按定义 2.2，此时 w 约化为 1 且唯一临界子群为平凡子群），且 n > t²，则随机置换 w(σ₁, …, σ_k) ∈ S_n（σ_i 独立均匀取自 S_n，按正文脚注从左到右复合）的不动点期望 E[F_{w,n}] 至多为 1 + (1 / n^{π(w)-1}) * (|Crit(w)| + t^{2+2π(w)} / (n - t²))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3041,
+    "at": "2026-12-13T08:30:21Z",
+    "module": "Audit.A3041",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3041.claim_3": {
+   "id": "A3041.claim_3",
+   "form": "A3041",
+   "paper": "1212.5216",
+   "user": "lizaixi01",
+   "label": "Theorem 8.5",
+   "original": "Let $k\\geq2$ and $m\\in\\left\\{ 0,1,2,\\ldots,k,\\infty\\right\\} $. Let $b_{k,m}\\left(t\\right)=\\left|\\left\\{ w\\in\\left(X\\cup X^{-1}\\right)^{t}\\,\\middle|\\,\\pi\\left(w\\right)=m\\right\\} \\right|$. Then for $m=0$ we have $\\lim_{t\\to\\infty, t\\,\\mathrm{even}} b_{k,0}(t)^{1/t} = 2\\sqrt{2k-1}$. For $m\\in\\{1,\\ldots,k\\}$, $\\lim_{t\\to\\infty} b_{k,m}(t)^{1/t} = 2\\sqrt{2k-1}$ if $2m-1\\le\\sqrt{2k-1}$, and $2m-1+\\frac{2k-1}{2m-1}$ if $2m-1\\ge\\sqrt{2k-1}$. Finally, for $m=\\infty$ we have $\\lim_{t\\to\\infty} b_{k,\\infty}(t)^{1/t} = 2k-2+\\frac{2}{2k-3}$.",
+   "plain": "对任意 k ≥ 2，令 b_{k,m}(t) 为长度为 t 且在 F_k 中本原秩为 m 的字 w ∈ (X ∪ X⁻¹)^t 的个数，则：(1) m = 0 时沿偶数 t 的极限为 2√(2k-1)；(2) 1 ≤ m ≤ k 时极限在 2m-1 ≤ √(2k-1) 时为 2√(2k-1)，在 2m-1 ≥ √(2k-1) 时为 2m-1 + (2k-1)/(2m-1)；(3) m = ∞（即 w 在 F_k 中本原）时极限为 2k - 2 + 2/(2k-3)。注：印刷版第 (3) 项在 k = 2 时有实质性错误——代入 k = 2 得出 2(2) - 2 + 2/1 = 4，但 F_2 中约化本原字增长率为 √3（原文第 8 节行 3047 亦引用了 Rivin 的结果），经余增长公式实际极限为 2√3 ≈ 3.464 < 4（我们在 Lean 中直接证明 b_{2,∞}(t) ≤ C·(39/10)^t，从而严格证伪 Theorem 8.5）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3041,
+    "at": "2026-12-13T08:30:21Z",
+    "module": "Audit.A3041",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3041.claim_4": {
+   "id": "A3041.claim_4",
+   "form": "A3041",
+   "paper": "1212.5216",
+   "user": "lizaixi01",
+   "label": "Theorem 8.2",
+   "original": "Let $k\\geq2$ and $m\\in\\left\\{ 1,2,\\ldots,k\\right\\} $. Let $c_{k,m}\\left(t\\right)=\\left|\\left\\{ w\\in\\F_{k}\\,\\middle|\\,\\left|w\\right|=t,\\,\\pi\\left(w\\right)=m\\right\\} \\right|$. Then $\\limsup_{t\\to\\infty} c_{k,m}(t)^{1/t} = \\sqrt{2k-1}$ if $2m-1\\le\\sqrt{2k-1}$, and $2m-1$ if $2m-1\\ge\\sqrt{2k-1}$.",
+   "plain": "对任意 k ≥ 2 与 1 ≤ m ≤ k，令 c_{k,m}(t) 为自由群 F_k 中约化字长为 t 且本原秩为 m 的元素个数，则 limsup_{t→∞} c_{k,m}(t)^{1/t} 在 2m-1 ≤ √(2k-1) 时等于 √(2k-1)，在 2m-1 ≥ √(2k-1) 时等于 2m-1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "上界依赖 Proposition 4.3 的 Stallings 核图计数与拓扑边细分界（Mathlib v4.36.0 尚无核图折叠与代数扩张理论），下界依赖外部引用的 Theorem 8.1（Puder-Wu 2014 关于本原字增长率 2k-3 的定理）及随机字最长重复子字对数界；已在 k=2, m∈{1,2} 及 k=3, m∈{1,2,3} 情形核验无反例，与公式完全吻合。"
   }
  }
 }
