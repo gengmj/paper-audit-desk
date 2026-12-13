@@ -4565,5 +4565,28 @@
   "at": "2026-12-13T00:31:23Z",
   "issue": 2713,
   "version": "v3"
+ },
+ "2002.03293": {
+  "status": "done",
+  "auditors": [
+   "ff66ccff",
+   "qyssz"
+  ],
+  "user": "qyssz",
+  "at": "2026-12-10T08:19:03Z",
+  "leads": [
+   {
+    "label": "Conjugate formulas F*(u), G*(v) (lines 107-108)",
+    "severity": "笔误"
+   },
+   {
+    "label": "Definition def:approx eps-approximation right-hand side (lines 92-98)",
+    "severity": "笔误"
+   },
+   {
+    "label": "Synthetic-data caption eta endpoints (lines 669,674; eta=eps/U lines 150,206)",
+    "severity": "笔误"
+   }
+  ]
  }
 }

@@ -149,6 +149,21 @@
   "user": "KEYLUNdhdh",
   "issue": 2715,
   "at": "2026-12-13T00:45:50Z",
+  "status": "pending",
+  "tries": 2,
+  "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
+ },
+ {
+  "id": "1707.00481",
+  "title": "Proximity results and faster algorithms for Integer Programming using the Steinitz Lemma",
+  "year": 2017,
+  "field": "cs.DM",
+  "topic": "graph",
+  "abstract": "We consider integer programming problems in standard form $\\max \\{c^Tx : Ax = b, \\, x\\geq 0, \\, x \\in Z^n\\}$ where $A \\in Z^{m \\times n}$, $b \\in Z^m$ and $c \\in Z^n$. We show that such an integer program can be solved in time $(m Δ)^{O(m)} \\cdot \\|b\\|_\\infty^2$, where $Δ$ is an upper bound on each absolute value of an entry in $A$. This improves upon the longstanding best bound of Papadimitriou (1981) of $(m\\cdot Δ)^{O(m^2)}$, where in addition, the absolute values of the entries of $b$ also need to be bounded by $Δ$. Our result relies on a lemma of Steinitz that states that a set of vectors in $R^m$ that is contained in the unit ball of a norm and that sum up to zero can be ordered such that all partial sums are of norm bounded by $m$. We also use the Steinitz lemma to show that the $\\ell_1$-distance of an optimal integer and fractional solution, also under the presence of upper bounds on the variables, is bounded by $m \\cdot (2\\,m \\cdot Δ+1)^m$. Here $Δ$ is again an upper bound on the absolute values of the entries of $A$. The novel strength of our bound is that it is independent of $n$. We provide evidence for the significance of our bound by applying it to general knapsack problems where we obtain structural and algorithmic results that improve upon the recent literature.",
+  "note": "建议审计 Theorem 7（第 8 页）的邻近性定理：对式 (10) 的可行整数规划 max{cᵀz | Az=b, 0≤z≤u, z 为整数向量}，若 A 有 m 行且各元素绝对值不超过 Δ，则对 LP 松弛的每个最优顶点 x 都存在整数最优解 z 满足 ∑ᵢ|zᵢ−xᵢ| ≤ m(2mΔ+1)^m，这一与变量数无关的界可用矩阵约束、极点定义和有限求和表述。",
+  "user": "KEYLUNdhdh",
+  "issue": 2716,
+  "at": "2026-12-13T00:51:52Z",
   "status": "pending"
  }
 ]
