@@ -260,7 +260,7 @@ def preflight_warnings(src) -> list[str]:
             line = start + block.count('\n', 0, hit.start())
             warnings.append(f'{message}（第 {line + 1} 行：{lines[line].strip()[:80]}）')
 
-        names = re.findall(r"([A-Za-z_][\w']*)\s*:\s*(?:ℕ|Nat)(?!\w)", block)
+        names = re.findall(r"(?<![\w'])([A-Za-z_][\w']*)\s*:\s*(?:ℕ|Nat)(?!\w)", block)   # 只从词首匹配，避免长标识符上的平方级回溯
         for binder in re.finditer(r"\(\s*([A-Za-z_][\w'\s]*)\s*:\s*(?:ℕ|Nat)\s*\)", block):
             names.extend(binder[1].split())
         for v in dict.fromkeys(names):

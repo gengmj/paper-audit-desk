@@ -68,6 +68,14 @@ class Preflight(unittest.TestCase):
         self.assertEqual(lean_check.preflight_warnings(prod.replace("∏'", "Multipliable f → ∏'")), [])
         self.assertEqual(len(lean_check.preflight_warnings(nat + '\n' + log + '\n' + prod)), 3)
 
+    def test_warnings_fast_on_long_identifiers(self):
+        # 2 MiB 级的形式化里有很长的标识符串；变量名匹配曾在这里平方级回溯，单个文件跑 18 秒
+        import time
+        src = 'import Mathlib\ndef claim_1 : Prop := ' + 'a' * 200000 + ' = 0\n'
+        t = time.time()
+        lean_check.preflight_warnings(src)
+        self.assertLess(time.time() - t, 2)
+
 
 class Rule(unittest.TestCase):
     """lean_check.package_problems：CI 和 desk.py lean-check 共用。"""
