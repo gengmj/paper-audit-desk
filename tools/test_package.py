@@ -34,6 +34,41 @@ def body(m, src):
     return '```json\n' + json.dumps(m, ensure_ascii=False) + '\n```\n```lean\n' + src + '```'
 
 
+class Preflight(unittest.TestCase):
+    def test_bom_and_import_hint(self):
+        src = '\ufeffimport Mathlib\n'
+        hits = lean_check.guard_detailed(src)
+        self.assertEqual([h['rule'] for h in hits], ['bom'])
+        self.assertEqual((hits[0]['line'], hits[0]['col'], hits[0]['snippet']), (1, 1, 'import Mathlib'))
+        self.assertIn('UTF-8 BOM', lean_check.guard(src)[0])
+        self.assertTrue(any(h['rule'] == 'control' for h in lean_check.guard_detailed('import Mathlib\n-- \ufeff')))
+        self.assertTrue(any(h['rule'] == 'missing_import' for h in lean_check.guard_detailed('\ufeffdef x := 1')))
+        for module in ('MethodLoop', 'Mathlib2'):
+            hit = next(h for h in lean_check.guard_detailed('\ufeffimport ' + module) if h['rule'] == 'import')
+            self.assertEqual(hit['col'], 9)
+            self.assertIn('私有或本地辅助库请将所需引理内联', hit['message'])
+
+    def test_semantic_warnings(self):
+        nat = 'def claim_1 : Prop := ∀ k : ℕ, (2 : ℝ) ^ (k - 1) > 0'
+        log = 'def claim_2 : Prop := ∀ τ : ℝ, 0 < τ → τ < 1 → 1 / Real.log ((1 - τ) / τ) > 0'
+        prod = "def claim_3 : Prop := ∀ f : ℕ → ℝ, ∏' n, f n = 1"
+        for src, message in ((nat, '自然数减法'), (log, '分母中出现'), (prod, 'Multipliable')):
+            with self.subTest(src=src):
+                warnings = lean_check.preflight_warnings('import Mathlib\n' + src)
+                self.assertEqual(len(warnings), 1)
+                self.assertIn(message, warnings[0])
+                self.assertIn('第 2 行', warnings[0])
+                self.assertEqual(lean_check.preflight_warnings('-- ' + src), [])
+                self.assertEqual(lean_check.preflight_warnings('/- ' + src + ' -/'), [])
+                self.assertEqual(lean_check.preflight_warnings(src.replace('def claim_', 'theorem prove_claim_')), [])
+        for guard in ('0 < k', 'k > 0', '1 ≤ k', 'k ≥ 1', 'k ≠ 0', '0 ≠ k', 'Pos k', 'NeZero k'):
+            self.assertEqual(lean_check.preflight_warnings(nat.replace('(2 : ℝ)', guard + ' → (2 : ℝ)')), [])
+        self.assertEqual(lean_check.preflight_warnings(nat.replace('(k - 1)', '((k : ℤ) - 1)')), [])
+        self.assertEqual(lean_check.preflight_warnings(log.replace('1 /', 'Real.log ((1 - τ) / τ) ≠ 0 → 1 /')), [])
+        self.assertEqual(lean_check.preflight_warnings(prod.replace("∏'", "Multipliable f → ∏'")), [])
+        self.assertEqual(len(lean_check.preflight_warnings(nat + '\n' + log + '\n' + prod)), 3)
+
+
 class Rule(unittest.TestCase):
     """lean_check.package_problems：CI 和 desk.py lean-check 共用。"""
 

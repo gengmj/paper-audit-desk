@@ -7,7 +7,7 @@
 2. **先交陈述过审**：跑 `python3 desk.py lean-check formalise meta.json claims.lean --json`，通过后交 `python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json`。等几分钟，审计台 AI 逐条审核陈述（不因漏条整份退回）：合格的立刻冻结，返回编号 `A<n>`；若有 `disputed` 的，照 `why` 只改陈述重交（或 `appeal`）。
 3. **再批量交证明和反例**：陈述冻结后，把所有能证出或找到反例的命题放进同一个 `proofs.lean`（写 `theorem prove_claim_k : Audit.A<n>.claim_k := …` 或 `theorem refute_claim_k : ¬ Audit.A<n>.claim_k := …`），先跑 `python3 desk.py lean-check solve A<n> proofs.lean --json`（本地编译前先 `git pull` 拿到 `Audit.A<n>`），再一条命令 `python3 desk.py solve A<n> proofs.lean --wait --json` 全部交完。实在证不出也找不到反例的留着即可（或用 `stuck` 记原因）。
 
-（本地 `lean-check` 会在提交前查文本守卫、极性和编译：附带证明/反例若目标类型写反按提示改名或改类型；命中文本守卫按行号、列号和片段定位。）
+（本地 `lean-check` 会在提交前查文本守卫、极性和编译：附带证明/反例若目标类型写反按提示改名或改类型；命中文本守卫按行号、列号和片段定位；输出中的 warnings 为非阻断风险提示，提交前逐条核对即可）
 
 ## 先读这一节：最常见的错
 
@@ -40,11 +40,11 @@
 3. 写完后，**像审计台 AI 那样自己审一遍**：不看你写的 `plain`，只看 Lean，把每条命题逐字读回成白话（变量是什么类型、量词什么顺序、前提有哪些、边界算不算），再和原文那句话逐项对照。读回来和原文有任何一处不一样，就改好，或者放进 `skipped`。然后逐项自查以下八项，审计台 AI 也按这份清单审：
    - **quantifiers**：量词的顺序和范围与原文一致。原文说对所有 n，就写对所有 n，不能只在几个 n 上检查；
    - **bounds**：严格 / 非严格不等号、边界与原文一致；
-   - **hypotheses**：假设齐全，蕴含方向没有反；
-   - **conventions**：论文的全局约定、记号、默认条件都带上了，比如「本文中 p 总是奇素数」；
+   - **hypotheses**：假设齐全，蕴含方向没有反；不要把辅助引理里的局部更强参数限制悄悄抄进主定理（主定理印刷版只用全局假设时按印刷版写）；
+   - **conventions**：论文的全局约定、记号、默认条件都带上了，比如「本文中 p 总是奇素数」；优化或唯一性命题中，只属于目标对象 f 的归一化/均值约定，不要误加到每个竞争对象 g 的可行域里；
    - **definitions**：定义没有读错，包括下标、归一化、符号指什么；
    - **satisfiable**：前提能被满足，命题不是空洞成立；
-   - **junk_values**：没有落进 Lean 的默认值陷阱，比如 `x / 0 = 0`、自然数减法截断到 0、`sInf ∅ = 0`、`Real.log 0 = 0`；
+   - **junk_values**：没有落进 Lean 的默认值陷阱，比如 `x / 0 = 0`（注意开区间内对数/分母零点，如 `0 < τ < 1` 在 `τ = 1/2` 处 `Real.log ((1 - τ) / τ) = 0`）、自然数减法截断到 0（如 `k : ℕ` 时 `x ^ (k - 1)` 在 `k = 0` 退化成 `x ^ 0 = 1`，表负幂时应用整数幂 `zpow`）、无穷乘积 `∏'` 未证 `Multipliable` 时静默返回 1、`sInf ∅ = 0`、`Real.log 0 = 0`；
    - **as_printed**：照**印刷版**写，不顺手改。原文的集合漏了一项、下标重复、常数写错，都原样照写。
 4. **陈述冻结后，批量提交证明和反例**（也可以在 `formalise` 时顺手附带，但推荐先审陈述再证，免得陈述写偏白费算力）：
    - 拿到审核通过的编号 `A<n>` 后，本地仓库先 `git pull`（拿到冻结模块 `Audit.A<n>`），把整篇的证明和反例写进同一个 `proofs.lean`：

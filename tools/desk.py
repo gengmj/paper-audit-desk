@@ -1004,7 +1004,12 @@ def lean_check(a):
     kind = a[0] if a else ''
     if kind == 'formalise':
         need(len(a) == 3, 'lean-check formalise <meta.json> <claims.lean>')
-        meta = json.loads(Path(a[1]).read_text(encoding='utf-8'))
+        meta_raw = Path(a[1]).read_text(encoding='utf-8')
+        if meta_raw.startswith('\ufeff'):
+            print(json.dumps(dict(ok=False, compiled=False, errors=[
+                f'{Path(a[1]).name} 开头含 UTF-8 BOM，请改存为 UTF-8 无 BOM 后再提交']), ensure_ascii=False, indent=1))
+            sys.exit(1)
+        meta = json.loads(meta_raw)
         src = Path(a[2]).read_text(encoding='utf-8')
         claims = [c.get('name') for c in meta.get('claims', [])]
         mods, goal = [], None
@@ -1024,6 +1029,7 @@ def lean_check(a):
     else:
         sys.exit('用法：python3 desk.py lean-check formalise|solve|prove|refute|equiv …（见 python3 desk.py --help）')
     lc, can_compile, why = checker()
+    warnings = getattr(lc, 'preflight_warnings', lambda _src: [])(src) if kind == 'formalise' else []
     problems = lc.guard(src, allowed_audit=set(mods))
     if goal:
         body = lc.split_imports(src)[1]
@@ -1041,6 +1047,8 @@ def lean_check(a):
         problems += getattr(lc, 'package_problems', lambda m, x: [])(meta, src)
     if problems or not can_compile:
         r = dict(ok=not problems, compiled=False, errors=problems)
+        if warnings:
+            r['warnings'] = warnings
         if not problems:
             r['note'] = f'文本守卫通过；{why}，跳过了编译、类型和公理检查'
         print(json.dumps(r, ensure_ascii=False, indent=1))
@@ -1059,6 +1067,8 @@ def lean_check(a):
             f.unlink(missing_ok=True)
     r.pop('source', None)
     r['compiled'] = True
+    if warnings:
+        r['warnings'] = warnings
     if r.get('fault'):
         r['note'] = '编译超时或本地环境出错，不一定是文件的问题'
     print(json.dumps(r, ensure_ascii=False, indent=1))

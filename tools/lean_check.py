@@ -74,7 +74,12 @@ def guard_detailed(src, allowed_audit=()) -> list[dict]:
     too_large = len(src.encode('utf-8')) > MAX_BYTES
     src = src.replace('\r\n', '\n')
     lines = src.split('\n')
-    imports, body_line = _import_header(lines)
+    header = lines.copy()
+    if src.startswith('\ufeff'):
+        header[0] = header[0][1:]
+    imports, body_line = _import_header(header)
+    if src.startswith('\ufeff'):
+        imports = [(i, col + (i == 0), m) for i, col, m in imports]
     starts = [0] + [m.end() for m in re.finditer('\n', src)]
     body_start = starts[body_line] if body_line < len(starts) else len(src)
     body = src[body_start:]
@@ -88,7 +93,7 @@ def guard_detailed(src, allowed_audit=()) -> list[dict]:
             i = bisect_right(starts, pos) - 1
             line, col = i + 1, pos - starts[i] + 1
             if i not in snippets:
-                snippets[i] = lines[i].strip()[:80]
+                snippets[i] = (lines[i].lstrip('\ufeff') if i == 0 else lines[i]).strip()[:80]
             snippet = snippets[i]
         problems.append(dict(rule=rule, message=message, line=line, col=col, snippet=snippet))
 
@@ -98,13 +103,17 @@ def guard_detailed(src, allowed_audit=()) -> list[dict]:
 
     if too_large:
         add('max_bytes', '文件超过 2 MiB')
+    if src.startswith('\ufeff'):
+        add('bom', '文件开头含 UTF-8 BOM，请改存为 UTF-8 无 BOM 后再提交', 0)
     for m in CONTROL.finditer(src):
+        if m.start() == 0 and m.group() == '\ufeff':
+            continue
         add('control', '含控制字符或不可见字符', m.start())
     if not imports:
         add('missing_import', '开头至少要有一行 import Mathlib')
     for i, col, m in imports:
         if not (m == 'Mathlib' or m.startswith('Mathlib.') or m in allowed_audit):
-            add('import', f'不允许 import {m}（只能 Mathlib 和本题给出的 Audit 模块）', starts[i] + col)
+            add('import', f'不允许 import {m}（只能 Mathlib 和本题给出的 Audit 模块；私有或本地辅助库请将所需引理内联到提交文件中）', starts[i] + col)
     for token, name in FORBIDDEN:
         scan('forbidden', f'禁止使用 {name}', re.escape(token))
     for word in FORBIDDEN_WORDS:
@@ -224,6 +233,51 @@ _NAMED_DECL_RE = re.compile(
 _CLAIM_DEF_RE = re.compile(
     r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*def\s+(claim_\d+)\b'
 )
+
+
+_DEF_DECL_RE = re.compile(r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*(?:def|abbrev)\b')
+_LOG_DENOM_RE = re.compile(r'/\s*\(?\s*Real\.log\b|Real\.log\b[^\n)]*\)\s*⁻¹')
+atom = r'[^()\n]+'
+for _ in range(4):
+    atom = rf'(?:[^()\n]|\({atom}\))*'
+log_arg = rf'Real\.log\s+(?:\({atom}\)|[\w.]+)\s*'
+_LOG_GUARD_RE = re.compile(rf'{log_arg}≠\s*0|0\s*<\s*Real\.log\b|{log_arg}>\s*0')
+_TPROD_RE = re.compile(r"∏'|\btprod\b")
+
+
+def preflight_warnings(src) -> list[str]:
+    """仅提示定义中的默认值风险，不参与判定。"""
+    src = src.replace('\r\n', '\n')
+    lines = _without_comments(src).split('\n')
+    starts = [i for i, line in enumerate(lines) if _TOP_DECL_RE.match(line)]
+    warnings = []
+    for start, end in zip(starts, starts[1:] + [len(lines)]):
+        if not _DEF_DECL_RE.match(lines[start]):
+            continue
+        block = '\n'.join(lines[start:end])
+
+        def warn(message, hit):
+            line = start + block.count('\n', 0, hit.start())
+            warnings.append(f'{message}（第 {line + 1} 行：{lines[line].strip()[:80]}）')
+
+        names = re.findall(r"([A-Za-z_][\w']*)\s*:\s*(?:ℕ|Nat)(?!\w)", block)
+        for binder in re.finditer(r"\(\s*([A-Za-z_][\w'\s]*)\s*:\s*(?:ℕ|Nat)\s*\)", block):
+            names.extend(binder[1].split())
+        for v in dict.fromkeys(names):
+            word = rf"(?<![\w']){re.escape(v)}(?![\w'])"
+            hit = re.search(rf'\^\s*\(\s*{word}\s*-\s*[1-9]\d*\s*\)', block)
+            positive = rf'(?:0\s*<\s*{word}|{word}\s*>\s*0|1\s*≤\s*{word}|{word}\s*≥\s*1|{word}\s*≠\s*0|0\s*≠\s*{word}|\b(?:Pos|NeZero)\s+{word})'
+            if hit and not re.search(positive, block):
+                warn(f'自然数减法作幂次（如 ^ ({v} - ...)）在 {v} = 0 时会截断为 ^ 0 = 1；若原文意为负幂请改用整数幂 zpow（如 ^ (({v} : ℤ) - 1)），或补全 1 ≤ {v} 前提', hit)
+        hit = _LOG_DENOM_RE.search(block)
+        guards = _LOG_GUARD_RE.finditer(block)
+        guarded = any(not re.search(r'/\s*\(?\s*$', block[:g.start()]) for g in guards)
+        if hit and not guarded:
+            warn('分母中出现 Real.log，请核对参数区间内是否存在使对数为 0 的内点（如 log 1 = 0 会触发 Lean 的 x / 0 = 0 默认值陷阱）', hit)
+        hit = _TPROD_RE.search(block)
+        if hit and not re.search(r'\bMultipliable\b', block):
+            warn("命题中出现无穷乘积 ∏' / tprod 但未见 Multipliable 条件：不可乘族在 Lean 中会静默返回默认值 1，请核对是否需显式收敛前提", hit)
+    return list(dict.fromkeys(warnings))
 
 
 def strip_unused_proofs(text, extra_refs='', target_claims=None, prune_defs=False):

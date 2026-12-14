@@ -265,6 +265,29 @@ class LeanCheckWithoutLean(unittest.TestCase):
             self.assertIn('claim_1', ' '.join(r['errors']))
 
 
+    def test_formalise_bom_and_nonblocking_warnings(self):
+        with tempfile.TemporaryDirectory() as t:
+            meta, src = Path(t, 'meta.json'), Path(t, 'claims.lean')
+            raw = json.dumps(dict(claims=[dict(name='claim_1', label='T1', original='x')]))
+            clean = 'import Mathlib\ndef claim_1 : Prop := True\ntheorem prove_claim_1 : claim_1 := trivial\n'
+            meta.write_text('\ufeff' + raw, encoding='utf-8')
+            src.write_text(clean, encoding='utf-8')
+            code, r = self.run_check('formalise', str(meta), str(src))
+            self.assertEqual((code, r['ok'], r['compiled']), (1, False, False))
+            self.assertEqual(r['errors'], ['meta.json 开头含 UTF-8 BOM，请改存为 UTF-8 无 BOM 后再提交'])
+            meta.write_text(raw, encoding='utf-8')
+            src.write_text('\ufeff' + clean, encoding='utf-8')
+            code, r = self.run_check('formalise', str(meta), str(src))
+            self.assertEqual((code, r['ok']), (1, False))
+            self.assertIn('UTF-8 BOM', r['errors'][0])
+            self.assertFalse(any('至少要有一行 import' in e or '不可见字符' in e for e in r['errors']))
+            for body in ('True', '∀ k : ℕ, (2 : ℝ) ^ (k - 1) > 0',
+                         '∀ τ : ℝ, 1 / Real.log τ > 0', "∀ f : ℕ → ℝ, ∏' n, f n = 1"):
+                src.write_text(clean.replace(':= True', ':= ' + body), encoding='utf-8')
+                code, r = self.run_check('formalise', str(meta), str(src))
+                self.assertEqual((code, r['ok']), (0, True))
+                self.assertEqual('warnings' in r, body != 'True')
+
     def test_package_checked_before_submitting(self):
         """陈述先行与 solve 本地检查：不附证明可过；写了过短 open 会报错；solve 缺 prove_/refute_ 会报错。"""
         with tempfile.TemporaryDirectory() as t:
