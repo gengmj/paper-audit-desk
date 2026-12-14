@@ -1,32 +1,35 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A2892s92
 
-structure Matrix5 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
+def in_Gamma0_nh (n h : ℕ) (A : Matrix (Fin 2) (Fin 2) ℚ) : Prop :=
+  ∃ a b c d : ℤ,
+    A 0 0 = (a : ℚ) ∧ A 0 1 = (b : ℚ) / (h : ℚ) ∧
+    A 1 0 = (n : ℚ) * (c : ℚ) ∧ A 1 1 = (d : ℚ) ∧
+    (a : ℚ) * (d : ℚ) - ((n : ℚ) / (h : ℚ)) * (b : ℚ) * (c : ℚ) = 1
 
-def Gamma05 (m : Matrix5) (n : Int) : Prop :=
-  m.a * m.d - m.c * m.b = 1 ∧ n ∣ m.c
+def in_Gamma0_n_h (n h : ℕ) (A : Matrix (Fin 2) (Fin 2) ℚ) : Prop :=
+  in_Gamma0_nh n h A ∧
+  ∃ a b c d : ℤ,
+    A 0 0 = (a : ℚ) ∧ A 0 1 = (b : ℚ) / (h : ℚ) ∧
+    A 1 0 = (n : ℚ) * (c : ℚ) ∧ A 1 1 = (d : ℚ) ∧
+    (a : ℚ) * (d : ℚ) - ((n : ℚ) / (h : ℚ)) * (b : ℚ) * (c : ℚ) = 1 ∧
+    (a * c : ℤ) ≡ (b * d : ℤ) [ZMOD (h : ℤ)]
 
-def GammaConjugate05 (m : Matrix5) : Prop :=
-  m.a * m.d - m.c * m.b = 1 ∧ 24 ∣ m.c ∧ 12 ∣ m.b
-
-def TheoremThreeBound5 (n h k : Int) : ℝ :=
-  let d : ℝ := (39 + 8 * k : ℝ)
-  ((n : ℝ) ^ 6 * (h : ℝ) ^ 5) * d
+def in_Gamma0 (N : ℕ) (A : Matrix (Fin 2) (Fin 2) ℚ) : Prop :=
+  ∃ a b c d : ℤ,
+    A 0 0 = (a : ℚ) ∧ A 0 1 = (b : ℚ) ∧
+    A 1 0 = (c : ℚ) ∧ A 1 1 = (d : ℚ) ∧
+    (a : ℤ) * d - b * c = 1 ∧ (N : ℤ) ∣ c
 
 def claim_1 : Prop :=
-  let n : Int := 24
-  let h : Int := 12
-  let k : Int := 101
-  (∀ m : Matrix5, Gamma05 m 288 → GammaConjugate05 m) ∧
-  (∀ m : Matrix5, Gamma05 m 288 →
-    (24 ∣ m.c ∧ 12 ∣ m.b)) ∧
-  TheoremThreeBound5 n h k / 12 < TheoremThreeBound5 n h k
+  ∃ (reps : Finset (Matrix (Fin 2) (Fin 2) ℚ)),
+    reps.card = 12 ∧
+    (∀ x ∈ reps, in_Gamma0_n_h 24 12 x) ∧
+    (∀ x y, x ∈ reps → y ∈ reps → x ≠ y →
+      ¬ in_Gamma0 288 (x⁻¹ * y)) ∧
+    (∀ g, in_Gamma0_n_h 24 12 g → ∃ x ∈ reps, in_Gamma0 288 (x⁻¹ * g))
 
 end Audit.A2892s92

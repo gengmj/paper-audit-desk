@@ -736,8 +736,10 @@ def appeal(s, cid, fetch=None, ask=None):
     f = s['forms'][c['form']]
     reply = ask_json(ask or free_llm, review_prompt(f, [c], fetch, APPEAL_PREFIX, s=s))   # 复审换一家的模型
     r = (reply.get('claims') or {}).get(cid.split('.')[1]) or {}
-    return dict(kind='appeal', claim=cid, review=dict(verdict=r.get('verdict'), checklist=r.get('checklist') or {},
-                                                    readback=str(r.get('readback') or '')[:1000], note=str(r.get('note') or '')[:1000]))
+    return dict(kind='appeal', claim=cid, issue=c['appeal']['issue'], review=dict(
+        verdict=r.get('verdict'), checklist=r.get('checklist') or {},
+        readback=r['readback'][:1000] if isinstance(r.get('readback'), str) else '',
+        note=r['note'][:1000] if isinstance(r.get('note'), str) else ''))
 
 
 MISFORMAL_PREFIX = '''MISFORMALISATION CHECK. A participant reported that the Lean statement of this one claim does not say what the
@@ -2342,10 +2344,9 @@ def todo(s):
     claims = s['claims'].values()
     sup = lean_desk.superseded_forms(s)
     active_sec = lean_desk.active_second_claims(s)
+    pending = lean_desk.pending_review_forms(s)
     forms = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER
-             and _retryable(f.get('ai_review'))
-             and any(c['form'] == f['id'] and c['status'] == 'pending' for c in claims)
-             and not any(c['form'] == f['id'] and any(r['user'] == lean_desk.AI_USER for r in c['reviews']) for c in claims)]
+             and _retryable(f.get('ai_review')) and f['id'] in pending]
     seconds = [c for c in active_sec if (
         _retryable(c.get('ai_equiv')) if lean_desk.second_id(c['id']) in s['forms']   # 第二版有了，重试等价
         else _retryable(c.get('ai_second')))]
@@ -2519,6 +2520,8 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
         except Exception as e:  # noqa: BLE001  拿不到原文、模型出错：记下原因，下一轮再试
             if fn in (second_batch, equiv_batch):
                 return [dict(kind='second', claim=cid, error=str(e)[:300]) for cid in a[1]]
+            if fn is appeal:
+                return dict(kind='appeal', claim=a[1], issue=s['claims'][a[1]]['appeal']['issue'], error=str(e)[:300])
             return dict(kind={review_one: 'review', main_theorem: 'main'}.get(fn, fn.__name__), error=str(e)[:300],
                         **({'form': a[1]} if fn in (review_one, cover, main_theorem) else {'claim': a[1]}))
         finally:

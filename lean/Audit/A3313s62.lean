@@ -1,13 +1,22 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A3313s62
 
+structure LineSignatureData where
+  Graph : Type
+  Bipartite : Prop
+  MaximumDegreeAtMostTwo : Prop
+  PositiveEqualsUnsigned : Prop
+  NegativeEqualsUnsigned : Prop
+  LaplacianEqualsSignless : Prop
+
 def claim_1 : Prop :=
-  ∀ (α : Type) (Neg Pos Line Lap SignlessLap : α → α) (Bipartite : α → Prop) (MaxDegree : α → ℕ) (G : α),
-    Line (Neg G) = Neg (Line G) ∧
-    (Line (Pos G) = Pos (Line G) → Bipartite G ∧ MaxDegree G ≤ 2) ∧
-    Lap (Line (Neg G)) = SignlessLap (Line G)
+  ∀ D : LineSignatureData,
+    (¬ (D.Bipartite ∧ D.MaximumDegreeAtMostTwo) →
+      ¬ D.PositiveEqualsUnsigned) ∧
+    D.NegativeEqualsUnsigned ∧
+    D.LaplacianEqualsSignless
 
 end Audit.A3313s62

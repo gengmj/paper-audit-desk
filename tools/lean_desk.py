@@ -684,12 +684,28 @@ def apply_ai(s, v, write=False):
         if v.get('error'):
             f['ai_review']['error'] = v['error']
             return notes
+        f['ai_review'].pop('error', None)
         if v.get('coverage') and not f.get('coverage'):
             f['coverage'] = dict(v['coverage'], at=ci.now())
         lines, touched, result = review_claims(s, f['id'], v.get('reviews') or {}, AI_USER, f['issue'])
         if touched:
+            if f['id'] in pending_review_forms(s):
+                # 保留本轮有效的审核，只让剩余命题重试。不能提前发出让 --wait 结束的结论。
+                f['ai_review']['tries'] = 0
+                return notes
             why = {cid: (v['reviews'].get(cid.split('.')[1]) or {}).get('note', '')[:500]
                    for cid, st in result.items() if st == 'disputed'}
+            # 分轮审完时给提交者整份结果，包括先前已判 problem 的原因。
+            for cid, c in s['claims'].items():
+                if c['form'] != f['id'] or cid in result:
+                    continue
+                previous = next((r for r in reversed(c['reviews']) if r['user'] == AI_USER), None)
+                if previous:
+                    result[cid] = c['status']
+                    if c['status'] == 'disputed':
+                        why[cid] = (previous.get('note') or '')[:500]
+                    lines.append(f'- `{cid.split(".")[1]}`：此前已审核，现在 {c["status"]}' +
+                                 (f'。{why[cid]}' if cid in why else ''))
             frac, missing = ci.coverage(f)
             core_n = len(ci.core_results((f.get('coverage') or {}).get('results') or []))
             cover = ('' if not core_n else
@@ -817,14 +833,21 @@ def apply_ai(s, v, write=False):
         return notes
     if kind == 'appeal':
         a = c.get('appeal') or {}
-        a['tries'] = a.get('tries', 0) + n
-        if v.get('error') or a.get('status') != 'open' or c['status'] != 'disputed':
+        if a.get('status') != 'open' or c['status'] != 'disputed' or v.get('issue', a['issue']) != a['issue']:
             return notes
-        r = v.get('review') or {}
-        missing = [k for k in CHECKLIST if (r.get('checklist') or {}).get(k) is not True]
+        a['tries'] = a.get('tries', 0) + n
+        r = v['review'] if isinstance(v.get('review'), dict) else {}
+        ok = ai_says_ok(r, c)
+        problem = r.get('verdict') == 'problem' and isinstance(r.get('note'), str) and r['note'].strip()
+        if v.get('error') or not (ok or problem):
+            # 模型漏答、格式无效都不是维持原判。用尽重试后允许重新申请，不记审核记录。
+            if not _ai_retryable(a):
+                c.pop('appeal')
+                retry = f'python3 desk.py appeal {c["id"]} --wait --json'
+                notes.append((a['issue'], f'复审未取得有效结论，不占用复审机会。请重新运行 `{retry}`。' +
+                              result_tag('ai-appeal', 'fault', next=retry)))
+            return notes
         readback = r.get('readback') if isinstance(r.get('readback'), str) else ''
-        ok = (r.get('verdict') == 'ok' and not missing and len(readback.strip()) >= READBACK_MIN
-              and squash(readback) != squash(c.get('plain')))
         c['reviews'].append(dict(user=AI_USER, issue=a.get('issue'), verdict='ok' if ok else 'problem', appeal=True,
                                  note=str(r.get('note', ''))[:1000], readback=readback[:1000], at=ci.now()))
         a['status'] = 'upheld' if ok else 'rejected'
@@ -986,7 +1009,9 @@ def apply_screen(v, n=1):
 
 def ai_says_ok(r, c):
     """审计台 AI 的一份审核算不算有效的 ok（和复审同一条线：清单全过、有自己的复述）。"""
-    missing = [k for k in CHECKLIST if (r.get('checklist') or {}).get(k) is not True]
+    if not isinstance(r.get('checklist'), dict):
+        return False
+    missing = [k for k in CHECKLIST if r['checklist'].get(k) is not True]
     readback = r.get('readback') if isinstance(r.get('readback'), str) else ''
     return (r.get('verdict') == 'ok' and not missing and len(readback.strip()) >= READBACK_MIN
             and squash(readback) != squash(c.get('plain')))
@@ -996,10 +1021,14 @@ def apply_misformal(s, c, v):
     """形式化错误报告的 AI 判定：每份审核都判 problem 就作废这条命题、采纳最早的报告；有一份有效的 ok 就驳回；
     模型没给出明确结论的，下一轮再试（最多 ai_desk.TRIES 轮，之后留给维护者 /retire）。"""
     notes = []
+    reviews = v.get('reviews') or []
+    # 取票后慢车道可能刚证完等价。写回时已确认的命题不能凭旧的一票作废，
+    # 保留报告并让下一轮按最新状态取两票，这次不消耗重试次数。
+    if not v.get('error') and len(reviews) == 1 and reviews[0].get('verdict') == 'problem' and confirmed(c, s):
+        return notes
     m = c.setdefault('ai_misformal', dict(tries=0))
     m['tries'] += 0 if transient(v.get('error')) else 1
     opened = sorted((r for r in c['reports'] if r.get('status') == 'open'), key=lambda r: r['issue'])
-    reviews = v.get('reviews') or []
     if v.get('error') or not opened or c['status'] == 'retired' or not reviews:
         if v.get('error'):
             m['error'] = str(v['error'])[:300]
@@ -1110,6 +1139,12 @@ def _ai_retryable(rec, limit=3):
     return False
 
 
+def pending_review_forms(s):
+    """只要还有一条待审且未被 AI 审过，就要继续审这份形式化。"""
+    return {c['form'] for c in s['claims'].values() if c['status'] == 'pending'
+            and not any(r['user'] == AI_USER for r in c.get('reviews', ()))}
+
+
 def revive_stale(s, limit=3):
     """自动复活存量里「试满没做完」的旧账（在 ci.expire 里自动跑，有上限绝不死循环）：
     1. 因临时故障/本轮时长上限/已退场 Step 报错/早期未记 judge_error 误扣满次数的：清零 tries 立即重跑；
@@ -1119,9 +1154,7 @@ def revive_stale(s, limit=3):
     counts = {}
     forms = s.get('forms') or {}
     claims = list((s.get('claims') or {}).values())
-    by_form = {}
-    for c in claims:
-        by_form.setdefault(c['form'], []).append(c)
+    pending = pending_review_forms(s)
     sup = superseded_forms(s)
     active_sec = active_second_claims(s)
 
@@ -1143,12 +1176,11 @@ def revive_stale(s, limit=3):
             rec['escalate'] = True
             _bump(kind)
 
-    # 1. review（待审且尚未被 AI 审过）
+    # 1. review（仍有未审命题）
     for f in forms.values():
         if f.get('user') == AI_USER:
             continue
-        fcs = by_form.get(f['id'], ())
-        if any(c['status'] == 'pending' for c in fcs) and not any(any(r['user'] == AI_USER for r in c.get('reviews', ())) for c in fcs):
+        if f['id'] in pending:
             _revive_rec(f.get('ai_review'), 'review', allow_escalate=True)
 
     # 2. second 与 equiv（有效第二版队列）
@@ -1185,14 +1217,11 @@ def _ai_backlog(s):
     """本轮记录后四类核心待办还剩多少（review、judge、second、equiv），记进 ai_usage.json 便于算清空速度。"""
     claims = list(s['claims'].values())
     forms = s['forms']
-    by_form = {}
-    for c in claims:
-        by_form.setdefault(c['form'], []).append(c)
+    pending = pending_review_forms(s)
     review = sum(
         1 for f in forms.values()
         if f.get('user') != AI_USER and _ai_retryable(f.get('ai_review'))
-        and any(c['status'] == 'pending' for c in by_form.get(f['id'], ()))
-        and not any(any(r['user'] == AI_USER for r in c.get('reviews', ())) for c in by_form.get(f['id'], ()))
+        and f['id'] in pending
     ) + sum(
         1 for c in claims
         if (c.get('appeal') or {}).get('status') == 'open' and _ai_retryable(c.get('appeal'))

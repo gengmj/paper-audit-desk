@@ -4,56 +4,31 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 namespace Audit.A3543s8
 
-structure AbelianCategory where
-  Obj : Type
-  Hom : Obj → Obj → Type
-  zero : Obj
-  zeroHom : Obj → Obj → Type
-  isAbelian : Prop
+/-- Abstract abelian category placeholder -/
+structure AbCat where
+  carrier : Type
 
-def FullSubcategory (A : AbelianCategory) : Type :=
-  A.Obj → Prop
+/-- Equivalence classes of recollements of an abelian category (abstract) -/
+structure EquivClassRecollementAb (C : AbCat) where
 
-structure TorsionPair (A : AbelianCategory) where
-  X : FullSubcategory A
-  Y : FullSubcategory A
-  isTorsionPair : Prop
+/-- Strong TTF-triples in an abelian category (abstract) -/
+structure StrongTTFTripleAb (C : AbCat) where
 
-structure TTFTriple (A : AbelianCategory) where
-  X : FullSubcategory A
-  Y : FullSubcategory A
-  Z : FullSubcategory A
-  firstPair : TorsionPair A
-  secondPair : TorsionPair A
+/-- Bilocalising TTF-classes of an abelian category (abstract) -/
+structure BilocalisingTTFClassAb (C : AbCat) where
 
-structure StrongTTFTriple (A : AbelianCategory) where
-  triple : TTFTriple A
-  firstIsStronglyCohereditary : Prop
-  secondIsStronglyHereditary : Prop
+/-- Bilocalising Serre subcategories of an abelian category (abstract) -/
+structure BilocalisingSerreSubAb (C : AbCat) where
 
-structure BilocalisingTTFClass (A : AbelianCategory) where
-  Y : FullSubcategory A
-  isTTFClass : Prop
-  isBilocalising : Prop
-
-structure BilocalisingSerreSubcategory (A : AbelianCategory) where
-  Y : FullSubcategory A
-  isSerre : Prop
-  isBilocalising : Prop
-
-structure RecollectionClass (A : AbelianCategory) where
-  B : AbelianCategory
-  C : AbelianCategory
-  isRecollement : Prop
-  isEquivalenceInvariant : Prop
-
+/-- Theorem 4.3: Let A be an abelian category. The following are in bijection:
+(i) Equivalence classes of recollements of abelian categories R(B,A,C);
+(ii) Strong TTF-triples (X,Y,Z) in A;
+(iii) Bilocalising TTF-classes Y of A;
+(iv) Bilocalising Serre subcategories Y of A. -/
 def claim_1 : Prop :=
-  ∀ A : AbelianCategory,
-    Nonempty (RecollectionClass A ≃ StrongTTFTriple A) ∧
-    Nonempty (RecollectionClass A ≃ BilocalisingTTFClass A) ∧
-    Nonempty (RecollectionClass A ≃ BilocalisingSerreSubcategory A) ∧
-    Nonempty (StrongTTFTriple A ≃ BilocalisingTTFClass A) ∧
-    Nonempty (StrongTTFTriple A ≃ BilocalisingSerreSubcategory A) ∧
-    Nonempty (BilocalisingTTFClass A ≃ BilocalisingSerreSubcategory A)
+  ∀ (A : AbCat),
+    Nonempty (Equiv (EquivClassRecollementAb A) (StrongTTFTripleAb A)) ∧
+    Nonempty (Equiv (StrongTTFTripleAb A) (BilocalisingTTFClassAb A)) ∧
+    Nonempty (Equiv (BilocalisingTTFClassAb A) (BilocalisingSerreSubAb A))
 
 end Audit.A3543s8

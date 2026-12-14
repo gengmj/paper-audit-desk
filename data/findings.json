@@ -765,6 +765,210 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "1604.08657",
+  "sev": "轻微",
+  "title": "Theorem 2.2",
+  "text": "fVal 读作 sInf{N | CupCapProp k l N}，即原文最小整数 N 的下确界写法；CupCapProp 只假设 GenPos（无三点共线，原文第1节脚注的一般位置定义），不加横坐标互异假设，与 Theorem 2.2 的印刷陈述一致；cup/cap 按原文紧接着的 iff 特征刻画读作：凸位置且每点都有一条过该点、斜率有限的支撑线使余点都在该线之上（cup）或之下（cap），分别写为 IsCup/IsCap 的斜率不等式；k,l>=2 为 cup/cap 点数范围（原文公式以 k-2 为下指标，隐含于 cup/cap 的定义语境）。照此印刷版读法，竖直二点组 {(0,0),(0,1)} 在一般位置下既非 2-cup 也非 2-cap，故 fVal 2 2 不等于 2，印刷公式对 (2,2) 不成立，refute_claim_3 附此反例；原文第2、3节在 support 区域等处默认点可按横坐标从左到右排序，横坐标互异疑为未写入 Theorem 2.2 陈述的隐含约定，照印刷版不予补入。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3319.claim_3",
+  "issue": 3319,
+  "at": "2026-12-14T13:55:16Z"
+ },
+ {
+  "paper": "math/0503066",
+  "sev": "笔误",
+  "title": "Repeated C1 values in Theorem 2 · p.4 · StableRecovery.tex lines 250-256",
+  "text": "第4页印版要求同一个 C₁ 同时约为 12.04 与 8.77。两个两位小数舍入区间不交。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3659.claim_56",
+  "issue": 3659,
+  "at": "2026-12-14T13:55:16Z"
+ },
+ {
+  "paper": "1504.08055",
+  "sev": "轻微",
+  "title": "Remark 6.3",
+  "text": "「δ(G) ≤ 1」照原文写成：存在最小度 D（即 ∀v, D ≤ deg v 且某点度恰为 D）**并且 D ≤ 1**。断言补图的隔离数等于 1。照印刷版（原文没有 n 的下界）此式为假：取 G=K_2（δ=1）则补图是两点无边图，ι=0≠1；n=1 时 ι(补)=0。反例用 α=Fin 2、G=⊤、D=1（D ≤ 1 成立）：补图的每条边要同时满足「两端不同」和「不是 ⊤ 的边」，不可能存在，所以 ι(补)=0，而命题要求 =1。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3276.claim_8",
+  "issue": 3276,
+  "at": "2026-12-14T12:31:44Z"
+ },
+ {
+  "paper": "1011.4310",
+  "sev": "轻微",
+  "title": "Lemma 2.4",
+  "text": "双闭凸集和的分离引理（按原文印刷形式）：对有限集 $Y$ 及 $\\mathbb{R}^Y$ 中含 $0$ 的闭凸集 $K,L$，若 $f \\notin K+L$，则存在 $\\phi \\in \\mathbb{R}^Y$ 使 $\\langle f,\\phi\\rangle > 1$ 且对 $g \\in K, h \\in L$ 分别有 $\\langle g,\\phi\\rangle \\le 1$ 与 $\\langle h,\\phi\\rangle \\le 1$。按原文陈述为假（已证伪）：文中遗漏了 $K$ 或 $L$ 紧致（有界）的条件，两个无界闭凸集的 Minkowski 和 $K+L$ 未必闭；在 $Y = \\mathrm{Fin}\\,2$ 中取 $K=\\{y=0\\}$、$L=\\{x,y\\ge -1, (x+1)(y+1)\\ge 1\\}$、$f=(0,-1) \\in \\overline{K+L}\\setminus(K+L)$ 即得反例。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3450.claim_2",
+  "issue": 3450,
+  "at": "2026-12-14T11:37:30Z"
+ },
+ {
+  "paper": "2501.15444",
+  "sev": "轻微",
+  "title": "Proposition 4.3",
+  "text": "照印刷版：一般 k，界在 ℚ 中陈述。字面反例 n=1、k=1、f=2，集 {[1],[-1]} 两两 unbiased，第一界右端为 0，2≤0 为假。出处 [Corollary 10, BKR] 应有额外假设（如 n≥2），印刷版未写。已 refute。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2606.claim_11",
+  "issue": 2606,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1010.3884",
+  "sev": "轻微",
+  "title": "Positive line signature exception",
+  "text": "原印断言全正图的线图若为普通线图的全正签名，则底图为二分图且最大度至多二。 局部反例为正三角形按循环方向取关联列，线图三条边均正，而底图含三圈，非二分。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3222.claim_62",
+  "issue": 3222,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "2501.01178",
+  "sev": "笔误",
+  "title": "Theorem 4 proof, filter for 3k+2 as printed",
+  "text": "右侧仍未出现 x。取 n=1、x=0 得 0 和 3。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3306.claim_26",
+  "issue": 3306,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1806.08855",
+  "sev": "轻微",
+  "title": "Appendix, Section 9.2, Item B",
+  "text": "按原文印刷版形式化：取 c = 1.666、δ = 10⁻⁶，对 10 < k ≤ 20000 及 ρ₁=ρ₂=0, ρ₃=1/8, ρ_j=1 (4 ≤ j ≤ k-1)，式 (26)-(27) 满足 0.028-相容性且修改右端后的式 (28) 满足 0.004-稳健性。按印刷版该结论不成立（已证伪）：在 k = 11 处式 (26)-(27) 的相容边距仅约 0.00686（经严格多项式上界证得 ≤ 0.00830 < 0.028）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3526.claim_32",
+  "issue": 3526,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1408.1288",
+  "sev": "轻微",
+  "title": "Proposition 2.3 (printed)",
+  "text": "照印刷版的字面量词，只取 r≥1（r=0 时印刷式 n/r 无定义、Lean 里靠 n/0=0 与 0^0=1 的默认值才成立，故排除并在命题里保留 r>n 的情形；n 不限）。论文只在 r≤n 下使用 C(n,r)，但印刷版没有这个限制：r>n≥1 时左边 (n/r)^r>0 而 C(n,r)=0，第一条不等式不成立 → 附反例证伪（refute_claim_4，n=1,r=2）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3624.claim_4",
+  "issue": 3624,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1603.01887",
+  "sev": "笔误",
+  "title": "Claim 4.5 (Higher-order Taylor remainder bound in Lemma 4.3 Case II, as printed)",
+  "text": "在 Lemma 4.3 Case II 全部假设（含 0 < τ ≤ 1/4 与 |λ| < 1/(8√τ)）下按印刷形式化为两条不等式的合取。该陈述按印刷形式为假：第二条不等式中 33 + 32 = 65 > 55！取单点分布 α = Unit, D = D' = D'' = 1, τ = τ_1 = τ_2 = 1/4, μ_1 = μ_2 = 0, λ = 1/8（满足 |1/8| < 1/(8√(1/4)) = 1/4 及全部假设），第二条不等式退化为 65 · (1/4)^{2.5} · (1/8)² ≤ 55 · (1/4)^{2.5} · (1/8)²，矛盾。注意这不影响主引理 Lemma 4.3 的正确性（claim_24 已绕过该有误中间引理直接证毕）。附 refute_claim_26。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3633.claim_26",
+  "issue": 3633,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1811.07679",
+  "sev": "笔误",
+  "title": "Theorem 2.4, PDF p. 6, mesh pattern 12",
+  "text": "对任意 n≥2 的所有排列，按印刷网格逐对计数，分别统计恰出现 (n−1)! 次的排列数和避免该模式的排列数。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2431.claim_1",
+  "issue": 2431,
+  "at": "2026-12-14T10:42:36Z"
+ },
+ {
+  "paper": "1401.1745",
+  "sev": "轻微",
+  "title": "Theorem 5.5",
+  "text": "按印刷版第 360–371 行原样形式化（含第 361 行将 Hadamard 矩阵条件误印为 HH^T = H^T H = I_n 而非 n I_n）：若 X 为 δ = -2 的 (n,2,c)-距离正则覆盖且 B 为对跖对符号矩阵，则 B+I 为常对角对称 Hadamard 矩阵；反之，每个 n 阶常对角对称 Hadamard 矩阵都对应一个 (n, 2, n/2)-距离正则覆盖。逆命题在 n = 1、H = [1] 处即不成立（此时甚至同时满足 HH^T = I_1 与 HH^T = 1·I_1，但 2 不整除 1 且不存在直径 3 的 K_1 覆盖），且第 361 行缺少因子 n 亦使正命题在 Q_3（n=4）处失败（已证伪）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3528.claim_16",
+  "issue": 3528,
+  "at": "2026-12-14T10:42:36Z"
+ },
+ {
   "paper": "1501.03129",
   "sev": "笔误",
   "title": "Equation (1) (Erdos-Stone-Simonovits asymptotic, as quoted)",
@@ -779,23 +983,6 @@
   "source": "desk",
   "ref": "A2738.claim_12",
   "issue": 2738,
-  "at": "2026-12-14T08:53:15Z"
- },
- {
-  "paper": "1010.3884",
-  "sev": "轻微",
-  "title": "Positive line signature exception",
-  "text": "按论文第 3.4 节的叙述，在 G 为 K_3 时，Lambda(+G) 应不等于 +Lambda(G)，实际是 Lambda(+K_3) 等于 +Lambda(K_3)。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A3591.claim_62",
-  "issue": 3591,
   "at": "2026-12-14T08:53:15Z"
  },
  {
@@ -932,40 +1119,6 @@
   "source": "desk",
   "ref": "A2992.claim_17",
   "issue": 2992,
-  "at": "2026-12-14T07:54:05Z"
- },
- {
-  "paper": "1609.04714",
-  "sev": "笔误",
-  "title": "Claim 5 proof, printed X_j identities",
-  "text": "把关于 X_j 的三个算式按所写定义独立核对，前提取论证中 F₂ 自身的条件，使用有符号整数差。n=7、r=3、F₂={2,3,7}∈K 时 X_n=−3。印刷式不具备作者需要的性质。这里没有另加已经与单射性矛盾的碰撞假设。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A3081.claim_31",
-  "issue": 3081,
-  "at": "2026-12-14T07:54:05Z"
- },
- {
-  "paper": "2501.01178",
-  "sev": "笔误",
-  "title": "Theorem 4 proof, N=3n+2 complex equality chain",
-  "text": "保留三道连等中的原根次序，逐项与左端相等。n=1 时中间一行交换了 ω 与 ω²，不能与左端相等。首末两项另外有一般证明。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A3306.claim_40",
-  "issue": 3306,
   "at": "2026-12-14T07:54:05Z"
  },
  {
@@ -1394,23 +1547,6 @@
   "at": "2026-12-14T01:49:37Z"
  },
  {
-  "paper": "1211.5531",
-  "sev": "笔误",
-  "title": "Small irreps containing a 45 and total dimension example · p.32 · TeX 1727-1732 · 第32页说明上面已展示所选代表，第33页首句给出总维数。只核对该展示例，不评价作者的搜索过程。",
-  "text": "不足百万维的含任一45维行者恰为两种，并核对前文展示的 90 维限制代表总维数超过千亿的说法。p32 明称已在上文展示所选最小代表，故核 T95，不判其搜索过程或全局最小性。局部核验所得为候选维数为313950及789360；所列正负部分56534604与56534514，总113069118，净90。 第32页说明上面已展示所选代表，第33页首句给出总维数。只核对该展示例，不评价作者的搜索过程。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A2892.claim_124",
-  "issue": 2892,
-  "at": "2026-12-13T14:16:38Z"
- },
- {
   "paper": "1604.05601",
   "sev": "笔误",
   "title": "Theorem 18",
@@ -1493,23 +1629,6 @@
   "source": "desk",
   "ref": "A3000.claim_8",
   "issue": 3000,
-  "at": "2026-12-13T10:41:10Z"
- },
- {
-  "paper": "1504.08055",
-  "sev": "笔误",
-  "title": "Example 2.2 (1)",
-  "text": "照印刷版：对所有 n≥1 和所有 k ≤ n-1 断言 ι_k(K_n)=1 且 ι_k(\\bar{K_n})=0。按论文自己的定义（Example 2.1(3)：{K_{1,k+1}}-isolating 等价于剩余点集最大度 ≤ k），K_n 里 R(S) 诱导 K_{n-|S|}，故 ι_k(K_n) 是使 n-|S|-1 ≤ k 的最小 |S|，即 ι_k(K_n)=n-1-k（k<n 时；k≥n-1 时为 0）。所以印刷版的「=1」只在 k=n-2 时成立（n=1,k=0 时 ι_0(K_1)=0；n=4,k=0 时 ι_0(K_4)=3，都不是 1）。本命题照印刷版写（k ≤ n-1 时 =1），故为假；反例取 n=2,k=1：K_2 的最大度为 1 ≤ k，空集已是 1-isolating，ι_1(K_2)=0。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A3010.claim_3",
-  "issue": 3010,
   "at": "2026-12-13T10:41:10Z"
  },
  {
@@ -1664,40 +1783,6 @@
   "ref": "A2940.claim_12",
   "issue": 2940,
   "at": "2026-12-13T10:34:10Z"
- },
- {
-  "paper": "1707.02477",
-  "sev": "笔误",
-  "title": "Section III.D, Eq. (16) (Approximate model S-subproblem closed-form update via printed soft-thresholding operator)",
-  "text": "在近似模型 (12) 中，使用第 3.C 节印刷版软阈值算子 R_Δ（第二分支印作 x < Δ 而非 x < -Δ），对任意正维数 I₁, I₂, I₃、λ > 0、μ > 0 及任意三阶张量 Y, X, Γ₁，式 (16) 给出的 S* = R_{λ/μ}(Y - X + Γ₁/μ) 是近似模型 S-子问题 λ ‖S‖₁ + ⟨Γ₁, Y - X - S⟩ + (μ/2) ‖Y - X - S‖_F² 的全局极小点。因印刷版 R_Δ 的条件笔误，该命题不成立（例如 Y = X = Γ₁ = 0, λ = μ = 1 时 S* 各分量为 1，目标值大于取 S = 0 时的 0）。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A2670.claim_8",
-  "issue": 2670,
-  "at": "2026-12-13T06:34:55Z"
- },
- {
-  "paper": "2501.15444",
-  "sev": "笔误",
-  "title": "Proposition 4.3",
-  "text": "照印刷版：一般 k，界在 ℚ 中陈述。字面反例 n=1、k=1、f=2，集 {[1],[-1]} 两两 unbiased，第一界右端为 0，2≤0 为假。出处 [Corollary 10, BKR] 应有额外假设（如 n≥2），印刷版未写。已 refute。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A2596.claim_11",
-  "issue": 2596,
-  "at": "2026-12-12T19:54:27Z"
  },
  {
   "paper": "2410.22351",

@@ -1422,7 +1422,14 @@
   "cls": "A",
   "why": "We give an asymptotic formula for correlations \\[ \\sum_{n\\le x}f_1(P_1(n))f_2(P_2(n))\\cdot \\dots \\cdot f_m(P_m(n))\\] where $f\\dots,f_m$ are bounded \"p",
   "source": "workbuddy-scout",
-  "added_by": "workbuddy-hy4"
+  "added_by": "workbuddy-hy4",
+  "skip_reports": [
+   {
+    "user": "ff66ccff",
+    "issue": 3723,
+    "form": "A3723"
+   }
+  ]
  },
  {
   "id": "1606.01043",
@@ -19616,22 +19623,6 @@
   "citations": 0
  },
  {
-  "id": "2410.04216",
-  "title": "A class of ternary codes with few weights",
-  "year": 2025,
-  "field": "Discrete Mathematics and Combinatorics",
-  "topic": "code",
-  "citations_checked": true,
-  "citations": 4,
-  "skip_reports": [
-   {
-    "user": "Zinczinc67",
-    "issue": 2960,
-    "form": "A2960"
-   }
-  ]
- },
- {
   "id": "2409.12213",
   "title": "SemAI: Semantic Artificial Intelligence-Enhanced DNA Storage for Internet of Things",
   "year": 2024,
@@ -33056,7 +33047,14 @@
    ],
    "why": "证明奇异值阈值算子是核范数的近端映射，并证明 SVT 迭代全局收敛至核范数正则矩阵补全凸优化的唯一解，完全属于有限维矩阵与凸分析范畴。"
   },
-  "spotlight": "Stanford"
+  "spotlight": "Stanford",
+  "skip_reports": [
+   {
+    "user": "Zinczinc67",
+    "issue": 3669,
+    "form": "A3669"
+   }
+  ]
  },
  {
   "id": "0903.3131",

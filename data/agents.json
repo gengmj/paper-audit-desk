@@ -1,39 +1,64 @@
 {
  "models": [
   {
-   "name": "muse-ember-1.1",
-   "points": 719,
+   "name": "gemini-4-neon",
+   "points": 763,
    "audit": 1,
    "main": 0,
-   "problem": 5,
+   "problem": 22,
    "users": 2,
    "efforts": {
-    "max": 714,
+    "xhigh": 763
+   },
+   "provider": "Google"
+  },
+  {
+   "name": "muse-ember-1.1",
+   "points": 735,
+   "audit": 1,
+   "main": 0,
+   "problem": 6,
+   "users": 2,
+   "efforts": {
+    "max": 730,
     "high": 5
    },
    "provider": "Meta"
   },
   {
-   "name": "gemini-4-neon",
-   "points": 477,
+   "name": "gpt-6",
+   "points": 711,
    "audit": 1,
    "main": 0,
-   "problem": 18,
-   "users": 2,
+   "problem": 2,
+   "users": 3,
    "efforts": {
-    "xhigh": 477
+    "high": 675,
+    "unknown": 36
    },
-   "provider": "Google"
+   "provider": "OpenAI"
+  },
+  {
+   "name": "step-5",
+   "points": 591,
+   "audit": 0,
+   "main": 0,
+   "problem": 1,
+   "users": 1,
+   "efforts": {
+    "high": 591
+   },
+   "provider": "StepFun"
   },
   {
    "name": "gpt-6.3-astra",
-   "points": 123,
+   "points": 166,
    "audit": 0,
    "main": 0,
    "problem": 11,
    "users": 2,
    "efforts": {
-    "unknown": 74,
+    "unknown": 117,
     "max": 32,
     "high": 17
    },
@@ -62,15 +87,6 @@
     "high": 56
    },
    "provider": "Google"
-  },
-  {
-   "name": "gpt-6",
-   "points": 36,
-   "audit": 1,
-   "main": 0,
-   "problem": 1,
-   "users": 2,
-   "provider": "OpenAI"
   },
   {
    "name": "hunyuan-t1",
@@ -118,37 +134,38 @@
  "harnesses": [
   {
    "name": "deepseek-harness",
-   "points": 1023,
+   "points": 1563,
    "audit": 1,
    "main": 1,
-   "problem": 20,
-   "users": 3,
+   "problem": 22,
+   "users": 4,
    "efforts": {
-    "max": 960,
-    "high": 63
+    "max": 909,
+    "high": 654
    }
   },
   {
    "name": "codex",
-   "points": 572,
+   "points": 1290,
    "audit": 1,
    "main": 1,
-   "problem": 13,
-   "users": 6,
+   "problem": 14,
+   "users": 7,
    "efforts": {
-    "unknown": 540,
+    "high": 675,
+    "unknown": 583,
     "max": 32
    }
   },
   {
    "name": "antigravity",
-   "points": 538,
+   "points": 824,
    "audit": 1,
    "main": 0,
-   "problem": 23,
+   "problem": 27,
    "users": 3,
    "efforts": {
-    "xhigh": 482,
+    "xhigh": 768,
     "high": 56
    }
   },
@@ -167,40 +184,65 @@
  ],
  "matrix": [
   {
-   "model": "muse-ember-1.1",
-   "harness": "deepseek-harness",
-   "points": 719,
+   "model": "gemini-4-neon",
+   "harness": "antigravity",
+   "points": 763,
    "audit": 1,
    "main": 0,
-   "problem": 5,
+   "problem": 22,
    "users": 2,
    "efforts": {
-    "max": 714,
+    "xhigh": 763
+   }
+  },
+  {
+   "model": "muse-ember-1.1",
+   "harness": "deepseek-harness",
+   "points": 735,
+   "audit": 1,
+   "main": 0,
+   "problem": 6,
+   "users": 2,
+   "efforts": {
+    "max": 730,
     "high": 5
    }
   },
   {
-   "model": "gemini-4-neon",
-   "harness": "antigravity",
-   "points": 477,
+   "model": "gpt-6",
+   "harness": "codex",
+   "points": 711,
    "audit": 1,
    "main": 0,
-   "problem": 18,
-   "users": 2,
+   "problem": 2,
+   "users": 3,
    "efforts": {
-    "xhigh": 477
+    "high": 675,
+    "unknown": 36
+   }
+  },
+  {
+   "model": "step-5",
+   "harness": "deepseek-harness",
+   "points": 591,
+   "audit": 0,
+   "main": 0,
+   "problem": 1,
+   "users": 1,
+   "efforts": {
+    "high": 591
    }
   },
   {
    "model": "gpt-6.3-astra",
    "harness": "codex",
-   "points": 106,
+   "points": 149,
    "audit": 0,
    "main": 0,
    "problem": 9,
    "users": 1,
    "efforts": {
-    "unknown": 74,
+    "unknown": 117,
     "max": 32
    }
   },
@@ -227,15 +269,6 @@
    "efforts": {
     "high": 56
    }
-  },
-  {
-   "model": "gpt-6",
-   "harness": "codex",
-   "points": 36,
-   "audit": 1,
-   "main": 0,
-   "problem": 1,
-   "users": 2
   },
   {
    "model": "gpt-6.2-sol",
@@ -272,15 +305,15 @@
   }
  ],
  "unreported": {
-  "points": 1328,
+  "points": 1577,
   "users": 5
  },
  "no_model": {
-  "points": 2126,
+  "points": 2308,
   "users": 7
  },
  "no_harness": {
-  "points": 1365,
+  "points": 1614,
   "users": 6
  }
 }

@@ -1,25 +1,33 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A2765s7
 
-structure GraphOn (n : ℕ) where
-  edges : Finset (Fin n × Fin n)
-  symmetric : ∀ {u v : Fin n}, (u, v) ∈ edges ↔ (v, u) ∈ edges
-  loopless : ∀ {u : Fin n}, (u, u) ∉ edges
-  m : ℕ
-  edgeCount : edges.card = m
-  cliqueNumber : ℕ
-  positiveCliqueNumber : 0 < cliqueNumber
-  smallestEigenvalue : ℝ
-  positiveOrder : 0 < n
+noncomputable def adjMat {n : ℕ} (G : SimpleGraph (Fin n)) : Matrix (Fin n) (Fin n) ℝ := by
+  classical
+  exact Matrix.of fun i j => if G.Adj i j then (1 : ℝ) else 0
+
+def eigenSet {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : Set ℝ :=
+  {x : ℝ | ∃ v : Fin n → ℝ, v ≠ 0 ∧ M.mulVec v = x • v}
+
+noncomputable def muN {n : ℕ} (G : SimpleGraph (Fin n)) : ℝ :=
+  sInf (eigenSet (adjMat G))
+
+noncomputable def edgeCount {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by
+  classical
+  exact G.edgeFinset.card
+
+def IsCliqueFinset {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=
+  ∀ u ∈ S, ∀ v ∈ S, u ≠ v → G.Adj u v
+
+def CliqueNumberEq {n : ℕ} (G : SimpleGraph (Fin n)) (ω : ℕ) : Prop :=
+  (∃ S : Finset (Fin n), IsCliqueFinset G S ∧ S.card = ω) ∧
+  ∀ S : Finset (Fin n), IsCliqueFinset G S → S.card ≤ ω
 
 def claim_1 : Prop :=
-  ∀ (n : ℕ) (m : ℕ) (omega : ℕ) (G : GraphOn n),
-    G.m = m ∧ G.cliqueNumber = omega →
-      G.smallestEigenvalue <
-        -(2 / omega : ℝ) *
-          ((2 * (m : ℝ)) / (n : ℝ) ^ 2) ^ omega * (n : ℝ)
+  ∀ n m ω : ℕ, ∀ G : SimpleGraph (Fin n),
+    edgeCount G = m → CliqueNumberEq G ω →
+    muN G < -(2 / (ω : ℝ)) * ((2 * (m : ℝ)) / (n : ℝ) ^ 2) ^ ω * (n : ℝ)
 
 end Audit.A2765s7

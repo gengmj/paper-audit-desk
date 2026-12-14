@@ -13597,5 +13597,2128 @@
   },
   "budget_reached": true,
   "shards": 8
+ },
+ {
+  "at": "2026-12-14T09:15:22Z",
+  "lane": "slow",
+  "seconds": 844,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 11
+   },
+   {
+    "kind": "differ",
+    "n": 30,
+    "seconds": 272
+   },
+   {
+    "kind": "second",
+    "n": 266,
+    "seconds": 696
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 266,
+   "differ": 30,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 97,
+   "peer_failed": 110,
+   "opencode_failed": 109,
+   "free": 101,
+   "backup": 85,
+   "backup_alt": 112,
+   "backup_failed": 41,
+   "backup_alt_failed": 37,
+   "strong_failed": 28,
+   "free_failed": 6
+  },
+  "backlog": {
+   "review": 13,
+   "judge": 4,
+   "second": 245,
+   "equiv": 1206
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T09:20:59Z",
+  "lane": "fast",
+  "seconds": 1373,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 4,
+    "seconds": 1371
+   }
+  ],
+  "done": {
+   "review": 1,
+   "appeal": 2,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 1,
+  "calls": {
+   "opencode_failed": 2,
+   "peer_failed": 8,
+   "free": 4,
+   "strong": 12
+  },
+  "backlog": {
+   "review": 10,
+   "judge": 4,
+   "second": 246,
+   "equiv": 1201
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0
+ },
+ {
+  "at": "2026-12-14T09:33:21Z",
+  "lane": "slow",
+  "seconds": 897,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 30,
+    "seconds": 303
+   },
+   {
+    "kind": "second",
+    "n": 251,
+    "seconds": 833
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 251,
+   "differ": 30,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 79,
+   "peer_failed": 105,
+   "opencode_failed": 104,
+   "free": 102,
+   "backup_alt": 102,
+   "backup": 81,
+   "backup_failed": 39,
+   "backup_alt_failed": 38,
+   "strong_failed": 26,
+   "free_failed": 4
+  },
+  "backlog": {
+   "review": 13,
+   "judge": 5,
+   "second": 242,
+   "equiv": 1194
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T09:48:23Z",
+  "lane": "fast",
+  "seconds": 1177,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 5,
+    "seconds": 1175
+   }
+  ],
+  "done": {
+   "review": 6,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 14,
+   "opencode_failed": 17,
+   "free": 7,
+   "strong": 23
+  },
+  "backlog": {
+   "review": 7,
+   "judge": 5,
+   "second": 266,
+   "equiv": 1167
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 3
+ },
+ {
+  "at": "2026-12-14T09:51:03Z",
+  "lane": "slow",
+  "seconds": 835,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 30,
+    "seconds": 478
+   },
+   {
+    "kind": "second",
+    "n": 232,
+    "seconds": 726
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 232,
+   "differ": 29,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 1,
+  "calls": {
+   "strong": 80,
+   "peer_failed": 103,
+   "opencode_failed": 103,
+   "free": 85,
+   "backup": 73,
+   "backup_alt": 83,
+   "backup_failed": 39,
+   "backup_alt_failed": 41,
+   "strong_failed": 23,
+   "free_failed": 5
+  },
+  "backlog": {
+   "review": 8,
+   "judge": 10,
+   "second": 249,
+   "equiv": 1173
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T10:07:30Z",
+  "lane": "slow",
+  "seconds": 817,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 23,
+    "seconds": 539
+   },
+   {
+    "kind": "second",
+    "n": 199,
+    "seconds": 736
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 199,
+   "differ": 23,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 68,
+   "peer_failed": 72,
+   "opencode_failed": 79,
+   "free": 81,
+   "backup": 72,
+   "backup_alt": 82,
+   "backup_alt_failed": 34,
+   "backup_failed": 30,
+   "strong_failed": 18,
+   "free_failed": 7
+  },
+  "backlog": {
+   "review": 11,
+   "judge": 13,
+   "second": 224,
+   "equiv": 1179
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T10:15:19Z",
+  "lane": "fast",
+  "seconds": 801,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 3,
+    "seconds": 753
+   },
+   {
+    "kind": "judge",
+    "n": 1,
+    "seconds": 46
+   }
+  ],
+  "done": {
+   "review": 3,
+   "appeal": 1,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 1,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 7,
+   "opencode_failed": 12,
+   "free": 6,
+   "strong": 13
+  },
+  "backlog": {
+   "review": 7,
+   "judge": 12,
+   "second": 228,
+   "equiv": 1178
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "shards": 2
+ },
+ {
+  "at": "2026-12-14T10:26:16Z",
+  "lane": "slow",
+  "seconds": 907,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 5
+   },
+   {
+    "kind": "differ",
+    "n": 17,
+    "seconds": 214
+   },
+   {
+    "kind": "second",
+    "n": 269,
+    "seconds": 817
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 269,
+   "differ": 17,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 68,
+   "peer_failed": 76,
+   "opencode_failed": 105,
+   "free": 84,
+   "backup": 108,
+   "backup_alt": 85,
+   "backup_failed": 34,
+   "strong_failed": 27,
+   "backup_alt_failed": 33,
+   "free_failed": 7
+  },
+  "backlog": {
+   "review": 7,
+   "judge": 13,
+   "second": 203,
+   "equiv": 1193
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T10:42:23Z",
+  "lane": "slow",
+  "seconds": 782,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 3
+   },
+   {
+    "kind": "differ",
+    "n": 14,
+    "seconds": 191
+   },
+   {
+    "kind": "second",
+    "n": 273,
+    "seconds": 732
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 273,
+   "differ": 14,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 83,
+   "opencode_failed": 102,
+   "free": 67,
+   "peer_failed": 97,
+   "backup": 102,
+   "backup_alt": 96,
+   "backup_failed": 39,
+   "backup_alt_failed": 34,
+   "strong_failed": 19,
+   "auto_equiv": 1,
+   "free_failed": 4
+  },
+  "backlog": {
+   "review": 10,
+   "judge": 15,
+   "second": 185,
+   "equiv": 1189
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T10:42:36Z",
+  "lane": "fast",
+  "seconds": 1093,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 5,
+    "seconds": 1091
+   },
+   {
+    "kind": "judge",
+    "n": 4,
+    "seconds": 71
+   }
+  ],
+  "done": {
+   "review": 4,
+   "appeal": 1,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 4,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 7,
+   "opencode_failed": 11,
+   "free": 14,
+   "strong": 17
+  },
+  "backlog": {
+   "review": 5,
+   "judge": 11,
+   "second": 243,
+   "equiv": 1189
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 4
+ },
+ {
+  "at": "2026-12-14T10:58:03Z",
+  "lane": "slow",
+  "seconds": 764,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 22,
+    "seconds": 216
+   },
+   {
+    "kind": "second",
+    "n": 273,
+    "seconds": 559
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 273,
+   "differ": 22,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 78,
+   "peer_failed": 108,
+   "opencode_failed": 105,
+   "free": 80,
+   "backup": 84,
+   "backup_alt": 93,
+   "backup_failed": 36,
+   "backup_alt_failed": 27,
+   "strong_failed": 20,
+   "opencode": 1,
+   "free_failed": 2
+  },
+  "backlog": {
+   "review": 8,
+   "judge": 12,
+   "second": 209,
+   "equiv": 1222
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T11:09:38Z",
+  "lane": "fast",
+  "seconds": 433,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 4,
+    "seconds": 359
+   },
+   {
+    "kind": "judge",
+    "n": 7,
+    "seconds": 110
+   }
+  ],
+  "done": {
+   "review": 4,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 7,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 4,
+   "opencode_failed": 7,
+   "free": 17,
+   "strong": 13
+  },
+  "backlog": {
+   "review": 8,
+   "judge": 5,
+   "second": 219,
+   "equiv": 1220
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "shards": 4
+ },
+ {
+  "at": "2026-12-14T11:14:09Z",
+  "lane": "slow",
+  "seconds": 800,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 14,
+    "seconds": 260
+   },
+   {
+    "kind": "second",
+    "n": 334,
+    "seconds": 723
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 334,
+   "differ": 14,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 76,
+   "opencode_failed": 110,
+   "free": 82,
+   "peer_failed": 94,
+   "backup_alt": 100,
+   "backup": 106,
+   "backup_failed": 35,
+   "strong_failed": 22,
+   "backup_alt_failed": 30,
+   "free_failed": 5
+  },
+  "backlog": {
+   "review": 10,
+   "judge": 7,
+   "second": 175,
+   "equiv": 1255
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T11:32:42Z",
+  "lane": "slow",
+  "seconds": 905,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 6
+   },
+   {
+    "kind": "differ",
+    "n": 13,
+    "seconds": 324
+   },
+   {
+    "kind": "second",
+    "n": 214,
+    "seconds": 762
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 214,
+   "differ": 13,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 60,
+   "opencode_failed": 98,
+   "free": 50,
+   "backup": 59,
+   "backup_alt": 75,
+   "peer_failed": 86,
+   "backup_failed": 36,
+   "backup_alt_failed": 31,
+   "strong_failed": 16,
+   "free_failed": 2
+  },
+  "backlog": {
+   "review": 11,
+   "judge": 8,
+   "second": 169,
+   "equiv": 1256
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T11:37:31Z",
+  "lane": "fast",
+  "seconds": 745,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 6,
+    "seconds": 632
+   },
+   {
+    "kind": "judge",
+    "n": 2,
+    "seconds": 111
+   }
+  ],
+  "done": {
+   "review": 4,
+   "appeal": 2,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 2,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 5,
+   "opencode_failed": 6,
+   "free": 8,
+   "strong": 10
+  },
+  "backlog": {
+   "review": 6,
+   "judge": 6,
+   "second": 172,
+   "equiv": 1256
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "shards": 2
+ },
+ {
+  "at": "2026-12-14T11:51:35Z",
+  "lane": "slow",
+  "seconds": 894,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 8,
+    "seconds": 111
+   },
+   {
+    "kind": "second",
+    "n": 286,
+    "seconds": 849
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 286,
+   "differ": 8,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 86,
+   "free": 67,
+   "peer_failed": 106,
+   "opencode_failed": 123,
+   "backup": 110,
+   "backup_alt": 101,
+   "backup_failed": 50,
+   "backup_alt_failed": 45,
+   "strong_failed": 21,
+   "free_failed": 8
+  },
+  "backlog": {
+   "review": 8,
+   "judge": 6,
+   "second": 160,
+   "equiv": 1240
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T12:04:31Z",
+  "lane": "fast",
+  "seconds": 1303,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 4,
+    "seconds": 1301
+   },
+   {
+    "kind": "judge",
+    "n": 1,
+    "seconds": 192
+   }
+  ],
+  "done": {
+   "review": 3,
+   "appeal": 1,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 1,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 4,
+   "opencode_failed": 7,
+   "free": 5,
+   "strong": 11
+  },
+  "backlog": {
+   "review": 6,
+   "judge": 5,
+   "second": 192,
+   "equiv": 1237
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 2
+ },
+ {
+  "at": "2026-12-14T12:07:08Z",
+  "lane": "slow",
+  "seconds": 763,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 30,
+    "seconds": 210
+   },
+   {
+    "kind": "second",
+    "n": 276,
+    "seconds": 551
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 276,
+   "differ": 30,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 90,
+   "peer_failed": 119,
+   "opencode_failed": 118,
+   "free": 91,
+   "backup": 80,
+   "backup_alt": 85,
+   "backup_failed": 34,
+   "backup_alt_failed": 31,
+   "strong_failed": 21,
+   "free_failed": 8
+  },
+  "backlog": {
+   "review": 6,
+   "judge": 5,
+   "second": 194,
+   "equiv": 1232
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T12:21:26Z",
+  "lane": "slow",
+  "seconds": 679,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 15,
+    "seconds": 121
+   },
+   {
+    "kind": "second",
+    "n": 307,
+    "seconds": 594
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 307,
+   "differ": 15,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 93,
+   "opencode_failed": 129,
+   "free": 81,
+   "peer_failed": 129,
+   "backup_alt": 103,
+   "backup": 93,
+   "backup_failed": 48,
+   "backup_alt_failed": 40,
+   "strong_failed": 25,
+   "free_failed": 2,
+   "auto_equiv": 1
+  },
+  "backlog": {
+   "review": 6,
+   "judge": 5,
+   "second": 168,
+   "equiv": 1254
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T12:31:45Z",
+  "lane": "fast",
+  "seconds": 127,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 3,
+    "seconds": 63
+   },
+   {
+    "kind": "judge",
+    "n": 1,
+    "seconds": 61
+   }
+  ],
+  "done": {
+   "review": 3,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 1,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 1,
+   "free": 3,
+   "strong": 3,
+   "opencode_failed": 1
+  },
+  "backlog": {
+   "review": 4,
+   "judge": 4,
+   "second": 174,
+   "equiv": 1252
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0
+ },
+ {
+  "at": "2026-12-14T12:36:01Z",
+  "lane": "slow",
+  "seconds": 689,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 12,
+    "seconds": 244
+   },
+   {
+    "kind": "second",
+    "n": 263,
+    "seconds": 590
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 263,
+   "differ": 12,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 77,
+   "opencode_failed": 110,
+   "free": 63,
+   "peer_failed": 108,
+   "backup": 90,
+   "backup_alt": 96,
+   "backup_failed": 44,
+   "backup_alt_failed": 41,
+   "strong_failed": 24,
+   "free_failed": 12
+  },
+  "backlog": {
+   "review": 4,
+   "judge": 4,
+   "second": 166,
+   "equiv": 1253
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T12:51:21Z",
+  "lane": "slow",
+  "seconds": 723,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 14,
+    "seconds": 439
+   },
+   {
+    "kind": "second",
+    "n": 249,
+    "seconds": 653
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 249,
+   "differ": 14,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 70,
+   "opencode_failed": 97,
+   "free": 78,
+   "peer_failed": 100,
+   "backup": 83,
+   "backup_alt": 80,
+   "backup_failed": 40,
+   "strong_failed": 23,
+   "backup_alt_failed": 36,
+   "free_failed": 2
+  },
+  "backlog": {
+   "review": 5,
+   "judge": 6,
+   "second": 142,
+   "equiv": 1262
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T13:10:01Z",
+  "lane": "slow",
+  "seconds": 904,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 15,
+    "seconds": 221
+   },
+   {
+    "kind": "second",
+    "n": 285,
+    "seconds": 726
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 285,
+   "differ": 15,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 86,
+   "opencode_failed": 116,
+   "free": 65,
+   "peer_failed": 122,
+   "backup": 91,
+   "backup_alt": 74,
+   "backup_failed": 31,
+   "backup_alt_failed": 36,
+   "free_failed": 9,
+   "strong_failed": 21
+  },
+  "backlog": {
+   "review": 7,
+   "judge": 7,
+   "second": 132,
+   "equiv": 1261
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T13:27:11Z",
+  "lane": "fast",
+  "seconds": 1394,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [],
+  "done": {
+   "review": 1,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 1,
+  "calls": {
+   "peer_failed": 4,
+   "opencode_failed": 6,
+   "free": 3,
+   "strong": 12
+  },
+  "backlog": {
+   "review": 9,
+   "judge": 7,
+   "second": 140,
+   "equiv": 1254
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0
+ },
+ {
+  "at": "2026-12-14T13:28:41Z",
+  "lane": "slow",
+  "seconds": 906,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 5
+   },
+   {
+    "kind": "differ",
+    "n": 16,
+    "seconds": 293
+   },
+   {
+    "kind": "second",
+    "n": 209,
+    "seconds": 749
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 234,
+   "differ": 16,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 80,
+   "opencode_failed": 101,
+   "free": 59,
+   "peer_failed": 102,
+   "backup_alt": 80,
+   "backup": 71,
+   "backup_failed": 40,
+   "backup_alt_failed": 35,
+   "strong_failed": 19,
+   "free_failed": 1
+  },
+  "backlog": {
+   "review": 9,
+   "judge": 7,
+   "second": 138,
+   "equiv": 1249
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T13:46:06Z",
+  "lane": "slow",
+  "seconds": 837,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 5
+   },
+   {
+    "kind": "differ",
+    "n": 11,
+    "seconds": 436
+   },
+   {
+    "kind": "second",
+    "n": 242,
+    "seconds": 593
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 242,
+   "differ": 11,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 71,
+   "opencode_failed": 96,
+   "free": 71,
+   "peer_failed": 93,
+   "backup": 69,
+   "backup_alt": 69,
+   "backup_alt_failed": 41,
+   "backup_failed": 37,
+   "strong_failed": 20,
+   "free_failed": 4
+  },
+  "backlog": {
+   "review": 10,
+   "judge": 7,
+   "second": 128,
+   "equiv": 1240
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T13:55:16Z",
+  "lane": "fast",
+  "seconds": 687,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 6,
+    "seconds": 629
+   },
+   {
+    "kind": "judge",
+    "n": 3,
+    "seconds": 99
+   }
+  ],
+  "done": {
+   "review": 6,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 3,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "peer_failed": 10,
+   "opencode_failed": 10,
+   "free": 12,
+   "strong": 17
+  },
+  "backlog": {
+   "review": 5,
+   "judge": 4,
+   "second": 131,
+   "equiv": 1240
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "shards": 3
+ },
+ {
+  "at": "2026-12-14T14:00:32Z",
+  "lane": "slow",
+  "seconds": 716,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 19,
+    "seconds": 187
+   },
+   {
+    "kind": "second",
+    "n": 307,
+    "seconds": 610
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 307,
+   "differ": 19,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 84,
+   "peer_failed": 128,
+   "opencode_failed": 123,
+   "free": 72,
+   "backup": 98,
+   "backup_alt": 110,
+   "backup_failed": 36,
+   "strong_failed": 20,
+   "backup_alt_failed": 32,
+   "free_failed": 12
+  },
+  "backlog": {
+   "review": 5,
+   "judge": 4,
+   "second": 137,
+   "equiv": 1219
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T14:15:13Z",
+  "lane": "slow",
+  "seconds": 728,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 6
+   },
+   {
+    "kind": "differ",
+    "n": 26,
+    "seconds": 315
+   },
+   {
+    "kind": "second",
+    "n": 252,
+    "seconds": 576
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 252,
+   "differ": 26,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 94,
+   "peer_failed": 124,
+   "opencode_failed": 104,
+   "free": 62,
+   "backup": 79,
+   "backup_alt": 78,
+   "backup_failed": 34,
+   "backup_alt_failed": 36,
+   "strong_failed": 21,
+   "free_failed": 3
+  },
+  "backlog": {
+   "review": 5,
+   "judge": 4,
+   "second": 144,
+   "equiv": 1214
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T14:22:33Z",
+  "lane": "fast",
+  "seconds": 906,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "review",
+    "n": 2,
+    "seconds": 848
+   },
+   {
+    "kind": "judge",
+    "n": 1,
+    "seconds": 56
+   }
+  ],
+  "done": {
+   "review": 2,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 0,
+   "hunt": 0,
+   "second": 0,
+   "differ": 0,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 1,
+  "calls": {
+   "peer_failed": 5,
+   "opencode_failed": 8,
+   "free": 2,
+   "strong": 9,
+   "strong_failed": 1,
+   "free_failed": 1
+  },
+  "backlog": {
+   "review": 3,
+   "judge": 4,
+   "second": 145,
+   "equiv": 1213
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0
+ },
+ {
+  "at": "2026-12-14T14:30:12Z",
+  "lane": "slow",
+  "seconds": 709,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 4
+   },
+   {
+    "kind": "differ",
+    "n": 10,
+    "seconds": 323
+   },
+   {
+    "kind": "second",
+    "n": 233,
+    "seconds": 559
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 233,
+   "differ": 10,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 65,
+   "opencode_failed": 101,
+   "free": 56,
+   "peer_failed": 88,
+   "backup": 80,
+   "backup_alt": 74,
+   "backup_alt_failed": 31,
+   "backup_failed": 30,
+   "strong_failed": 18,
+   "free_failed": 2
+  },
+  "backlog": {
+   "review": 3,
+   "judge": 5,
+   "second": 136,
+   "equiv": 1215
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
+ },
+ {
+  "at": "2026-12-14T14:47:38Z",
+  "lane": "slow",
+  "seconds": 875,
+  "limits": {
+   "review": 60,
+   "misformal": 18,
+   "main": 40,
+   "cover": 40,
+   "hunt": 32,
+   "second": 800,
+   "proved": 400,
+   "differ": 30,
+   "judge": 24,
+   "screen": 40
+  },
+  "timings": [
+   {
+    "kind": "cover",
+    "n": 1,
+    "seconds": 3
+   },
+   {
+    "kind": "differ",
+    "n": 11,
+    "seconds": 336
+   },
+   {
+    "kind": "second",
+    "n": 292,
+    "seconds": 834
+   }
+  ],
+  "done": {
+   "review": 0,
+   "appeal": 0,
+   "misformal": 0,
+   "main": 0,
+   "cover": 1,
+   "hunt": 0,
+   "second": 292,
+   "differ": 11,
+   "judge": 0,
+   "screen": 0
+  },
+  "errors": 0,
+  "calls": {
+   "strong": 78,
+   "opencode_failed": 124,
+   "free": 59,
+   "peer_failed": 120,
+   "backup": 85,
+   "backup_alt": 81,
+   "backup_alt_failed": 28,
+   "strong_failed": 20,
+   "backup_failed": 32,
+   "free_failed": 2
+  },
+  "backlog": {
+   "review": 6,
+   "judge": 5,
+   "second": 131,
+   "equiv": 1214
+  },
+  "used": 1000.9555,
+  "total": 1000,
+  "currency": "CNY",
+  "cost": 0.0,
+  "budget_reached": true,
+  "shards": 8
  }
 ]

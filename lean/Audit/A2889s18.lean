@@ -1,7 +1,7 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A2889s18
 
 def weightAt {ι : Type*} [Fintype ι] {F : Type*} [Zero F] [DecidableEq F]

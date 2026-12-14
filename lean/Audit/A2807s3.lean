@@ -1,35 +1,31 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A2807s3
 
-def StrictAllLt {θ : ℕ} (β α : Fin θ →₀ ℕ) : Prop :=
-  ∀ i : Fin θ, β i < α i
+def MultiDegree (θ : ℕ) := Fin θ → ℕ
 
-def IsMinimalHomogGenSet {k V : Type*} {θ : ℕ} [Field k] [AddCommGroup V]
-    [Module k V] (I : Ideal (TensorAlgebra k V))
-    (S : Set (TensorAlgebra k V))
-    (dg : TensorAlgebra k V → (Fin θ →₀ ℕ)) : Prop :=
-  Ideal.span S = I ∧
-  (∀ s ∈ S, Ideal.span (S \ {s}) ≠ I) ∧
-  (∀ s ∈ S, s ≠ 0) ∧
-  (∀ (α : Fin θ →₀ ℕ) (s t : TensorAlgebra k V), s ∈ S → t ∈ S →
-    dg s = α → dg t = α → s = t)
+def MultiDegreeLt (θ : ℕ) (a b : MultiDegree θ) : Prop :=
+  (∀ i, a i ≤ b i) ∧ a ≠ b
+
+def generatorsBelow {θ : ℕ} {A : Type*}
+    (deg : A → MultiDegree θ) (S : Set A) (α : MultiDegree θ) : Set A :=
+  {x | x ∈ S ∧ MultiDegreeLt θ (deg x) α}
 
 def claim_1 : Prop :=
-  ∀ (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
-    (θ : ℕ) (V : Type*) [AddCommGroup V] [Module k V]
-    [FiniteDimensional k V], Module.finrank k V = θ →
-  ∀ (I : Ideal (TensorAlgebra k V))
-    (dg : TensorAlgebra k V → (Fin θ →₀ ℕ))
-    (S T : Set (TensorAlgebra k V)),
-  IsMinimalHomogGenSet I S dg →
-  IsMinimalHomogGenSet I T dg →
-  ∀ s ∈ S, ∃ t ∈ T, dg t = dg s ∧ ∃ c : kˣ,
-    s - (c : k) • t ∈
-      Ideal.span {x : TensorAlgebra k V | x ∈ S ∧ StrictAllLt (dg x) (dg s)} ∧
-    Ideal.span {x : TensorAlgebra k V | x ∈ S ∧ StrictAllLt (dg x) (dg s)} =
-      Ideal.span {x : TensorAlgebra k V | x ∈ T ∧ StrictAllLt (dg x) (dg s)}
+  ∀ (K : Type*) [Field K] (θ : ℕ) (A : Type*) [Ring A] [Algebra K A]
+    (deg : A → MultiDegree θ) (I : Ideal A) (S T : Set A),
+    Ideal.span S = I →
+    Ideal.span T = I →
+    (∀ s ∈ S, ∀ s' ∈ S, deg s = deg s' → s = s') →
+    (∀ t ∈ T, ∀ t' ∈ T, deg t = deg t' → t = t') →
+    (∀ s ∈ S, Ideal.span (S \ {s}) ≠ I) →
+    (∀ t ∈ T, Ideal.span (T \ {t}) ≠ I) →
+    ∀ α : MultiDegree θ,
+      (∃ s ∈ S, deg s = α) →
+      (∀ s ∈ S, deg s = α →
+        ∃ t ∈ T, ∃ c : Kˣ, s - (c : K) • t ∈ Ideal.span (generatorsBelow deg S α)) ∧
+      Ideal.span (generatorsBelow deg S α) = Ideal.span (generatorsBelow deg T α)
 
 end Audit.A2807s3

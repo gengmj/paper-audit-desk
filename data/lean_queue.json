@@ -472,7 +472,9 @@
    "status": "in_progress",
    "names": [
     "A3541.claim_1",
-    "A3602.claim_1"
+    "A3602.claim_1",
+    "A3661.claim_1",
+    "A3678.claim_1"
    ]
   }
  },
@@ -3092,8 +3094,7 @@
   "lean": {
    "status": "in_progress",
    "names": [
-    "A2824.claim_16",
-    "A2824s16.claim_1"
+    "A2824.claim_16"
    ]
   }
  },
@@ -4294,7 +4295,8 @@
     "A3568.claim_8",
     "A3568.claim_9",
     "A3616.claim_12",
-    "A3616.claim_13"
+    "A3616.claim_13",
+    "A3616s13.claim_1"
    ]
   }
  },
@@ -4666,7 +4668,10 @@
    "Example 2"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A3722.claim_15"
+   ]
   }
  },
  {
@@ -4686,7 +4691,11 @@
    "Lemma 2.4(1)"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A3722.claim_4",
+    "A3722.claim_5"
+   ]
   }
  },
  {
@@ -4706,7 +4715,10 @@
    "Theorem 5.2"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A3722.claim_22"
+   ]
   }
  },
  {
@@ -4726,7 +4738,10 @@
    "Theorem 5.4"
   ],
   "lean": {
-   "status": "queued"
+   "status": "in_progress",
+   "names": [
+    "A3722.claim_24"
+   ]
   }
  },
  {
@@ -5135,7 +5150,9 @@
   "lean": {
    "status": "in_progress",
    "names": [
-    "A3602.claim_2"
+    "A3602.claim_2",
+    "A3661.claim_2",
+    "A3678.claim_2"
    ]
   }
  },

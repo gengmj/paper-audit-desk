@@ -1,7 +1,7 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A2889s13
 
 def weight {n : ℕ} {K : Type} [Field K] [DecidableEq K] (c : Fin n → K) : ℕ :=

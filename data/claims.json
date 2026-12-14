@@ -1214,23 +1214,6 @@
   "user": "ff66ccff",
   "at": "2026-12-10T03:18:55Z"
  },
- "1603.08453": {
-  "user": "ff66ccff",
-  "status": "claimed",
-  "at": "2026-12-14T05:58:25Z",
-  "issue": 3556,
-  "version": "v1",
-  "lead_for": [
-   {
-    "label": "Theorem 1.5 (M_{p^l}(f, conj(f), d))",
-    "severity": "实质性"
-   },
-   {
-    "label": "Theorem 1.9 (Brudern, 2008)",
-    "severity": "实质性"
-   }
-  ]
- },
  "1812.06324": {
   "status": "done",
   "auditors": [
@@ -1963,33 +1946,6 @@
   ],
   "user": "wanghaoyu-hue",
   "at": "2026-12-10T06:21:30Z"
- },
- "1803.02731": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "gengmj",
-  "at": "2026-12-10T07:01:34Z",
-  "leads": [
-   {
-    "label": "Example 2",
-    "severity": "笔误"
-   },
-   {
-    "label": "Lemma 2.4(1)",
-    "severity": "笔误"
-   },
-   {
-    "label": "Theorem 5.2",
-    "severity": "笔误"
-   },
-   {
-    "label": "Theorem 5.4",
-    "severity": "笔误"
-   }
-  ]
  },
  "1604.03544": {
   "status": "done",
@@ -3914,37 +3870,6 @@
   "user": "gengmj",
   "at": "2026-12-10T12:43:42Z"
  },
- "2410.04216": {
-  "status": "done",
-  "auditors": [
-   "gengmj",
-   "zhangsan706"
-  ],
-  "user": "gengmj",
-  "at": "2026-12-10T07:01:47Z",
-  "leads": [
-   {
-    "label": "Corollary 3.2",
-    "severity": "实质性"
-   },
-   {
-    "label": "Lemma 2.1 & Theorem 3.1.1(b)-(c)",
-    "severity": "实质性"
-   },
-   {
-    "label": "Theorem 5.1 & Corollary 5.2",
-    "severity": "实质性"
-   },
-   {
-    "label": "Proposition 4.1",
-    "severity": "笔误"
-   },
-   {
-    "label": "Theorem 4.2(a)(ii)",
-    "severity": "笔误"
-   }
-  ]
- },
  "1506.06830": {
   "status": "done",
   "auditors": [
@@ -4098,13 +4023,6 @@
     "severity": "笔误"
    }
   ]
- },
- "math/0503066": {
-  "user": "wanghaoyu-hue",
-  "status": "claimed",
-  "at": "2026-12-13T13:10:08Z",
-  "issue": 3274,
-  "version": "v2"
  },
  "2606.25662": {
   "status": "done",
@@ -4346,13 +4264,6 @@
    }
   ]
  },
- "0912.3599": {
-  "user": "jingyi0818",
-  "status": "claimed",
-  "at": "2026-12-14T05:50:26Z",
-  "issue": 3553,
-  "version": "v1"
- },
  "1604.07863": {
   "status": "done",
   "auditors": [
@@ -4384,25 +4295,84 @@
   "issue": 3585,
   "version": "v2"
  },
- "0810.3286": {
+ "1612.01041": {
   "user": "Zinczinc67",
   "status": "claimed",
-  "at": "2026-12-14T07:51:17Z",
-  "issue": 3606,
-  "version": "v1"
+  "at": "2026-12-14T09:14:24Z",
+  "issue": 3656,
+  "version": "v3"
  },
- "1106.3625": {
-  "user": "tianhao2316-beep",
+ "quant-ph/9608006": {
+  "user": "wanghaoyu-hue",
   "status": "claimed",
-  "at": "2026-12-14T08:35:32Z",
-  "issue": 3630,
-  "version": "v1"
+  "at": "2026-12-14T11:14:04Z",
+  "issue": 3687,
+  "version": "v5"
  },
- "1905.04956": {
-  "user": "Zinczinc67",
+ "1803.01422": {
+  "user": "jingyi0818",
   "status": "claimed",
-  "at": "2026-12-14T08:40:31Z",
-  "issue": 3634,
+  "at": "2026-12-14T11:37:11Z",
+  "issue": 3691,
   "version": "v2"
+ },
+ "2410.04216": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "zhangsan706"
+  ],
+  "user": "gengmj",
+  "at": "2026-12-10T07:01:47Z",
+  "leads": [
+   {
+    "label": "Corollary 3.2",
+    "severity": "实质性"
+   },
+   {
+    "label": "Lemma 2.1 & Theorem 3.1.1(b)-(c)",
+    "severity": "实质性"
+   },
+   {
+    "label": "Theorem 5.1 & Corollary 5.2",
+    "severity": "实质性"
+   },
+   {
+    "label": "Proposition 4.1",
+    "severity": "笔误"
+   },
+   {
+    "label": "Theorem 4.2(a)(ii)",
+    "severity": "笔误"
+   }
+  ]
+ },
+ "1603.08453": {
+  "status": "done",
+  "auditors": [
+   "qyssz",
+   "zhangsan706"
+  ],
+  "user": "zhangsan706",
+  "at": "2026-12-10T03:31:37Z",
+  "leads": [
+   {
+    "label": "Theorem 1.5 (M_{p^l}(f, conj(f), d))",
+    "severity": "实质性"
+   },
+   {
+    "label": "Theorem 1.9 (Brudern, 2008)",
+    "severity": "实质性"
+   }
+  ]
+ },
+ "1803.02731": {
+  "status": "done",
+  "auditors": [
+   "gengmj",
+   "zhangsan706"
+  ],
+  "user": "gengmj",
+  "at": "2026-12-10T07:01:34Z"
  }
 }

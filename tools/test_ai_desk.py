@@ -342,6 +342,39 @@ class OneShot(base.FlowBase):
         with self.assertRaises(ValueError):
             ai_desk.sweep(None, ask=Model(), lane='medium')
 
+    def test_partial_review_retries_only_unreviewed_claims_and_reports_all(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        bad = dict(verdict='problem', note='缺少前提')
+        _, notes = self.sweep(Model(review={'claim_1': bad, 'claim_2': dict(REVIEW_OK, readback='短')}), lane='fast')
+        self.assertEqual(self.claim('A10.claim_1')['status'], 'disputed')
+        self.assertEqual(self.claim('A10.claim_2')['status'], 'pending')
+        self.assertFalse(any('"ai-review"' in n['text'] for n in notes))
+        s = lean_desk.state()
+        self.assertEqual(lean_desk._ai_backlog(s)['review'], 1)
+        self.assertEqual([f['id'] for f in ai_desk.todo(s)[0]], ['A10'])
+        model = Model(review={'claim_2': REVIEW_OK})
+        _, notes = self.sweep(model, lane='fast')
+        self.assertIn('Cover every claim: claim_2.', model.prompts[0])
+        self.assertEqual(len(self.claim('A10.claim_1')['reviews']), 1)
+        self.assertEqual(self.claim('A10.claim_2')['status'], 'refuted')
+        text, = [n['text'] for n in notes if '"ai-review"' in n['text']]
+        result = json.loads(text.split('<!-- desk-result ')[1].split(' -->')[0])
+        self.assertEqual(result['claims'], {'A10.claim_1': 'disputed', 'A10.claim_2': 'refuted'})
+        self.assertEqual(result['why'], {'A10.claim_1': '缺少前提'})
+        self.assertEqual(lean_desk._ai_backlog(lean_desk.state())['review'], 0)
+
+    def test_partial_review_keeps_bounded_recovery_after_omission(self):
+        self.act('formalise 2501.00001', base.FORM, 'alice', 10)
+        self.sweep(Model(review={'claim_1': REVIEW_OK}), lane='fast')
+        s = lean_desk.state()
+        rec = s['forms']['A10']['ai_review']
+        rec.update(tries=3, error='回复里没有 JSON')
+        self.assertFalse(ai_desk.todo(s)[0])
+        self.assertEqual(lean_desk.revive_stale(s), {'review': 1})
+        self.assertEqual(len(ai_desk.todo(s)[0]), 1)
+        rec['tries'] = 3
+        self.assertEqual(lean_desk.revive_stale(s), {})
+
     def test_one_submission_reaches_publication(self):
         msg = self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
         self.assertIn('附证伪', msg)
@@ -420,7 +453,7 @@ class OneShot(base.FlowBase):
     def test_two_level_substantive_is_rejudged_on_three_levels_once(self):
         """三档上线前判成实质性的：只重新定性一次，版本和重算沿用原结果，定性变了在证伪 issue 里说明。"""
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
-        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'substantive')))
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}, severity=('substantive', 'substantive')))
         s = lean_desk.state()
         c = s['claims']['A10.claim_2']
         c['judge'].pop('scale')                      # 假装是两档时代的定性
@@ -477,7 +510,7 @@ class OneShot(base.FlowBase):
     def test_unproved_equivalence_is_opened_to_everyone(self):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
         no = lambda n, goal, src, mods: dict(ok=False, errors=['unsolved goals'])
-        _, notes = self.sweep(Model(review={'claim_2': REVIEW_OK}), check_sol=no)
+        _, notes = self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), check_sol=no)
         self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), lean_desk.state()))
         self.assertFalse(any('A10s2' in n['text'] for n in notes))   # 中间某轮没证出不报：之后还会再试
         for i in range(3):                                       # 之后 3 轮只重试等价，不重写第二版
@@ -544,7 +577,7 @@ class OneShot(base.FlowBase):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
         never = lambda n, src, names: dict(ok=False, errors=['type mismatch'])
         for i in range(4):
-            res, notes = self.sweep(Model(review={'claim_2': REVIEW_OK}), check=never)
+            res, notes = self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), check=never)
         c = self.claim('A10.claim_2')
         self.assertEqual(c['ai_second']['tries'], 3)
         self.assertEqual(res['results'], [])                     # 第 4 轮不再试
@@ -605,6 +638,40 @@ class OneShot(base.FlowBase):
         self.assertTrue(any('复审结果' in n['text'] and '"ai-appeal"' in n['text'] for n in notes))
         self.assertIn('现在是 refuted', self.act('appeal A10.claim_2', '', 'alice', 23))
 
+    def test_appeal_waits_for_a_valid_verdict(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        bad = dict(verdict='problem', note='漏了条件')
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': bad}), lane='fast')
+        self.act('appeal A10.claim_2', '', 'alice', 20)
+        for reply in ({}, {'claim_2': dict(REVIEW_OK, checklist={})}):
+            _, notes = self.sweep(Model(review=reply), lane='fast')
+            c = self.claim('A10.claim_2')
+            self.assertEqual((c['appeal']['status'], c['status'], len(c['reviews'])), ('open', 'disputed', 1))
+            self.assertFalse(any('"ai-appeal"' in n['text'] for n in notes))
+        self.sweep(Model(review={'claim_2': REVIEW_OK}), lane='fast')
+        c = self.claim('A10.claim_2')
+        self.assertEqual((c['appeal']['status'], c['status'], len(c['reviews'])), ('upheld', 'refuted', 2))
+
+    def test_failed_appeal_does_not_consume_the_only_review(self):
+        self.act('formalise 2501.00001', base.FORM, 'alice', 10)
+        bad = dict(verdict='problem', note='漏了条件')
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': bad}), lane='fast')
+        self.act('appeal A10.claim_2', '', 'alice', 20)
+        for _ in range(ai_desk.TRIES):
+            _, notes = self.sweep(Model(review={'claim_2': dict(verdict='problem', note='  ')}), lane='fast')
+        self.assertTrue(any('"ai-appeal"' in n['text'] and '"fault"' in n['text'] for n in notes))
+        self.assertEqual(len(self.claim('A10.claim_2')['reviews']), 1)
+        self.assertIn('已收到', self.act('appeal A10.claim_2', '', 'alice', 21))
+        s = lean_desk.state()
+        c = s['claims']['A10.claim_2']
+        lean_desk.apply_ai(s, dict(kind='appeal', issue=20, claim=c['id'], review=REVIEW_OK))
+        self.assertEqual(c['appeal']['status'], 'open')  # 上一份申请迟到的结果不能覆盖新申请
+        lean_desk.apply_ai(s, dict(kind='appeal', issue=21, claim=c['id'], error='HTTP 503: busy'))
+        self.assertEqual(c['appeal']['tries'], 0)
+        self.sweep(Model(review={'claim_2': bad}), lane='fast')
+        self.assertEqual(self.claim('A10.claim_2')['appeal']['status'], 'rejected')
+        self.assertIn('已经复审过', self.act('appeal A10.claim_2', '', 'alice', 22))
+
     def test_misformal_is_judged_by_ai(self):
         self.act('formalise 2501.00001', base.FORM, 'alice', 10)
         self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}))
@@ -645,6 +712,33 @@ class OneShot(base.FlowBase):
         self.assertEqual(self.claim('A10.claim_2')['status'], 'retired')
         self.assertIn('这是你自己的命题', next(n['text'] for n in notes if n['issue'] == 20))
         self.assertFalse([r for r in lean_desk.credits(lean_desk.state()) if r['kind'] == 'correct'])
+
+    def test_misformal_rechecks_confirmation_at_record_time(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), lane='fast')
+        cid = 'A10.claim_2'
+        self.act(f'misformal {cid}', '原文只针对小于三的自然数，形式化漏掉了这个前提。', 'bob', 20, cmd='misformal')
+        model = Model(review={'claim_2': dict(verdict='problem', note='缺少 n < 3')})
+        stale = ai_desk.misformal(lean_desk.state(), cid, fetch=lambda url: PAPER, ask=model)
+        self.assertEqual(len(stale['reviews']), 1)
+
+        # 快车道取到一票后、写回前，慢车道先完成独立第二版和等价证明。
+        self.sweep(Model(), lane='slow')
+        s = lean_desk.state()
+        c = s['claims'][cid]
+        self.assertTrue(lean_desk.confirmed(c, s))
+        credits = lean_desk.credits(s)
+        c['ai_misformal'] = dict(tries=ai_desk.TRIES - 1)
+        self.assertEqual(lean_desk.apply_ai(s, stale, write=True), [])
+        self.assertTrue(lean_desk.confirmed(c, s))
+        self.assertEqual(lean_desk.credits(s), credits)
+        self.assertEqual(c['reports'][0]['status'], 'open')
+        self.assertEqual([x['id'] for x in ai_desk.misformal_todo(s)], [cid])
+
+        fresh = ai_desk.misformal(s, cid, fetch=lambda url: PAPER, ask=model)
+        self.assertEqual(len(fresh['reviews']), 2)
+        lean_desk.apply_ai(s, fresh, write=True)
+        self.assertEqual((c['status'], c['reports'][0]['status']), ('retired', 'accepted'))
 
     def test_misformal_without_clear_verdict_waits(self):
         self.act('formalise 2501.00001', base.FORM, 'alice', 10)

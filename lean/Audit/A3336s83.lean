@@ -1,7 +1,7 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A3336s83
 
 noncomputable def GromovTriple {X : Type*} [PseudoMetricSpace X] (x0 x y : X) : ℝ :=

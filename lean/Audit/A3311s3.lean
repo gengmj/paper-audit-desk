@@ -1,7 +1,7 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A3311s3
 
 noncomputable def stepChi (S : Finset (ℤ × ℤ)) (x y : ℝ) : ℝ :=

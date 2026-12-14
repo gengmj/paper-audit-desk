@@ -1,34 +1,21 @@
 import Mathlib
 
 set_option autoImplicit false
-
+set_option maxHeartbeats 1000000
 namespace Audit.A2948s1
 
-def WordBall (G : Type) [Group G] (S : Set G) (R : ℝ) : Set G :=
-  {g | ∃ L : List G, (∀ s ∈ L, s ∈ S) ∧ (L.length : ℝ) ≤ R ∧ L.prod = g}
+def inBall (G : Type*) [Group G] (S : Set G) (R : ℕ) (g : G) : Prop :=
+  ∃ (l : List G), l.length ≤ R ∧ (∀ x ∈ l, x ∈ S) ∧ l.prod = g
 
-def IsFinitelyGenerated (G : Type) [Group G] (S : Set G) : Prop :=
-  S.Finite ∧ S.Nonempty ∧ (∀ s ∈ S, s⁻¹ ∈ S) ∧
-    ∀ g : G, ∃ L : List G, (∀ s ∈ L, s ∈ S) ∧ L.prod = g
-
-def SetProd (G : Type) [Group G] (A B : Set G) : Set G :=
-  {z | ∃ a ∈ A, ∃ b ∈ B, a * b = z}
-
-def KRSubgroup (G : Type) [Group G] (S : Set G) (H : Subgroup G)
-    (S' : Set G) (K R : ℝ) : Prop :=
-  0 < K ∧ 0 < R ∧ (∀ s ∈ S', s ∈ WordBall G S R) ∧
-    WordBall G S (K + 1) ⊆ SetProd G (WordBall G S K) (WordBall G S' K)
+def isKRSubgroup (G : Type*) [Group G] (S S' : Set G) (K R : ℕ) : Prop :=
+  (∀ s ∈ S', inBall G S R s) ∧
+  (∀ g : G, inBall G S (K + 1) g →
+    ∃ h₁ h₂, inBall G S K h₁ ∧ inBall G S' K h₂ ∧ g = h₁ * h₂)
 
 def claim_1 : Prop :=
-  ∀ (G : Type) [Group G] (S : Set G), IsFinitelyGenerated G S →
-    ∀ (G' : Subgroup G) (S' : Set G), IsFinitelyGenerated G S' →
-      ∀ (K R : ℝ), KRSubgroup G S G' S' K R →
-        ∀ (G'' : Subgroup G') (S'' : Set G'),
-          IsFinitelyGenerated G' S'' →
-            ∀ (K' R' : ℝ),
-              KRSubgroup G' {x : G' | (x : G) ∈ S'} G'' S'' K' R' →
-                KRSubgroup G S (G''.map G'.subtype)
-                  ((fun x : G' => (x : G)) '' S'')
-                  (K * K' * (K + R * K' + 1)) (R * R')
+  ∀ (G : Type*) [Group G] (S S₁ S₂ : Set G) (K R K₁ R₁ : ℕ),
+    isKRSubgroup G S S₁ K R →
+    isKRSubgroup G S₁ S₂ K₁ R₁ →
+    isKRSubgroup G S S₂ (K * K₁ * (K + R * K₁ + 1)) (R * R₁)
 
 end Audit.A2948s1
